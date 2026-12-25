@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Build the author-ready Transformers Pro definition: the shared physical inventory plus a position for every playfield device.
+"""Build the Transformers Pro definition: the shared physical inventory plus a position for every playfield device.
 
 The inventory comes from ``tools/curate_transformers.py``. The positions come from the retained Pro table, frozen in
-``tools/seeds/stern/transformers-pro-2011-spatial.json``, and from three seeds that check or measure them:
+``tools/seeds/stern/transformers-pro-2011-spatial.json``, and from four seeds that check or measure them:
 
 - ``-callouts.json``: the callouts of the three factory location drawings (``tools/drawing_callouts.py``);
 - ``-cameras.json``: photographs of two machines and the factory flyer, which place the parts that stand above the playfield
   (``tools/photo_cameras.py``);
 - ``-sockets.json``: a scan of the bare playfield, photographs of two lit undersides and two factory drawings, which
-  place the general-illumination sockets (``tools/lamp_sockets.py``).
+  place the general-illumination sockets (``tools/lamp_sockets.py``);
+- ``-underside.json``: photographs of the underside of another machine, which hold the coils and the ramp motor's switches
+  (``tools/transformers_pro_underside.py``).
 
 The geometry seed also holds which object the table's script or its lamp numbers tie to each address. A device placed on another
 object needs an entry in ``BINDING_OVERRIDES``, and a device whose callout marks no part needs the check that ``OTHER_CHECKS`` names.
+The positions in ``UNRESOLVED`` lack that check. They stay observed and keep the record partial.
 
     python tools/curate_transformers_pro_spatial.py --regenerate | --check | --verify-retained
 """
@@ -22,9 +25,10 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
@@ -34,7 +38,9 @@ for import_root in (ROOT / "src", TOOLS):
 
 import drawing_callouts  # noqa: E402
 import lamp_sockets  # noqa: E402
+import photo_camera_stability  # noqa: E402
 import photo_cameras  # noqa: E402
+import transformers_pro_underside as underside  # noqa: E402
 from curate_transformers import CORE_SOURCE, MANUAL_SOURCE, PRO_KNOWLEDGE, PRO_VPX_SOURCE, REVIEW_SOURCE, build  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256, load_json, write_bytes  # noqa: E402
 from playfield_register import distance, homography, hull, inside, project  # noqa: E402
@@ -54,8 +60,9 @@ SPATIAL_SEED_PATH = SEEDS / f"{SLUG}-spatial.json"
 CALLOUT_SEED_PATH = SEEDS / f"{SLUG}-callouts.json"
 CAMERA_SEED_PATH = SEEDS / f"{SLUG}-cameras.json"
 SOCKET_SEED_PATH = SEEDS / f"{SLUG}-sockets.json"
-DEFINITION_PATH = ROOT / f"machines/author-ready/stern/{SLUG}.json"
-STALE_PARTIAL_PATH = ROOT / f"machines/partial/stern/{SLUG}.json"
+UNDERSIDE_SEED_PATH = ROOT / underside.SEED
+DEFINITION_PATH = ROOT / f"machines/partial/stern/{SLUG}.json"
+STALE_AUTHOR_READY_PATH = ROOT / f"machines/author-ready/stern/{SLUG}.json"
 KNOWLEDGE_PATH = ROOT / f"knowledge/stern/{SLUG}.md"
 REPORT_PATH = ROOT / f"reports/spatial/stern/{SLUG}.json"
 REPORT_MARKDOWN_PATH = REPORT_PATH.with_suffix(".md")
@@ -66,6 +73,8 @@ CAMERA_SOURCE = "evidence.transformers-pro-photo-cameras"
 SOCKET_SOURCE = "evidence.transformers-pro-lamp-sockets"
 PHOTO_SOURCE = "photo.transformers-pro.pinside-1184"
 SCAN_SOURCE = "scan.transformers-playfield"
+UNDERSIDE_SOURCE = "evidence.transformers-pro-underside"
+SALE_PHOTO_SOURCE = "photo.transformers-pro.pinside-sale-207562"
 PHOTO_DIRECTORY = f"{MACHINE_ID}/photos"
 PHOTOS = {
 	"pinside-1184-c5738108fe93.jpg": "the playfield from above, lamps off",
@@ -84,6 +93,7 @@ RETAINED_MANIFESTS = {
 	"scan": "97895dc3a93f796e92fd8468e43b8a3189312814bd20afe5da9a9e2a41e8eecc",
 	"pinball-news": "2d34c60c4b698ad80b21659636c8b25ab8f28b0dfa6e725c7db48ad2c758fc2b",
 }
+SECOND_READS = (f"{MACHINE_ID}-second-reads", "48ef76eef12e156751bcf3adc5df4c746b5250f96d4e6988f7441bae012d9fae")
 
 BACK_PANEL_BULBS = tuple(f"CabLightR{number:03d}" for number in range(1, 7))
 
@@ -94,10 +104,12 @@ SWITCH_OBJECTS = {
 	37: "sw37", 45: "sw45", 46: "sw46", 49: "sw49", 50: "sw50", 51: "sw51", 81: "RightFlipper", 83: "LeftFlipper",
 }
 OUTPUT_OBJECTS = {
-	1: "BallRelease", 3: "KickerMegaTron", 5: "RGate", 9: "Bumper1", 10: "Bumper2", 11: "Bumper3", 12: "OptimusPrime", 15: "LeftFlipper", 16: "RightFlipper",
+	1: "BallRelease", 3: "KickerMegaTron", 5: "RGate", 9: "Bumper1", 10: "Bumper2", 11: "Bumper3", 15: "LeftFlipper", 16: "RightFlipper",
 	17: "f17", 18: "Flasherbase3", 21: "Flasherbase5", 22: "sw3", 23: "Flasherbase4", 25: "f25", 26: "Flasherbase2", 27: "Flasherbase1",
 	31: "f31", 32: "Flasherbase6",
 }
+# The figure that the table's script rocks for output 12; the coil itself is measured on the photographs of the underside.
+FIGURE_OBJECT = "OptimusPrime"
 # Lamp address -> table object; the bulbs of the lit sign and the light at the top of the figure are measured on the photographs instead.
 LAMP_OBJECTS = {address: f"li{address}" for address in [*range(3, 53), 54, 57, *range(59, 63)]}
 # Devices placed on another object than the one the table ties to their address: the object each must stand on, and why.
@@ -115,7 +127,7 @@ BINDING_OVERRIDES = {
 CAMERA_OUTPUTS = {20: "right-ramp-spotlight", 28: "megatron-lamp"}
 CAMERA_LAMPS = {53: "sign-special", 55: "sign-extra-ball", 58: "megatron-head"}
 # The photographs on which a reader found each part that no table object stands for; no other view of it is accepted.
-MEASURED_VIEWS = {"megatron-head": "ABC", "sign-special": "ABC", "sign-extra-ball": "ABC", "right-ramp-spotlight": "AC", "megatron-lamp": "PR"}
+MEASURED_VIEWS = {"megatron-head": "BC", "sign-special": "ABC", "sign-extra-ball": "ABC", "right-ramp-spotlight": "AC", "megatron-lamp": "PR"}
 # The playfield sockets found fitted, by circuit; ``x`` is the bulb whose circuit is unknown.
 GI_SOCKETS = tuple(f"{circuit}{number}" for circuit, count in (("b", 10), ("y", 7), ("v", 11), ("x", 1)) for number in range(1, count + 1))
 # Distance in plan between neighbouring balls, in table units: those of the trough touch, those in the ball trap rest on its slope.
@@ -125,45 +137,55 @@ PART_POINTS = {"symbol_centre", "label_beside_part"}
 # The seeds as reviewed, by the digest of their canonical content: a changed read has to be read again on its photograph or drawing.
 REVIEWED_SEEDS = {
 	SPATIAL_SEED_PATH: "2046ee9a74524f8387c4714c8b8b0c4c229375ce736e1f8bae94a51a2bc64b62",
-	CALLOUT_SEED_PATH: "7d86027de791014c480ed6941f218955db890f8dc9087e86a81f9f37909a4767",
-	CAMERA_SEED_PATH: "fad83367dfea63b783dd0bf8145abdcdbfcf6a2fe782adbd3fc98038421e0b2f",
+	CALLOUT_SEED_PATH: "709adabab69d2924167615da8561cd0db47211ec1ea4227b23d5c6b13deb4e52",
+	CAMERA_SEED_PATH: "ba08e0e603c36270e937f980ac109e3d6782cb9a1c4e47844d6caf872769b1cf",
 	SOCKET_SEED_PATH: "060e81cd3911f690a2e66b21d733e7cdf36ea74f506803bd2e54dc50d1a88d6c",
+	UNDERSIDE_SEED_PATH: "d09ed8f56149876fdaf412951713eadb8012fdb0c72f47bcb64f1e0fa8188303",
 }
-CALLOUT_OUTPUTS = (2, 13, 14)
-CALLOUT_SWITCHES = (43, 44)
+# Placement -> the parts on the photographs of the underside that must hold for it. The coils of the slingshots and the launcher take
+# the drawn place, and the coil under the figure its measured winding. The two switches of the ramp motor and its relay share the point
+# midway between the measured switches.
+UNDERSIDE_PARTS = {
+	"device.auto-launch.effect": ("launcher-foot-left", "launcher-foot-right"), "device.left-slingshot.effect": ("left-slingshot-coil",), "device.right-slingshot.effect": ("right-slingshot-coil",),
+	"device.optimus-prime-bash-solenoid.effect": ("bash-coil-winding", "bash-coil-screw-front", "bash-coil-screw-rear"),
+	"switch.optimus-ramp-up.sensor": ("ramp-switch-left", "ramp-switch-right"), "switch.optimus-ramp-down.sensor": ("ramp-switch-left", "ramp-switch-right"),
+}
+UNDERSIDE_OUTPUTS = (2, 12, 13, 14)
+UNDERSIDE_SWITCHES = (43, 44)
 # The contacts of the trough and the ball trap, each measured under its own device ID.
 SOCKET_SWITCHES = (18, 19, 20, 21, 38, 39, 40, 41, 42)
 ROWS = ["switch.trough-1-right", "switch.trough-2", "switch.trough-3", "switch.trough-4-left", "switch.megatron-lock-jam", "switch.megatron-lock-1", "switch.megatron-lock-2", "switch.megatron-lock-3", "switch.megatron-lock-4"]
 # Placement measured on one drawing -> the same assembly on the drawing of the playfield bottom.
 DRAWN_TWICE = {
-	"device.auto-launch.effect": "drawn.auto-launch-housing", "switch.optimus-ramp-up.sensor": "drawn.ramp-motor", "switch.optimus-ramp-down.sensor": "drawn.ramp-motor",
 	"switch.trough-1-right.sensor": "drawn.trough-exit", "switch.megatron-lock-2.sensor": "drawn.ball-trap",
 }
 # Placements that a callout does not settle: it stands clear of any part, serves several parts or is not printed. Each names the
 # check that settles it instead: a part on the ``photographs``, a ``socket`` seen on an underside, a feature of the ``board``,
-# a place measured on a ``drawing``, a ``point`` of the socket seed, or a ``projection`` that the device's note must disclose.
+# a place measured on a ``drawing``, a part on the photographs of the ``underside``, a ``point`` of the socket seed, or a
+# ``projection`` that the device's note must disclose. An ``open`` position has none and is listed in UNRESOLVED.
 OTHER_CHECKS = {
 	**{identifier: ("photographs", None) for identifier in (
-		"device.allspark-flasher.emitter", "device.bumblebee-flasher.emitter", "device.decepticon-flasher.emitter", "device.left-ramp-flasher.emitter",
-		"device.left-slingshot-flasher.emitter", "device.megatron-flasher.emitter", "device.optimus-prime-bash-solenoid.effect", "device.right-ramp-flasher.emitter",
+		"device.allspark-flasher.emitter", "device.left-ramp-flasher.emitter", "device.left-slingshot-flasher.emitter", "device.megatron-flasher.emitter",
 		"device.right-slingshot-flasher.emitter", "lamp.extra-ball-55.emitter", "lamp.megatron-top-58.emitter", "lamp.special-53.emitter",
-		"switch.energon-center-target.sensor", "switch.energon-left-target.sensor", "switch.left-ramp-entrance.sensor", "switch.left-ramp-exit.sensor",
-		"switch.optimus-prime-target.sensor", "switch.right-orbit-spinner.sensor", "switch.right-ramp-entrance.sensor", "switch.right-ramp-exit.sensor",
+		"switch.energon-center-target.sensor", "switch.energon-left-target.sensor", "switch.left-ramp-entrance.sensor",
+		"switch.right-orbit-spinner.sensor", "switch.right-ramp-entrance.sensor",
 	)},
+	**{identifier: ("open", None) for identifier in (
+		"device.bumblebee-flasher.emitter", "device.decepticon-flasher.emitter", "device.optimus-prime-flasher.emitter", "device.right-ramp-flasher.emitter",
+		"switch.left-ramp-exit.sensor", "switch.optimus-prime-target.sensor", "switch.right-ramp-exit.sensor",
+	)},
+	**{identifier: ("underside", None) for identifier in UNDERSIDE_PARTS},
 	**{identifier: ("socket", None) for identifier in ("device.right-side-flasher.emitter", "lamp.megatron-bottom-57.emitter")},
 	**{identifier: ("board", None) for identifier in (
 		"device.center-lane-arrow-flasher.emitter", "device.megatron-lock-eject.effect", "switch.shooter-lane.sensor", "lamp.bumblebee-captive-ball-30.emitter",
 		"lamp.left-outlane-8.emitter", "lamp.left-return-lane-9.emitter", "lamp.right-return-lane-10.emitter", "lamp.right-outlane-11.emitter",
 		"lamp.top-lane-red-bottom-49.emitter", "lamp.top-lane-purple-bottom-50.emitter", "lamp.top-lane-purple-top-51.emitter", "lamp.top-lane-red-top-52.emitter",
 	)},
-	**{identifier: ("drawing", None) for identifier in (
-		"device.auto-launch.effect", "device.left-slingshot.effect", "device.right-slingshot.effect", "device.orbit-control-gate.effect",
-		"switch.optimus-ramp-up.sensor", "switch.optimus-ramp-down.sensor",
-	)},
+	"device.orbit-control-gate.effect": ("drawing", None),
 	**{f"switch.{side}-slingshot.sensor.{end}": ("point", f"switch.{side}-slingshot.{end}") for side in ("left", "right") for end in ("upper", "lower")},
 	"device.trough-up-kicker.effect": ("point", "drawn.trough-exit"), "switch.trough-jam.sensor": ("point", "drawn.trough-exit"),
 	**{identifier: ("projection", None) for identifier in (
-		"device.left-flipper.effect", "device.right-flipper.effect", "device.optimus-prime-ramp-motor-relay.effect", "device.optimus-prime-flasher.emitter",
+		"device.left-flipper.effect", "device.right-flipper.effect", "device.optimus-prime-ramp-motor-relay.effect",
 		"switch.left-flipper-end-of-stroke.sensor", "switch.right-flipper-end-of-stroke.sensor",
 		"switch.trough-1-right.sensor", "switch.trough-2.sensor", "switch.trough-3.sensor", "switch.trough-4-left.sensor",
 		"switch.megatron-lock-jam.sensor", "switch.megatron-lock-1.sensor", "switch.megatron-lock-2.sensor", "switch.megatron-lock-3.sensor", "switch.megatron-lock-4.sensor",
@@ -178,38 +200,61 @@ CABINET_ROLES = {
 CHECK_SOURCES = {
 	"photographs": (PHOTO_SOURCE, CAMERA_SOURCE), "socket": (PHOTO_SOURCE, SOCKET_SOURCE), "board": (MANUAL_SOURCE, SCAN_SOURCE, SOCKET_SOURCE),
 	"drawing": (MANUAL_SOURCE, CALLOUT_SOURCE), "point": (MANUAL_SOURCE, SOCKET_SOURCE), "projection": (MANUAL_SOURCE,),
+	"underside": (SALE_PHOTO_SOURCE, SCAN_SOURCE, MANUAL_SOURCE, UNDERSIDE_SOURCE), "open": (MANUAL_SOURCE,),
+}
+# The positions without the evidence that a finished record needs: what is missing, and the part of the camera seed whose reads do not hold.
+_PANEL = "Only one photograph of the retained ones shows the bulbs of the back panel, so nothing measures them. The place comes from the table; the panel's assembly drawing confirms the number of bulbs."
+UNRESOLVED = {
+	**{f"gi.master.emitter.g{number}": (_PANEL, None) for number in range(1, 7)},
+	"device.bumblebee-flasher.emitter": ("The second reader could not make out the reflector with confidence on either photograph, and the two reads lie 15 pixels apart on one.", "right-ramp-spotlight"),
+	"device.decepticon-flasher.emitter": ("The place is the table's light. The second reader found the emblem in front of the lamp on one photograph only, so nothing measures it.", None),
+	"device.optimus-prime-flasher.emitter": ("The place is the table's light. No photograph shows the bulb, and the box of the coil drawing marks no part.", None),
+	"device.right-ramp-flasher.emitter": ("Three photographs show the dome, but with other lenses and the read error it can lie beyond the limit from the table's dome.", "right-ramp-dome"),
+	"switch.left-ramp-exit.sensor": ("The two readers read the wire on photograph C 18 pixels apart, too far to hold the table's place.", "left-ramp-exit-gate"),
+	"switch.right-ramp-exit.sensor": ("The two readers read the wire up to 26 pixels apart, too far to hold the table's place.", "right-ramp-exit-gate"),
+	"switch.optimus-prime-target.sensor": ("The place is the table's target. The photographs show the figure's chest and not the target, and the two readers read the chest 11 pixels apart on one of them.", "optimus-chest"),
+}
+UNRESOLVED_NEEDS = {
+	"gi": "Two or three photographs of one lit machine from clearly different heights that show the row of bulbs and the inserts, or the bare panel photographed with a ruler.",
+	"device": "Sharp photographs of one machine from two sides that show the bulb or its reflector, or an underside that shows its holder and the colours of its wires.",
+	"switch": "Sharp photographs of one machine from two sides that show the switch or its wire.",
 }
 
 PROJECTIONS = {
 	**{address: "The four balls lie along the trough that the factory wiring drawing shows from below; this position is a projection, one ball diameter from the next along its axis, with an uncertainty of about 0.03. The switch drawing prints one callout for switches 18 to 22." for address in (18, 19, 20, 21)},
 	**{address: "The factory wiring drawing shows the ball trap from below but none of its five contacts. The position is a projection: the contacts are spread evenly from the exit of the trap to its closed front end, with an uncertainty of about 0.03; the trap slopes, so the balls lie closer together in this view than their diameter." for address in (38, 39, 40, 41, 42)},
-	**{address: "Both end switches sit on the motor assembly that raises the ramp. The switch drawing prints one box over that assembly for both, and the photograph of the underside shows the motor there with a switch on each side; the box centre places both, with an uncertainty of about 0.07. The drawing of the playfield bottom shows the motor 0.04 from it." for address in (43, 44)},
-	51: "The target is the figure's left leg. The position is the centre of the table's target, a wall across the front of the figure; it is a projection onto the figure, with an uncertainty of about 0.05 across the playfield. Three photographs place the figure's chest 0.02 from it; they do not show the target itself.",
+	**{address: "The ramp motor carries a limit switch on each side. Photographs of the underside place the left one at {left} and the right one at {right}, below the board. Their wires do not tell which is the upper and which the lower limit, so both positions are a projection onto the point between the two switches, with an uncertainty of about 0.06." for address in (43, 44)},
+	22: "No source shows the contact itself. The position is the table's, a projection onto the exit of the trough that the drawing of the playfield bottom shows there; the uncertainty is about 0.04.",
+	10: "The position is the table's gate. On two photographs the wire lies near it, but two readers read it too far apart to hold the place, so the position stays observed.",
+	14: "The position is the table's gate. On three photographs the wire lies near it, but two readers read it too far apart to hold the place, so the position stays observed.",
+	51: "The target is the figure's left leg. The position is the centre of the table's target, a wall across the front of the figure; it is a projection onto the figure, with an uncertainty of about 0.05 across the playfield. Three photographs show the figure's chest near it but not the target, and two readers read the chest too far apart to hold the place, so the position stays observed.",
 	81: "The contact sits on the flipper mechanism; the position is a projection onto the bat's pivot.",
 	83: "The contact sits on the flipper mechanism; the position is a projection onto the bat's pivot.",
 }
 OUTPUT_NOTES = {
-	2: "Measured on the coil drawing: the callout stands on the launcher in the shooter lane, just behind the ball's rest position at switch 23. The drawing of the playfield bottom shows the housing of the launcher 0.04 from it.",
-	13: "Measured on the coil drawing, which draws the coil assembly under the playfield; the photograph of the underside shows it there.",
-	14: "Measured on the coil drawing, which draws the coil assembly under the playfield; the photograph of the underside shows it there.",
+	2: "The coil of the launcher at the lower end of the shooter lane, on the drawing of the playfield bottom. Photographs of the underside show the foot plate beside it within 0.02 of its drawn place. The coil drawing prints the number 0.03 nearer the player, on the same launcher.",
+	1: "The position is the table's. The drawing of the playfield bottom shows the exit of the trough, where the kicker works, 0.02 from it.",
+	13: "The coil under the playfield, on the drawing of the playfield bottom. Photographs of the underside show the bracket over it within 0.01 of the drawn place. The coil drawing prints the number on the same assembly.",
+	14: "The coil under the playfield, on the drawing of the playfield bottom. Photographs of the underside show the bracket over it within 0.01 of the drawn place. The coil drawing prints the number on the same assembly.",
 	15: "The position is a projection onto the bat's pivot, where the coil acts. The coil itself hangs under the playfield beside it, at about 0.17, 0.86.",
 	16: "The position is a projection onto the bat's pivot, where the coil acts. The coil itself hangs under the playfield beside it, at about 0.70, 0.82.",
-	12: "The solenoid stands under the figure's right foot and pushes a metal plate on the foot upwards, which rocks the figure back. The position is the table's figure, a projection: no source gives the place of the foot. Three photographs of the figure's chest lie 0.024 from it.",
-	17: "The lamp behind the Decepticon emblem that is cut out of the left ramp. No photograph shows the bulb: the position is the table's light, a projection with an uncertainty of about 0.04; two photographs place the emblem 0.04 from it, and an opening for the wires lies 0.02 from it.",
+	12: "The coil sits under the board on the side of the figure's right foot, which is the left one as the player sees it, and pushes a metal plate on the foot upwards, which rocks the figure back. The position is the middle of its winding, measured on two photographs of the underside. The two screws of its flange lie within 0.022 of their marks on the drawing of the playfield bottom, whose parts list calls it a 30 degree eject assembly for Optimus.",
+	17: "The lamp behind the Decepticon emblem that is cut out of the left ramp. No photograph shows the bulb: the position is the table's light, a projection with an uncertainty of about 0.04, and stays observed. An opening for the wires lies 0.02 from it.",
 	19: "The table's light, the drilled hole of the bare playfield and a lit opening on the photograph of the underside agree within 0.03.",
-	20: "A chrome cone reflector on a clear post beside the entrance of the right ramp, pointed left at Bumblebee; the bulb is dark on photographs that show the general illumination lit. The position is the centre of the reflector's front rim, placed from two photographs about 0.18 of the playfield width above the surface; the bulb sits deeper in the cone, to the right of it. The table lights the car at 0.781, 0.187 instead, and the drawing's box lies in the right-hand channel at 0.90, 0.28 with no part under it.",
+	20: "A chrome cone reflector on a clear post beside the entrance of the right ramp, pointed left at Bumblebee; the bulb is dark on photographs that show the general illumination lit. The position is the centre of the reflector's front rim, placed from two photographs about 0.18 of the playfield width above the surface; the bulb sits deeper in the cone, to the right of it. The table lights the car at 0.781, 0.187 instead, and the drawing's box lies in the right-hand channel at 0.90, 0.28 with no part under it. A second reader could not make out the reflector with confidence, so the position stays observed.",
 	25: "A flasher under the OPTIMUS PRIME CHALLENGE insert, which it shares with lamp 59. The position is the centre of the insert, 0.002 from its place on the scan of the bare board: a projection, since the photographs of the undersides show two bulb holders there and do not tell which is the flasher.",
-	31: "No photograph shows this bulb. The position is the table's light beside the figure: a projection with an uncertainty of about 0.05. The box of the coil drawing lies 0.02 from it but has no leader to a part.",
+	31: "No photograph shows this bulb. The position is the table's light beside the figure: a projection with an uncertainty of about 0.05, which stays observed. The box of the coil drawing lies 0.02 from it but has no leader to a part. The board has an opening there; on the photographed undersides no flasher holder can be told in it.",
+	23: "The red dome at the rear right. The position is the table's dome; three photographs show the dome 0.026 from it, but do not hold it within the limit with every lens and read, so the position stays observed.",
 	26: "The dome over the left slingshot. The table's script drives the right-hand dome from output 26 and the left-hand one from output 27; the chart, the location drawing and both labels say the reverse, so the position follows the manual.",
 	27: "The dome over the right slingshot. The table's script drives the left-hand dome from output 27; the chart, the location drawing and both labels say the reverse, so the position follows the manual.",
 	28: "A single lamp directly behind the Megatron figure, which lights the back of it. Placed on the factory flyer and on a photograph of another machine, which both show it lit, about 0.17 of the playfield width above the surface; its holder is not visible, and the uncertainty is about 0.03. The coil drawing prints the label 0.04 to the left of it. The table's own light for this output is a pool on the playfield in front of the figure.",
-	30: "The relay's own position is not documented: the drawing's box stands clear of any part at 0.67, 0.23. The position is a projection onto the ramp motor that the relay switches.",
+	30: "The relay's own position is not documented: the drawing's box stands clear of any part at 0.67, 0.23. The position is a projection onto the ramp motor that the relay switches, between its two limit switches.",
 }
 LAMP_NOTES = {
 	53: "The upper right bulb of the sign beside the right orbit, a red #555; placed from three photographs because the table's light is a pool under the sign.",
 	55: "The left bulb of the sign beside the right orbit; placed from three photographs because the table's light is a pool under the sign.",
 	57: "A red #555 bulb at the exit of the ball trap, under the figure's platform. The position is the table's light, a projection with an uncertainty of about 0.03: the photograph of the underside shows a lit holder with a red glow 0.012 from it, beside a second red opening, and does not tell which bulb is this lamp.",
-	58: "The light at the top of the figure. The position is the figure's head, measured on three photographs, which do not show the lamp itself, so this is a projection onto the figure. On the Limited Edition the bulb stands on a plate behind the figure (PDF page 26). The table's light is a glow on the playfield 0.03 from it.",
+	58: "The light at the top of the figure. The position is the figure's head, measured on two photographs, which do not show the lamp itself, so this is a projection onto the figure. On the Limited Edition the bulb stands on a plate behind the figure (PDF page 26). The table's light is a glow on the playfield 0.03 from it.",
 }
 GI_NOTE = (
 	"One relay switches four fused 5.7 V AC circuits, so all of them follow public 0 together. Circuit B (F1) lights ten #44 bulbs at the upper left and middle of the "
@@ -222,7 +267,7 @@ GI_NOTE = (
 	"{seen} of the {total} playfield sockets are lit on the photographed undersides. The others, {unseen}, are hidden there by the flipper mechanisms and "
 	"rest on the drawing of the playfield bottom, the drilled holes and the table's lights; a photograph from above shows the return-lane guides over them lit. The page also says that one bulb of Y and one of V stand above the playfield and are #555; which "
 	"sockets those are is not settled. The Pro's back panel has six bulbs on the panel assembly drawing, the front photograph and the table; the lighting drawing, shared with the Limited Edition, prints ten. "
-	"They stand on the back panel, just behind the rear edge, and are placed at y 0. The coin-door bulbs have no playfield position."
+	"They stand on the back panel, just behind the rear edge, and are placed at y 0. Their places along the panel come from the table alone, because only one photograph shows them, so .g1 to .g6 stay observed. The coin-door bulbs have no playfield position."
 )
 COIN_DOOR_BULBS = 2
 
@@ -233,7 +278,7 @@ def _load(path: Path) -> dict[str, Any]:
 
 def needed_objects() -> list[str]:
 	"""Every table object that a placement, a control or a check names, back-panel bulbs aside."""
-	names = {*SWITCH_OBJECTS.values(), *OUTPUT_OBJECTS.values(), *LAMP_OBJECTS.values()}
+	names = {*SWITCH_OBJECTS.values(), *OUTPUT_OBJECTS.values(), *LAMP_OBJECTS.values(), FIGURE_OBJECT}
 	names.update(control["table_object"] for page in _load(CALLOUT_SEED_PATH)["pages"].values() for control in page["controls"] if "table_object" in control)
 	cameras = _load(CAMERA_SEED_PATH)
 	names.update(name for photo in cameras["photos"].values() for name in photo["controls"].values())
@@ -296,7 +341,7 @@ def _note(device: dict[str, Any], text: str) -> None:
 
 
 class Evidence:
-	"""The four seeds and what they evaluate to."""
+	"""The five seeds and what they evaluate to."""
 
 	def __init__(self) -> None:
 		check_bindings()
@@ -309,6 +354,8 @@ class Evidence:
 		self.cameras = photo_cameras.evaluate(camera_seed, self.objects)
 		self.socket_seed = _load(SOCKET_SEED_PATH)
 		self.sockets = lamp_sockets.evaluate(self.socket_seed, self.objects)
+		self.photograph_stability = self._stability(camera_seed)
+		self.underside = underside.measure(self._page("board"), self._page("bottom"), ROOT)
 		for key, page in self.callouts["pages"].items():
 			for control in page["controls"]:
 				name = control.get("corner") or control["table_object"]
@@ -328,6 +375,33 @@ class Evidence:
 		if [name for row in self.socket_seed["rows"].values() for name in row["points"]] != ROWS:
 			raise ValueError("the rows do not list the contacts of the trough and the ball trap in order")
 
+	def _page(self, key: str) -> Callable[[tuple[float, float]], tuple[float, float]]:
+		"""The fit that turns a pixel of a page of the socket seed into a point of the playfield."""
+		controls = self.socket_seed["pages"][key]["controls"]
+		fit = homography([(tuple(control["pixel"]), self.objects[control["object"]] if "object" in control else lamp_sockets.CORNERS[control["corner"]]) for control in controls])
+		return lambda pixel: project(fit, tuple(pixel))
+
+	def _stability(self, seed: dict[str, Any]) -> dict[str, dict[str, float]]:
+		"""How far each part that stands for a placement can move with other lenses and other reads."""
+		parts = {name: part for name, part in seed["parts"].items() if "agrees_with" not in part and all(read in seed["photos"][key].get("second_reads", {}) for key, read in part["reads"].items())}
+		unread = {part["placement"] for part in seed["parts"].values() if "placement" in part} - {part.get("placement") for part in parts.values()}
+		if unread:
+			raise ValueError(f"placements whose part no second reader has read: {sorted(unread)}")
+		return photo_camera_stability.evaluate({**seed, "parts": parts}, self.objects)
+
+	def under_board(self, identifier: str) -> tuple[float, float]:
+		"""The place of a part that the photographs of the underside hold; the largest offset must stay within their limit."""
+		parts = [self.underside["parts"][name] for name in UNDERSIDE_PARTS[identifier]]
+		if not all(part["holds"] for part in parts):
+			raise ValueError(f"{identifier}: the photographs of the underside do not hold it")
+		if identifier == "device.auto-launch.effect":
+			return self.point("drawn.auto-launch-housing")
+		if identifier == "device.optimus-prime-bash-solenoid.effect":
+			return parts[0]["x"], parts[0]["y"]
+		if len(parts) == 1:
+			return tuple(parts[0]["drawn"])
+		return tuple(round(sum(part[axis] for part in parts) / len(parts), 3) for axis in ("x", "y"))
+
 	def measured(self, identifier: str) -> tuple[float, float]:
 		"""A place measured on a location drawing, inside the hull of that page's controls."""
 		page = self.callouts["pages"][self.callouts["measurements"][identifier]["page"]]
@@ -345,9 +419,7 @@ class Evidence:
 
 	def on_board(self, identifier: str) -> tuple[float, float]:
 		"""Where the board scan shows the feature that ``board_checks`` names for a placement."""
-		controls = self.socket_seed["pages"]["board"]["controls"]
-		fit = homography([(tuple(control["pixel"]), self.objects[control["object"]]) for control in controls])
-		return project(fit, tuple(self.socket_seed["pages"]["board"]["reads"][self.socket_seed["board_checks"][identifier]["read"]]))
+		return self._page("board")(self.socket_seed["pages"]["board"]["reads"][self.socket_seed["board_checks"][identifier]["read"]])
 
 	def point(self, name: str) -> tuple[float, float]:
 		entry = self.sockets["points"][name]
@@ -362,8 +434,8 @@ def _place_switch(device: dict[str, Any], address: int, evidence: Evidence) -> N
 		_note(device, "Two leaf contacts behind the slingshot's rubber share the address. Each stands in a routed opening of the bare playfield; the positions are the ends of the two openings nearest the rubber.")
 	elif address in SOCKET_SWITCHES:
 		_locate(device, "sensor", [("", *evidence.point(device["id"]))], (MANUAL_SOURCE, SOCKET_SOURCE))
-	elif address in CALLOUT_SWITCHES:
-		_locate(device, "sensor", [("", *evidence.measured(f"{device['id']}.sensor"))], (MANUAL_SOURCE, CALLOUT_SOURCE))
+	elif address in UNDERSIDE_SWITCHES:
+		_locate(device, "sensor", [("", *evidence.under_board(f"{device['id']}.sensor"))], (SALE_PHOTO_SOURCE, SCAN_SOURCE, MANUAL_SOURCE, UNDERSIDE_SOURCE))
 	elif address in SWITCH_OBJECTS:
 		refs = (TABLE_SOURCE, PRO_VPX_SOURCE)
 		if address in (2, 4, 10, 14, 34, 35, 46, 49, 51):
@@ -372,7 +444,12 @@ def _place_switch(device: dict[str, Any], address: int, evidence: Evidence) -> N
 	else:
 		raise ValueError(f"switch {address} has no reviewed position")
 	if address in PROJECTIONS:
-		_note(device, PROJECTIONS[address])
+		_note(device, _switch_note(address, evidence))
+
+
+def _switch_note(address: int, evidence: Evidence) -> str:
+	sides = {side: "{x:.3f}, {y:.3f}".format(**evidence.underside["parts"][f"ramp-switch-{side}"]) for side in ("left", "right")}
+	return PROJECTIONS[address].format(**sides)
 
 
 def _initial(device: dict[str, Any], role: str, evidence: Evidence) -> str:
@@ -382,19 +459,18 @@ def _initial(device: dict[str, Any], role: str, evidence: Evidence) -> str:
 
 def _place_output(device: dict[str, Any], address: int, evidence: Evidence) -> None:
 	role = "emitter" if device["kind"] == "flasher" else "effect"
-	if address in CALLOUT_OUTPUTS:
-		_locate(device, role, [("", *evidence.measured(f"{device['id']}.{role}"))], (MANUAL_SOURCE, CALLOUT_SOURCE))
+	if address in UNDERSIDE_OUTPUTS:
+		_locate(device, role, [("", *evidence.under_board(f"{device['id']}.{role}"))], (MANUAL_SOURCE, SALE_PHOTO_SOURCE, SCAN_SOURCE, UNDERSIDE_SOURCE))
 	elif address in CAMERA_OUTPUTS:
 		_locate(device, role, [("", *evidence.part(CAMERA_OUTPUTS[address]))], (PHOTO_SOURCE, REVIEW_SOURCE, CAMERA_SOURCE), _initial(device, role, evidence))
 	elif address == 19:
 		entry = evidence.sockets["sockets"][f"{device['id']}.emitter"]
 		_locate(device, role, [("", entry["x"], entry["y"])], (TABLE_SOURCE, SCAN_SOURCE, PHOTO_SOURCE, SOCKET_SOURCE))
 	elif address == 30:
-		x, y = evidence.measured("switch.optimus-ramp-down.sensor")
-		_locate(device, role, [("", x, y)], (MANUAL_SOURCE, PHOTO_SOURCE, CALLOUT_SOURCE))
+		_locate(device, role, [("", *evidence.under_board("switch.optimus-ramp-down.sensor"))], (MANUAL_SOURCE, SALE_PHOTO_SOURCE, SCAN_SOURCE, UNDERSIDE_SOURCE))
 	else:
 		refs = (TABLE_SOURCE, PRO_VPX_SOURCE)
-		if address in (12, 17, 18, 23, 26, 27, 32):
+		if address in (18, 23, 26, 27, 32):
 			refs = (*refs, PHOTO_SOURCE, CAMERA_SOURCE)
 		_locate(device, role, [("", *evidence.objects[OUTPUT_OBJECTS[address]])], refs, _initial(device, role, evidence))
 	if address in OUTPUT_NOTES:
@@ -468,6 +544,7 @@ def source_records() -> list[dict[str, Any]]:
 	seed = lambda path: {"uri": f"internal:{path.relative_to(ROOT).as_posix()}", "sha256": file_sha256(path)}  # noqa: E731
 	contributors = {"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors"}
 	photos = "; ".join(f"{name} ({text})" for name, text in PHOTOS.items())
+	retained = _load(UNDERSIDE_SEED_PATH)["retained_artifacts"]
 	return [
 		{
 			"id": TABLE_SOURCE, "kind": "vpx_table", "uri": f"external:pinmame-vpx-sources/{TABLE_DIRECTORY}/{TABLE_NAME}", "sha256": TABLE_SHA256, "original_filename": TABLE_NAME,
@@ -494,12 +571,22 @@ def source_records() -> list[dict[str, Any]]:
 		},
 		{
 			"id": CAMERA_SOURCE, "kind": "human_review", **seed(CAMERA_SEED_PATH),
-			"locator": f"Reads of raised parts on three photographs of one Pro, on the factory flyer and on a photograph of another machine, and the cameras fitted to their insert lamps (tools/photo_cameras.py). Reads are retained under review-artifacts/{MACHINE_ID}/photo-reads.",
+			"locator": f"Reads of raised parts on three photographs of one Pro, on the factory flyer and on a photograph of another machine, and the cameras fitted to their insert lamps (tools/photo_cameras.py), with the second reads and how far other lenses and reads move each part (tools/photo_camera_stability.py). Reads are retained under review-artifacts/{MACHINE_ID}/photo-reads and review-artifacts/{SECOND_READS[0]}.",
 			**contributors,
 		},
 		{
 			"id": SOCKET_SOURCE, "kind": "human_review", **seed(SOCKET_SEED_PATH),
 			"locator": "General-illumination sockets placed by the holes of the bare playfield and checked on the lit underside of a Pro, for three bulbs on that of a second Pro in the Pinball News review (review.pinball-news.transformers.2011, page image 099), and on the drawing of the playfield bottom, PDF page 48 (tools/lamp_sockets.py); the inserts and openings of the board that stand for a position; and the places read on the lighting drawing, PDF page 102, for the balls of the trough and the ball trap, and on the scan for the slingshot contacts.",
+			**contributors,
+		},
+		{
+			"id": SALE_PHOTO_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/market/classifieds/ad/207562",
+			"locator": f"Three photographs of the raised playfield's underside in a sale advertisement for a Transformers Pro, 2250 by 3000 pixels: the whole board, its rear half and its front half. Retained under manuals/{retained['directory']}, manifest SHA-256 {retained['manifest_sha256']}.",
+			"license": "NOASSERTION", "attribution": "Pinside contributors", "acquired_at": "2026-12-25T00:00:00Z",
+		},
+		{
+			"id": UNDERSIDE_SOURCE, "kind": "human_review", **seed(UNDERSIDE_SEED_PATH),
+			"locator": f"Reads by two readers of the drilled holes and of nine parts under the board on the three photographs of the underside, and of the same parts on the drawing of the playfield bottom, PDF page 48 (tools/transformers_pro_underside.py). Reads are retained under review-artifacts/{SECOND_READS[0]}, manifest SHA-256 {SECOND_READS[1]}.",
 			**contributors,
 		},
 	]
@@ -523,15 +610,24 @@ def confirm_unsettled(definition: dict[str, Any], evidence: Evidence) -> dict[st
 	records = {placement["id"]: (placement, device.get("physical", {}).get("notes", "")) for device in [*definition["inputs"], *definition["outputs"]] for placement in device["spatial"].get("placements", [])}
 	board = lamp_sockets.check_board(evidence.socket_seed, evidence.objects, placements)
 	photo_cameras.refuse_swaps([(identifier, evidence.on_board(identifier)) for identifier in board], placements)
-	parts = {part["placement"]: name for name, part in _load(CAMERA_SEED_PATH)["parts"].items()}
+	parts = {part["placement"]: name for name, part in reversed(_load(CAMERA_SEED_PATH)["parts"].items())}
 	if set(evidence.callouts["excluded_checks"]) != set(OTHER_CHECKS):
 		raise ValueError(f"placements without another check, or with one too many: {sorted(set(evidence.callouts['excluded_checks']) ^ set(OTHER_CHECKS))}")
 	results = {}
 	for identifier, (kind, name) in OTHER_CHECKS.items():
 		offset, place = None, placements[identifier]
+		extra = {}
 		if kind == "photographs" and identifier in parts:
 			entry = evidence.cameras["parts"][parts[identifier]]
 			offset, limit = distance((entry["x"], entry["y"]), place), evidence.cameras["limit"]
+			extra = {"worst_offset": evidence.photograph_stability[parts[identifier]]["worst"]}
+			if extra["worst_offset"] > limit:
+				raise ValueError(f"{identifier}: other lenses and reads move it {extra['worst_offset']} away")
+		elif kind == "underside":
+			evidence.under_board(identifier)
+			offset, limit = max(evidence.underside["parts"][name]["worst_offset"]["lenses_and_read_error"] for name in UNDERSIDE_PARTS[identifier]), evidence.underside["limit"]
+		elif kind == "open" and identifier in UNRESOLVED:
+			offset, limit = 0.0, 0.0
 		elif kind == "socket" and "underside_offset" in evidence.sockets["sockets"].get(identifier, {}):
 			offset, limit = evidence.sockets["sockets"][identifier]["underside_offset"], evidence.sockets["limit"]
 		elif kind == "board" and identifier in board:
@@ -546,16 +642,31 @@ def confirm_unsettled(definition: dict[str, Any], evidence: Evidence) -> dict[st
 			raise ValueError(f"{identifier}: its check on the {kind} fails")
 		refs = records[identifier][0]["provenance"]["source_refs"]
 		refs += [source for source in CHECK_SOURCES[kind] if source not in refs]
-		results[identifier] = {"check": kind} if kind == "projection" else {"check": kind, "offset": round(offset, 3)}
+		results[identifier] = {"check": kind} if kind in ("projection", "open") else {"check": kind, "offset": round(offset, 3), **extra}
 	return results
 
 
 # --- Build ---------------------------------------------------------------------------------------------
+def _open_places(definition: dict[str, Any], evidence: Evidence) -> None:
+	"""Take the status of a finished position from every place in ``UNRESOLVED``, which must be those that the evidence leaves open."""
+	loose = {part for part, moves in evidence.photograph_stability.items() if moves["worst"] > evidence.cameras["limit"] and "placement" in _load(CAMERA_SEED_PATH)["parts"][part]}
+	if loose != {part for _, part in UNRESOLVED.values() if part}:
+		raise ValueError(f"the photographs leave other parts open than those reviewed: {sorted(loose)}")
+	named = {identifier for identifier in UNRESOLVED if not identifier.startswith("gi.")}
+	if named != {identifier for identifier, (kind, _) in OTHER_CHECKS.items() if kind == "open"}:
+		raise ValueError("the open positions are not those that OTHER_CHECKS names")
+	for device in [*definition["inputs"], *definition["outputs"]]:
+		for placement in device["spatial"].get("placements", []):
+			if placement["id"] in UNRESOLVED:
+				placement["provenance"]["status"] = device["spatial"]["status"] = "observed"
+
+
 def build_definition() -> dict[str, Any]:
 	evidence = Evidence()
 	definition = build(False)
 	definition["schema_version"] = 2
-	definition["coverage"]["dimensions"]["spatial_placement"] = "validated"
+	definition["coverage"] |= {"status": "partial", "missing": ["spatial_placement"]}
+	definition["coverage"]["dimensions"]["spatial_placement"] = "observed"
 	definition["sources"] += source_records()
 	place(definition, evidence)
 	decisions = drawing_callouts.apply_to_definition(definition, evidence.callouts, CALLOUT_SOURCE)
@@ -575,7 +686,8 @@ def build_definition() -> dict[str, Any]:
 		raise RuntimeError(f"placements without a check or a reason: {sorted(unreviewed)}")
 	unknown = set(evidence.callouts["excluded_checks"]) - set(placements)
 	disagreeing = sorted(identifier for identifier, decision in decisions["placements"].items() if not decision["agrees"])
-	unvalidated = [device["id"] for device in [*definition["inputs"], *definition["outputs"], *definition["displays"]] if device["spatial"]["status"] not in ("validated", "not_applicable")]
+	_open_places(definition, evidence)
+	unvalidated = sorted({device["id"] for device in [*definition["inputs"], *definition["outputs"], *definition["displays"]] if device["spatial"]["status"] not in ("validated", "not_applicable")} ^ {re.split(r"\.(?:emitter|sensor)", identifier)[0] for identifier in UNRESOLVED})
 	if unknown or disagreeing or unvalidated:
 		raise RuntimeError(f"unconfirmed placements: {sorted(unknown)} {disagreeing} {unvalidated}")
 	check_seeds()
@@ -590,11 +702,14 @@ Three lamps stand behind or inside the Megatron figure and are easily confused: 
 
 ## Spatial coordinate model
 
-Positions are normalized: x 0 is left and 1 right, y 0 the rear and 1 the apron. Most come from the VPW table, whose playfield measures 952 by 2164 units, and are confirmed by the callouts of the three factory location drawings. Three kinds of part needed other evidence:
+Positions are normalized: x 0 is left and 1 right, y 0 the rear and 1 the apron. Most come from the VPW table, whose playfield measures 952 by 2164 units, and are confirmed by the callouts of the three factory location drawings. Four kinds of part needed other evidence:
 
-- Parts above the playfield whose drawing label is a box set aside in free space: photographs of one Pro from three directions, the factory flyer and a photograph of another machine place them. That covers the ramp gates, the Energon targets, Optimus Prime, the domes, the sign lamps 53 and 55, the light at the top of Megatron (58), and flashers 20 and 28. For lamp 58 the position is the figure's head; the photographs do not show the lamp itself.
+- Parts above the playfield whose drawing label is a box set aside in free space: photographs of one Pro from three directions, the factory flyer and a photograph of another machine place them. That covers the entries of the ramps, the spinner, the Energon targets, the left ramp's and the slingshots' domes, the Allspark cube, the sign lamps 53 and 55, the light at the top of Megatron (58) and flasher 28. For lamp 58 the position is the figure's head; the photographs do not show the lamp itself.
 - General-illumination sockets: the drilled holes of a bare playfield place them. The photographed undersides of two Pros show 25 of the 29 lit; the other four, at the return lanes, rest on the factory drawing of the playfield bottom, the holes and the table.
-- Parts no source draws individually: the trough and ball-trap contacts are spread along the drawn assemblies, the end switches of the ramp stand at its motor, and the end-of-stroke contacts at the flipper pivots. Where the ramp's relay is mounted is not documented; its position is a projection onto the motor it switches, not a mounting place.
+- Coils and motors under the playfield: the drawing of the playfield bottom shows both slingshot coils, the launcher and the coil under Optimus Prime, and three photographs of the underside of one machine agree with it within 0.03. That last coil sits at about 0.45, 0.14, on the side of the foot at the left as the player sees it, and not at the middle of the figure.
+- Parts no source draws individually: the trough and ball-trap contacts are spread along the drawn assemblies, the end switches of the ramp stand between the two switches that the photographs of the underside show on its motor, because nothing tells which is which, and the end-of-stroke contacts at the flipper pivots. Where the ramp's relay is mounted is not documented; its position is a projection onto the motor it switches, not a mounting place.
+
+Thirteen positions are open and keep the record partial: the six bulbs of the back panel, which only one photograph shows; flashers 17, 20, 23 and 31; the exits of both ramps (switches 10 and 14); and the target in Optimus Prime's leg (switch 51). They keep the best place at hand, most of them the table's.
 
 `reports/spatial/stern/transformers-pro-2011.md` lists every offset and every reason.
 
@@ -610,13 +725,14 @@ def _replace_once(text: str, old: str, new: str) -> str:
 
 
 def knowledge() -> str:
-	text = _replace_once(PRO_KNOWLEDGE, "mechanism behavior, and edition differences validated**", "mechanism behavior, edition differences, and spatial placements validated**")
+	text = _replace_once(PRO_KNOWLEDGE, "**author-ready - physical inventory, PinMAME bindings, mechanism behavior, and edition differences validated**", "**partial - physical inventory, PinMAME bindings, mechanism behavior, and edition differences validated; thirteen of the playfield positions are open**")
 	text = _replace_once(text, "## Author construction checklist", SPATIAL_KNOWLEDGE + "## Author construction checklist")
 	return _replace_once(
 		text, "- `review.pinball-news.transformers.2011`",
 		f"- `{TABLE_SOURCE}`: the VPW Pro table 2.3.1, SHA-256 `{TABLE_SHA256}`, retained outside the repository.\n"
 		f"- `{PHOTO_SOURCE}` and `{SCAN_SOURCE}`: photographs of a Pro and a scan of the bare playfield, retained outside the repository with their addresses and hashes.\n"
-		f"- `{CALLOUT_SOURCE}`, `{CAMERA_SOURCE}` and `{SOCKET_SOURCE}`: the reads and checks behind the positions, under `tools/seeds/stern/`.\n"
+		f"- `{SALE_PHOTO_SOURCE}`: three photographs of the underside of another Pro, retained outside the repository.\n"
+		f"- `{CALLOUT_SOURCE}`, `{CAMERA_SOURCE}`, `{SOCKET_SOURCE}` and `{UNDERSIDE_SOURCE}`: the reads and checks behind the positions, under `tools/seeds/stern/`.\n"
 		"- `review.pinball-news.transformers.2011`",
 	)
 
@@ -625,32 +741,32 @@ def knowledge() -> str:
 def build_report(definition: dict[str, Any]) -> dict[str, Any]:
 	evidence = Evidence()
 	devices = [*definition["inputs"], *definition["outputs"], *definition["displays"]]
-	placed = [device for device in devices if device["spatial"]["status"] == "validated"]
+	placed = [device for device in devices if device["spatial"]["status"] != "not_applicable"]
 	seed = evidence.callouts
 	decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed["limit"])
 	return {
-		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
+		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
 		"coordinate_convention": {"space": "playfield", "source_bounds": {"left": 0.0, "top": 0.0, "right": BOUNDS[0], "bottom": BOUNDS[1]}, "x": "x/952; 0=left, 1=right", "y": "y/2164; 0=rear, 1=apron/player"},
 		"source_hashes": {
 			"table_sha256": TABLE_SHA256, "embedded_script_sha256": EMBEDDED_SCRIPT_SHA256, "extraction_manifest_sha256": EXTRACTION_MANIFEST_SHA256,
-			**{f"{path.stem.removeprefix(SLUG + '-')}_seed_sha256": file_sha256(path) for path in (SPATIAL_SEED_PATH, CALLOUT_SEED_PATH, CAMERA_SEED_PATH, SOCKET_SEED_PATH)},
+			**{f"{path.stem.removeprefix(SLUG + '-')}_seed_sha256": file_sha256(path) for path in (SPATIAL_SEED_PATH, CALLOUT_SEED_PATH, CAMERA_SEED_PATH, SOCKET_SEED_PATH, UNDERSIDE_SEED_PATH)},
 		},
-		"retained_manifests": {f"review-artifacts/{MACHINE_ID}/{name}": digest for name, digest in RETAINED_MANIFESTS.items()},
+		"retained_manifests": {**{f"review-artifacts/{MACHINE_ID}/{name}": digest for name, digest in RETAINED_MANIFESTS.items()}, f"review-artifacts/{SECOND_READS[0]}": SECOND_READS[1]},
 		"placed_device_count": len(placed), "placement_count": sum(len(device["spatial"]["placements"]) for device in placed), "not_applicable_device_count": len(devices) - len(placed),
 		"drawing_callout_check": drawing_callouts.summary(seed, decisions, CALLOUT_SEED_PATH.relative_to(ROOT).as_posix(), file_sha256(CALLOUT_SEED_PATH)),
 		"other_checks": {identifier: {"reason": seed["excluded_checks"][identifier], **result} for identifier, result in confirm_unsettled(definition, evidence).items()},
 		"board_offsets": lamp_sockets.check_board(evidence.socket_seed, evidence.objects, drawing_callouts.placements_of(definition)),
-		"photo_cameras": evidence.cameras,
+		"photo_cameras": evidence.cameras, "photograph_stability": evidence.photograph_stability, "underside": underside.report(evidence.underside, ROOT),
 		"photo_placement_offsets": photo_cameras.check_placements(_load(CAMERA_SEED_PATH), evidence.cameras, drawing_callouts.placements_of(definition)),
 		"drawn_twice": {identifier: {"part": name, "offset": round(distance(evidence.drawn(identifier), evidence.point(name)), 3)} for identifier, name in DRAWN_TWICE.items()},
 		"binding_overrides": {f"{kind} {address}": text for (kind, address), (_, text) in BINDING_OVERRIDES.items()},
 		"lamp_sockets": evidence.sockets,
 		"projections": {
-			**{f"{kind} {address}": text for kind, notes in (("switch", PROJECTIONS), ("output", OUTPUT_NOTES), ("lamp", LAMP_NOTES)) for address, text in sorted(notes.items())},
+			**{f"{kind} {address}": text for kind, notes in (("switch", PROJECTIONS), ("output", OUTPUT_NOTES), ("lamp", LAMP_NOTES)) for address, text in sorted({key: _switch_note(key, evidence) if notes is PROJECTIONS else value for key, value in notes.items()}.items())},
 			"public GI 0, back panel": "The six bulbs stand on the panel, just behind the rear edge; x comes from the table and y is set to 0.",
 		},
-		"unresolved_geometry": [],
-		"promotion_decision": "author_ready: every used or optional playfield device has a position confirmed on a factory drawing or on photographs of the Pro, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.",
+		"unresolved_geometry": [{"placement": identifier, "reason": reason, "needed": UNRESOLVED_NEEDS[identifier.split(".")[0]]} for identifier, (reason, _) in UNRESOLVED.items()],
+		"promotion_decision": f"partial: {len(UNRESOLVED)} positions stay observed (see unresolved_geometry). Every other used or optional playfield device has a position confirmed on a factory drawing or on photographs of the Pro, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.",
 	}
 
 
@@ -666,12 +782,21 @@ def render_report(report: dict[str, Any]) -> str:
 		*[f"| `{identifier}` | {entry['reason']} | {entry['check']} | {entry.get('offset', '')} |" for identifier, entry in report["other_checks"].items()], "",
 		"## Inserts and openings of the bare board", "",
 		f"The scan of the bare board shows {len(report['board_offsets'])} inserts, slots and openings that stand for a published position; the largest offset is {max(report['board_offsets'].values())}, with a limit of {report['lamp_sockets']['limit']}. Two positions that fit better the other way round are refused.", "",
+		"## Open positions", "", *[f"- `{entry['placement']}`: {entry['reason']} Needed: {entry['needed']}" for entry in report["unresolved_geometry"]], "",
 		"## Parts above the playfield", "",
 		"Five photographs are fitted to the table's insert lamps: A, B and C show one Pro, P is the factory flyer, and R shows another machine. Parts with a table object check the fit, and parts seen on both sets of photographs check one set against the other, with a limit of {limit}; the others are measured. The last column compares each part with the published position it stands for. Two placements that fit better the other way round are refused.".format(limit=cameras["limit"]), "",
 		"| Photograph | Controls | Largest control error in pixels |", "| --- | --- | --- |",
 		*[f"| {key} | {photo['controls']} | {photo['largest_pixels']} |" for key, photo in cameras["photos"].items()], "",
 		"| Part | x, y | Height above the playfield | Photographs | Compared with | Offset | From the published position |", "| --- | --- | --- | --- | --- | --- | --- |",
-		*[f"| {name} | {part['x']}, {part['y']} | {part['height']} | {part['photos']} | {part.get('object') or part.get('agrees_with') or 'measured'} | {part.get('offset', '')} | {report['photo_placement_offsets'][name]} |" for name, part in cameras["parts"].items()], "",
+		*[f"| {name} | {part['x']}, {part['y']} | {part['height']} | {part['photos']} | {part.get('object') or part.get('agrees_with') or 'measured'} | {part.get('offset', '')} | {report['photo_placement_offsets'][name]} |" for name, part in cameras["parts"].items() if name in report["photo_placement_offsets"]], "",
+		"Two readers read every part that stands for a position. The next table moves each part with every focal length within five per cent of the best, with and without lens distortion: `worst` with all its reads moved by the largest distance between the two readers at once, `mixed` with every mixture of their reads. A part counts only if `worst` stays within the limit.", "",
+		"| Part | Read error in pixels | Worst | Mixed | Lowest and highest |", "| --- | --- | --- | --- | --- |",
+		*[f"| {name} | {moves['read_error_pixels']} | {moves['worst']} | {moves['mixed']} | {moves['lowest']} to {moves['highest']} |" for name, moves in report["photograph_stability"].items()], "",
+		"## Parts under the playfield", "",
+		"Three photographs of the underside of one machine are fitted to {holes} holes of the bare board. They look almost square on to the board, which leaves the focal length open, so every part is located with {lenses} lenses, the same for all three photographs: {focal} of the picture's long side, each with and without distortion. The last three columns give the largest distance from the drawing of the playfield bottom (PDF page 48), or from the part's own middle place where it is not drawn: over the lenses, with every read moved by the readers' largest disagreement, and over every mixture of their reads. The limit is {limit}.".format(
+			holes=len(_load(UNDERSIDE_SEED_PATH)["holes"]), lenses=2 * len(report["underside"]["focal_lengths"]), focal=", ".join(map(str, report["underside"]["focal_lengths"])), limit=report["underside"]["limit"]), "",
+		"| Part | x, y | x over the lenses | y over the lenses | Drawn | Lenses | With read error | Mixed reads |", "| --- | --- | --- | --- | --- | --- | --- | --- |",
+		*[f"| {part['what']} | {part['x']}, {part['y']} | {part['x_range'][0]} to {part['x_range'][1]} | {part['y_range'][0]} to {part['y_range'][1]} | {', '.join(map(str, part['drawn'])) if 'drawn' in part else 'not by itself'} | {part['worst_offset']['lenses']} | {part['worst_offset']['lenses_and_read_error']} | {part['worst_offset']['lenses_and_mixed_reads']} |" for part in report["underside"]["parts"].values()], "",
 		"The lamp behind Megatron is hidden or unlit on A, B and C; P and R show it lit. {notes}".format(notes=_load(CAMERA_SEED_PATH)["read_by"]["notes"]) + " With the first of the two photographs that were left out, the lamp would lie 0.014 further to the front.", "",
 		"## Assemblies drawn on two factory drawings", "",
 		"A second drawing, of the playfield bottom, shows some of the assemblies that were measured on another drawing. It belongs to the Limited Edition, whose board and lower playfield agree with the Pro's. The trough and the ball trap were measured on the lighting diagram, which repeats the same artwork, so for these two the comparison is a second reading and not a second source.", "",
@@ -710,8 +835,8 @@ def generate() -> None:
 
 
 def check() -> None:
-	if STALE_PARTIAL_PATH.exists():
-		raise RuntimeError(f"stale partial definition: {STALE_PARTIAL_PATH}")
+	if STALE_AUTHOR_READY_PATH.exists():
+		raise RuntimeError(f"stale finished definition: {STALE_AUTHOR_READY_PATH}")
 	for path, content in artifacts():
 		if not path.is_file() or path.read_bytes() != content:
 			raise RuntimeError(f"Transformers Pro artifact drift: {path}")
@@ -725,8 +850,9 @@ def verify_retained(review_artifacts: Path) -> int:
 		if file_sha256(review_artifacts / image["path"]) != image["sha256"]:
 			raise ValueError(f"retained image changed: {image['path']}")
 		checked += 1
-	for name, digest in RETAINED_MANIFESTS.items():
-		directory = review_artifacts / MACHINE_ID / name
+	underside.verify_external(ROOT)
+	for name, digest in [*((f"{MACHINE_ID}/{name}", digest) for name, digest in RETAINED_MANIFESTS.items()), SECOND_READS]:
+		directory = review_artifacts / name
 		if file_sha256(directory / "manifest.json") != digest:
 			raise ValueError(f"retained manifest changed: {directory}")
 		for entry in load_json(directory / "manifest.json")["files"]:

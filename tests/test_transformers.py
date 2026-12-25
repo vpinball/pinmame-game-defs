@@ -22,11 +22,12 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import curate_transformers_le_spatial as le_spatial  # noqa: E402
 import curate_transformers_pro_spatial as pro_spatial  # noqa: E402
+import transformers_pro_underside as pro_underside  # noqa: E402
 import drawing_callouts  # noqa: E402
 import lamp_sockets  # noqa: E402
 import photo_cameras  # noqa: E402
 
-PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "transformers-pro-2011.json"
+PRO_PATH = ROOT / "machines" / "partial" / "stern" / "transformers-pro-2011.json"
 LE_PATH = ROOT / "machines" / "partial" / "stern" / "transformers-limited-edition-2011.json"
 PRO_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "transformers-pro-boot-start.json"
 LE_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "transformers-limited-edition-boot-start.json"
@@ -258,15 +259,15 @@ class TransformersProSpatialTests(unittest.TestCase):
 	def seed(self, name: str) -> dict[str, object]:
 		return load_json(ROOT / f"tools/seeds/stern/transformers-pro-2011-{name}.json")
 
-	def test_pro_is_author_ready_and_reproduces(self) -> None:
-		self.assertEqual("author_ready", self.pro["coverage"]["status"])
-		self.assertEqual([], self.pro["coverage"]["missing"])
+	def test_pro_is_partial_and_reproduces(self) -> None:
+		self.assertEqual("partial", self.pro["coverage"]["status"])
+		self.assertEqual(["spatial_placement"], self.pro["coverage"]["missing"])
 		self.assertEqual([], validate_machine(self.pro, ROOT))
 		self.assertNotIn("stern.transformers-pro.2011", SPATIAL_RETROFIT_PENDING_MACHINE_IDS)
-		self.assertFalse(pro_spatial.STALE_PARTIAL_PATH.exists())
+		self.assertFalse(pro_spatial.STALE_AUTHOR_READY_PATH.exists())
 		pro_spatial.check()
 
-	def test_every_device_has_a_validated_position_or_a_reason(self) -> None:
+	def test_every_device_has_a_position_or_a_reason(self) -> None:
 		for device in self.pro["inputs"] + self.pro["outputs"] + self.pro["displays"]:
 			spatial = device["spatial"]
 			with self.subTest(device=device["id"]):
@@ -274,9 +275,12 @@ class TransformersProSpatialTests(unittest.TestCase):
 					if device.get("availability") == "used":
 						self.assertIn(spatial["reason"], {"cabinet_or_service", "dip_switch", "virtual"})
 				else:
-					self.assertEqual("validated", spatial["status"])
+					states = {placement["id"]: placement["provenance"]["status"] for placement in spatial["placements"]}
+					self.assertEqual({key: "observed" if key in pro_spatial.UNRESOLVED else "validated" for key in states}, states)
+					self.assertEqual("observed" if "observed" in states.values() else "validated", spatial["status"])
 					self.assertIn(device["availability"], {"used", "optional"})
-					self.assertTrue(all(placement["provenance"]["status"] == "validated" for placement in spatial["placements"]))
+		self.assertEqual(13, len(pro_spatial.UNRESOLVED))
+		self.assertLess(set(pro_spatial.UNRESOLVED), set(self.places))
 		cabinet = {device["id"] for device in self.pro["outputs"] if device["spatial"].get("reason") == "cabinet_or_service"}
 		self.assertEqual({"device.shaker-motor", "device.coin-meter", *(device["id"] for device in self.pro["outputs"] if device["binding"] in ({"group": "pinmame.output.lamp", "device": 1}, {"group": "pinmame.output.lamp", "device": 2}))}, cabinet)
 
@@ -284,11 +288,13 @@ class TransformersProSpatialTests(unittest.TestCase):
 		at = lambda identifier: (self.places[identifier]["x"], self.places[identifier]["y"])  # noqa: E731
 		self.assertEqual((0.766, 0.294), at("device.bumblebee-flasher.emitter"))
 		self.assertEqual((0.339, 0.268), at("device.megatron-flasher.emitter"))
-		self.assertEqual((0.38, 0.324), at("lamp.megatron-top-58.emitter"))
+		self.assertEqual((0.378, 0.326), at("lamp.megatron-top-58.emitter"))
 		self.assertEqual((0.847, 0.457), at(next(identifier for identifier in self.places if identifier.startswith("lamp.") and identifier.endswith("-53.emitter"))))
 		self.assertLess(at("device.left-slingshot-flasher.emitter")[0], 0.5)
 		self.assertGreater(at("device.right-slingshot-flasher.emitter")[0], 0.5)
 		self.assertLess(at("lamp.megatron-bottom-57.emitter")[0], at("lamp.megatron-top-58.emitter")[0])
+		self.assertEqual((0.454, 0.14), at("device.optimus-prime-bash-solenoid.effect"))
+		self.assertEqual(at("switch.optimus-ramp-up.sensor"), at("switch.optimus-ramp-down.sensor"))
 		trough = [at(f"switch.trough-{name}.sensor")[0] for name in ("4-left", "3", "2", "1-right", "jam")]
 		self.assertTrue(all(a < b for a, b in zip(trough, trough[1:])), trough)
 		lock = [at(f"switch.megatron-lock-{name}.sensor")[1] for name in ("jam", "1", "2", "3", "4")]
@@ -313,7 +319,7 @@ class TransformersProSpatialTests(unittest.TestCase):
 
 	def test_a_moved_or_swapped_part_is_refused(self) -> None:
 		objects = pro_spatial.table_objects()
-		for name, error, message in (("f17", ValueError, "left-ramp-emblem"), ("li60", (ValueError, RuntimeError), "top-pop-bumper")):
+		for name, error, message in (("sw4", ValueError, "left-ramp-entry-wire"), ("li60", (ValueError, RuntimeError), "top-pop-bumper")):
 			with self.subTest(name), mock.patch.object(pro_spatial, "table_objects", return_value={**objects, name: (0.5, 0.6)}):
 				with self.assertRaisesRegex(error, message):
 					pro_spatial.build_definition()
@@ -369,9 +375,29 @@ class TransformersProSpatialTests(unittest.TestCase):
 					pro_spatial.build_definition()
 
 	def test_a_projection_without_a_note_is_refused(self) -> None:
-		with mock.patch.dict(pro_spatial.OUTPUT_NOTES, {31: "Beside the figure."}):
-			with self.assertRaisesRegex(ValueError, "optimus-prime-flasher.*projection"):
+		with mock.patch.dict(pro_spatial.OUTPUT_NOTES, {15: "Beside the bat."}):
+			with self.assertRaisesRegex(ValueError, "left-flipper.*projection"):
 				pro_spatial.build_definition()
+
+	def test_an_open_position_must_be_one_that_the_evidence_leaves_open(self) -> None:
+		reason = pro_spatial.UNRESOLVED["switch.right-ramp-exit.sensor"]
+		cases = (
+			("lamp.special-53.emitter", ("No reason.", "sign-special"), "other parts open"),
+			("switch.right-ramp-exit.sensor", (reason[0], None), "other parts open"),
+			("lamp.special-53.emitter", ("No reason.", None), "OTHER_CHECKS"),
+		)
+		for identifier, entry, message in cases:
+			with self.subTest(message=message, identifier=identifier), mock.patch.dict(pro_spatial.UNRESOLVED, {identifier: entry}):
+				with self.assertRaisesRegex(ValueError, message):
+					pro_spatial.build_definition()
+
+	def test_a_part_that_moves_with_the_second_reads_is_refused(self) -> None:
+		seed = self.seed("cameras")
+		seed["photos"]["A"]["second_reads"]["left-ramp-entry-wire"][1] += 30
+		self.refuse(pro_spatial.CAMERA_SEED_PATH, seed, "left-ramp-entrance.*other lenses and reads")
+		seed = self.seed("cameras")
+		del seed["photos"]["C"]["second_reads"]["left-ramp-entry-wire"]
+		self.refuse(pro_spatial.CAMERA_SEED_PATH, seed, "no second reader.*left-ramp-entrance")
 
 	def refuse(self, path: Path, seed: dict, message: str) -> None:
 		load = pro_spatial._load
@@ -486,7 +512,7 @@ class TransformersProSpatialTests(unittest.TestCase):
 		with mock.patch.dict(page, {"controls": inner}):
 			with mock.patch.object(drawing_callouts, "measured", return_value=(0.957, 0.882)):
 				with self.assertRaisesRegex(ValueError, "outside the controls"):
-					self.evidence.measured("device.auto-launch.effect")
+					self.evidence.measured("device.orbit-control-gate.effect")
 
 	def test_retained_evidence(self) -> None:
 		self.assertGreater(pro_spatial.verify_retained(external_root("PINMAME_REVIEW_ARTIFACTS_ROOT")), 300)
@@ -495,6 +521,84 @@ class TransformersProSpatialTests(unittest.TestCase):
 		import transformers_pro_2011_spatial_seed as geometry
 		directory = external_root("PINMAME_VPX_SOURCES_ROOT") / pro_spatial.TABLE_DIRECTORY
 		self.assertEqual(self.seed("spatial"), geometry.build(directory / "extracted", directory / pro_spatial.TABLE_NAME))
+
+
+class TransformersProUndersideTests(unittest.TestCase):
+	"""Coils and switches under the board, on photographs of the underside of one machine."""
+
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.evidence = pro_spatial.Evidence()
+
+	def measure(self, change=lambda seed: None) -> dict:
+		seed = load_json(ROOT / pro_underside.SEED)
+		change(seed)
+		with mock.patch.object(pro_underside, "load_json", return_value=seed):
+			return pro_underside.measure(self.evidence._page("board"), self.evidence._page("bottom"))
+
+	def test_every_part_holds_within_the_limit(self) -> None:
+		parts = self.measure()["parts"]
+		self.assertEqual(self.evidence.underside["parts"], parts)
+		self.assertEqual({name for names in pro_spatial.UNDERSIDE_PARTS.values() for name in names}, set(parts))
+		for name, part in parts.items():
+			with self.subTest(name):
+				self.assertTrue(part["holds"])
+				self.assertLessEqual(part["worst_offset"]["lenses"], part["worst_offset"]["lenses_and_read_error"])
+
+	def test_a_known_point_below_the_board_is_recovered(self) -> None:
+		seed = load_json(ROOT / pro_underside.SEED)
+		views = pro_underside._cameras(seed, self.evidence._page("board"))
+		lens = (0.75, False)
+		point = [400.0, 700.0, 90.0]
+		reads = {key: [list(photo_cameras.image_of(*views[key]["cameras"][lens], point))] * 2 for key in ("U1", "U2")}
+		only = {key: {"cameras": {lens: views[key]["cameras"][lens]}} for key in reads}
+		part = pro_underside._part(reads, only, None, (952, 2164))
+		self.assertEqual((round(400 / 952, 3), round(700 / 2164, 3)), (part["x"], part["y"]))
+		self.assertEqual([90, 90], part["depth_below_board"])
+
+	def test_a_part_away_from_the_drawing_does_not_hold(self) -> None:
+		def move(seed: dict) -> None:
+			for reads in seed["parts"]["left-slingshot-coil"]["reads"].values():
+				for read in reads:
+					read[1] += 150
+		self.assertFalse(self.measure(move)["parts"]["left-slingshot-coil"]["holds"])
+		with mock.patch.dict(self.evidence.underside["parts"]["left-slingshot-coil"], {"holds": False}):
+			with self.assertRaisesRegex(ValueError, "left-slingshot.*do not hold"):
+				self.evidence.under_board("device.left-slingshot.effect")
+
+	def test_readers_who_disagree_do_not_hold_a_part(self) -> None:
+		def move(seed: dict) -> None:
+			seed["parts"]["ramp-switch-left"]["reads"]["U2"][1][0] += 40
+		self.assertFalse(self.measure(move)["parts"]["ramp-switch-left"]["holds"])
+
+	def test_weak_photographs_are_refused(self) -> None:
+		def lose_view(seed: dict) -> None:
+			del seed["parts"]["bash-coil-winding"]["reads"]["U2"]
+
+		def lose_holes(seed: dict) -> None:
+			controls = seed["photos"]["U3"]["controls"]
+			for name in list(controls)[11:]:
+				del controls[name]
+
+		def misread(seed: dict) -> None:
+			for read in seed["photos"]["U1"]["controls"]["h94"]:
+				read[0] += 60
+		for change, message in ((lose_view, "two photographs"), (lose_holes, "at least 12 controls"), (misread, "pixels from its image")):
+			with self.subTest(message), self.assertRaisesRegex(ValueError, message):
+				self.measure(change)
+
+	def test_retained_photographs(self) -> None:
+		external_root("PINMAME_MANUALS_ROOT")
+		self.assertTrue(pro_underside.verify_external())
+
+	def test_the_seed_holds_the_retained_reads(self) -> None:
+		root = external_root("PINMAME_REVIEW_ARTIFACTS_ROOT") / pro_spatial.SECOND_READS[0]
+		seed, readers = load_json(ROOT / pro_underside.SEED), [load_json(root / f"reader-{number}-underside.json") for number in (1, 2)]
+		for key, photo in seed["photos"].items():
+			self.assertEqual({name: [reader[key][name] for reader in readers] for name in photo["controls"]}, photo["controls"])
+			for part in seed["parts"].values():
+				if key in part["reads"]:
+					self.assertIn(part["reads"][key], [[reader[key][name] for reader in readers] for name in readers[0][key]])
 
 
 class TransformersLimitedEditionSpatialTests(unittest.TestCase):

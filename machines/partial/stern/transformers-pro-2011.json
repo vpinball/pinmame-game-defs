@@ -12,11 +12,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -661,6 +663,7 @@
       "label": "Left ramp exit",
       "normally_closed": false,
       "physical": {
+        "notes": "The position is the table's gate. On two photographs the wire lies near it, but two readers read it too far apart to hold the place, so the position stays observed.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -680,9 +683,10 @@
                 "vpx-table.transformers-pro-vpw-2.3.1",
                 "vpx.transformers-pro-vpw-2.3.1",
                 "photo.transformers-pro.pinside-1184",
-                "evidence.transformers-pro-photo-cameras"
+                "evidence.transformers-pro-photo-cameras",
+                "manual.transformers-pro-le.2011"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -690,7 +694,7 @@
             "y": 0.292221
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -901,6 +905,7 @@
       "label": "Right ramp exit",
       "normally_closed": false,
       "physical": {
+        "notes": "The position is the table's gate. On three photographs the wire lies near it, but two readers read it too far apart to hold the place, so the position stays observed.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -920,9 +925,10 @@
                 "vpx-table.transformers-pro-vpw-2.3.1",
                 "vpx.transformers-pro-vpw-2.3.1",
                 "photo.transformers-pro.pinside-1184",
-                "evidence.transformers-pro-photo-cameras"
+                "evidence.transformers-pro-photo-cameras",
+                "manual.transformers-pro-le.2011"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -930,7 +936,7 @@
             "y": 0.072102
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -1361,6 +1367,7 @@
       "label": "Trough jam",
       "normally_closed": false,
       "physical": {
+        "notes": "No source shows the contact itself. The position is the table's, a projection onto the exit of the trough that the drawing of the playfield bottom shows there; the uncertainty is about 0.04.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -2646,7 +2653,7 @@
       "label": "Optimus ramp up",
       "normally_closed": false,
       "physical": {
-        "notes": "Both end switches sit on the motor assembly that raises the ramp. The switch drawing prints one box over that assembly for both, and the photograph of the underside shows the motor there with a switch on each side; the box centre places both, with an uncertainty of about 0.07. The drawing of the playfield bottom shows the motor 0.04 from it.",
+        "notes": "The ramp motor carries a limit switch on each side. Photographs of the underside place the left one at 0.486, 0.192 and the right one at 0.602, 0.195, below the board. Their wires do not tell which is the upper and which the lower limit, so both positions are a projection onto the point between the two switches, with an uncertainty of about 0.06.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -2666,15 +2673,17 @@
             "id": "switch.optimus-ramp-up.sensor",
             "provenance": {
               "source_refs": [
+                "photo.transformers-pro.pinside-sale-207562",
+                "scan.transformers-playfield",
                 "manual.transformers-pro-le.2011",
-                "evidence.transformers-pro-drawing-callouts"
+                "evidence.transformers-pro-underside"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.568,
-            "y": 0.186
+            "x": 0.544,
+            "y": 0.194
           }
         ],
         "status": "validated"
@@ -2708,7 +2717,7 @@
       "label": "Optimus ramp down",
       "normally_closed": false,
       "physical": {
-        "notes": "Both end switches sit on the motor assembly that raises the ramp. The switch drawing prints one box over that assembly for both, and the photograph of the underside shows the motor there with a switch on each side; the box centre places both, with an uncertainty of about 0.07. The drawing of the playfield bottom shows the motor 0.04 from it.",
+        "notes": "The ramp motor carries a limit switch on each side. Photographs of the underside place the left one at 0.486, 0.192 and the right one at 0.602, 0.195, below the board. Their wires do not tell which is the upper and which the lower limit, so both positions are a projection onto the point between the two switches, with an uncertainty of about 0.06.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -2728,15 +2737,17 @@
             "id": "switch.optimus-ramp-down.sensor",
             "provenance": {
               "source_refs": [
+                "photo.transformers-pro.pinside-sale-207562",
+                "scan.transformers-playfield",
                 "manual.transformers-pro-le.2011",
-                "evidence.transformers-pro-drawing-callouts"
+                "evidence.transformers-pro-underside"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.568,
-            "y": 0.186
+            "x": 0.544,
+            "y": 0.194
           }
         ],
         "status": "validated"
@@ -3108,7 +3119,7 @@
       "label": "Optimus Prime target",
       "normally_closed": false,
       "physical": {
-        "notes": "The target is the figure's left leg. The position is the centre of the table's target, a wall across the front of the figure; it is a projection onto the figure, with an uncertainty of about 0.05 across the playfield. Three photographs place the figure's chest 0.02 from it; they do not show the target itself.",
+        "notes": "The target is the figure's left leg. The position is the centre of the table's target, a wall across the front of the figure; it is a projection onto the figure, with an uncertainty of about 0.05 across the playfield. Three photographs show the figure's chest near it but not the target, and two readers read the chest too far apart to hold the place, so the position stays observed.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -3128,9 +3139,10 @@
                 "vpx-table.transformers-pro-vpw-2.3.1",
                 "vpx.transformers-pro-vpw-2.3.1",
                 "photo.transformers-pro.pinside-1184",
-                "evidence.transformers-pro-photo-cameras"
+                "evidence.transformers-pro-photo-cameras",
+                "manual.transformers-pro-le.2011"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3138,7 +3150,7 @@
             "y": 0.138977
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "CPU/Sound board",
@@ -5567,6 +5579,9 @@
       "id": "device.trough-up-kicker",
       "kind": "coil",
       "label": "Trough up-kicker",
+      "physical": {
+        "notes": "The position is the table's. The drawing of the playfield bottom shows the exit of the trough, where the kicker works, 0.02 from it."
+      },
       "provenance": {
         "source_refs": [
           "manual.transformers-pro-le.2011",
@@ -5627,7 +5642,7 @@
       "kind": "coil",
       "label": "Auto launch",
       "physical": {
-        "notes": "Measured on the coil drawing: the callout stands on the launcher in the shooter lane, just behind the ball's rest position at switch 23. The drawing of the playfield bottom shows the housing of the launcher 0.04 from it."
+        "notes": "The coil of the launcher at the lower end of the shooter lane, on the drawing of the playfield bottom. Photographs of the underside show the foot plate beside it within 0.02 of its drawn place. The coil drawing prints the number 0.03 nearer the player, on the same launcher."
       },
       "provenance": {
         "source_refs": [
@@ -5644,14 +5659,16 @@
             "provenance": {
               "source_refs": [
                 "manual.transformers-pro-le.2011",
-                "evidence.transformers-pro-drawing-callouts"
+                "photo.transformers-pro.pinside-sale-207562",
+                "scan.transformers-playfield",
+                "evidence.transformers-pro-underside"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.957,
-            "y": 0.882
+            "x": 0.967,
+            "y": 0.851
           }
         ],
         "status": "validated"
@@ -6178,7 +6195,7 @@
       "kind": "coil",
       "label": "Optimus Prime bash solenoid",
       "physical": {
-        "notes": "The solenoid stands under the figure's right foot and pushes a metal plate on the foot upwards, which rocks the figure back. The position is the table's figure, a projection: no source gives the place of the foot. Three photographs of the figure's chest lie 0.024 from it."
+        "notes": "The coil sits under the board on the side of the figure's right foot, which is the left one as the player sees it, and pushes a metal plate on the foot upwards, which rocks the figure back. The position is the middle of its winding, measured on two photographs of the underside. The two screws of its flange lie within 0.022 of their marks on the drawing of the playfield bottom, whose parts list calls it a 30 degree eject assembly for Optimus."
       },
       "provenance": {
         "source_refs": [
@@ -6194,17 +6211,17 @@
             "id": "device.optimus-prime-bash-solenoid.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.transformers-pro-vpw-2.3.1",
-                "vpx.transformers-pro-vpw-2.3.1",
-                "photo.transformers-pro.pinside-1184",
-                "evidence.transformers-pro-photo-cameras"
+                "manual.transformers-pro-le.2011",
+                "photo.transformers-pro.pinside-sale-207562",
+                "scan.transformers-playfield",
+                "evidence.transformers-pro-underside"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.529649,
-            "y": 0.114279
+            "x": 0.454,
+            "y": 0.14
           }
         ],
         "status": "validated"
@@ -6240,7 +6257,7 @@
       "kind": "coil",
       "label": "Left slingshot",
       "physical": {
-        "notes": "Measured on the coil drawing, which draws the coil assembly under the playfield; the photograph of the underside shows it there."
+        "notes": "The coil under the playfield, on the drawing of the playfield bottom. Photographs of the underside show the bracket over it within 0.01 of the drawn place. The coil drawing prints the number on the same assembly."
       },
       "provenance": {
         "source_refs": [
@@ -6257,14 +6274,16 @@
             "provenance": {
               "source_refs": [
                 "manual.transformers-pro-le.2011",
-                "evidence.transformers-pro-drawing-callouts"
+                "photo.transformers-pro.pinside-sale-207562",
+                "scan.transformers-playfield",
+                "evidence.transformers-pro-underside"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.297,
-            "y": 0.717
+            "x": 0.303,
+            "y": 0.716
           }
         ],
         "status": "validated"
@@ -6300,7 +6319,7 @@
       "kind": "coil",
       "label": "Right slingshot",
       "physical": {
-        "notes": "Measured on the coil drawing, which draws the coil assembly under the playfield; the photograph of the underside shows it there."
+        "notes": "The coil under the playfield, on the drawing of the playfield bottom. Photographs of the underside show the bracket over it within 0.01 of the drawn place. The coil drawing prints the number on the same assembly."
       },
       "provenance": {
         "source_refs": [
@@ -6317,14 +6336,16 @@
             "provenance": {
               "source_refs": [
                 "manual.transformers-pro-le.2011",
-                "evidence.transformers-pro-drawing-callouts"
+                "photo.transformers-pro.pinside-sale-207562",
+                "scan.transformers-playfield",
+                "evidence.transformers-pro-underside"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.614,
-            "y": 0.721
+            "x": 0.609,
+            "y": 0.72
           }
         ],
         "status": "validated"
@@ -6482,7 +6503,7 @@
       "kind": "flasher",
       "label": "Decepticon flasher",
       "physical": {
-        "notes": "The lamp behind the Decepticon emblem that is cut out of the left ramp. No photograph shows the bulb: the position is the table's light, a projection with an uncertainty of about 0.04; two photographs place the emblem 0.04 from it, and an opening for the wires lies 0.02 from it."
+        "notes": "The lamp behind the Decepticon emblem that is cut out of the left ramp. No photograph shows the bulb: the position is the table's light, a projection with an uncertainty of about 0.04, and stays observed. An opening for the wires lies 0.02 from it."
       },
       "provenance": {
         "source_refs": [
@@ -6500,10 +6521,9 @@
               "source_refs": [
                 "vpx-table.transformers-pro-vpw-2.3.1",
                 "vpx.transformers-pro-vpw-2.3.1",
-                "photo.transformers-pro.pinside-1184",
-                "evidence.transformers-pro-photo-cameras"
+                "manual.transformers-pro-le.2011"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6511,7 +6531,7 @@
             "y": 0.374178
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -6665,7 +6685,7 @@
       "kind": "flasher",
       "label": "Bumblebee flasher",
       "physical": {
-        "notes": "A chrome cone reflector on a clear post beside the entrance of the right ramp, pointed left at Bumblebee; the bulb is dark on photographs that show the general illumination lit. The position is the centre of the reflector's front rim, placed from two photographs about 0.18 of the playfield width above the surface; the bulb sits deeper in the cone, to the right of it. The table lights the car at 0.781, 0.187 instead, and the drawing's box lies in the right-hand channel at 0.90, 0.28 with no part under it."
+        "notes": "A chrome cone reflector on a clear post beside the entrance of the right ramp, pointed left at Bumblebee; the bulb is dark on photographs that show the general illumination lit. The position is the centre of the reflector's front rim, placed from two photographs about 0.18 of the playfield width above the surface; the bulb sits deeper in the cone, to the right of it. The table lights the car at 0.781, 0.187 instead, and the drawing's box lies in the right-hand channel at 0.90, 0.28 with no part under it. A second reader could not make out the reflector with confidence, so the position stays observed."
       },
       "provenance": {
         "source_refs": [
@@ -6683,9 +6703,10 @@
               "source_refs": [
                 "photo.transformers-pro.pinside-1184",
                 "review.pinball-news.transformers.2011",
-                "evidence.transformers-pro-photo-cameras"
+                "evidence.transformers-pro-photo-cameras",
+                "manual.transformers-pro-le.2011"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6693,7 +6714,7 @@
             "y": 0.294
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -6843,6 +6864,9 @@
       "id": "device.right-ramp-flasher",
       "kind": "flasher",
       "label": "Right ramp flasher",
+      "physical": {
+        "notes": "The red dome at the rear right. The position is the table's dome; three photographs show the dome 0.026 from it, but do not hold it within the limit with every lens and read, so the position stays observed."
+      },
       "provenance": {
         "source_refs": [
           "manual.transformers-pro-le.2011",
@@ -6860,9 +6884,10 @@
                 "vpx-table.transformers-pro-vpw-2.3.1",
                 "vpx.transformers-pro-vpw-2.3.1",
                 "photo.transformers-pro.pinside-1184",
-                "evidence.transformers-pro-photo-cameras"
+                "evidence.transformers-pro-photo-cameras",
+                "manual.transformers-pro-le.2011"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6870,7 +6895,7 @@
             "y": 0.022806
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -7252,7 +7277,7 @@
       "kind": "relay",
       "label": "Optimus Prime ramp motor relay",
       "physical": {
-        "notes": "The relay's own position is not documented: the drawing's box stands clear of any part at 0.67, 0.23. The position is a projection onto the ramp motor that the relay switches."
+        "notes": "The relay's own position is not documented: the drawing's box stands clear of any part at 0.67, 0.23. The position is a projection onto the ramp motor that the relay switches, between its two limit switches."
       },
       "provenance": {
         "source_refs": [
@@ -7269,15 +7294,16 @@
             "provenance": {
               "source_refs": [
                 "manual.transformers-pro-le.2011",
-                "photo.transformers-pro.pinside-1184",
-                "evidence.transformers-pro-drawing-callouts"
+                "photo.transformers-pro.pinside-sale-207562",
+                "scan.transformers-playfield",
+                "evidence.transformers-pro-underside"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.568,
-            "y": 0.186
+            "x": 0.544,
+            "y": 0.194
           }
         ],
         "status": "validated"
@@ -7313,7 +7339,7 @@
       "kind": "flasher",
       "label": "Optimus Prime flasher",
       "physical": {
-        "notes": "No photograph shows this bulb. The position is the table's light beside the figure: a projection with an uncertainty of about 0.05. The box of the coil drawing lies 0.02 from it but has no leader to a part."
+        "notes": "No photograph shows this bulb. The position is the table's light beside the figure: a projection with an uncertainty of about 0.05, which stays observed. The box of the coil drawing lies 0.02 from it but has no leader to a part. The board has an opening there; on the photographed undersides no flasher holder can be told in it."
       },
       "provenance": {
         "source_refs": [
@@ -7333,7 +7359,7 @@
                 "vpx.transformers-pro-vpw-2.3.1",
                 "manual.transformers-pro-le.2011"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7341,7 +7367,7 @@
             "y": 0.136308
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -10015,7 +10041,7 @@
       "kind": "lamp",
       "label": "Megatron top",
       "physical": {
-        "notes": "The light at the top of the figure. The position is the figure's head, measured on three photographs, which do not show the lamp itself, so this is a projection onto the figure. On the Limited Edition the bulb stands on a plate behind the figure (PDF page 26). The table's light is a glow on the playfield 0.03 from it."
+        "notes": "The light at the top of the figure. The position is the figure's head, measured on two photographs, which do not show the lamp itself, so this is a projection onto the figure. On the Limited Edition the bulb stands on a plate behind the figure (PDF page 26). The table's light is a glow on the playfield 0.03 from it."
       },
       "provenance": {
         "source_refs": [
@@ -10038,8 +10064,8 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.38,
-            "y": 0.324
+            "x": 0.378,
+            "y": 0.326
           }
         ],
         "status": "validated"
@@ -10822,7 +10848,7 @@
       "label": "General illumination master",
       "physical": {
         "location": "playfield, back panel and coin door",
-        "notes": "One relay switches four fused 5.7 V AC circuits, so all of them follow public 0 together. Circuit B (F1) lights ten #44 bulbs at the upper left and middle of the playfield, circuit Y (F2) seven at the lower left, circuit V (F4) those on the right, and circuit G (F3) the back panel and the #555 bulbs in the coin door: two on machines for the United States and three on machines for Europe. The quantity counts the two. The placements are numbered per circuit. Ten and seven sockets were found for B and Y, as printed. For V the page prints ten and eleven were found: seven in the row beside the right orbit, two at the right slingshot and two at the right return lane; the page notes that quantities may change during production. The row has two more holes, at 0.896, 0.414 and 0.896, 0.458, where the Limited Edition's drawing shows sockets and the table has lights. On the photographed undersides of two Pros wiring covers both places, so neither is counted; a recreation may light them. .x1 is a bulb that no page draws: it is lit on the undersides of two machines under the opening beside the captive ball, and has no lamp address; its circuit is not known. 25 of the 29 playfield sockets are lit on the photographed undersides. The others, .y6, .y7, .v10, .v11, are hidden there by the flipper mechanisms and rest on the drawing of the playfield bottom, the drilled holes and the table's lights; a photograph from above shows the return-lane guides over them lit. The page also says that one bulb of Y and one of V stand above the playfield and are #555; which sockets those are is not settled. The Pro's back panel has six bulbs on the panel assembly drawing, the front photograph and the table; the lighting drawing, shared with the Limited Edition, prints ten. They stand on the back panel, just behind the rear edge, and are placed at y 0. The coin-door bulbs have no playfield position.",
+        "notes": "One relay switches four fused 5.7 V AC circuits, so all of them follow public 0 together. Circuit B (F1) lights ten #44 bulbs at the upper left and middle of the playfield, circuit Y (F2) seven at the lower left, circuit V (F4) those on the right, and circuit G (F3) the back panel and the #555 bulbs in the coin door: two on machines for the United States and three on machines for Europe. The quantity counts the two. The placements are numbered per circuit. Ten and seven sockets were found for B and Y, as printed. For V the page prints ten and eleven were found: seven in the row beside the right orbit, two at the right slingshot and two at the right return lane; the page notes that quantities may change during production. The row has two more holes, at 0.896, 0.414 and 0.896, 0.458, where the Limited Edition's drawing shows sockets and the table has lights. On the photographed undersides of two Pros wiring covers both places, so neither is counted; a recreation may light them. .x1 is a bulb that no page draws: it is lit on the undersides of two machines under the opening beside the captive ball, and has no lamp address; its circuit is not known. 25 of the 29 playfield sockets are lit on the photographed undersides. The others, .y6, .y7, .v10, .v11, are hidden there by the flipper mechanisms and rest on the drawing of the playfield bottom, the drilled holes and the table's lights; a photograph from above shows the return-lane guides over them lit. The page also says that one bulb of Y and one of V stand above the playfield and are #555; which sockets those are is not settled. The Pro's back panel has six bulbs on the panel assembly drawing, the front photograph and the table; the lighting drawing, shared with the Limited Edition, prints ten. They stand on the back panel, just behind the rear edge, and are placed at y 0. Their places along the panel come from the table alone, because only one photograph shows them, so .g1 to .g6 stay observed. The coin-door bulbs have no playfield position.",
         "quantity": 37
       },
       "provenance": {
@@ -11331,7 +11357,7 @@
                 "vpx-table.transformers-pro-vpw-2.3.1",
                 "photo.transformers-pro.pinside-1184"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11346,7 +11372,7 @@
                 "vpx-table.transformers-pro-vpw-2.3.1",
                 "photo.transformers-pro.pinside-1184"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11361,7 +11387,7 @@
                 "vpx-table.transformers-pro-vpw-2.3.1",
                 "photo.transformers-pro.pinside-1184"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11376,7 +11402,7 @@
                 "vpx-table.transformers-pro-vpw-2.3.1",
                 "photo.transformers-pro.pinside-1184"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11391,7 +11417,7 @@
                 "vpx-table.transformers-pro-vpw-2.3.1",
                 "photo.transformers-pro.pinside-1184"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11406,7 +11432,7 @@
                 "vpx-table.transformers-pro-vpw-2.3.1",
                 "photo.transformers-pro.pinside-1184"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11414,7 +11440,7 @@
             "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       }
     }
   ],
@@ -11660,7 +11686,7 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "Reads of every callout on the Pro location drawings, PDF pages 130, 132 and 134, and the check of the placements against them (tools/drawing_callouts.py). Renders and reads are retained under review-artifacts/stern.transformers-pro.2011/callout-check.",
-      "sha256": "f5006b545e413253986f16c3fc59a76851fb9941a3dbff8b06a4c6b44e5397c8",
+      "sha256": "42fc921b9dc6e3512b53195ef90181a27cc3a5e432eb3874ddaed6dfea97ea98",
       "uri": "internal:tools/seeds/stern/transformers-pro-2011-callouts.json"
     },
     {
@@ -11668,8 +11694,8 @@
       "id": "evidence.transformers-pro-photo-cameras",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "Reads of raised parts on three photographs of one Pro, on the factory flyer and on a photograph of another machine, and the cameras fitted to their insert lamps (tools/photo_cameras.py). Reads are retained under review-artifacts/stern.transformers-pro.2011/photo-reads.",
-      "sha256": "3f6e6b2484e50762d84ae5559bf971f4ef40b2e10b5adf5c3dfd9ca52290e497",
+      "locator": "Reads of raised parts on three photographs of one Pro, on the factory flyer and on a photograph of another machine, and the cameras fitted to their insert lamps (tools/photo_cameras.py), with the second reads and how far other lenses and reads move each part (tools/photo_camera_stability.py). Reads are retained under review-artifacts/stern.transformers-pro.2011/photo-reads and review-artifacts/stern.transformers-pro.2011-second-reads.",
+      "sha256": "6bf3e192d3356ef51243307c68359245e7a02edfcc74ac502209b09e56f78197",
       "uri": "internal:tools/seeds/stern/transformers-pro-2011-cameras.json"
     },
     {
@@ -11680,6 +11706,24 @@
       "locator": "General-illumination sockets placed by the holes of the bare playfield and checked on the lit underside of a Pro, for three bulbs on that of a second Pro in the Pinball News review (review.pinball-news.transformers.2011, page image 099), and on the drawing of the playfield bottom, PDF page 48 (tools/lamp_sockets.py); the inserts and openings of the board that stand for a position; and the places read on the lighting drawing, PDF page 102, for the balls of the trough and the ball trap, and on the scan for the slingshot contacts.",
       "sha256": "6373bd86050051736658eac07ee5c0880459390719cc924ed3007bcec853be29",
       "uri": "internal:tools/seeds/stern/transformers-pro-2011-sockets.json"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "Pinside contributors",
+      "id": "photo.transformers-pro.pinside-sale-207562",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Three photographs of the raised playfield's underside in a sale advertisement for a Transformers Pro, 2250 by 3000 pixels: the whole board, its rear half and its front half. Retained under manuals/by-machine/stern.transformers-pro.2011-sale-photographs, manifest SHA-256 8cc464c93c1affb7384f744606bdc51e4c32e359dceae1ad9505b30af3904ae2.",
+      "uri": "https://pinside.com/pinball/market/classifieds/ad/207562"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "evidence.transformers-pro-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Reads by two readers of the drilled holes and of nine parts under the board on the three photographs of the underside, and of the same parts on the drawing of the playfield bottom, PDF page 48 (tools/transformers_pro_underside.py). Reads are retained under review-artifacts/stern.transformers-pro.2011-second-reads, manifest SHA-256 48ef76eef12e156751bcf3adc5df4c746b5250f96d4e6988f7441bae012d9fae.",
+      "sha256": "a7f41a77b773f6f556f6ea08be33714c45c4df04321c1c7ce1a7d0ceacafcc4b",
+      "uri": "internal:tools/seeds/stern/transformers-pro-2011-underside.json"
     }
   ]
 }

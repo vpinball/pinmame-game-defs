@@ -148,32 +148,20 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/stern/transformers-pro-2011-callouts.json",
-    "seed_sha256": "f5006b545e413253986f16c3fc59a76851fb9941a3dbff8b06a4c6b44e5397c8",
+    "seed_sha256": "42fc921b9dc6e3512b53195ef90181a27cc3a5e432eb3874ddaed6dfea97ea98",
     "validated": 71
   },
   "drawn_twice": {
-    "device.auto-launch.effect": {
-      "offset": 0.033,
-      "part": "drawn.auto-launch-housing"
-    },
     "switch.megatron-lock-2.sensor": {
       "offset": 0.019,
       "part": "drawn.ball-trap"
-    },
-    "switch.optimus-ramp-down.sensor": {
-      "offset": 0.035,
-      "part": "drawn.ramp-motor"
-    },
-    "switch.optimus-ramp-up.sensor": {
-      "offset": 0.035,
-      "part": "drawn.ramp-motor"
     },
     "switch.trough-1-right.sensor": {
       "offset": 0.008,
       "part": "drawn.trough-exit"
     }
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "lamp_sockets": {
     "limit": 0.03,
     "pages": {
@@ -648,17 +636,17 @@
   "other_checks": {
     "device.allspark-flasher.emitter": {
       "check": "photographs",
-      "offset": 0.007,
-      "reason": "label 32 has no leader and no part is distinct under it; the photographs place the part"
+      "offset": 0.012,
+      "reason": "label 32 has no leader and no part is distinct under it; the photographs place the part",
+      "worst_offset": 0.067
     },
     "device.auto-launch.effect": {
-      "check": "drawing",
-      "offset": 0.0,
-      "reason": "measured on this drawing"
+      "check": "underside",
+      "offset": 0.019,
+      "reason": "the number stands on the launcher but marks no point of it; the drawing of the playfield bottom shows the coil, and the photographs of the underside its foot plate"
     },
     "device.bumblebee-flasher.emitter": {
-      "check": "photographs",
-      "offset": 0.0,
+      "check": "open",
       "reason": "the label is a box in the right-hand channel, 0.14 from the spotlight; measured on the photographs"
     },
     "device.center-lane-arrow-flasher.emitter": {
@@ -667,8 +655,7 @@
       "reason": "label 25 has no leader and no part is distinct under it; the board scan shows the insert"
     },
     "device.decepticon-flasher.emitter": {
-      "check": "photographs",
-      "offset": 0.043,
+      "check": "open",
       "reason": "label 17 has no leader and no part is distinct under it; the photographs place the part"
     },
     "device.left-flipper.effect": {
@@ -677,23 +664,26 @@
     },
     "device.left-ramp-flasher.emitter": {
       "check": "photographs",
-      "offset": 0.005,
-      "reason": "label 18 has no leader and no part is distinct under it; the photographs place the part"
+      "offset": 0.015,
+      "reason": "label 18 has no leader and no part is distinct under it; the photographs place the part",
+      "worst_offset": 0.055
     },
     "device.left-slingshot-flasher.emitter": {
       "check": "photographs",
       "offset": 0.011,
-      "reason": "label 26 has no leader and no part is distinct under it; the photographs place the part"
+      "reason": "label 26 has no leader and no part is distinct under it; the photographs place the part",
+      "worst_offset": 0.042
     },
     "device.left-slingshot.effect": {
-      "check": "drawing",
-      "offset": 0.0,
-      "reason": "measured on this drawing"
+      "check": "underside",
+      "offset": 0.006,
+      "reason": "the number stands on the coil assembly but marks no point of it; the drawing of the playfield bottom shows the coil, and the photographs of the underside the bracket over it"
     },
     "device.megatron-flasher.emitter": {
       "check": "photographs",
       "offset": 0.0,
-      "reason": "label 28 has no leader and no part is distinct under it; the photographs place the part"
+      "reason": "label 28 has no leader and no part is distinct under it; the photographs place the part",
+      "worst_offset": 0.038
     },
     "device.megatron-lock-eject.effect": {
       "check": "board",
@@ -701,12 +691,12 @@
       "reason": "label 3 has no leader and no part is distinct under it; the board scan shows the opening of the ball trap"
     },
     "device.optimus-prime-bash-solenoid.effect": {
-      "check": "photographs",
-      "offset": 0.024,
-      "reason": "label 12 has no leader and no part is distinct under it; the photographs show the chest of the figure, onto which the position is projected, not the solenoid under its right foot"
+      "check": "underside",
+      "offset": 0.023,
+      "reason": "label 12 has no leader and no part is distinct under it; the photographs of the underside and the drawing of the playfield bottom show the coil"
     },
     "device.optimus-prime-flasher.emitter": {
-      "check": "projection",
+      "check": "open",
       "reason": "label 31 is a box over the figure with no part under it; its position is a projection"
     },
     "device.optimus-prime-ramp-motor-relay.effect": {
@@ -723,8 +713,7 @@
       "reason": "the callout stands on the coil under the playfield, up to 0.13 from the bat pivot, where the coil acts"
     },
     "device.right-ramp-flasher.emitter": {
-      "check": "photographs",
-      "offset": 0.026,
+      "check": "open",
       "reason": "the label is a box in the rear right corner; the photograph check places the dome"
     },
     "device.right-side-flasher.emitter": {
@@ -735,12 +724,13 @@
     "device.right-slingshot-flasher.emitter": {
       "check": "photographs",
       "offset": 0.01,
-      "reason": "label 27 has no leader and no part is distinct under it; the photographs place the part"
+      "reason": "label 27 has no leader and no part is distinct under it; the photographs place the part",
+      "worst_offset": 0.047
     },
     "device.right-slingshot.effect": {
-      "check": "drawing",
-      "offset": 0.0,
-      "reason": "measured on this drawing"
+      "check": "underside",
+      "offset": 0.005,
+      "reason": "the number stands on the coil assembly but marks no point of it; the drawing of the playfield bottom shows the coil, and the photographs of the underside the bracket over it"
     },
     "device.trough-up-kicker.effect": {
       "check": "point",
@@ -754,8 +744,9 @@
     },
     "lamp.extra-ball-55.emitter": {
       "check": "photographs",
-      "offset": 0.004,
-      "reason": "one tall box serves lamps 53 and 55, and stands nearer lamp 53; measured on the photographs"
+      "offset": 0.0,
+      "reason": "one tall box serves lamps 53 and 55, and stands nearer lamp 53; measured on the photographs",
+      "worst_offset": 0.006
     },
     "lamp.left-outlane-8.emitter": {
       "check": "board",
@@ -775,7 +766,8 @@
     "lamp.megatron-top-58.emitter": {
       "check": "photographs",
       "offset": 0.0,
-      "reason": "one box serves lamps 57 and 58, and stands nearer lamp 57; measured on the photographs, at the figure's head"
+      "reason": "one box serves lamps 57 and 58, and stands nearer lamp 57; measured on the photographs, at the figure's head",
+      "worst_offset": 0.016
     },
     "lamp.right-outlane-11.emitter": {
       "check": "board",
@@ -790,7 +782,8 @@
     "lamp.special-53.emitter": {
       "check": "photographs",
       "offset": 0.0,
-      "reason": "label 53 has no leader and no part is distinct under it; the photographs place the part"
+      "reason": "label 53 has no leader and no part is distinct under it; the photographs place the part",
+      "worst_offset": 0.01
     },
     "lamp.top-lane-purple-bottom-50.emitter": {
       "check": "board",
@@ -814,13 +807,15 @@
     },
     "switch.energon-center-target.sensor": {
       "check": "photographs",
-      "offset": 0.019,
-      "reason": "label 49 has no leader and no part is distinct under it; the photographs place the part"
+      "offset": 0.01,
+      "reason": "label 49 has no leader and no part is distinct under it; the photographs place the part",
+      "worst_offset": 0.022
     },
     "switch.energon-left-target.sensor": {
       "check": "photographs",
-      "offset": 0.013,
-      "reason": "label 2 stands beside the left ramp, 0.10 from the target it names; the photograph check places it"
+      "offset": 0.01,
+      "reason": "label 2 stands beside the left ramp, 0.10 from the target it names; the photograph check places it",
+      "worst_offset": 0.024
     },
     "switch.left-flipper-end-of-stroke.sensor": {
       "check": "projection",
@@ -828,12 +823,12 @@
     },
     "switch.left-ramp-entrance.sensor": {
       "check": "photographs",
-      "offset": 0.051,
-      "reason": "label 4 is a box in the open field left of the ramp, 0.11 from the ramp entrance; the photograph check places it"
+      "offset": 0.033,
+      "reason": "label 4 is a box in the open field left of the ramp, 0.11 from the ramp entrance; the photograph check places it",
+      "worst_offset": 0.044
     },
     "switch.left-ramp-exit.sensor": {
-      "check": "photographs",
-      "offset": 0.053,
+      "check": "open",
       "reason": "label 10 is a box in the rear left corner of the drawing with no part under it; the photograph check places it"
     },
     "switch.left-slingshot.sensor.lower": {
@@ -867,19 +862,18 @@
       "reason": "one box above the ball trap serves switches 38 to 42; the contact is projected onto the trap of the wiring drawing"
     },
     "switch.optimus-prime-target.sensor": {
-      "check": "photographs",
-      "offset": 0.015,
+      "check": "open",
       "reason": "label 51 is a box beside the figure, 0.08 from the table's target; the photographs show the chest of the figure whose left leg holds the target"
     },
     "switch.optimus-ramp-down.sensor": {
-      "check": "drawing",
-      "offset": 0.0,
-      "reason": "measured on this drawing, at the box that serves both switches on the ramp motor; the underside photograph shows the motor under it"
+      "check": "underside",
+      "offset": 0.028,
+      "reason": "one box serves both switches on the ramp motor; the photographs of the underside show the two switches"
     },
     "switch.optimus-ramp-up.sensor": {
-      "check": "drawing",
-      "offset": 0.0,
-      "reason": "measured on this drawing, at the box that serves both switches on the ramp motor; the underside photograph shows the motor under it"
+      "check": "underside",
+      "offset": 0.028,
+      "reason": "one box serves both switches on the ramp motor; the photographs of the underside show the two switches"
     },
     "switch.right-flipper-end-of-stroke.sensor": {
       "check": "projection",
@@ -887,17 +881,18 @@
     },
     "switch.right-orbit-spinner.sensor": {
       "check": "photographs",
-      "offset": 0.038,
-      "reason": "label 34 has no leader and no part is distinct under it; the photographs place the part"
+      "offset": 0.042,
+      "reason": "label 34 has no leader and no part is distinct under it; the photographs place the part",
+      "worst_offset": 0.054
     },
     "switch.right-ramp-entrance.sensor": {
       "check": "photographs",
-      "offset": 0.025,
-      "reason": "label 35 has no leader and no part is distinct under it; the photographs place the part"
+      "offset": 0.013,
+      "reason": "label 35 has no leader and no part is distinct under it; the photographs place the part",
+      "worst_offset": 0.041
     },
     "switch.right-ramp-exit.sensor": {
-      "check": "photographs",
-      "offset": 0.037,
+      "check": "open",
       "reason": "label 14 has no leader and no part is distinct under it; the photographs place the part"
     },
     "switch.right-slingshot.sensor.lower": {
@@ -941,13 +936,13 @@
     "limit": 0.07,
     "parts": {
       "cube": {
-        "height": 219,
-        "largest_pixels": 13.6,
+        "height": 193,
+        "largest_pixels": 0.8,
         "object": "Flasherbase6",
-        "offset": 0.007,
-        "photos": 3,
-        "x": 0.117,
-        "y": 0.457
+        "offset": 0.012,
+        "photos": 2,
+        "x": 0.103,
+        "y": 0.449
       },
       "energon-target-centre": {
         "height": 33,
@@ -995,13 +990,13 @@
         "y": 0.362
       },
       "left-ramp-dome": {
-        "height": 149,
-        "largest_pixels": 12.9,
+        "height": 158,
+        "largest_pixels": 6.8,
         "object": "Flasherbase3",
-        "offset": 0.026,
-        "photos": 3,
-        "x": 0.068,
-        "y": 0.057
+        "offset": 0.014,
+        "photos": 2,
+        "x": 0.091,
+        "y": 0.087
       },
       "left-ramp-dome, other machines": {
         "height": 167,
@@ -1012,32 +1007,23 @@
         "x": 0.079,
         "y": 0.077
       },
-      "left-ramp-emblem": {
-        "height": 7,
-        "largest_pixels": 2.7,
-        "object": "f17",
-        "offset": 0.043,
-        "photos": 2,
-        "x": 0.21,
-        "y": 0.334
-      },
       "left-ramp-entry-wire": {
-        "height": 54,
-        "largest_pixels": 3.1,
+        "height": 66,
+        "largest_pixels": 0.4,
         "object": "sw4",
-        "offset": 0.052,
+        "offset": 0.033,
         "photos": 2,
-        "x": 0.267,
-        "y": 0.414
+        "x": 0.257,
+        "y": 0.398
       },
       "left-ramp-exit-gate": {
-        "height": 137,
-        "largest_pixels": 5.0,
+        "height": 140,
+        "largest_pixels": 3.5,
         "object": "sw10",
         "offset": 0.053,
         "photos": 2,
-        "x": 0.063,
-        "y": 0.345
+        "x": 0.066,
+        "y": 0.344
       },
       "left-sling-dome": {
         "height": 94,
@@ -1050,10 +1036,10 @@
       },
       "megatron-head": {
         "height": 116,
-        "largest_pixels": 8.3,
-        "photos": 3,
-        "x": 0.38,
-        "y": 0.324
+        "largest_pixels": 9.1,
+        "photos": 2,
+        "x": 0.378,
+        "y": 0.326
       },
       "megatron-lamp": {
         "height": 159,
@@ -1063,15 +1049,6 @@
         "y": 0.268
       },
       "optimus-chest": {
-        "height": 198,
-        "largest_pixels": 10.5,
-        "object": "OptimusPrime",
-        "offset": 0.024,
-        "photos": 3,
-        "x": 0.547,
-        "y": 0.131
-      },
-      "optimus-chest, target": {
         "height": 198,
         "largest_pixels": 10.5,
         "object": "sw51",
@@ -1099,22 +1076,22 @@
         "y": 0.015
       },
       "right-ramp-entry-wire": {
-        "height": 30,
-        "largest_pixels": 9.3,
+        "height": 102,
+        "largest_pixels": 3.6,
         "object": "sw35",
-        "offset": 0.025,
+        "offset": 0.012,
         "photos": 2,
-        "x": 0.79,
-        "y": 0.237
+        "x": 0.77,
+        "y": 0.268
       },
       "right-ramp-exit-gate": {
-        "height": 183,
-        "largest_pixels": 7.9,
+        "height": 178,
+        "largest_pixels": 6.9,
         "object": "sw14",
-        "offset": 0.037,
+        "offset": 0.033,
         "photos": 3,
-        "x": 0.952,
-        "y": 0.108
+        "x": 0.95,
+        "y": 0.104
       },
       "right-ramp-spotlight": {
         "height": 177,
@@ -1156,13 +1133,13 @@
         "y": 0.457
       },
       "spinner-plate": {
-        "height": 61,
-        "largest_pixels": 2.5,
+        "height": 63,
+        "largest_pixels": 1.0,
         "object": "sw34",
-        "offset": 0.038,
-        "photos": 3,
-        "x": 0.816,
-        "y": 0.444
+        "offset": 0.042,
+        "photos": 2,
+        "x": 0.812,
+        "y": 0.446
       }
     },
     "photos": {
@@ -1194,32 +1171,172 @@
     }
   },
   "photo_placement_offsets": {
-    "cube": 0.007,
+    "cube": 0.012,
     "energon-target-centre": 0.01,
     "energon-target-centre, other machines": 0.019,
     "energon-target-left": 0.01,
     "energon-target-left, other machines": 0.013,
     "energon-target-right": 0.018,
-    "left-ramp-dome": 0.027,
+    "left-ramp-dome": 0.015,
     "left-ramp-dome, other machines": 0.005,
-    "left-ramp-emblem": 0.043,
-    "left-ramp-entry-wire": 0.051,
-    "left-ramp-exit-gate": 0.053,
+    "left-ramp-entry-wire": 0.033,
+    "left-ramp-exit-gate": 0.052,
     "left-sling-dome": 0.011,
     "megatron-head": 0.0,
     "megatron-lamp": 0.0,
-    "optimus-chest": 0.024,
-    "optimus-chest, target": 0.015,
+    "optimus-chest": 0.015,
     "right-inlane-switch-slot": 0.007,
     "right-ramp-dome": 0.026,
-    "right-ramp-entry-wire": 0.025,
-    "right-ramp-exit-gate": 0.037,
+    "right-ramp-entry-wire": 0.013,
+    "right-ramp-exit-gate": 0.033,
     "right-ramp-spotlight": 0.0,
     "right-sling-dome": 0.01,
     "sign-extra-ball": 0.0,
     "sign-extra-ball, other machines": 0.004,
     "sign-special": 0.0,
-    "spinner-plate": 0.038
+    "spinner-plate": 0.042
+  },
+  "photograph_stability": {
+    "cube": {
+      "highest": 215,
+      "lowest": 150,
+      "mixed": 0.045,
+      "read_error_pixels": 4.3,
+      "worst": 0.067
+    },
+    "energon-target-centre": {
+      "highest": 36,
+      "lowest": 26,
+      "mixed": 0.014,
+      "read_error_pixels": 2.2,
+      "worst": 0.022
+    },
+    "energon-target-left": {
+      "highest": 17,
+      "lowest": 4,
+      "mixed": 0.017,
+      "read_error_pixels": 1.8,
+      "worst": 0.024
+    },
+    "energon-target-right": {
+      "highest": 35,
+      "lowest": 13,
+      "mixed": 0.027,
+      "read_error_pixels": 3.0,
+      "worst": 0.035
+    },
+    "left-ramp-dome": {
+      "highest": 175,
+      "lowest": 135,
+      "mixed": 0.052,
+      "read_error_pixels": 1.4,
+      "worst": 0.055
+    },
+    "left-ramp-entry-wire": {
+      "highest": 71,
+      "lowest": 63,
+      "mixed": 0.042,
+      "read_error_pixels": 2.2,
+      "worst": 0.044
+    },
+    "left-ramp-exit-gate": {
+      "highest": 157,
+      "lowest": 135,
+      "mixed": 0.071,
+      "read_error_pixels": 18.1,
+      "worst": 0.103
+    },
+    "left-sling-dome": {
+      "highest": 126,
+      "lowest": 70,
+      "mixed": 0.022,
+      "read_error_pixels": 6.3,
+      "worst": 0.042
+    },
+    "megatron-head": {
+      "highest": 123,
+      "lowest": 111,
+      "mixed": 0.011,
+      "read_error_pixels": 3.2,
+      "worst": 0.016
+    },
+    "megatron-lamp": {
+      "highest": 172,
+      "lowest": 142,
+      "mixed": 0.025,
+      "read_error_pixels": 1.5,
+      "worst": 0.038
+    },
+    "optimus-chest": {
+      "highest": 227,
+      "lowest": 183,
+      "mixed": 0.042,
+      "read_error_pixels": 11.3,
+      "worst": 0.078
+    },
+    "right-inlane-switch-slot": {
+      "highest": 49,
+      "lowest": -15,
+      "mixed": 0.025,
+      "read_error_pixels": 7.4,
+      "worst": 0.044
+    },
+    "right-ramp-dome": {
+      "highest": 213,
+      "lowest": 160,
+      "mixed": 0.064,
+      "read_error_pixels": 2.3,
+      "worst": 0.076
+    },
+    "right-ramp-entry-wire": {
+      "highest": 117,
+      "lowest": 84,
+      "mixed": 0.032,
+      "read_error_pixels": 3.1,
+      "worst": 0.041
+    },
+    "right-ramp-exit-gate": {
+      "highest": 230,
+      "lowest": 149,
+      "mixed": 0.111,
+      "read_error_pixels": 26.3,
+      "worst": 0.165
+    },
+    "right-ramp-spotlight": {
+      "highest": 187,
+      "lowest": 151,
+      "mixed": 0.036,
+      "read_error_pixels": 14.6,
+      "worst": 0.071
+    },
+    "right-sling-dome": {
+      "highest": 155,
+      "lowest": 68,
+      "mixed": 0.03,
+      "read_error_pixels": 7.0,
+      "worst": 0.047
+    },
+    "sign-extra-ball": {
+      "highest": 156,
+      "lowest": 152,
+      "mixed": 0.005,
+      "read_error_pixels": 1.6,
+      "worst": 0.006
+    },
+    "sign-special": {
+      "highest": 159,
+      "lowest": 153,
+      "mixed": 0.005,
+      "read_error_pixels": 3.2,
+      "worst": 0.01
+    },
+    "spinner-plate": {
+      "highest": 68,
+      "lowest": 57,
+      "mixed": 0.048,
+      "read_error_pixels": 3.2,
+      "worst": 0.054
+    }
   },
   "placed_device_count": 131,
   "placement_count": 167,
@@ -1227,40 +1344,46 @@
     "lamp 53": "The upper right bulb of the sign beside the right orbit, a red #555; placed from three photographs because the table's light is a pool under the sign.",
     "lamp 55": "The left bulb of the sign beside the right orbit; placed from three photographs because the table's light is a pool under the sign.",
     "lamp 57": "A red #555 bulb at the exit of the ball trap, under the figure's platform. The position is the table's light, a projection with an uncertainty of about 0.03: the photograph of the underside shows a lit holder with a red glow 0.012 from it, beside a second red opening, and does not tell which bulb is this lamp.",
-    "lamp 58": "The light at the top of the figure. The position is the figure's head, measured on three photographs, which do not show the lamp itself, so this is a projection onto the figure. On the Limited Edition the bulb stands on a plate behind the figure (PDF page 26). The table's light is a glow on the playfield 0.03 from it.",
-    "output 12": "The solenoid stands under the figure's right foot and pushes a metal plate on the foot upwards, which rocks the figure back. The position is the table's figure, a projection: no source gives the place of the foot. Three photographs of the figure's chest lie 0.024 from it.",
-    "output 13": "Measured on the coil drawing, which draws the coil assembly under the playfield; the photograph of the underside shows it there.",
-    "output 14": "Measured on the coil drawing, which draws the coil assembly under the playfield; the photograph of the underside shows it there.",
+    "lamp 58": "The light at the top of the figure. The position is the figure's head, measured on two photographs, which do not show the lamp itself, so this is a projection onto the figure. On the Limited Edition the bulb stands on a plate behind the figure (PDF page 26). The table's light is a glow on the playfield 0.03 from it.",
+    "output 1": "The position is the table's. The drawing of the playfield bottom shows the exit of the trough, where the kicker works, 0.02 from it.",
+    "output 12": "The coil sits under the board on the side of the figure's right foot, which is the left one as the player sees it, and pushes a metal plate on the foot upwards, which rocks the figure back. The position is the middle of its winding, measured on two photographs of the underside. The two screws of its flange lie within 0.022 of their marks on the drawing of the playfield bottom, whose parts list calls it a 30 degree eject assembly for Optimus.",
+    "output 13": "The coil under the playfield, on the drawing of the playfield bottom. Photographs of the underside show the bracket over it within 0.01 of the drawn place. The coil drawing prints the number on the same assembly.",
+    "output 14": "The coil under the playfield, on the drawing of the playfield bottom. Photographs of the underside show the bracket over it within 0.01 of the drawn place. The coil drawing prints the number on the same assembly.",
     "output 15": "The position is a projection onto the bat's pivot, where the coil acts. The coil itself hangs under the playfield beside it, at about 0.17, 0.86.",
     "output 16": "The position is a projection onto the bat's pivot, where the coil acts. The coil itself hangs under the playfield beside it, at about 0.70, 0.82.",
-    "output 17": "The lamp behind the Decepticon emblem that is cut out of the left ramp. No photograph shows the bulb: the position is the table's light, a projection with an uncertainty of about 0.04; two photographs place the emblem 0.04 from it, and an opening for the wires lies 0.02 from it.",
+    "output 17": "The lamp behind the Decepticon emblem that is cut out of the left ramp. No photograph shows the bulb: the position is the table's light, a projection with an uncertainty of about 0.04, and stays observed. An opening for the wires lies 0.02 from it.",
     "output 19": "The table's light, the drilled hole of the bare playfield and a lit opening on the photograph of the underside agree within 0.03.",
-    "output 2": "Measured on the coil drawing: the callout stands on the launcher in the shooter lane, just behind the ball's rest position at switch 23. The drawing of the playfield bottom shows the housing of the launcher 0.04 from it.",
-    "output 20": "A chrome cone reflector on a clear post beside the entrance of the right ramp, pointed left at Bumblebee; the bulb is dark on photographs that show the general illumination lit. The position is the centre of the reflector's front rim, placed from two photographs about 0.18 of the playfield width above the surface; the bulb sits deeper in the cone, to the right of it. The table lights the car at 0.781, 0.187 instead, and the drawing's box lies in the right-hand channel at 0.90, 0.28 with no part under it.",
+    "output 2": "The coil of the launcher at the lower end of the shooter lane, on the drawing of the playfield bottom. Photographs of the underside show the foot plate beside it within 0.02 of its drawn place. The coil drawing prints the number 0.03 nearer the player, on the same launcher.",
+    "output 20": "A chrome cone reflector on a clear post beside the entrance of the right ramp, pointed left at Bumblebee; the bulb is dark on photographs that show the general illumination lit. The position is the centre of the reflector's front rim, placed from two photographs about 0.18 of the playfield width above the surface; the bulb sits deeper in the cone, to the right of it. The table lights the car at 0.781, 0.187 instead, and the drawing's box lies in the right-hand channel at 0.90, 0.28 with no part under it. A second reader could not make out the reflector with confidence, so the position stays observed.",
+    "output 23": "The red dome at the rear right. The position is the table's dome; three photographs show the dome 0.026 from it, but do not hold it within the limit with every lens and read, so the position stays observed.",
     "output 25": "A flasher under the OPTIMUS PRIME CHALLENGE insert, which it shares with lamp 59. The position is the centre of the insert, 0.002 from its place on the scan of the bare board: a projection, since the photographs of the undersides show two bulb holders there and do not tell which is the flasher.",
     "output 26": "The dome over the left slingshot. The table's script drives the right-hand dome from output 26 and the left-hand one from output 27; the chart, the location drawing and both labels say the reverse, so the position follows the manual.",
     "output 27": "The dome over the right slingshot. The table's script drives the left-hand dome from output 27; the chart, the location drawing and both labels say the reverse, so the position follows the manual.",
     "output 28": "A single lamp directly behind the Megatron figure, which lights the back of it. Placed on the factory flyer and on a photograph of another machine, which both show it lit, about 0.17 of the playfield width above the surface; its holder is not visible, and the uncertainty is about 0.03. The coil drawing prints the label 0.04 to the left of it. The table's own light for this output is a pool on the playfield in front of the figure.",
-    "output 30": "The relay's own position is not documented: the drawing's box stands clear of any part at 0.67, 0.23. The position is a projection onto the ramp motor that the relay switches.",
-    "output 31": "No photograph shows this bulb. The position is the table's light beside the figure: a projection with an uncertainty of about 0.05. The box of the coil drawing lies 0.02 from it but has no leader to a part.",
+    "output 30": "The relay's own position is not documented: the drawing's box stands clear of any part at 0.67, 0.23. The position is a projection onto the ramp motor that the relay switches, between its two limit switches.",
+    "output 31": "No photograph shows this bulb. The position is the table's light beside the figure: a projection with an uncertainty of about 0.05, which stays observed. The box of the coil drawing lies 0.02 from it but has no leader to a part. The board has an opening there; on the photographed undersides no flasher holder can be told in it.",
     "public GI 0, back panel": "The six bulbs stand on the panel, just behind the rear edge; x comes from the table and y is set to 0.",
+    "switch 10": "The position is the table's gate. On two photographs the wire lies near it, but two readers read it too far apart to hold the place, so the position stays observed.",
+    "switch 14": "The position is the table's gate. On three photographs the wire lies near it, but two readers read it too far apart to hold the place, so the position stays observed.",
     "switch 18": "The four balls lie along the trough that the factory wiring drawing shows from below; this position is a projection, one ball diameter from the next along its axis, with an uncertainty of about 0.03. The switch drawing prints one callout for switches 18 to 22.",
     "switch 19": "The four balls lie along the trough that the factory wiring drawing shows from below; this position is a projection, one ball diameter from the next along its axis, with an uncertainty of about 0.03. The switch drawing prints one callout for switches 18 to 22.",
     "switch 20": "The four balls lie along the trough that the factory wiring drawing shows from below; this position is a projection, one ball diameter from the next along its axis, with an uncertainty of about 0.03. The switch drawing prints one callout for switches 18 to 22.",
     "switch 21": "The four balls lie along the trough that the factory wiring drawing shows from below; this position is a projection, one ball diameter from the next along its axis, with an uncertainty of about 0.03. The switch drawing prints one callout for switches 18 to 22.",
+    "switch 22": "No source shows the contact itself. The position is the table's, a projection onto the exit of the trough that the drawing of the playfield bottom shows there; the uncertainty is about 0.04.",
     "switch 38": "The factory wiring drawing shows the ball trap from below but none of its five contacts. The position is a projection: the contacts are spread evenly from the exit of the trap to its closed front end, with an uncertainty of about 0.03; the trap slopes, so the balls lie closer together in this view than their diameter.",
     "switch 39": "The factory wiring drawing shows the ball trap from below but none of its five contacts. The position is a projection: the contacts are spread evenly from the exit of the trap to its closed front end, with an uncertainty of about 0.03; the trap slopes, so the balls lie closer together in this view than their diameter.",
     "switch 40": "The factory wiring drawing shows the ball trap from below but none of its five contacts. The position is a projection: the contacts are spread evenly from the exit of the trap to its closed front end, with an uncertainty of about 0.03; the trap slopes, so the balls lie closer together in this view than their diameter.",
     "switch 41": "The factory wiring drawing shows the ball trap from below but none of its five contacts. The position is a projection: the contacts are spread evenly from the exit of the trap to its closed front end, with an uncertainty of about 0.03; the trap slopes, so the balls lie closer together in this view than their diameter.",
     "switch 42": "The factory wiring drawing shows the ball trap from below but none of its five contacts. The position is a projection: the contacts are spread evenly from the exit of the trap to its closed front end, with an uncertainty of about 0.03; the trap slopes, so the balls lie closer together in this view than their diameter.",
-    "switch 43": "Both end switches sit on the motor assembly that raises the ramp. The switch drawing prints one box over that assembly for both, and the photograph of the underside shows the motor there with a switch on each side; the box centre places both, with an uncertainty of about 0.07. The drawing of the playfield bottom shows the motor 0.04 from it.",
-    "switch 44": "Both end switches sit on the motor assembly that raises the ramp. The switch drawing prints one box over that assembly for both, and the photograph of the underside shows the motor there with a switch on each side; the box centre places both, with an uncertainty of about 0.07. The drawing of the playfield bottom shows the motor 0.04 from it.",
-    "switch 51": "The target is the figure's left leg. The position is the centre of the table's target, a wall across the front of the figure; it is a projection onto the figure, with an uncertainty of about 0.05 across the playfield. Three photographs place the figure's chest 0.02 from it; they do not show the target itself.",
+    "switch 43": "The ramp motor carries a limit switch on each side. Photographs of the underside place the left one at 0.486, 0.192 and the right one at 0.602, 0.195, below the board. Their wires do not tell which is the upper and which the lower limit, so both positions are a projection onto the point between the two switches, with an uncertainty of about 0.06.",
+    "switch 44": "The ramp motor carries a limit switch on each side. Photographs of the underside place the left one at 0.486, 0.192 and the right one at 0.602, 0.195, below the board. Their wires do not tell which is the upper and which the lower limit, so both positions are a projection onto the point between the two switches, with an uncertainty of about 0.06.",
+    "switch 51": "The target is the figure's left leg. The position is the centre of the table's target, a wall across the front of the figure; it is a projection onto the figure, with an uncertainty of about 0.05 across the playfield. Three photographs show the figure's chest near it but not the target, and two readers read the chest too far apart to hold the place, so the position stays observed.",
     "switch 81": "The contact sits on the flipper mechanism; the position is a projection onto the bat's pivot.",
     "switch 83": "The contact sits on the flipper mechanism; the position is a projection onto the bat's pivot."
   },
-  "promotion_decision": "author_ready: every used or optional playfield device has a position confirmed on a factory drawing or on photographs of the Pro, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.",
+  "promotion_decision": "partial: 13 positions stay observed (see unresolved_geometry). Every other used or optional playfield device has a position confirmed on a factory drawing or on photographs of the Pro, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.",
   "retained_manifests": {
+    "review-artifacts/stern.transformers-pro.2011-second-reads": "48ef76eef12e156751bcf3adc5df4c746b5250f96d4e6988f7441bae012d9fae",
     "review-artifacts/stern.transformers-pro.2011/callout-check": "3a9136cbe07e428a431c43d3eec86bdf269d5a75726087db558f7c6f24d9f102",
     "review-artifacts/stern.transformers-pro.2011/photo-reads": "8811c55dc3d13967ad3af90f5115a0c6793be02b100d8f88d09a1be1b587255d",
     "review-artifacts/stern.transformers-pro.2011/photos": "ca86f2cba3210797cf3dbea63373922c7e8df71fc4007fc1f0badddf4c6cd365",
@@ -1268,14 +1391,425 @@
     "review-artifacts/stern.transformers-pro.2011/scan": "97895dc3a93f796e92fd8468e43b8a3189312814bd20afe5da9a9e2a41e8eecc"
   },
   "source_hashes": {
-    "callouts_seed_sha256": "f5006b545e413253986f16c3fc59a76851fb9941a3dbff8b06a4c6b44e5397c8",
-    "cameras_seed_sha256": "3f6e6b2484e50762d84ae5559bf971f4ef40b2e10b5adf5c3dfd9ca52290e497",
+    "callouts_seed_sha256": "42fc921b9dc6e3512b53195ef90181a27cc3a5e432eb3874ddaed6dfea97ea98",
+    "cameras_seed_sha256": "6bf3e192d3356ef51243307c68359245e7a02edfcc74ac502209b09e56f78197",
     "embedded_script_sha256": "9233c306cce78e9cd7848aab7fc10fb11b348c02f837437c3eb537b736c13e86",
     "extraction_manifest_sha256": "6977294e5af1a052c381730fa09815bae9519336cc75293c17a183f0edd48fcb",
     "sockets_seed_sha256": "6373bd86050051736658eac07ee5c0880459390719cc924ed3007bcec853be29",
     "spatial_seed_sha256": "2046ee9a74524f8387c4714c8b8b0c4c229375ce736e1f8bae94a51a2bc64b62",
-    "table_sha256": "e33eea31994e327bc11dec5348e66618f7713486680e302f3e87a7cbdde67469"
+    "table_sha256": "e33eea31994e327bc11dec5348e66618f7713486680e302f3e87a7cbdde67469",
+    "underside_seed_sha256": "a7f41a77b773f6f556f6ea08be33714c45c4df04321c1c7ce1a7d0ceacafcc4b"
   },
-  "unresolved_geometry": [],
+  "underside": {
+    "focal_lengths": [
+      0.65,
+      0.75,
+      0.85
+    ],
+    "limit": 0.03,
+    "parts": {
+      "bash-coil-screw-front": {
+        "depth_below_board": [
+          -68,
+          -12
+        ],
+        "drawn": [
+          0.402,
+          0.13
+        ],
+        "holds": true,
+        "photographs": [
+          "U1",
+          "U2"
+        ],
+        "read_error_pixels": 1.0,
+        "what": "Front screw of the flange that holds the coil under the Optimus Prime figure",
+        "worst_offset": {
+          "lenses": 0.016,
+          "lenses_and_mixed_reads": 0.017,
+          "lenses_and_read_error": 0.022
+        },
+        "x": 0.398,
+        "x_range": [
+          0.396,
+          0.401
+        ],
+        "y": 0.12,
+        "y_range": [
+          0.115,
+          0.124
+        ]
+      },
+      "bash-coil-screw-rear": {
+        "depth_below_board": [
+          -63,
+          -4
+        ],
+        "drawn": [
+          0.402,
+          0.116
+        ],
+        "holds": true,
+        "photographs": [
+          "U1",
+          "U2"
+        ],
+        "read_error_pixels": 1.0,
+        "what": "Rear screw of the same flange",
+        "worst_offset": {
+          "lenses": 0.015,
+          "lenses_and_mixed_reads": 0.016,
+          "lenses_and_read_error": 0.021
+        },
+        "x": 0.399,
+        "x_range": [
+          0.396,
+          0.402
+        ],
+        "y": 0.107,
+        "y_range": [
+          0.102,
+          0.112
+        ]
+      },
+      "bash-coil-winding": {
+        "depth_below_board": [
+          -46,
+          21
+        ],
+        "holds": true,
+        "photographs": [
+          "U1",
+          "U2"
+        ],
+        "read_error_pixels": 2.1,
+        "what": "Middle of the winding of that coil, which the drawing does not show by itself",
+        "worst_offset": {
+          "lenses": 0.008,
+          "lenses_and_mixed_reads": 0.013,
+          "lenses_and_read_error": 0.023
+        },
+        "x": 0.454,
+        "x_range": [
+          0.451,
+          0.455
+        ],
+        "y": 0.14,
+        "y_range": [
+          0.133,
+          0.143
+        ]
+      },
+      "launcher-foot-left": {
+        "depth_below_board": [
+          -3,
+          0
+        ],
+        "drawn": [
+          0.919,
+          0.822
+        ],
+        "holds": true,
+        "photographs": [
+          "U1",
+          "U3"
+        ],
+        "read_error_pixels": 1.7,
+        "what": "Rear left screw of the foot plate of the auto launcher's coil",
+        "worst_offset": {
+          "lenses": 0.007,
+          "lenses_and_mixed_reads": 0.008,
+          "lenses_and_read_error": 0.01
+        },
+        "x": 0.926,
+        "x_range": [
+          0.926,
+          0.926
+        ],
+        "y": 0.82,
+        "y_range": [
+          0.82,
+          0.82
+        ]
+      },
+      "launcher-foot-right": {
+        "depth_below_board": [
+          -17,
+          -13
+        ],
+        "drawn": [
+          0.985,
+          0.822
+        ],
+        "holds": true,
+        "photographs": [
+          "U1",
+          "U3"
+        ],
+        "read_error_pixels": 2.5,
+        "what": "Rear right screw of the same foot plate",
+        "worst_offset": {
+          "lenses": 0.013,
+          "lenses_and_mixed_reads": 0.014,
+          "lenses_and_read_error": 0.019
+        },
+        "x": 0.997,
+        "x_range": [
+          0.997,
+          0.998
+        ],
+        "y": 0.822,
+        "y_range": [
+          0.822,
+          0.822
+        ]
+      },
+      "left-slingshot-coil": {
+        "depth_below_board": [
+          120,
+          165
+        ],
+        "drawn": [
+          0.303,
+          0.716
+        ],
+        "holds": true,
+        "photographs": [
+          "U1",
+          "U3"
+        ],
+        "read_error_pixels": 1.0,
+        "what": "Rivet on the bracket over the coil of the left slingshot",
+        "worst_offset": {
+          "lenses": 0.005,
+          "lenses_and_mixed_reads": 0.005,
+          "lenses_and_read_error": 0.006
+        },
+        "x": 0.299,
+        "x_range": [
+          0.298,
+          0.3
+        ],
+        "y": 0.715,
+        "y_range": [
+          0.714,
+          0.716
+        ]
+      },
+      "ramp-switch-left": {
+        "depth_below_board": [
+          57,
+          189
+        ],
+        "drawn": [
+          0.476,
+          0.193
+        ],
+        "holds": true,
+        "photographs": [
+          "U1",
+          "U2"
+        ],
+        "read_error_pixels": 7.4,
+        "what": "Left limit switch of the ramp motor",
+        "worst_offset": {
+          "lenses": 0.015,
+          "lenses_and_mixed_reads": 0.017,
+          "lenses_and_read_error": 0.028
+        },
+        "x": 0.486,
+        "x_range": [
+          0.485,
+          0.488
+        ],
+        "y": 0.192,
+        "y_range": [
+          0.185,
+          0.201
+        ]
+      },
+      "ramp-switch-right": {
+        "depth_below_board": [
+          72,
+          233
+        ],
+        "drawn": [
+          0.6,
+          0.194
+        ],
+        "holds": true,
+        "photographs": [
+          "U1",
+          "U2"
+        ],
+        "read_error_pixels": 2.5,
+        "what": "Right limit switch of the ramp motor",
+        "worst_offset": {
+          "lenses": 0.012,
+          "lenses_and_mixed_reads": 0.013,
+          "lenses_and_read_error": 0.017
+        },
+        "x": 0.602,
+        "x_range": [
+          0.596,
+          0.608
+        ],
+        "y": 0.195,
+        "y_range": [
+          0.187,
+          0.206
+        ]
+      },
+      "right-slingshot-coil": {
+        "depth_below_board": [
+          125,
+          168
+        ],
+        "drawn": [
+          0.609,
+          0.72
+        ],
+        "holds": true,
+        "photographs": [
+          "U1",
+          "U3"
+        ],
+        "read_error_pixels": 2.3,
+        "what": "Rivet on the bracket over the coil of the right slingshot",
+        "worst_offset": {
+          "lenses": 0.003,
+          "lenses_and_mixed_reads": 0.003,
+          "lenses_and_read_error": 0.005
+        },
+        "x": 0.609,
+        "x_range": [
+          0.608,
+          0.61
+        ],
+        "y": 0.719,
+        "y_range": [
+          0.718,
+          0.72
+        ]
+      }
+    },
+    "photos": {
+      "U1": {
+        "controls": 18,
+        "image": {
+          "height": 3000,
+          "path": "by-machine/stern.transformers-pro.2011-sale-photographs/pictures/pinside_market_207562_64_7879a257bb2b.jpg",
+          "root": "manuals",
+          "sha256": "f638c66df519411eb4cff28a4d150e85aa0e2246de9b502ec5a697cbf15f3ae6",
+          "width": 2250
+        },
+        "largest_pixels": 8.5,
+        "locator": "Sale advertisement 207562: the whole underside"
+      },
+      "U2": {
+        "controls": 17,
+        "image": {
+          "height": 3000,
+          "path": "by-machine/stern.transformers-pro.2011-sale-photographs/pictures/pinside_market_207562_65_133457f07c0c.jpg",
+          "root": "manuals",
+          "sha256": "a67cc8fddd1de4e8bfbe7bbfd4ce17181543f7dc1a4c74ff34944720a5606215",
+          "width": 2250
+        },
+        "largest_pixels": 15.8,
+        "locator": "Sale advertisement 207562: the rear half, nearer"
+      },
+      "U3": {
+        "controls": 15,
+        "image": {
+          "height": 3000,
+          "path": "by-machine/stern.transformers-pro.2011-sale-photographs/pictures/pinside_market_207562_66_4d71518ae92a.jpg",
+          "root": "manuals",
+          "sha256": "d3035d9ed19552df3b55e17fc10f28b89acbb1e3b397b876895b83e6d58c6897",
+          "width": 2250
+        },
+        "largest_pixels": 13.4,
+        "locator": "Sale advertisement 207562: the front half, nearer"
+      }
+    },
+    "read_by": {
+      "correction": "The first reader's vertical coordinates of the launcher on the drawing were written 1000 pixels too large, outside the enlargement that was read, and are given here without that slip.",
+      "date": "2026-12-25",
+      "focal_lengths": "The main camera of a telephone has a focal length of about 0.75 of the picture's long side; the range is wider than the differences between telephones.",
+      "method": "Two readers read the holes and the parts on gridded enlargements, each without the other's reads, the expected places or the definition; both reads are listed. A camera uses the middle of the two. Holes that a reader gave with an uncertainty of 5 pixels or more, because wires cover them, and one that the readers put 8 pixels apart are left out. The holes were picked on the scan of the bare board, where the middle of each dark hole was measured. The drawing is the one of the playfield bottom, PDF page 48."
+    },
+    "retained_artifacts": {
+      "directory": "by-machine/stern.transformers-pro.2011-sale-photographs",
+      "manifest_sha256": "8cc464c93c1affb7384f744606bdc51e4c32e359dceae1ad9505b30af3904ae2",
+      "root_variable": "PINMAME_MANUALS_ROOT"
+    },
+    "seed": "tools/seeds/stern/transformers-pro-2011-underside.json"
+  },
+  "unresolved_geometry": [
+    {
+      "needed": "Two or three photographs of one lit machine from clearly different heights that show the row of bulbs and the inserts, or the bare panel photographed with a ruler.",
+      "placement": "gi.master.emitter.g1",
+      "reason": "Only one photograph of the retained ones shows the bulbs of the back panel, so nothing measures them. The place comes from the table; the panel's assembly drawing confirms the number of bulbs."
+    },
+    {
+      "needed": "Two or three photographs of one lit machine from clearly different heights that show the row of bulbs and the inserts, or the bare panel photographed with a ruler.",
+      "placement": "gi.master.emitter.g2",
+      "reason": "Only one photograph of the retained ones shows the bulbs of the back panel, so nothing measures them. The place comes from the table; the panel's assembly drawing confirms the number of bulbs."
+    },
+    {
+      "needed": "Two or three photographs of one lit machine from clearly different heights that show the row of bulbs and the inserts, or the bare panel photographed with a ruler.",
+      "placement": "gi.master.emitter.g3",
+      "reason": "Only one photograph of the retained ones shows the bulbs of the back panel, so nothing measures them. The place comes from the table; the panel's assembly drawing confirms the number of bulbs."
+    },
+    {
+      "needed": "Two or three photographs of one lit machine from clearly different heights that show the row of bulbs and the inserts, or the bare panel photographed with a ruler.",
+      "placement": "gi.master.emitter.g4",
+      "reason": "Only one photograph of the retained ones shows the bulbs of the back panel, so nothing measures them. The place comes from the table; the panel's assembly drawing confirms the number of bulbs."
+    },
+    {
+      "needed": "Two or three photographs of one lit machine from clearly different heights that show the row of bulbs and the inserts, or the bare panel photographed with a ruler.",
+      "placement": "gi.master.emitter.g5",
+      "reason": "Only one photograph of the retained ones shows the bulbs of the back panel, so nothing measures them. The place comes from the table; the panel's assembly drawing confirms the number of bulbs."
+    },
+    {
+      "needed": "Two or three photographs of one lit machine from clearly different heights that show the row of bulbs and the inserts, or the bare panel photographed with a ruler.",
+      "placement": "gi.master.emitter.g6",
+      "reason": "Only one photograph of the retained ones shows the bulbs of the back panel, so nothing measures them. The place comes from the table; the panel's assembly drawing confirms the number of bulbs."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the bulb or its reflector, or an underside that shows its holder and the colours of its wires.",
+      "placement": "device.bumblebee-flasher.emitter",
+      "reason": "The second reader could not make out the reflector with confidence on either photograph, and the two reads lie 15 pixels apart on one."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the bulb or its reflector, or an underside that shows its holder and the colours of its wires.",
+      "placement": "device.decepticon-flasher.emitter",
+      "reason": "The place is the table's light. The second reader found the emblem in front of the lamp on one photograph only, so nothing measures it."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the bulb or its reflector, or an underside that shows its holder and the colours of its wires.",
+      "placement": "device.optimus-prime-flasher.emitter",
+      "reason": "The place is the table's light. No photograph shows the bulb, and the box of the coil drawing marks no part."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the bulb or its reflector, or an underside that shows its holder and the colours of its wires.",
+      "placement": "device.right-ramp-flasher.emitter",
+      "reason": "Three photographs show the dome, but with other lenses and the read error it can lie beyond the limit from the table's dome."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the switch or its wire.",
+      "placement": "switch.left-ramp-exit.sensor",
+      "reason": "The two readers read the wire on photograph C 18 pixels apart, too far to hold the table's place."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the switch or its wire.",
+      "placement": "switch.right-ramp-exit.sensor",
+      "reason": "The two readers read the wire up to 26 pixels apart, too far to hold the table's place."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the switch or its wire.",
+      "placement": "switch.optimus-prime-target.sensor",
+      "reason": "The place is the table's target. The photographs show the figure's chest and not the target, and the two readers read the chest 11 pixels apart on one of them."
+    }
+  ],
   "version": 1
 }

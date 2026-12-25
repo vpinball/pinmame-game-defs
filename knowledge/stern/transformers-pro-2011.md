@@ -1,6 +1,6 @@
 # Transformers Pro (Stern, 2011)
 
-Coverage: **author-ready - physical inventory, PinMAME bindings, mechanism behavior, edition differences, and spatial placements validated**
+Coverage: **partial - physical inventory, PinMAME bindings, mechanism behavior, and edition differences validated; thirteen of the playfield positions are open**
 
 ## Identity and evidence precedence
 
@@ -38,11 +38,14 @@ Three lamps stand behind or inside the Megatron figure and are easily confused: 
 
 ## Spatial coordinate model
 
-Positions are normalized: x 0 is left and 1 right, y 0 the rear and 1 the apron. Most come from the VPW table, whose playfield measures 952 by 2164 units, and are confirmed by the callouts of the three factory location drawings. Three kinds of part needed other evidence:
+Positions are normalized: x 0 is left and 1 right, y 0 the rear and 1 the apron. Most come from the VPW table, whose playfield measures 952 by 2164 units, and are confirmed by the callouts of the three factory location drawings. Four kinds of part needed other evidence:
 
-- Parts above the playfield whose drawing label is a box set aside in free space: photographs of one Pro from three directions, the factory flyer and a photograph of another machine place them. That covers the ramp gates, the Energon targets, Optimus Prime, the domes, the sign lamps 53 and 55, the light at the top of Megatron (58), and flashers 20 and 28. For lamp 58 the position is the figure's head; the photographs do not show the lamp itself.
+- Parts above the playfield whose drawing label is a box set aside in free space: photographs of one Pro from three directions, the factory flyer and a photograph of another machine place them. That covers the entries of the ramps, the spinner, the Energon targets, the left ramp's and the slingshots' domes, the Allspark cube, the sign lamps 53 and 55, the light at the top of Megatron (58) and flasher 28. For lamp 58 the position is the figure's head; the photographs do not show the lamp itself.
 - General-illumination sockets: the drilled holes of a bare playfield place them. The photographed undersides of two Pros show 25 of the 29 lit; the other four, at the return lanes, rest on the factory drawing of the playfield bottom, the holes and the table.
-- Parts no source draws individually: the trough and ball-trap contacts are spread along the drawn assemblies, the end switches of the ramp stand at its motor, and the end-of-stroke contacts at the flipper pivots. Where the ramp's relay is mounted is not documented; its position is a projection onto the motor it switches, not a mounting place.
+- Coils and motors under the playfield: the drawing of the playfield bottom shows both slingshot coils, the launcher and the coil under Optimus Prime, and three photographs of the underside of one machine agree with it within 0.03. That last coil sits at about 0.45, 0.14, on the side of the foot at the left as the player sees it, and not at the middle of the figure.
+- Parts no source draws individually: the trough and ball-trap contacts are spread along the drawn assemblies, the end switches of the ramp stand between the two switches that the photographs of the underside show on its motor, because nothing tells which is which, and the end-of-stroke contacts at the flipper pivots. Where the ramp's relay is mounted is not documented; its position is a projection onto the motor it switches, not a mounting place.
+
+Thirteen positions are open and keep the record partial: the six bulbs of the back panel, which only one photograph shows; flashers 17, 20, 23 and 31; the exits of both ramps (switches 10 and 14); and the target in Optimus Prime's leg (switch 51). They keep the best place at hand, most of them the table's.
 
 `reports/spatial/stern/transformers-pro-2011.md` lists every offset and every reason.
 
@@ -61,6 +64,7 @@ Two table details not to copy: the script drives the right-hand slingshot dome f
 - `vpx.transformers-pro-vpw-2.3.1`: known-working Pro script at revision `0c036bb61b4b4e8c778c37559f6795df8cd1521e`, SHA-256 `987b8cae80fbe6cb00c652507fba2eaf422afef8a57852a7e4c59d5b3f9e157b`.
 - `vpx-table.transformers-pro-vpw-2.3.1`: the VPW Pro table 2.3.1, SHA-256 `e33eea31994e327bc11dec5348e66618f7713486680e302f3e87a7cbdde67469`, retained outside the repository.
 - `photo.transformers-pro.pinside-1184` and `scan.transformers-playfield`: photographs of a Pro and a scan of the bare playfield, retained outside the repository with their addresses and hashes.
-- `evidence.transformers-pro-drawing-callouts`, `evidence.transformers-pro-photo-cameras` and `evidence.transformers-pro-lamp-sockets`: the reads and checks behind the positions, under `tools/seeds/stern/`.
+- `photo.transformers-pro.pinside-sale-207562`: three photographs of the underside of another Pro, retained outside the repository.
+- `evidence.transformers-pro-drawing-callouts`, `evidence.transformers-pro-photo-cameras`, `evidence.transformers-pro-lamp-sockets` and `evidence.transformers-pro-underside`: the reads and checks behind the positions, under `tools/seeds/stern/`.
 - `review.pinball-news.transformers.2011`: contemporaneous physical mechanism and edition-difference review.
 - `pinmame.core.4ec52ff0ac13`: pinned SAM implementation and driver family.
