@@ -1,11 +1,9 @@
 {
   "blockers": [
-    "GI 10: factory socket count and complete switched-string membership are not documented by the retained views. The 32 modelled bulb candidates do not prove the total; bumper-cap and any under-apron sockets must be reconciled with an actual wired lamp layout.",
-    "Flashers 15, 25-31: retained table Light/Flasher helpers do not identify every physical bulb center. Mixer 25-27 each have a #906 mini-playfield socket and #89 gear socket; keep both physical quantities but omit unverified coordinates, especially under-disc sockets.",
-    "Lamps 1-5 and 9-12: rear-panel sprite/window anchors do not give the separate physical socket centers. Retain a measured elevation or socket model before placing them.",
-    "Sling switches 55/56: each matrix address covers two physical contacts; the single table sling event does not locate both contacts.",
-    "Observed insert/dome and hidden-coil projections have explicit roles; they must be checked from a physical drawing/measurement before spatial validation. No helper is labelled an observed socket.",
-    "PA-6 System 11C firmware agrees with LA-2 across complete service address/name sweeps, but physical prototype fitment is not established by shared initialization or those sweeps."
+    "Trough switches 11, 12 and 13 and feeder coil 2 share one table coordinate, and outhole switch 10 and coil 1 stand at the table's drain. The location drawing shows the trough as one body without its switches. Resolution path: a photograph of the ball trough from below, taken straight on, with openings of the board around it.",
+    "Flashers 25, 26 and 27: each has a #906 socket under a dome of the Mixmaster and a #89 socket in the gear assembly under the disk, and none of the six is measured. Lamps 33, 34 and 35 are the #44 lamps in the same domes and rest on the table's domes alone. Coil 16 is the motor under the disk. Resolution path: photographs of the raised playfield from two sides, with the domes off, or a drawing of it to scale.",
+    "Flashers 15 (at the Big Shot figure) and 29 (on a bracket beside the Gift of Gab targets) stand above the board and are not measured. Resolution path: two photographs of a complete machine from above that show the bulbs.",
+    "Lamps 1 to 5 and 9 to 12 shine through windows of the back panel; the table's sprites do not give their sockets. Resolution path: a photograph of the front of the panel, straight on, and one of its sockets from behind."
   ],
   "bounds": {
     "bottom": 2100,
@@ -22,11 +20,10 @@
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
       "spatial_placement": "observed",
-      "variant_coverage": "candidate"
+      "variant_coverage": "validated"
     },
     "missing": [
-      "spatial_placement",
-      "variant_differences"
+      "spatial_placement"
     ],
     "status": "partial"
   },
@@ -38,33 +35,1519 @@
   },
   "format": "pinmame-spatial-blockers",
   "machine_id": "bally.dr-dude-and-his-excellent-ray.1990",
-  "markdown": "# Dr. Dude production spatial evidence\n\nStatus: **partial**. Normalize positions as `(x-left)/(right-left)` and `(y-top)/(bottom-top)`, then use the repository's `spatial._round_point` to round to six decimals. The axes run from left to right and rear to apron.\n\nRetained table SHA-256: `2d0e176a9783022357ffa69b5cd1fbd935757e411a735e273c19f878a209adf9`; script: `44f0924de1c33320134185cff9fa7cd09515497221b9ba0b805a4713c318a1eb`; extraction manifest: `45d291221118f56a09325ba8b857eabf6e46a2b999b14d774bf5c1ed008cc0b7` (2,162 files). The world-space OBJ export has SHA-256 `2d5cddbe375813b3664974f70584ea82f9c06c05f595db39eda08f50245bd26a`. The JSON report lists and checks each selected object, raw center and coordinate method against the retained evidence.\n\n## Placement decisions\n\nThe record distinguishes script-bound targets, triggers, insert lights and filament meshes from projections onto insert/dome footprints or hidden mechanisms. A Flasher sprite or broad glow does not establish a physical socket. Return lanes 19/20 follow the physical sides established by the matrix, parts list and ROM labels; the misnumbered drawing and reversed table binding are documented defects. Thirty-two bulb meshes supply candidate GI locations. Their count and collection membership do not establish factory routing or completeness.\n\n## Blockers\n\n- GI 10: factory socket count and complete switched-string membership are not documented by the retained views. The 32 modelled bulb candidates do not prove the total; bumper-cap and any under-apron sockets must be reconciled with an actual wired lamp layout.\n- Flashers 15, 25-31: retained table Light/Flasher helpers do not identify every physical bulb center. Mixer 25-27 each have a #906 mini-playfield socket and #89 gear socket; keep both physical quantities but omit unverified coordinates, especially under-disc sockets.\n- Lamps 1-5 and 9-12: rear-panel sprite/window anchors do not give the separate physical socket centers. Retain a measured elevation or socket model before placing them.\n- Sling switches 55/56: each matrix address covers two physical contacts; the single table sling event does not locate both contacts.\n- Observed insert/dome and hidden-coil projections have explicit roles; they must be checked from a physical drawing/measurement before spatial validation. No helper is labelled an observed socket.\n- PA-6 System 11C firmware agrees with LA-2 across complete service address/name sweeps, but physical prototype fitment is not established by shared initialization or those sweeps.\n\nThe complete semantic inventory remains present. Missing coordinates never remove a fitted lamp or coil. Promotion remains refused until these physical and evidence gaps are resolved.\n",
+  "markdown": "# Dr. Dude production spatial evidence\n\nStatus: **partial**. Table coordinates are normalized as `(x-left)/(right-left)` and `(y-top)/(bottom-top)` with the repository's `spatial._round_point`; measured ones are rounded to three decimals. The axes run from left to right and rear to apron.\n\nRetained table SHA-256: `2d0e176a9783022357ffa69b5cd1fbd935757e411a735e273c19f878a209adf9`; script: `44f0924de1c33320134185cff9fa7cd09515497221b9ba0b805a4713c318a1eb`; extraction manifest: `45d291221118f56a09325ba8b857eabf6e46a2b999b14d774bf5c1ed008cc0b7` (2,162 files). The world-space OBJ export has SHA-256 `2d5cddbe375813b3664974f70584ea82f9c06c05f595db39eda08f50245bd26a`. The JSON report lists each selected object, its raw center and the coordinate method.\n\n## Measured placements\n\nThe photo register (`tools/seeds/bally/dr-dude-and-his-excellent-ray-1990-photo-register.json`) measures 83 placements. The frame is the picture of the playfield that the table lies on. Openings which that picture does not draw are measured on a flat scan of a bare production board. Every place is compared with other images, each fitted by a homography to openings and inserts that the picture shows too. Controls within .02 of a measured part are left out of the fits that measure and check it. The limit is .02.\n\n| Page | Board | Controls | Largest residual | Largest leave-one-out error |\n| --- | --- | ---: | ---: | ---: |\n| bare underside | third board | 50 | 0.0043 | 0.0047 |\n| board scan | first board | 81 | 0.0044 | 0.0045 |\n| fifth board top | fifth board | 69 | 0.0062 | 0.0079 |\n| fourth board underside | fourth board | 41 | 0.0058 | 0.0067 |\n| labelled underside | second board | 20 | 0.0039 | 0.0047 |\n| stripped top | second board | 60 | 0.0036 | 0.0041 |\n| third board top | third board | 62 | 0.0055 | 0.0065 |\n\nA table coordinate stays when it lies within .02 of the measurement; otherwise the measurement is recorded. The offset from the table is empty where the table has no object for the part.\n\n| Placement | x | y | Measured on | Seen on | Largest offset | Offset from the table |\n| --- | ---: | ---: | --- | --- | ---: | ---: |\n| `coil.big-shot.placement-1` | 0.616052 | 0.354975 | board scan | labelled underside, bare underside, fourth board underside | 0.0024 | 0.016 |\n| `coil.l-popper.placement-1` | 0.105599 | 0.183892 | picture | board scan, bare underside, fourth board underside | 0.0067 | 0.0017 |\n| `coil.left-sling.placement-1` | 0.208995 | 0.730488 | picture | board scan, bare underside, fourth board underside | 0.0029 | 0.0176 |\n| `coil.magnet.placement-1` | 0.094767 | 0.548189 | picture | board scan, stripped top, third board top, bare underside, fourth board underside | 0.0037 | 0.0012 |\n| `coil.r-drop.placement-1` | 0.829906 | 0.529059 | board scan | fourth board underside | 0.0018 | 0.0089 |\n| `coil.r-popper.placement-1` | 0.798673 | 0.311636 | picture | board scan, labelled underside, bare underside, fourth board underside | 0.0039 | 0.0018 |\n| `coil.right-sling.placement-1` | 0.691053 | 0.730165 | picture | board scan, bare underside, fourth board underside | 0.0003 | 0.0128 |\n| `flasher.drop-targets.placement-1` | 0.876 | 0.47 | picture | board scan, stripped top, fifth board top, labelled underside, bare underside, fourth board underside | 0.0064 |  |\n| `flasher.heart-of-rock-n-roll.placement-1` | 0.327 | 0.359 | board scan | stripped top, fifth board top, third board top, labelled underside, bare underside, fourth board underside | 0.0033 |  |\n| `flasher.magnetic-personality.placement-1` | 0.047 | 0.576 | picture | board scan, stripped top, fifth board top, third board top, bare underside | 0.0037 |  |\n| `gi.playfield.placement-1` | 0.207373 | 0.807173 | picture | board scan, fifth board top, bare underside, fourth board underside | 0.0034 | 0.0016 |\n| `gi.playfield.placement-10` | 0.038401 | 0.557517 | picture | board scan, stripped top, fifth board top, third board top, bare underside | 0.0047 | 0.0007 |\n| `gi.playfield.placement-11` | 0.866374 | 0.506733 | picture | board scan, stripped top, fifth board top, third board top, labelled underside, bare underside, fourth board underside | 0.0033 | 0.0005 |\n| `gi.playfield.placement-12` | 0.870902 | 0.541927 | picture | board scan, stripped top, fifth board top, third board top, labelled underside, bare underside, fourth board underside | 0.0039 | 0.0009 |\n| `gi.playfield.placement-13` | 0.874461 | 0.576681 | picture | board scan, stripped top, fifth board top, third board top, bare underside, fourth board underside | 0.0026 | 0.0006 |\n| `gi.playfield.placement-14` | 0.875108 | 0.627272 | picture | board scan, stripped top, fifth board top, third board top, bare underside | 0.0035 | 0.0017 |\n| `gi.playfield.placement-15` | 0.043071 | 0.440785 | picture | board scan, stripped top, fifth board top, third board top, labelled underside, bare underside | 0.0045 | 0.0002 |\n| `gi.playfield.placement-16` | 0.167788 | 0.373419 | picture | board scan, stripped top, fifth board top, third board top, labelled underside, bare underside, fourth board underside | 0.0027 | 0.0006 |\n| `gi.playfield.placement-17` | 0.14098 | 0.325426 | picture | board scan, stripped top, fifth board top, third board top, labelled underside, bare underside, fourth board underside | 0.0026 | 0.0006 |\n| `gi.playfield.placement-18` | 0.321349 | 0.377875 | picture | board scan, stripped top, fifth board top, third board top, labelled underside, bare underside, fourth board underside | 0.0027 | 0.0011 |\n| `gi.playfield.placement-19` | 0.80521 | 0.370379 | picture | board scan, stripped top, fifth board top, third board top, labelled underside, bare underside, fourth board underside | 0.0035 | 0.0019 |\n| `gi.playfield.placement-2` | 0.146463 | 0.78812 | picture | board scan, stripped top, fifth board top, third board top, bare underside, fourth board underside | 0.0032 | 0.0006 |\n| `gi.playfield.placement-20` | 0.59172 | 0.36933 | board scan | labelled underside, bare underside, fourth board underside | 0.0023 | 0.0013 |\n| `gi.playfield.placement-21` | 0.576083 | 0.344881 | board scan | labelled underside, bare underside, fourth board underside | 0.0021 | 0.0019 |\n| `gi.playfield.placement-22` | 0.559808 | 0.3213 | board scan | labelled underside, bare underside, fourth board underside | 0.0033 | 0.0032 |\n| `gi.playfield.placement-23` | 0.545447 | 0.297141 | board scan | labelled underside, bare underside, fourth board underside | 0.0026 | 0.0018 |\n| `gi.playfield.placement-24` | 0.528853 | 0.272981 | board scan | labelled underside, bare underside, fourth board underside | 0.0027 | 0.0021 |\n| `gi.playfield.placement-25` | 0.039006 | 0.212173 | picture | board scan, stripped top, fifth board top, third board top, labelled underside, bare underside | 0.0042 | 0.001 |\n| `gi.playfield.placement-26` | 0.140556 | 0.213202 | picture | board scan, stripped top, fifth board top, third board top, labelled underside, bare underside, fourth board underside | 0.0024 | 0.0005 |\n| `gi.playfield.placement-27` | 0.194736 | 0.085766 | picture | board scan, stripped top, fifth board top, bare underside | 0.004 | 0.0004 |\n| `gi.playfield.placement-28` | 0.078435 | 0.122158 | picture | board scan, stripped top, fifth board top, bare underside, fourth board underside | 0.0063 | 0.0006 |\n| `gi.playfield.placement-29` | 0.915301 | 0.086031 | picture | board scan, fifth board top, bare underside | 0.0054 | 0.0003 |\n| `gi.playfield.placement-3` | 0.215268 | 0.751036 | picture | board scan, stripped top, fifth board top, third board top, bare underside, fourth board underside | 0.0031 | 0.0011 |\n| `gi.playfield.placement-30` | 0.952461 | 0.148142 | picture | board scan, stripped top, fifth board top, third board top, bare underside | 0.0079 | 0.0006 |\n| `gi.playfield.placement-31` | 0.889457 | 0.284193 | picture | board scan, stripped top, fifth board top, labelled underside, bare underside, fourth board underside | 0.0052 | 0.0006 |\n| `gi.playfield.placement-32` | 0.881011 | 0.438893 | picture | board scan, stripped top, fifth board top, third board top, labelled underside, bare underside, fourth board underside | 0.0038 | 0.0001 |\n| `gi.playfield.placement-33` | 0.236 | 0.139 | board scan | bare underside | 0.0014 |  |\n| `gi.playfield.placement-34` | 0.46 | 0.161 | board scan | bare underside | 0.0016 |  |\n| `gi.playfield.placement-35` | 0.308 | 0.234 | board scan | labelled underside, bare underside, fourth board underside | 0.0036 |  |\n| `gi.playfield.placement-4` | 0.192577 | 0.716139 | picture | board scan, stripped top, fifth board top, third board top, bare underside, fourth board underside | 0.0024 | 0.0006 |\n| `gi.playfield.placement-5` | 0.693997 | 0.807299 | picture | board scan, stripped top, fifth board top, third board top, bare underside, fourth board underside | 0.0041 | 0.0003 |\n| `gi.playfield.placement-6` | 0.753973 | 0.788183 | picture | board scan, stripped top, fifth board top, third board top, bare underside, fourth board underside | 0.0032 | 0.0022 |\n| `gi.playfield.placement-7` | 0.688174 | 0.750838 | picture | board scan, stripped top, fifth board top, third board top, bare underside, fourth board underside | 0.0015 | 0.0002 |\n| `gi.playfield.placement-8` | 0.710372 | 0.716524 | picture | board scan, stripped top, fifth board top, third board top, bare underside, fourth board underside | 0.0007 | 0.0006 |\n| `gi.playfield.placement-9` | 0.086922 | 0.618446 | picture | board scan, stripped top, fifth board top, third board top, bare underside, fourth board underside | 0.0029 | 0.0006 |\n| `lamp.13.placement-1` | 0.162963 | 0.464603 | picture | board scan, stripped top, fifth board top, third board top | 0.004 | 0.0004 |\n| `lamp.14.placement-1` | 0.13608 | 0.422164 | picture | board scan, stripped top, fifth board top, third board top | 0.0053 | 0.0002 |\n| `lamp.16.placement-1` | 0.061799 | 0.285818 | picture | board scan, stripped top, fifth board top, third board top | 0.0018 | 0.0003 |\n| `lamp.22.placement-1` | 0.584586 | 0.728726 | picture | board scan, stripped top, fifth board top, third board top | 0.0011 | 0.0006 |\n| `lamp.23.placement-1` | 0.60839 | 0.697839 | picture | board scan, stripped top, fifth board top, third board top | 0.0014 | 0.0004 |\n| `lamp.24.placement-1` | 0.632166 | 0.66675 | picture | board scan, stripped top, fifth board top, third board top | 0.0013 | 0.0003 |\n| `lamp.25.placement-1` | 0.51772 | 0.392326 | picture | board scan, stripped top, fifth board top, third board top | 0.0017 | 0.0018 |\n| `lamp.26.placement-1` | 0.500837 | 0.36821 | picture | board scan, fifth board top, third board top | 0.0011 | 0.0003 |\n| `lamp.27.placement-1` | 0.485099 | 0.344379 | picture | board scan, fifth board top, third board top | 0.0011 | 0.0004 |\n| `lamp.28.placement-1` | 0.469407 | 0.320379 | picture | board scan, fifth board top, third board top | 0.0008 | 0.0006 |\n| `lamp.29.placement-1` | 0.452812 | 0.296485 | picture | board scan, fifth board top, third board top | 0.0007 | 0.0009 |\n| `lamp.30.placement-1` | 0.437643 | 0.272306 | picture | board scan, stripped top, fifth board top, third board top | 0.0009 | 0.0005 |\n| `lamp.32.placement-1` | 0.285282 | 0.673686 | picture | board scan, stripped top, fifth board top, third board top | 0.0019 | 0.0004 |\n| `lamp.39.placement-1` | 0.323199 | 0.73399 | picture | board scan, stripped top, fifth board top, third board top | 0.0018 | 0.0002 |\n| `lamp.40.placement-1` | 0.054271 | 0.688623 | picture | board scan, stripped top, fifth board top, third board top | 0.0014 | 0.0005 |\n| `lamp.40.placement-2` | 0.847439 | 0.68961 | picture | board scan, fifth board top, third board top | 0.0022 | 0.0008 |\n| `lamp.41.placement-1` | 0.776637 | 0.50276 | picture | board scan, stripped top, fifth board top, third board top | 0.0018 | 0.0007 |\n| `lamp.44.placement-1` | 0.7202 | 0.574973 | picture | board scan, stripped top, fifth board top, third board top | 0.0011 | 0.0015 |\n| `lamp.45.placement-1` | 0.787091 | 0.585267 | picture | board scan, stripped top, fifth board top, third board top | 0.0016 | 0.0003 |\n| `lamp.46.placement-1` | 0.402993 | 0.488925 | picture | board scan, stripped top, fifth board top, third board top | 0.0016 | 0.0001 |\n| `lamp.47.placement-1` | 0.391336 | 0.458643 | picture | board scan, stripped top, fifth board top, third board top | 0.0029 | 0.0005 |\n| `lamp.48.placement-1` | 0.379184 | 0.428479 | picture | board scan, stripped top, fifth board top, third board top | 0.0008 | 0.0005 |\n| `lamp.59.placement-1` | 0.314632 | 0.52149 | picture | board scan, stripped top, fifth board top, third board top | 0.0015 | 0.0006 |\n| `lamp.6.placement-1` | 0.808836 | 0.439381 | picture | board scan, stripped top, fifth board top, third board top | 0.0026 | 0.0009 |\n| `lamp.7.placement-1` | 0.84163 | 0.406138 | picture | board scan, stripped top, fifth board top, third board top | 0.006 | 0.0006 |\n| `switch.l-popper.placement-1` | 0.105599 | 0.183892 | picture | board scan, bare underside, fourth board underside | 0.0067 | 0.0017 |\n| `switch.left-inlane.placement-1` | 0.14115 | 0.731005 | picture | board scan, bare underside, fourth board underside | 0.0033 | 0.002 |\n| `switch.left-outlane.placement-1` | 0.056985 | 0.737434 | picture | board scan, bare underside | 0.0026 | 0.0024 |\n| `switch.left-sling.placement-1` | 0.214 | 0.705 | picture | board scan, stripped top, fifth board top, third board top, bare underside, fourth board underside | 0.0049 |  |\n| `switch.left-sling.placement-2` | 0.247 | 0.746 | picture | board scan, stripped top, fifth board top, third board top, bare underside, fourth board underside | 0.0024 |  |\n| `switch.mid-bot10.placement-1` | 0.384983 | 0.359063 | picture | board scan, stripped top, fifth board top, third board top, labelled underside, bare underside, fourth board underside | 0.0031 | 0.005 |\n| `switch.mid-mid10.placement-1` | 0.32697 | 0.312661 | picture | board scan, stripped top, fifth board top, third board top, labelled underside, bare underside, fourth board underside | 0.0022 | 0.0033 |\n| `switch.mid-top10.placement-1` | 0.230755 | 0.28667 | picture | board scan, stripped top, fifth board top, third board top, labelled underside, bare underside, fourth board underside | 0.0025 | 0.0043 |\n| `switch.r-popper.placement-1` | 0.798673 | 0.311636 | picture | board scan, labelled underside, bare underside, fourth board underside | 0.0039 | 0.0018 |\n| `switch.right-inlane.placement-1` | 0.762294 | 0.731958 | picture | board scan, fourth board underside | 0.0011 | 0.005 |\n| `switch.right-sling.placement-1` | 0.687 | 0.705 | picture | board scan, stripped top, fifth board top, third board top, bare underside, fourth board underside | 0.0018 |  |\n| `switch.right-sling.placement-2` | 0.656 | 0.746 | picture | board scan, stripped top, fifth board top, third board top, bare underside, fourth board underside | 0.0023 |  |\n| `switch.top-left10.placement-1` | 0.164746 | 0.199762 | picture | board scan, stripped top, fifth board top, third board top, bare underside, fourth board underside | 0.0025 | 0.0028 |\n\n### Placements outside the controls\n\nThese places lie outside the controls of every photograph. Each is accepted because photographs of two boards agree and because controls held out over at least twice the distance come out within the limit. Of the pairs of photographs that meet the terms, the one with the smallest held-out error is recorded.\n\n- `gi.playfield.placement-10`: 0.0083 outside the controls on the scan of a bare board (controls held out as far as 0.0671 from the rest come out within 0.0017) and 0.0087 outside the controls on the third board top (controls held out as far as 0.0539 from the rest come out within 0.0012), where photographs of two boards differ by 0.0018.\n- `gi.playfield.placement-14`: 0.0097 outside the controls on the scan of a bare board (controls held out as far as 0.022 from the rest come out within 0.0019) and 0.0123 outside the controls on the third board top (controls held out as far as 0.0408 from the rest come out within 0.0008), where photographs of two boards differ by 0.0023.\n- `gi.playfield.placement-2`: 0.0105 outside the controls on the scan of a bare board (controls held out as far as 0.0384 from the rest come out within 0.0011) and 0.0364 outside the controls on the third board top (controls held out as far as 0.0761 from the rest come out within 0.0019), where photographs of two boards differ by 0.0025.\n- `gi.playfield.placement-25`: 0.0942 outside the controls on the labelled underside (controls held out as far as 0.2389 from the rest come out within 0.0022) and 0.0704 outside the controls on the third board top (controls held out as far as 0.1589 from the rest come out within 0.0019), where photographs of two boards differ by 0.0007.\n- `gi.playfield.placement-29`: 0.0601 outside the controls on the bare underside (controls held out as far as 0.15 from the rest come out within 0.0016) and 0.0588 outside the controls on the scan of a bare board (controls held out as far as 0.15 from the rest come out within 0.0011), where photographs of two boards differ by 0.0018.\n- `gi.playfield.placement-30`: 0.0433 outside the controls on the bare underside (controls held out as far as 0.1972 from the rest come out within 0.002) and 0.0427 outside the controls on the scan of a bare board (controls held out as far as 0.2541 from the rest come out within 0.0029), where photographs of two boards differ by 0.001.\n- `gi.playfield.placement-6`: 0.0149 outside the controls on the scan of a bare board (controls held out as far as 0.0663 from the rest come out within 0.0022) and 0.0238 outside the controls on the third board top (controls held out as far as 0.0663 from the rest come out within 0.0035), where photographs of two boards differ by 0.0022.\n- `switch.left-outlane.placement-1`: 0.0608 outside the controls on the bare underside (controls held out as far as 0.1268 from the rest come out within 0.0066) and 0.0304 outside the controls on the scan of a bare board (controls held out as far as 0.0705 from the rest come out within 0.0012), where photographs of two boards differ by 0.0022.\n\n## Decisions\n\n- **Switches 46 and 48.** Three leaf contacts stand along the rubber to the right of the left ramp. On the location drawing the leaders of 48, 46 and 47 end at them in this order from the rear, which an independent reader confirmed, and the names Middle Top, Middle Middle and Middle Bottom say the same. One owner's bare board bears S46 beside the middle one. The table gives its rear wall 46 and its middle wall 48, so this record exchanges the two objects.\n- **General illumination.** Every one of the table's 32 bulbs stands at an opening of the board. Yellow, purple and white-violet wires reach the sockets on photographs of wired undersides; the sockets behind the drop targets are hidden there and are named by their equal openings with the same bracket screw, one of them labelled G21. The bulbs of the three jet bumpers are not in the lamp matrix and complete the string at 35.\n- **Flashers 28, 30 and 31.** The openings hold neither a matrix lamp nor a G.I. bulb. Orange supply wires of the C side reach 28 and 30; an owner's labels name 30 and 31.\n- **Slingshots.** Each address has two leaf contacts, one before and one behind the arm.\n- **Lamp 37.** Its bulb stands above the board on a bracket; the table's object keeps the coordinate.\n- **Return lanes 19 and 20** follow the physical sides established by the matrix, the parts list and the ROM names; the misnumbered drawing and the reversed table binding are documented defects.\n- **Lower balloon 01C.** It points at the feed end of the ball trough, and the page prints no 02A, so it stands for the trough feeder.\n\n## Blockers\n\n- Trough switches 11, 12 and 13 and feeder coil 2 share one table coordinate, and outhole switch 10 and coil 1 stand at the table's drain. The location drawing shows the trough as one body without its switches. Resolution path: a photograph of the ball trough from below, taken straight on, with openings of the board around it.\n- Flashers 25, 26 and 27: each has a #906 socket under a dome of the Mixmaster and a #89 socket in the gear assembly under the disk, and none of the six is measured. Lamps 33, 34 and 35 are the #44 lamps in the same domes and rest on the table's domes alone. Coil 16 is the motor under the disk. Resolution path: photographs of the raised playfield from two sides, with the domes off, or a drawing of it to scale.\n- Flashers 15 (at the Big Shot figure) and 29 (on a bracket beside the Gift of Gab targets) stand above the board and are not measured. Resolution path: two photographs of a complete machine from above that show the bulbs.\n- Lamps 1 to 5 and 9 to 12 shine through windows of the back panel; the table's sprites do not give their sockets. Resolution path: a photograph of the front of the panel, straight on, and one of its sockets from behind.\n\nThe complete semantic inventory remains present. Missing coordinates never remove a fitted lamp or coil.\n",
+  "measurements": {
+    "coil.big-shot.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0024,
+      "opening": "h38",
+      "page": "board scan",
+      "seen_on": [
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.016,
+      "x": 0.616052,
+      "y": 0.354975
+    },
+    "coil.l-popper.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0067,
+      "opening": "h16",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0017,
+      "x": 0.105599,
+      "y": 0.183892
+    },
+    "coil.left-sling.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0029,
+      "opening": "h93",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0176,
+      "x": 0.208995,
+      "y": 0.730488
+    },
+    "coil.magnet.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0037,
+      "opening": "h67",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0012,
+      "x": 0.094767,
+      "y": 0.548189
+    },
+    "coil.r-drop.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0018,
+      "opening": "h58",
+      "page": "board scan",
+      "seen_on": [
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0089,
+      "x": 0.829906,
+      "y": 0.529059
+    },
+    "coil.r-popper.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0039,
+      "opening": "h32",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0018,
+      "x": 0.798673,
+      "y": 0.311636
+    },
+    "coil.right-sling.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0003,
+      "opening": "h94",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0128,
+      "x": 0.691053,
+      "y": 0.730165
+    },
+    "flasher.drop-targets.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0064,
+      "opening": "h55",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "x": 0.876,
+      "y": 0.47
+    },
+    "flasher.heart-of-rock-n-roll.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0033,
+      "opening": "h41",
+      "page": "board scan",
+      "seen_on": [
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "x": 0.327,
+      "y": 0.359
+    },
+    "flasher.magnetic-personality.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0037,
+      "opening": "h70",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside"
+      ],
+      "status": "validated",
+      "x": 0.047,
+      "y": 0.576
+    },
+    "gi.playfield.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0034,
+      "opening": "h111",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "fifth board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0016,
+      "x": 0.207373,
+      "y": 0.807173
+    },
+    "gi.playfield.placement-10": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0018,
+        "pages": {
+          "board scan": {
+            "beyond_hull": 0.0083,
+            "held_out": 5,
+            "hold_out_distance": 0.0671,
+            "worst_held_out_error": 0.0017
+          },
+          "third board top": {
+            "beyond_hull": 0.0087,
+            "held_out": 3,
+            "hold_out_distance": 0.0539,
+            "worst_held_out_error": 0.0012
+          }
+        }
+      },
+      "largest_offset": 0.0047,
+      "opening": "h68",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0007,
+      "x": 0.038401,
+      "y": 0.557517
+    },
+    "gi.playfield.placement-11": {
+      "enclosed": true,
+      "largest_offset": 0.0033,
+      "opening": "h60",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0005,
+      "x": 0.866374,
+      "y": 0.506733
+    },
+    "gi.playfield.placement-12": {
+      "enclosed": true,
+      "largest_offset": 0.0039,
+      "opening": "h65",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0009,
+      "x": 0.870902,
+      "y": 0.541927
+    },
+    "gi.playfield.placement-13": {
+      "enclosed": true,
+      "largest_offset": 0.0026,
+      "opening": "h72",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0006,
+      "x": 0.874461,
+      "y": 0.576681
+    },
+    "gi.playfield.placement-14": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0023,
+        "pages": {
+          "board scan": {
+            "beyond_hull": 0.0097,
+            "held_out": 2,
+            "hold_out_distance": 0.022,
+            "worst_held_out_error": 0.0019
+          },
+          "third board top": {
+            "beyond_hull": 0.0123,
+            "held_out": 2,
+            "hold_out_distance": 0.0408,
+            "worst_held_out_error": 0.0008
+          }
+        }
+      },
+      "largest_offset": 0.0035,
+      "opening": "h78",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0017,
+      "x": 0.875108,
+      "y": 0.627272
+    },
+    "gi.playfield.placement-15": {
+      "enclosed": true,
+      "largest_offset": 0.0045,
+      "opening": "h52",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "labelled underside",
+        "bare underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0002,
+      "x": 0.043071,
+      "y": 0.440785
+    },
+    "gi.playfield.placement-16": {
+      "enclosed": true,
+      "largest_offset": 0.0027,
+      "opening": "h44",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0006,
+      "x": 0.167788,
+      "y": 0.373419
+    },
+    "gi.playfield.placement-17": {
+      "enclosed": true,
+      "largest_offset": 0.0026,
+      "opening": "h35",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0006,
+      "x": 0.14098,
+      "y": 0.325426
+    },
+    "gi.playfield.placement-18": {
+      "enclosed": true,
+      "largest_offset": 0.0027,
+      "opening": "h45",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0011,
+      "x": 0.321349,
+      "y": 0.377875
+    },
+    "gi.playfield.placement-19": {
+      "enclosed": true,
+      "largest_offset": 0.0035,
+      "opening": "h43",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0019,
+      "x": 0.80521,
+      "y": 0.370379
+    },
+    "gi.playfield.placement-2": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0025,
+        "pages": {
+          "board scan": {
+            "beyond_hull": 0.0105,
+            "held_out": 2,
+            "hold_out_distance": 0.0384,
+            "worst_held_out_error": 0.0011
+          },
+          "third board top": {
+            "beyond_hull": 0.0364,
+            "held_out": 3,
+            "hold_out_distance": 0.0761,
+            "worst_held_out_error": 0.0019
+          }
+        }
+      },
+      "largest_offset": 0.0032,
+      "opening": "h108",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0006,
+      "x": 0.146463,
+      "y": 0.78812
+    },
+    "gi.playfield.placement-20": {
+      "enclosed": true,
+      "largest_offset": 0.0023,
+      "opening": "n1",
+      "page": "board scan",
+      "seen_on": [
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0013,
+      "x": 0.59172,
+      "y": 0.36933
+    },
+    "gi.playfield.placement-21": {
+      "enclosed": true,
+      "largest_offset": 0.0021,
+      "opening": "n2",
+      "page": "board scan",
+      "seen_on": [
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0019,
+      "x": 0.576083,
+      "y": 0.344881
+    },
+    "gi.playfield.placement-22": {
+      "enclosed": true,
+      "largest_offset": 0.0033,
+      "opening": "n3",
+      "page": "board scan",
+      "seen_on": [
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0032,
+      "x": 0.559808,
+      "y": 0.3213
+    },
+    "gi.playfield.placement-23": {
+      "enclosed": true,
+      "largest_offset": 0.0026,
+      "opening": "n4",
+      "page": "board scan",
+      "seen_on": [
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0018,
+      "x": 0.545447,
+      "y": 0.297141
+    },
+    "gi.playfield.placement-24": {
+      "enclosed": true,
+      "largest_offset": 0.0027,
+      "opening": "n5",
+      "page": "board scan",
+      "seen_on": [
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0021,
+      "x": 0.528853,
+      "y": 0.272981
+    },
+    "gi.playfield.placement-25": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0007,
+        "pages": {
+          "labelled underside": {
+            "beyond_hull": 0.0942,
+            "held_out": 5,
+            "hold_out_distance": 0.2389,
+            "worst_held_out_error": 0.0022
+          },
+          "third board top": {
+            "beyond_hull": 0.0704,
+            "held_out": 7,
+            "hold_out_distance": 0.1589,
+            "worst_held_out_error": 0.0019
+          }
+        }
+      },
+      "largest_offset": 0.0042,
+      "opening": "h21",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "labelled underside",
+        "bare underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.001,
+      "x": 0.039006,
+      "y": 0.212173
+    },
+    "gi.playfield.placement-26": {
+      "enclosed": true,
+      "largest_offset": 0.0024,
+      "opening": "h22",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0005,
+      "x": 0.140556,
+      "y": 0.213202
+    },
+    "gi.playfield.placement-27": {
+      "enclosed": true,
+      "largest_offset": 0.004,
+      "opening": "h3",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "bare underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0004,
+      "x": 0.194736,
+      "y": 0.085766
+    },
+    "gi.playfield.placement-28": {
+      "enclosed": true,
+      "largest_offset": 0.0063,
+      "opening": "h10",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0006,
+      "x": 0.078435,
+      "y": 0.122158
+    },
+    "gi.playfield.placement-29": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0018,
+        "pages": {
+          "bare underside": {
+            "beyond_hull": 0.0601,
+            "held_out": 2,
+            "hold_out_distance": 0.15,
+            "worst_held_out_error": 0.0016
+          },
+          "board scan": {
+            "beyond_hull": 0.0588,
+            "held_out": 4,
+            "hold_out_distance": 0.15,
+            "worst_held_out_error": 0.0011
+          }
+        }
+      },
+      "largest_offset": 0.0054,
+      "opening": "h4",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "fifth board top",
+        "bare underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0003,
+      "x": 0.915301,
+      "y": 0.086031
+    },
+    "gi.playfield.placement-3": {
+      "enclosed": true,
+      "largest_offset": 0.0031,
+      "opening": "h102",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0011,
+      "x": 0.215268,
+      "y": 0.751036
+    },
+    "gi.playfield.placement-30": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.001,
+        "pages": {
+          "bare underside": {
+            "beyond_hull": 0.0433,
+            "held_out": 2,
+            "hold_out_distance": 0.1972,
+            "worst_held_out_error": 0.002
+          },
+          "board scan": {
+            "beyond_hull": 0.0427,
+            "held_out": 8,
+            "hold_out_distance": 0.2541,
+            "worst_held_out_error": 0.0029
+          }
+        }
+      },
+      "largest_offset": 0.0079,
+      "opening": "h15",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0006,
+      "x": 0.952461,
+      "y": 0.148142
+    },
+    "gi.playfield.placement-31": {
+      "enclosed": true,
+      "largest_offset": 0.0052,
+      "opening": "h28",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0006,
+      "x": 0.889457,
+      "y": 0.284193
+    },
+    "gi.playfield.placement-32": {
+      "enclosed": true,
+      "largest_offset": 0.0038,
+      "opening": "h51",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0001,
+      "x": 0.881011,
+      "y": 0.438893
+    },
+    "gi.playfield.placement-33": {
+      "enclosed": true,
+      "largest_offset": 0.0014,
+      "opening": "h8",
+      "page": "board scan",
+      "seen_on": [
+        "bare underside"
+      ],
+      "status": "validated",
+      "x": 0.236,
+      "y": 0.139
+    },
+    "gi.playfield.placement-34": {
+      "enclosed": true,
+      "largest_offset": 0.0016,
+      "opening": "h13",
+      "page": "board scan",
+      "seen_on": [
+        "bare underside"
+      ],
+      "status": "validated",
+      "x": 0.46,
+      "y": 0.161
+    },
+    "gi.playfield.placement-35": {
+      "enclosed": true,
+      "largest_offset": 0.0036,
+      "opening": "h20",
+      "page": "board scan",
+      "seen_on": [
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "x": 0.308,
+      "y": 0.234
+    },
+    "gi.playfield.placement-4": {
+      "enclosed": true,
+      "largest_offset": 0.0024,
+      "opening": "h88",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0006,
+      "x": 0.192577,
+      "y": 0.716139
+    },
+    "gi.playfield.placement-5": {
+      "enclosed": true,
+      "largest_offset": 0.0041,
+      "opening": "h112",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0003,
+      "x": 0.693997,
+      "y": 0.807299
+    },
+    "gi.playfield.placement-6": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0022,
+        "pages": {
+          "board scan": {
+            "beyond_hull": 0.0149,
+            "held_out": 3,
+            "hold_out_distance": 0.0663,
+            "worst_held_out_error": 0.0022
+          },
+          "third board top": {
+            "beyond_hull": 0.0238,
+            "held_out": 3,
+            "hold_out_distance": 0.0663,
+            "worst_held_out_error": 0.0035
+          }
+        }
+      },
+      "largest_offset": 0.0032,
+      "opening": "h109",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0022,
+      "x": 0.753973,
+      "y": 0.788183
+    },
+    "gi.playfield.placement-7": {
+      "enclosed": true,
+      "largest_offset": 0.0015,
+      "opening": "h103",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0002,
+      "x": 0.688174,
+      "y": 0.750838
+    },
+    "gi.playfield.placement-8": {
+      "enclosed": true,
+      "largest_offset": 0.0007,
+      "opening": "h89",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0006,
+      "x": 0.710372,
+      "y": 0.716524
+    },
+    "gi.playfield.placement-9": {
+      "enclosed": true,
+      "largest_offset": 0.0029,
+      "opening": "h76",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0006,
+      "x": 0.086922,
+      "y": 0.618446
+    },
+    "lamp.13.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.004,
+      "opening": "L13",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0004,
+      "x": 0.162963,
+      "y": 0.464603
+    },
+    "lamp.14.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0053,
+      "opening": "L14",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0002,
+      "x": 0.13608,
+      "y": 0.422164
+    },
+    "lamp.16.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0018,
+      "opening": "L16",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0003,
+      "x": 0.061799,
+      "y": 0.285818
+    },
+    "lamp.22.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0011,
+      "opening": "L22",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0006,
+      "x": 0.584586,
+      "y": 0.728726
+    },
+    "lamp.23.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0014,
+      "opening": "L23",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0004,
+      "x": 0.60839,
+      "y": 0.697839
+    },
+    "lamp.24.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0013,
+      "opening": "L24",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0003,
+      "x": 0.632166,
+      "y": 0.66675
+    },
+    "lamp.25.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0017,
+      "opening": "L25",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0018,
+      "x": 0.51772,
+      "y": 0.392326
+    },
+    "lamp.26.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0011,
+      "opening": "L26",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0003,
+      "x": 0.500837,
+      "y": 0.36821
+    },
+    "lamp.27.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0011,
+      "opening": "L27",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0004,
+      "x": 0.485099,
+      "y": 0.344379
+    },
+    "lamp.28.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0008,
+      "opening": "L28",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0006,
+      "x": 0.469407,
+      "y": 0.320379
+    },
+    "lamp.29.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0007,
+      "opening": "L29",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0009,
+      "x": 0.452812,
+      "y": 0.296485
+    },
+    "lamp.30.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0009,
+      "opening": "L30",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0005,
+      "x": 0.437643,
+      "y": 0.272306
+    },
+    "lamp.32.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0019,
+      "opening": "L32",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0004,
+      "x": 0.285282,
+      "y": 0.673686
+    },
+    "lamp.39.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0018,
+      "opening": "L39",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0002,
+      "x": 0.323199,
+      "y": 0.73399
+    },
+    "lamp.40.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0014,
+      "opening": "L40a",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0005,
+      "x": 0.054271,
+      "y": 0.688623
+    },
+    "lamp.40.placement-2": {
+      "enclosed": true,
+      "largest_offset": 0.0022,
+      "opening": "L40b",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0008,
+      "x": 0.847439,
+      "y": 0.68961
+    },
+    "lamp.41.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0018,
+      "opening": "L41",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0007,
+      "x": 0.776637,
+      "y": 0.50276
+    },
+    "lamp.44.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0011,
+      "opening": "L44",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0015,
+      "x": 0.7202,
+      "y": 0.574973
+    },
+    "lamp.45.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0016,
+      "opening": "L45",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0003,
+      "x": 0.787091,
+      "y": 0.585267
+    },
+    "lamp.46.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0016,
+      "opening": "L46",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0001,
+      "x": 0.402993,
+      "y": 0.488925
+    },
+    "lamp.47.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0029,
+      "opening": "L47",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0005,
+      "x": 0.391336,
+      "y": 0.458643
+    },
+    "lamp.48.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0008,
+      "opening": "L48",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0005,
+      "x": 0.379184,
+      "y": 0.428479
+    },
+    "lamp.59.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0015,
+      "opening": "L59",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0006,
+      "x": 0.314632,
+      "y": 0.52149
+    },
+    "lamp.6.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0026,
+      "opening": "L6",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0009,
+      "x": 0.808836,
+      "y": 0.439381
+    },
+    "lamp.7.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.006,
+      "opening": "L7",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top"
+      ],
+      "status": "validated",
+      "table_offset": 0.0006,
+      "x": 0.84163,
+      "y": 0.406138
+    },
+    "switch.l-popper.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0067,
+      "opening": "h16",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0017,
+      "x": 0.105599,
+      "y": 0.183892
+    },
+    "switch.left-inlane.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0033,
+      "opening": "h91",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.002,
+      "x": 0.14115,
+      "y": 0.731005
+    },
+    "switch.left-outlane.placement-1": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0022,
+        "pages": {
+          "bare underside": {
+            "beyond_hull": 0.0608,
+            "held_out": 12,
+            "hold_out_distance": 0.1268,
+            "worst_held_out_error": 0.0066
+          },
+          "board scan": {
+            "beyond_hull": 0.0304,
+            "held_out": 4,
+            "hold_out_distance": 0.0705,
+            "worst_held_out_error": 0.0012
+          }
+        }
+      },
+      "largest_offset": 0.0026,
+      "opening": "h92",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "bare underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0024,
+      "x": 0.056985,
+      "y": 0.737434
+    },
+    "switch.left-sling.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0049,
+      "opening": "h86",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "x": 0.214,
+      "y": 0.705
+    },
+    "switch.left-sling.placement-2": {
+      "enclosed": true,
+      "largest_offset": 0.0024,
+      "opening": "h99",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "x": 0.247,
+      "y": 0.746
+    },
+    "switch.mid-bot10.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0031,
+      "opening": "h42",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.005,
+      "x": 0.384983,
+      "y": 0.359063
+    },
+    "switch.mid-mid10.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0022,
+      "opening": "h33",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0033,
+      "x": 0.32697,
+      "y": 0.312661
+    },
+    "switch.mid-top10.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0025,
+      "opening": "h31",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0043,
+      "x": 0.230755,
+      "y": 0.28667
+    },
+    "switch.r-popper.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0039,
+      "opening": "h32",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "labelled underside",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0018,
+      "x": 0.798673,
+      "y": 0.311636
+    },
+    "switch.right-inlane.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0011,
+      "opening": "h90",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.005,
+      "x": 0.762294,
+      "y": 0.731958
+    },
+    "switch.right-sling.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0018,
+      "opening": "h85",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "x": 0.687,
+      "y": 0.705
+    },
+    "switch.right-sling.placement-2": {
+      "enclosed": true,
+      "largest_offset": 0.0023,
+      "opening": "h100",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "x": 0.656,
+      "y": 0.746
+    },
+    "switch.top-left10.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0025,
+      "opening": "h19",
+      "page": "picture",
+      "seen_on": [
+        "board scan",
+        "stripped top",
+        "fifth board top",
+        "third board top",
+        "bare underside",
+        "fourth board underside"
+      ],
+      "status": "validated",
+      "table_offset": 0.0028,
+      "x": 0.164746,
+      "y": 0.199762
+    }
+  },
   "normalization": "Bounds formula (x-left)/(right-left), (y-top)/(bottom-top), using repository spatial._round_point to six decimals; x=0 left, x=1 right, y=0 rear, y=1 apron",
   "obj_sha256": "2d5cddbe375813b3664974f70584ea82f9c06c05f595db39eda08f50245bd26a",
   "omitted_spatial": [
-    {
-      "binding": {
-        "device": 55,
-        "group": "pinmame.input.switch"
-      },
-      "id": "switch.left-sling",
-      "reason": "Two paired kicker-actuating contacts (A-4834-H + B-8734-1) share this matrix address; table has one sling event. Individual contact centers are not retained, so no spatial placement is invented."
-    },
-    {
-      "binding": {
-        "device": 56,
-        "group": "pinmame.input.switch"
-      },
-      "id": "switch.right-sling",
-      "reason": "Two paired kicker-actuating contacts (A-4834-H + B-8734-1) share this matrix address; table has one sling event. Individual contact centers are not retained, so no spatial placement is invented."
-    },
     {
       "binding": {
         "device": 15,
         "group": "pinmame.output.solenoid"
       },
       "id": "flasher.big-shot",
-      "reason": "Solenoid table PDF 102 prints #89; PDF 103 parts list prints #906. Runtime binding agrees on Big Shot flasher; physical bulb type remains uncertain. No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements."
+      "reason": "Solenoid table PDF 102 prints #89; PDF 103 parts list prints #906. Runtime binding agrees on Big Shot flasher; physical bulb type remains uncertain. Its socket lies at the figure above the playfield and is not measured."
     },
     {
       "binding": {
@@ -72,7 +1555,7 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "flasher.mixmaster-heart",
-      "reason": "Two bulbs per Mixer circuit: mini-playfield A-12336-1/#906 plus gear assembly A-9302/#89. The paginatedscan2-42 says4p only for01C, while its1-36 and the live Operations Manual2-42 say2p, agreeing with assemblies and ROM2F.L. labels. The low01C drawing balloon is not proof of extra apron bulbs. One scriptLight candidate is retained; the under-disc socket has no trustworthy coordinate. No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements."
+      "reason": "Two bulbs per Mixer circuit: mini-playfield A-12336-1/#906 plus gear assembly A-9302/#89. The paginated scan page 2-42 says 4p only for 01C, while its page 1-36 and the live Operations Manual page 2-42 say 2p, agreeing with assemblies and ROM 2 F.L. labels. The lower 01C balloon of the location drawing points at the feed end of the ball trough, and the page prints no 02A, so it stands for the trough feeder 02A and not for apron bulbs. One script Light candidate is retained; the under-disc socket has no trustworthy coordinate."
     },
     {
       "binding": {
@@ -80,7 +1563,7 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "flasher.mixmaster-gab",
-      "reason": "Two bulbs per Mixer circuit: mini-playfield A-12336-1/#906 plus gear assembly A-9302/#89. The paginatedscan2-42 says4p only for01C, while its1-36 and the live Operations Manual2-42 say2p, agreeing with assemblies and ROM2F.L. labels. The low01C drawing balloon is not proof of extra apron bulbs. One scriptLight candidate is retained; the under-disc socket has no trustworthy coordinate. No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements."
+      "reason": "Two bulbs per Mixer circuit: mini-playfield A-12336-1/#906 plus gear assembly A-9302/#89. The paginated scan page 2-42 says 4p only for 01C, while its page 1-36 and the live Operations Manual page 2-42 say 2p, agreeing with assemblies and ROM 2 F.L. labels. The lower 01C balloon of the location drawing points at the feed end of the ball trough, and the page prints no 02A, so it stands for the trough feeder 02A and not for apron bulbs. One script Light candidate is retained; the under-disc socket has no trustworthy coordinate."
     },
     {
       "binding": {
@@ -88,15 +1571,7 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "flasher.mixmaster-magnet",
-      "reason": "Two bulbs per Mixer circuit: mini-playfield A-12336-1/#906 plus gear assembly A-9302/#89. The paginatedscan2-42 says4p only for01C, while its1-36 and the live Operations Manual2-42 say2p, agreeing with assemblies and ROM2F.L. labels. The low01C drawing balloon is not proof of extra apron bulbs. One scriptLight candidate is retained; the under-disc socket has no trustworthy coordinate. No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements."
-    },
-    {
-      "binding": {
-        "device": 28,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "flasher.magnetic-personality",
-      "reason": " No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements."
+      "reason": "Two bulbs per Mixer circuit: mini-playfield A-12336-1/#906 plus gear assembly A-9302/#89. The paginated scan page 2-42 says 4p only for 01C, while its page 1-36 and the live Operations Manual page 2-42 say 2p, agreeing with assemblies and ROM 2 F.L. labels. The lower 01C balloon of the location drawing points at the feed end of the ball trough, and the page prints no 02A, so it stands for the trough feeder 02A and not for apron bulbs. One script Light candidate is retained; the under-disc socket has no trustworthy coordinate."
     },
     {
       "binding": {
@@ -104,23 +1579,7 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "flasher.gift-of-gab",
-      "reason": " No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements."
-    },
-    {
-      "binding": {
-        "device": 30,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "flasher.heart-of-rock-n-roll",
-      "reason": " No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements."
-    },
-    {
-      "binding": {
-        "device": 31,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "flasher.drop-targets",
-      "reason": " No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements."
+      "reason": "The flashlamp stands on a bracket above the playfield beside the Gift of Gab targets; the opening below it only passes its wires. No picture measures its height or place, so no placement is recorded."
     },
     {
       "binding": {
@@ -195,7 +1654,7 @@
       "reason": "Physical rear-panel lamp/window documented by the manual and IPDB54014. Script uses a Flasher sprite/window helper, which is not a socket; spatial omitted until a physical socket measurement or defensible elevation projection is retained."
     }
   ],
-  "promotion_decision": "partial; do not treat missing emitter coordinates/quantities as zero or replace them with glow helpers.",
+  "promotion_decision": "partial; do not treat missing emitter coordinates as zero or replace them with glow helpers.",
   "records": [
     {
       "binding": {
@@ -289,7 +1748,7 @@
       "placement_id": "switch.left-outlane.placement-1",
       "raw_x": 54.25,
       "raw_y": 1548.6115,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0024.",
       "role": "sensor",
       "status": "validated"
     },
@@ -321,9 +1780,9 @@
       "placement_id": "switch.right-inlane.placement-1",
       "raw_x": 725.70374,
       "raw_y": 1537.1115,
-      "reason": "Physical lane geometry taken from opposite-numbered VPX object because the table reverses public19/20 writes; factory/player-view sides retained.",
+      "reason": "The table object at the measured part; see measurements, offset 0.005.",
       "role": "sensor",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -337,9 +1796,9 @@
       "placement_id": "switch.left-inlane.placement-1",
       "raw_x": 134.375,
       "raw_y": 1535.1115,
-      "reason": "Physical lane geometry taken from opposite-numbered VPX object because the table reverses public19/20 writes; factory/player-view sides retained.",
+      "reason": "The table object at the measured part; see measurements, offset 0.002.",
       "role": "sensor",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -529,9 +1988,9 @@
       "placement_id": "switch.r-popper.placement-1",
       "raw_x": 760.3369,
       "raw_y": 654.4346,
-      "reason": "Projection of the switch within its popper onto the script ball-detection trigger; trigger center is not a separate limit-switch body.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0018.",
       "role": "sensor",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -641,9 +2100,9 @@
       "placement_id": "switch.top-left10.placement-1",
       "raw_x": 156.83805000000007,
       "raw_y": 419.4993033333338,
-      "reason": "Leaf contact at this rubber point projected onto the script-bound Wall101 triangle centroid.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0028.",
       "role": "sensor",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -700,12 +2159,12 @@
       },
       "coordinate_method": "polygon_area_centroid",
       "device_id": "switch.mid-mid10",
-      "item_file": "gameitems/Wall.sw46.json",
-      "object": "sw46",
+      "item_file": "gameitems/Wall.sw48.json",
+      "object": "sw48",
       "placement_id": "switch.mid-mid10.placement-1",
-      "raw_x": 219.67834714897884,
-      "raw_y": 602.0062507205298,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "raw_x": 311.2751049928993,
+      "raw_y": 656.5878563683931,
+      "reason": "Center of the table wall at this contact. The table gives the walls at the rear and the middle contact each other's switch number.",
       "role": "sensor",
       "status": "validated"
     },
@@ -721,7 +2180,7 @@
       "placement_id": "switch.mid-bot10.placement-1",
       "raw_x": 366.5034552681276,
       "raw_y": 754.0325304894958,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.005.",
       "role": "sensor",
       "status": "validated"
     },
@@ -732,12 +2191,12 @@
       },
       "coordinate_method": "polygon_area_centroid",
       "device_id": "switch.mid-top10",
-      "item_file": "gameitems/Wall.sw48.json",
-      "object": "sw48",
+      "item_file": "gameitems/Wall.sw46.json",
+      "object": "sw46",
       "placement_id": "switch.mid-top10.placement-1",
-      "raw_x": 311.2751049928993,
-      "raw_y": 656.5878563683931,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "raw_x": 219.67834714897884,
+      "raw_y": 602.0062507205298,
+      "reason": "Center of the table wall at this contact. The table gives the walls at the rear and the middle contact each other's switch number.",
       "role": "sensor",
       "status": "validated"
     },
@@ -785,9 +2244,9 @@
       "placement_id": "switch.l-popper.placement-1",
       "raw_x": 100.53009,
       "raw_y": 386.17255,
-      "reason": "Projection of the switch within its popper onto the script ball-detection trigger; trigger center is not a separate limit-switch body.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0017.",
       "role": "sensor",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -945,9 +2404,9 @@
       "placement_id": "coil.l-popper.placement-1",
       "raw_x": 100.53009,
       "raw_y": 386.17255,
-      "reason": "Mechanism effect projected onto its own fixed table part; not a measurement of the hidden coil body. Reset7 uses a member of its own drop bank, not a sensor driven directly by the coil.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0017.",
       "role": "effect",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -961,9 +2420,9 @@
       "placement_id": "coil.r-popper.placement-1",
       "raw_x": 760.3369,
       "raw_y": 654.4346,
-      "reason": "Mechanism effect projected onto its own fixed table part; not a measurement of the hidden coil body. Reset7 uses a member of its own drop bank, not a sensor driven directly by the coil.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0018.",
       "role": "effect",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -977,9 +2436,9 @@
       "placement_id": "coil.r-drop.placement-1",
       "raw_x": 790.0701,
       "raw_y": 1111.0247,
-      "reason": "Mechanism effect projected onto its own fixed table part; not a measurement of the hidden coil body. Reset7 uses a member of its own drop bank, not a sensor driven directly by the coil.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0089.",
       "role": "effect",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -993,9 +2452,9 @@
       "placement_id": "coil.magnet.placement-1",
       "raw_x": 90.2178,
       "raw_y": 1151.1959,
-      "reason": "Mechanism effect projected onto its own fixed table part; not a measurement of the hidden coil body. Reset7 uses a member of its own drop bank, not a sensor driven directly by the coil.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0012.",
       "role": "effect",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -1009,9 +2468,9 @@
       "placement_id": "coil.big-shot.placement-1",
       "raw_x": 586.48145,
       "raw_y": 745.4476950000001,
-      "reason": "Mechanism effect projected onto its own fixed table part; not a measurement of the hidden coil body. Reset7 uses a member of its own drop bank, not a sensor driven directly by the coil.",
+      "reason": "The table object at the measured part; see measurements, offset 0.016.",
       "role": "effect",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -1057,9 +2516,9 @@
       "placement_id": "coil.left-sling.placement-1",
       "raw_x": 198.96278740148293,
       "raw_y": 1534.024929154763,
-      "reason": "Mechanism effect projected onto its own fixed table part; not a measurement of the hidden coil body. Reset7 uses a member of its own drop bank, not a sensor driven directly by the coil.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0176.",
       "role": "effect",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -1089,9 +2548,9 @@
       "placement_id": "coil.right-sling.placement-1",
       "raw_x": 657.8820086235297,
       "raw_y": 1533.3457047469435,
-      "reason": "Mechanism effect projected onto its own fixed table part; not a measurement of the hidden coil body. Reset7 uses a member of its own drop bank, not a sensor driven directly by the coil.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0128.",
       "role": "effect",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -1121,7 +2580,7 @@
       "placement_id": "lamp.6.placement-1",
       "raw_x": 770.0116,
       "raw_y": 922.6991,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0009.",
       "role": "emitter",
       "status": "validated"
     },
@@ -1137,7 +2596,7 @@
       "placement_id": "lamp.7.placement-1",
       "raw_x": 801.2314,
       "raw_y": 852.89075,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0006.",
       "role": "emitter",
       "status": "validated"
     },
@@ -1185,7 +2644,7 @@
       "placement_id": "lamp.16.placement-1",
       "raw_x": 58.8331,
       "raw_y": 600.21875,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0003.",
       "role": "emitter",
       "status": "validated"
     },
@@ -1201,7 +2660,7 @@
       "placement_id": "lamp.25.placement-1",
       "raw_x": 492.86966,
       "raw_y": 823.8842,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0018.",
       "role": "emitter",
       "status": "validated"
     },
@@ -1217,7 +2676,7 @@
       "placement_id": "lamp.26.placement-1",
       "raw_x": 476.79724,
       "raw_y": 773.2414,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0003.",
       "role": "emitter",
       "status": "validated"
     },
@@ -1233,7 +2692,7 @@
       "placement_id": "lamp.27.placement-1",
       "raw_x": 461.8141,
       "raw_y": 723.1951,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0004.",
       "role": "emitter",
       "status": "validated"
     },
@@ -1249,7 +2708,7 @@
       "placement_id": "lamp.28.placement-1",
       "raw_x": 446.87506,
       "raw_y": 672.7953,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0006.",
       "role": "emitter",
       "status": "validated"
     },
@@ -1265,7 +2724,7 @@
       "placement_id": "lamp.29.placement-1",
       "raw_x": 431.07733,
       "raw_y": 622.6176,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0009.",
       "role": "emitter",
       "status": "validated"
     },
@@ -1281,7 +2740,7 @@
       "placement_id": "lamp.30.placement-1",
       "raw_x": 416.63577,
       "raw_y": 571.8429,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0005.",
       "role": "emitter",
       "status": "validated"
     },
@@ -1313,7 +2772,7 @@
       "placement_id": "lamp.41.placement-1",
       "raw_x": 739.3581,
       "raw_y": 1055.7959,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0007.",
       "role": "emitter",
       "status": "validated"
     },
@@ -1361,7 +2820,7 @@
       "placement_id": "lamp.44.placement-1",
       "raw_x": 685.6303,
       "raw_y": 1207.4435,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0015.",
       "role": "emitter",
       "status": "validated"
     },
@@ -1377,7 +2836,7 @@
       "placement_id": "lamp.46.placement-1",
       "raw_x": 383.6496,
       "raw_y": 1026.7416,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0001.",
       "role": "emitter",
       "status": "validated"
     },
@@ -1393,7 +2852,7 @@
       "placement_id": "lamp.47.placement-1",
       "raw_x": 372.55182,
       "raw_y": 963.1511,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0005.",
       "role": "emitter",
       "status": "validated"
     },
@@ -1409,7 +2868,7 @@
       "placement_id": "lamp.48.placement-1",
       "raw_x": 360.98355,
       "raw_y": 899.8068,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0005.",
       "role": "emitter",
       "status": "validated"
     },
@@ -1649,9 +3108,9 @@
       "placement_id": "lamp.13.placement-1",
       "raw_x": 155.140965,
       "raw_y": 975.6666700000001,
-      "reason": "Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0004.",
       "role": "emitter",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -1665,9 +3124,9 @@
       "placement_id": "lamp.14.placement-1",
       "raw_x": 129.547755,
       "raw_y": 886.5452,
-      "reason": "Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0002.",
       "role": "emitter",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -1761,9 +3220,9 @@
       "placement_id": "lamp.22.placement-1",
       "raw_x": 556.5261,
       "raw_y": 1530.3236499999998,
-      "reason": "Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0006.",
       "role": "emitter",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -1777,9 +3236,9 @@
       "placement_id": "lamp.23.placement-1",
       "raw_x": 579.18703,
       "raw_y": 1465.46105,
-      "reason": "Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0004.",
       "role": "emitter",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -1793,9 +3252,9 @@
       "placement_id": "lamp.24.placement-1",
       "raw_x": 601.8223700000001,
       "raw_y": 1400.17515,
-      "reason": "Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0003.",
       "role": "emitter",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -1809,9 +3268,9 @@
       "placement_id": "lamp.32.placement-1",
       "raw_x": 271.58879,
       "raw_y": 1414.7408500000001,
-      "reason": "Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0004.",
       "role": "emitter",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -1921,9 +3380,9 @@
       "placement_id": "lamp.39.placement-1",
       "raw_x": 307.685335,
       "raw_y": 1541.3788,
-      "reason": "Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0002.",
       "role": "emitter",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -1937,9 +3396,9 @@
       "placement_id": "lamp.45.placement-1",
       "raw_x": 749.3110750000001,
       "raw_y": 1229.06005,
-      "reason": "Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0003.",
       "role": "emitter",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -1969,9 +3428,9 @@
       "placement_id": "lamp.59.placement-1",
       "raw_x": 299.5298,
       "raw_y": 1095.12865,
-      "reason": "Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0006.",
       "role": "emitter",
-      "status": "observed"
+      "status": "validated"
     },
     {
       "binding": {
@@ -1985,7 +3444,7 @@
       "placement_id": "lamp.40.placement-1",
       "raw_x": 51.665718,
       "raw_y": 1446.108,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0005.",
       "role": "emitter",
       "status": "validated"
     },
@@ -2001,7 +3460,7 @@
       "placement_id": "lamp.40.placement-2",
       "raw_x": 806.76215,
       "raw_y": 1448.1808,
-      "reason": "Exact retained script-bound part center; physical identity reconciled against factory layout and retained photograph.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0008.",
       "role": "emitter",
       "status": "validated"
     },
@@ -2033,9 +3492,9 @@
       "placement_id": "gi.playfield.placement-1",
       "raw_x": 197.41928000000001,
       "raw_y": 1695.06405,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0016.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2049,9 +3508,9 @@
       "placement_id": "gi.playfield.placement-2",
       "raw_x": 139.43254000000002,
       "raw_y": 1655.05225,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0006.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2065,9 +3524,9 @@
       "placement_id": "gi.playfield.placement-3",
       "raw_x": 204.93547,
       "raw_y": 1577.17465,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0011.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2081,9 +3540,9 @@
       "placement_id": "gi.playfield.placement-4",
       "raw_x": 183.33357,
       "raw_y": 1503.8922499999999,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0006.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2097,9 +3556,9 @@
       "placement_id": "gi.playfield.placement-5",
       "raw_x": 660.68487,
       "raw_y": 1695.32815,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0003.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2113,9 +3572,9 @@
       "placement_id": "gi.playfield.placement-6",
       "raw_x": 717.78242,
       "raw_y": 1655.1846500000001,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0022.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2129,9 +3588,9 @@
       "placement_id": "gi.playfield.placement-7",
       "raw_x": 655.141775,
       "raw_y": 1576.7594,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0002.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2145,9 +3604,9 @@
       "placement_id": "gi.playfield.placement-8",
       "raw_x": 676.274595,
       "raw_y": 1504.69995,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0006.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2161,9 +3620,9 @@
       "placement_id": "gi.playfield.placement-9",
       "raw_x": 82.74946299999999,
       "raw_y": 1298.73665,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0006.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2177,9 +3636,9 @@
       "placement_id": "gi.playfield.placement-10",
       "raw_x": 36.557536999999996,
       "raw_y": 1170.78495,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0007.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2193,9 +3652,9 @@
       "placement_id": "gi.playfield.placement-11",
       "raw_x": 824.787775,
       "raw_y": 1064.1388000000002,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0005.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2209,9 +3668,9 @@
       "placement_id": "gi.playfield.placement-12",
       "raw_x": 829.0991750000001,
       "raw_y": 1138.0459,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0009.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2225,9 +3684,9 @@
       "placement_id": "gi.playfield.placement-13",
       "raw_x": 832.48695,
       "raw_y": 1211.02915,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0006.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2241,9 +3700,9 @@
       "placement_id": "gi.playfield.placement-14",
       "raw_x": 833.1027750000001,
       "raw_y": 1317.27055,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0017.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2257,9 +3716,9 @@
       "placement_id": "gi.playfield.placement-15",
       "raw_x": 41.003147,
       "raw_y": 925.6483000000001,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0002.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2273,9 +3732,9 @@
       "placement_id": "gi.playfield.placement-16",
       "raw_x": 159.7343,
       "raw_y": 784.1804999999999,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0006.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2289,9 +3748,9 @@
       "placement_id": "gi.playfield.placement-17",
       "raw_x": 134.21320500000002,
       "raw_y": 683.3938599999999,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0006.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2305,9 +3764,9 @@
       "placement_id": "gi.playfield.placement-18",
       "raw_x": 305.9239,
       "raw_y": 793.53656,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0011.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2321,9 +3780,9 @@
       "placement_id": "gi.playfield.placement-19",
       "raw_x": 766.560125,
       "raw_y": 777.7953,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0019.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2337,9 +3796,9 @@
       "placement_id": "gi.playfield.placement-20",
       "raw_x": 563.3171500000001,
       "raw_y": 775.59282,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0013.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2353,9 +3812,9 @@
       "placement_id": "gi.playfield.placement-21",
       "raw_x": 548.43092,
       "raw_y": 724.2502999999999,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0019.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2369,9 +3828,9 @@
       "placement_id": "gi.playfield.placement-22",
       "raw_x": 532.93688,
       "raw_y": 674.7306550000001,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0032.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2385,9 +3844,9 @@
       "placement_id": "gi.playfield.placement-23",
       "raw_x": 519.26593,
       "raw_y": 623.995715,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0018.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2401,9 +3860,9 @@
       "placement_id": "gi.playfield.placement-24",
       "raw_x": 503.46825,
       "raw_y": 573.261,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0021.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2417,9 +3876,9 @@
       "placement_id": "gi.playfield.placement-25",
       "raw_x": 37.133278000000004,
       "raw_y": 445.563475,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.001.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2433,9 +3892,9 @@
       "placement_id": "gi.playfield.placement-26",
       "raw_x": 133.809615,
       "raw_y": 447.72379,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0005.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2449,9 +3908,9 @@
       "placement_id": "gi.playfield.placement-27",
       "raw_x": 185.38828999999998,
       "raw_y": 180.108565,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0004.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2465,9 +3924,9 @@
       "placement_id": "gi.playfield.placement-28",
       "raw_x": 74.669645,
       "raw_y": 256.5315,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0006.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2481,9 +3940,9 @@
       "placement_id": "gi.playfield.placement-29",
       "raw_x": 871.3667499999999,
       "raw_y": 180.665325,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0003.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2497,9 +3956,9 @@
       "placement_id": "gi.playfield.placement-30",
       "raw_x": 906.743105,
       "raw_y": 311.09740999999997,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0006.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2513,9 +3972,9 @@
       "placement_id": "gi.playfield.placement-31",
       "raw_x": 846.762825,
       "raw_y": 596.805355,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0006.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     },
     {
       "binding": {
@@ -2529,9 +3988,9 @@
       "placement_id": "gi.playfield.placement-32",
       "raw_x": 838.7229,
       "raw_y": 921.6755350000001,
-      "reason": "Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
+      "reason": "The table object at the measured part; see measurements, offset 0.0001.",
       "role": "emitter",
-      "status": "candidate"
+      "status": "validated"
     }
   ],
   "script_sha256": "44f0924de1c33320134185cff9fa7cd09515497221b9ba0b805a4713c318a1eb",

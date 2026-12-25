@@ -13,6 +13,7 @@ import re
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+import dr_dude_spatial as spatial
 from build_external_evidence_manifest import check_manifest
 from pinmame_game_defs.jsonio import canonical_bytes, write_bytes
 from pinmame_game_defs.schema_validation import validate_against_schema
@@ -181,6 +182,8 @@ def _outputs(root: Path) -> list[tuple[Path, bytes]]:
 	for slug, machine_id in ((PRODUCTION, PRODUCTION_ID), (PROTOTYPE, PROTOTYPE_ID)):
 		definition, knowledge, target, knowledge_path = _definition(root, slug, machine_id)
 		report, markdown = _report(root, definition, slug, machine_id)
+		if slug == PRODUCTION:
+			spatial.verify(definition, report, root)
 		outputs.extend([(target, canonical_bytes(definition)), (knowledge_path, knowledge),
 			(root / "reports/spatial/bally" / f"{slug}.json", canonical_bytes(report)),
 			(root / "reports/spatial/bally" / f"{slug}.md", markdown)])
@@ -260,7 +263,9 @@ def main() -> None:
 		generate()
 	elif args.verify_retained:
 		values = [os.environ.get(name) for name in ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")]
-		verify_retained(*(Path(value) if value else None for value in values))
+		roots = [Path(value) if value else None for value in values]
+		verify_retained(*roots)
+		spatial.verify_external(ROOT, roots[0], roots[2])
 	else:
 		check()
 

@@ -1,6 +1,7 @@
 """Fail-closed tests for the seed materializer, independent of retained evidence."""
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -80,7 +81,7 @@ class MaterializerTests(unittest.TestCase):
 			curator._prototype_contract(data)
 
 	def test_prototype_opposing_status_fails_before_writes(self) -> None:
-		with tempfile.TemporaryDirectory() as temp, patch.object(curator, "validate_against_schema", return_value=[]), patch.object(curator, "validate_machine", return_value=[]):
+		with tempfile.TemporaryDirectory() as temp, patch.object(curator, "validate_against_schema", return_value=[]), patch.object(curator, "validate_machine", return_value=[]), patch.object(curator.spatial, "verify"):
 			root = Path(temp)
 			setup(root)
 			opposing = root / "machines/author-ready/bally" / f"{curator.PROTOTYPE}.json"
@@ -92,7 +93,7 @@ class MaterializerTests(unittest.TestCase):
 			self.assertFalse((root / "machines/partial/bally" / f"{curator.PRODUCTION}.json").exists())
 
 	def test_generation_drift_and_opposing_status(self) -> None:
-		with tempfile.TemporaryDirectory() as temp, patch.object(curator, "validate_against_schema", return_value=[]), patch.object(curator, "validate_machine", return_value=[]):
+		with tempfile.TemporaryDirectory() as temp, patch.object(curator, "validate_against_schema", return_value=[]), patch.object(curator, "validate_machine", return_value=[]), patch.object(curator.spatial, "verify"):
 			root = Path(temp)
 			setup(root)
 			curator.generate(root)
@@ -111,7 +112,7 @@ class MaterializerTests(unittest.TestCase):
 			self.assertEqual(b"keep", opposing.read_bytes())
 
 	def test_report_envelope_and_mandatory_seeds_fail_before_writes(self) -> None:
-		with tempfile.TemporaryDirectory() as temp, patch.object(curator, "validate_against_schema", return_value=[]), patch.object(curator, "validate_machine", return_value=[]):
+		with tempfile.TemporaryDirectory() as temp, patch.object(curator, "validate_against_schema", return_value=[]), patch.object(curator, "validate_machine", return_value=[]), patch.object(curator.spatial, "verify"):
 			root = Path(temp)
 			setup(root)
 			report = json.loads((root / curator.SPATIAL_SEED).read_bytes())
@@ -237,7 +238,8 @@ class CuratedSeedTests(unittest.TestCase):
 		self.assertFalse(a is not None and a == b)
 		self.assertIsNone(b)
 		self.assertEqual("partial", self.prod["coverage"]["status"])
-		self.assertEqual({"spatial_placement", "variant_differences"}, set(self.prod["coverage"]["missing"]))
+		self.assertEqual(["spatial_placement"], self.prod["coverage"]["missing"])
+		self.assertEqual("compatible", next(x for x in self.prod["drivers"] if x["id"] == "dd_p6")["physical_compatibility"])
 		self.assertEqual("partial", self.wpc["coverage"]["status"])
 		self.assertTrue({"spatial_placement", "output_semantics", "identity"} <= set(self.wpc["coverage"]["missing"]))
 
@@ -299,9 +301,9 @@ class CuratedSeedTests(unittest.TestCase):
 			self.assertFalse(device.get("spatial", {}).get("placements", []))
 			self.assertFalse(any(r["binding"] == device["binding"] for r in self.report["records"]))
 		gi = by_binding(self.prod, "outputs", curator.SOLENOID_GROUP, 10)
-		self.assertNotIn("quantity", gi["physical"])
-		self.assertEqual("candidate", gi["spatial"]["status"])
-		self.assertEqual(32, len(gi["spatial"]["placements"]))
+		self.assertEqual(35, gi["physical"]["quantity"])
+		self.assertEqual("validated", gi["spatial"]["status"])
+		self.assertEqual([f"gi.playfield.placement-{n}" for n in range(1, 36)], [p["id"] for p in gi["spatial"]["placements"]])
 		for group, n in ((curator.SWITCH_GROUP, 52), (curator.SOLENOID_GROUP, 17)):
 			coll = "inputs" if group == curator.SWITCH_GROUP else "outputs"
 			placement = by_binding(self.prod, coll, group, n)["spatial"]["placements"][0]
@@ -312,6 +314,47 @@ class CuratedSeedTests(unittest.TestCase):
 			self.assertTrue(x > 0.5 if operator == "right" else x < 0.5)
 			self.assertIn("defect", device["physical"]["notes"].lower())
 
+	def test_sound_diagnostic_reaches_nothing(self) -> None:
+		device = by_binding(self.prod, "inputs", curator.SWITCH_GROUP, -4)
+		self.assertEqual(("unused", "unused"), (device["availability"], device["spatial"]["reason"]))
+
+	def test_middle_contacts_stand_in_the_order_of_their_names(self) -> None:
+		for definition, numbers in ((self.prod, (48, 46, 47)), (self.wpc, (68, 66, 67))):
+			places = [by_binding(definition, "inputs", curator.SWITCH_GROUP, n)["spatial"]["placements"][0] for n in numbers]
+			self.assertEqual([(0.230755, 0.28667), (0.32697, 0.312661), (0.384983, 0.359063)], [(p["x"], p["y"]) for p in places])
+
+	def test_measured_placements_follow_the_register(self) -> None:
+		spatial = curator.spatial
+		rows = spatial.measurements(spatial.read_seed(ROOT), spatial.table_points(self.report))
+		self.assertEqual(83, len(rows))
+		self.assertEqual({"validated"}, {row["status"] for row in rows.values()})
+		self.assertLess(max(row["largest_offset"] for row in rows.values()), 0.01)
+		self.assertLess(max(row.get("table_offset", 0) for row in rows.values()), spatial.TABLE_AGREEMENT)
+		self.assertEqual({f"gi.playfield.placement-{n}" for n in (2, 6, 10, 14, 25, 29, 30)} | {"switch.left-outlane.placement-1"},
+			{name for name, row in rows.items() if "extrapolation" in row})
+		spatial.verify(self.prod, self.report, ROOT)
+		moved = copy.deepcopy(self.prod)
+		by_binding(moved, "outputs", curator.SOLENOID_GROUP, 31)["spatial"]["placements"][0]["x"] += 0.001
+		with self.assertRaisesRegex(RuntimeError, "drop-targets"):
+			spatial.verify(moved, self.report, ROOT)
+		dropped = copy.deepcopy(self.prod)
+		by_binding(dropped, "outputs", curator.SOLENOID_GROUP, 10)["physical"]["quantity"] = 34
+		with self.assertRaisesRegex(RuntimeError, "general illumination"):
+			spatial.verify(dropped, self.report, ROOT)
+		stale = copy.deepcopy(self.report)
+		stale["measurements"]["lamp.32.placement-1"]["largest_offset"] = 0
+		with self.assertRaisesRegex(RuntimeError, "measurements"):
+			spatial.verify(self.prod, stale, ROOT)
+
+	def test_open_places_stay_open(self) -> None:
+		placed = {number: by_binding(self.prod, "outputs", curator.LAMP_GROUP, number).get("spatial", {}).get("status") for number in (1, 2, 3, 4, 5, 9, 10, 11, 12, 33, 34, 35)}
+		self.assertEqual({"observed"}, {placed.pop(number) for number in (33, 34, 35)})
+		self.assertEqual({None}, set(placed.values()))
+		for number in (15, 25, 26, 27, 29):
+			self.assertNotIn("spatial", by_binding(self.prod, "outputs", curator.SOLENOID_GROUP, number))
+		for number in (10, 11, 12, 13):
+			self.assertEqual("observed", by_binding(self.prod, "inputs", curator.SWITCH_GROUP, number)["spatial"]["status"])
+
 	def test_retained_evidence_and_coordinate_recomputation(self) -> None:
 		names = ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")
 		values = [os.environ.get(name) for name in names]
@@ -320,6 +363,7 @@ class CuratedSeedTests(unittest.TestCase):
 		self.assertTrue(all(values), "all three evidence roots are required when any is configured")
 		vpx, manuals, review = (Path(value) for value in values)
 		curator.verify_retained(vpx, manuals, review, root=ROOT)
+		curator.spatial.verify_external(ROOT, vpx, review)
 		register = curator._json(ROOT / curator.EVIDENCE_REGISTER, "register")
 		entries = {(x["root"], x["path"]): x for x in register["files"]}
 		for source_id, suffix in (("runtime.dr-dude.s11", "/runtime/summary.json"), ("runtime.dr-dude.wpc", "/runtime-wpc/summary.json")):

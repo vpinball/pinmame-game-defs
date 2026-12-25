@@ -187,7 +187,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 235 | Dungeons & Dragons | `bally.dungeons-dragons.1987` | 88% |
 | 236 | Evel Knievel | `bally.evel-knievel.1977` | 100% |
 | 237 | Godzilla | `sega.godzilla.1998` | 50% |
-| 238 | Dr. Dude | `bally.dr-dude-and-his-excellent-ray.1990` | 88% |
+| 238 | Dr. Dude | `bally.dr-dude-and-his-excellent-ray.1990` | 94% |
 | 239 | Big Hurt | `gottlieb.frank-thomas-big-hurt.1995` | 94% |
 | 239 | Austin Powers | `stern.austin-powers.2001` | 88% |
 | 241 | Sinbad | `gottlieb.sinbad.1978` | 100% |

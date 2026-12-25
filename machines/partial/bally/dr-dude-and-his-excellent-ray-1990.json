@@ -14,11 +14,10 @@
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
       "spatial_placement": "observed",
-      "variant_coverage": "candidate"
+      "variant_coverage": "validated"
     },
     "missing": [
-      "spatial_placement",
-      "variant_differences"
+      "spatial_placement"
     ],
     "status": "partial"
   },
@@ -120,8 +119,8 @@
       "flags": 0,
       "id": "dd_p6",
       "manufacturer": "Bally",
-      "physical_compatibility": "unknown",
-      "variant_notes": "PA-6 shares S11C initialization and sound and exercised I/O agrees with LA-2; physical prototype fitment remains unknown.",
+      "physical_compatibility": "compatible",
+      "variant_notes": "PA-6 prototype program, a CORE_CLONEDEF of dd_l2: it runs the same static ddGameData (GEN_S11C, A/C relay 12, FLIP_SWNO(58,57), S11_MUXSW2) with the same init_dd and sound board. Its Coil Test, Single Lamps and Switch Levels tests name and drive all 30 coil steps, 64 lamps and 72 switch readings as LA-2 does, so it addresses no device that the production machine lacks and lacks none that it has. No source shows the equipment of a System 11C prototype cabinet, so the program is graded compatible, not identical.",
       "year": "1990"
     }
   ],
@@ -257,7 +256,7 @@
           "value": "-4"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": -4,
         "group": "pinmame.input.switch"
@@ -265,29 +264,25 @@
       "id": "switch.diagnostic-minus-4",
       "kind": "switch",
       "label": "Sound Diagnostic",
-      "normally_closed": false,
       "physical": {
-        "location": "cabinet or service"
+        "notes": "System 11 sound diagnostic input (S11_SWSOUNDDIAG) on the S11_COMINPORT keyboard port. SWITCH_UPDATE(s11) passes it to sndbrd_0_diag, but GEN_S11C initializes only sound board 1 (SNDBRD_S11CS), so board 0 has no interface and sndbrd_diag does nothing: on this machine neither the ROM nor the emulated sound board reads it."
       },
       "provenance": {
         "source_refs": [
-          "manual.dr-dude.1990",
           "pinmame.dd.s11",
-          "runtime.dr-dude.s11",
-          "pinmame.s11.core",
-          "pinmame.public.core"
+          "pinmame.s11.core"
         ],
         "status": "validated"
       },
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.dr-dude.1990",
-            "pinmame.dd.s11"
+            "pinmame.dd.s11",
+            "pinmame.s11.core"
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -1251,6 +1246,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): the slot of the rollover, measured on the picture of the playfield and seen within 0.0026 on the scan of a bare board and the bare underside; it lies 0.0608 outside the controls on the bare underside (controls held out as far as 0.1268 from the rest come out within 0.0066) and 0.0304 outside the controls on the scan of a bare board (controls held out as far as 0.0705 from the rest come out within 0.0012), where photographs of two boards differ by 0.0022; the table's object lies 0.0024 away and gives the coordinate.",
         "part_number": "5647-12073-19"
       },
       "provenance": {
@@ -1271,7 +1267,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
               "status": "validated"
@@ -1375,7 +1371,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory matrix, parts list and ROM names assign 19 Right Return and 20 Left Return; the location drawing misnumbers left return 17 and right return 20. Retained script Sw19/Sw20 geometry is reversed. Physical positions use the other lane object, preserving public addresses; this is a table defect, not disputed physical identity. Spatial: Physical lane geometry taken from opposite-numbered VPX object because the table reverses public 19/20 writes; factory/player-view sides retained.",
+        "notes": "Factory matrix, parts list and ROM names assign 19 Right Return and 20 Left Return; the location drawing misnumbers left return 17 and right return 20. Retained script Sw19/Sw20 geometry is reversed. Physical positions use the other lane object, preserving public addresses; this is a table defect, not disputed physical identity. Position (see the spatial report): the slot of the rollover, measured on the picture of the playfield and seen within 0.0011 on the scan of a bare board and the fourth board underside; the table's object lies 0.005 away and gives the coordinate.",
         "part_number": "5647-12073-19"
       },
       "provenance": {
@@ -1396,10 +1392,10 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1407,7 +1403,7 @@
             "y": 0.731958
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-3",
@@ -1438,7 +1434,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory matrix, parts list and ROM names assign 19 Right Return and 20 Left Return; the location drawing misnumbers left return 17 and right return 20. Retained script Sw19/Sw20 geometry is reversed. Physical positions use the other lane object, preserving public addresses; this is a table defect, not disputed physical identity. Spatial: Physical lane geometry taken from opposite-numbered VPX object because the table reverses public 19/20 writes; factory/player-view sides retained.",
+        "notes": "Factory matrix, parts list and ROM names assign 19 Right Return and 20 Left Return; the location drawing misnumbers left return 17 and right return 20. Retained script Sw19/Sw20 geometry is reversed. Physical positions use the other lane object, preserving public addresses; this is a table defect, not disputed physical identity. Position (see the spatial report): the slot of the rollover, measured on the picture of the playfield and seen within 0.0033 on the scan of a bare board, the bare underside and the fourth board underside; the table's object lies 0.002 away and gives the coordinate.",
         "part_number": "5647-12073-19"
       },
       "provenance": {
@@ -1459,10 +1455,10 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1470,7 +1466,7 @@
             "y": 0.731005
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-3",
@@ -2192,7 +2188,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Spatial: Projection of the switch within its popper onto the script ball-detection trigger; trigger center is not a separate limit-switch body.",
+        "notes": "Position (see the spatial report): the hole of the ball popper, measured on the picture of the playfield and seen within 0.0039 on the scan of a bare board, the labelled underside, the bare underside and the fourth board underside; the table's object lies 0.0018 away and gives the coordinate.",
         "part_number": "A-11657"
       },
       "provenance": {
@@ -2213,10 +2209,10 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2224,7 +2220,7 @@
             "y": 0.311636
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-4",
@@ -2627,7 +2623,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Spatial: Leaf contact at this rubber point projected onto the script-bound Wall101 triangle centroid.",
+        "notes": "Position (see the spatial report): the hole of its leaf contact, measured on the picture of the playfield and seen within 0.0025 on the scan of a bare board, the stripped top, the fifth board top, the third board top, the bare underside and the fourth board underside; the table's object lies 0.0028 away and gives the coordinate.",
         "part_number": "B-4834-K-2"
       },
       "provenance": {
@@ -2648,10 +2644,10 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2659,7 +2655,7 @@
             "y": 0.199762
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-5",
@@ -3017,6 +3013,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "The location drawing ends the leaders of 48, 46 and 47 at three small circles in this order from the rear, as the names Middle Top, Middle Middle and Middle Bottom say. The table gives its rear wall 46 and its middle wall 48; this is a table defect. Position (see the spatial report): the hole of its leaf contact, the middle one of three along the rubber, measured on the picture of the playfield and seen within 0.0022 on the scan of a bare board, the stripped top, the fifth board top, the third board top, the labelled underside, the bare underside and the fourth board underside; the table's object lies 0.0033 away and gives the coordinate.",
         "part_number": "B-4834-k"
       },
       "provenance": {
@@ -3037,15 +3034,15 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.230755,
-            "y": 0.28667
+            "x": 0.32697,
+            "y": 0.312661
           }
         ],
         "status": "validated"
@@ -3079,6 +3076,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): the hole of its leaf contact, the front one of three along the rubber, measured on the picture of the playfield and seen within 0.0031 on the scan of a bare board, the stripped top, the fifth board top, the third board top, the labelled underside, the bare underside and the fourth board underside; the table's object lies 0.005 away and gives the coordinate.",
         "part_number": "B-4834-k"
       },
       "provenance": {
@@ -3099,7 +3097,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
               "status": "validated"
@@ -3141,6 +3139,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "The location drawing ends the leaders of 48, 46 and 47 at three small circles in this order from the rear, as the names Middle Top, Middle Middle and Middle Bottom say. The table gives its rear wall 46 and its middle wall 48; this is a table defect. Position (see the spatial report): the hole of its leaf contact, the rear one of three along the rubber, measured on the picture of the playfield and seen within 0.0025 on the scan of a bare board, the stripped top, the fifth board top, the third board top, the labelled underside, the bare underside and the fourth board underside; the table's object lies 0.0043 away and gives the coordinate.",
         "part_number": "B-4834-J"
       },
       "provenance": {
@@ -3161,15 +3160,15 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.32697,
-            "y": 0.312661
+            "x": 0.230755,
+            "y": 0.28667
           }
         ],
         "status": "validated"
@@ -3328,7 +3327,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Spatial: Projection of the switch within its popper onto the script ball-detection trigger; trigger center is not a separate limit-switch body.",
+        "notes": "Position (see the spatial report): the hole of the ball popper, measured on the picture of the playfield and seen within 0.0067 on the scan of a bare board, the bare underside and the fourth board underside; the table's object lies 0.0017 away and gives the coordinate.",
         "part_number": "A-11657"
       },
       "provenance": {
@@ -3349,10 +3348,10 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3360,7 +3359,7 @@
             "y": 0.183892
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-8",
@@ -3577,7 +3576,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Two paired kicker-actuating contacts (A-4834-H + B-8734-1) share this matrix address; table has one sling event. Individual contact centers are not retained, so no spatial placement is invented.",
+        "notes": "Two leaf contacts (A-4834-H and B-8734-1) share this address, one before and one behind the kicker arm. Position (see the spatial report): Placement 1: the hole of the rear contact, measured on the picture of the playfield and seen within 0.0049 on the scan of a bare board, the stripped top, the fifth board top, the third board top, the bare underside and the fourth board underside. Placement 2: the hole of the front contact, measured on the picture of the playfield and seen within 0.0024 on the scan of a bare board, the stripped top, the fifth board top, the third board top, the bare underside and the fourth board underside. The wired undersides show a leaf stack at each; the leader of the location drawing ends at the rear one.",
         "part_number": "-",
         "quantity": 2,
         "switch_type": "leaf"
@@ -3589,6 +3588,39 @@
           "runtime.dr-dude.s11",
           "pinmame.s11.core",
           "pinmame.public.core"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.left-sling.placement-1",
+            "provenance": {
+              "source_refs": [
+                "photos.dr-dude.boards",
+                "manual.dr-dude.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.214,
+            "y": 0.705
+          },
+          {
+            "id": "switch.left-sling.placement-2",
+            "provenance": {
+              "source_refs": [
+                "photos.dr-dude.boards",
+                "manual.dr-dude.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.247,
+            "y": 0.746
+          }
         ],
         "status": "validated"
       },
@@ -3621,7 +3653,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Two paired kicker-actuating contacts (A-4834-H + B-8734-1) share this matrix address; table has one sling event. Individual contact centers are not retained, so no spatial placement is invented.",
+        "notes": "Two leaf contacts (A-4834-H and B-8734-1) share this address, one before and one behind the kicker arm. Position (see the spatial report): Placement 1: the hole of the rear contact, measured on the picture of the playfield and seen within 0.0018 on the scan of a bare board, the stripped top, the fifth board top, the third board top, the bare underside and the fourth board underside. Placement 2: the hole of the front contact, measured on the picture of the playfield and seen within 0.0023 on the scan of a bare board, the stripped top, the fifth board top, the third board top, the bare underside and the fourth board underside. The wired undersides show a leaf stack at each; the leader of the location drawing ends at the rear one.",
         "part_number": "-",
         "quantity": 2,
         "switch_type": "leaf"
@@ -3633,6 +3665,39 @@
           "runtime.dr-dude.s11",
           "pinmame.s11.core",
           "pinmame.public.core"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.right-sling.placement-1",
+            "provenance": {
+              "source_refs": [
+                "photos.dr-dude.boards",
+                "manual.dr-dude.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.687,
+            "y": 0.705
+          },
+          {
+            "id": "switch.right-sling.placement-2",
+            "provenance": {
+              "source_refs": [
+                "photos.dr-dude.boards",
+                "manual.dr-dude.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.656,
+            "y": 0.746
+          }
         ],
         "status": "validated"
       },
@@ -4750,7 +4815,7 @@
       "label": "Top Left Popper",
       "physical": {
         "location": "playfield",
-        "notes": "Assembly page gives AE-24-900; solenoid table prints AE-26-1200. Spatial: Mechanism effect projected onto its own fixed table part; not a measurement of the hidden coil body.",
+        "notes": "Assembly page gives AE-24-900; solenoid table prints AE-26-1200. Position (see the spatial report): the hole of the ball popper that the coil fires through, measured on the picture of the playfield and seen within 0.0067 on the scan of a bare board, the bare underside and the fourth board underside; the table's object lies 0.0017 away and gives the coordinate.",
         "part_number": "AE-24-900",
         "quantity": 1
       },
@@ -4772,10 +4837,10 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -4783,7 +4848,7 @@
             "y": 0.183892
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "5J1-6; 5J4-7 (A)",
@@ -4808,7 +4873,7 @@
       "label": "Middle Right Popper",
       "physical": {
         "location": "playfield",
-        "notes": "Assembly page gives AE-24-900; solenoid table prints AE-23-800. Spatial: Mechanism effect projected onto its own fixed table part; not a measurement of the hidden coil body.",
+        "notes": "Assembly page gives AE-24-900; solenoid table prints AE-23-800. Position (see the spatial report): the hole of the ball popper that the coil fires through, measured on the picture of the playfield and seen within 0.0039 on the scan of a bare board, the labelled underside, the bare underside and the fourth board underside; the table's object lies 0.0018 away and gives the coordinate.",
         "part_number": "AE-24-900",
         "quantity": 1
       },
@@ -4830,10 +4895,10 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -4841,7 +4906,7 @@
             "y": 0.311636
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "5J1-5; 5J4-6 (A)",
@@ -4952,7 +5017,7 @@
       "label": "Right Drop Target Reset",
       "physical": {
         "location": "playfield",
-        "notes": "Assembly page gives AE-24-900; solenoid table prints AE-23-800. Spatial: Mechanism effect projected onto its own fixed table part; not a measurement of the hidden coil body. Reset 7 uses a member of its own drop bank, not a sensor driven directly by the coil.",
+        "notes": "Assembly page gives AE-24-900; solenoid table prints AE-23-800. Position (see the spatial report): the middle of the slot of the target bank, which the reset coil under the board lifts, measured on the scan of a bare board and seen within 0.0018 on the fourth board underside; the table's object lies 0.0089 away and gives the coordinate.",
         "part_number": "AE-24-900",
         "quantity": 1
       },
@@ -4974,10 +5039,10 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -4985,7 +5050,7 @@
             "y": 0.529059
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "5J1-2; 5J4-2 (A)",
@@ -5093,8 +5158,9 @@
       "physical": {
         "assembly_part_number": "C-11998-1",
         "location": "playfield",
-        "notes": "Physical relay cuts the playfield GI when solenoid 10 is active; SetGI inverts it for visuals. This output represents its controlled emitters, not a dedicated GI callback. Exact factory emitter count/routing remains open; pBulb meshes and three bumper lamps are retained as candidate positions only. Spatial: Candidate bulb geometry only: these 32 individually modelled bulbs are not a machine-side GI count or proven string membership. Three bumper cap bulbs and any apron/back-panel sockets remain separately unverified; no quantity is asserted.",
-        "part_number": "5580-09555-01"
+        "notes": "The relay cuts the playfield G.I. while solenoid 10 is active; SetGI inverts it for visuals. This output stands for the emitters behind the relay, not for a dedicated G.I. callback. Position (see the spatial report): 35 sockets, each at an opening measured on the picture of the playfield or on the scan of a bare board and seen within 0.0079 on photographs of other boards. Every bulb of the table (placements 1 to 32) stands at such an opening, at most 0.0032 from it, and gives the coordinate. Placements 33 to 35 are the bulbs in the three jet bumpers, which the lamp matrix does not hold; the middle of each bumper opening is recorded. Photographs of wired undersides show the yellow, purple and white-violet wires of the string at the sockets, and one owner's board bears G numbers beside the rear openings. Behind the drop targets (11, 12 and 13) the wired photographs show no socket; the three equal openings with the same bracket screw, one of them labelled G21, name them. Openings that hold a contact, a flashlamp, a passage for wires or nothing are not counted. Placement 2 lies 0.0105 outside the controls on the scan of a bare board (controls held out as far as 0.0384 from the rest come out within 0.0011) and 0.0364 outside the controls on the third board top (controls held out as far as 0.0761 from the rest come out within 0.0019), where photographs of two boards differ by 0.0025. Placement 6 lies 0.0149 outside the controls on the scan of a bare board (controls held out as far as 0.0663 from the rest come out within 0.0022) and 0.0238 outside the controls on the third board top (controls held out as far as 0.0663 from the rest come out within 0.0035), where photographs of two boards differ by 0.0022. Placement 10 lies 0.0083 outside the controls on the scan of a bare board (controls held out as far as 0.0671 from the rest come out within 0.0017) and 0.0087 outside the controls on the third board top (controls held out as far as 0.0539 from the rest come out within 0.0012), where photographs of two boards differ by 0.0018. Placement 14 lies 0.0097 outside the controls on the scan of a bare board (controls held out as far as 0.022 from the rest come out within 0.0019) and 0.0123 outside the controls on the third board top (controls held out as far as 0.0408 from the rest come out within 0.0008), where photographs of two boards differ by 0.0023. Placement 25 lies 0.0942 outside the controls on the labelled underside (controls held out as far as 0.2389 from the rest come out within 0.0022) and 0.0704 outside the controls on the third board top (controls held out as far as 0.1589 from the rest come out within 0.0019), where photographs of two boards differ by 0.0007. Placement 29 lies 0.0601 outside the controls on the bare underside (controls held out as far as 0.15 from the rest come out within 0.0016) and 0.0588 outside the controls on the scan of a bare board (controls held out as far as 0.15 from the rest come out within 0.0011), where photographs of two boards differ by 0.0018. Placement 30 lies 0.0433 outside the controls on the bare underside (controls held out as far as 0.1972 from the rest come out within 0.002) and 0.0427 outside the controls on the scan of a bare board (controls held out as far as 0.2541 from the rest come out within 0.0029), where photographs of two boards differ by 0.001.",
+        "part_number": "5580-09555-01",
+        "quantity": 35
       },
       "provenance": {
         "source_refs": [
@@ -5104,7 +5170,8 @@
           "pinmame.s11.core",
           "pinmame.public.core",
           "vpx.dr-dude.v23a.script",
-          "photos.dr-dude.physical-review"
+          "photos.dr-dude.physical-review",
+          "photos.dr-dude.boards"
         ],
         "status": "validated"
       },
@@ -5116,10 +5183,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5132,10 +5198,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5148,10 +5213,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5164,10 +5228,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5180,10 +5243,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5196,10 +5258,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5212,10 +5273,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5228,10 +5288,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5244,10 +5303,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5260,10 +5318,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5276,10 +5333,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5292,10 +5348,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5308,10 +5363,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5324,10 +5378,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5340,10 +5393,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5356,10 +5408,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5372,10 +5423,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5388,10 +5438,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5404,10 +5453,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5420,10 +5468,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5436,10 +5483,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5452,10 +5498,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5468,10 +5513,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5484,10 +5528,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5500,10 +5543,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5516,10 +5558,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5532,10 +5573,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5548,10 +5588,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5564,10 +5603,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5580,10 +5618,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5596,10 +5633,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5612,18 +5648,56 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
             "x": 0.881011,
             "y": 0.438893
+          },
+          {
+            "id": "gi.playfield.placement-33",
+            "provenance": {
+              "source_refs": [
+                "photos.dr-dude.boards"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.236,
+            "y": 0.139
+          },
+          {
+            "id": "gi.playfield.placement-34",
+            "provenance": {
+              "source_refs": [
+                "photos.dr-dude.boards"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.46,
+            "y": 0.161
+          },
+          {
+            "id": "gi.playfield.placement-35",
+            "provenance": {
+              "source_refs": [
+                "photos.dr-dude.boards"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.308,
+            "y": 0.234
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "5J2-8;5J6-8;2J4-11",
@@ -5737,7 +5811,7 @@
       "label": "Magnet",
       "physical": {
         "location": "playfield",
-        "notes": "Magnet assembly B-13522 is named by the physical parts/location sheet. The matrix table prints a coil part AE-26-1200; retain the assembly identification and separate the target switch 50 from the magnetic field device. Spatial: Mechanism effect projected onto its own fixed table part; not a measurement of the hidden coil body.",
+        "notes": "Magnet assembly B-13522 is named by the physical parts/location sheet. The matrix table prints a coil part AE-26-1200; retain the assembly identification and separate the target switch 50 from the magnetic field device. Position (see the spatial report): the hole of the magnet core, measured on the picture of the playfield and seen within 0.0037 on the scan of a bare board, the stripped top, the third board top, the bare underside and the fourth board underside; the table's object lies 0.0012 away and gives the coordinate.",
         "part_number": "B-13522",
         "quantity": 1
       },
@@ -5759,10 +5833,10 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5770,7 +5844,7 @@
             "y": 0.548189
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "5J2-4;5J6-5;2J4-13",
@@ -5795,7 +5869,7 @@
       "label": "Big Shot",
       "physical": {
         "location": "playfield",
-        "notes": "Assembly page gives AE-26-1500; solenoid table prints AE-23-800 and parts list prints AE-24-900. Spatial: Mechanism effect projected onto its own fixed table part; not a measurement of the hidden coil body.",
+        "notes": "Assembly page gives AE-26-1500; solenoid table prints AE-23-800 and parts list prints AE-24-900. Position (see the spatial report): the slot that the arm of the figure moves in, measured on the scan of a bare board and seen within 0.0024 on the labelled underside, the bare underside and the fourth board underside; the table's object lies 0.016 away and gives the coordinate.",
         "part_number": "AE-26-1500",
         "quantity": 1
       },
@@ -5817,10 +5891,10 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5828,7 +5902,7 @@
             "y": 0.354975
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "5J3-1; 5J7-1",
@@ -5853,7 +5927,7 @@
       "label": "Big Shot Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "Solenoid table PDF 102 prints #89; PDF 103 parts list prints #906. Runtime binding agrees on Big Shot flasher; physical bulb type remains uncertain. No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements.",
+        "notes": "Solenoid table PDF 102 prints #89; PDF 103 parts list prints #906. Runtime binding agrees on Big Shot flasher; physical bulb type remains uncertain. Its socket lies at the figure above the playfield and is not measured.",
         "quantity": 1
       },
       "provenance": {
@@ -6003,7 +6077,7 @@
       "label": "Left Slingshot",
       "physical": {
         "location": "playfield",
-        "notes": "Assembly page gives AE-26-1500; solenoid table prints AE-26-1200. Spatial: Mechanism effect projected onto its own fixed table part; not a measurement of the hidden coil body.",
+        "notes": "Assembly page gives AE-26-1500; solenoid table prints AE-26-1200. Position (see the spatial report): the slot of the slingshot arm, measured on the picture of the playfield and seen within 0.0029 on the scan of a bare board, the bare underside and the fourth board underside; the table's object lies 0.0176 away and gives the coordinate.",
         "part_number": "AE-26-1500",
         "quantity": 1
       },
@@ -6025,10 +6099,10 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6036,7 +6110,7 @@
             "y": 0.730488
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "5J3-6; 5J7-6",
@@ -6117,7 +6191,7 @@
       "label": "Right Slingshot",
       "physical": {
         "location": "playfield",
-        "notes": "Assembly page gives AE-26-1500; solenoid table prints AE-26-1200. Spatial: Mechanism effect projected onto its own fixed table part; not a measurement of the hidden coil body.",
+        "notes": "Assembly page gives AE-26-1500; solenoid table prints AE-26-1200. Position (see the spatial report): the slot of the slingshot arm, measured on the picture of the playfield and seen within 0.0003 on the scan of a bare board, the bare underside and the fourth board underside; the table's object lies 0.0128 away and gives the coordinate.",
         "part_number": "AE-26-1500",
         "quantity": 1
       },
@@ -6139,10 +6213,10 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
+                "photos.dr-dude.boards",
                 "manual.dr-dude.1990"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6150,7 +6224,7 @@
             "y": 0.730165
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "5J3-4; 5J7-5",
@@ -6340,7 +6414,7 @@
       "label": "Mixer Heart Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "Two bulbs per Mixer circuit: mini-playfield A-12336-1/#906 plus gear assembly A-9302/#89. The paginated scan page 2-42 says 4p only for 01C, while its page 1-36 and the live Operations Manual page 2-42 say 2p, agreeing with assemblies and ROM 2 F.L. labels. The lower 01C drawing balloon is not proof of extra apron bulbs. One script Light candidate is retained; the under-disc socket has no trustworthy coordinate. No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements.",
+        "notes": "Two bulbs per Mixer circuit: mini-playfield A-12336-1/#906 plus gear assembly A-9302/#89. The paginated scan page 2-42 says 4p only for 01C, while its page 1-36 and the live Operations Manual page 2-42 say 2p, agreeing with assemblies and ROM 2 F.L. labels. The lower 01C balloon of the location drawing points at the feed end of the ball trough, and the page prints no 02A, so it stands for the trough feeder 02A and not for apron bulbs. One script Light candidate is retained; the under-disc socket has no trustworthy coordinate.",
         "part_number": "#89/#906",
         "quantity": 2
       },
@@ -6379,7 +6453,7 @@
       "label": "Mixer Gab Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "Two bulbs per Mixer circuit: mini-playfield A-12336-1/#906 plus gear assembly A-9302/#89. The paginated scan page 2-42 says 4p only for 01C, while its page 1-36 and the live Operations Manual page 2-42 say 2p, agreeing with assemblies and ROM 2 F.L. labels. The lower 01C drawing balloon is not proof of extra apron bulbs. One script Light candidate is retained; the under-disc socket has no trustworthy coordinate. No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements.",
+        "notes": "Two bulbs per Mixer circuit: mini-playfield A-12336-1/#906 plus gear assembly A-9302/#89. The paginated scan page 2-42 says 4p only for 01C, while its page 1-36 and the live Operations Manual page 2-42 say 2p, agreeing with assemblies and ROM 2 F.L. labels. The lower 01C balloon of the location drawing points at the feed end of the ball trough, and the page prints no 02A, so it stands for the trough feeder 02A and not for apron bulbs. One script Light candidate is retained; the under-disc socket has no trustworthy coordinate.",
         "part_number": "#89/#906",
         "quantity": 2
       },
@@ -6418,7 +6492,7 @@
       "label": "Mixer Magnet Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "Two bulbs per Mixer circuit: mini-playfield A-12336-1/#906 plus gear assembly A-9302/#89. The paginated scan page 2-42 says 4p only for 01C, while its page 1-36 and the live Operations Manual page 2-42 say 2p, agreeing with assemblies and ROM 2 F.L. labels. The lower 01C drawing balloon is not proof of extra apron bulbs. One script Light candidate is retained; the under-disc socket has no trustworthy coordinate. No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements.",
+        "notes": "Two bulbs per Mixer circuit: mini-playfield A-12336-1/#906 plus gear assembly A-9302/#89. The paginated scan page 2-42 says 4p only for 01C, while its page 1-36 and the live Operations Manual page 2-42 say 2p, agreeing with assemblies and ROM 2 F.L. labels. The lower 01C balloon of the location drawing points at the feed end of the ball trough, and the page prints no 02A, so it stands for the trough feeder 02A and not for apron bulbs. One script Light candidate is retained; the under-disc socket has no trustworthy coordinate.",
         "part_number": "#89/#906",
         "quantity": 2
       },
@@ -6457,7 +6531,7 @@
       "label": "Magnetic Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements.",
+        "notes": "The orange supply wire of the C side reaches this socket on photographs of wired undersides, and the leader 04C of the location drawing ends beside it. Position (see the spatial report): the opening of its socket, measured on the picture of the playfield and seen within 0.0037 on the scan of a bare board, the stripped top, the fifth board top, the third board top and the bare underside.",
         "quantity": 1
       },
       "provenance": {
@@ -6466,7 +6540,27 @@
           "pinmame.dd.s11",
           "runtime.dr-dude.s11",
           "pinmame.s11.core",
-          "pinmame.public.core"
+          "pinmame.public.core",
+          "photos.dr-dude.boards"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "flasher.magnetic-personality.placement-1",
+            "provenance": {
+              "source_refs": [
+                "photos.dr-dude.boards",
+                "manual.dr-dude.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.047,
+            "y": 0.576
+          }
         ],
         "status": "validated"
       },
@@ -6493,7 +6587,7 @@
       "label": "Gab Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements.",
+        "notes": "The flashlamp stands on a bracket above the playfield beside the Gift of Gab targets; the opening below it only passes its wires. No picture measures its height or place, so no placement is recorded.",
         "quantity": 1
       },
       "provenance": {
@@ -6529,7 +6623,7 @@
       "label": "Heart Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements.",
+        "notes": "The orange supply wire of the C side reaches this socket on a photograph of a wired underside, and the owner of a bare board labelled the opening 06C. Position (see the spatial report): the opening of its socket, measured on the scan of a bare board and seen within 0.0033 on the stripped top, the fifth board top, the third board top, the labelled underside, the bare underside and the fourth board underside.",
         "quantity": 1
       },
       "provenance": {
@@ -6538,7 +6632,27 @@
           "pinmame.dd.s11",
           "runtime.dr-dude.s11",
           "pinmame.s11.core",
-          "pinmame.public.core"
+          "pinmame.public.core",
+          "photos.dr-dude.boards"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "flasher.heart-of-rock-n-roll.placement-1",
+            "provenance": {
+              "source_refs": [
+                "photos.dr-dude.boards",
+                "manual.dr-dude.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.327,
+            "y": 0.359
+          }
         ],
         "status": "validated"
       },
@@ -6565,7 +6679,7 @@
       "label": "Drop Targets Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "No modelled bulb mesh/source socket center is verified; broad script Light/glow helpers are listed in the spatial report only, not promoted as emitter placements.",
+        "notes": "The owner of a bare board labelled the opening 07C, and it is the one lamp opening at the end of the drawing's leader 07C that holds neither a matrix lamp nor a G.I. bulb. Position (see the spatial report): the opening of its socket, measured on the picture of the playfield and seen within 0.0064 on the scan of a bare board, the stripped top, the fifth board top, the labelled underside, the bare underside and the fourth board underside.",
         "quantity": 1
       },
       "provenance": {
@@ -6574,7 +6688,27 @@
           "pinmame.dd.s11",
           "runtime.dr-dude.s11",
           "pinmame.s11.core",
-          "pinmame.public.core"
+          "pinmame.public.core",
+          "photos.dr-dude.boards"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "flasher.drop-targets.placement-1",
+            "provenance": {
+              "source_refs": [
+                "photos.dr-dude.boards",
+                "manual.dr-dude.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.876,
+            "y": 0.47
+          }
         ],
         "status": "validated"
       },
@@ -7490,6 +7624,7 @@
       "label": "Jumper Value 1K",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0026 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0009 away and gives the coordinate.",
         "part_number": "#555",
         "quantity": 1
       },
@@ -7508,8 +7643,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -7546,6 +7680,7 @@
       "label": "Jumper Value 2.5K",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.006 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0006 away and gives the coordinate.",
         "part_number": "#555",
         "quantity": 1
       },
@@ -7564,8 +7699,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -7802,7 +7936,7 @@
       "label": "Raygun's Special",
       "physical": {
         "location": "playfield",
-        "notes": "Spatial: Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.004 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0004 away and gives the coordinate.",
         "part_number": "#44",
         "quantity": 1
       },
@@ -7821,10 +7955,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7832,7 +7965,7 @@
             "y": 0.464603
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-2",
@@ -7859,7 +7992,7 @@
       "label": "Raygun's Extra Ball",
       "physical": {
         "location": "playfield",
-        "notes": "Spatial: Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0053 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0002 away and gives the coordinate.",
         "part_number": "#44",
         "quantity": 1
       },
@@ -7878,10 +8011,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7889,7 +8021,7 @@
             "y": 0.422164
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-2",
@@ -7972,6 +8104,7 @@
       "label": "Bag of Tricks",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0018 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0003 away and gives the coordinate.",
         "part_number": "#44",
         "quantity": 1
       },
@@ -7990,8 +8123,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -8308,7 +8440,7 @@
       "label": "2X",
       "physical": {
         "location": "playfield",
-        "notes": "One physical bonus-ladder insert is confirmed by IPDB 54016/54017 and retained p22/p23/p24 geometry. The manual location drawing repeats these labels near Big Shot where the physical photographs show no additional inserts; preserve that obsolete drawing detail, do not duplicate bulbs. Spatial: Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+        "notes": "One physical bonus-ladder insert is confirmed by IPDB 54016/54017 and retained p22/p23/p24 geometry. The manual location drawing repeats these labels near Big Shot where the physical photographs show no additional inserts; preserve that obsolete drawing detail, do not duplicate bulbs. Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0011 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0006 away and gives the coordinate.",
         "part_number": "#44",
         "quantity": 1
       },
@@ -8329,10 +8461,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8340,7 +8471,7 @@
             "y": 0.728726
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-3",
@@ -8367,7 +8498,7 @@
       "label": "4X",
       "physical": {
         "location": "playfield",
-        "notes": "One physical bonus-ladder insert is confirmed by IPDB 54016/54017 and retained p22/p23/p24 geometry. The manual location drawing repeats these labels near Big Shot where the physical photographs show no additional inserts; preserve that obsolete drawing detail, do not duplicate bulbs. Spatial: Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+        "notes": "One physical bonus-ladder insert is confirmed by IPDB 54016/54017 and retained p22/p23/p24 geometry. The manual location drawing repeats these labels near Big Shot where the physical photographs show no additional inserts; preserve that obsolete drawing detail, do not duplicate bulbs. Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0014 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0004 away and gives the coordinate.",
         "part_number": "#44",
         "quantity": 1
       },
@@ -8388,10 +8519,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8399,7 +8529,7 @@
             "y": 0.697839
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-3",
@@ -8426,7 +8556,7 @@
       "label": "6X",
       "physical": {
         "location": "playfield",
-        "notes": "One physical bonus-ladder insert is confirmed by IPDB 54016/54017 and retained p22/p23/p24 geometry. The manual location drawing repeats these labels near Big Shot where the physical photographs show no additional inserts; preserve that obsolete drawing detail, do not duplicate bulbs. Spatial: Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+        "notes": "One physical bonus-ladder insert is confirmed by IPDB 54016/54017 and retained p22/p23/p24 geometry. The manual location drawing repeats these labels near Big Shot where the physical photographs show no additional inserts; preserve that obsolete drawing detail, do not duplicate bulbs. Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0013 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0003 away and gives the coordinate.",
         "part_number": "#44",
         "quantity": 1
       },
@@ -8447,10 +8577,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8458,7 +8587,7 @@
             "y": 0.66675
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-3",
@@ -8485,6 +8614,7 @@
       "label": "refle(X)",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0017 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0018 away and gives the coordinate.",
         "part_number": "#555",
         "quantity": 1
       },
@@ -8503,8 +8633,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -8541,6 +8670,7 @@
       "label": "refl(E)x",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0011 on the scan of a bare board, the fifth board top and the third board top; the table's object lies 0.0003 away and gives the coordinate.",
         "part_number": "#555",
         "quantity": 1
       },
@@ -8559,8 +8689,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -8597,6 +8726,7 @@
       "label": "ref(L)ex",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0011 on the scan of a bare board, the fifth board top and the third board top; the table's object lies 0.0004 away and gives the coordinate.",
         "part_number": "#555",
         "quantity": 1
       },
@@ -8615,8 +8745,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -8653,6 +8782,7 @@
       "label": "re(F)lex",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0008 on the scan of a bare board, the fifth board top and the third board top; the table's object lies 0.0006 away and gives the coordinate.",
         "part_number": "#555",
         "quantity": 1
       },
@@ -8671,8 +8801,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -8709,6 +8838,7 @@
       "label": "r(E)flex",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0007 on the scan of a bare board, the fifth board top and the third board top; the table's object lies 0.0009 away and gives the coordinate.",
         "part_number": "#555",
         "quantity": 1
       },
@@ -8727,8 +8857,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -8765,6 +8894,7 @@
       "label": "(R)eflex",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0009 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0005 away and gives the coordinate.",
         "part_number": "#555",
         "quantity": 1
       },
@@ -8783,8 +8913,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -8877,7 +9006,7 @@
       "label": "Playfield 2X",
       "physical": {
         "location": "playfield",
-        "notes": "Spatial: Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0019 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0004 away and gives the coordinate.",
         "part_number": "#44",
         "quantity": 1
       },
@@ -8896,10 +9025,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8907,7 +9035,7 @@
             "y": 0.673686
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-4",
@@ -9273,7 +9401,7 @@
       "label": "Shoot Again",
       "physical": {
         "location": "playfield",
-        "notes": "Spatial: Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0018 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0002 away and gives the coordinate.",
         "part_number": "#44",
         "quantity": 1
       },
@@ -9292,10 +9420,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9303,7 +9430,7 @@
             "y": 0.73399
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-6",
@@ -9330,6 +9457,7 @@
       "label": "Left/Right Outlane",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): Placement 1: its insert, measured on the picture of the playfield and seen within 0.0014 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0005 away and gives the coordinate. Placement 2: its insert, measured on the picture of the playfield and seen within 0.0022 on the scan of a bare board, the fifth board top and the third board top; the table's object lies 0.0008 away and gives the coordinate.",
         "part_number": "#44",
         "quantity": 2
       },
@@ -9348,8 +9476,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -9364,8 +9491,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -9402,6 +9528,7 @@
       "label": "Right Drop Target Hot Score",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0018 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0007 away and gives the coordinate.",
         "part_number": "#44",
         "quantity": 1
       },
@@ -9420,8 +9547,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -9570,6 +9696,7 @@
       "label": "Right Drop Target Lite Extra Ball",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0011 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0015 away and gives the coordinate.",
         "part_number": "#44",
         "quantity": 1
       },
@@ -9588,8 +9715,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -9626,7 +9752,7 @@
       "label": "Right Drop Target Bonus Boost",
       "physical": {
         "location": "playfield",
-        "notes": "Spatial: Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0016 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0003 away and gives the coordinate.",
         "part_number": "#44",
         "quantity": 1
       },
@@ -9645,10 +9771,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9656,7 +9781,7 @@
             "y": 0.585267
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-7",
@@ -9683,6 +9808,7 @@
       "label": "Heart 5K",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0016 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0001 away and gives the coordinate.",
         "part_number": "#555",
         "quantity": 1
       },
@@ -9701,8 +9827,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -9739,6 +9864,7 @@
       "label": "Heart 25K",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0029 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0005 away and gives the coordinate.",
         "part_number": "#555",
         "quantity": 1
       },
@@ -9757,8 +9883,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -9795,6 +9920,7 @@
       "label": "Heart 50K",
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0008 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0005 away and gives the coordinate.",
         "part_number": "#555",
         "quantity": 1
       },
@@ -9813,8 +9939,7 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
               "status": "validated"
             },
@@ -10411,7 +10536,7 @@
       "label": "Gazillion",
       "physical": {
         "location": "playfield",
-        "notes": "Spatial: Projection of the physical lamp onto its script-controlled insert/dome footprint; world-space mesh bounds used. The primitive is not claimed to be a socket.",
+        "notes": "Position (see the spatial report): its insert, measured on the picture of the playfield and seen within 0.0015 on the scan of a bare board, the stripped top, the fifth board top and the third board top; the table's object lies 0.0006 away and gives the coordinate.",
         "part_number": "#44",
         "quantity": 1
       },
@@ -10430,10 +10555,9 @@
               "source_refs": [
                 "vpx.dr-dude.v23a.geometry",
                 "vpx.dr-dude.v23a.table",
-                "vpx.dr-dude.v23a.script",
-                "manual.dr-dude.1990"
+                "photos.dr-dude.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10441,7 +10565,7 @@
             "y": 0.52149
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-9",
@@ -11109,6 +11233,16 @@
       "sha256": "3e997dac2cd4f763ee342795a3a055c6e2ce3ec949d6e320775fa2766154b1f3",
       "source_id": "737",
       "uri": "https://www.ipdb.org/machine.cgi?id=737"
+    },
+    {
+      "acquired_at": "2026-12-24T23:58:00Z",
+      "attribution": "Pinside posters, elkhartpinball.com and the maker of the playfield scan",
+      "id": "photos.dr-dude.boards",
+      "kind": "human_review",
+      "license": "Copyright of the photographers; retained for research only",
+      "locator": "Flat scan of a bare production playfield, and owners' photographs of bare boards from above and below and of wired undersides; sources.json names the page and the time of every picture.",
+      "sha256": "a5aac818797360179d0fdd9be69c5a4bbede2eab240feba3505ee2959aef6ec4",
+      "uri": "external:pinmame-review-artifacts/bally.dr-dude-and-his-excellent-ray.1990/photos/manifest.json"
     }
   ]
 }
