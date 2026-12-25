@@ -81,8 +81,10 @@ class XMenProSpatialTests(unittest.TestCase):
 		self.assertEqual({.204, .325, .444, .562, .684, .806, .235, .355, .473, .532, .653, .775}, set(observed.values()))
 		self.assertEqual({("gi", 0), ("solenoid", 28), ("solenoid", 29)}, {(name, address) for name, devices in self.groups.items() for address, device in devices.items() if device["spatial"]["status"] == "observed"})
 		panel = self.report["back_panel"]
-		self.assertEqual([3, None, 1, 1, 0, 0], [bulb.get("meets_depth_rule") for bulb in panel["bulbs"].values()])
-		self.assertLessEqual(max(bulb.get("offset", 0) for bulb in panel["bulbs"].values()), panel["agreement_limit"])
+		twice = {name: bulb for name, bulb in panel["bulbs"].items() if len(bulb["photographs"]) > 1}
+		self.assertEqual({"panel-2"}, set(panel["bulbs"]) - set(twice))
+		self.assertEqual({"panel-1", "panel-3", "panel-4"}, {name for name, bulb in twice.items() if bulb["farthest_along"] <= panel["agreement_limit"]})
+		self.assertTrue(all(max(map(abs, bulb["depth"])) > panel["depth_limit"] for bulb in twice.values()))
 		self.assertLessEqual(panel["screws"]["panel-screw-right"]["offset"], .005)
 
 	def test_back_panel_refuses_shared_photographs_and_a_wrong_scale(self) -> None:

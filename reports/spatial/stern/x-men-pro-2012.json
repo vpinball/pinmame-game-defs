@@ -3,23 +3,18 @@
     "agreement_limit": 0.02,
     "bulbs": {
       "panel-1": {
+        "depth": [
+          0.024,
+          0.082
+        ],
         "drawing_x": 0.204,
-        "meets_depth_rule": 3,
-        "offset": 0.008,
+        "farthest_along": 0.013,
         "photographs": [
           "sale-23-02",
           "sale-23-09"
         ],
-        "photographs_x": [
-          0.196,
-          0.196,
-          0.196
-        ],
-        "photographs_y": [
-          0.025,
-          0.024,
-          0.021
-        ]
+        "photographs_x": 0.207,
+        "photographs_y": 0.055
       },
       "panel-2": {
         "drawing_x": 0.325,
@@ -28,92 +23,93 @@
         ]
       },
       "panel-3": {
+        "depth": [
+          0.034,
+          0.113
+        ],
         "drawing_x": 0.444,
-        "meets_depth_rule": 1,
-        "offset": 0.004,
+        "farthest_along": 0.003,
         "photographs": [
           "sale-23-02",
           "sale-23-09"
         ],
-        "photographs_x": [
-          0.441,
-          0.441,
-          0.44
-        ],
-        "photographs_y": [
-          0.035,
-          0.031,
-          0.024
-        ]
+        "photographs_x": 0.443,
+        "photographs_y": 0.079
       },
       "panel-4": {
+        "depth": [
+          -0.12,
+          0.029
+        ],
         "drawing_x": 0.562,
-        "meets_depth_rule": 1,
-        "offset": 0.009,
+        "farthest_along": 0.016,
         "photographs": [
           "sale-23-02",
           "sale-23-04"
         ],
-        "photographs_x": [
-          0.568,
-          0.569,
-          0.571
-        ],
-        "photographs_y": [
-          -0.027,
-          -0.035,
-          -0.052
-        ]
+        "photographs_x": 0.572,
+        "photographs_y": -0.05
       },
       "panel-5": {
+        "depth": [
+          0.075,
+          0.131
+        ],
         "drawing_x": 0.684,
-        "meets_depth_rule": 0,
-        "offset": 0.009,
+        "farthest_along": 0.026,
         "photographs": [
           "sale-23-04",
           "sale-23-09"
         ],
-        "photographs_x": [
-          0.675,
-          0.676,
-          0.678
-        ],
-        "photographs_y": [
-          0.06,
-          0.056,
-          0.047
-        ]
+        "photographs_x": 0.664,
+        "photographs_y": 0.108
       },
       "panel-6": {
+        "depth": [
+          0.065,
+          0.119
+        ],
         "drawing_x": 0.806,
-        "meets_depth_rule": 0,
-        "offset": 0.017,
+        "farthest_along": 0.048,
         "photographs": [
           "sale-23-04",
           "sale-23-09"
         ],
-        "photographs_x": [
-          0.789,
-          0.789,
-          0.79
-        ],
-        "photographs_y": [
-          0.051,
-          0.05,
-          0.048
-        ]
+        "photographs_x": 0.769,
+        "photographs_y": 0.097
       }
     },
-    "decision": "Three photographs of a second Pro show the lit bulbs, each bulb but the second on two of them. Along the panel they agree with the drawing. The rule also asks that they put the bulb on the panel by themselves. Only the first bulb does so at each of the three focal lengths, the third and the fourth at one, the fifth and the sixth at none. With the curator's earlier reads, which differ by up to 12 pixels, the third and the sixth passed too. A result that turns on so little is no measurement of the depth, so all six stay observed, the first as well. The six hanging bulbs are hidden by the printed sheet on every photograph.",
+    "decision": "Three photographs of a second Pro show the lit bulbs, each bulb but the second on two of them. The rule asks that they put a bulb within agreement_limit of the drawing along the panel, and within depth_limit of the panel, for every lens that their controls allow. farthest_along and depth say how far they can be off, with each read moved by one pixel. Along the panel the first, the third and the fourth bulb agree with the drawing, the fifth and the sixth do not for every lens. None of the five keeps to the panel. The photographs look at it from nearly the same height, so they do not measure the depth, and all six stay observed. The six hanging bulbs are hidden by the printed sheet on every photograph.",
     "depth_limit": 0.03,
-    "focal_lengths": [
-      0.781,
-      0.785,
-      0.793
-    ],
+    "lenses": {
+      "sale-23-02": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 0.802,
+        "shortest": 0.787
+      },
+      "sale-23-04": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 0.806,
+        "shortest": 0.79
+      },
+      "sale-23-09": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 0.777,
+        "shortest": 0.767
+      }
+    },
     "places": "Only the Limited Edition's drawing shows all twelve sockets. Its wooden panel is not as wide as the board, so shares of the panel are no places on the board; earlier versions of this record took them for that and were up to .076 out. Photographs of one Pro now give the places of two screws of the printed sheet, and the drawing the rest. The right screw lies beyond the inserts of those photographs and only serves as a check.",
     "read_by": {
-      "focal_length": "The four photographs of one sale come from one camera. All their matches together, without any read of the panel, give .785 of the long side, and .781 to .793 when one photograph is left out.",
+      "focal_length": "Every photograph takes the lens that fits its own controls. The three photographs of the lit panel were solved before with one focal length for all photographs of that sale, .785 of the long side, but the controls of all three contradict it: they fit 1.14 to 1.5 times worse than with a lens of their own.",
       "method": "A feature match between the picture of the bare board and each photograph gave the camera controls. A reader who saw only gridded crops and knew no positions read the bulbs and screws. The curator had read them before; the two sets differ by up to 12 pixels, and the independent one is used. The holes of the drawing are the centres of their printed dots."
     },
     "resolution_path": "Two or three photographs of one lit Pro that show the whole back panel and the inserts from clearly different heights, or a ruler laid along the panel with the bulbs and the cabinet's sides in view. For the six hanging bulbs, the same from behind the panel.",
@@ -139,14 +135,14 @@
       }
     },
     "seed": "tools/seeds/stern/x-men-pro-2012-panel.json",
-    "sha256": "17e25e4b7b18267b50c32b1d4a1c1e76bffb07c9f59c977709fd9e734f3d108c"
+    "sha256": "43272aed3743826997b402a705b2f993688ab496c38ec15da7c2b5755e27e264"
   },
   "board_evidence": {
     "directory": "stern/x-men-pro-2012/board-evidence-20261224",
     "manifest_sha256": "2a378f1bf277b864644498e90581a23898dc9a285872739f8baf78bde9e26e89"
   },
   "coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; the bounds of the Pro table, to three decimals",
-  "definition_sha256": "948289bed6ca185fbb63eaf6a9861bdd6dde4e31efa7dbc3264727b7d542ed00",
+  "definition_sha256": "216694f367879780c64efbbd3359cddfcd4b3f40f92529d63ce42515e8dac8d7",
   "format": "pinmame-spatial-blockers",
   "frame": "The board of the Pro table, 959 by 2162, is the frame. Its inserts, slots, posts, pivots and corners are the controls that fit the three location drawings of the Pro's service book. The three pages print one drawing: fitted to each other, their reads of the same parts differ by a median of .0011 to .0013. So a check on another page only catches a wrong read and does not confirm a place. The table's picture of the bare board shares the frame. Every position is measured on a drawing, on that picture or on photographs, never copied from the table.",
   "general_illumination": {

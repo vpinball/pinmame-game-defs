@@ -26,6 +26,7 @@ for import_root in (ROOT / "src", TOOLS):
 		sys.path.insert(0, str(import_root))
 
 import photo_camera  # noqa: E402
+import photo_camera_stability  # noqa: E402
 import photo_cameras  # noqa: E402
 import playfield_register as register  # noqa: E402
 import xmen_pro_rom_names as rom_names  # noqa: E402
@@ -52,7 +53,7 @@ COIL_WIRING = SEEDS / "x-men-pro-2012-coil-wiring.json"
 ROM_NAMES = SEEDS / "x-men-pro-2012-rom-names.json"
 PINS = {
 	REGISTER: "4edd36048f2fa603acf1b6616e935af541e3d91051186364afbbc56453a89606",
-	PANEL: "17e25e4b7b18267b50c32b1d4a1c1e76bffb07c9f59c977709fd9e734f3d108c",
+	PANEL: "43272aed3743826997b402a705b2f993688ab496c38ec15da7c2b5755e27e264",
 	OBJECTS: "0b9c2044efc8490c0977421cc4c2e1c16af92e83869899daf8d08cedf488df86",
 	READINGS: "f963097dc4fd678140be1544197a68d5628064dc16d0ab457ea3b6d83d133b32",
 	COIL_WIRING: "3fb3281e1e55a39dad0238345461ff0828479d87b961b29f41a0fa3edb0a45a0",
@@ -201,7 +202,7 @@ NOTES: dict[tuple[str, int], str] = {
 	("lamp", 59): "The bulb stands above the scoop and lights it. Matrix, ROM and location drawing name it. The table draws only a reflection for it, f59b at (.210, .506). The placement is the bulb in plan, triangulated from photographs.",
 	**{("lamp", n): "An LED board in the bumper cap; the placement is the bumper's centre." for n in (60, 61, 62)},
 	("gi", 0): "One circuit lights all 38 bulbs: 30 on the playfield, six behind the back panel and two in the coin door. The drawings show 28 sockets that belong to no numbered lamp, 24 with #555 and four with #44 bulbs, and two spotlights behind the slingshots. "
-		"An owner's bulb list agrees with this in every area but one: it counts four bulbs by the HELLFIRE targets, where all three drawings show three sockets and a photograph shows a plain hole in the fourth place. The six back panel placements are observed. They come from the drawing of the Limited Edition's panel at the scale of two photographed screws and lie on the rear edge. Photographs of a lit Pro put five of them within .02 of it along the panel, but they do not settle the depth that a second source must show; the second bulb from the left is on one photograph only. The coin door bulbs have no playfield placement.",
+		"An owner's bulb list agrees with this in every area but one: it counts four bulbs by the HELLFIRE targets, where all three drawings show three sockets and a photograph shows a plain hole in the fourth place. The six back panel placements are observed. They come from the drawing of the Limited Edition's panel at the scale of two photographed screws and lie on the rear edge. Photographs of a lit Pro put the first, third and fourth from the left within .02 of it along the panel for every lens that they allow, but none of them where a second source has to put it, on the panel; the second is on one photograph only. The coin door bulbs have no playfield placement.",
 }
 
 
@@ -279,7 +280,7 @@ def back_panel(seed: dict[str, Any]) -> dict[str, Any]:
 	Two screws of the printed sheet, measured on photographs of one Pro, give the drawing its scale on the board. The
 	photographs of a second Pro show the general illumination bulbs. The rule for back-panel parts also asks that these
 	photographs by themselves put a bulb on the panel. They are taken from nearly the same height, so the depth they
-	give swings with the focal length and with a few pixels of a read; ``meets_depth_rule`` counts the focal lengths.
+	give swings with the lens and with a few pixels of a read, over all that the controls allow.
 	"""
 	points = {name: tuple(point) for name, point in seed["board_points"].items()}
 	screws = photo_cameras.evaluate(seed, points)
@@ -291,27 +292,26 @@ def back_panel(seed: dict[str, Any]) -> dict[str, Any]:
 	left, middle = (screws["parts"][f"panel-screw-{side}"]["x"] for side in ("left", "middle"))
 	places = {name: left + share[name] / share["middle"] * (middle - left) for name in [*PANEL_GI, *PANEL_FLASHERS, "corner-right-up"]}
 
-	def camera(key: str, focal: float | None) -> tuple[list[float], tuple[float, float]]:
+	def camera(key: str) -> tuple[list[float], tuple[float, float]]:
 		photo = seed["photos"][key]
 		size = (photo["image"]["width"], photo["image"]["height"])
-		return photo_cameras.solve_camera(photo["start"], size, [(tuple(photo["reads"][read]), [points[name][0] * BOARD[0], points[name][1] * BOARD[1], 0.0]) for read, name in photo["controls"].items()], focal), size
+		return photo_cameras.solve_camera(photo["start"], size, [(tuple(photo["reads"][read]), [points[name][0] * BOARD[0], points[name][1] * BOARD[1], 0.0]) for read, name in photo["controls"].items()]), size
 
 	name, keys = "panel-screw-right", seed["outside_controls"]["panel-screw-right"]
-	(x, _, _), _ = photo_cameras.locate([(*camera(key, None), tuple(seed["photos"][key]["reads"][name])) for key in keys], BOARD)
+	(x, _, _), _ = photo_cameras.locate([(*camera(key), tuple(seed["photos"][key]["reads"][name])) for key in keys], BOARD)
 	right = {"drawing_x": round(places["corner-right-up"], 3), "photographs_x": round(x, 3), "offset": round(abs(x - places["corner-right-up"]), 3)}
-	cameras = {focal: {key: camera(key, focal) for key in {key for keys in seed["bulbs"].values() for key in keys}} for focal in seed["focal_lengths"]}
+	if right["offset"] > PANEL_AGREEMENT:
+		raise ValueError(f"right screw: the photographs put it {right['offset']} away from the drawing")
+	twice = {name: keys for name, keys in seed["bulbs"].items() if len(keys) > 1}
+	trial = {**seed, "photos": {key: seed["photos"][key] for key in sorted({key for keys in twice.values() for key in keys})}, "parts": {name: {"reads": dict.fromkeys(keys, name), "panel": True, "object": name} for name, keys in twice.items()}}
+	spreads = photo_camera_stability.spreads(trial, points | {name: (places[name], 0.0) for name in twice})
 	bulbs: dict[str, Any] = {}
 	for name in PANEL_GI:
-		keys, drawn = seed["bulbs"][name], round(places[name], 3)
-		bulbs[name] = {"drawing_x": drawn, "photographs": keys}
-		if len(keys) < 2:
-			continue
-		seen = [photo_cameras.locate([(*views[key], tuple(seed["photos"][key]["reads"][name])) for key in keys], BOARD)[0] for views in cameras.values()]
-		bulbs[name].update(photographs_x=[round(place[0], 3) for place in seen], photographs_y=[round(place[1], 3) for place in seen], offset=round(max(abs(place[0] - drawn) for place in seen), 3), meets_depth_rule=sum(abs(place[1]) <= photo_cameras.PANEL_DEPTH for place in seen))
-	for name, item in {"right screw": right, **bulbs}.items():
-		if item.get("offset", 0) > PANEL_AGREEMENT:
-			raise ValueError(f"{name}: the photographs put it {item['offset']} away from the drawing")
-	return {"screws": {**{key: {"x": part["x"], "located_y": part["located_y"], "photographs": part["photos"]} for key, part in screws["parts"].items()}, "panel-screw-right": right}, "bulbs": bulbs, "places": {name: round(places[name], 3) for name in [*PANEL_GI, *PANEL_FLASHERS]}}
+		bulbs[name] = {"drawing_x": round(places[name], 3), "photographs": seed["bulbs"][name]}
+		if name in twice:
+			seen = spreads["parts"][name]
+			bulbs[name].update(photographs_x=seen["x"], photographs_y=seen["y"], farthest_along=seen["worst_along"], depth=seen["depth"])
+	return {"screws": {**{key: {"x": part["x"], "located_y": part["located_y"], "photographs": part["photos"]} for key, part in screws["parts"].items()}, "panel-screw-right": right}, "lenses": spreads["lenses"], "bulbs": bulbs, "places": {name: round(places[name], 3) for name in [*PANEL_GI, *PANEL_FLASHERS]}}
 
 
 def panel_positions(root: Path) -> dict[str, dict[str, Any]]:
@@ -641,8 +641,8 @@ def report(built: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 			"tried": "Two photographs of Limited Edition undersides show both slingshot coils and the diverter near the places the drawing gives. The coils stand off the board and shift with the camera, by up to .030, and wires hide the diverter's lever, so none of them is counted. The launcher lies outside the parts that fit those photographs."},
 		"back_panel": {"seed": PANEL.as_posix(), "sha256": PINS[PANEL], "retained_evidence": panel["retained_evidence"], "read_by": panel["read_by"],
 			"places": "Only the Limited Edition's drawing shows all twelve sockets. Its wooden panel is not as wide as the board, so shares of the panel are no places on the board; earlier versions of this record took them for that and were up to .076 out. Photographs of one Pro now give the places of two screws of the printed sheet, and the drawing the rest. The right screw lies beyond the inserts of those photographs and only serves as a check.",
-			"focal_lengths": panel["focal_lengths"], "agreement_limit": PANEL_AGREEMENT, "depth_limit": photo_cameras.PANEL_DEPTH, **{key: value for key, value in measured_panel.items() if key != "places"},
-			"decision": "Three photographs of a second Pro show the lit bulbs, each bulb but the second on two of them. Along the panel they agree with the drawing. The rule also asks that they put the bulb on the panel by themselves. Only the first bulb does so at each of the three focal lengths, the third and the fourth at one, the fifth and the sixth at none. With the curator's earlier reads, which differ by up to 12 pixels, the third and the sixth passed too. A result that turns on so little is no measurement of the depth, so all six stay observed, the first as well. The six hanging bulbs are hidden by the printed sheet on every photograph.",
+			"agreement_limit": PANEL_AGREEMENT, "depth_limit": photo_cameras.PANEL_DEPTH, **{key: value for key, value in measured_panel.items() if key != "places"},
+			"decision": "Three photographs of a second Pro show the lit bulbs, each bulb but the second on two of them. The rule asks that they put a bulb within agreement_limit of the drawing along the panel, and within depth_limit of the panel, for every lens that their controls allow. farthest_along and depth say how far they can be off, with each read moved by one pixel. Along the panel the first, the third and the fourth bulb agree with the drawing, the fifth and the sixth do not for every lens. None of the five keeps to the panel. The photographs look at it from nearly the same height, so they do not measure the depth, and all six stay observed. The six hanging bulbs are hidden by the printed sheet on every photograph.",
 			"resolution_path": "Two or three photographs of one lit Pro that show the whole back panel and the inserts from clearly different heights, or a ruler laid along the panel with the bulbs and the cabinet's sides in view. For the six hanging bulbs, the same from behind the panel."},
 		"placements": placed, "placement_count": len(placed), "placed_devices": dict(sorted(Counter(group for group, _ in plan()).items())),
 		"not_applicable": {d["id"]: d["spatial"]["reason"] for kind in ("inputs", "outputs", "displays") for d in built[kind] if d["spatial"]["status"] == "not_applicable"},
