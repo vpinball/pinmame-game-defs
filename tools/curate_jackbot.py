@@ -18,6 +18,7 @@ from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 import drawing_callouts
+import jackbot_spatial
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -123,9 +124,11 @@ DRIVER_COMPATIBILITY = {
 		"Sample/prototype game ROM 0.4A with its own speech ROM jbsnd_04a.u2 (the other four sound ROMs equal production's), the "
 		"ROM IPDB hosts as 'Sample/Prototype ROM 0.4A'. Pinned jb.c comments it 'WPC-S 5-Board' and gives it the parent's "
 		"jbGameData and wpc_m95DCSS driver, so the public controller contract is the same. No retained source documents the "
-		"sample cabinet beyond Service Bulletin 86, which concerns sample games' CPU boards without naming their game code. Shared "
-		"game data proves the routing, not the cabinet, so its physical compatibility stays unknown until a source describes the "
-		"sample machine.",
+		"sample cabinet beyond Service Bulletin 86, which concerns sample games' CPU boards without naming their game code. Photographs of "
+		"one machine sold as a sample, whose program ROM carries only a hand-written date of August 11, 1995, show the same "
+		"lamp sockets, switch contacts and coils under the playfield as two production machines, but nothing ties that machine to 0.4A. Shared "
+		"game data proves the routing, not the cabinet, so its physical compatibility stays unknown. The program ROM itself would "
+		"settle it: its switch, coil and lamp names and its service tests can be compared with 1.0R's. The authorized ROM library does not hold it.",
 	),
 }
 
@@ -519,6 +522,13 @@ def located(category: str, address: int, identifier: str, role: str) -> dict[str
 	Table-derived placements start as ``observed``; ``drawing_callouts.apply_to_definition`` promotes the ones the factory
 	location drawings confirm. A placement measured on a drawing stays observed and cites the manual and the callout record.
 	"""
+	measured = jackbot_spatial.placements(category, address)
+	if measured is not None:
+		placements = []
+		for index, ((x, y), status, refs) in enumerate(measured, start=1):
+			suffix = f".{index}" if len(measured) > 1 else ""
+			placements.append({"id": f"{identifier}.{role}{suffix}", "role": role, "space": "playfield", "x": x, "y": y, "provenance": provenance(status, *refs)})
+		return {"status": "validated" if all(item["provenance"]["status"] == "validated" for item in placements) else "observed", "placements": placements}
 	entries = _spatial_seed()[category].get(str(address))
 	if not entries:
 		return None
@@ -540,6 +550,8 @@ def located(category: str, address: int, identifier: str, role: str) -> dict[str
 
 
 def _spatial_note(category: str, address: int) -> str:
+	if jackbot_spatial.placements(category, address) is not None:
+		return jackbot_spatial.note(category, address)
 	entries = _spatial_seed()[category].get(str(address)) or []
 	notes = [entry["note"] for entry in entries if entry.get("note")]
 	return (" " + " ".join(dict.fromkeys(notes))) if notes else ""
@@ -1185,12 +1197,9 @@ def gi_outputs() -> list[dict[str, Any]]:
 			if spatial:
 				refs += (VPX_SCRIPT_SOURCE,)
 				extra["spatial"] = spatial
-				notes += (
-					f" The retained table's UpdateGi drives its {GI_TABLE_COLLECTIONS[address]} light collection for string number {address}; "
-					"the placements are those lights with stacked render doubles collapsed, kept observed and without a quantity because the "
-					"manual prints no per-string bulb count and no drawing locates G.I. bulbs, and the table's grouping is the author's."
-				)
-			extra["physical"] = {"notes": notes}
+				notes += f" The retained table's UpdateGi drives its {GI_TABLE_COLLECTIONS[address]} light collection for string number {address}."
+				notes += _spatial_note("gi", address)
+			extra["physical"] = {"quantity": len(spatial["placements"]), "notes": notes} if spatial else {"notes": notes}
 		items.append(_device(identifier, f"General Illumination String {string} ({function.title()})", "gi", GI_GROUP, address, "used", refs, **extra))
 	return items
 
@@ -1574,7 +1583,7 @@ def source_records() -> list[dict[str, Any]]:
 			),
 			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
 		},
-	]
+	] + jackbot_spatial.sources()
 
 
 # --- Build ---------------------------------------------------------------------------------------------
@@ -1638,14 +1647,17 @@ def build() -> dict[str, Any]:
 
 # --- Spatial report ------------------------------------------------------------------------------------
 UNRESOLVED_GEOMETRY = [
-	"The G.I. placements of strings 1-4 rest on the retained table's own grouping; no factory drawing or bulb count locates G.I. bulbs, so they stay observed.",
-	"Placements the drawings do not confirm keep their observed status; each such device's note says what the drawing showed.",
+	"G.I.: 32 holes are placed, as many as the factory parts list has sockets; string 2 hole 7 is covered on every wired machine. String 3 hole 3 lies outside the controls of every photograph. The sockets at which fewer than two machines show a wire of the string's own colours stay observed until another underside shows it, and so do the three jet-bumper lamps.",
+	"The trough optos 31-35 are projected onto the trough's exit; no picture shows them singly.",
+	"The back-panel flashers 23-27, the mini-playfield lamps 71-74 and the sign lamps 75 and 76 stand above the playfield and rest on the table alone.",
+	"The ramp exit switch 36 lies 0.074 from its callout. The visor switches 115 and 117 are read at leader ends on the motor bracket, and the ramp-down switch 15 and the ramp coils 6 and 14 are projected onto the lift lever's slot.",
+	"The solenoid table counts two lamps each on the visor flashers 15 and 16. One flash-lamp board stands under each hole; the second lamp has not been found.",
 ]
 PROJECTION_CLASSES = {
-	"switch": "The retained table's collision object for the switch (trigger, target, drop-target wall, saucer kicker, bumper or slingshot wall), chosen by what the script binds, observed and validated where the switch drawing's own callout agrees. The trough optos 31-35 are projected onto the trough's BallRelease kicker because the script derives them from a ball count. Switches with no live table object (the rubber switches 11, 12 and 66, the ramp-down switch 15 and the visor switches 115 and 117) are measured on the switch drawing.",
-	"lamp": "The script-driven Light's own centre (the smaller-falloff member of each render double), validated where the lamp drawing marks the same insert; the drawing's chest-matrix inset is not at playfield scale and checks nothing. The mini-playfield lamps 71-74 and the lamps 75 and 76, which the table draws without a Light, take the bulb or sign object the script drives.",
-	"solenoid": "The object the solenoid callback moves (saucer kicker, drop-target wall, flipper, bumper, slingshot), the flasher dome primitive or the Light the script fades, validated where the solenoid drawing's callout agrees. The ramp coils 6 and 14, the visor motor 28 and the visor flashers 15-17, for which the table has no usable object, are measured on the solenoid drawing; the back-panel flashers 23-27 sit on the table's back-panel domes and the drawing's back-panel strip is not at playfield scale.",
-	"gi": "Per-string collections of the table's UpdateGi lights for strings 1-4, collapsed where bulbs are stacked, observed only: the manual prints no per-string bulb count and no drawing locates G.I. bulbs. String 5 lights the backbox insert panel and is not placed.",
+	"switch": "The retained table's collision object for the switch (trigger, target, drop-target wall, saucer kicker, bumper or slingshot wall), chosen by what the script binds, observed and validated where the switch drawing's own callout agrees. The trough optos 31-35 are projected onto the trough's BallRelease kicker because the script derives them from a ball count. The rubber switches 11, 12 and 66 and the two contacts of each slingshot are placed at the holes in which photographs show their leaf contacts, the ramp-down switch 15 at the slot of the ramp's lift lever. The visor switches 115 and 117 are measured on the switch drawing.",
+	"lamp": "The script-driven Light's own centre (the smaller-falloff member of each render double), validated where the lamp drawing marks the same insert; the drawing's chest-matrix inset is not at playfield scale and checks nothing, so the 30 chest lamps and lamps 67 and 85 are placed at the centres of their inserts, measured on two bare boards. The mini-playfield lamps 71-74 and the lamps 75 and 76, which the table draws without a Light, take the bulb or sign object the script drives.",
+	"solenoid": "The object the solenoid callback moves (saucer kicker, drop-target wall, flipper, bumper, slingshot), the flasher dome primitive or the Light the script fades, validated where the solenoid drawing's callout agrees. The flashers 15-17 and 20-22 are placed at their holes and the flippers at their shaft holes, measured on two bare boards. The ramp coils 6 and 14 are projected onto the slot in which their lever works. The visor motor 28 is placed at the middle of its bracket, whose outline the solenoid drawing draws; the back-panel flashers 23-27 sit on the table's back-panel domes and the drawing's back-panel strip is not at playfield scale.",
+	"gi": "The sockets seen on the wired undersides of three machines, at their holes in two bare boards, by the string their wires name; the three jet-bumper lamps are the table's bumper lights. String 5 lights the backbox insert panel and is not placed.",
 }
 
 
@@ -1692,12 +1704,13 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"source_ref": VPX_EXTRACTION_SOURCE,
 		},
 		"drawing_callout_check": drawing_callouts.summary(seed, check, "tools/seeds/williams/jackbot-1995-callouts.json", _file_sha256(CALLOUT_SEED_PATH)),
+		"photo_register": jackbot_spatial.report(),
 		"placement_status": {name: sorted(items) for name, items in statuses.items()},
 		"not_applicable_device_count": not_applicable_count,
 		"without_placements": sorted(without),
 		"projection_classes": PROJECTION_CLASSES,
 		"unresolved_geometry": UNRESOLVED_GEOMETRY,
-		"promotion_decision": "partial: every fitted device has an observed or validated placement or a controlled not-applicable record, but no general-illumination placement can be validated from any retained drawing or count.",
+		"promotion_decision": "partial: every fitted device has a placement or a controlled not-applicable record, but the placements listed under the unresolved geometry are only observed, and nothing settles how the 0.4A sample machine differs.",
 	}
 
 
@@ -1738,6 +1751,20 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {max(item['control_offset'], item['callout_offset']):.3f} normalized away.")
 		else:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {item['reason']}.")
+	register = report["photo_register"]
+	lines += [
+		"", "## Photo register", "",
+		f"The [register](../../../{register['seed']}) fits photographs and drawings to the retained table's playfield picture. Largest fitted error and largest leave-one-out error of each page:", "",
+	]
+	lines += [f"- `{key}`: {page['controls']} controls, {page['residual_max']:.4f} and {page['leave_one_out_max']:.4f}" for key, page in register["pages"].items() if page["controls"]]
+	lines += [
+		"",
+		f"It places {len(register['positions'])} parts. Each has a check on another picture within {register['limit']}, and all but G.I. string 3 hole 3 lie inside the controls of a photograph that confirms them. "
+		"The visor motor's bracket rests on the drawing of page 2-39 alone; page 2-37 repeats that drawing.",
+		"",
+		"The unused board differs from the board of the table's picture: it has a socket hole beside the Hit Me target and one in front of flasher 22, whose hole is a rounded triangle, and the holes of flashers 20 and 21 "
+		"lie up to 0.02 nearer the middle. The wired machines follow the unused board, so these five places come from it.",
+	]
 	lines += ["", "## Unresolved physical geometry", ""]
 	lines += [f"- {item}" for item in report["unresolved_geometry"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
@@ -1762,6 +1789,7 @@ def check(root: Path = ROOT) -> None:
 		raise RuntimeError(f"Stale Jack*Bot author-ready artifact: {AUTHOR_READY_PATH}")
 	definition = build()
 	report = build_spatial_report(definition)
+	jackbot_spatial.verify_retained()
 	expected = (
 		(PARTIAL_PATH, canonical_bytes(definition)),
 		(SPATIAL_REPORT_PATH, canonical_bytes(report)),

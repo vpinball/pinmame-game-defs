@@ -98,7 +98,7 @@
       "id": "jb_04a",
       "manufacturer": "Williams",
       "physical_compatibility": "unknown",
-      "variant_notes": "Sample/prototype game ROM 0.4A with its own speech ROM jbsnd_04a.u2 (the other four sound ROMs equal production's), the ROM IPDB hosts as 'Sample/Prototype ROM 0.4A'. Pinned jb.c comments it 'WPC-S 5-Board' and gives it the parent's jbGameData and wpc_m95DCSS driver, so the public controller contract is the same. No retained source documents the sample cabinet beyond Service Bulletin 86, which concerns sample games' CPU boards without naming their game code. Shared game data proves the routing, not the cabinet, so its physical compatibility stays unknown until a source describes the sample machine.",
+      "variant_notes": "Sample/prototype game ROM 0.4A with its own speech ROM jbsnd_04a.u2 (the other four sound ROMs equal production's), the ROM IPDB hosts as 'Sample/Prototype ROM 0.4A'. Pinned jb.c comments it 'WPC-S 5-Board' and gives it the parent's jbGameData and wpc_m95DCSS driver, so the public controller contract is the same. No retained source documents the sample cabinet beyond Service Bulletin 86, which concerns sample games' CPU boards without naming their game code. Photographs of one machine sold as a sample, whose program ROM carries only a hand-written date of August 11, 1995, show the same lamp sockets, switch contacts and coils under the playfield as two production machines, but nothing ties that machine to 0.4A. Shared game data proves the routing, not the cabinet, so its physical compatibility stays unknown. The program ROM itself would settle it: its switch, coil and lamp names and its service tests can be compared with 1.0R's. The authorized ROM library does not hold it.",
       "year": "1995"
     }
   ],
@@ -549,7 +549,7 @@
       "label": "Lower Left 10 Point",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 1, return row 1. Switch Locations description \"Lower Left 10 Point\". Retained script: its only handler (WallLAa_Hit) names an object the table does not have, so the table never sets it. The ROM names it \"L. LEFT 10 POINT\" in T.1 SWITCH EDGES while the host holds public 11 at 1, and clears the name at 0. A 10-point rubber switch (SW-1A-120 leaf switch behind a rubber). Measured on the factory drawing: Lower left 10-point rubber switch: callout 11's leader end; the table has no live object for it.",
+        "notes": "Printed switch-matrix drive column 1, return row 1. Switch Locations description \"Lower Left 10 Point\". Retained script: its only handler (WallLAa_Hit) names an object the table does not have, so the table never sets it. The ROM names it \"L. LEFT 10 POINT\" in T.1 SWITCH EDGES while the host holds public 11 at 1, and clears the name at 0. A 10-point rubber switch (SW-1A-120 leaf switch behind a rubber). Its leaf contact stands in the hole behind the lower left rubber on two wired machines, and drawing 2-37 ends callout 11 there.",
         "part_number": "SW-1A-120",
         "switch_type": "leaf"
       },
@@ -568,18 +568,19 @@
             "id": "switch.matrix-11.sensor",
             "provenance": {
               "source_refs": [
-                "manual.williams.jackbot.1995",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.079,
-            "y": 0.556
+            "x": 0.084,
+            "y": 0.555
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Security CPU board A-17651-50051",
@@ -607,7 +608,7 @@
       "label": "Upper Left 10 Point",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 1, return row 2. Switch Locations description \"Upper Left 10 Point\". Retained script: its only handlers (Walllcc_Hit, Walllccc_Hit) name objects the table does not have, so the table never sets it. The ROM names it \"U. LEFT 10 POINT\" in T.1 SWITCH EDGES while the host holds public 12 at 1, and clears the name at 0. A 10-point rubber switch (SW-1A-120 leaf switch behind a rubber). Measured on the factory drawing: Upper left 10-point rubber switch: callout 12's leader end; the table has no live object for it.",
+        "notes": "Printed switch-matrix drive column 1, return row 2. Switch Locations description \"Upper Left 10 Point\". Retained script: its only handlers (Walllcc_Hit, Walllccc_Hit) name objects the table does not have, so the table never sets it. The ROM names it \"U. LEFT 10 POINT\" in T.1 SWITCH EDGES while the host holds public 12 at 1, and clears the name at 0. A 10-point rubber switch (SW-1A-120 leaf switch behind a rubber). Its leaf contact stands in the hole behind the long rubber beside the ramp on two wired machines; drawing 2-37 ends callout 12 on that rubber, 0.02 from the hole.",
         "part_number": "SW-1A-120",
         "switch_type": "leaf"
       },
@@ -626,18 +627,19 @@
             "id": "switch.matrix-12.sensor",
             "provenance": {
               "source_refs": [
-                "manual.williams.jackbot.1995",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.167,
-            "y": 0.247
+            "x": 0.177,
+            "y": 0.228
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Security CPU board A-17651-50051",
@@ -770,7 +772,7 @@
       "label": "Ramp Is Down",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 1, return row 5. Switch Locations description \"Ramp Is Down\". Retained script: RampTimer_Timer sets it at 1 once the modelled ramp reaches the down end (RampLvl >= 0.8) and clears it near the up end (RampLvl < 0.33); no table object. The ROM names it \"RAMP IS DOWN\" in T.1 SWITCH EDGES while the host holds public 15 at 1, and clears the name at 0. The micro-switch 5647-12001-00 of the Ramp Lifting Mechanism Assembly B-11304 (item 16): closed while the lifting ramp is down. The ROM's T.16 RAMP TEST shows 'RAMP DOWN SW.' while it reads the switch closed. Measured on the factory drawing: Ramp Is Down micro-switch of the ramp lifting mechanism: callout 15's leader end; the table models the ramp position without a switch object.",
+        "notes": "Printed switch-matrix drive column 1, return row 5. Switch Locations description \"Ramp Is Down\". Retained script: RampTimer_Timer sets it at 1 once the modelled ramp reaches the down end (RampLvl >= 0.8) and clears it near the up end (RampLvl < 0.33); no table object. The ROM names it \"RAMP IS DOWN\" in T.1 SWITCH EDGES while the host holds public 15 at 1, and clears the name at 0. The micro-switch 5647-12001-00 of the Ramp Lifting Mechanism Assembly B-11304 (item 16): closed while the lifting ramp is down. The ROM's T.16 RAMP TEST shows 'RAMP DOWN SW.' while it reads the switch closed. Placed at the middle of the slot in which the ramp's lift lever works. The lift assembly carries the micro-switch below the slot, and drawing 2-37 ends callout 15 beside it; no picture shows the switch itself, so the place is a projection.",
         "part_number": "5647-12001-00",
         "switch_type": "microswitch"
       },
@@ -789,15 +791,16 @@
             "id": "switch.matrix-15.sensor",
             "provenance": {
               "source_refs": [
-                "manual.williams.jackbot.1995",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.162,
-            "y": 0.307
+            "x": 0.189,
+            "y": 0.304
           }
         ],
         "status": "observed"
@@ -3003,7 +3006,7 @@
       "label": "Right Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 6, return row 4. Switch Locations description \"Right Slingshot\". Retained script: RightSlingShot_Slingshot pulses it. The ROM names it \"RIGHT SLINGSHOT\" in T.1 SWITCH EDGES while the host holds public 64 at 1, and clears the name at 0. Closing it made the ROM fire its own coil, public solenoid 10, even inside T.1.",
+        "notes": "Printed switch-matrix drive column 6, return row 4. Switch Locations description \"Right Slingshot\". Retained script: RightSlingShot_Slingshot pulses it. The ROM names it \"RIGHT SLINGSHOT\" in T.1 SWITCH EDGES while the host holds public 64 at 1, and clears the name at 0. Closing it made the ROM fire its own coil, public solenoid 10, even inside T.1. Two leaf contacts stand behind the rubber, one in each outer hole; the kicker arm works in the slot between them.",
         "part_number": "SW-1A-120 (score) / SW-1A-114 (kick)",
         "switch_type": "leaf"
       },
@@ -3019,18 +3022,34 @@
       "spatial": {
         "placements": [
           {
-            "id": "switch.matrix-64.sensor",
+            "id": "switch.matrix-64.sensor.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.677747,
-            "y": 0.705645
+            "x": 0.702,
+            "y": 0.681
+          },
+          {
+            "id": "switch.matrix-64.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.669,
+            "y": 0.727
           }
         ],
         "status": "validated"
@@ -3061,7 +3080,7 @@
       "label": "Left Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 6, return row 5. Switch Locations description \"Left Slingshot\". Retained script: LeftSlingShot_Slingshot pulses it. The ROM names it \"LEFT SLINGSHOT\" in T.1 SWITCH EDGES while the host holds public 65 at 1, and clears the name at 0. Closing it made the ROM fire its own coil, public solenoid 9, even inside T.1.",
+        "notes": "Printed switch-matrix drive column 6, return row 5. Switch Locations description \"Left Slingshot\". Retained script: LeftSlingShot_Slingshot pulses it. The ROM names it \"LEFT SLINGSHOT\" in T.1 SWITCH EDGES while the host holds public 65 at 1, and clears the name at 0. Closing it made the ROM fire its own coil, public solenoid 9, even inside T.1. Two leaf contacts stand behind the rubber, one in each outer hole; the kicker arm works in the slot between them.",
         "part_number": "SW-1A-120 (score) / SW-1A-114 (kick)",
         "switch_type": "leaf"
       },
@@ -3077,18 +3096,34 @@
       "spatial": {
         "placements": [
           {
-            "id": "switch.matrix-65.sensor",
+            "id": "switch.matrix-65.sensor.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.234305,
-            "y": 0.706896
+            "x": 0.21,
+            "y": 0.682
+          },
+          {
+            "id": "switch.matrix-65.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.243,
+            "y": 0.728
           }
         ],
         "status": "validated"
@@ -3119,7 +3154,7 @@
       "label": "Right 10 Point",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 6, return row 6. Switch Locations description \"Right 10 Point\". Retained script: its only handler (Wallrb_Hit) names an object the table does not have, so the table never sets it. The ROM names it \"RIGHT 10 POINT\" in T.1 SWITCH EDGES while the host holds public 66 at 1, and clears the name at 0. A 10-point rubber switch (SW-1A-120 leaf switch behind a rubber). Measured on the factory drawing: Right 10-point rubber switch: callout 66's leader end at the right rail; the table has no live object for it.",
+        "notes": "Printed switch-matrix drive column 6, return row 6. Switch Locations description \"Right 10 Point\". Retained script: its only handler (Wallrb_Hit) names an object the table does not have, so the table never sets it. The ROM names it \"RIGHT 10 POINT\" in T.1 SWITCH EDGES while the host holds public 66 at 1, and clears the name at 0. A 10-point rubber switch (SW-1A-120 leaf switch behind a rubber). Its leaf contact stands in the round hole behind the right rubber; on the sample machine it has the green and white-blue wires of column 6, row 6. Drawing 2-37 ends callout 66 at that rubber and callout 67 at the slot of the Hit Me target beside it.",
         "part_number": "SW-1A-120",
         "switch_type": "leaf"
       },
@@ -3138,18 +3173,19 @@
             "id": "switch.matrix-66.sensor",
             "provenance": {
               "source_refs": [
-                "manual.williams.jackbot.1995",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.882,
-            "y": 0.522
+            "x": 0.803,
+            "y": 0.515
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Security CPU board A-17651-50051",
@@ -5491,7 +5527,7 @@
       "label": "Raise Ramp",
       "physical": {
         "assembly_part_number": "B-9362-L-2",
-        "notes": "Printed solenoid table entry 06 'RAISE RAMP' (High Power, driver Q66, wire VIO-BLU). Lift coil (AE-26-1200, coil and bracket B-9362-L-2) of the Ramp Lifting Mechanism Assembly B-11304 (RAISE RAMP): raises the left ramp. T.4 SOLENOID TEST: the ROM pulses public 6 and prints \"RAISE RAMP\" with the wires VIO-BLU RED-BRN. Retained script: SolCallback(6) = \"solRampUp\" raises the modelled left ramp. T.16 RAMP TEST names it item 01 'RAMP UP': running, the test alternates 01 and 02 and pulses public 6 for each RAMP UP step (about 0.4 s), and in repeat mode RAMP UP pulses 6 alone. After the power-up the ROM pulsed 6 and 14 alternately while it looked for the ramp-down switch, which no mechanism answered in these runs. Measured on the factory drawing: Ramp lift coil: callout 06's leader end on the ramp lifting mechanism.",
+        "notes": "Printed solenoid table entry 06 'RAISE RAMP' (High Power, driver Q66, wire VIO-BLU). Lift coil (AE-26-1200, coil and bracket B-9362-L-2) of the Ramp Lifting Mechanism Assembly B-11304 (RAISE RAMP): raises the left ramp. T.4 SOLENOID TEST: the ROM pulses public 6 and prints \"RAISE RAMP\" with the wires VIO-BLU RED-BRN. Retained script: SolCallback(6) = \"solRampUp\" raises the modelled left ramp. T.16 RAMP TEST names it item 01 'RAMP UP': running, the test alternates 01 and 02 and pulses public 6 for each RAMP UP step (about 0.4 s), and in repeat mode RAMP UP pulses 6 alone. After the power-up the ROM pulsed 6 and 14 alternately while it looked for the ramp-down switch, which no mechanism answered in these runs. Both coils of the lift assembly B-11304 stand under the ramp and work the lever that comes through this slot; the coil is projected onto the middle of the slot, where it acts.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -5510,15 +5546,16 @@
             "id": "device.raise-ramp.effect",
             "provenance": {
               "source_refs": [
-                "manual.williams.jackbot.1995",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
               ],
               "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.069,
-            "y": 0.256
+            "x": 0.189,
+            "y": 0.304
           }
         ],
         "status": "observed"
@@ -5972,7 +6009,7 @@
       "label": "Drop Ramp",
       "physical": {
         "assembly_part_number": "B-11304",
-        "notes": "Printed solenoid table entry 14 'DROP RAMP' (Low Power, driver Q48, wire BRN-BLU). The smaller coil SM1-26-600 of the Ramp Lifting Mechanism Assembly B-11304 (DROP RAMP): lets the raised left ramp drop; the mechanism's micro-switch (15) reports the ramp down. T.4 SOLENOID TEST: the ROM pulses public 14 and prints \"DROP RAMP\" with the wires BRN-BLU RED-BLK. Retained script: SolCallback(14) = \"solRampDwn\" lowers the modelled left ramp. T.16 RAMP TEST names it item 02 'RAMP DOWN': running, it pulses public 14 (about 0.06 s) for each RAMP DOWN step, and in repeat mode RAMP DOWN pulses 14 alone; the test shows 'RAMP DOWN SW.' while the ROM reads switch 15 closed. Measured on the factory drawing: Ramp latch-release coil: callout 14's leader end just below the lift assembly.",
+        "notes": "Printed solenoid table entry 14 'DROP RAMP' (Low Power, driver Q48, wire BRN-BLU). The smaller coil SM1-26-600 of the Ramp Lifting Mechanism Assembly B-11304 (DROP RAMP): lets the raised left ramp drop; the mechanism's micro-switch (15) reports the ramp down. T.4 SOLENOID TEST: the ROM pulses public 14 and prints \"DROP RAMP\" with the wires BRN-BLU RED-BLK. Retained script: SolCallback(14) = \"solRampDwn\" lowers the modelled left ramp. T.16 RAMP TEST names it item 02 'RAMP DOWN': running, it pulses public 14 (about 0.06 s) for each RAMP DOWN step, and in repeat mode RAMP DOWN pulses 14 alone; the test shows 'RAMP DOWN SW.' while the ROM reads switch 15 closed. Both coils of the lift assembly B-11304 stand under the ramp and work the lever that comes through this slot; the coil is projected onto the middle of the slot, where it acts.",
         "part_number": "SM1-26-600"
       },
       "provenance": {
@@ -5991,15 +6028,16 @@
             "id": "device.drop-ramp.effect",
             "provenance": {
               "source_refs": [
-                "manual.williams.jackbot.1995",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
               ],
               "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.019,
-            "y": 0.316
+            "x": 0.189,
+            "y": 0.304
           }
         ],
         "status": "observed"
@@ -6033,7 +6071,7 @@
       "label": "Right Visor Flasher",
       "physical": {
         "assembly_part_number": "A-20158",
-        "notes": "Printed solenoid table entry 15 'RIGHT VISOR FLSHR(2)' (Low Power, driver Q46, wire BRN-VIO). Right visor (eye) flasher: the table prints 'RIGHT VISOR FLSHR(2)', two #906 lamps on one Low Power driver. T.5 FLASHER TEST: the ROM pulses public 15 and prints \"RIGHT VISOR\" with the wires BRN-VIO RED-WHT. Retained script: SolModCallback(15) = \"Flasherset15\" fades the table's flasher objects for it. Printed flashlamp #906 (24-8802). Measured on the factory drawing: Right visor (eye) flasher: callout 15's leader end; the table has only a glow sprite for it.",
+        "notes": "Printed solenoid table entry 15 'RIGHT VISOR FLSHR(2)' (Low Power, driver Q46, wire BRN-VIO). Right visor (eye) flasher: the table prints 'RIGHT VISOR FLSHR(2)', two #906 lamps on one Low Power driver. T.5 FLASHER TEST: the ROM pulses public 15 and prints \"RIGHT VISOR\" with the wires BRN-VIO RED-WHT. Retained script: SolModCallback(15) = \"Flasherset15\" fades the table's flasher objects for it. Printed flashlamp #906 (24-8802). A single flash-lamp board stands under the hole on three wired machines. The table counts two lamps on the circuit; the second has not been found, so only this one is placed.",
         "quantity": 2
       },
       "provenance": {
@@ -6051,18 +6089,19 @@
             "id": "device.right-visor-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "manual.williams.jackbot.1995",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.528,
-            "y": 0.035
+            "x": 0.53,
+            "y": 0.036
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -6093,7 +6132,7 @@
       "label": "Left Visor Flasher",
       "physical": {
         "assembly_part_number": "A-20158",
-        "notes": "Printed solenoid table entry 16 'LEFT VISOR FLSHR(2)' (Low Power, driver Q44, wire BRN-GRY). Left visor (eye) flasher: the table prints 'LEFT VISOR FLSHR(2)', two #906 lamps on one Low Power driver. T.5 FLASHER TEST: the ROM pulses public 16 and prints \"LEFT VISOR\" with the wires BRN-GRY RED-WHT. Retained script: SolModCallback(16) = \"Flasherset16\" fades the table's flasher objects for it. Printed flashlamp #906 (24-8802). Measured on the factory drawing: Left visor (eye) flasher: callout 16's leader end; the table has only a glow sprite for it.",
+        "notes": "Printed solenoid table entry 16 'LEFT VISOR FLSHR(2)' (Low Power, driver Q44, wire BRN-GRY). Left visor (eye) flasher: the table prints 'LEFT VISOR FLSHR(2)', two #906 lamps on one Low Power driver. T.5 FLASHER TEST: the ROM pulses public 16 and prints \"LEFT VISOR\" with the wires BRN-GRY RED-WHT. Retained script: SolModCallback(16) = \"Flasherset16\" fades the table's flasher objects for it. Printed flashlamp #906 (24-8802). A single flash-lamp board stands under the hole on three wired machines. The table counts two lamps on the circuit; the second has not been found, so only this one is placed.",
         "quantity": 2
       },
       "provenance": {
@@ -6111,18 +6150,19 @@
             "id": "device.left-visor-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "manual.williams.jackbot.1995",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.382,
-            "y": 0.031
+            "x": 0.383,
+            "y": 0.035
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -6153,7 +6193,7 @@
       "label": "Center Visor Flasher",
       "physical": {
         "assembly_part_number": "A-20158",
-        "notes": "Printed solenoid table entry 17 'CENTER VISOR FLSHR' (Flashlamp, driver Q42, wire BLK-BRN). Center visor flasher, one #906 at the middle of the visor. T.5 FLASHER TEST: the ROM pulses public 17 and prints \"CENTER VISOR\" with the wires BLK-BRN RED-WHT. Retained script: SolModCallback(17) = \"Flasherset17\" fades the table's flasher objects for it. Printed flashlamp #906 (24-8802). Measured on the factory drawing: Center visor flasher: callout 17's leader end; the table has only a glow sprite for it."
+        "notes": "Printed solenoid table entry 17 'CENTER VISOR FLSHR' (Flashlamp, driver Q42, wire BLK-BRN). Center visor flasher, one #906 at the middle of the visor. T.5 FLASHER TEST: the ROM pulses public 17 and prints \"CENTER VISOR\" with the wires BLK-BRN RED-WHT. Retained script: SolModCallback(17) = \"Flasherset17\" fades the table's flasher objects for it. Printed flashlamp #906 (24-8802). Its flash-lamp board stands under the hole on three wired machines."
       },
       "provenance": {
         "source_refs": [
@@ -6170,18 +6210,19 @@
             "id": "device.center-visor-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "manual.williams.jackbot.1995",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.452,
+            "x": 0.457,
             "y": 0.101
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -6330,7 +6371,7 @@
       "label": "Lower Left Flasher",
       "physical": {
         "assembly_part_number": "04-10091.1",
-        "notes": "Printed solenoid table entry 20 'LOWER LEFT FLSHR' (Flashlamp, driver Q36, wire BLK-YEL). Lower left flasher, one #906 (assembly 04-10091.1) on the lower left playfield. T.5 FLASHER TEST: the ROM pulses public 20 and prints \"LOWER LEFT\" with the wires BLK-YEL RED-WHT. Retained script: SolModCallback(20) = \"Flasherset20\" fades the table's flasher objects for it. Printed flashlamp #906 (24-8802). The table's flasher2 dome primitive (baked mesh centre)."
+        "notes": "Printed solenoid table entry 20 'LOWER LEFT FLSHR' (Flashlamp, driver Q36, wire BLK-YEL). Lower left flasher, one #906 (assembly 04-10091.1) on the lower left playfield. T.5 FLASHER TEST: the ROM pulses public 20 and prints \"LOWER LEFT\" with the wires BLK-YEL RED-WHT. Retained script: SolModCallback(20) = \"Flasherset20\" fades the table's flasher objects for it. Printed flashlamp #906 (24-8802)."
       },
       "provenance": {
         "source_refs": [
@@ -6347,15 +6388,16 @@
             "id": "device.lower-left-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.063247,
-            "y": 0.579248
+            "x": 0.073,
+            "y": 0.579
           }
         ],
         "status": "validated"
@@ -6389,7 +6431,7 @@
       "label": "Middle Left Flasher",
       "physical": {
         "assembly_part_number": "04-10091.1",
-        "notes": "Printed solenoid table entry 21 'MIDDLE LEFT FLSHR' (Flashlamp, driver Q28, wire BLU-GRN). Middle left flasher, one #906 (assembly 04-10091.1) on the left side. T.5 FLASHER TEST: the ROM pulses public 21 and prints \"MID LEFT\" with the wires BLU-GRN RED-WHT. Retained script: SolModCallback(21) = \"Flasherset21\" fades the table's flasher objects for it. Printed flashlamp #906 (24-8802). The table's flasher3 dome primitive (baked mesh centre)."
+        "notes": "Printed solenoid table entry 21 'MIDDLE LEFT FLSHR' (Flashlamp, driver Q28, wire BLU-GRN). Middle left flasher, one #906 (assembly 04-10091.1) on the left side. T.5 FLASHER TEST: the ROM pulses public 21 and prints \"MID LEFT\" with the wires BLU-GRN RED-WHT. Retained script: SolModCallback(21) = \"Flasherset21\" fades the table's flasher objects for it. Printed flashlamp #906 (24-8802)."
       },
       "provenance": {
         "source_refs": [
@@ -6406,15 +6448,16 @@
             "id": "device.middle-left-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.066276,
-            "y": 0.372039
+            "x": 0.069,
+            "y": 0.375
           }
         ],
         "status": "validated"
@@ -6448,7 +6491,7 @@
       "label": "Lower Right Flasher",
       "physical": {
         "assembly_part_number": "04-10091.1",
-        "notes": "Printed solenoid table entry 22 'LOWER RIGHT FLSHR' (Flashlamp, driver Q30, wire BLU-BLK). Lower right flasher, one #906 (assembly 04-10091.1) on the lower right playfield. T.5 FLASHER TEST: the ROM pulses public 22 and prints \"LOWER RIGHT\" with the wires BLU-BLK RED-WHT. Retained script: SolModCallback(22) = \"Flasherset22\" fades the table's flasher objects for it. Printed flashlamp #906 (24-8802). The table's flasher1 dome primitive (baked mesh centre)."
+        "notes": "Printed solenoid table entry 22 'LOWER RIGHT FLSHR' (Flashlamp, driver Q30, wire BLU-BLK). Lower right flasher, one #906 (assembly 04-10091.1) on the lower right playfield. T.5 FLASHER TEST: the ROM pulses public 22 and prints \"LOWER RIGHT\" with the wires BLU-BLK RED-WHT. Retained script: SolModCallback(22) = \"Flasherset22\" fades the table's flasher objects for it. Printed flashlamp #906 (24-8802). The hole is a rounded triangle on the unused board and on both wired machines. The board of the retained table's picture has a round hole a little nearer the front instead."
       },
       "provenance": {
         "source_refs": [
@@ -6465,15 +6508,16 @@
             "id": "device.lower-right-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.849226,
-            "y": 0.593124
+            "x": 0.857,
+            "y": 0.587
           }
         ],
         "status": "validated"
@@ -6797,7 +6841,7 @@
       "label": "Visor Motor",
       "physical": {
         "assembly_part_number": "A-20100",
-        "notes": "Printed solenoid table entry 28 'VISOR MOTOR' (Gen. Purpose, driver Q20, wire BLU-YEL). Visor motor 14-8023 on the Visor Motor Bracket Assembly A-20100, driven through the Motor EMI w/Brake PCB Assembly A-15340 (3-20: +12V on J1-3 from J118-2, drive on J1-1, motor leads J2-1 red and J2-2 black). One output and one motor direction: the motor turns the Motor Cam Assembly 04-10080, which works the visor through its lever arm and link (Visor Assembly C-11159, 2-23), and the ROM stops it on the visor open (117) or closed (115) switch. Retained script: the visor cvpmMech mVisor takes .Sol1 = 28 (one solenoid, reversing, linear, 58 steps) with switches 115 at position 0 and 117 at 58. The ROM's T.17 VISOR TEST drives public 28 for both OPEN and CLOSE and drops it when the selected end switch reads closed (117 for OPEN, 115 for CLOSE); T.4 and T.5 do not offer it. After the power-up the ROM held 28 for about 8 s while it looked for a visor switch, which no mechanism answered in these runs. Measured on the factory drawing: Visor motor: callout 28's leader end on the motor bracket at the top centre.",
+        "notes": "Printed solenoid table entry 28 'VISOR MOTOR' (Gen. Purpose, driver Q20, wire BLU-YEL). Visor motor 14-8023 on the Visor Motor Bracket Assembly A-20100, driven through the Motor EMI w/Brake PCB Assembly A-15340 (3-20: +12V on J1-3 from J118-2, drive on J1-1, motor leads J2-1 red and J2-2 black). One output and one motor direction: the motor turns the Motor Cam Assembly 04-10080, which works the visor through its lever arm and link (Visor Assembly C-11159, 2-23), and the ROM stops it on the visor open (117) or closed (115) switch. Retained script: the visor cvpmMech mVisor takes .Sol1 = 28 (one solenoid, reversing, linear, 58 steps) with switches 115 at position 0 and 117 at 58. The ROM's T.17 VISOR TEST drives public 28 for both OPEN and CLOSE and drops it when the selected end switch reads closed (117 for OPEN, 115 for CLOSE); T.4 and T.5 do not offer it. After the power-up the ROM held 28 for about 8 s while it looked for a visor switch, which no mechanism answered in these runs. Placed at the middle of the motor bracket A-20100 as drawing 2-39 draws it. The position rests on that one drawing: 30 holes fit the drawing within 0.0036 and enclose the bracket, and page 2-37 repeats the same outline.",
         "part_number": "14-8023"
       },
       "provenance": {
@@ -6815,18 +6859,18 @@
             "id": "device.visor-motor.effect",
             "provenance": {
               "source_refs": [
-                "manual.williams.jackbot.1995",
-                "drawing-callouts.jackbot.2026-10-09"
+                "human-review.jackbot.photo-register",
+                "manual.williams.jackbot.1995"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.437,
-            "y": 0.071
+            "x": 0.459,
+            "y": 0.066
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -7545,7 +7589,7 @@
       "label": "Lower Right Flipper Power",
       "physical": {
         "assembly_part_number": "A-15849-R",
-        "notes": "Lower right flipper power winding (coil FL-11630, printed coil colour RED), printed Fliptronic circuit 29 (driver Q4, J902-13, YEL-GRN, supply J907-1 (RED-GRN)) on the Fliptronic II board A-15472-1. PinMAME publishes the lower flipper windings at 45-48; the ROM's T.12 FLIPPER COIL TEST drives 45 and 46 for R. FLIP. POWER and only 46 for R. FLIP. HOLD. T.12 FLIPPER COIL TEST: the ROM pulses public 45 and prints \"R. FLIP. POWER\" with the wires YEL-GRN RED-GRN. Page 3-12's right flipper circuit prints the J902 pins of the left circuit (9, 7, 3, 1); the Flipper Circuit Diagram (3-11) and the Solenoid/Flashlamp Table print the right-side drives at J902-13 and J902-11 (lower right) and J902-6 and J902-4 (upper right), and the wire colours agree on every page, so the wiring follows 3-11 and the table and both readings stay in the excerpt.",
+        "notes": "Lower right flipper power winding (coil FL-11630, printed coil colour RED), printed Fliptronic circuit 29 (driver Q4, J902-13, YEL-GRN, supply J907-1 (RED-GRN)) on the Fliptronic II board A-15472-1. PinMAME publishes the lower flipper windings at 45-48; the ROM's T.12 FLIPPER COIL TEST drives 45 and 46 for R. FLIP. POWER and only 46 for R. FLIP. HOLD. T.12 FLIPPER COIL TEST: the ROM pulses public 45 and prints \"R. FLIP. POWER\" with the wires YEL-GRN RED-GRN. Page 3-12's right flipper circuit prints the J902 pins of the left circuit (9, 7, 3, 1); the Flipper Circuit Diagram (3-11) and the Solenoid/Flashlamp Table print the right-side drives at J902-13 and J902-11 (lower right) and J902-6 and J902-4 (upper right), and the wire colours agree on every page, so the wiring follows 3-11 and the table and both readings stay in the excerpt. Placed at the flipper's shaft hole.",
         "part_number": "FL-11630"
       },
       "provenance": {
@@ -7562,17 +7606,19 @@
             "id": "device.lower-right-flipper-power.effect",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.619273,
-            "y": 0.829647
+            "x": 0.613,
+            "y": 0.83
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II board A-15472-1",
@@ -7603,7 +7649,7 @@
       "label": "Lower Right Flipper Hold",
       "physical": {
         "assembly_part_number": "A-15849-R",
-        "notes": "Lower right flipper hold winding (coil FL-11630, printed coil colour RED), printed Fliptronic circuit 30 (driver Q11, J902-11, ORG-GRN, supply J907-1 (RED-GRN)) on the Fliptronic II board A-15472-1. PinMAME publishes the lower flipper windings at 45-48; the ROM's T.12 FLIPPER COIL TEST drives 45 and 46 for R. FLIP. POWER and only 46 for R. FLIP. HOLD. T.12 FLIPPER COIL TEST: the ROM pulses public 46 and prints \"R. FLIP. HOLD\" with the wires ORN-GRN RED-GRN. Page 3-12's right flipper circuit prints the J902 pins of the left circuit (9, 7, 3, 1); the Flipper Circuit Diagram (3-11) and the Solenoid/Flashlamp Table print the right-side drives at J902-13 and J902-11 (lower right) and J902-6 and J902-4 (upper right), and the wire colours agree on every page, so the wiring follows 3-11 and the table and both readings stay in the excerpt. Retained script: SolCallback(sLRFlipper) = \"SolRFlipper\" (sLRFlipper = 46).",
+        "notes": "Lower right flipper hold winding (coil FL-11630, printed coil colour RED), printed Fliptronic circuit 30 (driver Q11, J902-11, ORG-GRN, supply J907-1 (RED-GRN)) on the Fliptronic II board A-15472-1. PinMAME publishes the lower flipper windings at 45-48; the ROM's T.12 FLIPPER COIL TEST drives 45 and 46 for R. FLIP. POWER and only 46 for R. FLIP. HOLD. T.12 FLIPPER COIL TEST: the ROM pulses public 46 and prints \"R. FLIP. HOLD\" with the wires ORN-GRN RED-GRN. Page 3-12's right flipper circuit prints the J902 pins of the left circuit (9, 7, 3, 1); the Flipper Circuit Diagram (3-11) and the Solenoid/Flashlamp Table print the right-side drives at J902-13 and J902-11 (lower right) and J902-6 and J902-4 (upper right), and the wire colours agree on every page, so the wiring follows 3-11 and the table and both readings stay in the excerpt. Retained script: SolCallback(sLRFlipper) = \"SolRFlipper\" (sLRFlipper = 46). Placed at the flipper's shaft hole.",
         "part_number": "FL-11630"
       },
       "provenance": {
@@ -7621,17 +7667,19 @@
             "id": "device.lower-right-flipper-hold.effect",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.619273,
-            "y": 0.829647
+            "x": 0.613,
+            "y": 0.83
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II board A-15472-1",
@@ -7662,7 +7710,7 @@
       "label": "Lower Left Flipper Power",
       "physical": {
         "assembly_part_number": "A-15849-L",
-        "notes": "Lower left flipper power winding (coil FL-11630, printed coil colour RED), printed Fliptronic circuit 31 (driver Q3, J902-9, YEL-BLU, supply J907-4 (RED-BLU)) on the Fliptronic II board A-15472-1. PinMAME publishes the lower flipper windings at 45-48; the ROM's T.12 FLIPPER COIL TEST drives 47 and 48 for L. FLIP. POWER and only 48 for L. FLIP. HOLD. T.12 FLIPPER COIL TEST: the ROM pulses public 47 and prints \"L. FLIP. POWER\" with the wires YEL-BLU RED-BLU.",
+        "notes": "Lower left flipper power winding (coil FL-11630, printed coil colour RED), printed Fliptronic circuit 31 (driver Q3, J902-9, YEL-BLU, supply J907-4 (RED-BLU)) on the Fliptronic II board A-15472-1. PinMAME publishes the lower flipper windings at 45-48; the ROM's T.12 FLIPPER COIL TEST drives 47 and 48 for L. FLIP. POWER and only 48 for L. FLIP. HOLD. T.12 FLIPPER COIL TEST: the ROM pulses public 47 and prints \"L. FLIP. POWER\" with the wires YEL-BLU RED-BLU. Placed at the flipper's shaft hole.",
         "part_number": "FL-11630"
       },
       "provenance": {
@@ -7679,17 +7727,19 @@
             "id": "device.lower-left-flipper-power.effect",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.288368,
-            "y": 0.829647
+            "x": 0.289,
+            "y": 0.831
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II board A-15472-1",
@@ -7720,7 +7770,7 @@
       "label": "Lower Left Flipper Hold",
       "physical": {
         "assembly_part_number": "A-15849-L",
-        "notes": "Lower left flipper hold winding (coil FL-11630, printed coil colour RED), printed Fliptronic circuit 32 (driver Q9, J902-7, ORG-BLU, supply J907-4 (RED-BLU)) on the Fliptronic II board A-15472-1. PinMAME publishes the lower flipper windings at 45-48; the ROM's T.12 FLIPPER COIL TEST drives 47 and 48 for L. FLIP. POWER and only 48 for L. FLIP. HOLD. T.12 FLIPPER COIL TEST: the ROM pulses public 48 and prints \"L. FLIP. HOLD\" with the wires ORN-BLU RED-BLU. Retained script: SolCallback(sLLFlipper) = \"SolLFlipper\" (sLLFlipper = 48).",
+        "notes": "Lower left flipper hold winding (coil FL-11630, printed coil colour RED), printed Fliptronic circuit 32 (driver Q9, J902-7, ORG-BLU, supply J907-4 (RED-BLU)) on the Fliptronic II board A-15472-1. PinMAME publishes the lower flipper windings at 45-48; the ROM's T.12 FLIPPER COIL TEST drives 47 and 48 for L. FLIP. POWER and only 48 for L. FLIP. HOLD. T.12 FLIPPER COIL TEST: the ROM pulses public 48 and prints \"L. FLIP. HOLD\" with the wires ORN-BLU RED-BLU. Retained script: SolCallback(sLLFlipper) = \"SolLFlipper\" (sLLFlipper = 48). Placed at the flipper's shaft hole.",
         "part_number": "FL-11630"
       },
       "provenance": {
@@ -7738,17 +7788,19 @@
             "id": "device.lower-left-flipper-hold.effect",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.288368,
-            "y": 0.829647
+            "x": 0.289,
+            "y": 0.831
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II board A-15472-1",
@@ -7875,17 +7927,20 @@
             "id": "lamp.matrix-11.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.347084,
-            "y": 0.283949
+            "x": 0.348,
+            "y": 0.283
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -7935,17 +7990,20 @@
             "id": "lamp.matrix-12.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.347838,
-            "y": 0.325624
+            "x": 0.347,
+            "y": 0.325
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -7995,17 +8053,20 @@
             "id": "lamp.matrix-13.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.348228,
-            "y": 0.352049
+            "x": 0.347,
+            "y": 0.352
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -8055,17 +8116,20 @@
             "id": "lamp.matrix-14.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.347984,
-            "y": 0.378622
+            "x": 0.347,
+            "y": 0.378
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -8115,17 +8179,20 @@
             "id": "lamp.matrix-15.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.348147,
-            "y": 0.405293
+            "x": 0.347,
+            "y": 0.406
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -8175,17 +8242,20 @@
             "id": "lamp.matrix-16.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.348147,
-            "y": 0.431748
+            "x": 0.347,
+            "y": 0.432
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -8357,17 +8427,20 @@
             "id": "lamp.matrix-21.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.401071,
-            "y": 0.28354
+            "x": 0.402,
+            "y": 0.283
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -8417,17 +8490,20 @@
             "id": "lamp.matrix-22.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.403317,
-            "y": 0.325559
+            "x": 0.402,
+            "y": 0.325
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -8477,17 +8553,20 @@
             "id": "lamp.matrix-23.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.402858,
-            "y": 0.352249
+            "x": 0.402,
+            "y": 0.352
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -8537,17 +8616,20 @@
             "id": "lamp.matrix-24.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.403623,
-            "y": 0.378866
+            "x": 0.402,
+            "y": 0.378
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -8597,17 +8679,20 @@
             "id": "lamp.matrix-25.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.404081,
-            "y": 0.405409
+            "x": 0.402,
+            "y": 0.406
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -8657,17 +8742,20 @@
             "id": "lamp.matrix-26.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.403164,
-            "y": 0.432174
+            "x": 0.402,
+            "y": 0.432
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -8839,17 +8927,20 @@
             "id": "lamp.matrix-31.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.456675,
-            "y": 0.284378
+            "x": 0.458,
+            "y": 0.283
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -8899,17 +8990,20 @@
             "id": "lamp.matrix-32.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.45828,
-            "y": 0.325619
+            "x": 0.458,
+            "y": 0.325
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -8959,17 +9053,20 @@
             "id": "lamp.matrix-33.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.458763,
-            "y": 0.352184
+            "x": 0.458,
+            "y": 0.352
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -9019,17 +9116,20 @@
             "id": "lamp.matrix-34.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.45828,
-            "y": 0.379137
+            "x": 0.458,
+            "y": 0.378
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -9079,17 +9179,20 @@
             "id": "lamp.matrix-35.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.458119,
-            "y": 0.405625
+            "x": 0.458,
+            "y": 0.406
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -9139,17 +9242,20 @@
             "id": "lamp.matrix-36.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.458924,
-            "y": 0.432112
+            "x": 0.458,
+            "y": 0.432
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -9321,17 +9427,20 @@
             "id": "lamp.matrix-41.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.511534,
-            "y": 0.284617
+            "x": 0.512,
+            "y": 0.283
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -9381,17 +9490,20 @@
             "id": "lamp.matrix-42.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.511585,
-            "y": 0.325817
+            "x": 0.512,
+            "y": 0.325
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -9441,17 +9553,20 @@
             "id": "lamp.matrix-43.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.513168,
-            "y": 0.352221
+            "x": 0.512,
+            "y": 0.352
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -9501,17 +9616,20 @@
             "id": "lamp.matrix-44.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.513228,
-            "y": 0.379267
+            "x": 0.512,
+            "y": 0.378
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -9561,17 +9679,20 @@
             "id": "lamp.matrix-45.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.512602,
-            "y": 0.405503
+            "x": 0.512,
+            "y": 0.406
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -9621,17 +9742,20 @@
             "id": "lamp.matrix-46.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.513079,
-            "y": 0.431771
+            "x": 0.512,
+            "y": 0.432
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -9803,17 +9927,20 @@
             "id": "lamp.matrix-51.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.566393,
-            "y": 0.284737
+            "x": 0.567,
+            "y": 0.283
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -9863,17 +9990,20 @@
             "id": "lamp.matrix-52.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.566843,
-            "y": 0.32555
+            "x": 0.566,
+            "y": 0.325
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -9923,17 +10053,20 @@
             "id": "lamp.matrix-53.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.566508,
-            "y": 0.352568
+            "x": 0.566,
+            "y": 0.352
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -9983,17 +10116,20 @@
             "id": "lamp.matrix-54.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.566508,
-            "y": 0.379155
+            "x": 0.566,
+            "y": 0.378
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -10043,17 +10179,20 @@
             "id": "lamp.matrix-55.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.566508,
-            "y": 0.405957
+            "x": 0.566,
+            "y": 0.406
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -10103,17 +10242,20 @@
             "id": "lamp.matrix-56.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.566508,
-            "y": 0.432329
+            "x": 0.566,
+            "y": 0.432
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -10633,7 +10775,7 @@
       "label": "Hit Me",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 7 (Red-Violet). Lamp Locations description \"Hit Me\". Printed bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS test lights public lamp 67 alone and prints \"HIT ME\" with the wires RED-VIO YEL-BLU. The lamp drawing's callout 67 runs into the dense ramp-rail hardware at the right and its end is uncertain; it lands 0.070 normalized from the table's light, so the placement stays observed. The factory drawing (Williams_1995_Jack_Bot_English_Manual.pdf PDF 113, printed 2-35) ends callout 67's leader 0.070 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 7 (Red-Violet). Lamp Locations description \"Hit Me\". Printed bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS test lights public lamp 67 alone and prints \"HIT ME\" with the wires RED-VIO YEL-BLU.",
         "quantity": 1
       },
       "provenance": {
@@ -10651,17 +10793,20 @@
             "id": "lamp.matrix-67.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.804838,
-            "y": 0.556289
+            "x": 0.805,
+            "y": 0.554
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -11481,7 +11626,7 @@
       "label": "Cashier (Under Ramp)",
       "physical": {
         "assembly_part_number": "A-17807",
-        "notes": "Printed lamp-matrix drive column 8 (Yellow-Gray), return row 5 (Red-Green). Lamp Locations description \"Cashier (Under Ramp)\". Printed bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS test lights public lamp 85 alone and prints \"CASHIER\" with the wires RED-GRN YEL-GRY. The matrix prints the row driver of both rows 4 and 5 as Q87 and no row as Q85; the duplicated designator is kept as printed. The lamp drawing's callout 85 ends on a small round insert left of the ramp mechanism, 0.071 normalized from the table's light, so the placement stays observed. The factory drawing (Williams_1995_Jack_Bot_English_Manual.pdf PDF 113, printed 2-35) ends callout 85's leader 0.071 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed lamp-matrix drive column 8 (Yellow-Gray), return row 5 (Red-Green). Lamp Locations description \"Cashier (Under Ramp)\". Printed bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS test lights public lamp 85 alone and prints \"CASHIER\" with the wires RED-GRN YEL-GRY. The matrix prints the row driver of both rows 4 and 5 as Q87 and no row as Q85; the duplicated designator is kept as printed.",
         "quantity": 1
       },
       "provenance": {
@@ -11499,17 +11644,20 @@
             "id": "lamp.matrix-85.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements",
+                "manual.williams.jackbot.1995",
                 "vpx-table.jackbot-bord-1-1-2a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.098338,
-            "y": 0.293111
+            "x": 0.098,
+            "y": 0.293
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -11711,7 +11859,8 @@
       "kind": "gi",
       "label": "General Illumination String 1 (Playfield Lower)",
       "physical": {
-        "notes": "Printed general-illumination string 01 'PLAYFIELD LOWER': triac Q18, wire WHT-BRN, voltage J120-1, J121-1, drive J120-7, J121-7; bulbs #44 playfield. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'PLAYFIELD LOWER' (WHT-BRN BRN) and steps the brightness of public GI 0 alone. The Solenoid/Flashlamp Table prints the J120 pins under its PLAYFIELD connection columns and the J121 pins under BACKBOX, while the Power Driver Board connector list labels the J120 pins 'G.I. to insert panel' and the J121 pins 'G.I. to playfield'. For string 5 the table's own bulb column (#555 under BACKBOX, J120 its only non-cabinet connection) agrees with the connector list, so the table's column placement of the two connectors is the doubtful reading; which connector feeds which panel is a wiring detail that changes no address, and the wiring fields name both connectors without a location. The retained table's UpdateGi drives its GI_Bottom light collection for string number 0; the placements are those lights with stacked render doubles collapsed, kept observed and without a quantity because the manual prints no per-string bulb count and no drawing locates G.I. bulbs, and the table's grouping is the author's."
+        "notes": "Printed general-illumination string 01 'PLAYFIELD LOWER': triac Q18, wire WHT-BRN, voltage J120-1, J121-1, drive J120-7, J121-7; bulbs #44 playfield. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'PLAYFIELD LOWER' (WHT-BRN BRN) and steps the brightness of public GI 0 alone. The Solenoid/Flashlamp Table prints the J120 pins under its PLAYFIELD connection columns and the J121 pins under BACKBOX, while the Power Driver Board connector list labels the J120 pins 'G.I. to insert panel' and the J121 pins 'G.I. to playfield'. For string 5 the table's own bulb column (#555 under BACKBOX, J120 its only non-cabinet connection) agrees with the connector list, so the table's column placement of the two connectors is the doubtful reading; which connector feeds which panel is a wiring detail that changes no address, and the wiring fields name both connectors without a location. The retained table's UpdateGi drives its GI_Bottom light collection for string number 0. Twelve sockets. The sockets are the ones that the wired undersides of three machines show, at their holes in two bare boards; the four strings together have the 32 sockets of the factory parts list. The string of a socket is read from the wires there: a socket is validated where two machines show a wire of the string's own colours at it, and observed where only one machine does or plain jumpers alone join it to its neighbours. The retained table draws 27 lights and groups several of them under other strings.",
+        "quantity": 12
       },
       "provenance": {
         "source_refs": [
@@ -11728,79 +11877,169 @@
             "id": "gi.string-1.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.21546,
-            "y": 0.738721
+            "x": 0.055,
+            "y": 0.549
           },
           {
             "id": "gi.string-1.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.186195,
-            "y": 0.675212
+            "x": 0.064,
+            "y": 0.603
           },
           {
             "id": "gi.string-1.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.75837,
-            "y": 0.784725
+            "x": 0.186,
+            "y": 0.674
           },
           {
             "id": "gi.string-1.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.695547,
-            "y": 0.738489
+            "x": 0.216,
+            "y": 0.738
           },
           {
             "id": "gi.string-1.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.152341,
-            "y": 0.784156
+            "x": 0.156,
+            "y": 0.786
           },
           {
             "id": "gi.string-1.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.726304,
-            "y": 0.674107
+            "x": 0.223,
+            "y": 0.808
+          },
+          {
+            "id": "gi.string-1.emitter.7",
+            "provenance": {
+              "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.691,
+            "y": 0.807
+          },
+          {
+            "id": "gi.string-1.emitter.8",
+            "provenance": {
+              "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.756,
+            "y": 0.785
+          },
+          {
+            "id": "gi.string-1.emitter.9",
+            "provenance": {
+              "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.696,
+            "y": 0.737
+          },
+          {
+            "id": "gi.string-1.emitter.10",
+            "provenance": {
+              "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.726,
+            "y": 0.672
+          },
+          {
+            "id": "gi.string-1.emitter.11",
+            "provenance": {
+              "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.837,
+            "y": 0.603
+          },
+          {
+            "id": "gi.string-1.emitter.12",
+            "provenance": {
+              "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.866,
+            "y": 0.522
           }
         ],
         "status": "observed"
@@ -11833,7 +12072,8 @@
       "kind": "gi",
       "label": "General Illumination String 2 (Playfield Left)",
       "physical": {
-        "notes": "Printed general-illumination string 02 'PLAYFIELD LEFT': triac Q10, wire WHT-ORG, voltage J120-2, J121-2, drive J120-8, J121-8; bulbs #44 playfield. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'PLAYFIELD LEFT' (WHT-ORN ORN) and steps the brightness of public GI 1 alone. The Solenoid/Flashlamp Table prints the J120 pins under its PLAYFIELD connection columns and the J121 pins under BACKBOX, while the Power Driver Board connector list labels the J120 pins 'G.I. to insert panel' and the J121 pins 'G.I. to playfield'. For string 5 the table's own bulb column (#555 under BACKBOX, J120 its only non-cabinet connection) agrees with the connector list, so the table's column placement of the two connectors is the doubtful reading; which connector feeds which panel is a wiring detail that changes no address, and the wiring fields name both connectors without a location. The retained table's UpdateGi drives its GI_Left light collection for string number 1; the placements are those lights with stacked render doubles collapsed, kept observed and without a quantity because the manual prints no per-string bulb count and no drawing locates G.I. bulbs, and the table's grouping is the author's."
+        "notes": "Printed general-illumination string 02 'PLAYFIELD LEFT': triac Q10, wire WHT-ORG, voltage J120-2, J121-2, drive J120-8, J121-8; bulbs #44 playfield. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'PLAYFIELD LEFT' (WHT-ORN ORN) and steps the brightness of public GI 1 alone. The Solenoid/Flashlamp Table prints the J120 pins under its PLAYFIELD connection columns and the J121 pins under BACKBOX, while the Power Driver Board connector list labels the J120 pins 'G.I. to insert panel' and the J121 pins 'G.I. to playfield'. For string 5 the table's own bulb column (#555 under BACKBOX, J120 its only non-cabinet connection) agrees with the connector list, so the table's column placement of the two connectors is the doubtful reading; which connector feeds which panel is a wiring detail that changes no address, and the wiring fields name both connectors without a location. The retained table's UpdateGi drives its GI_Left light collection for string number 1. Seven sockets. The sockets are the ones that the wired undersides of three machines show, at their holes in two bare boards; the four strings together have the 32 sockets of the factory parts list. The string of a socket is read from the wires there: a socket is validated where two machines show a wire of the string's own colours at it, and observed where only one machine does or plain jumpers alone join it to its neighbours. The retained table draws 27 lights and groups several of them under other strings.",
+        "quantity": 7
       },
       "provenance": {
         "source_refs": [
@@ -11850,79 +12090,99 @@
             "id": "gi.string-2.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.055485,
-            "y": 0.450402
+            "x": 0.281,
+            "y": 0.146
           },
           {
             "id": "gi.string-2.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.062371,
-            "y": 0.401139
+            "x": 0.132,
+            "y": 0.108
           },
           {
             "id": "gi.string-2.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.068875,
-            "y": 0.343943
+            "x": 0.146,
+            "y": 0.233
           },
           {
             "id": "gi.string-2.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.05472,
-            "y": 0.322725
+            "x": 0.065,
+            "y": 0.334
           },
           {
             "id": "gi.string-2.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.064374,
-            "y": 0.603853
+            "x": 0.074,
+            "y": 0.353
           },
           {
             "id": "gi.string-2.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.055271,
-            "y": 0.55033
+            "x": 0.062,
+            "y": 0.4
+          },
+          {
+            "id": "gi.string-2.emitter.7",
+            "provenance": {
+              "source_refs": [
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.056,
+            "y": 0.449
           }
         ],
         "status": "observed"
@@ -11955,7 +12215,8 @@
       "kind": "gi",
       "label": "General Illumination String 3 (Playfield Upper)",
       "physical": {
-        "notes": "Printed general-illumination string 03 'PLAYFIELD UPPER': triac Q14, wire WHT-YEL, voltage J120-3, J121-3, drive J120-9, J121-9; bulbs #44 playfield. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'PLAYFIELD UPPER' (WHT-YEL YEL) and steps the brightness of public GI 2 alone. The Solenoid/Flashlamp Table prints the J120 pins under its PLAYFIELD connection columns and the J121 pins under BACKBOX, while the Power Driver Board connector list labels the J120 pins 'G.I. to insert panel' and the J121 pins 'G.I. to playfield'. For string 5 the table's own bulb column (#555 under BACKBOX, J120 its only non-cabinet connection) agrees with the connector list, so the table's column placement of the two connectors is the doubtful reading; which connector feeds which panel is a wiring detail that changes no address, and the wiring fields name both connectors without a location. The retained table's UpdateGi drives its GI_Upper light collection for string number 2; the placements are those lights with stacked render doubles collapsed, kept observed and without a quantity because the manual prints no per-string bulb count and no drawing locates G.I. bulbs, and the table's grouping is the author's."
+        "notes": "Printed general-illumination string 03 'PLAYFIELD UPPER': triac Q14, wire WHT-YEL, voltage J120-3, J121-3, drive J120-9, J121-9; bulbs #44 playfield. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'PLAYFIELD UPPER' (WHT-YEL YEL) and steps the brightness of public GI 2 alone. The Solenoid/Flashlamp Table prints the J120 pins under its PLAYFIELD connection columns and the J121 pins under BACKBOX, while the Power Driver Board connector list labels the J120 pins 'G.I. to insert panel' and the J121 pins 'G.I. to playfield'. For string 5 the table's own bulb column (#555 under BACKBOX, J120 its only non-cabinet connection) agrees with the connector list, so the table's column placement of the two connectors is the doubtful reading; which connector feeds which panel is a wiring detail that changes no address, and the wiring fields name both connectors without a location. The retained table's UpdateGi drives its GI_Upper light collection for string number 2. Eight sockets. The sockets are the ones that the wired undersides of three machines show, at their holes in two bare boards; the four strings together have the 32 sockets of the factory parts list. The string of a socket is read from the wires there: a socket is validated where two machines show a wire of the string's own colours at it, and observed where only one machine does or plain jumpers alone join it to its neighbours. The retained table draws 27 lights and groups several of them under other strings.",
+        "quantity": 8
       },
       "provenance": {
         "source_refs": [
@@ -11972,105 +12233,113 @@
             "id": "gi.string-3.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.148511,
-            "y": 0.230482
+            "x": 0.264,
+            "y": 0.028
           },
           {
             "id": "gi.string-3.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.655815,
-            "y": 0.188311
+            "x": 0.472,
+            "y": 0.028
           },
           {
             "id": "gi.string-3.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.850888,
-            "y": 0.206971
+            "x": 0.062,
+            "y": 0.058
           },
           {
             "id": "gi.string-3.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.281805,
-            "y": 0.146475
+            "x": 0.234,
+            "y": 0.059
           },
           {
             "id": "gi.string-3.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.23497,
-            "y": 0.059627
+            "x": 0.062,
+            "y": 0.12
           },
           {
             "id": "gi.string-3.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.134512,
-            "y": 0.108402
+            "x": 0.877,
+            "y": 0.03
           },
           {
             "id": "gi.string-3.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.762438,
-            "y": 0.074711
+            "x": 0.762,
+            "y": 0.073
           },
           {
             "id": "gi.string-3.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.806058,
-            "y": 0.076355
+            "x": 0.805,
+            "y": 0.075
           }
         ],
         "status": "observed"
@@ -12103,7 +12372,8 @@
       "kind": "gi",
       "label": "General Illumination String 4 (Playfield Right)",
       "physical": {
-        "notes": "Printed general-illumination string 04 'PLAYFIELD RIGHT': triac Q16, wire WHT-GRN, voltage J120-5, J121-5, drive J120-10, J121-10; bulbs #44 playfield. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'PLAYFIELD RIGHT' (WHT-GRN GRN) and steps the brightness of public GI 3 alone. The Solenoid/Flashlamp Table prints the J120 pins under its PLAYFIELD connection columns and the J121 pins under BACKBOX, while the Power Driver Board connector list labels the J120 pins 'G.I. to insert panel' and the J121 pins 'G.I. to playfield'. For string 5 the table's own bulb column (#555 under BACKBOX, J120 its only non-cabinet connection) agrees with the connector list, so the table's column placement of the two connectors is the doubtful reading; which connector feeds which panel is a wiring detail that changes no address, and the wiring fields name both connectors without a location. The retained table's UpdateGi drives its GI_Right light collection for string number 3; the placements are those lights with stacked render doubles collapsed, kept observed and without a quantity because the manual prints no per-string bulb count and no drawing locates G.I. bulbs, and the table's grouping is the author's."
+        "notes": "Printed general-illumination string 04 'PLAYFIELD RIGHT': triac Q16, wire WHT-GRN, voltage J120-5, J121-5, drive J120-10, J121-10; bulbs #44 playfield. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'PLAYFIELD RIGHT' (WHT-GRN GRN) and steps the brightness of public GI 3 alone. The Solenoid/Flashlamp Table prints the J120 pins under its PLAYFIELD connection columns and the J121 pins under BACKBOX, while the Power Driver Board connector list labels the J120 pins 'G.I. to insert panel' and the J121 pins 'G.I. to playfield'. For string 5 the table's own bulb column (#555 under BACKBOX, J120 its only non-cabinet connection) agrees with the connector list, so the table's column placement of the two connectors is the doubtful reading; which connector feeds which panel is a wiring detail that changes no address, and the wiring fields name both connectors without a location. The retained table's UpdateGi drives its GI_Right light collection for string number 3. Five sockets and the wedge lamps of the three jet bumpers, toward which the string's green pair runs on; the bumper lamps take the places of the table's bumper lights. The sockets are the ones that the wired undersides of three machines show, at their holes in two bare boards; the four strings together have the 32 sockets of the factory parts list. The string of a socket is read from the wires there: a socket is validated where two machines show a wire of the string's own colours at it, and observed where only one machine does or plain jumpers alone join it to its neighbours. The retained table draws 27 lights and groups several of them under other strings.",
+        "quantity": 8
       },
       "provenance": {
         "source_refs": [
@@ -12120,72 +12390,78 @@
             "id": "gi.string-4.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.641591,
-            "y": 0.312331
+            "x": 0.654,
+            "y": 0.188
           },
           {
             "id": "gi.string-4.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.640684,
-            "y": 0.279968
+            "x": 0.849,
+            "y": 0.208
           },
           {
             "id": "gi.string-4.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.653852,
-            "y": 0.36498
+            "x": 0.639,
+            "y": 0.28
           },
           {
             "id": "gi.string-4.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.838424,
-            "y": 0.416325
+            "x": 0.64,
+            "y": 0.312
           },
           {
             "id": "gi.string-4.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "human-review.jackbot.photo-register",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.707084,
-            "y": 0.335709
+            "x": 0.664,
+            "y": 0.364
           },
           {
             "id": "gi.string-4.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "vpx-table.jackbot-bord-1-1-2a",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
@@ -12198,14 +12474,29 @@
             "id": "gi.string-4.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.jackbot-bord-1-1-2a"
+                "vpx-table.jackbot-bord-1-1-2a",
+                "photo.pinside.jackbot-advertisements"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.86362,
-            "y": 0.583951
+            "x": 0.707084,
+            "y": 0.335709
+          },
+          {
+            "id": "gi.string-4.emitter.8",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.jackbot-bord-1-1-2a",
+                "photo.pinside.jackbot-advertisements"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.838424,
+            "y": 0.416325
           }
         ],
         "status": "observed"
@@ -12583,8 +12874,38 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "2026-10-09 factory location-drawing callout check of the manual's drawings 2-35, 2-37 and 2-39 (the committed 300 dpi excerpt crops): every callout transcribed by an independent reader working only from the page, per-page control fits from the jet bumper caps and flipper pivots, and the callout fit; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads, overlays and generators are retained under review-artifacts with a pinned manifest.",
-      "sha256": "fb7877e03fdc63ffc707cec0f2c5e0e4b7a686628ebec30f5bbfc3e885683e0e",
+      "sha256": "7c05bf665e556cb8283f093c0507479e901d2a99edb8fbc44cc03b290de3e520",
       "uri": "internal:tools/seeds/williams/jackbot-1995-callouts.json"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "human-review.jackbot.photo-register",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Holes and inserts read in pixels on the retained table's playfield picture and on nine photographs of an unused board, sockets on four photographs of two wired undersides, and the visor motor bracket on location drawings 2-37 and 2-39.",
+      "sha256": "fd9bdcd083a8a073769b59035d0731244e59ced75015589572476e4242a401cd",
+      "uri": "internal:tools/seeds/williams/jackbot-1995-photo-register.json"
+    },
+    {
+      "acquired_at": "2026-12-25T01:36:19Z",
+      "attribution": "the sellers of the five advertisements (Pinside)",
+      "excerpts": [
+        {
+          "id": "excerpt.jackbot.gi-sockets-and-wires",
+          "locator": "One row per general-illumination socket: its hole, the pictures that show it and the wires there",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.jackbot.1995/gi-sockets-and-wires.md",
+          "reviewed": true,
+          "sha256": "cebe56a1cc4e1bc3aa1d0c2846d75f3f2c624bb8f74b808568502628a0047e31",
+          "transcribed_by": "curator, read on the photographs"
+        }
+      ],
+      "id": "photo.pinside.jackbot-advertisements",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Closed advertisements: 132679, an unused playfield from both sides; 72937, a machine sold as a sample, with WPC-95 boards and a hand-labelled program ROM of August 11, 1995; 121310, 123865 and 145963, production machines. The first three machines show their wired undersides, 145963 the ramp's lever slot from above. provenance.json gives each picture's page, address and time. Retained with the table's picture and the drawings as external:pinmame-review-artifacts/jackbot-1995/bare-boards-and-undersides, manifest SHA-256 3279c53e3748def7444dc517daa0060e18e5e55102aba52056afb43bf2d6a675.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/jackbot-nos-playfield"
     }
   ]
 }

@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import curate_jackbot as curator  # noqa: E402
 import drawing_callouts  # noqa: E402
+import jackbot_spatial  # noqa: E402
 import jackbot_runtime_evidence as evidence_tool  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "williams" / "jackbot-1995.json"
@@ -194,8 +195,25 @@ class JackBotTests(unittest.TestCase):
 		for address in range(5):
 			self.assertIn(f"steps the brightness of public GI {address} alone", self.gi[address]["physical"]["notes"], address)
 			self.assertIn("J120 pins 'G.I. to insert panel'", self.gi[address]["physical"]["notes"], address)
-		for address in range(4):
+		# The factory parts list counts 32 #44 sockets on the playfield; the wedge lamps of the three jet bumpers come on top.
+		self.assertEqual([12, 7, 8, 8], [len(self.gi[address]["spatial"]["placements"]) for address in range(4)])
+		self.assertEqual([12, 7, 8, 8], [self.gi[address]["physical"]["quantity"] for address in range(4)])
+		excerpt = (ROOT / jackbot_spatial.SOCKET_EXCERPT).read_text(encoding="utf-8")
+		self.assertIn("`A-11905 socket & #44 bulb assy` with the quantity 32", excerpt)
+		pairs = {0: "brown", 1: "orange", 2: "yellow", 3: "green"}
+		rows = {(int(match[1]) - 1, int(match[2])): match[3] for match in re.finditer(r"^\| G\.I\. (\d) hole \d+ \| gi\.string-\d\.emitter\.(\d+) \| [^|]* \| ([^|]*) \|$", excerpt, re.MULTILINE)}
+		self.assertEqual({(address, number) for address, holes in jackbot_spatial.GI_HOLES.items() for number in range(1, len(holes) + 1)}, set(rows))
+		# "machine, machine: wires. machine: wires" - the machines on which a wire of the string's own colour reaches the socket.
+		def machines(text: str, colour: str) -> set[str]:
+			return {name for clause in text.split(". ") if ":" in clause and colour in clause.split(":")[1] for name in re.findall(r"\d{5,6}", clause.split(":")[0])}
+
+		for address, colour in pairs.items():
+			wired = {number for (string, number), text in rows.items() if string == address and len(machines(text, colour)) >= 2}
+			enclosed = {number for number, name in enumerate(jackbot_spatial.GI_HOLES[address], 1) if jackbot_spatial.register()["positions"][name]["enclosed"]}
+			self.assertEqual(jackbot_spatial.WIRED[address], wired & enclosed, address)
 			self.assertEqual("observed", self.gi[address]["spatial"]["status"], address)
+			validated = {number for number, placement in enumerate(self.gi[address]["spatial"]["placements"], 1) if placement["provenance"]["status"] == "validated"}
+			self.assertEqual(jackbot_spatial.WIRED[address], validated)
 		self.assertEqual(("not_applicable", "backbox"), (self.gi[4]["spatial"]["status"], self.gi[4]["physical"]["location"]))
 
 	def test_mechanisms_reference_declared_devices(self) -> None:
@@ -266,8 +284,38 @@ class JackBotTests(unittest.TestCase):
 		self.assertEqual(1, len(trough))
 		self.assertEqual(seed["solenoid"]["1"][0]["object"], "BallRelease")
 		self.assertEqual({(entry["x"], entry["y"]) for entry in seed["solenoid"]["1"]}, trough)
-		for address in (11, 12, 15, 66, 115, 117):
+		for address in (115, 117):
 			self.assertTrue(seed["switch"][str(address)][0]["measured"], address)
+		# No table coordinate is kept for a device that the photographs place.
+		for category in ("switch", "solenoid", "lamp", "gi"):
+			for address in seed[category]:
+				self.assertIsNone(jackbot_spatial.placements(category, int(address)), (category, address))
+
+	def test_photographs_place_what_the_table_and_the_drawings_leave_open(self) -> None:
+		def points(device: dict) -> list[tuple[float, float, str]]:
+			return [(item["x"], item["y"], item["provenance"]["status"]) for item in device["spatial"]["placements"]]
+
+		self.assertEqual([(0.084, 0.555, "validated")], points(self.switches[11]))
+		self.assertEqual([(0.177, 0.228, "validated")], points(self.switches[12]))
+		# The right rubber's contact stands at the round hole; the slot beside it belongs to the Hit Me target.
+		self.assertEqual([(0.803, 0.515, "validated")], points(self.switches[66]))
+		self.assertGreater(self.switches[67]["spatial"]["placements"][0]["x"], 0.85)
+		for address, side in ((64, 1), (65, -1)):
+			contacts = points(self.switches[address])
+			self.assertEqual(2, len(contacts), address)
+			self.assertTrue(all((x - 0.456) * side > 0 and status == "validated" for x, _, status in contacts), address)
+		self.assertEqual([(0.857, 0.587, "validated")], points(self.coils[22]))
+		self.assertEqual({(0.189, 0.304, "observed")}, {point for device in (self.switches[15], self.coils[6], self.coils[14]) for point in points(device)})
+		self.assertIn("rests on that one drawing", self.coils[28]["physical"]["notes"])
+		for column in range(1, 6):
+			for row in range(1, 7):
+				self.assertEqual("validated", self.lamps[column * 10 + row]["spatial"]["status"], (column, row))
+		register = jackbot_spatial.register()
+		self.assertEqual({"G.I. 3 hole 3"}, {name for name, item in register["positions"].items() if not item["enclosed"]})
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
+	def test_the_retained_photographs_match_the_register(self) -> None:
+		jackbot_spatial.verify_retained()
 
 	def test_drawing_callout_check_decides_every_placement_status(self) -> None:
 		seed = load(curator.CALLOUT_SEED_PATH)
@@ -279,10 +327,12 @@ class JackBotTests(unittest.TestCase):
 			for placement in (item.get("spatial") or {}).get("placements", [])
 			if placement["provenance"]["status"] == "validated"
 		}
-		self.assertEqual(agreeing, validated)
-		self.assertGreaterEqual(len(validated), 70)
+		# Everything else that is validated rests on the photo register.
+		photographed = {pid for pid in validated if jackbot_spatial.REGISTER_SOURCE in self._placement(pid)["provenance"]["source_refs"]}
+		self.assertEqual(agreeing | photographed, validated)
+		self.assertGreaterEqual(len(agreeing), 70)
 		self.assertEqual(
-			{"lamp.matrix-67.emitter", "lamp.matrix-75.emitter", "lamp.matrix-76.emitter", "lamp.matrix-85.emitter", "switch.matrix-36.sensor"},
+			{"lamp.matrix-75.emitter", "lamp.matrix-76.emitter", "switch.matrix-36.sensor"},
 			set(decisions["placements"]) - agreeing,
 		)
 		for key, page in seed["pages"].items():
@@ -295,7 +345,7 @@ class JackBotTests(unittest.TestCase):
 			self.assertEqual("observed", placement["provenance"]["status"], pid)
 			self.assertEqual([curator.MANUAL_SOURCE, curator.CALLOUT_SOURCE], placement["provenance"]["source_refs"], pid)
 			self.assertNotIn(pid, seed["checks"])
-		self.assertEqual(12, len(seed["measurements"]))
+		self.assertEqual({"switch.generic-115.sensor", "switch.generic-117.sensor"}, set(seed["measurements"]))
 		# The visor switches sit on the motor bracket at the top centre, closed (F5) left of open (F7) as drawn.
 		closed, opened = self._placement("switch.generic-115.sensor"), self._placement("switch.generic-117.sensor")
 		self.assertLess(closed["x"], opened["x"])
@@ -303,9 +353,9 @@ class JackBotTests(unittest.TestCase):
 
 	def test_no_artifact_names_another_machines_driver_or_record(self) -> None:
 		catalog = load(ROOT / "catalog" / "pinmame.json")
-		# Three catalog driver ids are ordinary words in this record's prose: "robot" (the robot theme), "vortex" (the Vortex holes)
-		# and "break" (a Python statement in the evidence tool).
-		ordinary_words = {"robot", "vortex", "break"}
+		# Four catalog driver ids are ordinary words here: "robot" (the robot theme), "vortex" (the Vortex holes), "break" (a Python
+		# statement in the evidence tool) and "pinball" (part of an advertisement's address).
+		ordinary_words = {"robot", "vortex", "break", "pinball"}
 		forbidden = ({driver["id"] for driver in catalog["drivers"]} - DRIVER_IDS - ordinary_words) | (
 			{machine["id"] for machine in catalog["machines"]} - {"williams.jackbot.1995"}
 		)
@@ -313,7 +363,7 @@ class JackBotTests(unittest.TestCase):
 		self.assertIn("bally.nba-fastbreak.1997", forbidden)
 		paths = [
 			DEFINITION_PATH, KNOWLEDGE_PATH, SPATIAL_REPORT_PATH, SPATIAL_REPORT_PATH.with_suffix(".md"),
-			ROOT / "tools" / "curate_jackbot.py", ROOT / "tools" / "jackbot_runtime_evidence.py",
+			ROOT / "tools" / "curate_jackbot.py", ROOT / "tools" / "jackbot_spatial.py", ROOT / jackbot_spatial.SOCKET_EXCERPT, ROOT / "tools" / "jackbot_runtime_evidence.py",
 			*sorted((ROOT / "tools" / "seeds" / "williams").glob("jackbot-1995*")),
 			*[RUNTIME_DIRECTORY / filename for filename in evidence_tool.RUNS],
 			*sorted((ROOT / "tools" / "harness-scenarios" / "wpc-95").glob("jb-*.json")),
@@ -436,4 +486,4 @@ class JackBotTests(unittest.TestCase):
 					self.assertAlmostEqual(expected[0], entry["x"], delta=2e-6, msg=(category, address, entry["object"]))
 					self.assertAlmostEqual(expected[1], entry["y"], delta=2e-6, msg=(category, address, entry["object"]))
 					checked += 1
-		self.assertGreaterEqual(checked, 150)
+		self.assertEqual(83, checked)
