@@ -74,7 +74,7 @@ SWITCH_PLACES = {
 }
 COIL_PLACES = {
 	7: "opening:outhole", 8: "opening:grotto-slot-wide-middle", 9: "Bumper3", 10: "Bumper2", 11: "Bumper1", 12: "opening:sling-left-kicker",
-	13: "raised:drop-bank-reset-coil", 14: "opening:sling-right-kicker", 46: "RightFlipper", 48: "LeftFlipper",
+	13: "opening:slot-drop-targets", 14: "opening:sling-right-kicker", 46: "RightFlipper", 48: "LeftFlipper",
 }
 # Callouts of Figure V that lie farther from the placement than its check allows.
 CALLOUT_FAILS = {"device.outhole-kicker.effect", "switch.left-slingshot.sensor", "switch.drop-target-rebound.sensor", "switch.playboy-grotto-rollover.sensor"}
@@ -516,7 +516,8 @@ class PlayboyDefinitionTests(unittest.TestCase):
 		kind, _, name = place.rpartition(":")
 		if not kind:
 			return curator.at(name)
-		found = curator.BOARD.openings["positions"][name] if kind == "opening" else curator.BOARD.raised["parts"][name]
+		self.assertEqual("opening", kind)
+		found = curator.BOARD.openings["positions"][name]
 		return found["x"], found["y"]
 
 	def test_placements_are_the_table_objects_and_openings(self) -> None:
@@ -547,6 +548,42 @@ class PlayboyDefinitionTests(unittest.TestCase):
 			self.assertLessEqual(abs(item["raw_x"] / 952.0 - item["x"]), 1e-6, name)
 			self.assertLessEqual(abs(item["raw_y"] / 1980.3 - item["y"]), 1e-6, name)
 		self.assertEqual(curator.SEED["table_sha256"], self.sources["vpx-table.playboy.hirez00-apophis-2025"]["sha256"])
+
+	def test_the_reset_coil_is_projected_onto_its_bank(self) -> None:
+		(placement,) = self.solenoids[13]["spatial"]["placements"]
+		self.assertEqual("validated", placement["provenance"]["status"])
+		targets = [self.switches[n]["spatial"]["placements"][0] for n in range(1, 6)]
+		for axis in ("x", "y"):
+			self.assertAlmostEqual(sum(target[axis] for target in targets) / 5, placement[axis], delta=0.005)
+		report, text = curator.build_report(self.definition)
+		coil = report["unconfirmed_readings"]["parts"]["drop-bank-reset-coil"]
+		self.assertGreater(coil["two_boards"]["worst"], coil["limit"])
+		self.assertGreater(coil["third_board"]["mixed"], coil["limit"])
+		self.assertGreater(coil["from_bank_middle"], 0.1)
+		# No focal length fits both close-ups of the third board, so they are not taken as pictures of one lens setting.
+		front, bank = (coil["focal_lengths_in_long_sides"][name] for name in ("i-underside-front", "i-underside-bank"))
+		self.assertLess(front[1], bank[0])
+		notes = self.solenoids[13]["physical"]["notes"]
+		self.assertIn("The placement is a projection onto the bank that the coil lifts", notes)
+		self.assertIn(curator.coil_reading(coil), notes)
+		self.assertIn(curator.coil_reading(coil), text)
+
+	def test_retained_readings_of_the_bank_and_its_coil(self) -> None:
+		root = env_root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if root is None:
+			self.skipTest("retained review artifacts unavailable")
+		folder = root / curator.DROP_BANK_READS
+		from build_external_evidence_manifest import check_manifest
+
+		self.assertEqual(curator.DROP_BANK_READS_MANIFEST, check_manifest(folder, "playboy"))
+		pages, photos = load(curator.REGISTER_SEED_PATH)["pages"], load(curator.CAMERA_SEED_PATH)["photos"]
+		slots = {read["photo"]: read for read in load(folder / "slots/reads.json").values() if read["b"]}
+		self.assertEqual({page for page, item in pages.items() if "slot-drop-targets" in item["reads"]}, set(slots))
+		for page, read in slots.items():
+			for axis in (0, 1):
+				self.assertAlmostEqual((read["a"][axis] + read["b"][axis]) / 2, pages[page]["reads"]["slot-drop-targets"]["pixel"][axis], delta=0.051)
+		coils = {(read["photo"], read["read"]): read["pixel"] for read in load(folder / "coils/reads.json").values()}
+		self.assertEqual(coils, {(photo, name): pixel for photo, item in photos.items() for name, pixel in item["second_reads"].items()})
 
 	def test_crossed_bumper_switches_cite_what_overrides_the_script(self) -> None:
 		for slug in ("bottom-thumper-bumper", "right-thumper-bumper"):

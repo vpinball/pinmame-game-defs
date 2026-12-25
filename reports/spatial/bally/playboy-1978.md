@@ -31,7 +31,7 @@ Photographs of real boards, bare and with their parts, are registered to that fr
 - Each slingshot has two leaf switches, in the inner round openings beside the kicker's arm. The outer round openings hold bulbs of the general illumination.
 - The Grotto opening has a narrow rear part, in which the leaf switch 32 stands, and a wide front part above the bracket of the kicker 8.
 - The rebound switch 33 is the blade behind the drop targets; it stands through the stem of the T-shaped opening behind the bank.
-- The reset coil hangs below the drop target bank. Its middle is located from two views from below of two boards, and two views of a third board put it 0.014 from there.
+- The reset coil is placed at the middle of the drop target bank it lifts, read on five views of bare boards. That is a projection: the coil itself hangs elsewhere below the board. Photographs of two boards from below show it near (0.715, 0.476), 0.11 from the middle of the bank, and two photographs of a third board 0.014 from there. That place is not confirmed. With the lenses that the controls allow, the coil moves up to 0.026 with all reads off by the two readers' largest difference of 20.9 pixels, and the third board's check moves up to 0.025 over every mixture of the two readers' reads and up to 0.063 with all reads off by 5.6 pixels, where the limit is 0.02.
 - Of the three contacts on public 7 only the panel tilt is on the playfield assembly. Its weighted leaf switch hangs from a bracket to the right of the outhole; the placement is the bracket's front screw, because the weight itself lies outside the controls of the camera views.
 - The outhole switch and the outhole kicker share the middle of the outhole cut-out.
 - The general illumination has 26 bulbs on the playfield: nineteen in round openings, four beside the slingshots and three in the bumpers.
@@ -170,6 +170,7 @@ A reader listed the open holes and slots of the bare board that are not inserts,
 | socket-credit | 0.165 | 0.882 | b-top 0.0003, a-top-front 0.0022, b-underside 0.0029, f-underside 0.0033, g-underside 0.0017, h-underside 0.0017, creditlight_prim 0.0103 |
 | tilt-bracket-screw-front | 0.586 | 0.893 | g-underside 0.0011, h-underside 0.0061 |
 | grotto-slot-wide-middle | 0.036 | 0.448 | d-underside 0.0009 |
+| slot-drop-targets | 0.708 | 0.366 | c-top 0.0023, b-top 0.0024, b-underside 0.0058, d-underside 0.0054 |
 
 ## The coil below the board
 
@@ -184,6 +185,15 @@ A reader listed the open holes and slots of the bare board that are not inserts,
 | --- | ---: | ---: | ---: | ---: | ---: |
 | drop-bank-reset-coil | 0.715 | 0.476 | -48 | 2 | 4.7 |
 | drop-bank-reset-coil-third-board | 0.702 | 0.478 | -77 | 2 | 8.1 |
+
+The focal lengths that the controls of each photograph allow, in lengths of its long side:
+
+| Photograph | Shortest | Longest |
+| --- | ---: | ---: |
+| g-underside | 0.501 | 1.04 |
+| h-underside | 0.726 | 0.875 |
+| i-underside-front | 0.474 | 0.638 |
+| i-underside-bank | 0.653 | 0.715 |
 
 ## Objects not used
 

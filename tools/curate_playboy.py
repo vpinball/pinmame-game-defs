@@ -19,8 +19,8 @@ look like tidy-ups and are not:
 
 Placements are objects of the retained known-working table, frozen in ``tools/seeds/bally/playboy-1978-spatial.json``,
 or openings of the board. Each one is measured on photographs of real boards with ``tools/playfield_register.py`` and
-the seed ``playboy-1978-photo-register.json``, or, for the coil below the drop target bank, located from several views with
-``tools/photo_cameras.py`` and ``playboy-1978-cameras.json``. A placement that no photograph checks is refused.
+the seed ``playboy-1978-photo-register.json``. A placement that no photograph checks is refused. What photographs from below
+say of the coil under the drop target bank (``playboy-1978-cameras.json``) is reported, but places nothing.
 """
 
 from __future__ import annotations
@@ -37,6 +37,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
 
 import drawing_callouts  # noqa: E402
+import photo_camera_stability  # noqa: E402
 import photo_cameras  # noqa: E402
 import playfield_register  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256  # noqa: E402
@@ -95,6 +96,9 @@ IPDB_PICTURES = {
 	"photo.playboy.j-drop-bank": ("image-41.jpg", "56a224c965ee0cc943b5d813cefa26984509a5810f5c24c0f72186c4b77684d3", "2026-12-04T10:12:42Z", "The drop target bank of an assembled machine, close, from its left (1200x900 pixels), with the rebound blade behind the middle targets."),
 }
 PINSIDE = "by-machine/bally.playboy.1978/pinside"
+# Readings of the drop target bank's opening and second readings of its coil, under the review-artifacts root.
+DROP_BANK_READS = "bally.playboy.1978/drop-bank-reads"
+DROP_BANK_READS_MANIFEST = "3754c3569e4fad9cc13ee27c5b71048f853eb3d21cdb9937c37786307c6113d3"
 PINSIDE_MANIFEST = "643844d7b0afc146bd275a9e8d835edff0ac275c351ac9f5a2d4264a3a094153"
 TOPIC = "https://pinside.com/pinball/forum/topic/"
 # page -> (retained file, SHA-256, topic and post, when it was fetched, what it shows)
@@ -186,7 +190,7 @@ def table_object(name: str) -> str:
 
 
 class Board:
-	"""The table objects, the openings of the bare board and the part below it that place the devices."""
+	"""The table objects and the openings of the bare board that place the devices, and the readings of the coil below it."""
 
 	def __init__(self) -> None:
 		self.register = json.loads(REGISTER_SEED_PATH.read_text(encoding="utf-8"))
@@ -197,8 +201,29 @@ class Board:
 				raise SystemExit(f"{name}: no controls surround this opening and no two boards extrapolate it")
 		page = self.register["pages"]["picture"]
 		size = page["image"]["width"], page["image"]["height"]
-		self.raised = photo_cameras.evaluate(self.cameras, {f"picture:{name}": (read["pixel"][0] / size[0], read["pixel"][1] / size[1]) for name, read in page["reads"].items()})
+		picture = {f"picture:{name}": (read["pixel"][0] / size[0], read["pixel"][1] / size[1]) for name, read in page["reads"].items()}
+		self.raised = photo_cameras.evaluate(self.cameras, picture)
+		self.coil = self.coil_readings(picture)
 		self.checks: dict[str, list[str]] = {}
+
+	def coil_readings(self, picture: dict[str, tuple[float, float]]) -> dict:
+		"""What the photographs say of the reset coil, whose own position stays unconfirmed."""
+		name, other = "drop-bank-reset-coil", "drop-bank-reset-coil-third-board"
+		found = photo_camera_stability.measure(self.cameras, picture, (name, other), lens_range="controls")
+		seen, bank = self.raised["parts"][name], self.openings["positions"]["slot-drop-targets"]
+		focal = {}
+		for photo, item in self.cameras["photos"].items():
+			size = max(item["image"]["width"], item["image"]["height"]) / 1000
+			lengths = [lens[0] / size for lens in photo_camera_stability.lenses(item, self.cameras.get("levels", {}), tuple(self.cameras["bounds"]), picture, "controls")]
+			focal[photo] = [round(min(lengths), 3), round(max(lengths), 3)]
+		return {
+			"x": seen["x"], "y": seen["y"], "limit": self.cameras["limit"],
+			"from_bank_middle": round(playfield_register.distance((seen["x"], seen["y"]), (bank["x"], bank["y"])), 3),
+			"lens_range": f"every focal length, with and without distortion, at which the residual of the controls is at most {photo_camera_stability.RESIDUAL_GROWTH} times the smallest one, each photograph by itself",
+			"focal_lengths_in_long_sides": focal,
+			"two_boards": {key: found[name][key] for key in ("read_error_pixels", "worst", "mixed")},
+			"third_board": {"offset": self.raised["parts"][other]["offset"], **{key: found[other][key] for key in ("read_error_pixels", "worst", "mixed")}},
+		}
 
 	def pages_of(self, name: str) -> list[str]:
 		position = self.register["positions"][name]
@@ -214,13 +239,6 @@ class Board:
 
 	def locate(self, spec: str) -> tuple[tuple[float, float], list[str], str, str]:
 		"""The point, its sources, its check in words and the sentence for the device's note."""
-		if spec.startswith("raised:"):
-			name = spec.removeprefix("raised:")
-			found = self.raised["parts"][name]
-			other = next(part for key, part in self.raised["parts"].items() if part.get("agrees_with") == name)
-			pages = {page for part in self.cameras["parts"].values() for page in part["reads"]}
-			return (found["x"], found["y"]), [page_source(page) for page in sorted(pages)], f"raised part {name}", (
-				f"Placed at the middle of the coil below the board, located from photographs of two boards from below ({found['largest_pixels']} pixels of disagreement); two photographs of a third board put it {other['offset']} from there.")
 		name, _, opening = spec.partition("@")
 		if name.startswith("opening:"):
 			opening = name.removeprefix("opening:")
@@ -249,6 +267,7 @@ OPENING_WORDS = {
 	"grotto-slot-narrow-middle": "the middle of the narrow rear part of the Grotto opening, where the leaf switch stands",
 	"grotto-slot-wide-middle": "the middle of the wide front part of the Grotto opening, above the kicker's bracket",
 	"bank-stem-centre": "the stem of the T-shaped opening behind the drop target bank, through which the rebound blade stands",
+	"slot-drop-targets": "the middle of the drop target bank's long opening",
 	"sling-left-kicker": "the triangular opening of the left kicker's arm",
 	"sling-right-kicker": "the triangular opening of the right kicker's arm",
 	"tilt-bracket-screw-front": "the front screw of the panel tilt's bracket under the board",
@@ -266,6 +285,16 @@ OPENING_WORDS = {
 CONTACTS = {"left": "Left", "right": "Right", "sensor": "Rear", "sensor-front": "Front"}
 
 BOARD = Board()
+
+
+def coil_reading(coil: dict) -> str:
+	"""Why the reset coil is not placed at itself."""
+	two, third = coil["two_boards"], coil["third_board"]
+	return (
+		f"Photographs of two boards from below show it near ({coil['x']}, {coil['y']}), {coil['from_bank_middle']} from the middle of the bank, and two photographs of a third board {third['offset']} from there. "
+		f"That place is not confirmed. With the lenses that the controls allow, the coil moves up to {two['worst']} with all reads off by the two readers' largest difference of {two['read_error_pixels']} pixels, "
+		f"and the third board's check moves up to {third['mixed']} over every mixture of the two readers' reads and up to {third['worst']} with all reads off by {third['read_error_pixels']} pixels, where the limit is {coil['limit']}."
+	)
 
 
 def place(device_id: str, suffixes: tuple[str, ...], specs: tuple[str, ...], role: str, *refs: str) -> tuple[dict, str]:
@@ -295,7 +324,7 @@ SWITCH_SPECS = {
 SWITCH_SUFFIX = {24: ("left", "right"), 36: ("sensor", "sensor-front"), 37: ("sensor", "sensor-front")}
 COIL_SPECS = {
 	7: "opening:outhole", 8: "opening:grotto-slot-wide-middle", 9: "Bumper3@bumper-left", 10: "Bumper2@bumper-right", 11: "Bumper1@bumper-bottom",
-	12: "opening:sling-left-kicker", 13: "raised:drop-bank-reset-coil", 14: "opening:sling-right-kicker",
+	12: "opening:sling-left-kicker", 13: "opening:slot-drop-targets", 14: "opening:sling-right-kicker",
 }
 LAMP_OPENINGS = {
 	1: "insert-1",
@@ -799,7 +828,7 @@ COILS = {
 	14: (8, "Right slingshot", "coil", "A3J5-14", "83", "RIGHT SLINGSHOT", "AN-26-1200", [], FUSED, "Q11", True, "Fired by switch 36."),
 	13: (9, "Drop target reset", "coil", "A3J5-13", "80", "DROP TARGET RESET", "NO-24-1400", [], FUSED, "Q12", True,
 		"Raises the five drop targets 1-5 together. The ROM fires it at start-up, when a credit starts a game, with the outhole kick of each new ball and when the fifth target of the bank goes down. "
-		"The script binds it to dtDropSolDropUp, which raises DT1-DT5."),
+		"The script binds it to dtDropSolDropUp, which raises DT1-DT5. The placement is a projection onto the bank that the coil lifts. The coil itself hangs elsewhere below the board, toward the front end of the bank. " + coil_reading(BOARD.coil)),
 	18: (10, "Coin lockout door", "coil", "A3J2-8", "36", "COIN LOCKOUT", "FO-36-7000", ["cabinet.coin-door"], None, "Q19", False,
 		"A continuous output: the A3 sheet's CONT. 4 driver (PB5, Q19), labelled COIN LOCK OUT on A3J4-9 and \"COIN LD.\" at J2 pin 8; the cabinet sheet draws the coil as \"COIN LOCK OUT\" L1 with diode CR1, "
 		"fed +43 VDC on wire 40 from A2J2-2 and returned on wire 36 to A3J2-8. Figure V's legend puts solenoid 10 on the door. "
@@ -846,6 +875,8 @@ def coil_output(address: int) -> dict:
 		refs.append(S_SCRIPT)
 	if playfield:
 		refs.append(S_TABLE)
+	if address == 13:
+		refs.extend(page_source(page) for page in sorted(BOARD.cameras["photos"]))
 	item = {
 		"id": device_id,
 		"label": label,
@@ -1603,6 +1634,8 @@ def build_report(definition: dict) -> tuple[dict, str]:
 		"placements": rows,
 		"photo_register": {"seed": REGISTER_SEED_PATH.relative_to(ROOT).as_posix(), "read_by": BOARD.register["read_by"], **register},
 		"photo_cameras": {"seed": CAMERA_SEED_PATH.relative_to(ROOT).as_posix(), "read_by": BOARD.cameras["read_by"], **cameras},
+		"projections": [{"devices": ["device.drop-target-reset"], "onto": "slot-drop-targets", "disclosure": "The reset coil is placed at the middle of the bank it lifts; the coil itself hangs elsewhere below the board."}],
+		"unconfirmed_readings": {"parts": {"drop-bank-reset-coil": BOARD.coil}, "retained": DROP_BANK_READS, "manifest_sha256": DROP_BANK_READS_MANIFEST},
 		"general_illumination": {"device": "gi.general-illumination", "sockets": GI_SOCKETS},
 		"callout_check": summary,
 		"script_binding_defects": [
@@ -1640,7 +1673,7 @@ def build_report(definition: dict) -> tuple[dict, str]:
 		"- Each slingshot has two leaf switches, in the inner round openings beside the kicker's arm. The outer round openings hold bulbs of the general illumination.",
 		"- The Grotto opening has a narrow rear part, in which the leaf switch 32 stands, and a wide front part above the bracket of the kicker 8.",
 		"- The rebound switch 33 is the blade behind the drop targets; it stands through the stem of the T-shaped opening behind the bank.",
-		f"- The reset coil hangs below the drop target bank. Its middle is located from two views from below of two boards, and two views of a third board put it {cameras['parts']['drop-bank-reset-coil-third-board']['offset']} from there.",
+		f"- The reset coil is placed at the middle of the drop target bank it lifts, read on five views of bare boards. That is a projection: the coil itself hangs elsewhere below the board. {coil_reading(BOARD.coil)}",
 		"- Of the three contacts on public 7 only the panel tilt is on the playfield assembly. Its weighted leaf switch hangs from a bracket to the right of the outhole; the placement is the bracket's front screw, because the weight itself lies outside the controls of the camera views.",
 		"- The outhole switch and the outhole kicker share the middle of the outhole cut-out.",
 		f"- The general illumination has {len(GI_SOCKETS)} bulbs on the playfield: nineteen in round openings, four beside the slingshots and three in the bumpers.",
@@ -1673,6 +1706,12 @@ def build_report(definition: dict) -> tuple[dict, str]:
 		"| Part | x | y | Height (table units) | Photographs | Largest miss (pixels) |",
 		"| --- | ---: | ---: | ---: | ---: | ---: |",
 		*(f"| {name} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {part['largest_pixels']} |" for name, part in cameras["parts"].items()),
+		"",
+		"The focal lengths that the controls of each photograph allow, in lengths of its long side:",
+		"",
+		"| Photograph | Shortest | Longest |",
+		"| --- | ---: | ---: |",
+		*(f"| {name} | {low} | {high} |" for name, (low, high) in BOARD.coil["focal_lengths_in_long_sides"].items()),
 		"",
 		"## Objects not used",
 		"",

@@ -136,7 +136,7 @@ What the photographs show that the table does not:
 - **Slingshots.** Each has two leaf switches behind its rubber, at both sides of the kicker's arm, wired in parallel. The table has one wall for each slingshot.
 - **Grotto.** Its opening has a narrow rear part, in which the leaf switch 32 stands, and a wide front part above the bracket of the kicker 8. The table uses one kicker object for both.
 - **Rebound switch 33.** An upright blade behind the middle of the drop target bank, in the stem of a T-shaped opening.
-- **Drop target reset coil.** It hangs below the bank, toward its front end, and no opening shows it. It is located from views of three boards from below (`tools/seeds/bally/playboy-1978-cameras.json`).
+- **Drop target reset coil.** It hangs below the board, toward the front end of the bank, and no opening shows it. Views of three boards from below do not settle its place, so its position is a projection: the middle of the bank it lifts, measured on bare boards. The spatial report gives what the photographs say of the coil itself.
 - **Panel tilt.** A weighted leaf switch on a bracket under the board, to the right of the outhole. The position is the bracket's front screw.
 - **Lamps.** Each insert has one bulb. The star rollover button is lit from below by lamp 25, and lamp 59 is a bulb on the board below the apron's credit window.
 

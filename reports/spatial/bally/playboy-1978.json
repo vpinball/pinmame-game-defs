@@ -89,7 +89,7 @@
     "missing": [],
     "status": "author_ready"
   },
-  "definition_sha256": "66acbf1893983784e339b217d978ccaed5cc4e06567ff7d8076e3c3f8039b315",
+  "definition_sha256": "54a132b521d33a8ccaae2cc68aaf3badc916d9c277940b341b2c2ccafd1da608",
   "format": "pinmame-spatial-audit",
   "general_illumination": {
     "device": "gi.general-illumination",
@@ -3801,6 +3801,35 @@
         "x": 0.723,
         "y": 0.703
       },
+      "slot-drop-targets": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "c-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "d-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "picture",
+        "read": "slot-drop-targets",
+        "x": 0.708,
+        "y": 0.366
+      },
       "socket-arch-right-front": {
         "checks": [
           {
@@ -6131,13 +6160,13 @@
     },
     {
       "checks": [
-        "raised part drop-bank-reset-coil"
+        "opening slot-drop-targets"
       ],
       "device_id": "device.drop-target-reset",
       "placement_id": "device.drop-target-reset.effect",
       "status": "validated",
-      "x": 0.715,
-      "y": 0.476
+      "x": 0.708,
+      "y": 0.366
     },
     {
       "checks": [
@@ -6171,6 +6200,15 @@
       "y": 0.831063
     }
   ],
+  "projections": [
+    {
+      "devices": [
+        "device.drop-target-reset"
+      ],
+      "disclosure": "The reset coil is placed at the middle of the bank it lifts; the coil itself hangs elsewhere below the board.",
+      "onto": "slot-drop-targets"
+    }
+  ],
   "retained_evidence": {
     "callout_artifacts_manifest": "external:pinmame-review-artifacts/playboy-1978/callout-check/manifest.json",
     "callout_render": "external:pinmame-manuals/by-machine/bally.playboy.1978/callout-renders/figure-v-pdf-22.png",
@@ -6193,10 +6231,10 @@
   ],
   "source_hashes": {
     "callout_seed_sha256": "2043de10a4e19a9c48d83fe2949d36631e1a41721590aa7febb715f17cafbcb9",
-    "camera_seed_sha256": "a018abe602e7db3ee174309a2831627076ff0c11cc7cebd68b8c784356e76e8d",
+    "camera_seed_sha256": "9228109491e92b74219c4cf8def302d7705650631c16c104dd069da465896402",
     "extraction_manifest_sha256": "5fc91e7d76757343856a7c843d809b584b907f16f4d28cae6d843a1553102a69",
     "manual_sha256": "dcae17eee0c0fd92aa6162879d0d53a24da0e06f83d46d8f12d52270d86d4b27",
-    "photo_register_seed_sha256": "6242e757561d364bd7869dc0dcca91b0826b732616e7eecf062e9e20f9fcefe8",
+    "photo_register_seed_sha256": "2f8360d5bcb629a9edc551de7c9b62b3c820ef2417ac007d8dcc6de92c87804a",
     "pinside_manifest_sha256": "643844d7b0afc146bd275a9e8d835edff0ac275c351ac9f5a2d4264a3a094153",
     "schematics_sha256": "5826b6be6ab0f90b63370aa3a391b5c09d254ff9e5ac3e05b28be49817c617d6",
     "script_sha256": "bf3817f43e25a6078ce2fbeb26b1b4e88eeea4c6ee90908816517a53ed078a3e",
@@ -6205,6 +6243,48 @@
   },
   "status": "author_ready",
   "transformation": "x = raw_x / 952, y = raw_y / 1980.3, rounded to six places. Wall objects use the mean of their drag points; Light, Trigger, Bumper, Flipper and Kicker objects their stored centre; HitTarget objects their stored position. Objects are frozen in tools/seeds/bally/playboy-1978-spatial.json. An opening is its pixel on the table's picture of the bare board divided by the picture's size, or on a photograph by that photograph's fit, rounded to three places.",
+  "unconfirmed_readings": {
+    "manifest_sha256": "3754c3569e4fad9cc13ee27c5b71048f853eb3d21cdb9937c37786307c6113d3",
+    "parts": {
+      "drop-bank-reset-coil": {
+        "focal_lengths_in_long_sides": {
+          "g-underside": [
+            0.501,
+            1.04
+          ],
+          "h-underside": [
+            0.726,
+            0.875
+          ],
+          "i-underside-bank": [
+            0.653,
+            0.715
+          ],
+          "i-underside-front": [
+            0.474,
+            0.638
+          ]
+        },
+        "from_bank_middle": 0.11,
+        "lens_range": "every focal length, with and without distortion, at which the residual of the controls is at most 1.1 times the smallest one, each photograph by itself",
+        "limit": 0.02,
+        "third_board": {
+          "mixed": 0.025,
+          "offset": 0.014,
+          "read_error_pixels": 5.6,
+          "worst": 0.063
+        },
+        "two_boards": {
+          "mixed": 0.007,
+          "read_error_pixels": 20.9,
+          "worst": 0.026
+        },
+        "x": 0.715,
+        "y": 0.476
+      }
+    },
+    "retained": "bally.playboy.1978/drop-bank-reads"
+  },
   "unplaced_physical_devices": [],
   "unresolved": [],
   "version": 1
