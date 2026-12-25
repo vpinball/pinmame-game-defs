@@ -21,9 +21,9 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines" / "author-ready" / "stern" / "lord-of-the-rings-limited-edition-2009.json"
-PARTIAL_PATH = ROOT / "machines" / "partial" / "stern" / "lord-of-the-rings-limited-edition-2009.json"
-BASE_PATH = ROOT / "machines" / "author-ready" / "stern" / "lord-of-the-rings-2003.json"
+DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "lord-of-the-rings-limited-edition-2009.json"
+AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "stern" / "lord-of-the-rings-limited-edition-2009.json"
+BASE_PATH = ROOT / "machines" / "partial" / "stern" / "lord-of-the-rings-2003.json"
 CHART_PATH = ROOT / "tools" / "seeds" / "stern" / "lord-of-the-rings-limited-edition-2009-chart.json"
 GAMEPLAY_PATH = ROOT / "evidence" / "runtime" / "whitestar" / "lord-of-the-rings-limited-edition-gameplay.json"
 CATALOG_PATH = ROOT / "catalog" / "pinmame.json"
@@ -67,8 +67,8 @@ class LordOfTheRingsLimitedEditionTests(unittest.TestCase):
 		self.assertEqual(canonical_bytes(self.definition), canonical_bytes(curator.build()))
 		curator._check(ROOT)
 
-	def test_the_partial_record_is_retired(self) -> None:
-		self.assertFalse(PARTIAL_PATH.exists())
+	def test_no_finished_record_beside_the_partial_one(self) -> None:
+		self.assertFalse(AUTHOR_READY_PATH.exists())
 
 	def test_identity_and_driver(self) -> None:
 		machine = self.definition["machine"]
@@ -78,8 +78,7 @@ class LordOfTheRingsLimitedEditionTests(unittest.TestCase):
 		driver = self.definition["drivers"][0]
 		self.assertEqual(("lotr", "identical"), (driver["clone_of"], driver["physical_compatibility"]))
 		self.assertIn("lotrcpua.a02", driver["variant_notes"])
-		self.assertEqual("author_ready", self.definition["coverage"]["status"])
-		self.assertEqual([], self.definition["coverage"]["missing"])
+		self.assertEqual(("partial", ["spatial_placement"]), (self.definition["coverage"]["status"], self.definition["coverage"]["missing"]))
 		self.assertEqual("complete", self.definition["knowledge"]["status"])
 
 	def test_catalog_maps_the_firmware_here(self) -> None:
@@ -87,7 +86,7 @@ class LordOfTheRingsLimitedEditionTests(unittest.TestCase):
 		relative = DEFINITION_PATH.relative_to(ROOT).as_posix()
 		self.assertEqual({"lotr_le"}, {d["id"] for d in catalog["drivers"] if d.get("definition") == relative})
 		machine = next(m for m in catalog["machines"] if m["id"] == self.definition["machine"]["id"])
-		self.assertEqual(("author_ready", 100, relative), (machine["coverage_status"], machine["completion_score"], machine["definition"]))
+		self.assertEqual(("partial", 94, relative), (machine["coverage_status"], machine["completion_score"], machine["definition"]))
 
 	def test_inventory_is_the_2003_machine_except_three_drivers(self) -> None:
 		for collection in ("inputs", "outputs"):
@@ -115,10 +114,13 @@ class LordOfTheRingsLimitedEditionTests(unittest.TestCase):
 		le, base = _placements(self.definition), _placements(self.base)
 		self.assertEqual(216, len(le))
 		self.assertEqual(base, le)
+		status = {placement["id"]: placement["provenance"]["status"] for collection in ("inputs", "outputs") for device in self.base[collection]
+		          for placement in device.get("spatial", {}).get("placements", [])}
+		self.assertEqual(10, sum(value == "observed" for value in status.values()))
 		for collection in ("inputs", "outputs"):
 			for device in self.definition[collection]:
 				for placement in device.get("spatial", {}).get("placements", []):
-					self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
+					self.assertEqual(status[placement["id"]], placement["provenance"]["status"], placement["id"])
 					self.assertIn("human-review.lotr-le.owner-tech-chart", placement["provenance"]["source_refs"], placement["id"])
 
 	def test_the_right_helms_deep_flasher_moves_to_28(self) -> None:
@@ -296,7 +298,7 @@ class LordOfTheRingsLimitedEditionTests(unittest.TestCase):
 
 	def test_spatial_report_describes_the_derivation(self) -> None:
 		report = load_json(ROOT / "reports" / "spatial" / "stern" / "lord-of-the-rings-limited-edition-2009.json")
-		self.assertEqual(("pinmame-spatial-audit", self.definition["machine"]["id"], 216),
+		self.assertEqual(("pinmame-spatial-blockers", self.definition["machine"]["id"], 216),
 		                 (report["format"], report["machine_id"], report["placement_count"]))
 		self.assertEqual("stern.lord-of-the-rings.2003", report["edition_derivation"]["from_machine"])
 		self.assertEqual(28, report["edition_derivation"]["moved"][0]["to_public_solenoid"])

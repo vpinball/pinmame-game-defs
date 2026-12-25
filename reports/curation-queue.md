@@ -51,7 +51,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 45 | 2010 | Big Buck Hunter Pro | Stern | partial | 63% |
 | 46 | 2010 | Iron Man | Stern | author_ready | 100% |
 | 47 | 2009 | 24 | Stern | partial | 63% |
-| 48 | 2009 | Lord of the Rings Limited Edition | Stern | author_ready | 100% |
+| 48 | 2009 | Lord of the Rings Limited Edition | Stern | partial | 94% |
 | 49 | 2009 | NBA | Stern | partial | 81% |
 | 50 | 2008 | Batman: The Dark Knight Pro | Stern | author_ready | 100% |
 | 51 | 2008 | CSI: Crime Scene Investigation | Stern | partial | 19% |
@@ -69,7 +69,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 63 | 2005 | The Sopranos | Stern | partial | 94% |
 | 64 | 2004 | Elvis | Stern | partial | 94% |
 | 65 | 2004 | Ripley's Believe It or Not! | Stern | partial | 88% |
-| 66 | 2003 | Lord of the Rings | Stern | author_ready | 100% |
+| 66 | 2003 | Lord of the Rings | Stern | partial | 94% |
 | 67 | 2003 | Terminator 3: Rise of the Machines | Stern | partial | 88% |
 | 68 | 2003 | The Simpsons Pinball Party | Stern | author_ready | 100% |
 | 69 | 2002 | Monopoly (Coin Dropper) | Stern | partial | 6% |

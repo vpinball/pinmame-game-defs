@@ -1,5 +1,6 @@
 {
 	"back_panel_elevations": {
+		"agreeing": 8,
 		"checked": 8,
 		"pages": {
 			"pdf-112-back-panel": {
@@ -53,8 +54,7 @@
 				"locator": "Lord_of_the_Rings_Manual-2022.pdf PDF page 121, the inset 'Below: Located at the top of the P/F, rear view of the Back Panel.': a vector rear view (mirrored left to right) with the eight brown 'B' G.I. sockets labelled 'GIs on Back Panel (X8)'"
 			}
 		},
-		"rule": "An elevation drawing of the upright back panel fixes where along the panel a part sits. Each page's position along the panel (its axis component in the basis of the panel's drawn length and height directions) is mapped to playfield x by a least-squares line over the mode lamps 73-78 (and on PDF 121 the One Ring); a socket is measured on one page, placed on the panel's plane, and validated only when the other page's own socket lands within 0.07 under that page's control line and under the leave-one-out line over its other socket pairs.",
-		"validated": 8
+		"rule": "An elevation drawing of the upright back panel fixes where along the panel a part sits. Each page's position along the panel (its axis component in the basis of the panel's drawn length and height directions) is mapped to playfield x by a least-squares line over the mode lamps 73-78 (and on PDF 121 the One Ring); a socket is measured on one page, placed on the panel's plane, and compared with the other page's own socket under that page's control line and under the leave-one-out line over its other socket pairs. Both pages belong to one manual and count as one source, so their agreement validates nothing."
 	},
 	"coordinate_convention": {
 		"normalization": "each retained table's own gamedata bounds; drawing measurements through each page's control fit",
@@ -72,12 +72,12 @@
 		"projections": 15,
 		"register_placements": 39,
 		"rejected_table_measurements": 35,
-		"validated_by_back_panel_drawings": 8,
+		"unresolved": 10,
 		"validated_by_board_hole_and_drawing": 22,
 		"validated_by_drawing_and_board_opening": 4,
 		"validated_by_drawing_and_photographed_screws": 8,
 		"validated_by_drawing_and_photographed_window": 19,
-		"validated_by_one_drawing": 8,
+		"validated_by_one_drawing": 6,
 		"validated_by_projection_confirmed_by_drawing": 15,
 		"validated_by_table_object_confirmed_by_drawing": 31,
 		"validated_by_three_table_agreement": 101
@@ -616,7 +616,7 @@
 		"the retained tables' G.I. Light collections, whose members include reflection and wash helpers; the G.I. sockets are the ones the factory G.I. wiring page draws",
 		"the retained tables' sw24 triggers at the right ramp's exit, which register the shot rather than mark the switch the factory mounts on the sword ramp"
 	],
-	"format": "pinmame-spatial-audit",
+	"format": "pinmame-spatial-blockers",
 	"led_board": [
 		{
 			"designator": "L1",
@@ -771,7 +771,7 @@
 			"rms_pixels": 0.57,
 			"rotation_degrees": -89.96
 		},
-		"rule": "Every located placement is validated in exactly one way, listed per placement under validation_basis: all three factory-layout recreations agree within the threshold; a table object's own factory callout confirms it (drawing_callouts, 0.07 normalized under both fits); a projection onto the mechanism a coil drives is confirmed by the factory bottom view drawing that coil's assembly beside it; the register finds the part on two of its pages (register: a hole or opening of a scanned bare board, the manual's bottom views, photographs of a populated playfield); or the part is measured on the factory drawing that draws it. single_drawing lists the last kind that nothing else shows.",
+		"rule": "Every located placement except those under unresolved is validated in exactly one way, listed per placement under validation_basis: all three factory-layout recreations agree within the threshold; a table object's own factory callout confirms it (drawing_callouts, 0.07 normalized under both fits); a projection onto the mechanism a coil drives is confirmed by the factory bottom view drawing that coil's assembly beside it; the register finds the part on two of its pages (register: a hole or opening of a scanned bare board, the manual's bottom views, photographs of a populated playfield); or the part is measured on the factory drawing that draws it. single_drawing lists the last kind that nothing else shows.",
 		"tables": {
 			"hanibal-4k": {
 				"bounds": [
@@ -811,6 +811,342 @@
 			}
 		},
 		"why_all_three": "Independence between the three recreations is unestablished and the two available signals disagree. Measured: the JPSalas and Hanibal tables agree with each other to within 0.0155 on every lamp both model, while either differs from VPW by up to 0.187. Documented: VPW credits an 'EBIsLit - Baseline playfield scan' and JPSalas records its playfield as 'based on Ebislit's playfield', while Hanibal declares only \"4k Mod\" in its title and names no baseline. Requiring all three for table agreement alone removes the need to guess which signal describes the lineage; anything less needs a factory drawing."
+	},
+	"photographs": {
+		"lenses": [
+			"own focal length",
+			"with distortion",
+			"focal length x 0.95",
+			"focal length x 0.97",
+			"focal length x 1.03",
+			"focal length x 1.05"
+		],
+		"limit": 0.02,
+		"panel": {
+			"gi.playfield-relay.b01.emitter": {
+				"largest_pixels_off": 2.2,
+				"other_source_x": 0.098,
+				"photographs": 2,
+				"read_error_pixels": 1.0,
+				"worst_x_offset": {
+					"lenses": 0.039,
+					"lenses_and_mixed_reads": 0.042,
+					"lenses_and_read_error": 0.047
+				},
+				"x": {
+					"focal length x 0.95": 0.059,
+					"focal length x 0.97": 0.067,
+					"focal length x 1.03": 0.086,
+					"focal length x 1.05": 0.092,
+					"own focal length": 0.077,
+					"with distortion": 0.103
+				},
+				"y_range": {
+					"lenses": [
+						-0.037,
+						0.054
+					],
+					"lenses_and_read_error": [
+						-0.055,
+						0.068
+					]
+				}
+			},
+			"gi.playfield-relay.b02.emitter": {
+				"largest_pixels_off": 1.1,
+				"other_source_x": 0.185,
+				"photographs": 2,
+				"read_error_pixels": 1.5,
+				"worst_x_offset": {
+					"lenses": 0.022,
+					"lenses_and_mixed_reads": 0.025,
+					"lenses_and_read_error": 0.03
+				},
+				"x": {
+					"focal length x 0.95": 0.163,
+					"focal length x 0.97": 0.168,
+					"focal length x 1.03": 0.18,
+					"focal length x 1.05": 0.184,
+					"own focal length": 0.174,
+					"with distortion": 0.19
+				},
+				"y_range": {
+					"lenses": [
+						-0.026,
+						0.049
+					],
+					"lenses_and_read_error": [
+						-0.053,
+						0.07
+					]
+				}
+			},
+			"gi.playfield-relay.b03.emitter": {
+				"other_source_x": 0.275,
+				"photographs": 1
+			},
+			"gi.playfield-relay.b04.emitter": {
+				"largest_pixels_off": 1.2,
+				"other_source_x": 0.362,
+				"photographs": 2,
+				"read_error_pixels": 1.0,
+				"worst_x_offset": {
+					"lenses": 0.008,
+					"lenses_and_mixed_reads": 0.008,
+					"lenses_and_read_error": 0.009
+				},
+				"x": {
+					"focal length x 0.95": 0.365,
+					"focal length x 0.97": 0.366,
+					"focal length x 1.03": 0.366,
+					"focal length x 1.05": 0.367,
+					"own focal length": 0.366,
+					"with distortion": 0.37
+				},
+				"y_range": {
+					"lenses": [
+						0.006,
+						0.056
+					],
+					"lenses_and_read_error": [
+						-0.01,
+						0.069
+					]
+				}
+			},
+			"gi.playfield-relay.b05.emitter": {
+				"largest_pixels_off": 0.4,
+				"other_source_x": 0.448,
+				"photographs": 2,
+				"read_error_pixels": 1.0,
+				"worst_x_offset": {
+					"lenses": 0.012,
+					"lenses_and_mixed_reads": 0.012,
+					"lenses_and_read_error": 0.013
+				},
+				"x": {
+					"focal length x 0.95": 0.46,
+					"focal length x 0.97": 0.459,
+					"focal length x 1.03": 0.456,
+					"focal length x 1.05": 0.455,
+					"own focal length": 0.457,
+					"with distortion": 0.457
+				},
+				"y_range": {
+					"lenses": [
+						-0.009,
+						0.036
+					],
+					"lenses_and_read_error": [
+						-0.025,
+						0.051
+					]
+				}
+			},
+			"gi.playfield-relay.b06.emitter": {
+				"largest_pixels_off": 1.2,
+				"other_source_x": 0.536,
+				"photographs": 2,
+				"read_error_pixels": 1.2,
+				"worst_x_offset": {
+					"lenses": 0.019,
+					"lenses_and_mixed_reads": 0.02,
+					"lenses_and_read_error": 0.021
+				},
+				"x": {
+					"focal length x 0.95": 0.555,
+					"focal length x 0.97": 0.553,
+					"focal length x 1.03": 0.546,
+					"focal length x 1.05": 0.544,
+					"own focal length": 0.549,
+					"with distortion": 0.545
+				},
+				"y_range": {
+					"lenses": [
+						0.004,
+						0.047
+					],
+					"lenses_and_read_error": [
+						-0.014,
+						0.064
+					]
+				}
+			},
+			"gi.playfield-relay.b07.emitter": {
+				"largest_pixels_off": 0.9,
+				"other_source_x": 0.625,
+				"photographs": 2,
+				"read_error_pixels": 1.0,
+				"worst_x_offset": {
+					"lenses": 0.023,
+					"lenses_and_mixed_reads": 0.024,
+					"lenses_and_read_error": 0.027
+				},
+				"x": {
+					"focal length x 0.95": 0.648,
+					"focal length x 0.97": 0.646,
+					"focal length x 1.03": 0.638,
+					"focal length x 1.05": 0.635,
+					"own focal length": 0.642,
+					"with distortion": 0.634
+				},
+				"y_range": {
+					"lenses": [
+						0.003,
+						0.051
+					],
+					"lenses_and_read_error": [
+						-0.012,
+						0.065
+					]
+				}
+			},
+			"gi.playfield-relay.b08.emitter": {
+				"largest_pixels_off": 1.5,
+				"other_source_x": 0.713,
+				"photographs": 2,
+				"read_error_pixels": 1.0,
+				"worst_x_offset": {
+					"lenses": 0.026,
+					"lenses_and_mixed_reads": 0.027,
+					"lenses_and_read_error": 0.031
+				},
+				"x": {
+					"focal length x 0.95": 0.739,
+					"focal length x 0.97": 0.737,
+					"focal length x 1.03": 0.728,
+					"focal length x 1.05": 0.725,
+					"own focal length": 0.732,
+					"with distortion": 0.72
+				},
+				"y_range": {
+					"lenses": [
+						0.002,
+						0.059
+					],
+					"lenses_and_read_error": [
+						-0.013,
+						0.072
+					]
+				}
+			}
+		},
+		"photos": {
+			"from-above": {
+				"controls": 48,
+				"image": {
+					"height": 1200,
+					"path": "stern/lord-of-the-rings-2003/board-evidence-20261224/pictures/playfield-from-above.jpg",
+					"root": "review-artifacts",
+					"sha256": "fdb8479b2fe581089fad11770880936b8907d2d81e6f2e9594868a7b77138b28",
+					"width": 1600
+				},
+				"locator": "Photograph of another assembled playfield from above, also a page of the register; it shows both light reflectors",
+				"rms_pixels": 1.2
+			},
+			"front": {
+				"controls": 30,
+				"image": {
+					"height": 1362,
+					"path": "by-machine/stern.lord-of-the-rings.2003-gallery-photographs/pictures/DSC_6764.JPG",
+					"root": "manuals",
+					"sha256": "c783bda83674b7ea4c3cd45151217e8b5b023b65764c4233778cd19d649bc183",
+					"width": 2048
+				},
+				"locator": "DSC_6764.JPG of the gallery: the lower playfield seen from in front, with the left light reflector",
+				"rms_pixels": 1.7
+			},
+			"front-close": {
+				"controls": 29,
+				"image": {
+					"height": 1362,
+					"path": "by-machine/stern.lord-of-the-rings.2003-gallery-photographs/pictures/DSC_6765.JPG",
+					"root": "manuals",
+					"sha256": "75c8ec281406dfb29bf1e99998d6a6a01166bb166e82cd03eb294cfd3129582c",
+					"width": 2048
+				},
+				"locator": "DSC_6765.JPG of the gallery: the same from nearer",
+				"rms_pixels": 1.9
+			},
+			"high-left": {
+				"controls": 41,
+				"image": {
+					"height": 1362,
+					"path": "by-machine/stern.lord-of-the-rings.2003-gallery-photographs/pictures/DSC_6763.JPG",
+					"root": "manuals",
+					"sha256": "c652cd837ed3a07e25c7349429b9b815ce36bf44eda37a61fc66f4839d459592",
+					"width": 2048
+				},
+				"locator": "DSC_6763.JPG of the gallery: the playfield seen from high on the left, with the right light reflector",
+				"rms_pixels": 0.9
+			},
+			"low-front": {
+				"controls": 30,
+				"image": {
+					"height": 1362,
+					"path": "by-machine/stern.lord-of-the-rings.2003-gallery-photographs/pictures/DSC_6756.JPG",
+					"root": "manuals",
+					"sha256": "c490eff8ee7ced07aaf8e0dbb1d2ed04b5ead1ca0ec0197242baeb791719a7af",
+					"width": 2048
+				},
+				"locator": "DSC_6756.JPG of the gallery: the assembled playfield seen from low in front, with the row of bulbs along the top of the back panel",
+				"rms_pixels": 1.7
+			},
+			"low-left": {
+				"controls": 25,
+				"image": {
+					"height": 1362,
+					"path": "by-machine/stern.lord-of-the-rings.2003-gallery-photographs/pictures/DSC_6757.JPG",
+					"root": "manuals",
+					"sha256": "8fb2aabe8823b91bb5f0ae076159b719a6a903d96ad0be3a0a00505817d474fa",
+					"width": 2048
+				},
+				"locator": "DSC_6757.JPG of the gallery: the same from the left and nearer",
+				"rms_pixels": 1.7
+			}
+		},
+		"read_by": {
+			"date": "2026-12-25",
+			"method": "Two readers read the bulbs and the rims on enlarged crops, each without the other's reads, the drawings or the definition. The controls are features that a matching program found on the photograph and on the scan of the bare board, one for each field of an even grid over the board, picked without regard to how well they fit. The mouths of the reflectors on the drawing were read once."
+		},
+		"reflectors": {
+			"gi.playfield-relay.reflector-left.emitter": {
+				"drawn": [
+					0.221,
+					0.825
+				],
+				"height": 97,
+				"largest_pixels_off": 17.9,
+				"offset": {
+					"largest": 0.043,
+					"least": 0.039
+				},
+				"seen": "the middle of the rim",
+				"x": 0.26,
+				"y": 0.813
+			},
+			"gi.playfield-relay.reflector-right.emitter": {
+				"drawn": [
+					0.902,
+					0.772
+				],
+				"height": 54,
+				"largest_pixels_off": 32.6,
+				"offset": {
+					"largest": 0.029,
+					"least": 0.021
+				},
+				"seen": "one end of the rim",
+				"x": 0.917,
+				"y": 0.752
+			}
+		},
+		"retained_artifacts": {
+			"directory": "by-machine/stern.lord-of-the-rings.2003-gallery-photographs",
+			"manifest_sha256": "5f74049522c6defc5cc377dd3100842fe46cea2440387b75e78d4e12748ed479",
+			"root_variable": "PINMAME_MANUALS_ROOT"
+		},
+		"seed": "tools/seeds/stern/lord-of-the-rings-2003-photographs.json"
 	},
 	"placement_count": 216,
 	"projections": [
@@ -920,7 +1256,7 @@
 			"y": 0.276204
 		}
 	],
-	"promotion_decision": "Promoted to author_ready: every located placement is validated (see validation_basis), every factory callout check agrees, every device assertion and every driver's physical compatibility is validated, and the 2009 Limited Edition, a separate physical edition, has its own record.",
+	"promotion_decision": "Partial: 10 G.I. positions stay observed, the eight bulbs of the back panel and the two light reflectors (see unresolved). Every other placement is validated (see validation_basis), every factory callout check agrees, and every device assertion and every driver's physical compatibility is validated.",
 	"register": {
 		"checked": {
 			"balrog-bracket-screw-1": {
@@ -3278,16 +3614,6 @@
 		}
 	],
 	"single_drawing": {
-		"back_panel": [
-			"gi.playfield-relay.b01.emitter",
-			"gi.playfield-relay.b02.emitter",
-			"gi.playfield-relay.b03.emitter",
-			"gi.playfield-relay.b04.emitter",
-			"gi.playfield-relay.b05.emitter",
-			"gi.playfield-relay.b06.emitter",
-			"gi.playfield-relay.b07.emitter",
-			"gi.playfield-relay.b08.emitter"
-		],
 		"beyond_the_controls": [],
 		"inside_the_controls": [
 			"device.balrog-motor-relay.effect",
@@ -3295,24 +3621,36 @@
 			"device.uk-center-up-down-post.effect",
 			"device.uk-left-up-down-post.effect",
 			"device.uk-right-up-down-post.effect",
-			"gi.playfield-relay.reflector-left.emitter",
-			"gi.playfield-relay.reflector-right.emitter",
 			"switch.matrix-24.sensor"
 		],
 		"rule": "Nothing but the manual shows the place of these parts: no table object, no hole or opening of the bare board and no photograph measures it. All pages of the manual that draw the playfield count as one drawing."
 	},
-	"status": "author_ready",
+	"status": "partial",
+	"unresolved": [
+		{
+			"needed": "Photographs of one machine from clearly different heights that show the row of bulbs, the inserts of the playfield and both ends of the panel, or the panel photographed with a ruler.",
+			"placements": [
+				"gi.playfield-relay.b01.emitter",
+				"gi.playfield-relay.b02.emitter",
+				"gi.playfield-relay.b03.emitter",
+				"gi.playfield-relay.b04.emitter",
+				"gi.playfield-relay.b05.emitter",
+				"gi.playfield-relay.b06.emitter",
+				"gi.playfield-relay.b07.emitter",
+				"gi.playfield-relay.b08.emitter"
+			],
+			"reason": "The manual's two drawings of the back panel are one source. Two photographs of one machine, both taken from low in front, show seven of the eight. Over the lenses and the read error that fit these photographs a bulb lies up to 0.047 along the panel from its drawn place, more than 0.02 for five of the seven, and between 0.055 behind and 0.072 in front of the rear edge, so the photographs are no second source."
+		},
+		{
+			"needed": "Two photographs of one machine from clearly different directions that show the whole rim of each reflector and the inserts around it.",
+			"placements": [
+				"gi.playfield-relay.reflector-left.emitter",
+				"gi.playfield-relay.reflector-right.emitter"
+			],
+			"reason": "The playfield parts drawing (PDF 83) shows both reflectors pointing to the rear, the left one with its mouth at (0.221, 0.825). Photographs of two assembled machines show the left one turned towards the middle of the playfield with its mouth at (0.260, 0.813), about 2 inches above the board and at least 0.039 from the drawn one; it is placed at that mouth, and its bulb sits just behind it. The right one is kept at its drawn place, but the right end of its rim lies at least 0.021 from the drawn one on the photographs."
+		}
+	],
 	"validation_basis": {
-		"back_panel_drawings": [
-			"gi.playfield-relay.b01.emitter",
-			"gi.playfield-relay.b02.emitter",
-			"gi.playfield-relay.b03.emitter",
-			"gi.playfield-relay.b04.emitter",
-			"gi.playfield-relay.b05.emitter",
-			"gi.playfield-relay.b06.emitter",
-			"gi.playfield-relay.b07.emitter",
-			"gi.playfield-relay.b08.emitter"
-		],
 		"board_hole_and_drawing": [
 			"gi.playfield-relay.g01.emitter",
 			"gi.playfield-relay.g02.emitter",
@@ -3380,8 +3718,6 @@
 			"device.uk-center-up-down-post.effect",
 			"device.uk-left-up-down-post.effect",
 			"device.uk-right-up-down-post.effect",
-			"gi.playfield-relay.reflector-left.emitter",
-			"gi.playfield-relay.reflector-right.emitter",
 			"switch.matrix-24.sensor"
 		],
 		"projection_confirmed_by_drawing": [

@@ -7,6 +7,7 @@ import os
 import subprocess
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -14,10 +15,10 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-DEFINITION_PATH = ROOT / "machines" / "author-ready" / "stern" / "lord-of-the-rings-2003.json"
+DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "lord-of-the-rings-2003.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "stern" / "lord-of-the-rings-2003.json"
-PARTIAL_PATH = ROOT / "machines" / "partial" / "stern" / "lord-of-the-rings-2003.json"
-LE_PATH = ROOT / "machines" / "author-ready" / "stern" / "lord-of-the-rings-limited-edition-2009.json"
+AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "stern" / "lord-of-the-rings-2003.json"
+LE_PATH = ROOT / "machines" / "partial" / "stern" / "lord-of-the-rings-limited-edition-2009.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "stern" / "lord-of-the-rings-2003.md"
 CONTROLLER_PATH = ROOT / "controllers" / "pinmame" / "whitestar.json"
 SPATIAL_REPORT_PATH = ROOT / "reports" / "spatial" / "stern" / "lord-of-the-rings-2003.json"
@@ -30,6 +31,10 @@ FLASH_EVIDENCE_PATHS = {
 }
 CALLOUT_SOURCE = "drawing-callouts.stern.lord-of-the-rings.2003"
 REGISTER_SOURCE = "register.lord-of-the-rings.2026-12-24"
+PHOTOGRAPHS_SOURCE = "photographs.lord-of-the-rings.2026-12-25"
+REFLECTORS = {f"gi.playfield-relay.reflector-{side}.emitter" for side in ("left", "right")}
+# The positions that keep the record partial.
+OPEN_PLACES = {f"gi.playfield-relay.b{number:02d}.emitter" for number in range(1, 9)} | REFLECTORS
 THREE_TABLES = {"vpx-table.lotr-vpw-1-6", "vpx-table.lotr-jpsalas-600", "vpx-table.lotr-hanibal-4k"}
 
 MATRIX_ADDRESSES = set(range(1, 65))
@@ -81,24 +86,19 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 		self.assertEqual("Stern", machine["manufacturer"])
 		self.assertEqual(2003, machine["year"])
 
-	def test_promotion_state_is_author_ready(self) -> None:
-		"""Every requirement is met by validated evidence; nothing is waved through by a status edit.
-
-		The last two gaps were the placements (closed by the 2022 manual's vector drawings) and the
-		Limited Edition's hardware (closed by splitting that edition into its own record).
-		"""
+	def test_only_ten_gi_positions_are_open(self) -> None:
+		"""The back panel's bulbs rest on drawings of one manual and photographs contradict the drawn reflectors."""
 		coverage = self.definition["coverage"]
-		self.assertEqual("author_ready", coverage["status"])
-		self.assertEqual([], coverage["missing"])
+		self.assertEqual(("partial", ["spatial_placement"]), (coverage["status"], coverage["missing"]))
 		self.assertEqual([], self.definition["conflicts"])
-		self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
+		self.assertEqual({"spatial_placement"}, {name for name, state in coverage["dimensions"].items() if state != "validated"})
 		self.assertEqual("complete", self.definition["knowledge"]["status"])
 		self.assertEqual(2, self.definition["schema_version"])
 		for collection in ("inputs", "outputs"):
 			for device in self.definition[collection]:
 				self.assertEqual("validated", device["provenance"]["status"], device["id"])
 		for place_id, place in located(self.definition).items():
-			self.assertEqual("validated", place["provenance"]["status"], place_id)
+			self.assertEqual("observed" if place_id in OPEN_PLACES else "validated", place["provenance"]["status"], place_id)
 
 	def test_optos_do_not_claim_an_inversion_pinmame_never_applies(self) -> None:
 		"""Whitestar normalizes nothing; three optos are settled by the script and 15 by the ROM.
@@ -248,8 +248,8 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 		self.assertIn("derivative", neo)
 		self.assertIn("Valinor is the VPW table", neo)
 
-	def test_no_stale_partial_artifact(self) -> None:
-		self.assertFalse(PARTIAL_PATH.exists())
+	def test_no_finished_record_beside_the_partial_one(self) -> None:
+		self.assertFalse(AUTHOR_READY_PATH.exists())
 
 	def test_dip_bank_is_enumerated(self) -> None:
 		dips = bindings(self.definition, "inputs", "pinmame.input.dip")
@@ -273,7 +273,7 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 			self.assertEqual(THREE_TABLES, cited, f"{place_id} is validated on {sorted(cited)}")
 		sources = {
 			"projection_confirmed_by_drawing": {CALLOUT_SOURCE}, "table_object_confirmed_by_drawing": {CALLOUT_SOURCE},
-			"back_panel_drawings": {CALLOUT_SOURCE}, "board_hole_and_drawing": {REGISTER_SOURCE},
+			"board_hole_and_drawing": {REGISTER_SOURCE},
 			"drawing_and_board_opening": {REGISTER_SOURCE}, "drawing_and_photographed_screws": {REGISTER_SOURCE},
 			"drawing_and_photographed_window": {CALLOUT_SOURCE, REGISTER_SOURCE},
 		}
@@ -318,7 +318,7 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 		self.assertTrue(computed)
 
 	def test_every_located_device_is_placed(self) -> None:
-		"""A device is either placed with validated placements or carries a controlled
+		"""A device is either placed, with validated placements but for the G.I., or carries a controlled
 		not_applicable reason; nothing on the playfield is left without a record."""
 		for collection in ("inputs", "outputs"):
 			for device in self.definition[collection]:
@@ -327,18 +327,20 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 				if spatial["status"] == "not_applicable":
 					self.assertNotIn("placements", spatial, device["id"])
 					continue
-				self.assertEqual("validated", spatial["status"], device["id"])
+				self.assertEqual("observed" if device["id"] == "gi.playfield-relay" else "validated", spatial["status"], device["id"])
 				self.assertTrue(spatial["placements"], device["id"])
 
 	def test_validation_basis_partitions_every_placement(self) -> None:
-		"""Each placement is validated in exactly one recorded way, and the counts are computed."""
+		"""Each placement but the open ones is validated in exactly one recorded way, and the counts are computed."""
 		report = load_json(SPATIAL_REPORT_PATH)
 		buckets = [set(ids) for ids in report["validation_basis"].values()]
 		for index, first in enumerate(buckets):
 			for second in buckets[index + 1:]:
 				self.assertEqual(set(), first & second)
-		self.assertEqual(set(located(self.definition)), set().union(*buckets))
-		self.assertEqual(report["placement_count"], sum(len(bucket) for bucket in buckets))
+		self.assertEqual(set(located(self.definition)) - OPEN_PLACES, set().union(*buckets))
+		self.assertEqual(OPEN_PLACES, {place for item in report["unresolved"] for place in item["placements"]})
+		self.assertTrue(all(item["reason"] and item["needed"] for item in report["unresolved"]))
+		self.assertEqual(report["placement_count"], sum(len(bucket) for bucket in buckets) + report["counts"]["unresolved"])
 		for name, ids in report["validation_basis"].items():
 			self.assertEqual(len(ids), report["counts"][f"validated_by_{name}"], name)
 
@@ -372,6 +374,11 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 		for place_id, place in located(self.definition).items():
 			coordinate = (round(float(place["x"]), 6), round(float(place["y"]), 6))
 			if place_id in measurements:
+				if place_id == "gi.playfield-relay.reflector-left.emitter":
+					# Two machines show this reflector elsewhere than the drawing.
+					photographed = load_json(SPATIAL_REPORT_PATH)["photographs"]["reflectors"][place_id]
+					self.assertEqual([photographed["x"], photographed["y"]], [place["x"], place["y"]])
+					continue
 				self.assertEqual(measurements[place_id]["normalized"], [place["x"], place["y"]], place_id)
 			else:
 				self.assertIn(coordinate, derived | mechanism_objects, place_id)
@@ -410,15 +417,56 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 		single = report["single_drawing"]
 		self.assertEqual([
 			"device.balrog-motor-relay.effect", "device.left-slingshot.effect", "device.uk-center-up-down-post.effect",
-			"device.uk-left-up-down-post.effect", "device.uk-right-up-down-post.effect",
-			"gi.playfield-relay.reflector-left.emitter", "gi.playfield-relay.reflector-right.emitter", "switch.matrix-24.sensor",
+			"device.uk-left-up-down-post.effect", "device.uk-right-up-down-post.effect", "switch.matrix-24.sensor",
 		], single["inside_the_controls"])
 		self.assertEqual([], single["beyond_the_controls"])
 		self.assertEqual(sorted(report["validation_basis"]["one_drawing"]), sorted(single["inside_the_controls"] + single["beyond_the_controls"]))
-		self.assertEqual(8, len(single["back_panel"]))
-		seed = load_json(CALLOUT_SEED_PATH)
-		for place_id, item in seed["elevation_measurements"].items():
-			self.assertNotEqual(item["page"], seed["elevation_checks"][place_id]["page"], place_id)
+		devices = {f"{device['id']}.{role}": device for collection in ("inputs", "outputs") for device in self.definition[collection] for role in ("effect", "sensor")}
+		saying = {place_id for place_id, device in devices.items() if "This place rests on one factory drawing alone." in device["physical"].get("notes", "")}
+		self.assertEqual(set(single["inside_the_controls"]), saying & set(located(self.definition)))
+
+	def test_photographs_do_not_hold_the_back_panel_bulbs(self) -> None:
+		"""Two photographs from low in front leave the depth of every bulb open, and the place along the panel of most."""
+		photographs = load_json(SPATIAL_REPORT_PATH)["photographs"]
+		self.assertEqual(0.02, photographs["limit"])
+		seen = {place_id: item for place_id, item in photographs["panel"].items() if item["photographs"] == 2}
+		self.assertEqual(OPEN_PLACES - REFLECTORS, set(photographs["panel"]))
+		self.assertEqual({"gi.playfield-relay.b03.emitter"}, set(photographs["panel"]) - set(seen))
+		within = {place_id for place_id, item in seen.items() if item["worst_x_offset"]["lenses_and_read_error"] <= photographs["limit"]}
+		self.assertEqual({"gi.playfield-relay.b04.emitter", "gi.playfield-relay.b05.emitter"}, within)
+		for place_id, item in seen.items():
+			low, high = item["y_range"]["lenses_and_read_error"]
+			self.assertGreater(max(-low, high), 0.03, place_id)
+			self.assertGreaterEqual(item["read_error_pixels"], 1.0, place_id)
+
+	def test_reflectors_stand_away_from_their_drawn_places(self) -> None:
+		"""The left reflector is placed at its photographed mouth, the right one stays where the drawing has it."""
+		photographs = load_json(SPATIAL_REPORT_PATH)["photographs"]
+		places = located(self.definition)
+		self.assertEqual(REFLECTORS, set(photographs["reflectors"]))
+		for place_id, item in photographs["reflectors"].items():
+			self.assertGreater(item["offset"]["least"], photographs["limit"], place_id)
+			self.assertIn(PHOTOGRAPHS_SOURCE, places[place_id]["provenance"]["source_refs"])
+		left = "gi.playfield-relay.reflector-left.emitter"
+		self.assertEqual([photographs["reflectors"][left][axis] for axis in ("x", "y")], [places[left][axis] for axis in ("x", "y")])
+		self.assertEqual([0.873, 0.782], [places["gi.playfield-relay.reflector-right.emitter"][axis] for axis in ("x", "y")])
+
+	def test_photographs_that_would_settle_a_bulb_stop_the_build(self) -> None:
+		"""A status may not outlive its reason: bulbs that pass the test have to be decided again."""
+		import lord_of_the_rings_photographs as photographs
+
+		seed = load_json(ROOT / photographs.SEED)
+		self.assertTrue(all(len(photo["controls"]) >= 25 for photo in seed["photos"].values()))
+		self.assertTrue(all(len(reads) == 2 for part in seed["panel"].values() for reads in part.values()))
+		import curate_lord_of_the_rings as curator
+		with unittest.mock.patch.object(photographs.stability, "passes", return_value=True), self.assertRaisesRegex(ValueError, "decided again"):
+			photographs.measure(curator._BOARD_FRAME, curator.CALLOUT_DATA, ROOT)
+
+	def test_retained_photographs_match_their_manifest(self) -> None:
+		import lord_of_the_rings_photographs as photographs
+
+		if not photographs.verify_external():
+			self.skipTest("PINMAME_MANUALS_ROOT is not configured")
 
 	def test_slingshot_switches_place_both_leaf_contacts(self) -> None:
 		register = load_json(SPATIAL_REPORT_PATH)["register"]
@@ -465,7 +513,7 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 		self.assertEqual(gi["physical"]["quantity"], report["counts"]["gi_quantity"])
 		self.assertEqual(len(report["projections"]), report["counts"]["projections"])
 		self.assertEqual(len(report["drawing_measurements"]), report["counts"]["drawing_measurements"])
-		self.assertIn(f"Every one of the {report['placement_count']} placements is validated",
+		self.assertIn(f"{report['placement_count'] - len(OPEN_PLACES)} of the {report['placement_count']} placements are validated",
 		              KNOWLEDGE_PATH.read_text(encoding="utf-8"))
 
 	def test_printed_insert_names_keep_their_capitalisation(self) -> None:
@@ -512,8 +560,7 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 		self.assertEqual((4858, "GrqZX-MD15w"), (self.definition["machine"]["ipdb_id"], self.definition["machine"]["opdb_id"]))
 		self.assertEqual(["lotr_le"], [driver["id"] for driver in limited["drivers"]])
 		self.assertEqual("identical", limited["drivers"][0]["physical_compatibility"])
-		self.assertEqual("author_ready", limited["coverage"]["status"])
-		self.assertEqual([], limited["coverage"]["missing"])
+		self.assertEqual(("partial", ["spatial_placement"]), (limited["coverage"]["status"], limited["coverage"]["missing"]))
 		self.assertEqual("pinmame.whitestar", limited["controller"]["platform"])
 		family = load_json(ROOT / "families" / "opdb" / "grqzx.json")
 		self.assertEqual({"stern.lord-of-the-rings.2003", "stern.lord-of-the-rings-limited-edition.2009"},
@@ -555,8 +602,8 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 		mapped = {record["id"] for record in catalog["drivers"] if record.get("definition") == relative}
 		self.assertEqual({driver["id"] for driver in self.definition["drivers"]}, mapped)
 		machine = next(record for record in catalog["machines"] if record["id"] == "stern.lord-of-the-rings.2003")
-		self.assertEqual("author_ready", machine["coverage_status"])
-		self.assertEqual(100, machine["completion_score"])
+		self.assertEqual("partial", machine["coverage_status"])
+		self.assertEqual(94, machine["completion_score"])
 		self.assertEqual(relative, machine["definition"])
 		limited = {record["id"]: record["definition"] for record in catalog["drivers"]}["lotr_le"]
 		self.assertEqual(LE_PATH.relative_to(ROOT).as_posix(), limited)
@@ -813,9 +860,9 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 
 	def test_spatial_report_matches_the_definition(self) -> None:
 		report = load_json(SPATIAL_REPORT_PATH)
-		self.assertEqual("pinmame-spatial-audit", report["format"])
+		self.assertEqual("pinmame-spatial-blockers", report["format"])
 		self.assertEqual("stern.lord-of-the-rings.2003", report["machine_id"])
-		self.assertEqual("author_ready", report["status"])
+		self.assertEqual("partial", report["status"])
 		self.assertEqual(len(located(self.definition)), report["placement_count"])
 		self.assertEqual(216, report["placement_count"])
 
@@ -852,9 +899,9 @@ class LordOfTheRingsDefinitionTests(unittest.TestCase):
 			self.assertEqual(expected_objects[side], bound, side)
 			self.assertTrue(all(measurement["script_lines"] for measurement in emitter["measurements"]))
 
-	def test_knowledge_note_is_promoted_and_has_no_stale_partial_banner(self) -> None:
+	def test_knowledge_note_states_the_coverage_and_has_no_stale_banner(self) -> None:
 		text = KNOWLEDGE_PATH.read_text(encoding="utf-8")
-		self.assertIn("author_ready", text.splitlines()[2])
+		self.assertIn("**partial - ", text.splitlines()[2])
 		self.assertNotIn("requiring validation", text)
 		self.assertNotIn("has not yet been normalized", text)
 

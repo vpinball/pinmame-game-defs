@@ -372,7 +372,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# TRON: Legacy Limited Edition moved back from author_ready to partial.
 		# TRON: Legacy Pro moved back from author_ready to partial.
 		# Pharaoh moved from partial to author_ready.
-		self.assertEqual(103, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
+		# Both editions of The Lord of the Rings moved back from author_ready to partial.
+		self.assertEqual(101, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		report = build_coverage_report(ROOT)
 		self.assertEqual(catalog["summary"]["machine_count"], report["catalog_record_count"])
@@ -397,7 +398,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		self.assertEqual(820, report["machine_count"])
 		# Congo's and Whirlwind's promotions each move one more partial to author_ready.
 		# X-Men Limited Edition moved back from author_ready to partial.
-		self.assertEqual(103, report["author_ready_count"])
+		self.assertEqual(101, report["author_ready_count"])
 		# The 2026-08-28 Junk Yard curation and the Big Buck Hunter Pro pass each replaced one
 		# stub with an honest partial, and the 2026-08-29 catalog-wide identity promotion
 		# converted every residual generated stub into an identity-only partial, so no stubs
@@ -477,7 +478,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Seawitch moved from partial to author_ready.
 		# Both Harley-Davidson records moved from partial to author_ready.
 		# Swords of Fury moved from partial to author_ready.
-		self.assertEqual(700, report["partial_count"])
+		self.assertEqual(702, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
 		self.assertEqual(843, report["catalog_record_count"])
@@ -689,7 +690,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Seawitch is author ready, removing one.
 		# Both Harley-Davidson records: every placement checked on photographs or the manual's drawings.
 		# Swords of Fury is author ready, removing one.
-		self.assertEqual(684, report["missing_requirement_counts"]["spatial_placement"])
+		self.assertEqual(686, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
@@ -797,7 +798,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		self.assertEqual(843, len(catalog["machines"]))
 		self.assertEqual(820, catalog["summary"]["game_count"])
 		self.assertEqual(843, catalog["summary"]["machine_count"])
-		self.assertEqual(103, catalog["summary"]["author_ready_count"])
+		self.assertEqual(101, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
 		# test-fixture/test-chip records classified diagnostic_software by the 2026-08-30 review
@@ -848,7 +849,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Comet went back to partial: the two bulbs of its ONE MILLION sign are observed only.
 		# Pharaoh's promotion moves one more to author_ready.
 		# Both Harley-Davidson records moved from partial to author_ready.
-		self.assertEqual(714, catalog["summary"]["partial_count"])
+		self.assertEqual(716, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
 		self.assertEqual(3, len(note_paths))

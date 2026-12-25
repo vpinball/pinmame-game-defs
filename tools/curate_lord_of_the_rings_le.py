@@ -17,7 +17,7 @@ and applies only what the edition's own evidence says:
 Every other device, mechanism, display and placement comes from the 2003 definition unchanged except
 for the Limited Edition sources added to its provenance. ``--check`` byte-compares the definition,
 its seed, the spatial report, the knowledge note and the generated excerpts; ``--regenerate`` writes
-them and retires the edition's earlier partial file.
+them.
 """
 
 from __future__ import annotations
@@ -34,8 +34,8 @@ import curate_lord_of_the_rings as base
 
 ROOT = base.ROOT
 MACHINE_ID = "stern.lord-of-the-rings-limited-edition.2009"
-DEFINITION_PATH = ROOT / "machines/author-ready/stern/lord-of-the-rings-limited-edition-2009.json"
-PARTIAL_PATH = ROOT / "machines/partial/stern/lord-of-the-rings-limited-edition-2009.json"
+DEFINITION_PATH = ROOT / "machines/partial/stern/lord-of-the-rings-limited-edition-2009.json"
+AUTHOR_READY_PATH = ROOT / "machines/author-ready/stern/lord-of-the-rings-limited-edition-2009.json"
 SEED_PATH = ROOT / "tools/seeds/stern/lord-of-the-rings-limited-edition-2009.json"
 CHART_PATH = ROOT / "tools/seeds/stern/lord-of-the-rings-limited-edition-2009-chart.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/stern/lord-of-the-rings-limited-edition-2009.json"
@@ -864,7 +864,7 @@ _lamp_changes = "- lamp wires: " + "; ".join(_lamp_wire_changes()) + "."
 
 knowledge_note = f"""# The Lord of the Rings Limited Edition (Stern, 2009)
 
-Coverage: **{definition['coverage']['status']} - the 2003 machine's playfield, matrices, mechanisms and {placement_total} validated placements, carried to this edition because its own cabinet chart prints the same switch, lamp and coil tables and the same playfield maps, with the edition's own wiring, its right Helm's Deep flasher moved to driver 28, its optional shaker motor and its 10.02 firmware.** The 2003 production machine's record, `stern.lord-of-the-rings.2003`, holds the evidence the shared parts rest on, and its knowledge note explains it in full; the sections at the end of this note are copied from it.
+Coverage: **{definition['coverage']['status']} - the 2003 machine's playfield, matrices, mechanisms and {placement_total} placements, {placement_total - len(base.UNRESOLVED)} of them validated, carried to this edition because its own cabinet chart prints the same switch, lamp and coil tables and the same playfield maps, with the edition's own wiring, its right Helm's Deep flasher moved to driver 28, its optional shaker motor and its 10.02 firmware.** Open are the ten positions of general illumination that are open on the 2003 machine: the eight bulbs of the back panel and the two light reflectors. The 2003 production machine's record, `stern.lord-of-the-rings.2003`, holds the evidence the shared parts rest on, and its knowledge note explains it in full; the sections at the end of this note are copied from it.
 
 ## Identity
 
@@ -949,14 +949,15 @@ def _spatial_report() -> dict:
 	report["status"] = definition["coverage"]["status"]
 	report["edition_derivation"] = {
 		"from_machine": "stern.lord-of-the-rings.2003",
-		"basis": "The Limited Edition's own cabinet chart prints the 2003 machine's switch matrix, lamp matrix and coil set cell for cell and the same switch, coil and lamp location maps; the owner's annotated manual pages keep the 2003 under-playfield drawing; the edition's listed playfield changes are plastics, figures, the Balrog LED module, a ramp post and finish. Every placement below is the 2003 machine's, validated there, and cites the LE chart and annotated pages beside its 2003 evidence.",
+		"basis": "The Limited Edition's own cabinet chart prints the 2003 machine's switch matrix, lamp matrix and coil set cell for cell and the same switch, coil and lamp location maps; the owner's annotated manual pages keep the 2003 under-playfield drawing; the edition's listed playfield changes are plastics, figures, the Balrog LED module, a ramp post and finish. Every placement below is the 2003 machine's, with its status there, and cites the LE chart and annotated pages beside its 2003 evidence.",
 		"moved": [{"device": HELMS_DEEP_RIGHT, "placement": f"{HELMS_DEEP_RIGHT}.emitter", "from_public_solenoid": 14, "to_public_solenoid": 28}],
 		"added_without_placement": [{"device": SHAKER, "public_solenoid": 12, "reason": "cabinet_or_service"}, {"device": UNUSED_14, "public_solenoid": 14, "reason": "unused"}],
 		"sources": [CHART_SOURCE, PAGES],
 	}
 	report["promotion_decision"] = (
-		"Promoted to author_ready: every placement is the 2003 machine's validated placement, carried because the edition's own chart and annotated pages print the same tables and playfield; "
-		"every device assertion and the driver's physical compatibility are validated; and the edition's moved, unconnected and added drivers (28, 14, 12) are settled by its chart, its owner's documents and its firmware."
+		f"Partial: the {len(base.UNRESOLVED)} G.I. positions that are open on the 2003 machine are open here too (see unresolved). Every other placement is the 2003 machine's validated "
+		"placement, carried because the edition's own chart and annotated pages print the same tables and playfield; every device assertion and the driver's physical compatibility are "
+		"validated; and the edition's moved, unconnected and added drivers (28, 14, 12) are settled by its chart, its owner's documents and its firmware."
 	)
 	return report
 
@@ -994,15 +995,11 @@ def _write(root: Path) -> None:
 		target.parent.mkdir(parents=True, exist_ok=True)
 		with target.open("wb") as stream:
 			stream.write(payload)
-	# Promotion moves the record: the earlier identity-only partial is retired.
-	partial = root / PARTIAL_PATH.relative_to(ROOT)
-	if partial.is_file():
-		partial.unlink()
 
 
 def _check(root: Path) -> None:
-	if (root / PARTIAL_PATH.relative_to(ROOT)).exists():
-		raise RuntimeError(f"the retired partial record still exists: {PARTIAL_PATH.relative_to(ROOT)}")
+	if (root / AUTHOR_READY_PATH.relative_to(ROOT)).exists():
+		raise RuntimeError(f"a finished record exists beside the partial one: {AUTHOR_READY_PATH.relative_to(ROOT)}")
 	for path, expected in _artifacts():
 		target = root / path.relative_to(ROOT)
 		if not target.is_file():
