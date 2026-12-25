@@ -15,11 +15,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-DEFINITION_PATH = ROOT / "machines/author-ready/williams/no-good-gofers-1997.json"
+DEFINITION_PATH = ROOT / "machines/partial/williams/no-good-gofers-1997.json"
 SEED_PATH = ROOT / "tools/seeds/williams/no-good-gofers-1997.json"
 SPATIAL_PATH = ROOT / "reports/spatial/williams/no-good-gofers-1997.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/williams/no-good-gofers-1997.md"
-PARTIAL_PATH = ROOT / "machines/partial/williams/no-good-gofers-1997.json"
+AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/no-good-gofers-1997.json"
 
 MATRIX = {column * 10 + row for column in range(1, 9) for row in range(1, 9)}
 OPTO = {31, 32, 33, 34, 35, 36, 37, 38, 41, 42, 44, 45, 46, 63, 64}
@@ -44,13 +44,14 @@ class NoGoodGofersTests(unittest.TestCase):
         cls.lamps = bound(cls.definition, "outputs", "pinmame.output.lamp")
         cls.gi = bound(cls.definition, "outputs", "pinmame.output.gi")
 
-    def test_author_ready_with_every_dimension_validated(self) -> None:
+    def test_only_the_places_of_the_spotlights_are_open(self) -> None:
         coverage = self.definition["coverage"]
-        self.assertEqual(("author_ready", []), (coverage["status"], coverage["missing"]))
-        self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
+        self.assertEqual(("partial", ["spatial_placement"]), (coverage["status"], coverage["missing"]))
+        self.assertEqual({"spatial_placement": "observed"}, {name: status for name, status in coverage["dimensions"].items() if status != "validated"})
         report = read(SPATIAL_PATH)
-        self.assertEqual(("pinmame-spatial-audit", "validated", []), (report["format"], report["status"], report["blockers"]))
-        self.assertFalse(PARTIAL_PATH.exists())
+        self.assertEqual(("pinmame-spatial-blockers", "partial"), (report["format"], report["status"]))
+        self.assertEqual({f"output.gi-2-gofer-spotlight.emitter.{number}" for number in range(1, 6)}, {item["id"] for item in report["unresolved_geometry"]})
+        self.assertFalse(AUTHOR_READY_PATH.exists())
         self.assertTrue(KNOWLEDGE_PATH.is_file())
 
     def test_complete_wpc95_input_and_output_contract_is_enumerated(self) -> None:
@@ -103,15 +104,16 @@ class NoGoodGofersTests(unittest.TestCase):
         self.assertEqual("coil", self.solenoids[24]["kind"])
         self.assertEqual("flasher", self.solenoids[25]["kind"])
 
-    def test_every_playfield_part_has_a_validated_position(self) -> None:
+    def test_every_playfield_part_but_the_spotlights_has_a_validated_position(self) -> None:
         for item in self.definition["inputs"] + self.definition["outputs"]:
             spatial = item["spatial"]
             if spatial["status"] == "not_applicable":
                 continue
-            self.assertEqual("validated", spatial["status"], item["id"])
+            wanted = "observed" if item["id"] == "output.gi-2-gofer-spotlight" else "validated"
+            self.assertEqual(wanted, spatial["status"], item["id"])
             self.assertEqual(item["physical"].get("quantity", 1), len(spatial["placements"]), item["id"])
             for placement in spatial["placements"]:
-                self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
+                self.assertEqual(wanted, placement["provenance"]["status"], placement["id"])
                 for axis in ("x", "y"):
                     self.assertTrue(0.0 <= placement[axis] <= 1.0, placement["id"])
         self.assertEqual({0: 10, 1: 15, 2: 5}, {address: len(self.gi[address]["spatial"]["placements"]) for address in (0, 1, 2)})

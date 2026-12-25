@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+import aimed_lamps
 import drawing_callouts
 import gi_video
 import photo_fit
@@ -21,14 +22,15 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFINITION_PATH = ROOT / "machines/author-ready/williams/no-good-gofers-1997.json"
-PARTIAL_PATH = ROOT / "machines/partial/williams/no-good-gofers-1997.json"
+DEFINITION_PATH = ROOT / "machines/partial/williams/no-good-gofers-1997.json"
+AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/no-good-gofers-1997.json"
 SEED_PATH = ROOT / "tools/seeds/williams/no-good-gofers-1997.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/williams/no-good-gofers-1997.md"
 KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/williams/no-good-gofers-1997-knowledge.md"
 POSITIONS_PATH = ROOT / "tools/seeds/williams/no-good-gofers-1997-positions.json"
 CALLOUTS_PATH = ROOT / "tools/seeds/williams/no-good-gofers-1997-callouts.json"
 PHOTOGRAPH_FITS_PATH = ROOT / "tools/seeds/williams/no-good-gofers-1997-photograph-fits.json"
+SPOTLIGHTS = "tools/seeds/williams/no-good-gofers-1997-aimed-lamps.json"
 GI_VIDEO_PATH = ROOT / "tools/seeds/williams/no-good-gofers-1997-gi-video.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/no-good-gofers-1997.json"
 SPATIAL_MARKDOWN_PATH = ROOT / "reports/spatial/williams/no-good-gofers-1997.md"
@@ -499,6 +501,7 @@ def sources() -> list[dict[str, Any]]:
         {"id": CALLOUT_SOURCE, "kind": "human_review", "uri": "internal:tools/seeds/williams/no-good-gofers-1997-callouts.json", "sha256": sha256(CALLOUTS_PATH), "locator": f"Every callout of the lamp, solenoid and switch location drawings (printed pages 2-43, 2-45 and 2-50), read by an independent reader, with the control points of each page. Page renders and reads are retained in external:pinmame-review-artifacts/no-good-gofers-1997/callout-check, manifest SHA-256 {EVIDENCE_FOLDERS['callout-check']}.", "license": "NOASSERTION", "attribution": "PinMAME game definitions contributors"},
         {"id": UNDERSIDE_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/playfield-undersides-pics-pics-pics#post-7991585", "original_filename": "pinside-7991585-underside.jpg", "sha256": UNDERSIDE_SHA256, "acquired_at": "2026-12-24T11:48:28Z", "locator": f"Photograph of the wired underside of a No Good Gofers playfield, Pinside post 7991585. Retained in external:pinmame-review-artifacts/no-good-gofers-1997/photos. Independent readers listed its sockets, switches and coils and the wires that end on them (folder underside-check, manifest SHA-256 {EVIDENCE_FOLDERS['underside-check']}); the reads and the control sockets are in tools/seeds/williams/no-good-gofers-1997-photograph-fits.json.", "license": "NOASSERTION", "attribution": "jackd104 (Pinside)", "rights": "NOASSERTION"},
         {"id": PHOTOS_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/attaaaack-no-good-gofers-club-all-welcome", "sha256": EVIDENCE_FOLDERS["photos"], "acquired_at": "2026-12-24T11:56:32Z", "locator": "Owner photographs from the Pinside No Good Gofers club topic and machine gallery, with the text of posts 6588397, 7162216, 9139286 and 9139294, retained in external:pinmame-review-artifacts/no-good-gofers-1997/photos. The digest is that folder's manifest; sources.json there names the page of each file.", "license": "NOASSERTION", "attribution": "Pinside members", "rights": "NOASSERTION", "excerpts": [{"id": "excerpt.ngg.owner-photographs", "locator": "What the cited photographs and posts show", "path": "evidence/excerpts/williams.no-good-gofers.1997/owner-photographs.md", "sha256": sha256(EXCERPT_IMAGES_DIR / "owner-photographs.md"), "method": "manual", "transcribed_by": "curator, checked against the retained photographs", "reviewed": True}]},
+        aimed_lamps.source(SPOTLIGHTS),
         {"id": VIDEO_SOURCE, "kind": "human_review", "uri": "https://www.youtube.com/watch?v=hczyQXjJo20", "sha256": EVIDENCE_FOLDERS["gameplay-video-2026-12-24"], "acquired_at": "2026-12-24T18:55:00Z", "locator": "Frames of four gameplay videos: 5K3xxqLil-c at 241-246, 288-294 and 416-422 s; hczyQXjJo20 at 691-694, 734-736 and 741-744 s; Y6QkeMoLobw at 250-254 s; _hohHUVe3iE at 833-838 s. The two G.I. strings blink against each other", "license": "NOASSERTION", "attribution": "YouTube uploaders of the four videos", "rights": "NOASSERTION; retained locally for curation and not redistributed", "excerpts": [{"id": "excerpt.ngg.gameplay-video", "locator": "What the recordings show", "path": "evidence/excerpts/williams.no-good-gofers.1997/gameplay-video.md", "sha256": sha256(EXCERPT_IMAGES_DIR / "gameplay-video.md"), "method": "manual", "transcribed_by": "curator, checked against the retained frames", "reviewed": True}]},
         {"id": LIGHT_SHOW_SOURCE, "kind": "runtime_scenario", "uri": "external:pinmame-review-artifacts/no-good-gofers-1997/gameplay-video-2026-12-24/rom/run.json", "sha256": load_json(GI_VIDEO_PATH)["rom"]["run"]["sha256"], "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450", "locator": "LibPinMAME harness run of ngg_13 through many awards; the jackpot show at 747-751 s, where the display writes JACKPOT and public G.I. 0 and 1 go dark in turn, 0 first", "license": "NOASSERTION", "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external"},
         {"id": SIM_SOURCE, "kind": "pinmame_sim", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "locator": "src/wpc/sims/wpc/full/ngg.c simulator state model consulted only as lower-priority support; it is not used to infer physical fitment or to override the retained VPX/manual.", "license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
@@ -650,6 +653,9 @@ def gi() -> list[dict[str, Any]]:
         refs = [MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE]
         if quantity:
             place(extra, identifier, "emitter")
+            if address == 2:
+                aimed_lamps.apply(extra, SPOTLIGHTS)
+                refs.append(aimed_lamps.source(SPOTLIGHTS)["id"])
             refs += [UNDERSIDE_SOURCE, PHOTOS_SOURCE] + ([VIDEO_SOURCE, LIGHT_SHOW_SOURCE] if address < 2 else [])
         else:
             extra["roles"] = ["cabinet.insert-panel"]
@@ -706,7 +712,7 @@ def conflicts() -> list[dict[str, Any]]:
 
 
 def build() -> dict[str, Any]:
-    definition = {"format":"pinmame-machine-definition","schema_version":2,"machine":{"id":"williams.no-good-gofers.1997","name":"No Good Gofers","manufacturer":"Williams","year":1997,"kind":"physical_pinball","ipdb_id":4338,"playfield":{"width":TABLE_WIDTH,"height":TABLE_HEIGHT,"units":"vpx","provenance":provenance(NEW_TABLE_SOURCE)}, "opdb_id": "G57X4-MLb1y"},"coverage":{"status":"author_ready","missing":[],"dimensions":{"catalog_identity":"validated","address_enumeration":"validated","semantic_naming":"validated","physical_wiring":"validated","mechanisms":"validated","variant_coverage":"validated","recreation_knowledge":"validated","spatial_placement":"validated"}},"controller":{"platform":"pinmame.wpc-95","hardware_generation":"0x80","inversion_applied_by_emulator":True},"drivers":drivers(),"inputs":inputs(),"outputs":solenoids()+lamps()+gi(),"displays":[{"id":"display.dmd","label":"128x32 dot-matrix display","kind":"dmd","controller_index":0,"width":128,"height":32,"spatial":not_applicable("cabinet_or_service",MANUAL_SOURCE,CORE_SOURCE),"provenance":provenance(MANUAL_SOURCE,CORE_SOURCE)}],"mechanisms":mechanisms(),"relationships":relationships(),"sources":sources(),"knowledge":{"path":"knowledge/williams/no-good-gofers-1997.md","status":"complete"},"conflicts":conflicts()}
+    definition = {"format":"pinmame-machine-definition","schema_version":2,"machine":{"id":"williams.no-good-gofers.1997","name":"No Good Gofers","manufacturer":"Williams","year":1997,"kind":"physical_pinball","ipdb_id":4338,"playfield":{"width":TABLE_WIDTH,"height":TABLE_HEIGHT,"units":"vpx","provenance":provenance(NEW_TABLE_SOURCE)}, "opdb_id": "G57X4-MLb1y"},"coverage":{"status":"partial","missing":["spatial_placement"],"dimensions":{"catalog_identity":"validated","address_enumeration":"validated","semantic_naming":"validated","physical_wiring":"validated","mechanisms":"validated","variant_coverage":"validated","recreation_knowledge":"validated","spatial_placement":"observed"}},"controller":{"platform":"pinmame.wpc-95","hardware_generation":"0x80","inversion_applied_by_emulator":True},"drivers":drivers(),"inputs":inputs(),"outputs":solenoids()+lamps()+gi(),"displays":[{"id":"display.dmd","label":"128x32 dot-matrix display","kind":"dmd","controller_index":0,"width":128,"height":32,"spatial":not_applicable("cabinet_or_service",MANUAL_SOURCE,CORE_SOURCE),"provenance":provenance(MANUAL_SOURCE,CORE_SOURCE)}],"mechanisms":mechanisms(),"relationships":relationships(),"sources":sources(),"knowledge":{"path":"knowledge/williams/no-good-gofers-1997.md","status":"complete"},"conflicts":conflicts()}
     ids = [item["id"] for item in definition["inputs"] + definition["outputs"]]
     duplicates = sorted({identifier for identifier in ids if ids.count(identifier) > 1})
     if duplicates:
@@ -747,11 +753,11 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
         for kind in {item["kind"] for item in basis}:
             counts[kind] = counts.get(kind, 0) + 1
     return {
-        "format": "pinmame-spatial-audit", "version": 1, "machine_id": definition["machine"]["id"], "status": "validated",
+        "format": "pinmame-spatial-blockers", "version": 1, "machine_id": definition["machine"]["id"], "status": "partial",
         "coordinate_convention": {"space": "playfield", "source_bounds": {"left": 0.0, "top": 0.0, "right": TABLE_WIDTH, "bottom": TABLE_HEIGHT}, "x": f"x/{TABLE_WIDTH}; 0=left, 1=right", "y": f"y/{TABLE_HEIGHT}; 0=rear/backglass, 1=apron/player"},
         "source_hashes": {"manual_sha256": MANUAL_SHA256, "table_sha256": NEW_TABLE_SHA256, "script_sha256": NEW_SCRIPT_SHA256, "extraction_manifest_sha256": NEW_MANIFEST_SHA256, "older_table_sha256": TABLE_SHA256, "older_script_sha256": SCRIPT_SHA256, "older_extraction_manifest_sha256": MANIFEST_SHA256, "underside_photograph_sha256": UNDERSIDE_SHA256},
         "review_artifacts": {"root": "external:pinmame-review-artifacts/no-good-gofers-1997", "manifests": EVIDENCE_FOLDERS},
-        "seeds": {path.relative_to(ROOT).as_posix(): sha256(path) for path in (POSITIONS_PATH, CALLOUTS_PATH, PHOTOGRAPH_FITS_PATH, GI_VIDEO_PATH)},
+        "seeds": {path.relative_to(ROOT).as_posix(): sha256(path) for path in (POSITIONS_PATH, CALLOUTS_PATH, PHOTOGRAPH_FITS_PATH, GI_VIDEO_PATH, ROOT / SPOTLIGHTS)},
         "placement_count": len(placements),
         "placed": {group: sorted(addresses) for group, addresses in sorted(placed.items())},
         "not_applicable": {group: {reason: sorted(addresses) for reason, addresses in sorted(reasons.items())} for group, reasons in sorted(controlled.items())},
@@ -771,8 +777,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
             },
         },
         "flasher_21": GEOMETRY.video["shared_circuit"],
-        "blockers": [],
-        "promotion_decision": "Every playfield device has a position for each of its parts, and each position rests on at least one check named under evidence. The recordings settle the two questions that kept the record partial: which string lights each G.I. socket, and that flasher circuit 21 has two bulbs. The record is author ready.",
+        "unresolved_geometry": aimed_lamps.unresolved(SPOTLIGHTS),
+        "promotion_decision": "Every playfield device has a position for each of its parts, and each position rests on at least one check named under evidence. The recordings settle the two questions that kept the record partial: which string lights each G.I. socket, and that flasher circuit 21 has two bulbs. Not promoted: the five spotlights can be turned and stand differently from machine to machine, so their places are observed only.",
     }
 
 
@@ -793,6 +799,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
     lines += [f"- `{identifier}`: {max(item['control_offset'], item['callout_offset']):.3f} away. {report['drawing_disagreements'][identifier]}" for identifier, item in check["not_validated"].items()]
     lines += ["", "## Underside photograph", "", f"The fit uses {fit['controls']} controls: lamp and G.I. sockets and the two rear corners of the board. Each one, predicted from the others, lands within {fit['leave_one_out_max']} of its known position.", "", "## Projections", ""]
     lines += [f"- {name}: {text}" for name, text in report["projection_classes"].items()]
+    lines += ["", "## Open", ""] + [f"- `{item['id']}`: {item['reason']}" for item in report["unresolved_geometry"]]
     lines += ["", "## Objects left out", ""] + [f"- {text}" for text in report["excluded_objects"]] + [""]
     return "\n".join(lines)
 
@@ -808,13 +815,13 @@ def generate(root: Path = ROOT) -> Path:
         target = root / path.relative_to(ROOT)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(payload)
-    (root / PARTIAL_PATH.relative_to(ROOT)).unlink(missing_ok=True)
+    (root / AUTHOR_READY_PATH.relative_to(ROOT)).unlink(missing_ok=True)
     return root / DEFINITION_PATH.relative_to(ROOT)
 
 
 def check(root: Path = ROOT) -> None:
-    if (root / PARTIAL_PATH.relative_to(ROOT)).exists():
-        raise RuntimeError("Stale partial No Good Gofers definition is present")
+    if (root / AUTHOR_READY_PATH.relative_to(ROOT)).exists():
+        raise RuntimeError("Stale author-ready No Good Gofers definition is present")
     for path, payload in outputs().items():
         target = root / path.relative_to(ROOT)
         if not target.is_file() or target.read_bytes() != payload:

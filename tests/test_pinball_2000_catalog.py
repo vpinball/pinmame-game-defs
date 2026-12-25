@@ -116,14 +116,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Metallica Premium / Limited Edition went back to partial: its three G.I. reflectors are observed only.
 		# Metallica Pro did too, for its two reflectors.
 		# Both Iron Man records did too, for their two reflectors.
+		# No Good Gofers did too, for its five spotlights.
 		self.assertEqual(
 			{
-				"author_ready_count": 97,
+				"author_ready_count": 96,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
-				"partial_count": 722,
+				"partial_count": 723,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
