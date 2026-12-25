@@ -2,7 +2,8 @@
 
 The controls of a photograph fix its focal length and distortion only loosely. Every photograph is therefore solved again
 with the focal length ``FOCAL_CHANGE`` shorter and longer than its best value, and each of these with and without
-distortion, and every part is located with every combination of these cameras.
+distortion, and every part is located with every combination of these cameras. A photograph with a given ``focal`` length has
+no best one of its own: its given value is changed in the same way.
 
 How far a read can be off is measured, not assumed: ``second_reads`` of a photograph holds the same points read
 again without knowledge of the first reads. The error of a part is the largest distance between its two reads on one
@@ -13,6 +14,25 @@ photograph, and at least one pixel. ``evaluate`` returns, for each part,
 - ``mixed``: the largest distance over every mixture of the two sets of reads, and ``lowest`` and ``highest``, the
   heights that come out of these mixtures.
 
+The recorded place of a part that ``agrees_with`` another is the other part's, which moves too: its distances are those between
+the two, each with its own lenses and reads. A part on the back ``panel`` has ``worst_along`` and ``mixed_along`` besides, the
+same two measured along the panel only, and ``depth``, the smallest and largest y with the reads moved by the error. A part
+``level_with`` another moves with the other's height, and one with two ``ends`` as their middle does.
+
+What the lenses may do is the caller's choice, and a stricter one than the default has to be named in the report:
+
+- Photographs that carry the same ``camera`` name were taken by one camera with one lens. They get one focal length, in lengths
+  of the long side, and one distortion, fitted to all their controls together, and change them together.
+- ``together`` gives all photographs of a part the same change at once instead of every combination.
+- ``lens_range="controls"`` goes as far as the controls allow instead of a fixed change: out to where their residual is
+  ``RESIDUAL_GROWTH`` times that of the best lens, and at most ``FOCAL_REACH``. A lens without distortion counts only if it
+  fits as well.
+
+A fit that has not converged gives a wrong lens and, through it, a wrong answer. Every fit of a lens value is started again from its own result
+with other lens values and has to come back to the same residual.
+
+``measure`` returns the same for single parts without the checks of ``photo_cameras.evaluate``, for parts that fail them.
+
 A part whose place depends on such a choice is no evidence, however well its reads agree under one lens.
 """
 
@@ -20,44 +40,174 @@ from __future__ import annotations
 
 import itertools
 import math
-from typing import Any
+from typing import Any, Callable, Iterable
 
 import photo_cameras
 
 FOCAL_CHANGE = 0.05
+FOCAL_REACH = 0.15
+RESIDUAL_GROWTH = 1.1
+# A fit started again has to reach the same sum of squares within this share, or, for an exact one, within this many square pixels.
+CONVERGED = 1e-3
+CONVERGED_PIXELS = 1e-3
+# More combinations than this are not tried one by one: each camera then moves the part by itself, and the moves add up.
+COMBINATIONS = 1296
 DIRECTIONS = [(math.cos(math.tau * i / 36), math.sin(math.tau * i / 36)) for i in range(36)]
+FINE_DIRECTIONS = [(math.cos(math.tau * i / 360), math.sin(math.tau * i / 360)) for i in range(360)]
+ALONG = ((1.0, 0.0), (-1.0, 0.0))
+ACROSS = ((0.0, -1.0), (0.0, 1.0))
 
 Vector = list[float]
+Controls = list[tuple[tuple[float, float], Vector]]
+Objects = dict[str, tuple[float, float]]
 
 
-def lenses(photo: dict[str, Any], levels: dict[str, float], bounds: tuple[float, float], objects: dict[str, tuple[float, float]]) -> list[Vector]:
-	"""The photograph's camera at three focal lengths, each with and without distortion."""
-	if "focal" in photo:
-		raise ValueError("a photograph with a given focal length has no best one to move away from")
-	size = (photo["image"]["width"], photo["image"]["height"])
+def _size(photo: dict[str, Any]) -> tuple[float, float]:
+	return photo["image"]["width"], photo["image"]["height"]
+
+
+def _controls(photo: dict[str, Any], levels: dict[str, float], bounds: tuple[float, float], objects: Objects) -> Controls:
 	level_of = photo.get("levels", {})
-	controls = [
+	return [
 		(photo["reads"][read], [objects[name][0] * bounds[0], objects[name][1] * bounds[1], -levels[level_of[read]] if read in level_of else 0.0])
 		for read, name in photo["controls"].items()
 	]
 
-	def fit(fixed: dict[int, float]) -> Vector:
-		free = [i for i in range(8) if i not in fixed]
 
-		def camera(values: Vector) -> Vector:
+def _misses(camera: Vector, size: tuple[float, float], controls: Controls) -> Vector:
+	seen = [(photo_cameras.image_of(camera, size, point), pixel) for pixel, point in controls]
+	return [a[axis] - b[axis] for a, b in seen for axis in (0, 1)]
+
+
+def _squares(values: Iterable[float]) -> float:
+	return sum(value * value for value in values)
+
+
+def _converged(fit: Callable[[Vector], Vector], cost: Callable[[Vector], float], start: Vector, nudges: Vector) -> Vector:
+	"""The fit's result, which a new start with nudged values must reach again; a better one found on the way is taken."""
+	best = fit(start)
+	if not any(nudges):
+		return best
+	for _ in range(5):
+		again = fit([value + nudge for value, nudge in zip(best, nudges)])
+		before, after = cost(best), cost(again)
+		if abs(after - before) <= max(CONVERGED * before, CONVERGED_PIXELS):
+			return best
+		if after >= before:
+			break
+		best = again
+	raise ValueError("a camera's fit does not converge")
+
+
+def _fit(photo: dict[str, Any], controls: Controls, start: Vector, fixed: dict[int, float]) -> Vector:
+	"""The camera with the ``fixed`` ones of its eight values, and the others fitted to the controls."""
+	size = _size(photo)
+	free = [i for i in range(8) if i not in fixed]
+
+	def camera(values: Vector) -> Vector:
+		given = {**fixed, **dict(zip(free, values))}
+		return [given[i] for i in range(8)]
+
+	def residuals(values: Vector) -> Vector:
+		return _misses(camera(values), size, controls)
+	return camera(_converged(
+		lambda values: photo_cameras.least_squares(residuals, values, [photo_cameras.CAMERA_STEPS[i] for i in free]),
+		lambda values: _squares(residuals(values)), [start[i] for i in free], [{0: 0.02 * start[0], 1: 0.02}.get(i, 0.0) for i in free],
+	))
+
+
+def _lens_states(solve: Callable[[float | None, float | None], Any], focal_of: Callable[[Any], float], cost: Callable[[Any], float], given: float | None, lens_range: str) -> list[Any]:
+	"""The solutions for every lens to be tried; ``solve`` takes a focal length and a distortion, or None for a fitted one."""
+	if lens_range not in ("change", "controls"):
+		raise ValueError(f"unknown lens range {lens_range}")
+	result = []
+	# A given focal length belongs to a lens without distortion, which is then the one to start from.
+	kinds: tuple[float | None, ...] = (None, 0.0) if given is None else (0.0, None)
+	allowed = RESIDUAL_GROWTH ** 2 * cost(solve(None, None)) if lens_range == "controls" else math.inf
+	for distortion in kinds:
+		best = solve(given, distortion)
+		if result and cost(best) > allowed:
+			continue
+		result.append(best)
+		focal = focal_of(best)
+		for side in (-1, 1):
+			if lens_range == "change":
+				result.append(solve(focal * (1 + side * FOCAL_CHANGE), distortion))
+				continue
+			inside, outside, found = 0.0, FOCAL_REACH, None
+			for step in range(8):
+				middle = outside if step == 0 else (inside + outside) / 2
+				tried = solve(focal * (1 + side * middle), distortion)
+				if cost(tried) <= allowed:
+					inside, found = middle, tried
+					if step == 0:
+						break
+				else:
+					outside = middle
+			if found is not None:
+				result.append(found)
+	return result
+
+
+def lenses(photo: dict[str, Any], levels: dict[str, float], bounds: tuple[float, float], objects: Objects, lens_range: str = "change") -> list[Vector]:
+	"""The photograph's camera at three focal lengths, each with and without distortion; the first is its best or given one."""
+	size, controls = _size(photo), _controls(photo, levels, bounds, objects)
+
+	def solve(focal: float | None, distortion: float | None) -> Vector:
+		return _fit(photo, controls, photo["start"], {**({} if focal is None else {0: focal}), **({} if distortion is None else {1: distortion})})
+	given = photo["focal"] * max(size) / 1000 if "focal" in photo else None
+	return _lens_states(solve, lambda camera: camera[0], lambda camera: _squares(_misses(camera, size, controls)), given, lens_range)
+
+
+def shared_lenses(photos: dict[str, dict[str, Any]], levels: dict[str, float], bounds: tuple[float, float], objects: Objects, lens_range: str = "change") -> list[dict[str, Vector]]:
+	"""As ``lenses``, for photographs of one camera: every state holds the camera of each, all with one lens."""
+	if any("focal" in photo for photo in photos.values()):
+		raise ValueError("photographs of one camera have their focal length fitted, not given")
+	controls = {key: _controls(photo, levels, bounds, objects) for key, photo in photos.items()}
+	long_side = {key: max(_size(photo)) / 1000 for key, photo in photos.items()}
+
+	def solve(focal: float | None, distortion: float | None) -> dict[str, Vector]:
+		poses = {key: list(photo["start"][2:]) for key, photo in photos.items()}
+		fixed = {i: value for i, value in enumerate((focal, distortion)) if value is not None}
+		free = [i for i in (0, 1) if i not in fixed]
+
+		def cameras(values: Vector) -> dict[str, Vector]:
+			"""The best cameras with this lens: each photograph's place and direction depend on no other photograph."""
 			given = {**fixed, **dict(zip(free, values))}
-			return [given[i] for i in range(8)]
+			result = {}
+			for key, photo in photos.items():
+				lens = [given[0] * long_side[key], given[1]]
+				pose = photo_cameras.least_squares(lambda pose: _misses(lens + pose, _size(photo), controls[key]), poses[key], photo_cameras.CAMERA_STEPS[2:])
+				result[key] = lens + pose
+			return result
 
 		def residuals(values: Vector) -> Vector:
-			seen = [(photo_cameras.image_of(camera(values), size, point), pixel) for pixel, point in controls]
-			return [a[axis] - b[axis] for a, b in seen for axis in (0, 1)]
-		return camera(photo_cameras.least_squares(residuals, [photo["start"][i] for i in free], [photo_cameras.CAMERA_STEPS[i] for i in free]))
+			return [miss for key, camera in cameras(values).items() for miss in _misses(camera, _size(photos[key]), controls[key])]
+		start = [sum(photo["start"][0] / long_side[key] for key, photo in photos.items()) / len(photos), sum(photo["start"][1] for photo in photos.values()) / len(photos)]
+		values = _converged(
+			lambda values: photo_cameras.least_squares(residuals, values, [1e-3] * len(free)),
+			lambda values: _squares(residuals(values)), [start[i] for i in free], [0.02] * len(free),
+		) if free else []
+		return cameras(values)
+	return _lens_states(
+		solve, lambda state: next(camera[0] / long_side[key] for key, camera in state.items()),
+		lambda state: sum(_squares(_misses(camera, _size(photos[key]), controls[key])) for key, camera in state.items()), None, lens_range,
+	)
 
-	result = []
-	for distortion in ({}, {1: 0.0}):
-		best = fit(distortion)
-		result += [best, *(fit({**distortion, 0: best[0] * (1 + change)}) for change in (-FOCAL_CHANGE, FOCAL_CHANGE))]
-	return result
+
+def _meet(views: list[tuple[Vector, tuple[float, float], Vector]]) -> Vector:
+	"""The point where the views' lines of sight come nearest each other, by linear equations and so from any side."""
+	rows, values = [], []
+	for camera, size, pixel in views:
+		seen = [(pixel[k] - size[k] / 2) / (camera[0] * 1000) for k in (0, 1)]
+		straight = list(seen)
+		for _ in range(20):
+			straight = [value / (1 + camera[1] * (straight[0] ** 2 + straight[1] ** 2)) for value in seen]
+		axes = [photo_cameras._rotate(camera[2:5], [float(i == axis) for i in range(3)]) for axis in range(3)]
+		for k in (0, 1):
+			rows.append([axes[axis][k] - straight[k] * axes[axis][2] for axis in range(3)])
+			values.append(1000 * (straight[k] * camera[7] - camera[5 + k]))
+	return photo_cameras._linear([[sum(row[i] * row[j] for row in rows) for j in range(3)] for i in range(3)], [sum(row[i] * value for row, value in zip(rows, values)) for i in range(3)])
 
 
 def _solve(views: list[tuple[Vector, tuple[float, float], Vector]], start: Vector) -> tuple[Vector, list[Vector]]:
@@ -67,12 +217,7 @@ def _solve(views: list[tuple[Vector, tuple[float, float], Vector]], start: Vecto
 		rows, offsets = [], []
 		for camera, size, pixel in views:
 			seen = photo_cameras.image_of(camera, size, point)
-			sides = []
-			for axis in range(3):
-				ahead = [value + (i == axis) for i, value in enumerate(point)]
-				behind = [value - (i == axis) for i, value in enumerate(point)]
-				a, b = photo_cameras.image_of(camera, size, ahead), photo_cameras.image_of(camera, size, behind)
-				sides.append([(a[0] - b[0]) / 2, (a[1] - b[1]) / 2])
+			sides = _sides(camera, size, point)
 			rows += [[side[k] for side in sides] for k in (0, 1)]
 			offsets += [seen[k] - pixel[k] for k in (0, 1)]
 		normal = [[sum(row[i] * row[j] for row in rows) for j in range(3)] for i in range(3)]
@@ -85,20 +230,41 @@ def _solve(views: list[tuple[Vector, tuple[float, float], Vector]], start: Vecto
 	return point, moves
 
 
-def _worst(point: Vector, moves: list[Vector], shift: float, bounds: tuple[float, float], place: tuple[float, float]) -> float:
-	"""The largest distance from ``place`` with every read moved ``shift`` pixels in the direction that hurts most."""
-	offset = [point[axis] / bounds[axis] - place[axis] for axis in (0, 1)]
-	reach = [[move[axis] / bounds[axis] for axis in (0, 1)] for move in moves]
-	return max(
-		offset[0] * x + offset[1] * y + shift * sum(math.hypot(*(reach[i + k][0] * x + reach[i + k][1] * y for k in (0, 1))) for i in range(0, len(reach), 2))
-		for x, y in DIRECTIONS
-	)
+def _sides(camera: Vector, size: tuple[float, float], point: Vector) -> list[Vector]:
+	"""How the image of a point moves when the point moves by one unit along each axis."""
+	sides = []
+	for axis in range(3):
+		ahead = [value + (i == axis) for i, value in enumerate(point)]
+		behind = [value - (i == axis) for i, value in enumerate(point)]
+		a, b = photo_cameras.image_of(camera, size, ahead), photo_cameras.image_of(camera, size, behind)
+		sides.append([(a[0] - b[0]) / 2, (a[1] - b[1]) / 2])
+	return sides
+
+
+def _solve_level(view: tuple[Vector, tuple[float, float], Vector], start: Vector, depth: float) -> tuple[Vector, list[Vector], Vector]:
+	"""The point one view sees at a given depth, what each pixel of the read moves it by, and what one unit of depth does."""
+	camera, size, pixel = view
+	point = [start[0], start[1], depth]
+	for _ in range(20):
+		seen, (across, along, down) = photo_cameras.image_of(camera, size, point), _sides(camera, size, point)
+		determinant = across[0] * along[1] - along[0] * across[1]
+		inverse = [[along[1] / determinant, -along[0] / determinant], [-across[1] / determinant, across[0] / determinant]]
+		change = [-sum(inverse[i][k] * (seen[k] - pixel[k]) for k in (0, 1)) for i in (0, 1)]
+		point = [point[0] + change[0], point[1] + change[1], depth]
+		if max(map(abs, change)) < 1e-3:
+			break
+	moves = [[inverse[0][k], inverse[1][k], 0.0] for k in (0, 1)]
+	return point, moves, [-sum(inverse[i][k] * down[k] for k in (0, 1)) for i in (0, 1)] + [1.0]
+
+
+def _reads_of(part: dict[str, Any]) -> list[tuple[str, str]]:
+	return [item for reads in photo_cameras._read_sets(part) for item in reads.items()]
 
 
 def read_error(seed: dict[str, Any], name: str) -> float:
 	"""The largest distance between the two reads of a part on one photograph, in pixels, and at least one."""
 	distances = [1.0]
-	for key, read in seed["parts"][name]["reads"].items():
+	for key, read in _reads_of(seed["parts"][name]):
 		photo = seed["photos"][key]
 		if read not in photo.get("second_reads", {}):
 			raise ValueError(f"{name}: a second reader has not read it on {key}")
@@ -106,36 +272,199 @@ def read_error(seed: dict[str, Any], name: str) -> float:
 	return max(distances)
 
 
-def evaluate(seed: dict[str, Any], objects: dict[str, tuple[float, float]]) -> dict[str, dict[str, float]]:
+class _Reach:
+	"""How far a part's place goes in every direction, over all lenses and reads."""
+
+	def __init__(self) -> None:
+		self.worst = {direction: -math.inf for direction in (*DIRECTIONS, *ALONG, *ACROSS)}
+		self.mixed = {direction: -math.inf for direction in (*FINE_DIRECTIONS, *ALONG)}
+		self.points: list[tuple[float, float]] | None = []
+		self.lowest, self.highest = math.inf, -math.inf
+
+	def against(self, place: tuple[float, float] | "_Reach", directions: Iterable[tuple[float, float]], kind: str) -> float:
+		mine = getattr(self, kind)
+		if isinstance(place, _Reach):
+			other = getattr(place, kind)
+			opposite = {(round(x, 9) + 0.0, round(y, 9) + 0.0): value for (x, y), value in other.items()}
+			return max(mine[x, y] + opposite[round(-x, 9) + 0.0, round(-y, 9) + 0.0] for x, y in directions)
+		return max(mine[x, y] - place[0] * x - place[1] * y for x, y in directions)
+
+	def mixed_distance(self, place: tuple[float, float] | "_Reach") -> float:
+		if self.points is not None and not isinstance(place, _Reach):
+			return max(math.dist(point, place) for point in self.points)
+		return self.against(place, FINE_DIRECTIONS, "mixed")
+
+
+class _Seed:
+	def __init__(self, seed: dict[str, Any], objects: Objects, together: bool, lens_range: str) -> None:
+		self.seed, self.objects, self.together, self.lens_range = seed, objects, together, lens_range
+		self.bounds = tuple(seed["bounds"])
+		self.units: dict[str, list[dict[str, Vector]]] = {}
+		self.reaches: dict[str, _Reach] = {}
+
+	def unit(self, key: str) -> str:
+		"""The name under which a photograph's lens changes: its camera's, or its own."""
+		return f"camera {self.seed['photos'][key]['camera']}" if "camera" in self.seed["photos"][key] else key
+
+	def states(self, unit: str) -> list[dict[str, Vector]]:
+		if unit not in self.units:
+			photos, levels = self.seed["photos"], self.seed.get("levels", {})
+			members = {key: photo for key, photo in photos.items() if self.unit(key) == unit}
+			if len(members) == 1:
+				[(key, photo)] = members.items()
+				self.units[unit] = [{key: camera} for camera in lenses(photo, levels, self.bounds, self.objects, self.lens_range)]
+			else:
+				self.units[unit] = shared_lenses(members, levels, self.bounds, self.objects, self.lens_range)
+		return self.units[unit]
+
+	def views(self, reads: dict[str, str], cameras: dict[str, Vector]) -> list[tuple[Vector, tuple[float, float], Vector]]:
+		return [(cameras[key], _size(self.seed["photos"][key]), self.seed["photos"][key]["reads"][read]) for key, read in reads.items()]
+
+	def photos_of(self, name: str) -> list[str]:
+		part = self.seed["parts"][name]
+		keys = [key for key, _ in _reads_of(part)]
+		return list(dict.fromkeys(keys + (self.photos_of(part["level_with"]) if "level_with" in part else [])))
+
+	def place(self, name: str, cameras: dict[str, Vector], starts: list[Vector]) -> tuple[Vector, list[tuple[str, str, str, list[Vector]]]]:
+		"""The part's point and, for every read it depends on, the part it belongs to and what its two coordinates move the point by."""
+		part = self.seed["parts"][name]
+		if "level_with" in part:
+			other, moves = self.place(part["level_with"], cameras, self.start(part["level_with"]))
+			[(key, read)] = part["reads"].items()
+			[view] = self.views(part["reads"], cameras)
+			point, own, by_depth = _solve_level(view, starts[0], other[2])
+			return point, [(name, key, read, own)] + [(owner, k, r, [[value * move[2] for value in by_depth] for move in pair]) for owner, k, r, pair in moves]
+		sets = photo_cameras._read_sets(part)
+		points, result = [], []
+		for reads, start in zip(sets, starts):
+			point, moves = _solve(self.views(reads, cameras), start)
+			points.append(point)
+			result += [(name, key, read, [[value / len(sets) for value in move] for move in moves[2 * i : 2 * i + 2]]) for i, (key, read) in enumerate(reads.items())]
+		return [sum(values) / len(points) for values in zip(*points)], result
+
+	def best(self, name: str) -> dict[str, Vector]:
+		return {key: camera for unit in dict.fromkeys(map(self.unit, self.photos_of(name))) for key, camera in self.states(unit)[0].items()}
+
+	def start(self, name: str) -> list[Vector]:
+		"""Where the part is with the best lenses, one point for each of its ends."""
+		part, cameras, result = self.seed["parts"][name], self.best(name), []
+		if "level_with" in part:
+			[[x, y, _]] = self.start(part["level_with"])[:1]
+			return [[x, y, 0.0]]
+		for reads in photo_cameras._read_sets(part):
+			views = self.views(reads, cameras)
+			result.append(_solve(views, _meet(views))[0])
+		return result
+
+	def reach(self, name: str, starts: list[Vector] | None = None) -> _Reach:
+		if name in self.reaches:
+			return self.reaches[name]
+		starts = starts or self.start(name)
+		reach = _Reach()
+		units = [self.states(unit) for unit in dict.fromkeys(map(self.unit, self.photos_of(name)))]
+		if self.together:
+			if len({len(states) for states in units}) != 1:
+				raise ValueError(f"{name}: the photographs' lenses cannot change together")
+			units = [[{key: camera for state in states for key, camera in state.items()} for states in zip(*units)]]
+		if math.prod(map(len, units)) <= COMBINATIONS:
+			for chosen in itertools.product(*units):
+				point, moves = self.place(name, {key: camera for state in chosen for key, camera in state.items()}, starts)
+				self._add(reach, point, moves, [])
+		else:
+			best = {key: camera for states in units for key, camera in states[0].items()}
+			point, _ = self.place(name, best, starts)
+			tried = [[self.place(name, {**best, **state}, starts) for state in states] for states in units]
+			added = [[self._difference(there, point) for there, _ in unit] for unit in tried]
+			# What a read moves the part by depends a little on the lens as well.
+			for _, moves in itertools.chain(*tried):
+				self._add(reach, point, moves, added)
+		self.reaches[name] = reach
+		return reach
+
+	@staticmethod
+	def _difference(a: Vector, b: Vector) -> Vector:
+		return [x - y for x, y in zip(a, b)]
+
+	def _add(self, reach: _Reach, point: Vector, moves: list[tuple[str, str, str, list[Vector]]], lens_moves: list[list[Vector]]) -> None:
+		"""Extend the reach by one point: its reads moved by the error or mixed, and the moves that each camera's lenses add."""
+		flat = lambda vector: (vector[0] / self.bounds[0], vector[1] / self.bounds[1])  # noqa: E731
+		x, y = flat(point)
+		pulls = [(read_error(self.seed, owner), *map(flat, pair)) for owner, _, _, pair in moves]
+		steps = []
+		for _, key, read, pair in moves:
+			photo = self.seed["photos"][key]
+			change = [b - a for a, b in zip(photo["reads"][read], photo["second_reads"][read])]
+			steps.append([sum(pair[k][axis] * change[k] for k in (0, 1)) for axis in range(3)])
+		added = [[flat(move) for move in unit] for unit in lens_moves]
+		for (u, v), value in reach.worst.items():
+			total = x * u + y * v + sum(error * math.hypot(a[0] * u + a[1] * v, b[0] * u + b[1] * v) for error, a, b in pulls)
+			reach.worst[u, v] = max(value, total + sum(max(a * u + b * v for a, b in unit) for unit in added))
+		mixtures = [
+			[value + sum(step[axis] for step, use in zip(steps, taken) if use) for axis, value in enumerate(point)]
+			for taken in itertools.product((0, 1), repeat=len(steps))
+		]
+		heights = [-mixture[2] for mixture in mixtures]
+		reach.lowest = min(reach.lowest, min(heights) + sum(min(-move[2] for move in unit) for unit in lens_moves))
+		reach.highest = max(reach.highest, max(heights) + sum(max(-move[2] for move in unit) for unit in lens_moves))
+		flats = [flat(mixture) for mixture in mixtures]
+		if lens_moves:
+			reach.points = None
+		elif reach.points is not None:
+			reach.points += flats
+		for (u, v), value in reach.mixed.items():
+			reach.mixed[u, v] = max(value, max(a * u + b * v for a, b in flats) + sum(max(a * u + b * v for a, b in unit) for unit in added))
+
+
+def _up(value: float) -> float:
+	return math.ceil(value * 1000 - 1e-6) / 1000
+
+
+def _entry(work: _Seed, name: str, place: tuple[float, float] | None, starts: list[Vector] | None = None) -> dict[str, Any]:
+	"""``place`` is the recorded one; None takes the part's own best place, or the other part that it ``agrees_with``."""
+	part = work.seed["parts"][name]
+	error = read_error(work.seed, name)
+	reach = work.reach(name, starts)
+	target: tuple[float, float] | _Reach
+	if "agrees_with" in part:
+		target = work.reach(part["agrees_with"])
+	elif place is not None:
+		target = place
+	else:
+		point, _ = work.place(name, work.best(name), starts or work.start(name))
+		target = (point[0] / work.bounds[0], point[1] / work.bounds[1])
+	result = {
+		"read_error_pixels": round(error, 1), "worst": _up(reach.against(target, DIRECTIONS, "worst")), "mixed": _up(reach.mixed_distance(target)),
+		"lowest": round(reach.lowest), "highest": round(reach.highest),
+	}
+	if part.get("panel") or work.seed["parts"].get(part.get("agrees_with"), {}).get("panel"):
+		result["worst_along"] = _up(reach.against(target, ALONG, "worst"))
+		result["mixed_along"] = _up(reach.against(target, ALONG, "mixed"))
+		result["depth"] = [-_up(reach.worst[ACROSS[0]]), _up(reach.worst[ACROSS[1]])]
+	return result
+
+
+def evaluate(seed: dict[str, Any], objects: Objects, *, together: bool = False, lens_range: str = "change") -> dict[str, dict[str, Any]]:
 	"""The read error, worst cases and range of heights of every part of a camera seed; ``objects`` as for ``photo_cameras``."""
-	bounds = tuple(seed["bounds"])
 	located = photo_cameras.evaluate(seed, objects)["parts"]
-	cameras = {key: lenses(photo, seed.get("levels", {}), bounds, objects) for key, photo in seed["photos"].items()}
-	sizes = {key: (photo["image"]["width"], photo["image"]["height"]) for key, photo in seed["photos"].items()}
-	result: dict[str, dict[str, float]] = {}
+	work = _Seed(seed, objects, together, lens_range)
+	result = {}
 	for name, part in seed["parts"].items():
-		if set(part) & {"ends", "panel", "agrees_with", "level_with"}:
-			raise ValueError(f"{name}: only parts read at one point on several photographs are tested")
-		found, error = located[name], read_error(seed, name)
-		place = objects[part["object"]] if "object" in part else (found["x"], found["y"])
-		start = [found["x"] * bounds[0], found["y"] * bounds[1], -found["height"]]
-		worst = mixed = 0.0
-		lowest, highest = math.inf, -math.inf
-		for chosen in itertools.product(*(cameras[key] for key in part["reads"])):
-			views = [(camera, sizes[key], seed["photos"][key]["reads"][read]) for camera, (key, read) in zip(chosen, part["reads"].items())]
-			point, moves = _solve(views, start)
-			worst = max(worst, _worst(point, moves, error, bounds, place))
-			# What the second reader's read on each photograph moves the point by.
-			steps = []
-			for i, (key, read) in enumerate(part["reads"].items()):
-				change = [b - a for a, b in zip(seed["photos"][key]["reads"][read], seed["photos"][key]["second_reads"][read])]
-				steps.append([sum(moves[2 * i + k][axis] * change[k] for k in (0, 1)) for axis in range(3)])
-			for taken in itertools.product((0, 1), repeat=len(steps)):
-				mixture = [value + sum(step[axis] for step, use in zip(steps, taken) if use) for axis, value in enumerate(point)]
-				mixed = max(mixed, math.dist((mixture[0] / bounds[0], mixture[1] / bounds[1]), place))
-				lowest, highest = min(lowest, -mixture[2]), max(highest, -mixture[2])
+		found = located[name]
+		place = objects[part["object"]] if "object" in part else (found["x"], found.get("located_y", found["y"]))
+		starts = None if set(part) & {"ends", "level_with"} else [[found["x"] * work.bounds[0], found.get("located_y", found["y"]) * work.bounds[1], -found["height"]]]
+		result[name] = _entry(work, name, place, starts)
+	return result
+
+
+def measure(seed: dict[str, Any], objects: Objects, names: Iterable[str], *, together: bool = False, lens_range: str = "change") -> dict[str, dict[str, Any]]:
+	"""As ``evaluate`` for the named parts, but with no check that a part lies where ``photo_cameras`` accepts one, and with its place."""
+	work = _Seed(seed, objects, together, lens_range)
+	result = {}
+	for name in names:
+		part = seed["parts"][name]
+		point, _ = work.place(name, work.best(name), work.start(name))
 		result[name] = {
-			"read_error_pixels": round(error, 1), "worst": math.ceil(worst * 1000 - 1e-6) / 1000, "mixed": math.ceil(mixed * 1000 - 1e-6) / 1000,
-			"lowest": round(lowest), "highest": round(highest),
+			"x": round(point[0] / work.bounds[0], 3), "y": round(point[1] / work.bounds[1], 3), "height": round(-point[2]),
+			**_entry(work, name, objects[part["object"]] if "object" in part else None),
 		}
 	return result

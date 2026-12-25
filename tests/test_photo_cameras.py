@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import copy
 import math
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,13 +111,160 @@ class PhotoCamerasTests(unittest.TestCase):
 			found, _ = photo_cameras.locate(views, SHAPE)
 			self.assertLessEqual(math.dist(found[:2], (place["x"], place["y"])), moved["worst"] + 0.001)
 
-	def test_the_worst_case_needs_a_second_reader_and_a_free_focal_length(self) -> None:
+	def test_the_worst_case_needs_a_second_reader(self) -> None:
 		seed, objects = self.levels_seed(-80.0)
 		with self.assertRaisesRegex(ValueError, "second reader has not read"):
 			photo_camera_stability.evaluate(seed, objects)
-		seed["photos"]["view-0"]["focal"] = FOCAL
-		with self.assertRaisesRegex(ValueError, "given focal length"):
+
+
+class StabilityTests(unittest.TestCase):
+	"""Four views of one playfield from four sides, with parts that a camera seed can describe in every way."""
+
+	POINTS = {"post": [300.0, 400.0, -250.0], "left": [450.0, 700.0, -120.0], "right": [650.0, 760.0, -140.0], "dome": [500.0, 20.0, -200.0], "low": [380.0, 500.0, -250.0]}
+	VIEWS = {
+		"a": [2.25, 0.0, 0.08, 0.02, 0.01, -0.5, -0.7, 2.6], "b": [2.25, 0.0, -0.5, 0.05, -0.02, -0.45, -0.9, 2.8],
+		"c": [2.25, 0.0, -0.2, 0.3, 0.05, -0.6, -0.8, 2.9], "d": [2.25, 0.0, -0.4, -0.3, -0.05, -0.4, -0.9, 2.7],
+	}
+
+	def seed(self, parts: dict[str, dict], shift: float = 2.0) -> tuple[dict, dict[str, tuple[float, float]]]:
+		objects = {f"flat-{i}": point for i, point in enumerate(FLAT)}
+		photos = {}
+		for number, (key, camera) in enumerate(self.VIEWS.items()):
+			flat = {name: photo_cameras.image_of(camera, SIZE, [x * SHAPE[0], y * SHAPE[1], 0.0]) for name, (x, y) in objects.items()}
+			# Reads a little off, so that the lens is not known exactly.
+			reads = {name: [u + math.sin(7 * i + number), v + math.cos(5 * i + number)] for i, (name, (u, v)) in enumerate(flat.items())}
+			seen = {name: list(photo_cameras.image_of(camera, SIZE, point)) for name, point in self.POINTS.items()}
+			photos[key] = {
+				"image": {"sha256": str(number + 1) * 64, "width": SIZE[0], "height": SIZE[1]}, "start": camera, "controls": {name: name for name in objects},
+				"reads": {**reads, **seen}, "second_reads": {name: [u + shift, v] for name, (u, v) in seen.items()},
+			}
+		seed = {"format": photo_cameras.FORMAT, "bounds": list(SHAPE), "limit": 0.03, "pixel_limit": 8, "photos": photos, "parts": parts}
+		return seed, objects
+
+	@staticmethod
+	def on(photos: str, read: str) -> dict[str, str]:
+		return {key: read for key in photos}
+
+	def moved(self, seed: dict, objects: dict, name: str, moves: dict[tuple[str, str], tuple[float, float]]) -> tuple[float, float]:
+		"""The part's place from ``photo_cameras`` itself with some reads moved."""
+		altered = copy.deepcopy(seed)
+		for (key, read), (across, down) in moves.items():
+			u, v = altered["photos"][key]["reads"][read]
+			altered["photos"][key]["reads"][read] = [u + across, v + down]
+		found = photo_cameras.evaluate(altered, objects)["parts"][name]
+		return found["x"], found.get("located_y", found["y"])
+
+	def test_two_ends_move_as_their_middle(self) -> None:
+		seed, objects = self.seed({"wire": {"ends": [self.on("ab", "left"), self.on("ab", "right")]}})
+		result = photo_camera_stability.evaluate(seed, objects)
+		place = self.moved(seed, objects, "wire", {})
+		for down in (2, -2):
+			there = self.moved(seed, objects, "wire", {(key, read): (0, down) for key in "ab" for read in ("left", "right")})
+			self.assertLessEqual(math.dist(there, place), result["wire"]["worst"] + 0.001)
+		self.assertGreaterEqual(result["wire"]["worst"], result["wire"]["mixed"])
+		self.assertGreater(result["wire"]["mixed"], 0)
+
+	def test_a_panel_part_is_measured_along_the_panel_and_in_depth(self) -> None:
+		seed, objects = self.seed({"dome": {"reads": self.on("abc", "dome"), "panel": True}})
+		dome = photo_camera_stability.evaluate(seed, objects)["dome"]
+		self.assertLessEqual(dome["worst_along"], dome["worst"])
+		self.assertLessEqual(dome["mixed_along"], dome["worst_along"])
+		located = photo_cameras.evaluate(seed, objects)["parts"]["dome"]["located_y"]
+		low, high = dome["depth"]
+		self.assertLess(low, located)
+		self.assertGreater(high, located)
+
+	def test_two_sources_that_agree_are_both_moved(self) -> None:
+		seed, objects = self.seed({"one": {"reads": self.on("ab", "post")}, "two": {"reads": self.on("cd", "post"), "agrees_with": "one"}})
+		result = photo_camera_stability.evaluate(seed, objects)
+		self.assertGreater(result["two"]["worst"], result["one"]["worst"])
+		moves = {("a", "post"): (0, 2), ("b", "post"): (0, -2)}
+		apart = math.dist(self.moved(seed, objects, "one", moves), self.moved(seed, objects, "two", {("c", "post"): (0, -2), ("d", "post"): (0, 2)}))
+		self.assertLessEqual(apart, result["two"]["worst"] + 0.001)
+
+	def test_a_borrowed_height_carries_its_error(self) -> None:
+		seed, objects = self.seed({"post": {"reads": self.on("ab", "post")}, "low": {"reads": {"b": "low"}, "level_with": "post"}})
+		result = photo_camera_stability.evaluate(seed, objects)
+		self.assertAlmostEqual(result["post"]["highest"], result["low"]["highest"], delta=1)
+		there = self.moved(seed, objects, "low", {("a", "post"): (0, 2), ("b", "post"): (0, -2), ("b", "low"): (0, 2)})
+		self.assertLessEqual(math.dist(there, self.moved(seed, objects, "low", {})), result["low"]["worst"] + 0.001)
+		alone = photo_camera_stability._Seed(seed, objects, False, "change")
+		_, moves = alone.place("low", alone.best("low"), alone.start("low"))
+		self.assertEqual({"post", "low"}, {owner for owner, *_ in moves})
+
+	def test_a_given_focal_length_is_changed_as_well(self) -> None:
+		seed, objects = self.seed({"post": {"reads": self.on("ab", "post")}})
+		for key in "ab":
+			seed["photos"][key]["focal"] = FOCAL
+		tried = photo_camera_stability.lenses(seed["photos"]["a"], {}, SHAPE, objects)
+		self.assertEqual([FOCAL * 3, 0.0], tried[0][:2])
+		self.assertEqual([1.0, 0.95, 1.05] * 2, [round(camera[0] / FOCAL / 3, 6) for camera in tried])
+		self.assertTrue(all(camera[1] for camera in tried[3:]))
+		self.assertGreater(photo_camera_stability.evaluate(seed, objects)["post"]["worst"], 0.002)
+
+	def test_photographs_of_one_camera_share_its_lens(self) -> None:
+		seed, objects = self.seed({"post": {"reads": self.on("abc", "post")}})
+		def measured() -> float:
+			"""How far off the part is with the best lenses."""
+			part = photo_camera_stability.measure(seed, objects, ["post"])["post"]
+			return math.dist((part["x"], part["y"]), (0.3, 0.2))
+		own = measured()
+		for key in "abc":
+			seed["photos"][key]["camera"] = "one"
+		for state in photo_camera_stability.shared_lenses({key: seed["photos"][key] for key in "abc"}, {}, SHAPE, objects):
+			self.assertEqual(1, len({(round(camera[0], 9), round(camera[1], 9)) for camera in state.values()}))
+		self.assertLess(measured(), own)
+
+	def test_lenses_changed_together_move_a_part_no_farther_than_each_by_itself(self) -> None:
+		seed, objects = self.seed({"post": {"reads": self.on("abcd", "post")}})
+		own, same = (photo_camera_stability._Seed(seed, objects, together, "change").reach("post") for together in (False, True))
+		for kind in ("worst", "mixed"):
+			wide, narrow = getattr(own, kind), getattr(same, kind)
+			self.assertTrue(all(narrow[direction] <= wide[direction] for direction in wide))
+			self.assertTrue(any(narrow[direction] < wide[direction] - 1e-5 for direction in wide))
+
+	def test_the_controls_can_bound_the_lens(self) -> None:
+		seed, objects = self.seed({"post": {"reads": self.on("ab", "post")}})
+		photo = seed["photos"]["b"]
+		controls = photo_camera_stability._controls(photo, {}, SHAPE, objects)
+		residual = lambda camera: math.sqrt(photo_camera_stability._squares(photo_camera_stability._misses(camera, SIZE, controls)))  # noqa: E731
+		tried = photo_camera_stability.lenses(photo, {}, SHAPE, objects, "controls")
+		self.assertGreater(len(tried), 1)
+		for camera in tried:
+			self.assertLessEqual(residual(camera), 1.1 * residual(tried[0]) + 1e-6)
+			self.assertLessEqual(abs(camera[0] / tried[0][0] - 1), 0.2)
+		with self.assertRaisesRegex(ValueError, "unknown lens range"):
+			photo_camera_stability.lenses(photo, {}, SHAPE, objects, "any")
+
+	def test_a_fit_that_has_not_converged_is_refused(self) -> None:
+		seed, objects = self.seed({"post": {"reads": self.on("ab", "post")}})
+		full = photo_cameras.least_squares
+
+		def early(residuals, start, steps):
+			"""Stops a third of the way, as a fit does whose steps are too short for a value that the others hide."""
+			end = full(residuals, start, steps)
+			return [a + (b - a) / 3 for a, b in zip(start, end)]
+		with mock.patch.object(photo_cameras, "least_squares", early), self.assertRaisesRegex(ValueError, "does not converge"):
+			photo_camera_stability.lenses(seed["photos"]["a"], {}, SHAPE, objects)
+
+	def test_many_photographs_add_their_moves(self) -> None:
+		seed, objects = self.seed({"post": {"reads": self.on("abc", "post")}})
+		exact = photo_camera_stability.evaluate(seed, objects)["post"]
+		with mock.patch.object(photo_camera_stability, "COMBINATIONS", 1):
+			added = photo_camera_stability.evaluate(seed, objects)["post"]
+			self.assertIsNone(photo_camera_stability._Seed(seed, objects, False, "change").reach("post").points)
+		for kind in ("worst", "mixed"):
+			self.assertAlmostEqual(exact[kind], added[kind], delta=0.0015)
+		for kind in ("lowest", "highest"):
+			self.assertAlmostEqual(exact[kind], added[kind], delta=2)
+
+	def test_a_part_that_photo_cameras_refuses_can_still_be_measured(self) -> None:
+		seed, objects = self.seed({"dome": {"reads": self.on("abc", "low"), "panel": True}})
+		with self.assertRaisesRegex(ValueError, "does not lie on the back panel"):
 			photo_camera_stability.evaluate(seed, objects)
+		dome = photo_camera_stability.measure(seed, objects, ["dome"])["dome"]
+		self.assertLess(math.dist((dome["x"], dome["y"]), (0.38, 0.25)), 0.005)
+		self.assertGreater(dome["depth"][0], photo_cameras.PANEL_DEPTH)
 
 
 if __name__ == "__main__":
