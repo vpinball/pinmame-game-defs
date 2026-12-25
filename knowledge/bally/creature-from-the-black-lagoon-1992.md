@@ -1,10 +1,10 @@
 # Creature from the Black Lagoon (Bally, 1992)
 
 Coverage: **partial**. Every public address is enumerated, named, wired and polarized, the mechanisms and the
-driver variants are described, and the factory drawings validate most placements. Two requirements stay open:
-the 32 chase bulbs cannot be assigned to their strings (`spatial_placement`), and the manual's chase-board
-diagram and its parts list disagree on which ramp boards each chase group drives (`unresolved_conflicts`,
-`conflict.chase-light-board-group-assignment`).
+driver variants are described, and the factory drawings and pictures of the boards validate most placements. One
+requirement stays open, `spatial_placement`: nothing measures the 32 chase bulbs on the swirl ramp and in the bowl,
+the string of thirteen G.I. sockets is inferred, and the parts on the ramps, the signs, the back panel and the
+hologram assembly rest on one drawing alone.
 
 ## Identity and evidence precedence
 
@@ -81,6 +81,11 @@ A drained ball rolls onto outhole switch 55; the outhole kicker (12, A-8039-3) k
 trough on switches 58, 57 and 56. The ball release (4, B-9362-L-2) feeds the ball on 56 into the shooter lane,
 where the player plunges it from switch 66 with a manual plunger up past the P-A-I-D lanes 25-28.
 
+Photographs of three undersides show the outhole roller 55 at (0.544, 0.952), the crank wires of 58, 57 and 56 at
+(0.754, 0.905), (0.805, 0.885) and (0.879, 0.875), and the release lever at (0.879, 0.856). The switch drawing's balloons
+agree within 0.015. The VPW table's ball seats sw56-sw58 each lie one ball position too far down the trough, and its
+outhole seat 0.075 too far left; do not copy them.
+
 ## Holes, subway and poppers
 
 The left hole (switch 16) awards K-I-S-S and the centre hole (switch 17) the Snack Bar: in a game the ROM
@@ -97,6 +102,9 @@ entrance (36) up the Creature ramp to switch 64 and on to the bowl while 38 is 1
 switch 62 to the right inlane otherwise. The right ramp has its entrance switch 35 and its exit switch 61. The
 VPW table binds its sw62 and sw64 triggers the other way round from both factory drawings (2-41 and the 2-44
 ramp drawing), so 62 and 64 are measured on the switch drawing.
+
+The assembly works through a round opening in the board at (0.190, 0.102), measured on three bare boards; both coils
+and switch 38 are placed there.
 
 ## Sequential G.I.: the chase lights
 
@@ -122,26 +130,26 @@ The swirl ramp and the bowl carry 32 #86 chase bulbs: 24 on three flexible eight
 - The VPW script lights its chase phase while the address is 1 and its G.I. is on, so it shows one phase lit and
   three dark, the inverse of the board. It also gates the whole ramp with G.I. 0 and the bowl with G.I. 3.
 
-What is settled about the groups: the bowl's cable H-15870 carries the J3 colours, so the bowl is on G.I. 3 and
-lamps 95-98. What is not (`conflict.chase-light-board-group-assignment`):
+Which boards each group drives follows from owners' repairs (`chase-light-owners.md`):
 
-- The block diagram (3-14) draws J4 to A-16087 alone and J3 to A-16088 chained on to A-16089, while the parts
-  list chains A-16088 into A-16087 and gives A-16089 its own cable. The ramp's two cables are H-15871 (J4 colours)
-  and H-16213, "front chase lite cable" (J3 colours); nothing says which board each plugs into, and the manual's
-  cable list adds an H-16214 "Center Chase Light Cable" that neither assembly lists.
-- No source gives the order of the four strings along any board's eight sockets.
-- The Power Driver Board connector list (3-23) sends solenoid 20 to the chase board's J2-2 and 24 to J2-1, the
-  opposite of the chase board's own page, which would swap strings 2 and 3.
+- **J4 (G.I. 0, lamps 91-94) feeds the chained pair A-16087 and A-16088, the front section of the ramp.** On one machine
+  LAMP 1A was dead: the connected pair lost L1 and L5 of each board while the single board was complete. After the two like
+  connectors were swapped, the single board lost them.
+- **J3 (G.I. 3, lamps 95-98) feeds the single A-16089, the rear section, and the bowl's A-15672.** On a second machine a dead
+  J4 darkened the front lamps, and a dead J3 the rear ones and the bowl. The bowl's cable H-15870 carries the J3 colours.
+- **String n lights sockets Ln and Ln+4 of each board it reaches**: the boards print L1-L8 and their traces join those pairs.
+  Each lamp address therefore has four bulbs and each group sixteen.
+- The two sections end in like plugs under the playfield. Swapped plugs are a common fault and make the sections run out of
+  step.
 
-Leads, not authority: a Pinside owner describes the ramp's two sections as "the ones towards the right and back
-of the ramp" and "the ones on the left and front", flashing out of step when two plugs under the playfield are
-swapped, and another reports one string dark on "5 in the ramp and 2 in the bowl". Both fit the reading that the
-16-bulb A-16087/A-16088 pair (front) and the bowl are on G.I. 3 and A-16089 on G.I. 0, but neither settles it.
-**Resolution:** on a working machine, pull J3 and then J4 at the Chase Light II board and note which ramp and bowl
-bulbs go dark. Then film the ramp and bowl while the T.15 test cycles and note which bulbs go dark together and in
-which order; stopping the test is no use, because it switches the chase power off. With the ramp off, a continuity
-check from each board's header pins to its sockets gives the same answer. Until then lamps 91-98 and G.I. 0 and 3
-carry no placement.
+Two pages disagree with this and are kept as printed: the block diagram (3-14) draws A-16088 chained on to A-16089, and
+the parts list calls H-16213, with the J3 colours, "front chase lite cable". The Power Driver Board connector list
+(3-23) sends solenoid 20 to the chase board's J2-2 and 24 to J2-1; the board's own page has them the other way round,
+and an owner who found Blue-Gray, the wire of 24, on drive 2 confirms that page.
+
+The boards are bent along the ramp and in the bowl, and nothing measures the sockets there, so lamps 91-98 and G.I. 0
+and 3 carry no placement. **Resolution:** photographs of a fitted ramp and bowl from clearly different directions, for
+`tools/photo_cameras.py`.
 
 ## The hologram
 
@@ -162,23 +170,26 @@ Ice Cream 44. The whirlpool bowl (A-15993) has its micro switch 65 and the bowl 
 - Lamps 28, 37 and 44 have two bulbs each (both outlanes; two inserts in each lane), as the drawing and the table
   agree.
 - The four sockets of the A-14305 board in the centre of the swirl (55-58), the two C-12709 boards at the upper
-  left (63-65) and right of centre (66-68), and lamp 51 are placeholders in the VPW table; their placements are
-  measured on the lamp drawing.
+  left (63-65) and right of centre (66-68) are placeholders in the VPW table; their placements are measured on the
+  lamp drawing, which lays the upright signs flat. Lamp 51 is a placeholder too, but its hole is measured on the bare boards.
 - Most flashers have one #89 dome on the playfield and two #906 bulbs on the backbox insert (17 has one). 9 is the
   two back flashers in the top corners and 25 the two Start Movie flashers on the lane walls.
 - The printed G.I. strings 02, 03 and 05, "Insert/Playfield Middle", "Upper" and "Lower", are public 1, 2 and 4
-  (#44 on the playfield, #555 on the insert). The VPW table drives a light collection for each, but those lights
-  are invisible light-map sources, not modelled sockets, so their placements are only candidates.
+  (#44 on the playfield, #555 on the insert). The board has nineteen sockets for them: six middle, seven upper and six
+  lower, each measured at its hole. The wires show the string of six (1: 3, 5, 8, 9; 4: 1, 2). The others have only the
+  yellow chain wire that all three strings share, so their string is inferred and they stay observed. The VPW table's lights
+  for the strings are invisible light-map sources that do not stand at the sockets.
+- **The jet bumpers have no factory-wired lamp.** The manual's assembly (2-17) lists none and a restorer states that they never
+  had lights; the lit bumpers seen on many machines are owners' additions.
 
 ## Spatial summary
 
-The three location drawings (2-40, 2-41, 2-43) were transcribed by readers working only from the drawing crops,
-and `tools/drawing_callouts.py` validates 86 of the 88 table placements it checks (lamps 25 and 26 have no printed
-balloon). The table placements it does not check are the 16/17 holes (validated by the table, the ROM and the
-rules), the flipper windings (projected onto the pivots) and the trough: the drawing labels the trough switches
-55-58 with pointerless balloons one ball position away from the switches they name, so those four and the trough
-and outhole coils projected onto their ball seats stay observed. 22 placements are measured on the drawings and
-stay observed. The spatial report is `reports/spatial/bally/creature-from-the-black-lagoon-1992.md`.
+The three location drawings (2-40, 2-41, 2-43) were transcribed by readers working only from the drawing crops, and
+`tools/drawing_callouts.py` finds all 96 placements it checks in agreement. `tools/creature_register.py` measures 28
+positions on scans of three bare boards and photographs of three undersides: the G.I. sockets, lamps 25, 26 and 51, the
+trough and the lift ramp's opening. The 16/17 holes are validated by the table, the ROM and the rules, and the flipper
+windings are projected onto the pivots. 18 placements are measured on one drawing alone and stay observed, as do the
+thirteen G.I. sockets above. The spatial report is `reports/spatial/bally/creature-from-the-black-lagoon-1992.md`.
 
 ## Author construction checklist
 
@@ -186,7 +197,9 @@ stay observed. The spatial report is `reports/spatial/bally/creature-from-the-bl
 - Treat 20 and 24 as chase-board select lines and G.I. 0 and 3 as the chase groups' power; light a chase string
   while its G.I. is on and its lamp address (91-98) is 0.
 - Put the backbox insert flashers on 33-36 and solenoid 11, and the hologram on 21, 27 and 28.
-- Do not invent chase-bulb positions per string until the conflict is resolved.
+- Gate the ramp's front section (A-16087/A-16088) with G.I. 0 and its rear section and the bowl with G.I. 3; light Ln and
+  Ln+4 of each board together. The bulbs' positions on the ramp are not measured.
+- Leave the jet bumpers unlit for a factory machine.
 
 ## Sources
 
@@ -195,6 +208,7 @@ stay observed. The spatial report is `reports/spatial/bally/creature-from-the-bl
 - `vpx-table.cftbl-vpw-1-0` and `vpx-script.cftbl-vpw-1-0` (script SHA-256 `110d85325e33cbaf465f5a60f3aeeb2069329c55719435e7b76380748ba70ea6`).
 - `pinmame.core.97aa922bf8e4`: `src/wpc/sims/wpc/full/cftbl.c` and `src/wpc/wpc.c`.
 - The runtime runs under `evidence/runtime/wpc-fliptronic/creature-cftbl_l4-*.json` and `creature-cftbl_p3-*.json`.
-- Leads only: UFO Pinball, "Technical Analysis of the CFTBL Chase Board", http://www.ufopinball.com/CFTBL-Chase/tech.htm;
-  Pinside threads https://pinside.com/pinball/forum/topic/creature-from-the-black-lagoon-ramp-chase-lights-issue and
-  https://pinside.com/pinball/forum/topic/cftbl-ramp-chase-lights.
+- `photo.creature.boards-and-undersides`, `measurement.creature.photo-register` and `report.creature.owners`: the pictures of
+  the boards, their pixel reads and the owners' posts, retained under
+  `review-artifacts/creature-from-the-black-lagoon-1992/playfield-photographs-2026-12-25`.
+- Lead only: UFO Pinball, "Technical Analysis of the CFTBL Chase Board", http://www.ufopinball.com/CFTBL-Chase/tech.htm.

@@ -11,25 +11,14 @@
     "y": "y/2162; 0=rear/backglass, 1=apron/player"
   },
   "drawing_callout_check": {
-    "checked": 88,
+    "checked": 96,
     "limit": 0.07,
-    "not_validated": {
-      "lamp.matrix-25.emitter": {
-        "label": "25",
-        "page": "2-40",
-        "reason": "no callout of this label on the drawing"
-      },
-      "lamp.matrix-26.emitter": {
-        "label": "26",
-        "page": "2-40",
-        "reason": "no callout of this label on the drawing"
-      }
-    },
+    "not_validated": {},
     "pages": {
       "2-40": {
-        "callout_fit_pairs": 44,
-        "callout_loo_max": 0.0321,
-        "callout_pairs": 44,
+        "callout_fit_pairs": 45,
+        "callout_loo_max": 0.032,
+        "callout_pairs": 45,
         "control_loo_max": 0.0263,
         "control_rms": 0.0106,
         "controls": 7,
@@ -45,9 +34,9 @@
         "locator": "Creature_From_The_Black_Lagoon_OPS.pdf PDF 100, printed 2-40: Lamp Locations drawing (committed excerpt crop lamp-drawing.webp)"
       },
       "2-41": {
-        "callout_fit_pairs": 23,
-        "callout_loo_max": 0.051,
-        "callout_pairs": 23,
+        "callout_fit_pairs": 28,
+        "callout_loo_max": 0.0538,
+        "callout_pairs": 28,
         "control_loo_max": 0.0202,
         "control_rms": 0.0076,
         "controls": 8,
@@ -63,9 +52,9 @@
         "locator": "Creature_From_The_Black_Lagoon_OPS.pdf PDF 101, printed 2-41: Switch Locations drawing (committed excerpt crop switch-drawing.webp)"
       },
       "2-43": {
-        "callout_fit_pairs": 19,
-        "callout_loo_max": 0.0379,
-        "callout_pairs": 19,
+        "callout_fit_pairs": 23,
+        "callout_loo_max": 0.0378,
+        "callout_pairs": 23,
         "control_loo_max": 0.0256,
         "control_rms": 0.0094,
         "controls": 8,
@@ -92,8 +81,8 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/bally/creature-from-the-black-lagoon-1992-callouts.json",
-    "seed_sha256": "b13c796bf2aa815e1b630bcc5b493066229b7c7de9898681689d1becf91dde25",
-    "validated": 86
+    "seed_sha256": "6ecce46dc2fc92e33c33c6a044b3b8c5fa6d872091c0025fb6825efc25278146",
+    "validated": 96
   },
   "extraction": {
     "fail_closed": true,
@@ -106,22 +95,332 @@
   "format": "pinmame-spatial-blockers",
   "machine_id": "bally.creature-from-the-black-lagoon.1992",
   "not_applicable_device_count": 85,
+  "photo_register": {
+    "extrapolated": {
+      "device.trough-ball-release.effect": "underside-b: 0 beyond its controls, largest leave-one-out error 0.0164; underside-c: 0.0483 beyond its controls, 2 controls held out over 0.159, worst error 0.0131; the two boards agree within 0.0055",
+      "gi.string-1.emitter.10": "board-c: 0 beyond its controls, largest leave-one-out error 0.0036; board-a: 0.0172 beyond its controls, 2 controls held out over 0.2561, worst error 0.0036; the two boards agree within 0.0014",
+      "gi.string-1.emitter.9": "board-c: 0 beyond its controls, largest leave-one-out error 0.0036; board-b: 0.0061 beyond its controls, 2 controls held out over 0.0439, worst error 0.0037; the two boards agree within 0.0006",
+      "gi.string-4.emitter.3": "board-c: 0 beyond its controls, largest leave-one-out error 0.0036; board-a: 0.0406 beyond its controls, 2 controls held out over 0.0968, worst error 0.0029; the two boards agree within 0.0013"
+    },
+    "landmarks": {
+      "landmark.coin-hole": "(0.804, 0.958): board-c: 0.1498 beyond its controls, 7 controls held out over 0.3106, worst error 0.003; board-a: 0.2057 beyond its controls, 7 controls held out over 0.4967, worst error 0.0145; the two boards agree within 0.002",
+      "landmark.cut-out-corner": "(0.909, 0.909): board-c: 0.1325 beyond its controls, 6 controls held out over 0.4005, worst error 0.0035; board-b: 0.1325 beyond its controls, 6 controls held out over 0.4005, worst error 0.0056; the two boards agree within 0.0088",
+      "landmark.h10": "(0.202, 0.717): enclosed",
+      "landmark.h11": "(0.708, 0.717): enclosed",
+      "landmark.h7": "(0.433, 0.295): enclosed",
+      "landmark.left-edge-hole": "(0.057, 0.761): enclosed",
+      "landmark.oblong-hole": "(0.724, 0.977): board-c: 0.1473 beyond its controls, 7 controls held out over 0.3106, worst error 0.003; board-a: 0.1589 beyond its controls, 5 controls held out over 0.3241, worst error 0.0046; the two boards agree within 0.0015",
+      "landmark.rear-left-hole": "(0.076, 0.057): enclosed",
+      "landmark.red-window": "(0.175, 0.947): board-a: 0.1208 beyond its controls, 5 controls held out over 0.2782, worst error 0.0055; board-b: 0.1208 beyond its controls, 6 controls held out over 0.4128, worst error 0.0082; the two boards agree within 0.0049",
+      "landmark.slot-13": "(0.779, 0.761): enclosed",
+      "landmark.slot-14": "(0.853, 0.761): enclosed",
+      "landmark.slot-15": "(0.236, 0.758): enclosed",
+      "landmark.t-nut-1": "(0.247, 0.778): enclosed",
+      "landmark.t-nut-2": "(0.663, 0.778): enclosed",
+      "landmark.t-nut-3": "(0.185, 0.82): enclosed",
+      "landmark.t-nut-4": "(0.725, 0.82): enclosed",
+      "landmark.t-nut-5": "(0.124, 0.802): enclosed",
+      "landmark.t-nut-6": "(0.786, 0.801): enclosed",
+      "landmark.t-nut-7": "(0.664, 0.839): enclosed"
+    },
+    "limit": 0.02,
+    "pages": {
+      "board-a": {
+        "controls": 15,
+        "image_sha256": "3bff129ae75e033c4a2c4bb2fb00ecda7f7961e703971a6744212baab95218e5",
+        "leave_one_out_max": 0.0042,
+        "residual_max": 0.0034
+      },
+      "board-b": {
+        "controls": 14,
+        "image_sha256": "c17e04bd9237bccb8daa9be541b40eb6edec07960e0ac3f25c37bfc4e77725b1",
+        "leave_one_out_max": 0.0046,
+        "residual_max": 0.0035
+      },
+      "board-c": {
+        "controls": 16,
+        "image_sha256": "f1543263ec6bbd6e74408e975a617291a9af2d41201b48101c26b663e1555c69",
+        "leave_one_out_max": 0.0036,
+        "residual_max": 0.0029
+      },
+      "underside-a": {
+        "controls": 16,
+        "image_sha256": "6b24b505d0cda27562f86695e8b4afb718823890f3e0c237e1f9f048c4a18f34",
+        "leave_one_out_max": 0.0205,
+        "residual_max": 0.0042
+      },
+      "underside-b": {
+        "controls": 12,
+        "image_sha256": "7d0ce47b99dad89abca8f9b8cbb11a22930ac4ffcb14f33665aa25673fc8eb82",
+        "leave_one_out_max": 0.0164,
+        "residual_max": 0.0033
+      },
+      "underside-c": {
+        "controls": 9,
+        "image_sha256": "9479b8b235d6e1bd318db74294ca2c9e3c926b2f7895b1bab46394cd52f03d08",
+        "leave_one_out_max": 0.0228,
+        "residual_max": 0.0042
+      }
+    },
+    "positions": {
+      "device.trough-ball-release.effect": {
+        "checks": {
+          "underside-c": 0.0055
+        },
+        "page": "underside-b",
+        "x": 0.879,
+        "y": 0.856
+      },
+      "device.up-down-ramp-up.effect": {
+        "checks": {
+          "board-a": 0.003,
+          "board-b": 0.0056
+        },
+        "page": "board-c",
+        "x": 0.19,
+        "y": 0.102
+      },
+      "gi.string-1.emitter.10": {
+        "checks": {
+          "board-a": 0.0014,
+          "board-b": 0.001
+        },
+        "page": "board-c",
+        "x": 0.864,
+        "y": 0.511
+      },
+      "gi.string-1.emitter.2": {
+        "checks": {
+          "board-a": 0.0007,
+          "board-b": 0.0012
+        },
+        "page": "board-c",
+        "x": 0.79,
+        "y": 0.437
+      },
+      "gi.string-1.emitter.3": {
+        "checks": {
+          "board-a": 0.0014,
+          "board-b": 0.0018
+        },
+        "page": "board-c",
+        "x": 0.606,
+        "y": 0.426
+      },
+      "gi.string-1.emitter.5": {
+        "checks": {
+          "board-a": 0.0022,
+          "board-b": 0.0007
+        },
+        "page": "board-c",
+        "x": 0.112,
+        "y": 0.321
+      },
+      "gi.string-1.emitter.8": {
+        "checks": {
+          "board-a": 0.0022,
+          "board-b": 0.0007
+        },
+        "page": "board-c",
+        "x": 0.122,
+        "y": 0.44
+      },
+      "gi.string-1.emitter.9": {
+        "checks": {
+          "board-a": 0.0016,
+          "board-b": 0.0006
+        },
+        "page": "board-c",
+        "x": 0.057,
+        "y": 0.554
+      },
+      "gi.string-2.emitter.1": {
+        "checks": {
+          "board-a": 0.001
+        },
+        "page": "board-c",
+        "x": 0.573,
+        "y": 0.095
+      },
+      "gi.string-2.emitter.2": {
+        "checks": {
+          "board-a": 0.0011
+        },
+        "page": "board-c",
+        "x": 0.669,
+        "y": 0.091
+      },
+      "gi.string-2.emitter.3": {
+        "checks": {
+          "board-a": 0.0006
+        },
+        "page": "board-c",
+        "x": 0.764,
+        "y": 0.087
+      },
+      "gi.string-2.emitter.5": {
+        "checks": {
+          "board-a": 0.001,
+          "board-b": 0.003
+        },
+        "page": "board-c",
+        "x": 0.88,
+        "y": 0.26
+      },
+      "gi.string-2.emitter.6": {
+        "checks": {
+          "board-a": 0.0006
+        },
+        "page": "board-c",
+        "x": 0.371,
+        "y": 0.166
+      },
+      "gi.string-2.emitter.7": {
+        "checks": {
+          "board-a": 0.0035,
+          "board-b": 0.0008
+        },
+        "page": "board-c",
+        "x": 0.27,
+        "y": 0.274
+      },
+      "gi.string-2.emitter.8": {
+        "checks": {
+          "board-a": 0.0018,
+          "board-b": 0.0024
+        },
+        "page": "board-c",
+        "x": 0.113,
+        "y": 0.195
+      },
+      "gi.string-4.emitter.1": {
+        "checks": {
+          "board-a": 0.0019,
+          "board-b": 0.0021
+        },
+        "page": "board-c",
+        "x": 0.701,
+        "y": 0.765
+      },
+      "gi.string-4.emitter.2": {
+        "checks": {
+          "board-a": 0.0028,
+          "board-b": 0.0019
+        },
+        "page": "board-c",
+        "x": 0.735,
+        "y": 0.733
+      },
+      "gi.string-4.emitter.3": {
+        "checks": {
+          "board-a": 0.0013,
+          "board-b": 0.0014
+        },
+        "page": "board-c",
+        "x": 0.859,
+        "y": 0.627
+      },
+      "gi.string-4.emitter.4": {
+        "checks": {
+          "board-a": 0.0013,
+          "board-b": 0.0013
+        },
+        "page": "board-c",
+        "x": 0.21,
+        "y": 0.765
+      },
+      "gi.string-4.emitter.5": {
+        "checks": {
+          "board-a": 0.0026,
+          "board-b": 0.0016
+        },
+        "page": "board-c",
+        "x": 0.175,
+        "y": 0.733
+      },
+      "gi.string-4.emitter.6": {
+        "checks": {
+          "board-a": 0.0017,
+          "board-b": 0.0021
+        },
+        "page": "board-c",
+        "x": 0.057,
+        "y": 0.62
+      },
+      "lamp.matrix-25.emitter": {
+        "checks": {
+          "board-a": 0.001,
+          "board-b": 0.0011
+        },
+        "page": "board-c",
+        "x": 0.15,
+        "y": 0.648
+      },
+      "lamp.matrix-26.emitter": {
+        "checks": {
+          "board-a": 0.001,
+          "board-b": 0.0014
+        },
+        "page": "board-c",
+        "x": 0.131,
+        "y": 0.672
+      },
+      "lamp.matrix-51.emitter": {
+        "checks": {
+          "board-a": 0.0008,
+          "board-b": 0.0019
+        },
+        "page": "board-c",
+        "x": 0.569,
+        "y": 0.398
+      },
+      "switch.matrix-55.sensor": {
+        "checks": {
+          "underside-a": 0.0032,
+          "underside-c": 0.0055
+        },
+        "page": "underside-b",
+        "x": 0.544,
+        "y": 0.952
+      },
+      "switch.matrix-56.sensor": {
+        "checks": {
+          "underside-a": 0.0013,
+          "underside-c": 0.0055
+        },
+        "page": "underside-b",
+        "x": 0.879,
+        "y": 0.875
+      },
+      "switch.matrix-57.sensor": {
+        "checks": {
+          "underside-a": 0.0008,
+          "underside-c": 0.006
+        },
+        "page": "underside-b",
+        "x": 0.805,
+        "y": 0.885
+      },
+      "switch.matrix-58.sensor": {
+        "checks": {
+          "underside-a": 0.0013,
+          "underside-c": 0.0012
+        },
+        "page": "underside-b",
+        "x": 0.754,
+        "y": 0.905
+      }
+    },
+    "worst_disagreement_of_two_boards": 0.006
+  },
   "placement_status": {
-    "candidate": [
-      "gi.string-1",
-      "gi.string-2",
-      "gi.string-4"
-    ],
+    "candidate": [],
     "observed": [
       "device.hologram-push-motor",
-      "device.outhole",
-      "device.trough-ball-release",
-      "device.up-down-ramp-down",
-      "device.up-down-ramp-up",
+      "gi.string-1",
+      "gi.string-2",
+      "gi.string-4",
       "lamp.matrix-18",
-      "lamp.matrix-25",
-      "lamp.matrix-26",
-      "lamp.matrix-51",
       "lamp.matrix-55",
       "lamp.matrix-56",
       "lamp.matrix-57",
@@ -135,11 +434,6 @@
       "switch.matrix-18",
       "switch.matrix-35",
       "switch.matrix-36",
-      "switch.matrix-38",
-      "switch.matrix-55",
-      "switch.matrix-56",
-      "switch.matrix-57",
-      "switch.matrix-58",
       "switch.matrix-61",
       "switch.matrix-62",
       "switch.matrix-64"
@@ -160,12 +454,16 @@
       "device.lower-right-flipper-hold",
       "device.lower-right-flipper-power",
       "device.lower-right-popper",
+      "device.outhole",
       "device.right-jet",
       "device.right-popper-slide-flasher",
       "device.right-ramp-flasher",
       "device.right-slingshot",
       "device.start-movie-flashers",
       "device.top-right-popper",
+      "device.trough-ball-release",
+      "device.up-down-ramp-down",
+      "device.up-down-ramp-up",
       "lamp.matrix-11",
       "lamp.matrix-12",
       "lamp.matrix-13",
@@ -177,6 +475,8 @@
       "lamp.matrix-22",
       "lamp.matrix-23",
       "lamp.matrix-24",
+      "lamp.matrix-25",
+      "lamp.matrix-26",
       "lamp.matrix-27",
       "lamp.matrix-28",
       "lamp.matrix-31",
@@ -195,6 +495,7 @@
       "lamp.matrix-46",
       "lamp.matrix-47",
       "lamp.matrix-48",
+      "lamp.matrix-51",
       "lamp.matrix-52",
       "lamp.matrix-53",
       "lamp.matrix-54",
@@ -217,6 +518,7 @@
       "switch.matrix-33",
       "switch.matrix-34",
       "switch.matrix-37",
+      "switch.matrix-38",
       "switch.matrix-41",
       "switch.matrix-42",
       "switch.matrix-43",
@@ -229,30 +531,35 @@
       "switch.matrix-52",
       "switch.matrix-53",
       "switch.matrix-54",
+      "switch.matrix-55",
+      "switch.matrix-56",
+      "switch.matrix-57",
+      "switch.matrix-58",
       "switch.matrix-63",
       "switch.matrix-65",
       "switch.matrix-66"
     ]
   },
   "projection_classes": {
-    "gi": "The table's G.I. light collections for strings 1, 2 and 4, as candidates only: the lights are invisible light-map sources, not modelled sockets, and no drawing or bulb count locates G.I. bulbs.",
-    "lamp": "The Light each lamp's TimerInterval binds, observed and validated where the lamp drawing's callout agrees; 28, 37 and 44 place both bulbs. The sockets of the A-14305 and C-12709 boards (55-58, 63-68) and lamp 51, which the table models only as placeholders, are measured on the lamp drawing and stay observed; the Admit One lamp 18 on the back panel takes the drawing's x at the playfield's rear edge. The backbox letters 71-78 and the Start button lamp 88 are controlled not-applicable records.",
-    "solenoid": "The script-driven flasher Light, the popper kicker, the slingshot wall or the jet bumper for each solenoid, observed and validated where the solenoid drawing's own symbol agrees. The trough and outhole coils project onto the ball seats they kick and stay observed with them, and the flipper windings project onto the flipper pivots, without a check; the hologram push motor and the lift ramp coils are measured on the drawing.",
-    "switch": "The VPX collision object the retained script binds to each matrix switch (trigger, kicker, target, bumper or slingshot wall), observed and validated where the switch drawing's own callout agrees within the limit. Switches 16 and 17, whose callouts the drawing transposes, keep the table object without a check. The trough switches 55-58, which the drawing labels with pointerless balloons one ball position away, keep the table's ball seats without a check and stay observed. The ramp switches 18, 35, 36, 61, 62 and 64, whose table triggers sit 0.08 or more from the drawn switches or are swapped (62/64), and the lift ramp switch 38, which has no table object, are measured on the switch drawing and stay observed."
+    "gi": "The nineteen sockets of strings 1, 2 and 4 at the holes that hold them, measured on bare boards; photographs of the undersides show the sockets. Six are validated because their wires show the string; the string of the other thirteen is inferred and they stay observed.",
+    "lamp": "The Light each lamp's TimerInterval binds, observed and validated where the lamp drawing's callout agrees; 28, 37 and 44 place both bulbs. Lamps 25 and 26, which the drawing does not label, and 51 are measured on three bare boards. The sockets of the A-14305 and C-12709 boards (55-58, 63-68), which the table models only as placeholders, are measured on the lamp drawing and stay observed: the boards belong to signs that stand above the playfield, and the drawing lays them flat. The Admit One lamp 18 on the back panel takes the drawing's x at the playfield's rear edge. The backbox letters 71-78 and the Start button lamp 88 are controlled not-applicable records.",
+    "solenoid": "The script-driven flasher Light, the popper kicker, the slingshot wall or the jet bumper for each solenoid, observed and validated where the solenoid drawing's own symbol agrees. The ball release takes its lever, measured on two undersides; the outhole kicker projects onto the roller of switch 55, and the lift ramp coils onto the assembly's opening in the board. The flipper windings project onto the flipper pivots, without a check. The hologram push motor is measured on the drawing and stays observed.",
+    "switch": "The VPX collision object the retained script binds to each matrix switch (trigger, kicker, target, bumper or slingshot wall), observed and validated where the switch drawing's own callout agrees within the limit. Switches 16 and 17, whose callouts the drawing transposes, keep the table object without a check. The trough switches 55-58 are measured on the undersides of three boards, and the drawing's balloons agree. The lift ramp switch 38 is projected onto the assembly's opening in the board, measured on three bare boards. The switches 18, 35, 36, 61, 62 and 64 on the ramps and the centre lane's wall, whose table triggers sit 0.08 or more from the drawn switches or are swapped (62/64), are measured on the switch drawing and stay observed."
   },
-  "promotion_decision": "partial: the factory drawings validate most table placements, but the chase-light strings and G.I. 0 and 3 cannot be placed until their wiring is settled, the G.I. strings are only candidates, and the trough and the drawing measurements stay observed.",
+  "promotion_decision": "partial: the factory drawings and pictures of the boards validate most placements on the playfield itself, but the 32 chase bulbs have no position, the string of thirteen G.I. sockets is inferred, and the parts on the ramps, the signs, the back panel and the hologram assembly rest on one drawing alone.",
   "source_hashes": {
-    "callout_seed_sha256": "b13c796bf2aa815e1b630bcc5b493066229b7c7de9898681689d1becf91dde25",
+    "callout_seed_sha256": "6ecce46dc2fc92e33c33c6a044b3b8c5fa6d872091c0025fb6825efc25278146",
     "embedded_script_sha256": "110d85325e33cbaf465f5a60f3aeeb2069329c55719435e7b76380748ba70ea6",
     "manual_sha256": "d84d28a807505339f57676e0222adc6cc6fe7bef7371d31f9a9076ec33021d97",
     "parts_list_sha256": "17fe20d30906d64655ebb7d5d6e5ba492c84b5d395e604c7ce2d7af9ef012e14",
+    "photo_manifest_sha256": "e4927b9cc14eca03435116c1079f0ad3a5f361e6dca82b1c8c6b1f19e204b6fe",
+    "photo_register_seed_sha256": "760c615b90710003ad138754a5eb4061beb488883b5d2d2c95513654b040100d",
     "table_sha256": "960ebdd19b1a0f6d88822add16bbaf8a05d11bd5f1b8b26dc387a6db21705def"
   },
   "unresolved_geometry": [
-    "The 32 #86 chase bulbs on the swirl ramp's three boards and the bowl's board: which bulbs belong to which of the eight strings (lamps 91-98) and which ramp boards G.I. 0 and G.I. 3 power are unresolved (conflict.chase-light-board-group-assignment), so lamps 91-98 and G.I. 0 and 3 have no placement.",
-    "The general-illumination bulbs of strings 1, 2 and 4 rest on the retained table's light-map sources; no modelled socket, drawing or count locates them, so they are only candidates.",
-    "The trough switches 55-58 and the trough and outhole coils rest on the table's ball seats, which the switch drawing does not mark, so they stay observed.",
-    "Drawing measurements stay observed: no retained table object corroborates their positions."
+    "The 32 #86 chase bulbs on the swirl ramp's three boards and the bowl's board: their strings are known, but no source measures the sockets on the bent boards, so lamps 91-98 and G.I. 0 and 3 have no placement. Photographs of a fitted ramp and bowl from clearly different directions, with twelve controls each, would settle them.",
+    "Thirteen G.I. sockets are measured but their string is inferred from yellow chain wires that run into the loom: 2 and 10 of string 1, all seven of string 2 and 3-6 of string 4. A picture of the G.I. with one string dead or unplugged, or a continuity check, would settle them.",
+    "Drawing measurements stay observed: the ramp and lane switches 18, 35, 36, 61, 62 and 64, the sign lamps 55-58 and 63-68, the back-panel lamp 18 and the hologram push motor 21 rest on the location drawings alone. A picture of the same parts on a machine would settle them."
   ],
   "version": 1,
   "without_placements": [

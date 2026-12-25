@@ -194,7 +194,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 188 | 1992 | Al's Garage Band goes on a World Tour | Alvin G | partial | 13% |
 | 189 | 1992 | U.S.A. Football | Alvin G | partial | 13% |
 | 190 | 1992 | Black Rose | Bally | partial | 94% |
-| 191 | 1992 | Creature from the Black Lagoon | Bally | partial | 88% |
+| 191 | 1992 | Creature from the Black Lagoon | Bally | partial | 94% |
 | 192 | 1992 | Doctor Who | Bally | partial | 94% |
 | 193 | 1992 | The Addams Family | Bally | author_ready | 100% |
 | 194 | 1992 | Aaron Spelling (1.01) | Data East | partial | 13% |

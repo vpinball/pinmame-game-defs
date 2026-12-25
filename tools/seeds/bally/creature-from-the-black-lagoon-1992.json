@@ -1,16 +1,5 @@
 {
-  "conflicts": [
-    {
-      "description": "Which chase bulbs each Chase Light II group lights. The board's block diagram (printed 3-14) draws J4 (G.I. string 01, public G.I. 0, lamps 91-94) to A-16087 alone and J3 (string 04, G.I. 3, lamps 95-98) to A-16088 chained on to A-16089, and draws no bowl board. The factory parts list instead puts the strip socket A-16088 plugs into on A-16087, so A-16087 and A-16088 form the chained pair and A-16089 takes its own cable; it runs one ramp cable in the J4 colours (H-15871) and one in the J3 colours (H-16213, 'front chase lite cable') without saying which board each plugs into, and the bowl cable H-15870 in the J3 colours. The manual's cable list adds an H-16214 'Center Chase Light Cable' that neither assembly lists. No source gives the socket order of the four strings on any of the four boards, and the Power Driver Board connector list puts solenoids 20 and 24 on the opposite J2 pins from the chase board's page, which would swap strings 2 and 3 of each group. A recreation therefore cannot tell which ramp bulbs go dark with which address or which G.I. string switches which ramp section. Resolution path: on a machine, pull J3 and then J4 at the Chase Light II board and note which ramp and bowl bulbs go dark, then film the ramp and bowl while the T.15 RAMP LIGHTS TEST cycles (stopping it switches the chase power off) and note which bulbs go dark together and in which order, or with the ramp off check continuity from each board's header pins to its sockets; any owner of a working machine can do it in minutes.",
-      "id": "conflict.chase-light-board-group-assignment",
-      "path": "outputs[binding.group=pinmame.output.lamp,binding.device=91..98]; outputs[binding.group=pinmame.output.gi,binding.device=0,3]",
-      "source_refs": [
-        "manual.bally.creature-from-the-black-lagoon.1992",
-        "parts-list.bally.creature-from-the-black-lagoon.1992.ipdb",
-        "pinmame.core.97aa922bf8e4"
-      ]
-    }
-  ],
+  "conflicts": [],
   "controller": {
     "hardware_generation": "0x8",
     "inversion_applied_by_emulator": true,
@@ -21,15 +10,14 @@
       "address_enumeration": "validated",
       "catalog_identity": "validated",
       "mechanisms": "validated",
-      "physical_wiring": "conflicted",
+      "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "conflicted",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
     "missing": [
-      "spatial_placement",
-      "unresolved_conflicts"
+      "spatial_placement"
     ],
     "status": "partial"
   },
@@ -1811,7 +1799,7 @@
       "label": "Ramp Up/Down",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 3, return row 8. Retained script: SolRampUp (solenoid 23) writes 0 and SolRampDown (solenoid 26) writes 1; no table object carries the switch. The lift ramp's position switch on the A-16042 Lift Ramp Assembly under the playfield. Public 1 means the ramp is down: the retained script writes 1 when the down coil (26) fires and 0 when the up coil (23) fires, and pinned cftbl_handleMech sets it from the same commands. cftblGameData marks public 38 inverted, so the contact the matrix sees closes while the ramp is up.",
+        "notes": "Printed switch-matrix drive column 3, return row 8. Retained script: SolRampUp (solenoid 23) writes 0 and SolRampDown (solenoid 26) writes 1; no table object carries the switch. The lift ramp's position switch on the A-16042 Lift Ramp Assembly under the playfield. Public 1 means the ramp is down: the retained script writes 1 when the down coil (26) fires and 0 when the up coil (23) fires, and pinned cftbl_handleMech sets it from the same commands. cftblGameData marks public 38 inverted, so the contact the matrix sees closes while the ramp is up. The placement is the round opening in the board that the assembly works through, measured on three bare boards and shared with the two coils; the switch itself, on the assembly under the board, is not measured. The switch drawing (printed 2-41) prints balloon 38 without a pointer 0.025 away.",
         "part_number": "5647-12693-11",
         "switch_type": "microswitch"
       },
@@ -1829,18 +1817,19 @@
             "id": "switch.matrix-38.sensor",
             "provenance": {
               "source_refs": [
-                "manual.bally.creature-from-the-black-lagoon.1992",
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register",
                 "drawing-callouts.creature.2026-10-23"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.169,
-            "y": 0.118
+            "x": 0.19,
+            "y": 0.102
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Fliptronic CPU board",
@@ -2564,7 +2553,7 @@
       "label": "Outhole",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 5. Retained script: sw55_Hit sets it and sw55_UnHit clears it; SolOuthole (solenoid 12) kicks the ball on into the trough. The outhole switch at the left end of the trough; the outhole kicker (solenoid 12) kicks a drained ball from here into the trough. The placement is the retained table's Kicker sw55. The switch drawing prints balloons 55-58 without pointers in a row along the trough, each one ball position up the trough from the switch it names (55 on the outhole end), so it does not mark the switch: the placement follows the table's ball seat, is not checked against the drawing and stays observed.",
+        "notes": "Printed switch-matrix drive column 5, return row 5. Retained script: sw55_Hit sets it and sw55_UnHit clears it; SolOuthole (solenoid 12) kicks the ball on into the trough. The outhole switch at the left end of the trough; the outhole kicker (solenoid 12) kicks a drained ball from here into the trough. The placement is its roller. Undersides of three boards show it, and its balloon on the switch drawing (printed 2-41) lies within 0.015; the retained table's Kicker sw55 lies 0.075 to the left.",
         "part_number": "5647-12133-12",
         "switch_type": "leaf"
       },
@@ -2582,18 +2571,19 @@
             "id": "switch.matrix-55.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register",
+                "drawing-callouts.creature.2026-10-23"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.470845,
-            "y": 0.970376
+            "x": 0.544,
+            "y": 0.952
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Fliptronic CPU board",
@@ -2621,7 +2611,7 @@
       "label": "Right Trough",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 6. Retained script: sw56_Hit/_UnHit follow the ball and the table's start-up sets it (three balls in the trough). The trough position at the ball release (solenoid 4), which feeds the shooter lane. The placement is the retained table's Kicker sw56. The switch drawing prints balloons 55-58 without pointers in a row along the trough, each one ball position up the trough from the switch it names (55 on the outhole end), so it does not mark the switch: the placement follows the table's ball seat, is not checked against the drawing and stays observed.",
+        "notes": "Printed switch-matrix drive column 5, return row 6. Retained script: sw56_Hit/_UnHit follow the ball and the table's start-up sets it (three balls in the trough). The trough position at the ball release (solenoid 4), which feeds the shooter lane. The placement is the end of its crank wire in the channel. Undersides of three boards show it, and its balloon on the switch drawing (printed 2-41) lies within 0.015. The retained table's ball seat Kicker sw56 lies one ball position further down the trough.",
         "part_number": "5647-12693-08",
         "switch_type": "microswitch"
       },
@@ -2639,18 +2629,19 @@
             "id": "switch.matrix-56.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register",
+                "drawing-callouts.creature.2026-10-23"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.81437,
-            "y": 0.885738
+            "x": 0.879,
+            "y": 0.875
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Fliptronic CPU board",
@@ -2678,7 +2669,7 @@
       "label": "Center Trough",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 7. Retained script: sw57_Hit/_UnHit follow the ball and the table's start-up sets it. The middle trough position. The placement is the retained table's Kicker sw57. The switch drawing prints balloons 55-58 without pointers in a row along the trough, each one ball position up the trough from the switch it names (55 on the outhole end), so it does not mark the switch: the placement follows the table's ball seat, is not checked against the drawing and stays observed.",
+        "notes": "Printed switch-matrix drive column 5, return row 7. Retained script: sw57_Hit/_UnHit follow the ball and the table's start-up sets it. The middle trough position. The placement is the end of its crank wire over the channel. Undersides of three boards show it, and its balloon on the switch drawing (printed 2-41) lies within 0.015. The retained table's ball seat Kicker sw57 lies one ball position further down the trough.",
         "part_number": "5647-09957-00",
         "switch_type": "microswitch"
       },
@@ -2696,18 +2687,19 @@
             "id": "switch.matrix-57.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register",
+                "drawing-callouts.creature.2026-10-23"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.756643,
-            "y": 0.900216
+            "x": 0.805,
+            "y": 0.885
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Fliptronic CPU board",
@@ -2735,7 +2727,7 @@
       "label": "Left Trough",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 8. Retained script: sw58_Hit/_UnHit follow the ball and the table's start-up sets it. The trough position nearest the outhole. The placement is the retained table's Kicker sw58. The switch drawing prints balloons 55-58 without pointers in a row along the trough, each one ball position up the trough from the switch it names (55 on the outhole end), so it does not mark the switch: the placement follows the table's ball seat, is not checked against the drawing and stays observed.",
+        "notes": "Printed switch-matrix drive column 5, return row 8. Retained script: sw58_Hit/_UnHit follow the ball and the table's start-up sets it. The trough position nearest the outhole. The placement is the point where its crank wire enters the slot of the trough plate. Undersides of three boards show it, and its balloon on the switch drawing (printed 2-41) lies within 0.015. The retained table's ball seat Kicker sw58 lies one ball position further down the trough.",
         "part_number": "5647-09957-00",
         "switch_type": "microswitch"
       },
@@ -2753,18 +2745,19 @@
             "id": "switch.matrix-58.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register",
+                "drawing-callouts.creature.2026-10-23"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.700435,
-            "y": 0.915479
+            "x": 0.754,
+            "y": 0.905
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Fliptronic CPU board",
@@ -4989,7 +4982,7 @@
         "gi.string-3"
       ],
       "assembly_part_number": "A-15541",
-      "behavior": "The Chase Light II board A-15541 under the playfield switches two G.I. strings onto eight chase strings: G.I. string 01 (public G.I. 0) onto LAMP 1A-4A on J4 and string 04 (public G.I. 3) onto LAMP 1B-4B on J3. Solenoids 20 and 24 select one of four codes on a 74LS139 whose two halves see the same bits; the selected string of each group goes dark and the other three stay lit, so the chase is a dark string stepping through each group. PinMAME publishes the selected (dark) string as lamps 91-98 (see those devices). The T.15 RAMP LIGHTS TEST cycles the codes 0, 1, 2, 3 and stopping it switches G.I. 0 and 3 off. The 32 #86 chase bulbs sit on three eight-lamp boards on the swirl ramp (A-16089, and A-16088 chained to A-16087) and on the bowl's A-15672; the bowl's cable carries the J3 group. Which ramp boards each group drives and which bulbs belong to which string are unresolved (conflict.chase-light-board-group-assignment).",
+      "behavior": "The Chase Light II board A-15541 under the playfield switches two G.I. strings onto eight chase strings: G.I. string 01 (public G.I. 0) onto LAMP 1A-4A on J4 and string 04 (public G.I. 3) onto LAMP 1B-4B on J3. Solenoids 20 and 24 select one of four codes on a 74LS139 whose two halves see the same bits; the selected string of each group goes dark and the other three stay lit, so the chase is a dark string stepping through each group. PinMAME publishes the selected (dark) string as lamps 91-98 (see those devices). The T.15 RAMP LIGHTS TEST cycles the codes 0, 1, 2, 3 and stopping it switches G.I. 0 and 3 off. The 32 #86 chase bulbs sit on three eight-lamp boards on the swirl ramp and one in the bowl: J4 feeds the chained pair A-16087 and A-16088, the ramp's front section, and J3 the single A-16089, its rear section, and the bowl's A-15672. String n lights sockets Ln and Ln+4 of each board it reaches. The cables of the two ramp sections end in like plugs under the playfield that are easily swapped.",
       "id": "mechanism.sequential-gi-chase",
       "kind": "other",
       "label": "Sequential G.I. chase lights",
@@ -4999,7 +4992,9 @@
           "parts-list.bally.creature-from-the-black-lagoon.1992.ipdb",
           "pinmame.core.97aa922bf8e4",
           "runtime.creature.ramp-lights-test",
-          "vpx-script.cftbl-vpw-1-0"
+          "vpx-script.cftbl-vpw-1-0",
+          "report.creature.owners",
+          "photo.creature.boards-and-undersides"
         ],
         "status": "validated"
       },
@@ -5282,7 +5277,7 @@
       "label": "Trough (Ball Release)",
       "physical": {
         "assembly_part_number": "B-9362-L-2",
-        "notes": "Printed solenoid/flasher table entry 04 (High Power, driver Q76, wire Vio-Yel, drive J130-5, voltage J107-3, part AE-26-1200). Ball release coil and bracket (B-9362-L-2) at the trough's exit end: releases the ball on switch 56 into the shooter lane. Retained script: SolRelease kicks the ball out of sw56. The placement is the retained table's the trough-exit ball seat Kicker sw56 the coil kicks from (projection). The solenoid drawing (printed 2-43) draws square 04 on the coil beside the trough, so the projection is not checked against it, and it stays observed like the trough ball seat it projects onto.",
+        "notes": "Printed solenoid/flasher table entry 04 (High Power, driver Q76, wire Vio-Yel, drive J130-5, voltage J107-3, part AE-26-1200). Ball release coil and bracket (B-9362-L-2) at the trough's exit end: releases the ball on switch 56 into the shooter lane. Retained script: SolRelease kicks the ball out of sw56. The placement is the release lever at the trough's upper end, measured on the undersides of two machines; the solenoid drawing (printed 2-43) ends the pointer of square 04 0.02 from it. device.trough-ball-release.effect lies outside the controls of one of its pictures (underside-b: 0 beyond its controls, largest leave-one-out error 0.0164; underside-c: 0.0483 beyond its controls, 2 controls held out over 0.159, worst error 0.0131; the two boards agree within 0.0055).",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -5299,18 +5294,19 @@
             "id": "device.trough-ball-release.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register",
+                "drawing-callouts.creature.2026-10-23"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.81437,
-            "y": 0.885738
+            "x": 0.879,
+            "y": 0.856
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Fliptronic power driver board",
@@ -5768,7 +5764,7 @@
       "label": "Outhole",
       "physical": {
         "assembly_part_number": "A-8039-3",
-        "notes": "Printed solenoid/flasher table entry 12 (Low Power, driver Q52, wire Brn-Yel, drive J127-5, voltage J107-2, part AE-27-1200). Outhole kicker (A-8039-3) under the trough's outhole end: kicks a drained ball from switch 55 into the trough. Retained script: SolOuthole kicks the ball out of sw55. The placement is the retained table's the outhole ball seat Kicker sw55 the kicker strikes (projection). The solenoid drawing (printed 2-43) draws square 12 on the coil beside the trough, so the projection is not checked against it, and it stays observed like the trough ball seat it projects onto.",
+        "notes": "Printed solenoid/flasher table entry 12 (Low Power, driver Q52, wire Brn-Yel, drive J127-5, voltage J107-2, part AE-27-1200). Outhole kicker (A-8039-3) under the trough's outhole end: kicks a drained ball from switch 55 into the trough. No picture shows the kicker, so the placement projects it onto the roller of switch 55; the solenoid drawing (printed 2-43) draws square 12 0.04 below it. Retained script: SolOuthole kicks the ball out of sw55.",
         "part_number": "AE-27-1200"
       },
       "provenance": {
@@ -5785,18 +5781,19 @@
             "id": "device.outhole.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register",
+                "drawing-callouts.creature.2026-10-23"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.470845,
-            "y": 0.970376
+            "x": 0.544,
+            "y": 0.952
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Fliptronic power driver board",
@@ -6255,7 +6252,7 @@
       "label": "Sequential G.I. #1 Select",
       "physical": {
         "assembly_part_number": "A-15541",
-        "notes": "Printed solenoid/flasher table entry 20 (Flasher, driver Q36, wire Blk-Yel, drive J126-4, voltage J118-2, part #86). Not a coil or a bulb: select line DRIV. 1 of the Chase Light II board A-15541 under the playfield. The board's 2N4403 Q18 turns the driver's low into a high on the A inputs of both halves of a 74LS139 decoder, so solenoids 20 and 24 choose which of each group's four chase strings goes dark (see lamps 91-98). The Solenoid/Flasher Table prints it 'Flasher' with part '#86', the chase bulbs' type; the Power Driver Board connector list sends it to the board's J2-2, where the chase board's own page puts it on J2-1. Retained script: SolCallBack stores the decoder bit (ChaseLightBit1=). In the T.15 RAMP LIGHTS TEST the ROM steps 20 and 24 through the four decoder codes (runtime evidence creature-cftbl_l4-ramp-lights-test.json), and the P-3 prototype ROM does the same."
+        "notes": "Printed solenoid/flasher table entry 20 (Flasher, driver Q36, wire Blk-Yel, drive J126-4, voltage J118-2, part #86). Not a coil or a bulb: select line DRIV. 1 of the Chase Light II board A-15541 under the playfield. The board's 2N4403 Q18 turns the driver's low into a high on the A inputs of both halves of a 74LS139 decoder, so solenoids 20 and 24 choose which of each group's four chase strings goes dark (see lamps 91-98). The Solenoid/Flasher Table prints it 'Flasher' with part '#86', the chase bulbs' type. The Power Driver Board connector list sends it to the board's J2-2; the chase board's own page puts it on J2-1, and an owner who found Blue-Gray, the wire of solenoid 24, on drive 2 confirms that page. Retained script: SolCallBack stores the decoder bit (ChaseLightBit1=). In the T.15 RAMP LIGHTS TEST the ROM steps 20 and 24 through the four decoder codes (runtime evidence creature-cftbl_l4-ramp-lights-test.json), and the P-3 prototype ROM does the same."
       },
       "provenance": {
         "source_refs": [
@@ -6427,7 +6424,7 @@
       "label": "Up/Down Ramp (Up)",
       "physical": {
         "assembly_part_number": "A-16042",
-        "notes": "Printed solenoid/flasher table entry 23 (Low Power, driver Q34, wire Blu-Vio, drive J126-7, voltage J107-1, part SM1-2B-900-DC). The up coil (SM1-2B-900-DC) of the A-16042 Lift Ramp Assembly under the playfield at the head of the left ramp; a DC coil with a tieback diode (Solenoid/Flasher Table footnote ** J126-12, Violet-Green). Retained script: SolRampUp raises the lift ramp (LRampF) and writes switch 38 = 0. No table object models it: the placement is its square measured on the solenoid drawing (printed 2-43).",
+        "notes": "Printed solenoid/flasher table entry 23 (Low Power, driver Q34, wire Blu-Vio, drive J126-7, voltage J107-1, part SM1-2B-900-DC). The up coil (SM1-2B-900-DC) of the A-16042 Lift Ramp Assembly under the playfield at the head of the left ramp; a DC coil with a tieback diode (Solenoid/Flasher Table footnote ** J126-12, Violet-Green). Retained script: SolRampUp raises the lift ramp (LRampF) and writes switch 38 = 0. The placement is the round opening in the board that the assembly works through, measured on three bare boards and shared by both coils and switch 38; a photograph shows the assembly on its bracket over it. The solenoid drawing (printed 2-43) draws the coil's square 0.02 from it.",
         "part_number": "SM1-2B-900-DC"
       },
       "provenance": {
@@ -6444,18 +6441,19 @@
             "id": "device.up-down-ramp-up.effect",
             "provenance": {
               "source_refs": [
-                "manual.bally.creature-from-the-black-lagoon.1992",
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register",
                 "drawing-callouts.creature.2026-10-23"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.187,
-            "y": 0.082
+            "x": 0.19,
+            "y": 0.102
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Fliptronic power driver board",
@@ -6486,7 +6484,7 @@
       "label": "Sequential G.I. #2 Select",
       "physical": {
         "assembly_part_number": "A-15541",
-        "notes": "Printed solenoid/flasher table entry 24 (Low Power, driver Q32, wire Blu-Gry, drive J126-8, voltage J118-2, part #86). Not a coil or a bulb: select line DRIVE. 2 of the Chase Light II board (2N4403 Q17 to the B inputs of both 74LS139 halves). The Solenoid/Flasher Table prints it 'Low Power' with part '#86'; the Power Driver Board connector list sends it to the board's J2-1, where the chase board's own page puts it on J2-2. Retained script: SolCallBack stores the decoder bit (ChaseLightBit2=). In the T.15 RAMP LIGHTS TEST the ROM steps 20 and 24 through the four decoder codes (runtime evidence creature-cftbl_l4-ramp-lights-test.json), and the P-3 prototype ROM does the same."
+        "notes": "Printed solenoid/flasher table entry 24 (Low Power, driver Q32, wire Blu-Gry, drive J126-8, voltage J118-2, part #86). Not a coil or a bulb: select line DRIVE. 2 of the Chase Light II board (2N4403 Q17 to the B inputs of both 74LS139 halves). The Solenoid/Flasher Table prints it 'Low Power' with part '#86'; the Power Driver Board connector list sends it to the board's J2-1, but the chase board's own page puts it on J2-2, where an owner found its wire Blue-Gray. Retained script: SolCallBack stores the decoder bit (ChaseLightBit2=). In the T.15 RAMP LIGHTS TEST the ROM steps 20 and 24 through the four decoder codes (runtime evidence creature-cftbl_l4-ramp-lights-test.json), and the P-3 prototype ROM does the same."
       },
       "provenance": {
         "source_refs": [
@@ -6615,7 +6613,7 @@
       "label": "Up/Down Ramp (Down)",
       "physical": {
         "assembly_part_number": "A-16042",
-        "notes": "Printed solenoid/flasher table entry 26 (Flasher, driver Q24, wire Blu-Red, drive J122-2, voltage J107-1, part AE-26-1200). The down coil (AE-26-1200) of the A-16042 Lift Ramp Assembly, with a tieback diode (footnote * J122-6, Violet-Green). Retained script: SolRampDown lowers the lift ramp and writes switch 38 = 1. No table object models it: the placement is its square measured on the solenoid drawing (printed 2-43).",
+        "notes": "Printed solenoid/flasher table entry 26 (Flasher, driver Q24, wire Blu-Red, drive J122-2, voltage J107-1, part AE-26-1200). The down coil (AE-26-1200) of the A-16042 Lift Ramp Assembly, with a tieback diode (footnote * J122-6, Violet-Green). Retained script: SolRampDown lowers the lift ramp and writes switch 38 = 1. The placement is the round opening in the board that the assembly works through, measured on three bare boards and shared by both coils and switch 38; a photograph shows the assembly on its bracket over it. The solenoid drawing (printed 2-43) draws the coil's square 0.01 from it.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -6632,18 +6630,19 @@
             "id": "device.up-down-ramp-down.effect",
             "provenance": {
               "source_refs": [
-                "manual.bally.creature-from-the-black-lagoon.1992",
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register",
                 "drawing-callouts.creature.2026-10-23"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.188,
-            "y": 0.113
+            "x": 0.19,
+            "y": 0.102
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Fliptronic power driver board",
@@ -8476,7 +8475,7 @@
       "label": "10 Million",
       "physical": {
         "assembly_part_number": "A-15734",
-        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 5 (Red-Green). Printed bulb 24-8768. The placement is the retained table's Light L25, which vpmMapLights binds through its TimerInterval. The factory drawing (Creature_From_The_Black_Lagoon_OPS.pdf PDF 100, printed 2-40) draws no callout 25, so this placement stays observed.",
+        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 5 (Red-Green). Printed bulb 24-8768. The placement is the middle of its insert, 0.006 above and to the right of the retained table's Light L25; the lamp drawing (printed 2-40) prints no balloon 25.",
         "quantity": 1
       },
       "provenance": {
@@ -8493,18 +8492,18 @@
             "id": "lamp.matrix-25.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.148977,
-            "y": 0.648941
+            "x": 0.15,
+            "y": 0.648
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Fliptronic power driver board",
@@ -8536,7 +8535,7 @@
       "label": "20 Million",
       "physical": {
         "assembly_part_number": "A-15734",
-        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 6 (Red-Blue). Printed bulb 24-8768. The placement is the retained table's Light L26, which vpmMapLights binds through its TimerInterval. The factory drawing (Creature_From_The_Black_Lagoon_OPS.pdf PDF 100, printed 2-40) draws no callout 26, so this placement stays observed.",
+        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 6 (Red-Blue). Printed bulb 24-8768. The placement is the middle of its insert, within 0.003 of the retained table's Light L26; the lamp drawing (printed 2-40) prints no balloon 26.",
         "quantity": 1
       },
       "provenance": {
@@ -8553,18 +8552,18 @@
             "id": "lamp.matrix-26.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.129634,
-            "y": 0.674194
+            "x": 0.131,
+            "y": 0.672
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Fliptronic power driver board",
@@ -9739,7 +9738,7 @@
       "label": "Snack Bar",
       "physical": {
         "assembly_part_number": "A-11733",
-        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 1 (Red-Brown). Printed bulb 24-6549. The retained table's Light L51 is a placeholder off the playfield (it models the insert only in its baked light maps), so the placement is measured on the lamp drawing (printed 2-40), where callout 51 ends below the right ramp's mouth.",
+        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 1 (Red-Brown). Printed bulb 24-6549. The retained table's Light L51 is a placeholder off the playfield (it models the insert only in its baked light maps). The placement is the middle of the round hole that holds the lamp, whose socket the undersides show; the lamp drawing (printed 2-40) ends callout 51 0.011 from it.",
         "quantity": 1
       },
       "provenance": {
@@ -9756,18 +9755,19 @@
             "id": "lamp.matrix-51.emitter",
             "provenance": {
               "source_refs": [
-                "manual.bally.creature-from-the-black-lagoon.1992",
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register",
                 "drawing-callouts.creature.2026-10-23"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.563,
-            "y": 0.389
+            "x": 0.569,
+            "y": 0.398
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Fliptronic power driver board",
@@ -11597,7 +11597,8 @@
       "label": "Chase Lamp 1A",
       "physical": {
         "assembly_part_number": "A-15541",
-        "notes": "Chase string LAMP 1A of the Chase Light II board A-15541 (J4-3, Orange-Brown, triac Q4), powered by G.I. string 01 (public G.I. 0). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 0, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 1A is the dark one: the string's bulbs are lit while G.I. 0 is on and public 91 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. The ramp's and the bowl's 32 #86 chase bulbs are on three eight-lamp boards on the swirl ramp and one in the bowl; which bulbs belong to this string, and which ramp boards this group drives, are unresolved (conflict.chase-light-board-group-assignment), so the device has no placement and no quantity."
+        "notes": "Chase string LAMP 1A of the Chase Light II board A-15541 (J4-3, Orange-Brown, triac Q4), powered by G.I. string 01 (public G.I. 0). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 0, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 1A is the dark one: the string's bulbs are lit while G.I. 0 is on and public 91 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. J4 feeds the chained ramp boards A-16087 and A-16088, the front section (owners' reports, chase-light-owners.md). The traces join sockets L1 and L5 of each board, so the string has four #86 bulbs. The boards are bent along the ramp and in the bowl, and no source measures the sockets there, so the device has no placement.",
+        "quantity": 4
       },
       "provenance": {
         "source_refs": [
@@ -11606,9 +11607,11 @@
           "pinmame.core.97aa922bf8e4",
           "runtime.creature.ramp-lights-test",
           "runtime.creature.p3.ramp-lights-test",
-          "vpx-script.cftbl-vpw-1-0"
+          "vpx-script.cftbl-vpw-1-0",
+          "report.creature.owners",
+          "photo.creature.boards-and-undersides"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "wiring": {
         "board": "Chase Light II board A-15541",
@@ -11634,7 +11637,8 @@
       "label": "Chase Lamp 2A",
       "physical": {
         "assembly_part_number": "A-15541",
-        "notes": "Chase string LAMP 2A of the Chase Light II board A-15541 (J4-4, Orange-Red, triac Q3), powered by G.I. string 01 (public G.I. 0). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 1, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 2A is the dark one: the string's bulbs are lit while G.I. 0 is on and public 92 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. The ramp's and the bowl's 32 #86 chase bulbs are on three eight-lamp boards on the swirl ramp and one in the bowl; which bulbs belong to this string, and which ramp boards this group drives, are unresolved (conflict.chase-light-board-group-assignment), so the device has no placement and no quantity."
+        "notes": "Chase string LAMP 2A of the Chase Light II board A-15541 (J4-4, Orange-Red, triac Q3), powered by G.I. string 01 (public G.I. 0). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 1, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 2A is the dark one: the string's bulbs are lit while G.I. 0 is on and public 92 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. J4 feeds the chained ramp boards A-16087 and A-16088, the front section (owners' reports, chase-light-owners.md). The traces join sockets L2 and L6 of each board, so the string has four #86 bulbs. The boards are bent along the ramp and in the bowl, and no source measures the sockets there, so the device has no placement.",
+        "quantity": 4
       },
       "provenance": {
         "source_refs": [
@@ -11643,9 +11647,11 @@
           "pinmame.core.97aa922bf8e4",
           "runtime.creature.ramp-lights-test",
           "runtime.creature.p3.ramp-lights-test",
-          "vpx-script.cftbl-vpw-1-0"
+          "vpx-script.cftbl-vpw-1-0",
+          "report.creature.owners",
+          "photo.creature.boards-and-undersides"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "wiring": {
         "board": "Chase Light II board A-15541",
@@ -11671,7 +11677,8 @@
       "label": "Chase Lamp 3A",
       "physical": {
         "assembly_part_number": "A-15541",
-        "notes": "Chase string LAMP 3A of the Chase Light II board A-15541 (J4-5, Orange-Black, triac Q8), powered by G.I. string 01 (public G.I. 0). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 2, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 3A is the dark one: the string's bulbs are lit while G.I. 0 is on and public 93 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. The ramp's and the bowl's 32 #86 chase bulbs are on three eight-lamp boards on the swirl ramp and one in the bowl; which bulbs belong to this string, and which ramp boards this group drives, are unresolved (conflict.chase-light-board-group-assignment), so the device has no placement and no quantity."
+        "notes": "Chase string LAMP 3A of the Chase Light II board A-15541 (J4-5, Orange-Black, triac Q8), powered by G.I. string 01 (public G.I. 0). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 2, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 3A is the dark one: the string's bulbs are lit while G.I. 0 is on and public 93 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. J4 feeds the chained ramp boards A-16087 and A-16088, the front section (owners' reports, chase-light-owners.md). The traces join sockets L3 and L7 of each board, so the string has four #86 bulbs. The boards are bent along the ramp and in the bowl, and no source measures the sockets there, so the device has no placement.",
+        "quantity": 4
       },
       "provenance": {
         "source_refs": [
@@ -11680,9 +11687,11 @@
           "pinmame.core.97aa922bf8e4",
           "runtime.creature.ramp-lights-test",
           "runtime.creature.p3.ramp-lights-test",
-          "vpx-script.cftbl-vpw-1-0"
+          "vpx-script.cftbl-vpw-1-0",
+          "report.creature.owners",
+          "photo.creature.boards-and-undersides"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "wiring": {
         "board": "Chase Light II board A-15541",
@@ -11708,7 +11717,8 @@
       "label": "Chase Lamp 4A",
       "physical": {
         "assembly_part_number": "A-15541",
-        "notes": "Chase string LAMP 4A of the Chase Light II board A-15541 (J4-6, Orange-Yellow, triac Q7), powered by G.I. string 01 (public G.I. 0). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 3, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 4A is the dark one: the string's bulbs are lit while G.I. 0 is on and public 94 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. The ramp's and the bowl's 32 #86 chase bulbs are on three eight-lamp boards on the swirl ramp and one in the bowl; which bulbs belong to this string, and which ramp boards this group drives, are unresolved (conflict.chase-light-board-group-assignment), so the device has no placement and no quantity."
+        "notes": "Chase string LAMP 4A of the Chase Light II board A-15541 (J4-6, Orange-Yellow, triac Q7), powered by G.I. string 01 (public G.I. 0). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 3, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 4A is the dark one: the string's bulbs are lit while G.I. 0 is on and public 94 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. J4 feeds the chained ramp boards A-16087 and A-16088, the front section (owners' reports, chase-light-owners.md). The traces join sockets L4 and L8 of each board, so the string has four #86 bulbs. The boards are bent along the ramp and in the bowl, and no source measures the sockets there, so the device has no placement.",
+        "quantity": 4
       },
       "provenance": {
         "source_refs": [
@@ -11717,9 +11727,11 @@
           "pinmame.core.97aa922bf8e4",
           "runtime.creature.ramp-lights-test",
           "runtime.creature.p3.ramp-lights-test",
-          "vpx-script.cftbl-vpw-1-0"
+          "vpx-script.cftbl-vpw-1-0",
+          "report.creature.owners",
+          "photo.creature.boards-and-undersides"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "wiring": {
         "board": "Chase Light II board A-15541",
@@ -11745,7 +11757,8 @@
       "label": "Chase Lamp 1B",
       "physical": {
         "assembly_part_number": "A-15541",
-        "notes": "Chase string LAMP 1B of the Chase Light II board A-15541 (J3-2, Orange-Green, triac Q12), powered by G.I. string 04 (public G.I. 3). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 0, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 1B is the dark one: the string's bulbs are lit while G.I. 3 is on and public 95 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. The ramp's and the bowl's 32 #86 chase bulbs are on three eight-lamp boards on the swirl ramp and one in the bowl; which bulbs belong to this string, and which ramp boards this group drives, are unresolved (conflict.chase-light-board-group-assignment), so the device has no placement and no quantity."
+        "notes": "Chase string LAMP 1B of the Chase Light II board A-15541 (J3-2, Orange-Green, triac Q12), powered by G.I. string 04 (public G.I. 3). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 0, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 1B is the dark one: the string's bulbs are lit while G.I. 3 is on and public 95 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. J3 feeds the ramp board A-16089, the rear section, and the bowl's A-15672 (owners' reports, chase-light-owners.md). The traces join sockets L1 and L5 of each board, so the string has four #86 bulbs. The boards are bent along the ramp and in the bowl, and no source measures the sockets there, so the device has no placement.",
+        "quantity": 4
       },
       "provenance": {
         "source_refs": [
@@ -11754,9 +11767,11 @@
           "pinmame.core.97aa922bf8e4",
           "runtime.creature.ramp-lights-test",
           "runtime.creature.p3.ramp-lights-test",
-          "vpx-script.cftbl-vpw-1-0"
+          "vpx-script.cftbl-vpw-1-0",
+          "report.creature.owners",
+          "photo.creature.boards-and-undersides"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "wiring": {
         "board": "Chase Light II board A-15541",
@@ -11782,7 +11797,8 @@
       "label": "Chase Lamp 2B",
       "physical": {
         "assembly_part_number": "A-15541",
-        "notes": "Chase string LAMP 2B of the Chase Light II board A-15541 (J3-4, Orange-Blue, triac Q11), powered by G.I. string 04 (public G.I. 3). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 1, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 2B is the dark one: the string's bulbs are lit while G.I. 3 is on and public 96 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. The ramp's and the bowl's 32 #86 chase bulbs are on three eight-lamp boards on the swirl ramp and one in the bowl; which bulbs belong to this string, and which ramp boards this group drives, are unresolved (conflict.chase-light-board-group-assignment), so the device has no placement and no quantity."
+        "notes": "Chase string LAMP 2B of the Chase Light II board A-15541 (J3-4, Orange-Blue, triac Q11), powered by G.I. string 04 (public G.I. 3). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 1, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 2B is the dark one: the string's bulbs are lit while G.I. 3 is on and public 96 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. J3 feeds the ramp board A-16089, the rear section, and the bowl's A-15672 (owners' reports, chase-light-owners.md). The traces join sockets L2 and L6 of each board, so the string has four #86 bulbs. The boards are bent along the ramp and in the bowl, and no source measures the sockets there, so the device has no placement.",
+        "quantity": 4
       },
       "provenance": {
         "source_refs": [
@@ -11791,9 +11807,11 @@
           "pinmame.core.97aa922bf8e4",
           "runtime.creature.ramp-lights-test",
           "runtime.creature.p3.ramp-lights-test",
-          "vpx-script.cftbl-vpw-1-0"
+          "vpx-script.cftbl-vpw-1-0",
+          "report.creature.owners",
+          "photo.creature.boards-and-undersides"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "wiring": {
         "board": "Chase Light II board A-15541",
@@ -11819,7 +11837,8 @@
       "label": "Chase Lamp 3B",
       "physical": {
         "assembly_part_number": "A-15541",
-        "notes": "Chase string LAMP 3B of the Chase Light II board A-15541 (J3-5, Orange-Violet, triac Q16), powered by G.I. string 04 (public G.I. 3). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 2, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 3B is the dark one: the string's bulbs are lit while G.I. 3 is on and public 97 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. The ramp's and the bowl's 32 #86 chase bulbs are on three eight-lamp boards on the swirl ramp and one in the bowl; which bulbs belong to this string, and which ramp boards this group drives, are unresolved (conflict.chase-light-board-group-assignment), so the device has no placement and no quantity."
+        "notes": "Chase string LAMP 3B of the Chase Light II board A-15541 (J3-5, Orange-Violet, triac Q16), powered by G.I. string 04 (public G.I. 3). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 2, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 3B is the dark one: the string's bulbs are lit while G.I. 3 is on and public 97 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. J3 feeds the ramp board A-16089, the rear section, and the bowl's A-15672 (owners' reports, chase-light-owners.md). The traces join sockets L3 and L7 of each board, so the string has four #86 bulbs. The boards are bent along the ramp and in the bowl, and no source measures the sockets there, so the device has no placement.",
+        "quantity": 4
       },
       "provenance": {
         "source_refs": [
@@ -11828,9 +11847,11 @@
           "pinmame.core.97aa922bf8e4",
           "runtime.creature.ramp-lights-test",
           "runtime.creature.p3.ramp-lights-test",
-          "vpx-script.cftbl-vpw-1-0"
+          "vpx-script.cftbl-vpw-1-0",
+          "report.creature.owners",
+          "photo.creature.boards-and-undersides"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "wiring": {
         "board": "Chase Light II board A-15541",
@@ -11856,7 +11877,8 @@
       "label": "Chase Lamp 4B",
       "physical": {
         "assembly_part_number": "A-15541",
-        "notes": "Chase string LAMP 4B of the Chase Light II board A-15541 (J3-6, Orange-Gray, triac Q15), powered by G.I. string 04 (public G.I. 3). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 3, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 4B is the dark one: the string's bulbs are lit while G.I. 3 is on and public 98 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. The ramp's and the bowl's 32 #86 chase bulbs are on three eight-lamp boards on the swirl ramp and one in the bowl; which bulbs belong to this string, and which ramp boards this group drives, are unresolved (conflict.chase-light-board-group-assignment), so the device has no placement and no quantity."
+        "notes": "Chase string LAMP 4B of the Chase Light II board A-15541 (J3-6, Orange-Gray, triac Q15), powered by G.I. string 04 (public G.I. 3). Not a lamp-matrix position: cftblGameData declares lampCol = 1 and pinned wpc.c's WPC_CFTBL handling writes the public lamp matrix's ninth column, public 91-98, as 0x11 shifted by the decoder code (solenoid 20 plus twice solenoid 24), so this address and its partner in the other group are 1 while the code is 3, whatever the G.I. does; only PinMAME's separate physical-output (modulated lamp) path ANDs the selection with the G.I. triacs. The selected code is the output the 74LS139 pulls low, and on the board the low output turns its string off while the other three conduct (Chase Light II Schematic, printed 3-15). So this address is 1 while string 4B is the dark one: the string's bulbs are lit while G.I. 3 is on and public 98 is 0. The T.15 RAMP LIGHTS TEST cycles 91, 92, 93, 94 in order, each of 95-98 with its partner, and stopping it switches G.I. 0 and 3 off while PinMAME keeps publishing the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and three dark, the inverse of the board. J3 feeds the ramp board A-16089, the rear section, and the bowl's A-15672 (owners' reports, chase-light-owners.md). The traces join sockets L4 and L8 of each board, so the string has four #86 bulbs. The boards are bent along the ramp and in the bowl, and no source measures the sockets there, so the device has no placement.",
+        "quantity": 4
       },
       "provenance": {
         "source_refs": [
@@ -11865,9 +11887,11 @@
           "pinmame.core.97aa922bf8e4",
           "runtime.creature.ramp-lights-test",
           "runtime.creature.p3.ramp-lights-test",
-          "vpx-script.cftbl-vpw-1-0"
+          "vpx-script.cftbl-vpw-1-0",
+          "report.creature.owners",
+          "photo.creature.boards-and-undersides"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "wiring": {
         "board": "Chase Light II board A-15541",
@@ -11896,7 +11920,8 @@
       "kind": "gi",
       "label": "Sequential G.I. #1",
       "physical": {
-        "notes": "Printed general-illumination string 01 'Sequential G.I. #1', driver Q18, drive J120-7 (White-Brown), voltage J120-1; printed playfield bulb #86. It feeds only the chase strings of group A on the Chase Light II board (J1-7 'G.I. (1)'): the board's triacs switch it onto the four strings LAMP 1A-4A (lamps 91-94), three of which are lit while it is on. Its colours run in the parts list's H-15871. Stopping the T.15 RAMP LIGHTS TEST switches G.I. 0 and 3 off and no other string; PinMAME's lamps 91-98 do not follow the G.I. (see lamp 91). The retained VPW script gates its ramp chase with G.I. 0 and its bowl chase with G.I. 3; which ramp bulbs this string actually powers is unresolved (conflict.chase-light-board-group-assignment), so it has no placement."
+        "notes": "Printed general-illumination string 01 'Sequential G.I. #1', driver Q18, drive J120-7 (White-Brown), voltage J120-1; printed playfield bulb #86. It feeds only the chase strings of group A on the Chase Light II board (J1-7 'G.I. (1)'): the board's triacs switch it onto the four strings LAMP 1A-4A (lamps 91-94), three of which are lit while it is on. Its colours run in the parts list's H-15871. Stopping the T.15 RAMP LIGHTS TEST switches G.I. 0 and 3 off and no other string; PinMAME's lamps 91-98 do not follow the G.I. (see lamp 91). The retained VPW script gates its whole ramp chase with G.I. 0 and its bowl chase with G.I. 3; the machine feeds the ramp's front boards A-16087 and A-16088 from this string (owners' reports, chase-light-owners.md), sixteen #86 bulbs. No source measures their places on the ramp and in the bowl, so it has no placement.",
+        "quantity": 16
       },
       "provenance": {
         "source_refs": [
@@ -11905,9 +11930,10 @@
           "vpx-script.cftbl-vpw-1-0",
           "parts-list.bally.creature-from-the-black-lagoon.1992.ipdb",
           "runtime.creature.ramp-lights-test",
-          "runtime.creature.p3.ramp-lights-test"
+          "runtime.creature.p3.ramp-lights-test",
+          "report.creature.owners"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Fliptronic power driver board",
@@ -11937,118 +11963,105 @@
       "kind": "gi",
       "label": "Insert/Playfield Middle",
       "physical": {
-        "notes": "Printed general-illumination string 02 'Insert/Playfield Middle', driver Q10, drive J120-8 / J121-8 (insert) (White-Orange), voltage J120-2 / J121-2 (insert); printed playfield bulb #44 and backbox insert bulb #555. The retained script's UpdateGI drives the Light collection GI_Middle (l141, l141b-l141g) for it. Those lights are invisible sources for the table's baked light maps (no bulb mesh), not modelled sockets, and the manual prints no per-string bulb count and no drawing locates G.I. bulbs, so the placements are only candidates for where the string's bulbs sit and the device carries no quantity."
+        "notes": "Printed general-illumination string 02 'Insert/Playfield Middle', driver Q10, drive J120-8 / J121-8 (insert) (White-Orange), voltage J120-2 / J121-2 (insert); printed playfield bulb #44 and backbox insert bulb #555. 6 bulbs on the playfield, each placed at the middle of the hole that holds its socket, measured on bare boards. The harness feed White-Orange and Orange ends at socket 5 beside the A-13901 board, read on the machines of two owners, and at socket 3 right of the centre hole; a yellow pair goes from socket 5 along the left edge to 8 and 9. The yellow wires of sockets 2 and 10 on the right run into the loom towards socket 3, so their string is inferred and they stay observed. The retained script's UpdateGI drives the Light collection GI_Middle (l141, l141b-l141g) for it, invisible light-map sources that do not stand at the sockets and are divided between the strings differently. The number of #555 bulbs on the backbox insert is not printed, so the device carries no quantity. gi.string-1.emitter.9 lies outside the controls of one of its pictures (board-c: 0 beyond its controls, largest leave-one-out error 0.0036; board-b: 0.0061 beyond its controls, 2 controls held out over 0.0439, worst error 0.0037; the two boards agree within 0.0006); gi.string-1.emitter.10 lies outside the controls of one of its pictures (board-c: 0 beyond its controls, largest leave-one-out error 0.0036; board-a: 0.0172 beyond its controls, 2 controls held out over 0.2561, worst error 0.0036; the two boards agree within 0.0014)."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.creature-from-the-black-lagoon.1992",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.cftbl-vpw-1-0"
+          "vpx-script.cftbl-vpw-1-0",
+          "photo.creature.boards-and-undersides"
         ],
         "status": "validated"
       },
       "spatial": {
         "placements": [
           {
-            "id": "gi.string-1.emitter.1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
-              ],
-              "status": "candidate"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.879701,
-            "y": 0.260979
-          },
-          {
             "id": "gi.string-1.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.789968,
-            "y": 0.437001
+            "x": 0.79,
+            "y": 0.437
           },
           {
             "id": "gi.string-1.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.604923,
-            "y": 0.426777
-          },
-          {
-            "id": "gi.string-1.emitter.4",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
-              ],
-              "status": "candidate"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.368955,
-            "y": 0.166802
+            "x": 0.606,
+            "y": 0.426
           },
           {
             "id": "gi.string-1.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.110703,
-            "y": 0.321124
+            "x": 0.112,
+            "y": 0.321
           },
           {
-            "id": "gi.string-1.emitter.6",
+            "id": "gi.string-1.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.267928,
-            "y": 0.274506
+            "x": 0.122,
+            "y": 0.44
           },
           {
-            "id": "gi.string-1.emitter.7",
+            "id": "gi.string-1.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.111291,
-            "y": 0.195988
+            "x": 0.057,
+            "y": 0.554
+          },
+          {
+            "id": "gi.string-1.emitter.10",
+            "provenance": {
+              "source_refs": [
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.864,
+            "y": 0.511
           }
         ],
-        "status": "candidate"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC Fliptronic power driver board",
@@ -12078,13 +12091,14 @@
       "kind": "gi",
       "label": "Insert/Playfield Upper",
       "physical": {
-        "notes": "Printed general-illumination string 03 'Insert/Playfield Upper', driver Q14, drive J120-9 / J121-9 (insert) (White-Yellow), voltage J120-3 / J121-3 (insert); printed playfield bulb #44 and backbox insert bulb #555. The retained script's UpdateGI drives the Light collection GI_Upper (l142a-l142d) for it. Those lights are invisible sources for the table's baked light maps (no bulb mesh), not modelled sockets, and the manual prints no per-string bulb count and no drawing locates G.I. bulbs, so the placements are only candidates for where the string's bulbs sit and the device carries no quantity."
+        "notes": "Printed general-illumination string 03 'Insert/Playfield Upper', driver Q14, drive J120-9 / J121-9 (insert) (White-Yellow), voltage J120-3 / J121-3 (insert); printed playfield bulb #44 and backbox insert bulb #555. 7 bulbs on the playfield, each placed at the middle of the hole that holds its socket, measured on bare boards. The sockets have yellow wires only, and the feed colour White-Yellow was not seen at any of them, so the string is inferred for all seven and they stay observed: 1-3 between the P-A-I-D lanes, 5 at the right behind the F-I-L-M hole and 6 left of the left jet bumper are chained with each other, and the pairs of 7 and 8 disappear under the loom beside the second pair of 6. The jet bumpers have no factory-wired lamp: the manual's assembly A-15545-3 (printed 2-17) lists and draws none, a restorer states that they never had lights, and owners add their own. The retained script's UpdateGI drives the Light collection GI_Upper (l142a-l142d) for it, invisible light-map sources that do not stand at the sockets and are divided between the strings differently. The number of #555 bulbs on the backbox insert is not printed, so the device carries no quantity."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.creature-from-the-black-lagoon.1992",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.cftbl-vpw-1-0"
+          "vpx-script.cftbl-vpw-1-0",
+          "photo.creature.boards-and-undersides"
         ],
         "status": "validated"
       },
@@ -12094,60 +12108,102 @@
             "id": "gi.string-2.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.572128,
-            "y": 0.09526
+            "x": 0.573,
+            "y": 0.095
           },
           {
             "id": "gi.string-2.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.668126,
-            "y": 0.091619
+            "x": 0.669,
+            "y": 0.091
           },
           {
             "id": "gi.string-2.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.762549,
-            "y": 0.087176
+            "x": 0.764,
+            "y": 0.087
           },
           {
-            "id": "gi.string-2.emitter.4",
+            "id": "gi.string-2.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.617912,
-            "y": 0.212817
+            "x": 0.88,
+            "y": 0.26
+          },
+          {
+            "id": "gi.string-2.emitter.6",
+            "provenance": {
+              "source_refs": [
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.371,
+            "y": 0.166
+          },
+          {
+            "id": "gi.string-2.emitter.7",
+            "provenance": {
+              "source_refs": [
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.27,
+            "y": 0.274
+          },
+          {
+            "id": "gi.string-2.emitter.8",
+            "provenance": {
+              "source_refs": [
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.113,
+            "y": 0.195
           }
         ],
-        "status": "candidate"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC Fliptronic power driver board",
@@ -12177,7 +12233,8 @@
       "kind": "gi",
       "label": "Sequential G.I. #2",
       "physical": {
-        "notes": "Printed general-illumination string 04 'Sequential G.I. #2', driver Q15, drive J120-10 (White-Green), voltage J120-5; printed playfield bulb #86. It feeds only the chase strings of group B on the Chase Light II board (J1-6 'G.I. (2)'): the board's triacs switch it onto the four strings LAMP 1B-4B (lamps 95-98), three of which are lit while it is on. Its colours run in the parts list's H-16213 ('front chase lite cable') and the bowl cable H-15870. Stopping the T.15 RAMP LIGHTS TEST switches G.I. 0 and 3 off and no other string; PinMAME's lamps 91-98 do not follow the G.I. (see lamp 91). The retained VPW script gates its ramp chase with G.I. 0 and its bowl chase with G.I. 3; which ramp bulbs this string actually powers is unresolved (conflict.chase-light-board-group-assignment), so it has no placement."
+        "notes": "Printed general-illumination string 04 'Sequential G.I. #2', driver Q15, drive J120-10 (White-Green), voltage J120-5; printed playfield bulb #86. It feeds only the chase strings of group B on the Chase Light II board (J1-6 'G.I. (2)'): the board's triacs switch it onto the four strings LAMP 1B-4B (lamps 95-98), three of which are lit while it is on. Its colours run in the parts list's H-16213 and the bowl cable H-15870. Stopping the T.15 RAMP LIGHTS TEST switches G.I. 0 and 3 off and no other string; PinMAME's lamps 91-98 do not follow the G.I. (see lamp 91). The retained VPW script gates its whole ramp chase with G.I. 0 and its bowl chase with G.I. 3; the machine feeds the ramp's rear board A-16089 and the bowl's A-15672 from this string (owners' reports, chase-light-owners.md), sixteen #86 bulbs. No source measures their places on the ramp and in the bowl, so it has no placement.",
+        "quantity": 16
       },
       "provenance": {
         "source_refs": [
@@ -12186,9 +12243,10 @@
           "vpx-script.cftbl-vpw-1-0",
           "parts-list.bally.creature-from-the-black-lagoon.1992.ipdb",
           "runtime.creature.ramp-lights-test",
-          "runtime.creature.p3.ramp-lights-test"
+          "runtime.creature.p3.ramp-lights-test",
+          "report.creature.owners"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Fliptronic power driver board",
@@ -12218,13 +12276,14 @@
       "kind": "gi",
       "label": "Insert/Playfield Lower",
       "physical": {
-        "notes": "Printed general-illumination string 05 'Insert/Playfield Lower', driver Q12, drive J120-11 / J121-11 (insert) (White-Violet), voltage J120-6 / J121-6 (insert); printed playfield bulb #44 and backbox insert bulb #555. The retained script's UpdateGI drives the Light collection GI_Lower (l140a-l140h) for it. Those lights are invisible sources for the table's baked light maps (no bulb mesh), not modelled sockets, and the manual prints no per-string bulb count and no drawing locates G.I. bulbs, so the placements are only candidates for where the string's bulbs sit and the device carries no quantity."
+        "notes": "Printed general-illumination string 05 'Insert/Playfield Lower', driver Q12, drive J120-11 / J121-11 (insert) (White-Violet), voltage J120-6 / J121-6 (insert); printed playfield bulb #44 and backbox insert bulb #555. 6 bulbs on the playfield, each placed at the middle of the hole that holds its socket, measured on bare boards. Socket 1 below the right slingshot has a violet pair, the colour of the string's return wire, and a yellow wire to socket 2. The yellow wires of sockets 3-6 run into the loom, so their string is inferred and they stay observed. The retained script's UpdateGI drives the Light collection GI_Lower (l140a-l140h) for it, invisible light-map sources that do not stand at the sockets and are divided between the strings differently. The number of #555 bulbs on the backbox insert is not printed, so the device carries no quantity. gi.string-4.emitter.3 lies outside the controls of one of its pictures (board-c: 0 beyond its controls, largest leave-one-out error 0.0036; board-a: 0.0406 beyond its controls, 2 controls held out over 0.0968, worst error 0.0029; the two boards agree within 0.0013)."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.creature-from-the-black-lagoon.1992",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.cftbl-vpw-1-0"
+          "vpx-script.cftbl-vpw-1-0",
+          "photo.creature.boards-and-undersides"
         ],
         "status": "validated"
       },
@@ -12234,116 +12293,88 @@
             "id": "gi.string-4.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.698954,
-            "y": 0.764977
+            "x": 0.701,
+            "y": 0.765
           },
           {
             "id": "gi.string-4.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.734188,
-            "y": 0.732486
+            "x": 0.735,
+            "y": 0.733
           },
           {
             "id": "gi.string-4.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.85784,
-            "y": 0.626451
+            "x": 0.859,
+            "y": 0.627
           },
           {
             "id": "gi.string-4.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.208266,
-            "y": 0.764557
+            "x": 0.21,
+            "y": 0.765
           },
           {
             "id": "gi.string-4.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.174001,
-            "y": 0.732271
+            "x": 0.175,
+            "y": 0.733
           },
           {
             "id": "gi.string-4.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
+                "photo.creature.boards-and-undersides",
+                "measurement.creature.photo-register"
               ],
-              "status": "candidate"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.055688,
-            "y": 0.620076
-          },
-          {
-            "id": "gi.string-4.emitter.7",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
-              ],
-              "status": "candidate"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.056388,
-            "y": 0.554341
-          },
-          {
-            "id": "gi.string-4.emitter.8",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.cftbl-vpw-1-0",
-                "vpx-script.cftbl-vpw-1-0"
-              ],
-              "status": "candidate"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.862454,
-            "y": 0.510875
+            "x": 0.057,
+            "y": 0.62
           }
         ],
-        "status": "candidate"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC Fliptronic power driver board",
@@ -12388,6 +12419,15 @@
       "attribution": "Bally Manufacturing Corporation; scan hosted by arcade-museum.com",
       "excerpts": [
         {
+          "id": "excerpt.creature.jet-bumper-assembly",
+          "locator": "PDF page 77, printed 2-17, A-15545-3 Jet Bumper Assembly and A-9415-2 Jet Bumper Coil Assembly",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.creature-from-the-black-lagoon.1992/jet-bumper-assembly.md",
+          "reviewed": true,
+          "sha256": "3440691127900205700fd629fcc3a93a7ae1fcd2754201694894cc9c782524ac",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
           "id": "excerpt.creature.switch-locations",
           "image": "evidence/excerpts/bally.creature-from-the-black-lagoon.1992/switch-locations.webp",
           "image_derivation": "Creature_From_The_Black_Lagoon_OPS.pdf page 101, crop box 0.065,0.17,0.44,0.83, scanned page rendered at its native resolution (embedded image xref 426, 1727px across 8.64in), rendered at 200 dpi, 637x1541 WebP quality 80",
@@ -12408,7 +12448,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.creature-from-the-black-lagoon.1992/switch-drawing.md",
           "reviewed": true,
-          "sha256": "60e7a1e12c5aa5267cdbd3c785b490743639e8dfacf6d9779ad55d938641d1c7",
+          "sha256": "a56e9eb236afb94c02fe1f23ce480677824f7dbe4dec8d203709761ed0dbf544",
           "transcribed_by": "curator, read from the rendered page"
         },
         {
@@ -12535,7 +12575,7 @@
       "id": "manual.bally.creature-from-the-black-lagoon.1992",
       "kind": "manual",
       "license": "NOASSERTION",
-      "locator": "134-page scan of the Bally Creature from the Black Lagoon operations manual with an OCR text layer that garbles its tables, retrieved from arcade-museum.com. Every table used here was read from rendered pages: PDF 97 (printed 2-37) the cable list, PDF 100, 101 and 103 (2-40, 2-41, 2-43) the lamp, switch and solenoid/flasher location lists and drawings, PDF 106, 108 and 109 (3-2, 3-4, 3-5) the switch matrix, lamp matrix and solenoid/flasher table, PDF 118-120 (3-14 to 3-16) the Chase Light II board and schematic and the flipper opto board, PDF 123 (3-19) the Fliptronic II connector list and PDF 127 (3-23) the Power Driver Board connectors.",
+      "locator": "134-page scan of the Bally Creature from the Black Lagoon operations manual with an OCR text layer that garbles its tables, retrieved from arcade-museum.com. Every table used here was read from rendered pages: PDF 77 (printed 2-17) the jet bumper assemblies, PDF 97 (2-37) the cable list, PDF 100, 101 and 103 (2-40, 2-41, 2-43) the lamp, switch and solenoid/flasher location lists and drawings, PDF 106, 108 and 109 (3-2, 3-4, 3-5) the switch matrix, lamp matrix and solenoid/flasher table, PDF 118-120 (3-14 to 3-16) the Chase Light II board and schematic and the flipper opto board, PDF 123 (3-19) the Fliptronic II connector list and PDF 127 (3-23) the Power Driver Board connectors.",
       "original_filename": "Creature_From_The_Black_Lagoon_OPS.pdf",
       "rights": "NOASSERTION",
       "sha256": "d84d28a807505339f57676e0222adc6cc6fe7bef7371d31f9a9076ec33021d97",
@@ -12693,8 +12733,61 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "2026-10-23 factory location-drawing callout check of PDF 100, 101 and 103 (printed 2-40, 2-41, 2-43): every callout transcribed by readers working only from the committed drawing crops, per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py), and the placements no table object supplies are measured on the drawings. Reads, tiles and the seed generator are retained under review-artifacts with a pinned manifest.",
-      "sha256": "b13c796bf2aa815e1b630bcc5b493066229b7c7de9898681689d1becf91dde25",
+      "sha256": "6ecce46dc2fc92e33c33c6a044b3b8c5fa6d872091c0025fb6825efc25278146",
       "uri": "internal:tools/seeds/bally/creature-from-the-black-lagoon-1992-callouts.json"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "Pinside members and the makers of the board scans",
+      "excerpts": [
+        {
+          "id": "excerpt.creature.playfield-photographs",
+          "locator": "What the retained pictures show",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.creature-from-the-black-lagoon.1992/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "cb5ea21b4706d96adc5a11d32429ee67d35d85e295aee6289da98b517b827ad1",
+          "transcribed_by": "curator, read on enlargements of the photographs; wire colours by an independent reader"
+        }
+      ],
+      "id": "photo.creature.boards-and-undersides",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Scans and photographs of three bare boards from the local table-resource library, the undersides of the machines of four owners and the chase-lamp boards of two, from that topic and five others; the hash is that of manifest.json beside the retained copies in external:pinmame-review-artifacts/creature-from-the-black-lagoon-1992/playfield-photographs-2026-12-25, whose README.md names the source of each file",
+      "sha256": "e4927b9cc14eca03435116c1079f0ad3a5f361e6dca82b1c8c6b1f19e204b6fe",
+      "uri": "https://pinside.com/pinball/forum/topic/cfbl-restoration-snack-bar-is-open"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "This repository",
+      "id": "measurement.creature.photo-register",
+      "kind": "human_review",
+      "license": "MIT",
+      "locator": "Pixel readings of three bare boards and three undersides with their controls, checked by tools/creature_register.py; the raw readings are retained beside the pictures",
+      "sha256": "760c615b90710003ad138754a5eb4061beb488883b5d2d2c95513654b040100d",
+      "uri": "internal:tools/seeds/bally/creature-from-the-black-lagoon-1992-photo-register.json"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "The Pinside members who posted in the topics",
+      "excerpts": [
+        {
+          "id": "excerpt.creature.chase-light-owners",
+          "locator": "Posts on the chase boards and the jet bumpers, paraphrased",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.creature-from-the-black-lagoon.1992/chase-light-owners.md",
+          "reviewed": true,
+          "sha256": "7dbc4445be63348ae80d3fdf62661380a31bf148f0a404e431ad23e212d6d4e1",
+          "transcribed_by": "curator, paraphrased from the retained posts"
+        }
+      ],
+      "id": "report.creature.owners",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Posts 1169512, 1170184 and 1170254 of that topic and posts of seven others named in the excerpt; retained in external:pinmame-review-artifacts/creature-from-the-black-lagoon-1992/playfield-photographs-2026-12-25",
+      "original_filename": "owner-topics.json",
+      "sha256": "9fc66e6ff4306cb09a031fa19b28d0495ac27a8acf84bcc24018b6dad20dbdb9",
+      "uri": "https://pinside.com/pinball/forum/topic/cftbl-chase-ramp-lamp-lights-l1-and-l2-out-on-2-connected-strings"
     }
   ]
 }

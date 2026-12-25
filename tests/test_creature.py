@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
+import creature_register as register  # noqa: E402
 import creature_runtime_evidence as evidence_tool  # noqa: E402
 import curate_creature as curator  # noqa: E402
 import drawing_callouts  # noqa: E402
@@ -85,9 +86,9 @@ class CreatureTests(unittest.TestCase):
 		catalog = load(ROOT / "catalog/pinmame.json")
 		self.assertEqual(DRIVER_IDS, {item["id"] for item in catalog["drivers"] if item.get("machine_id") == MACHINE_ID})
 		record = next(item for item in catalog["machines"] if item["id"] == MACHINE_ID)
-		self.assertEqual(88, record["completion_score"])
+		self.assertEqual(94, record["completion_score"])
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["spatial_placement", "unresolved_conflicts"], self.definition["coverage"]["missing"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertEqual("complete", self.definition["knowledge"]["status"])
 		self.assertFalse(AUTHOR_READY_PATH.exists())
 
@@ -169,16 +170,15 @@ class CreatureTests(unittest.TestCase):
 		for address in range(91, 99):
 			lamp = self.lamps[address]
 			self.assertNotIn("spatial", lamp, address)
-			self.assertNotIn("quantity", lamp["physical"], address)
-			self.assertEqual("conflicted", lamp["provenance"]["status"], address)
+			self.assertEqual(4, lamp["physical"]["quantity"], address)
+			self.assertEqual("validated", lamp["provenance"]["status"], address)
+			self.assertIn("J4 feeds the chained ramp boards A-16087 and A-16088" if address < 95 else "J3 feeds the ramp board A-16089", lamp["physical"]["notes"], address)
 			self.assertIn("this address is 1 while string", lamp["physical"]["notes"], address)
 		for address in (0, 3):
 			self.assertNotIn("spatial", self.gi[address], address)
-			self.assertEqual("conflicted", self.gi[address]["provenance"]["status"], address)
-		(conflict,) = self.definition["conflicts"]
-		self.assertEqual("conflict.chase-light-board-group-assignment", conflict["id"])
-		self.assertIn("Resolution path:", conflict["description"])
-		self.assertNotIn("status", conflict)
+			self.assertEqual("validated", self.gi[address]["provenance"]["status"], address)
+			self.assertEqual(16, self.gi[address]["physical"]["quantity"], address)
+		self.assertEqual([], self.definition["conflicts"])
 		chase = load(RUNTIME_DIRECTORY / "creature-cftbl_l4-ramp-lights-test.json")["runtime"]["observations"]
 		self.assertEqual(list(range(91, 99)), chase["lamp_addresses_seen"])
 		self.assertEqual([20, 24, 31], chase["solenoid_addresses_seen"])
@@ -246,8 +246,8 @@ class CreatureTests(unittest.TestCase):
 		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.definition), seed.get("limit", drawing_callouts.LIMIT))
 		agreeing = {pid for pid, decision in decisions["placements"].items() if decision["agrees"]}
 		self.assertEqual(set(seed["checks"]), set(decisions["placements"]))
-		self.assertEqual({"lamp.matrix-25.emitter", "lamp.matrix-26.emitter"}, set(seed["checks"]) - agreeing)
-		self.assertEqual(88, len(seed["checks"]))
+		self.assertEqual(set(seed["checks"]), agreeing)
+		self.assertEqual((96, 18, 8), (len(seed["checks"]), len(seed["measurements"]), len(seed["excluded_checks"])))
 		for pid in seed["checks"]:
 			placement = self._placement(pid)
 			self.assertEqual("validated" if pid in agreeing else "observed", placement["provenance"]["status"], pid)
@@ -259,30 +259,46 @@ class CreatureTests(unittest.TestCase):
 			expected = tuple(min(max(value, 0.0), 1.0) for value in measurement["normalized"])
 			self.assertEqual(expected, (placement["x"], placement["y"]), pid)
 		for pid in seed["excluded_checks"]:
-			expected = "observed" if pid in curator.UNCHECKED_TROUGH_PLACEMENTS else "validated"
-			self.assertEqual(expected, self._placement(pid)["provenance"]["status"], pid)
-		self.assertLessEqual(curator.UNCHECKED_TROUGH_PLACEMENTS, set(seed["excluded_checks"]))
+			self.assertEqual("validated", self._placement(pid)["provenance"]["status"], pid)
 		self.assertEqual(set(curator.callout_checks()) - set(seed["excluded_checks"]), set(seed["checks"]))
 		# The drawing transposes 16 and 17; the ROM's awards follow the table.
 		subways = load(RUNTIME_DIRECTORY / "creature-cftbl_l4-subway-awards.json")["runtime"]["observations"]
 		self.assertEqual({"16": 21, "17": 53}, subways["switch_to_lamp"])
 		self.assertLess(self._placement("switch.matrix-16.sensor")["x"], self._placement("switch.matrix-17.sensor")["x"])
 
-	def test_gi_light_map_sources_are_only_candidates(self) -> None:
-		for address in (1, 2, 4):
-			spatial = self.gi[address]["spatial"]
-			self.assertEqual("candidate", spatial["status"], address)
-			self.assertTrue(all(p["provenance"]["status"] == "candidate" for p in spatial["placements"]), address)
+	def test_only_gi_sockets_with_a_traced_wire_are_validated(self) -> None:
+		expected = {1: ({2, 3, 5, 8, 9, 10}, {3, 5, 8, 9}), 2: ({1, 2, 3, 5, 6, 7, 8}, set()), 4: ({1, 2, 3, 4, 5, 6}, {1, 2})}
+		for address, (sockets, traced) in expected.items():
+			placements = {int(p["id"].rsplit(".", 1)[1]): p for p in self.gi[address]["spatial"]["placements"]}
+			self.assertEqual(sockets, set(placements), address)
+			self.assertEqual(traced, {number for number, p in placements.items() if p["provenance"]["status"] == "validated"}, address)
+			self.assertEqual({"validated", "observed"} if traced else {"observed"}, {p["provenance"]["status"] for p in placements.values()}, address)
+			self.assertEqual("observed", self.gi[address]["spatial"]["status"], address)
 			self.assertNotIn("quantity", self.gi[address]["physical"], address)
 		report = load(SPATIAL_REPORT_PATH)
 		self.assertEqual(sorted([f"lamp.chase-{address}" for address in range(91, 99)] + ["gi.string-0", "gi.string-3"]), report["without_placements"])
+
+	def test_the_photo_register_measures_the_placements(self) -> None:
+		seed = register.load()
+		positions = register.measure(seed)["positions"]
+		self.assertEqual(28, len(positions))
+		for name, item in positions.items():
+			placement = self._placement(name)
+			self.assertEqual((item["x"], item["y"]), (placement["x"], placement["y"]), name)
+			self.assertIn(curator.REGISTER_SOURCE, placement["provenance"]["source_refs"], name)
+		for name, shared in curator.SHARED_MEASUREMENTS.items():
+			self.assertEqual((positions[shared]["x"], positions[shared]["y"]), (self._placement(name)["x"], self._placement(name)["y"]), name)
+		moved = register.load()
+		moved["objects"]["Trigger.sw37"]["x"] += 0.05
+		with self.assertRaises(ValueError):
+			register.measure(moved)
 
 	def test_the_curator_reproduces_every_artifact(self) -> None:
 		curator.check()
 		self.assertEqual(DEFINITION_PATH.read_bytes(), curator.SEED_PATH.read_bytes())
 		note = KNOWLEDGE_PATH.read_text(encoding="utf-8")
 		self.assertNotIn("\r", note)
-		for phrase in ("conflict.chase-light-board-group-assignment", "three strings", "Resolution", "116", "CREATURE FL. 1"):
+		for phrase in ("A-16087 and A-16088, the front section", "never\n  had lights", "three strings", "Resolution", "116", "CREATURE FL. 1"):
 			self.assertIn(phrase, note)
 		result = subprocess.run([sys.executable, str(ROOT / "tools/curate_creature.py")], capture_output=True, text=True, encoding="utf-8",
 			env={**os.environ, "PYTHONPATH": f"{ROOT / 'src'}{os.pathsep}{ROOT / 'tools'}"})
@@ -329,6 +345,20 @@ class CreatureTests(unittest.TestCase):
 		seed = load(curator.CALLOUT_SEED_PATH)
 		self.assertGreater(drawing_callouts.verify_retained(seed, ROOT, None, root), 0)
 
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
+	def test_the_retained_photographs_match_their_manifest(self) -> None:
+		root = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
+		directory = root / curator.PHOTO_DIRECTORY
+		data = (directory / "manifest.json").read_bytes()
+		self.assertEqual(curator.PHOTO_MANIFEST_SHA256, hashlib.sha256(data).hexdigest())
+		files = {item["path"]: item for item in json.loads(data)["files"]}
+		present = {path.name for path in directory.iterdir()} - {"manifest.json", "manifest.sha256"}
+		self.assertEqual(present, set(files))
+		for name, item in files.items():
+			self.assertEqual(item["sha256"], hashlib.sha256((directory / name).read_bytes()).hexdigest(), name)
+		self.assertEqual(curator.OWNER_TOPICS_SHA256, files["owner-topics.json"]["sha256"])
+		register.verify_images(register.load(), {"review-artifacts": root})
+
 	@unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained VPX evidence root is not configured")
 	def test_the_retained_vpx_extraction_matches_its_pinned_identity(self) -> None:
 		root = Path(os.environ["PINMAME_VPX_SOURCES_ROOT"])
@@ -336,6 +366,7 @@ class CreatureTests(unittest.TestCase):
 		self.assertEqual(curator.EXTRACTION_FILE_COUNT, len(manifest["files"]))
 		table = root / "bally" / "creature-from-the-black-lagoon-1992" / "vpw-1-0" / "source" / curator.TABLE_NAME
 		self.assertEqual(curator.TABLE_SHA256, hashlib.sha256(table.read_bytes()).hexdigest())
+		self.assertGreater(register.verify_objects(register.load(), root / curator.EXTRACTION_RELATIVE_PATH), 10)
 		script = root / curator.EXTRACTION_RELATIVE_PATH / "script.vbs"
 		self.assertEqual(SCRIPT_SHA256, hashlib.sha256(script.read_bytes()).hexdigest())
 		lines = script.read_bytes().decode("latin-1").splitlines()

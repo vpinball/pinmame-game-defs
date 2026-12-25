@@ -48,6 +48,10 @@
       "label": "3",
       "page": "2-43"
     },
+    "device.outhole.effect": {
+      "label": "12",
+      "page": "2-43"
+    },
     "device.right-jet.effect": {
       "label": "14",
       "page": "2-43"
@@ -74,6 +78,18 @@
     },
     "device.top-right-popper.effect": {
       "label": "1",
+      "page": "2-43"
+    },
+    "device.trough-ball-release.effect": {
+      "label": "04",
+      "page": "2-43"
+    },
+    "device.up-down-ramp-down.effect": {
+      "label": "26",
+      "page": "2-43"
+    },
+    "device.up-down-ramp-up.effect": {
+      "label": "23",
       "page": "2-43"
     },
     "lamp.matrix-11.emitter": {
@@ -118,14 +134,6 @@
     },
     "lamp.matrix-24.emitter": {
       "label": "24",
-      "page": "2-40"
-    },
-    "lamp.matrix-25.emitter": {
-      "label": "25",
-      "page": "2-40"
-    },
-    "lamp.matrix-26.emitter": {
-      "label": "26",
       "page": "2-40"
     },
     "lamp.matrix-27.emitter": {
@@ -212,6 +220,10 @@
       "label": "48",
       "page": "2-40"
     },
+    "lamp.matrix-51.emitter": {
+      "label": "51",
+      "page": "2-40"
+    },
     "lamp.matrix-52.emitter": {
       "label": "52",
       "page": "2-40"
@@ -292,6 +304,10 @@
       "label": "37",
       "page": "2-41"
     },
+    "switch.matrix-38.sensor": {
+      "label": "38",
+      "page": "2-41"
+    },
     "switch.matrix-41.sensor": {
       "label": "41",
       "page": "2-41"
@@ -340,6 +356,22 @@
       "label": "54",
       "page": "2-41"
     },
+    "switch.matrix-55.sensor": {
+      "label": "55",
+      "page": "2-41"
+    },
+    "switch.matrix-56.sensor": {
+      "label": "56",
+      "page": "2-41"
+    },
+    "switch.matrix-57.sensor": {
+      "label": "57",
+      "page": "2-41"
+    },
+    "switch.matrix-58.sensor": {
+      "label": "58",
+      "page": "2-41"
+    },
     "switch.matrix-63.sensor": {
       "label": "63",
       "page": "2-41"
@@ -358,14 +390,10 @@
     "device.lower-left-flipper-power.effect": "the solenoid drawing prints no symbol for the flipper coils (the Flipper Coils list is marked '*Not shown'); the placement projects the winding onto the flipper pivot",
     "device.lower-right-flipper-hold.effect": "the solenoid drawing prints no symbol for the flipper coils (the Flipper Coils list is marked '*Not shown'); the placement projects the winding onto the flipper pivot",
     "device.lower-right-flipper-power.effect": "the solenoid drawing prints no symbol for the flipper coils (the Flipper Coils list is marked '*Not shown'); the placement projects the winding onto the flipper pivot",
-    "device.outhole.effect": "square 12 is drawn on the A-8039-3 outhole kicker below the trough's outhole end; the placement projects the coil onto the outhole ball seat (Kicker sw55) it kicks",
-    "device.trough-ball-release.effect": "square 04 is drawn at the trough's exit end on the B-9362-L-2 ball release coil and bracket beside the trough; the placement projects the coil onto the trough-exit ball seat (Kicker sw56) it kicks",
+    "lamp.matrix-25.emitter": "the drawing prints no balloon 25; the placement is measured on three bare boards (tools/creature_register.py)",
+    "lamp.matrix-26.emitter": "the drawing prints no balloon 26; the placement is measured on three bare boards (tools/creature_register.py)",
     "switch.matrix-16.sensor": "the drawing transposes callouts 16 and 17: its 16 points at the centre hole and its 17 at the left hole, but the ROM advances K-I-S-S for switch 16 and opens the Snack Bar for switch 17 (evidence/runtime/wpc-fliptronic/creature-cftbl_l4-subway-awards.json), the game rules put K-I-S-S on the left hole and the Snack Bar on the centre hole, and the printed names (Left Subway, Center Subway) agree; the retained table binds sw16 at the left hole",
-    "switch.matrix-17.sensor": "the drawing transposes callouts 16 and 17 (see switch.matrix-16): switch 17 is the centre (Snack Bar) hole's subway switch, where the retained table binds sw17",
-    "switch.matrix-55.sensor": "balloon 55 is printed on the outhole end of the trough without a pointer, like balloons 56-58 on the trough body, each one ball position up the trough from the switch it names; the placement is the outhole ball seat Kicker sw55 and stays observed",
-    "switch.matrix-56.sensor": "balloon 56 is printed on the trough without a pointer, one ball position up the trough from the switch it names (see switch.matrix-55), so it marks another position; the placement is the trough ball seat Kicker sw56 and stays observed",
-    "switch.matrix-57.sensor": "balloon 57 is printed on the trough without a pointer, one ball position up the trough from the switch it names (see switch.matrix-55), so it marks another position; the placement is the trough ball seat Kicker sw57 and stays observed",
-    "switch.matrix-58.sensor": "balloon 58 is printed on the trough without a pointer, one ball position up the trough from the switch it names (see switch.matrix-55), so it marks another position; the placement is the trough ball seat Kicker sw58 and stays observed"
+    "switch.matrix-17.sensor": "the drawing transposes callouts 16 and 17 (see switch.matrix-16): switch 17 is the centre (Snack Bar) hole's subway switch, where the retained table binds sw17"
   },
   "format": "pinmame-drawing-callouts",
   "limit": 0.07,
@@ -386,36 +414,6 @@
       ],
       "point": "symbol_centre"
     },
-    "device.up-down-ramp-down.effect": {
-      "device": "device.up-down-ramp-down",
-      "label": "26",
-      "normalized": [
-        0.188,
-        0.113
-      ],
-      "note": "Up/Down Ramp (down) coil AE-26-1200 (under the playfield): square 26 is drawn on the same assembly directly below square 23.",
-      "page": "2-43",
-      "pixel": [
-        157.5,
-        191.5
-      ],
-      "point": "symbol_centre"
-    },
-    "device.up-down-ramp-up.effect": {
-      "device": "device.up-down-ramp-up",
-      "label": "23",
-      "normalized": [
-        0.187,
-        0.082
-      ],
-      "note": "Up/Down Ramp (up) coil SM1-2B-900-DC (under the playfield): square 23 is drawn on the A-16042 Lift Ramp Assembly at the head of the left ramp.",
-      "page": "2-43",
-      "pixel": [
-        157.0,
-        144.0
-      ],
-      "point": "symbol_centre"
-    },
     "lamp.matrix-18.emitter": {
       "device": "lamp.matrix-18",
       "label": "18",
@@ -430,21 +428,6 @@
         100.5
       ],
       "point": "symbol_centre"
-    },
-    "lamp.matrix-51.emitter": {
-      "device": "lamp.matrix-51",
-      "label": "51",
-      "normalized": [
-        0.563,
-        0.389
-      ],
-      "note": "Snack Bar lamp: callout 51's pointer ends below the right ramp's mouth.",
-      "page": "2-40",
-      "pixel": [
-        436.5,
-        728.5
-      ],
-      "point": "arrow_tip"
     },
     "lamp.matrix-55.emitter": {
       "device": "lamp.matrix-55",
@@ -640,21 +623,6 @@
         407.5
       ],
       "point": "arrow_tip"
-    },
-    "switch.matrix-38.sensor": {
-      "device": "switch.matrix-38",
-      "label": "38",
-      "normalized": [
-        0.169,
-        0.118
-      ],
-      "note": "Ramp Up/Down switch (under the playfield, on the A-16042 Lift Ramp Assembly): balloon 38 is printed on the lift ramp without a pointer, beside squares 23 and 26 of the same assembly's coils on the solenoid drawing.",
-      "page": "2-41",
-      "pixel": [
-        152.5,
-        209.6
-      ],
-      "point": "label_beside_part"
     },
     "switch.matrix-61.sensor": {
       "device": "switch.matrix-61",

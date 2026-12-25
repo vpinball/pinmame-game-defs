@@ -14,8 +14,8 @@ What the drawing shows, as printed:
   (Taillight Park) award on the left hole and the Snack Bar on the centre hole, and the ROM awards K-I-S-S for switch
   16 and the Snack Bar for switch 17 (runtime evidence `creature-cftbl_l4-subway-awards.json`): the drawing transposes
   the two callouts.
-- Balloons 55-58 sit in a row without pointers along the trough, each one ball position up the trough from the switch
-  it names, 55 on the outhole end.
+- Balloons 55-58 sit in a row without pointers along the trough, 55 on the outhole end and 56 at the upper end. Each lies
+  within 0.015 of the switch that photographs of the undersides show (`playfield-photographs.md`).
 - Balloon 38 sits without a pointer on the lift ramp at the head of the left ramp.
 - Balloon 13 below the outline at the lower left, without a pointer: the Start button in the cabinet. The tilt, slam
   tilt, coin door and Fliptronic switches carry no balloon.

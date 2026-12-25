@@ -1,7 +1,7 @@
 """Curate the physical Bally Creature from the Black Lagoon (1992) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail, runtime-derived
-fact and table coordinate as a literal and reads one committed seed (the factory-drawing callout check), so
+fact and table coordinate as a literal and reads two committed seeds (the factory-drawing callout check and the photo register), so
 regeneration reproduces the canonical artifact byte-for-byte without reading the external evidence roots.
 ``--check`` refuses drift, and ``--regenerate`` is the only path that writes the definition, its pinned seed and its
 spatial report.
@@ -10,6 +10,7 @@ spatial report.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import os
 import re
@@ -17,15 +18,15 @@ from pathlib import Path
 from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
+import creature_register as register
 import drawing_callouts
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 MACHINE_ID = "bally.creature-from-the-black-lagoon.1992"
-# Partial: the 32 chase bulbs of the swirl ramp and the bowl cannot be placed on their strings, so lamps 91-98 and G.I.
-# 0 and 3 carry no placement, and the manual's chase-board diagram and its parts list disagree on which ramp boards each
-# group drives (conflict.chase-light-board-group-assignment).
+# Partial: the 32 chase bulbs stand on flexible boards on the swirl ramp and in the bowl and nothing measures their
+# places, so lamps 91-98 and G.I. 0 and 3 carry no placement; other parts rest on one drawing without an enclosed fit.
 PARTIAL_PATH = ROOT / "machines/partial/bally/creature-from-the-black-lagoon-1992.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/bally/creature-from-the-black-lagoon-1992.json"
 DEFINITION_PATH = PARTIAL_PATH
@@ -55,6 +56,12 @@ P3_FLASHER_TEST_SOURCE = "runtime.creature.p3.flasher-test"
 P3_EDGES_SOURCE = "runtime.creature.p3.switch-edges-fliptronic"
 P3_FLIPPER_TEST_SOURCE = "runtime.creature.p3.flipper-coil-test"
 P3_RAMP_LIGHTS_SOURCE = "runtime.creature.p3.ramp-lights-test"
+PHOTO_SOURCE = "photo.creature.boards-and-undersides"
+REGISTER_SOURCE = "measurement.creature.photo-register"
+OWNER_SOURCE = "report.creature.owners"
+PHOTO_DIRECTORY = "creature-from-the-black-lagoon-1992/playfield-photographs-2026-12-25"
+PHOTO_MANIFEST_SHA256 = "e4927b9cc14eca03435116c1079f0ad3a5f361e6dca82b1c8c6b1f19e204b6fe"
+OWNER_TOPICS_SHA256 = "9fc66e6ff4306cb09a031fa19b28d0495ac27a8acf84bcc24018b6dad20dbdb9"
 EVIDENCE_DIRECTORY = "evidence/runtime/wpc-fliptronic"
 
 TABLE_NAME = "Creature from the Black Lagoon (Williams 1992) VPW v1.0.vpx"
@@ -220,10 +227,10 @@ SWITCH_NOTES = {
 		'The Switch Locations and Switch Matrix pages name it by its rule ("Start Combo"); it is the right return lane, wired and placed as '
 		"the mirror of 52 (Left Return Lane)."
 	),
-	55: "The outhole switch at the left end of the trough; the outhole kicker (solenoid 12) kicks a drained ball from here into the trough.",
-	56: "The trough position at the ball release (solenoid 4), which feeds the shooter lane.",
-	57: "The middle trough position.",
-	58: "The trough position nearest the outhole.",
+	55: "The outhole switch at the left end of the trough; the outhole kicker (solenoid 12) kicks a drained ball from here into the trough. The placement is its roller.",
+	56: "The trough position at the ball release (solenoid 4), which feeds the shooter lane. The placement is the end of its crank wire in the channel.",
+	57: "The middle trough position. The placement is the end of its crank wire over the channel.",
+	58: "The trough position nearest the outhole. The placement is the point where its crank wire enters the slot of the trough plate.",
 	62: "The switch at the head of the swirl ramp, where the ramp drawing (printed 2-44) puts the A-15621 ramp's switch.",
 	64: "The switch at the top of the upper (Creature) ramp, where the ramp drawing (printed 2-44) puts the A-15622 ramp's switch.",
 	65: "The micro switch on the A-15993 bowl assembly; the ball passes it as it circles the bowl.",
@@ -239,17 +246,25 @@ TABLE_OFFSETS = {
 	64: "The retained table binds sw64 at the head of the swirl ramp, where both drawings put switch 62 (see switch 62).",
 }
 DRAWING = "drawing"
-# Raw VPX coordinates of the object the retained script binds to each switch, or DRAWING for a drawing measurement.
+# A placement that tools/creature_register.py measures on pictures of the boards.
+MEASURED = "measured"
+# Placements that take the measurement of another part of their mechanism: the lift ramp's three devices share the opening
+# in the board that the A-16042 assembly works through, and the outhole kicker takes the roller of the switch it serves.
+SHARED_MEASUREMENTS = {
+	"device.up-down-ramp-down.effect": "device.up-down-ramp-up.effect", "switch.matrix-38.sensor": "device.up-down-ramp-up.effect",
+	"device.outhole.effect": "switch.matrix-55.sensor",
+}
+# Raw VPX coordinates of the object the retained script binds to each switch, DRAWING for a drawing measurement or MEASURED.
 SWITCH_POSITIONS: dict[int, list[Any]] = {
 	15: [(54.88843, 435.2344)], 16: [(185.70245, 895.2191)], 17: [(440.02298, 836.84863)], 18: [DRAWING],
 	25: [(506.74835, 211.56068)], 26: [(598.0778, 203.31921)], 27: [(690.0637, 192.31628)], 28: [(781.71173, 181.59569)],
 	33: [(596.6361, 582.17413)], 34: [(818.87225, 777.9191)], 35: [DRAWING], 36: [DRAWING], 37: [(802.25464, 1286.8251)],
-	38: [DRAWING],
+	38: [MEASURED],
 	41: [(174.0728, 1062.7982)], 42: [(174.49063, 992.6859)], 43: [(528.09686, 970.78)], 44: [(547.03046, 1037.8466)],
 	45: [(490.05524, 396.90234)], 46: [(703.3054, 396.61447)],
 	47: [(217.26187333333334, 1589.8259333333333)], 48: [(659.79007, 1590.6405333333332)],
 	51: [(55.075928, 1602.518)], 52: [(127.55868, 1603.0255)], 53: [(749.60803, 1602.383)], 54: [(820.8035, 1601.9904)],
-	55: [(453.89474, 2097.9526)], 56: [(785.05237, 1914.9645)], 57: [(729.40393, 1946.2665)], 58: [(675.2189, 1979.2662)],
+	55: [MEASURED], 56: [MEASURED], 57: [MEASURED], 58: [MEASURED],
 	61: [DRAWING], 62: [DRAWING], 63: [(404.9699, 161.00128)], 64: [DRAWING], 65: [(810.6823, 1697.7782)],
 	66: [(907.2565, 1913.9208)],
 }
@@ -258,7 +273,7 @@ SWITCH_OBJECTS = {
 	33: "Bumper Bumper3", 34: "Kicker sw34", 37: "Kicker sw37", 41: "HitTarget sw41", 42: "HitTarget sw42", 43: "HitTarget sw43",
 	44: "HitTarget sw44", 45: "Bumper Bumper1", 46: "Bumper Bumper2", 47: "Wall LeftSlingShot (centroid of its points)",
 	48: "Wall RightSlingShot (centroid of its points)", 51: "Trigger sw51", 52: "Trigger sw52", 53: "Trigger sw53", 54: "Trigger sw54",
-	55: "Kicker sw55", 56: "Kicker sw56", 57: "Kicker sw57", 58: "Kicker sw58", 63: "Trigger sw63", 65: "Trigger sw65", 66: "Trigger sw66",
+	63: "Trigger sw63", 65: "Trigger sw65", 66: "Trigger sw66",
 }
 # Fliptronic block (switch-matrix.md, fliptronic-ii-board.md, flipper-opto-board.md):
 # public -> (label, wire, connector, printed F number, switch type, role, availability).
@@ -386,7 +401,7 @@ SOLENOID_NOTES = {
 	9: "The two back flashers in the top left and top right corners of the playfield (the Locations list prints 'Top Left & Right Flashers', two #89).",
 	10: "The bowl flasher (A-9359) at the whirlpool bowl, with two #906 bulbs on the backbox insert.",
 	11: "The Locations list prints it 'Hologram Creature Flasher (Insert)' with two #906 bulbs and no playfield entry: both bulbs are on the backbox insert.",
-	12: "Outhole kicker (A-8039-3) under the trough's outhole end: kicks a drained ball from switch 55 into the trough.",
+	12: "Outhole kicker (A-8039-3) under the trough's outhole end: kicks a drained ball from switch 55 into the trough. No picture shows the kicker, so the placement projects it onto the roller of switch 55; the solenoid drawing (printed 2-43) draws square 12 0.04 below it.",
 	13: "Top left jet bumper coil (A-9415-2); scoring switch 45.",
 	14: "Top right jet bumper coil (A-9415-2); scoring switch 46.",
 	15: "Bottom jet bumper coil (A-9415-2); scoring switch 33.",
@@ -395,7 +410,8 @@ SOLENOID_NOTES = {
 		"Not a coil or a bulb: select line DRIV. 1 of the Chase Light II board A-15541 under the playfield. The board's 2N4403 Q18 turns "
 		"the driver's low into a high on the A inputs of both halves of a 74LS139 decoder, so solenoids 20 and 24 choose which of each "
 		"group's four chase strings goes dark (see lamps 91-98). The Solenoid/Flasher Table prints it 'Flasher' with part '#86', the chase "
-		"bulbs' type; the Power Driver Board connector list sends it to the board's J2-2, where the chase board's own page puts it on J2-1."
+		"bulbs' type. The Power Driver Board connector list sends it to the board's J2-2; the chase board's own page puts it on J2-1, and an "
+		"owner who found Blue-Gray, the wire of solenoid 24, on drive 2 confirms that page."
 	),
 	21: "The hologram push motor (14-7977, 48 VAC) of the A-15988 motor and cable assembly, under the playfield ('†Located under playfield').",
 	23: (
@@ -405,7 +421,7 @@ SOLENOID_NOTES = {
 	24: (
 		"Not a coil or a bulb: select line DRIVE. 2 of the Chase Light II board (2N4403 Q17 to the B inputs of both 74LS139 halves). The "
 		"Solenoid/Flasher Table prints it 'Low Power' with part '#86'; the Power Driver Board connector list sends it to the board's J2-1, "
-		"where the chase board's own page puts it on J2-2."
+		"but the chase board's own page puts it on J2-2, where an owner found its wire Blue-Gray."
 	),
 	25: "The two Start Movie flashers, one on each lane wall above the inlanes (two #89 on the playfield, no insert bulb).",
 	26: "The down coil (AE-26-1200) of the A-16042 Lift Ramp Assembly, with a tieback diode (footnote * J122-6, Violet-Green).",
@@ -416,19 +432,19 @@ SOLENOID_ROLES = {7: "cabinet.knocker", 11: "cabinet.insert-panel", 27: "cabinet
 	33: "cabinet.insert-panel", 34: "cabinet.insert-panel", 35: "cabinet.insert-panel", 36: "cabinet.insert-panel"}
 # Raw VPX coordinates of the object each solenoid's placement takes, or DRAWING.
 SOLENOID_POSITIONS: dict[int, list[Any]] = {
-	1: [(818.87225, 777.9191)], 2: [(109.28775, 738.3097)], 3: [(802.25464, 1286.8251)], 4: [(785.05237, 1914.9645)],
+	1: [(818.87225, 777.9191)], 2: [(109.28775, 738.3097)], 3: [(802.25464, 1286.8251)], 4: [MEASURED],
 	5: [(659.79007, 1590.6405333333332)], 6: [(217.26187333333334, 1589.8259333333333)], 8: [(827.8641, 1143.0247)],
-	9: [(72.48907, 67.832504), (896.9054, 93.02302)], 10: [(759.11017, 1795.496)], 12: [(453.89474, 2097.9526)],
+	9: [(72.48907, 67.832504), (896.9054, 93.02302)], 10: [(759.11017, 1795.496)], 12: [MEASURED],
 	13: [(490.05524, 396.90234)], 14: [(703.3054, 396.61447)], 15: [(596.6361, 582.17413)], 16: [(821.42303, 620.17896)],
 	17: [(53.041885, 1268.9775)], 18: [(682.303, 867.28876)], 19: [(178.98378, 419.1753)], 21: [DRAWING],
-	22: [(529.44226, 781.6267)], 23: [DRAWING], 25: [(52.712185, 942.5067), (820.017, 940.5652)], 26: [DRAWING],
+	22: [(529.44226, 781.6267)], 23: [MEASURED], 25: [(52.712185, 942.5067), (820.017, 940.5652)], 26: [MEASURED],
 	45: [(605.09, 1839.0)], 46: [(605.09, 1839.0)], 47: [(271.7546, 1839.0)], 48: [(271.7546, 1839.0)],
 }
 SOLENOID_OBJECTS = {
 	1: "the popper Kicker sw34 the coil kicks from (projection)", 2: "Light f2", 3: "the popper Kicker sw37 (projection)",
-	4: "the trough-exit ball seat Kicker sw56 the coil kicks from (projection)", 5: "Wall RightSlingShot (centroid of its points)",
+	5: "Wall RightSlingShot (centroid of its points)",
 	6: "Wall LeftSlingShot (centroid of its points)", 8: "Light f8", 9: "Lights f9 (left) and f9b (right)", 10: "Light f10",
-	12: "the outhole ball seat Kicker sw55 the kicker strikes (projection)", 13: "Bumper Bumper1", 14: "Bumper Bumper2",
+	13: "Bumper Bumper1", 14: "Bumper Bumper2",
 	15: "Bumper Bumper3", 16: "Light f16", 17: "Light f17", 18: "Light f18", 19: "Light f19", 22: "Light f22",
 	25: "Lights f25 (left) and f25b (right)", 45: "Flipper RightFlipper's pivot", 46: "Flipper RightFlipper's pivot",
 	47: "Flipper LeftFlipper's pivot", 48: "Flipper LeftFlipper's pivot",
@@ -478,7 +494,7 @@ LAMP_POSITIONS: dict[int, list[Any]] = {
 	11: [(503.13593, 102.427124)], 12: [(593.58795, 93.52061)], 13: [(687.52515, 83.676285)], 14: [(779.30365, 72.78169)],
 	15: [(533.0495, 497.1774)], 16: [(661.47235, 497.83652)], 17: [(604.011, 382.9561)], 18: [DRAWING],
 	21: [(214.1092, 1341.445)], 22: [(222.80566, 1284.9)], 23: [(243.30151, 1231.4684)], 24: [(278.42786, 1190.6813)],
-	25: [(143.6138, 1403.0112)], 26: [(124.96765, 1457.6073)], 27: [(153.48425, 1691.7328)],
+	25: [MEASURED], 26: [MEASURED], 27: [(153.48425, 1691.7328)],
 	28: [(53.33925, 1706.4656), (819.91797, 1700.2234)],
 	31: [(627.9112, 1496.1843)], 32: [(659.3338, 1418.8923)], 33: [(683.7814, 1345.385)], 34: [(717.5353, 1253.5405)],
 	35: [(746.4578, 1168.1364)], 36: [(760.3135, 1118.663)], 37: [(818.2061, 1015.9875), (817.8542, 873.3433)],
@@ -486,7 +502,7 @@ LAMP_POSITIONS: dict[int, list[Any]] = {
 	41: [(168.74643, 1226.5785)], 42: [(122.71624, 1172.4371)], 43: [(109.008766, 1116.7499)],
 	44: [(61.48176, 1014.9741), (60.601196, 873.984)], 45: [(343.28223, 912.8095)], 46: [(343.2113, 834.1399)],
 	47: [(344.32434, 762.7736)], 48: [(345.04626, 683.5857)],
-	51: [DRAWING], 52: [(424.84192, 892.05505)], 53: [(213.88728, 1069.6548)], 54: [(212.99535, 995.3015)],
+	51: [MEASURED], 52: [(424.84192, 892.05505)], 53: [(213.88728, 1069.6548)], 54: [(212.99535, 995.3015)],
 	55: [DRAWING], 56: [DRAWING], 57: [DRAWING], 58: [DRAWING],
 	61: [(437.89117, 1880.6482)], 62: [(228.61053, 797.9342)],
 	63: [DRAWING], 64: [DRAWING], 65: [DRAWING], 66: [DRAWING], 67: [DRAWING], 68: [DRAWING],
@@ -500,10 +516,12 @@ LAMP_NOTES = {
 		"rear edge (the drawing measures the box about 0.02 normalized behind it), and the retained table's Light L18 is a "
 		"placeholder off the playfield."
 	),
+	25: "The placement is the middle of its insert, 0.006 above and to the right of the retained table's Light L25; the lamp drawing (printed 2-40) prints no balloon 25.",
+	26: "The placement is the middle of its insert, within 0.003 of the retained table's Light L26; the lamp drawing (printed 2-40) prints no balloon 26.",
 	28: "Two bulbs, one at each outlane: the lamp drawing (printed 2-40) prints balloon 28 at both, and the retained table binds Lights L28 and L28b.",
 	37: "Two bulbs on the right lane's two inserts: the Lamp Locations list prints two assemblies (A-15728 and A-11271) and the lamp drawing (printed 2-40) draws two pointers 37; the retained table binds L37 and L37b.",
 	44: "Two bulbs on the left lane's two inserts: the Lamp Locations list prints two assemblies (A-15730 and A-11271) and the lamp drawing (printed 2-40) draws two pointers 44; the retained table binds L44 and L44b.",
-	51: "The retained table's Light L51 is a placeholder off the playfield (it models the insert only in its baked light maps), so the placement is measured on the lamp drawing (printed 2-40), where callout 51 ends below the right ramp's mouth.",
+	51: "The retained table's Light L51 is a placeholder off the playfield (it models the insert only in its baked light maps). The placement is the middle of the round hole that holds the lamp, whose socket the undersides show; the lamp drawing (printed 2-40) ends callout 51 0.011 from it.",
 	55: "Top socket of the four-socket A-14305 board in the centre of the swirl. The retained table's Light L55 is a placeholder off the playfield, so the placement is the socket centre measured on the lamp drawing (printed 2-40).",
 	56: "Second socket of the A-14305 board in the centre of the swirl, measured on the lamp drawing (printed 2-40); the table's L56 is a placeholder.",
 	57: "Third socket of the A-14305 board, measured on the lamp drawing (printed 2-40); the table's L57 is a placeholder.",
@@ -518,13 +536,6 @@ LAMP_NOTES = {
 }
 # Drawing measurements whose measured coordinate lies outside the playfield: the y the drawing gives is clamped.
 CLAMPED_MEASUREMENTS = {"lamp.matrix-18.emitter"}
-# The switch drawing labels the trough switches with pointerless balloons one ball position up the trough from the switches
-# they name, so it cannot check them; the trough switches and the two coils projected onto their ball seats stay observed.
-UNCHECKED_TROUGH_PLACEMENTS = {
-	"switch.matrix-55.sensor", "switch.matrix-56.sensor", "switch.matrix-57.sensor", "switch.matrix-58.sensor",
-	"device.trough-ball-release.effect", "device.outhole.effect",
-}
-
 # --- General illumination (solenoid-flasher-wiring.md, power-driver-board-connectors.md) ----------------------------
 # public -> (printed string, label, voltage connection, drive connection, drive wire, driver, playfield bulb, backbox bulb).
 GI_STRINGS = {
@@ -534,15 +545,30 @@ GI_STRINGS = {
 	3: ("04", "Sequential G.I. #2", "J120-5", "J120-10", "White-Green", "Q15", "#86", None),
 	4: ("05", "Insert/Playfield Lower", "J120-6 / J121-6 (insert)", "J120-11 / J121-11 (insert)", "White-Violet", "Q12", "#44", "#555"),
 }
-# The retained script's UpdateGI drives these Light collections for G.I. 1, 2 and 4 (raw VPX coordinates).
-GI_POSITIONS = {
-	1: [(848.0314, 564.2358), (761.52924, 944.7972), (583.14557, 922.69086), (355.67224, 360.6262), (106.71763, 694.26935),
-		(258.2822, 593.482), (107.28428, 423.7252)],
-	2: [(551.53107, 205.95128), (644.07306, 198.07965), (735.09753, 188.47542), (595.6668, 460.11108)],
-	4: [(673.792, 1653.8799), (707.7573, 1583.634), (826.9575, 1354.3866), (200.7687, 1652.9733), (167.73697, 1583.1692),
-		(53.68336, 1340.6044), (54.358036, 1198.4846), (831.4056, 1104.512)],
-}
+# The sockets of each string by placement number, all measured by tools/creature_register.py. Numbers that stood for lights of the
+# retained table without a socket (string 1: 1, 4, 6, 7; string 2: 4; string 4: 7, 8) are not used again.
+GI_SOCKETS = {1: (2, 3, 5, 8, 9, 10), 2: (1, 2, 3, 5, 6, 7, 8), 4: (1, 2, 3, 4, 5, 6)}
 GI_COLLECTIONS = {1: "GI_Middle (l141, l141b-l141g)", 2: "GI_Upper (l142a-l142d)", 4: "GI_Lower (l140a-l140h)"}
+# The sockets whose wires show the string: they carry the harness feed's colours or are chained in sight to one that does. The
+# others keep a measured position, but their string is inferred, so they stay observed.
+GI_TRACED = {1: (3, 5, 8, 9), 2: (), 4: (1, 2)}
+GI_WIRING_NOTES = {
+	1: (
+		"The harness feed White-Orange and Orange ends at socket 5 beside the A-13901 board, read on the machines of two owners, and at socket 3 "
+		"right of the centre hole; a yellow pair goes from socket 5 along the left edge to 8 and 9. The yellow wires of sockets 2 and 10 on the right "
+		"run into the loom towards socket 3, so their string is inferred and they stay observed."
+	),
+	2: (
+		"The sockets have yellow wires only, and the feed colour White-Yellow was not seen at any of them, so the string is inferred for all seven and they stay "
+		"observed: 1-3 between the P-A-I-D lanes, 5 at the right behind the F-I-L-M hole and 6 left of the left jet bumper are chained with each "
+		"other, and the pairs of 7 and 8 disappear under the loom beside the second pair of 6. The jet bumpers have no factory-wired lamp: the manual's assembly "
+		"A-15545-3 (printed 2-17) lists and draws none, a restorer states that they never had lights, and owners add their own."
+	),
+	4: (
+		"Socket 1 below the right slingshot has a violet pair, the colour of the string's return wire, and a yellow wire to socket 2. The yellow wires of "
+		"sockets 3-6 run into the loom, so their string is inferred and they stay observed."
+	),
+}
 
 
 def _file_sha256(path: Path) -> str:
@@ -620,16 +646,34 @@ def _placement_ids(identifier: str, role: str, count: int) -> list[str]:
 	return [f"{identifier}.{role}" + (f".{index}" if count > 1 else "") for index in range(1, count + 1)]
 
 
-def located(identifier: str, role: str, positions: list[Any], *source_refs: str, drawn: bool = True, status: str = "validated") -> dict[str, Any]:
+@functools.lru_cache(maxsize=1)
+def register_result() -> dict[str, Any]:
+	return register.measure(register.load())
+
+
+def measured_place(placement_id: str) -> dict[str, Any]:
+	"""The register's measurement for a placement, or that of the part it shares its place with."""
+	return register_result()["positions"][SHARED_MEASUREMENTS.get(placement_id, placement_id)]
+
+
+def extrapolation_note(placement_ids: list[str]) -> str:
+	"""Say which placements lie outside the controls of a photograph, with their figures."""
+	parts = []
+	for placement_id in placement_ids:
+		item = measured_place(placement_id)
+		if "extrapolation" in item:
+			parts.append(f"{placement_id} lies outside the controls of one of its pictures ({register.figures(item)})")
+	return " " + "; ".join(parts) + "." if parts else ""
+
+
+def located(identifier: str, role: str, positions: list[Any], *source_refs: str, status: str = "validated") -> dict[str, Any]:
 	"""Placements for one device, each with the status its evidence gives it before the callout check.
 
-	A placement the callout seed checks starts ``observed`` and only ``drawing_callouts.apply_to_definition`` can validate
-	it. A placement the seed excludes (a projection, a part the drawing does not draw, or a callout a documented finding
-	puts on another part) keeps the status its own reasoning gives it, ``observed`` for the trough positions the drawing
-	labels one ball position away (UNCHECKED_TROUGH_PLACEMENTS). A ``DRAWING`` placement takes the seed's reproducible
-	measurement and stays ``observed``: no retained table object corroborates its position. A device that no drawing
-	locates (``drawn=False``: the G.I. strings) keeps ``status``; any other placement the seed does not account for is
-	refused.
+	A table placement the callout seed checks starts ``observed`` and only ``drawing_callouts.apply_to_definition`` can validate
+	it; one the seed excludes (a projection, a part the drawing does not draw, or a callout a documented finding puts on
+	another part) keeps the status its own reasoning gives it, and any other is refused. A ``MEASURED`` placement takes the
+	photo register's coordinates, which two pictures of different boards support, and the drawing check only adds to it. A
+	``DRAWING`` placement takes the callout seed's reproducible measurement and stays ``observed``: nothing else shows its position.
 	"""
 	seed = _callout_seed()
 	placements = []
@@ -639,14 +683,18 @@ def located(identifier: str, role: str, positions: list[Any], *source_refs: str,
 			if placement_id in CLAMPED_MEASUREMENTS:
 				x, y = min(max(x, 0.0), 1.0), min(max(y, 0.0), 1.0)
 			placement_provenance = provenance("observed", MANUAL_SOURCE, CALLOUT_SOURCE)
+		elif position == MEASURED:
+			place = measured_place(placement_id)
+			x, y = place["x"], place["y"]
+			placement_provenance = provenance("validated", PHOTO_SOURCE, REGISTER_SOURCE)
+			if placement_id not in seed["checks"] and placement_id not in seed["excluded_checks"]:
+				raise RuntimeError(f"Creature callout seed neither checks nor excludes {placement_id}")
+			if placement_id in seed["checks"]:
+				placement_provenance["source_refs"].append(CALLOUT_SOURCE)
 		else:
 			x, y = normalized(position)
 			placement_provenance = provenance(status, *source_refs)
-			if placement_id in UNCHECKED_TROUGH_PLACEMENTS:
-				if placement_id not in seed["excluded_checks"]:
-					raise RuntimeError(f"Creature callout seed must exclude the trough placement {placement_id}")
-				placement_provenance["status"] = "observed"
-			elif not drawn or placement_id in seed["excluded_checks"]:
+			if placement_id in seed["excluded_checks"]:
 				pass
 			elif placement_id in seed["checks"]:
 				placement_provenance["status"] = "observed"
@@ -753,9 +801,16 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 		)
 	if address in {55, 56, 57, 58}:
 		notes += (
-			" The switch drawing prints balloons 55-58 without pointers in a row along the trough, each one ball position up the trough from "
-			"the switch it names (55 on the outhole end), so it does not mark the switch: the placement follows the table's ball seat, is "
-			"not checked against the drawing and stays observed."
+			" Undersides of three boards show it, and its balloon on the switch drawing (printed 2-41) lies within 0.015. The retained table's "
+			f"ball seat Kicker sw{address} lies one ball position further down the trough."
+			if address != 55 else
+			" Undersides of three boards show it, and its balloon on the switch drawing (printed 2-41) lies within 0.015; the retained table's "
+			"Kicker sw55 lies 0.075 to the left."
+		)
+	if address == 38:
+		notes += (
+			" The placement is the round opening in the board that the assembly works through, measured on three bare boards and shared with the "
+			"two coils; the switch itself, on the assembly under the board, is not measured. The switch drawing (printed 2-41) prints balloon 38 without a pointer 0.025 away."
 		)
 	if address in CABINET_SWITCHES:
 		role, location = CABINET_SWITCHES[address]
@@ -986,13 +1041,18 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			extra_spatial = located(identifier, role, SOLENOID_POSITIONS[address], VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
 			if address in SOLENOID_OBJECTS:
 				notes += f" The placement is the retained table's {SOLENOID_OBJECTS[address]}."
-			if address in {4, 12}:
-				square = "04" if address == 4 else "12"
+			if address == 4:
 				notes += (
-					f" The solenoid drawing (printed 2-43) draws square {square} on the coil beside the trough, so the projection is not checked "
-					"against it, and it stays observed like the trough ball seat it projects onto."
+					" The placement is the release lever at the trough's upper end, measured on the undersides of two machines; the solenoid drawing "
+					"(printed 2-43) ends the pointer of square 04 0.02 from it." + extrapolation_note([f"{identifier}.effect"])
 				)
-			if address in {21, 23, 26}:
+			if address in {23, 26}:
+				notes += (
+					" The placement is the round opening in the board that the assembly works through, measured on three bare boards and shared by both "
+					"coils and switch 38; a photograph shows the assembly on its bracket over it. The solenoid drawing (printed 2-43) draws the coil's square "
+					f"{'0.02' if address == 23 else '0.01'} from it."
+				)
+			if address == 21:
 				notes += " No table object models it: the placement is its square measured on the solenoid drawing (printed 2-43)."
 		physical["notes"] = notes
 		items.append(
@@ -1023,17 +1083,17 @@ def _chase_lamp(address: int) -> dict[str, Any]:
 		"the selected pair. The retained VPW script lights its chase phase while the address is 1 and its G.I. is on, one phase lit and "
 		"three dark, the inverse of the board."
 	)
+	boards = "the chained ramp boards A-16087 and A-16088, the front section" if group == "A" else "the ramp board A-16089, the rear section, and the bowl's A-15672"
 	notes += (
-		" The ramp's and the bowl's 32 #86 chase bulbs are on three eight-lamp boards on the swirl ramp and one in the bowl; which bulbs "
-		"belong to this string, and which ramp boards this group drives, are unresolved (conflict.chase-light-board-group-assignment), "
-		"so the device has no placement and no quantity."
+		f" {connector} feeds {boards} (owners' reports, chase-light-owners.md). The traces join sockets L{string} and L{string + 4} of each board, so the string "
+		"has four #86 bulbs. The boards are bent along the ramp and in the bowl, and no source measures the sockets there, so the device "
+		"has no placement."
 	)
 	return _device(
 		f"lamp.chase-{address}", f"Chase Lamp {string}{group}", "lamp", LAMP_GROUP, address, "used",
-		(MANUAL_SOURCE, PARTS_LIST_SOURCE, CORE_SOURCE, RAMP_LIGHTS_SOURCE, P3_RAMP_LIGHTS_SOURCE, VPX_SCRIPT_SOURCE),
-		status="conflicted",
+		(MANUAL_SOURCE, PARTS_LIST_SOURCE, CORE_SOURCE, RAMP_LIGHTS_SOURCE, P3_RAMP_LIGHTS_SOURCE, VPX_SCRIPT_SOURCE, OWNER_SOURCE, PHOTO_SOURCE),
 		aliases=[{"namespace": "pinmame.lamp", "value": str(address)}],
-		physical={"assembly_part_number": "A-15541", "notes": notes},
+		physical={"assembly_part_number": "A-15541", "quantity": 4, "notes": notes},
 		wiring={"board": "Chase Light II board A-15541", "driver_transistor": triac, "control_connection": f"{connector}-{pin}", "control_wire": wire},
 	)
 
@@ -1075,7 +1135,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			else:
 				refs += (VPX_SCRIPT_SOURCE,)
 				extra["spatial"] = located(identifier, "emitter", positions, VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
-				if DRAWING not in positions:
+				if DRAWING not in positions and MEASURED not in positions:
 					lights = {28: "L28 and L28b", 37: "L37 and L37b", 44: "L44 and L44b"}.get(address, f"L{address}")
 					notes += f" The placement is the retained table's Light {lights}, which vpmMapLights binds through its TimerInterval."
 			if address in {21, 53}:
@@ -1100,32 +1160,40 @@ def gi_outputs() -> list[dict[str, Any]]:
 				"control_wire": wire, "power_connection": voltage},
 		}
 		refs: tuple[str, ...] = (MANUAL_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE)
-		status = "validated"
 		if address in {0, 3}:
 			group = "A" if address == 0 else "B"
 			lamps = "91-94" if address == 0 else "95-98"
-			cable = "H-15871" if address == 0 else "H-16213 ('front chase lite cable') and the bowl cable H-15870"
+			cable = "H-15871" if address == 0 else "H-16213 and the bowl cable H-15870"
+			boards = "the ramp's front boards A-16087 and A-16088" if address == 0 else "the ramp's rear board A-16089 and the bowl's A-15672"
 			notes += (
 				f" It feeds only the chase strings of group {group} on the Chase Light II board (J1-{7 if address == 0 else 6} 'G.I. "
 				f"({1 if address == 0 else 2})'): the board's triacs switch it onto the four strings LAMP 1{group}-4{group} (lamps {lamps}), "
 				f"three of which are lit while it is on. Its colours run in the parts list's {cable}. Stopping the T.15 RAMP LIGHTS TEST "
 				"switches G.I. 0 and 3 off and no other string; PinMAME's lamps 91-98 do not follow the G.I. (see lamp 91). The retained VPW "
-				"script gates its ramp chase with G.I. 0 and its bowl chase with G.I. 3; which ramp bulbs this string actually powers is "
-				"unresolved (conflict.chase-light-board-group-assignment), so it has no placement."
+				f"script gates its whole ramp chase with G.I. 0 and its bowl chase with G.I. 3; the machine feeds {boards} from this string "
+				"(owners' reports, chase-light-owners.md), sixteen #86 bulbs. No source measures their places on the ramp and in the bowl, so it has no placement."
 			)
-			refs += (PARTS_LIST_SOURCE, RAMP_LIGHTS_SOURCE, P3_RAMP_LIGHTS_SOURCE)
-			status = "conflicted"
-			extra["physical"] = {"notes": notes}
+			refs += (PARTS_LIST_SOURCE, RAMP_LIGHTS_SOURCE, P3_RAMP_LIGHTS_SOURCE, OWNER_SOURCE)
+			extra["physical"] = {"quantity": 16, "notes": notes}
 		else:
+			names = [f"{identifier}.emitter.{number}" for number in GI_SOCKETS[address]]
 			notes += (
-				f" The retained script's UpdateGI drives the Light collection {GI_COLLECTIONS[address]} for it. Those lights are invisible "
-				"sources for the table's baked light maps (no bulb mesh), not modelled sockets, and the manual prints no per-string bulb "
-				"count and no drawing locates G.I. bulbs, so the placements are only candidates for where the string's bulbs sit and the "
-				"device carries no quantity."
+				f" {len(names)} bulbs on the playfield, each placed at the middle of the hole that holds its socket, measured on bare boards. {GI_WIRING_NOTES[address]} "
+				f"The retained script's UpdateGI drives the Light collection {GI_COLLECTIONS[address]} for it, invisible light-map sources that do not "
+				"stand at the sockets and are divided between the strings differently. The number of #555 bulbs on the backbox insert is not printed, so the "
+				"device carries no quantity." + extrapolation_note(names)
 			)
 			extra["physical"] = {"notes": notes}
-			extra["spatial"] = located(identifier, "emitter", GI_POSITIONS[address], VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE, drawn=False, status="candidate")
-		items.append(_device(identifier, label, "gi", GI_GROUP, address, "used", refs, status=status, **extra))
+			traced = GI_TRACED[address]
+			extra["spatial"] = {"status": "validated" if set(traced) == set(GI_SOCKETS[address]) else "observed", "placements": [
+				{
+					"id": name, "role": "emitter", "space": "playfield", "x": measured_place(name)["x"], "y": measured_place(name)["y"],
+					"provenance": provenance("validated" if number in traced else "observed", PHOTO_SOURCE, REGISTER_SOURCE),
+				}
+				for name, number in zip(names, GI_SOCKETS[address])
+			]}
+			refs += (PHOTO_SOURCE,)
+		items.append(_device(identifier, label, "gi", GI_GROUP, address, "used", refs, **extra))
 	return items
 
 
@@ -1248,10 +1316,10 @@ def mechanisms() -> list[dict[str, Any]]:
 			"codes on a 74LS139 whose two halves see the same bits; the selected string of each group goes dark and the other three stay lit, "
 			"so the chase is a dark string stepping through each group. PinMAME publishes the selected (dark) string as lamps 91-98 (see "
 			"those devices). The T.15 RAMP LIGHTS TEST cycles the codes 0, 1, 2, 3 and stopping it switches G.I. 0 and 3 off. The 32 #86 "
-			"chase bulbs sit on three eight-lamp boards on the swirl ramp (A-16089, and A-16088 chained to A-16087) and on the bowl's A-15672; "
-			"the bowl's cable carries the J3 group. Which ramp boards each group drives and which bulbs belong to which string are unresolved "
-			"(conflict.chase-light-board-group-assignment).",
-			(MANUAL_SOURCE, PARTS_LIST_SOURCE, CORE_SOURCE, RAMP_LIGHTS_SOURCE, VPX_SCRIPT_SOURCE),
+			"chase bulbs sit on three eight-lamp boards on the swirl ramp and one in the bowl: J4 feeds the chained pair A-16087 and A-16088, the "
+			"ramp's front section, and J3 the single A-16089, its rear section, and the bowl's A-15672. String n lights sockets Ln and Ln+4 of each board it "
+			"reaches. The cables of the two ramp sections end in like plugs under the playfield that are easily swapped.",
+			(MANUAL_SOURCE, PARTS_LIST_SOURCE, CORE_SOURCE, RAMP_LIGHTS_SOURCE, VPX_SCRIPT_SOURCE, OWNER_SOURCE, PHOTO_SOURCE),
 			assembly="A-15541",
 		),
 		_mechanism(
@@ -1272,31 +1340,6 @@ def mechanisms() -> list[dict[str, Any]]:
 			[("right", "Lower right flipper", ["switch.generic-111", "switch.generic-112", "switch.generic-116"], "End of stroke 111, buttons 112 and 116."),
 			("left", "Lower left flipper", ["switch.generic-113", "switch.generic-114", "switch.generic-118"], "End of stroke 113, buttons 114 and 118.")],
 		),
-	]
-
-
-def conflicts() -> list[dict[str, Any]]:
-	return [
-		{
-			"id": "conflict.chase-light-board-group-assignment",
-			"path": "outputs[binding.group=pinmame.output.lamp,binding.device=91..98]; outputs[binding.group=pinmame.output.gi,binding.device=0,3]",
-			"description": (
-				"Which chase bulbs each Chase Light II group lights. The board's block diagram (printed 3-14) draws J4 (G.I. string 01, public "
-				"G.I. 0, lamps 91-94) to A-16087 alone and J3 (string 04, G.I. 3, lamps 95-98) to A-16088 chained on to A-16089, and draws no "
-				"bowl board. The factory parts list instead puts the strip socket A-16088 plugs into on A-16087, so A-16087 and A-16088 form "
-				"the chained pair and A-16089 takes its own cable; it runs one ramp cable in the J4 colours (H-15871) and one in the J3 "
-				"colours (H-16213, 'front chase lite cable') without saying which board each plugs into, and the bowl cable H-15870 in the J3 "
-				"colours. The manual's cable list adds an H-16214 'Center Chase Light Cable' that neither assembly lists. No source gives the "
-				"socket order of the four strings on any of the four boards, and the Power Driver Board connector list puts solenoids 20 and "
-				"24 on the opposite J2 pins from the chase board's page, which would swap strings 2 and 3 of each group. A recreation therefore "
-				"cannot tell which ramp bulbs go dark with which address or which G.I. string switches which ramp section. Resolution path: on "
-				"a machine, pull J3 and then J4 at the Chase Light II board and note which ramp and bowl bulbs go dark, then film the ramp and "
-				"bowl while the T.15 RAMP LIGHTS TEST cycles (stopping it switches the chase power off) and note which bulbs go dark together "
-				"and in which order, or with the ramp off check continuity from each board's header pins to its sockets; any owner of a "
-				"working machine can do it in minutes."
-			),
-			"source_refs": [MANUAL_SOURCE, PARTS_LIST_SOURCE, CORE_SOURCE],
-		},
 	]
 
 
@@ -1406,7 +1449,7 @@ def source_records() -> list[dict[str, Any]]:
 			"sha256": MANUAL_SHA256,
 			"locator": (
 				"134-page scan of the Bally Creature from the Black Lagoon operations manual with an OCR text layer that garbles its tables, "
-				"retrieved from arcade-museum.com. Every table used here was read from rendered pages: PDF 97 (printed 2-37) the cable list, "
+				"retrieved from arcade-museum.com. Every table used here was read from rendered pages: PDF 77 (printed 2-17) the jet bumper assemblies, PDF 97 (2-37) the cable list, "
 				"PDF 100, 101 and 103 (2-40, 2-41, 2-43) the lamp, switch and solenoid/flasher location lists and drawings, PDF 106, 108 and "
 				"109 (3-2, 3-4, 3-5) the switch matrix, lamp matrix and solenoid/flasher table, PDF 118-120 (3-14 to 3-16) the Chase Light II "
 				"board and schematic and the flipper opto board, PDF 123 (3-19) the Fliptronic II connector list and PDF 127 (3-23) the Power "
@@ -1416,6 +1459,7 @@ def source_records() -> list[dict[str, Any]]:
 			"rights": "NOASSERTION",
 			"attribution": "Bally Manufacturing Corporation; scan hosted by arcade-museum.com",
 			"excerpts": [
+				_excerpt("jet-bumper-assembly", "PDF page 77, printed 2-17, A-15545-3 Jet Bumper Assembly and A-9415-2 Jet Bumper Coil Assembly"),
 				_excerpt("switch-locations", "PDF page 101, printed 2-41, Switch Locations parts list"),
 				_excerpt("switch-drawing", "PDF page 101, printed 2-41, Switch Locations playfield drawing"),
 				_excerpt("switch-matrix", "PDF page 106, printed 3-2, switch matrix with the dedicated and flipper grounded switches"),
@@ -1535,6 +1579,30 @@ def source_records() -> list[dict[str, Any]]:
 			"license": "NOASSERTION",
 			"attribution": "PinMAME game definitions contributors",
 		},
+		{
+			"id": PHOTO_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/cfbl-restoration-snack-bar-is-open",
+			"sha256": PHOTO_MANIFEST_SHA256, "acquired_at": "2026-12-25T00:00:00Z",
+			"locator": (
+				"Scans and photographs of three bare boards from the local table-resource library, the undersides of the machines of four owners and the chase-lamp boards of "
+				f"two, from that topic and five others; the hash is that of manifest.json beside the retained copies in external:pinmame-review-artifacts/{PHOTO_DIRECTORY}, whose "
+				"README.md names the source of each file"
+			),
+			"license": "NOASSERTION", "attribution": "Pinside members and the makers of the board scans",
+			"excerpts": [_excerpt("playfield-photographs", "What the retained pictures show", credit="curator, read on enlargements of the photographs; wire colours by an independent reader")],
+		},
+		{
+			"id": REGISTER_SOURCE, "kind": "human_review", "uri": f"internal:{register.SEED.relative_to(ROOT).as_posix()}",
+			"sha256": _file_sha256(register.SEED), "acquired_at": "2026-12-25T00:00:00Z",
+			"locator": "Pixel readings of three bare boards and three undersides with their controls, checked by tools/creature_register.py; the raw readings are retained beside the pictures",
+			"license": "MIT", "attribution": "This repository",
+		},
+		{
+			"id": OWNER_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/cftbl-chase-ramp-lamp-lights-l1-and-l2-out-on-2-connected-strings",
+			"original_filename": "owner-topics.json", "sha256": OWNER_TOPICS_SHA256, "acquired_at": "2026-12-25T00:00:00Z",
+			"locator": f"Posts 1169512, 1170184 and 1170254 of that topic and posts of seven others named in the excerpt; retained in external:pinmame-review-artifacts/{PHOTO_DIRECTORY}",
+			"license": "NOASSERTION", "attribution": "The Pinside members who posted in the topics",
+			"excerpts": [_excerpt("chase-light-owners", "Posts on the chase boards and the jet bumpers, paraphrased", credit="curator, paraphrased from the retained posts")],
+		},
 	]
 
 
@@ -1555,16 +1623,16 @@ def build() -> dict[str, Any]:
 		},
 		"coverage": {
 			"status": "partial",
-			"missing": ["spatial_placement", "unresolved_conflicts"],
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
 				"semantic_naming": "validated",
-				"physical_wiring": "conflicted",
+				"physical_wiring": "validated",
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "conflicted",
+				"spatial_placement": "observed",
 			},
 		},
 		"controller": {"platform": "pinmame.wpc-fliptronic", "hardware_generation": "0x8", "inversion_applied_by_emulator": True},
@@ -1576,7 +1644,7 @@ def build() -> dict[str, Any]:
 		"relationships": [],
 		"sources": source_records(),
 		"knowledge": {"path": "knowledge/bally/creature-from-the-black-lagoon-1992.md", "status": "complete"},
-		"conflicts": conflicts(),
+		"conflicts": [],
 	}
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
@@ -1624,6 +1692,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"manual_sha256": MANUAL_SHA256,
 			"parts_list_sha256": PARTS_LIST_SHA256,
 			"callout_seed_sha256": _file_sha256(CALLOUT_SEED_PATH),
+			"photo_register_seed_sha256": _file_sha256(register.SEED),
+			"photo_manifest_sha256": PHOTO_MANIFEST_SHA256,
 		},
 		"extraction": {
 			"fail_closed": True,
@@ -1634,6 +1704,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"source_ref": VPX_EXTRACTION_SOURCE,
 		},
 		"drawing_callout_check": drawing_callouts.summary(seed, check, "tools/seeds/bally/creature-from-the-black-lagoon-1992-callouts.json", _file_sha256(CALLOUT_SEED_PATH)),
+		"photo_register": register.report(register.load(), register_result()),
 		"placement_status": {name: sorted(items) for name, items in statuses.items()},
 		"not_applicable_device_count": not_applicable_count,
 		"without_placements": sorted(without),
@@ -1641,42 +1712,42 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"switch": (
 				"The VPX collision object the retained script binds to each matrix switch (trigger, kicker, target, bumper or slingshot wall), "
 				"observed and validated where the switch drawing's own callout agrees within the limit. Switches 16 and 17, whose callouts the "
-				"drawing transposes, keep the table object without a check. The trough switches 55-58, which the drawing labels with "
-				"pointerless balloons one ball position away, keep the table's ball seats without a check and stay observed. The ramp switches 18, 35, 36, 61, 62 and "
-				"64, whose table triggers sit 0.08 or more from the drawn switches or are swapped (62/64), and the lift ramp switch 38, which has "
-				"no table object, are measured on the switch drawing and stay observed."
+				"drawing transposes, keep the table object without a check. The trough switches 55-58 are measured on the undersides of three boards, and "
+				"the drawing's balloons agree. The lift ramp switch 38 is projected onto the assembly's opening in the board, measured on three bare boards. "
+				"The switches 18, 35, 36, 61, 62 and 64 on the ramps and the centre lane's wall, whose table triggers sit 0.08 or more from the drawn switches or are "
+				"swapped (62/64), are measured on the switch drawing and stay observed."
 			),
 			"lamp": (
 				"The Light each lamp's TimerInterval binds, observed and validated where the lamp drawing's callout agrees; 28, 37 and 44 place "
-				"both bulbs. The sockets of the A-14305 and C-12709 boards (55-58, 63-68) and lamp 51, which the table models only as "
-				"placeholders, are measured on the lamp drawing and stay observed; the Admit One lamp 18 on the back panel takes the "
+				"both bulbs. Lamps 25 and 26, which the drawing does not label, and 51 are measured on three bare boards. The sockets of the A-14305 and C-12709 "
+				"boards (55-58, 63-68), which the table models only as placeholders, are measured on the lamp drawing and stay observed: the boards belong to signs "
+				"that stand above the playfield, and the drawing lays them flat. The Admit One lamp 18 on the back panel takes the "
 				"drawing's x at the playfield's rear edge. The backbox letters 71-78 and the Start button lamp 88 are controlled not-applicable "
 				"records."
 			),
 			"solenoid": (
 				"The script-driven flasher Light, the popper kicker, the slingshot wall or the jet bumper for each solenoid, observed and "
-				"validated where the solenoid drawing's own symbol agrees. The trough and outhole coils project onto the ball seats they kick "
-				"and stay observed with them, and the flipper windings project onto the flipper pivots, without a check; the hologram push motor and the lift ramp coils are "
-				"measured on the drawing."
+				"validated where the solenoid drawing's own symbol agrees. The ball release takes its lever, measured on two undersides; the outhole kicker "
+				"projects onto the roller of switch 55, and the lift ramp coils onto the assembly's opening in the board. The flipper windings project onto the flipper pivots, "
+				"without a check. The hologram push motor is measured on the drawing and stays observed."
 			),
 			"gi": (
-				"The table's G.I. light collections for strings 1, 2 and 4, as candidates only: the lights are invisible light-map sources, not "
-				"modelled sockets, and no drawing or bulb count locates G.I. bulbs."
+				"The nineteen sockets of strings 1, 2 and 4 at the holes that hold them, measured on bare boards; photographs of the undersides show "
+				"the sockets. Six are validated because their wires show the string; the string of the other thirteen is inferred and they stay observed."
 			),
 		},
 		"unresolved_geometry": [
-			"The 32 #86 chase bulbs on the swirl ramp's three boards and the bowl's board: which bulbs belong to which of the eight strings "
-			"(lamps 91-98) and which ramp boards G.I. 0 and G.I. 3 power are unresolved (conflict.chase-light-board-group-assignment), so "
-			"lamps 91-98 and G.I. 0 and 3 have no placement.",
-			"The general-illumination bulbs of strings 1, 2 and 4 rest on the retained table's light-map sources; no modelled socket, "
-			"drawing or count locates them, so they are only candidates.",
-			"The trough switches 55-58 and the trough and outhole coils rest on the table's ball seats, which the switch drawing does not "
-			"mark, so they stay observed.",
-			"Drawing measurements stay observed: no retained table object corroborates their positions.",
+			"The 32 #86 chase bulbs on the swirl ramp's three boards and the bowl's board: their strings are known, but no source measures the sockets "
+			"on the bent boards, so lamps 91-98 and G.I. 0 and 3 have no placement. Photographs of a fitted ramp and bowl from clearly different "
+			"directions, with twelve controls each, would settle them.",
+			"Thirteen G.I. sockets are measured but their string is inferred from yellow chain wires that run into the loom: 2 and 10 of string 1, all seven of "
+			"string 2 and 3-6 of string 4. A picture of the G.I. with one string dead or unplugged, or a continuity check, would settle them.",
+			"Drawing measurements stay observed: the ramp and lane switches 18, 35, 36, 61, 62 and 64, the sign lamps 55-58 and 63-68, the back-panel lamp 18 and the "
+			"hologram push motor 21 rest on the location drawings alone. A picture of the same parts on a machine would settle them.",
 		],
 		"promotion_decision": (
-			"partial: the factory drawings validate most table placements, but the chase-light strings and G.I. 0 and 3 cannot be placed "
-			"until their wiring is settled, the G.I. strings are only candidates, and the trough and the drawing measurements stay observed."
+			"partial: the factory drawings and pictures of the boards validate most placements on the playfield itself, but the 32 chase bulbs have no "
+			"position, the string of thirteen G.I. sockets is inferred, and the parts on the ramps, the signs, the back panel and the hologram assembly rest on one drawing alone."
 		),
 	}
 
@@ -1709,8 +1780,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Drawing callout check",
 		"",
-		f"{check['rule']} It validates {check['validated']} of the {check['checked']} table placements it checks "
-		f"([seed](../../../{check['seed']})); the rest keep their observed status:",
+		f"{check['rule']} It validates {check['validated']} of the {check['checked']} placements it checks "
+		f"([seed](../../../{check['seed']}))" + ("; the rest keep their observed status:" if check["not_validated"] else "."),
 		"",
 	]
 	for placement_id, item in check["not_validated"].items():
@@ -1718,6 +1789,19 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {max(item['control_offset'], item['callout_offset']):.3f} normalized away.")
 		else:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {item['reason']}.")
+	photo = report["photo_register"]
+	controls = ", ".join(f"{key} ({page['controls']} controls, largest residual {page['residual_max']})" for key, page in photo["pages"].items())
+	lines += [
+		"",
+		"## Photographs of the boards",
+		"",
+		f"`tools/creature_register.py` measures {len(photo['positions'])} positions on pictures of the boards with a limit of {photo['limit']}: {controls}. Two boards "
+		f"disagree by at most {photo['worst_disagreement_of_two_boards']}. Every position lies inside the controls of its page and of one more, except:",
+		"",
+	]
+	lines += [f"- `{name}`: {text}." for name, text in photo["extrapolated"].items()]
+	lines += ["", "Landmarks, measured on the bare boards and used as controls of the undersides:", ""]
+	lines += [f"- `{name}` {text}." for name, text in photo["landmarks"].items()]
 	lines += ["", "## Unresolved physical geometry", ""]
 	lines += [f"- {item}" for item in report["unresolved_geometry"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
