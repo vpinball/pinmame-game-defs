@@ -5,12 +5,15 @@ playfields with the retained table's playfield picture and with the table's obje
 manual's switch, lamp, coil and flash lamp location drawings. The back-panel seed locates the bulbs behind the panel's windows on
 photographs and in a film. ``apply`` settles every playfield placement of the definition; ``summary`` reports how each was settled.
 
-The manual's location drawings only ever check a point that the table, the playfield picture or a photograph gave.
+The manual's location drawings only check points that the table, the playfield picture or a photograph gave. The two UK outlane
+deflectors are fitted on no photographed playfield; the four screw holes for their brackets are, and the coil location drawing, which
+draws the assemblies themselves, must agree with the middle of these holes.
 """
 
 from __future__ import annotations
 
 import hashlib
+import math
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -24,8 +27,8 @@ from pinmame_game_defs.jsonio import load_json
 MACHINE_ID = "sega.south-park.1999"
 GAME = "sprk"
 SEEDS = {
-	"register": (Path("tools/seeds/sega/south-park-1999-photo-register.json"), "0d4f2acf12c4558a8462e60babdb9969f5503b66a3b2c9bd826ec3fe7efd0471"),
-	"callouts": (Path("tools/seeds/sega/south-park-1999-callouts.json"), "40289e799936fa36676195f0be66a671e6c706848ef455f9dd2148d209f5755f"),
+	"register": (Path("tools/seeds/sega/south-park-1999-photo-register.json"), "1a737d009b24c0e45071d73a2d61bbd8c904e28131b9d8cddea84a35fdf464a5"),
+	"callouts": (Path("tools/seeds/sega/south-park-1999-callouts.json"), "5ba94db62cc9abd978492890fbca705eb5294505d5c60db565624899dc17cf52"),
 	"panel": (Path("tools/seeds/sega/south-park-1999-back-panel.json"), "a428a80e9d34fb971596e958d2b62312d2ff087159c3a9ecfb8a5801dfbc726f"),
 }
 TABLE_SEED = Path("tools/seeds/sega/south-park-1999-spatial.json")
@@ -37,6 +40,8 @@ FOLDERS = {
 }
 # A table coordinate stays when the measurement lies this close to it; otherwise the measurement is recorded.
 TABLE_AGREEMENT = 0.02
+# The middle of a drawn assembly must lie this close to the screw holes that the photographs show for it.
+DRAWN_AGREEMENT = 0.01
 # A part on the upright back panel needs a second source this close to the photographs of one machine; a table object is none.
 PANEL_AGREEMENT = 0.02
 
@@ -59,8 +64,8 @@ MEASURED_PART = {
 	"device.q14-kenny-pivot-dead.effect": "the coil",
 	"device.q19-kenny-left.effect": "the coil",
 	"device.q20-kenny-right.effect": "the coil",
-	"device.q21-left-outlane-ball-deflector-uk-only.effect": "the slot for the deflector",
-	"device.q22-right-outlane-ball-deflector-uk-only.effect": "the slot for the deflector",
+	"device.q21-left-outlane-ball-deflector-uk-only.effect": "the middle of the four screw holes for the deflector's bracket",
+	"device.q22-right-outlane-ball-deflector-uk-only.effect": "the middle of the four screw holes for the deflector's bracket",
 	"device.q23-up-down-post-uk-only.effect": "the hole for the post",
 	**{f"lamp.{number}-{side}-turbo-bumper.emitter": "the bumper's middle, above which the lamp sits in the cap" for number, side in ((38, "left"), (39, "right"), (40, "bottom"))},
 	"gi.relay.emitter.31": "the socket above the left slingshot's lane guide",
@@ -224,6 +229,47 @@ def back_panel(seed: dict[str, Any], table: dict[str, tuple[float, float]]) -> d
 	return result
 
 
+def bracket_holes(seed: dict[str, Any], objects: dict[str, tuple[float, float]]) -> dict[str, dict[str, Any]]:
+	"""The four screw holes of each UK outlane deflector on the undersides of two playfields.
+
+	The holes are the corners a to d of a rectangle, and the read ``middle`` is where its diagonals cross. The sides are given in
+	units of the playfield's width.
+	"""
+	picture, result = seed["pages"]["board"]["image"], {}
+	for side in ("left", "right"):
+		for key, page in seed["pages"].items():
+			reads = page.get("reads", {})
+			if f"uk-{side}-middle" not in reads:
+				continue
+			flat = register.homography(register._pairs(seed, key, objects))
+			corners = {name: tuple(reads[f"uk-{side}-{name}"]["pixel"]) for name in "abcd"}
+			(ax, ay), (bx, by), (cx, cy), (dx, dy) = corners.values()
+			spread = (ax - cx) * (by - dy) - (ay - cy) * (bx - dx)
+			one, two = ax * cy - ay * cx, bx * dy - by * dx
+			middle = ((one * (bx - dx) - (ax - cx) * two) / spread, (one * (by - dy) - (ay - cy) * two) / spread)
+			if math.dist(middle, reads[f"uk-{side}-middle"]["pixel"]) > 0.1:
+				raise ValueError(f"{key}: the middle of the {side} deflector's holes is not where their diagonals cross")
+			places = {name: (x, y * picture["height"] / picture["width"]) for name, (x, y) in ((name, register.project(flat, pixel)) for name, pixel in corners.items())}
+			length = lambda one, two: math.dist(places[one], places[two])
+			sides = {"short": [length("a", "b"), length("c", "d")], "long": [length("b", "c"), length("a", "d")], "diagonals": [length("a", "c"), length("b", "d")]}
+			if any(max(pair) > 1.05 * min(pair) for pair in sides.values()):
+				raise ValueError(f"{key}: the {side} deflector's holes are no rectangle")
+			result.setdefault(side, {})[key] = {name: [round(value, 4) for value in pair] for name, pair in sides.items()}
+	return result
+
+
+def drawn_parts(callouts: dict[str, Any]) -> dict[str, dict[str, Any]]:
+	"""The assemblies that a location drawing shows, each measured between controls that enclose it."""
+	result = {}
+	for name, item in callouts["measurements"].items():
+		controls = [(tuple(control["pixel"]), tuple(control["xy"])) for control in callouts["pages"][item["page"]]["controls"]]
+		if not register.inside(tuple(item["pixel"]), register.hull([pixel for pixel, _ in controls])):
+			raise ValueError(f"{name}: the controls of {item['page']} do not enclose the drawn part")
+		x, y = drawing.measured(callouts, name)
+		result[name] = {"x": x, "y": y, "page": item["page"]}
+	return result
+
+
 def resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, float]], placed: dict[str, tuple[float, float]], measured: dict[str, Any] | None = None) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
 	"""Every settled placement and the results of the three checks.
 
@@ -244,6 +290,9 @@ def resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, floa
 			x, y = objects[near[0]["object"]]
 			row.update(x=round(x, 6), y=round(y, 6), object=near[0]["object"], object_offset=near[0]["offset"])
 		(parts if name.startswith("part.") else rows)[name] = row
+	for name, item in drawn_parts(seeds["callouts"]).items():
+		offset = round(math.dist((item["x"], item["y"]), (rows[name]["x"], rows[name]["y"])), 4)
+		rows[name].update(drawn={**item, "offset": offset}, settled=rows[name]["settled"] and offset <= DRAWN_AGREEMENT)
 	for name, part in PIVOTS.items():
 		rows[name] = {**parts[part], "pivot": part}
 	for name, item in panel["positions"].items():
@@ -261,7 +310,7 @@ def resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, floa
 		row["status"] = "validated" if row.get("settled") or row.get("callout", {}).get("agrees") else "observed"
 	for name, other in FOLLOWS.items():
 		rows[name]["status"] = rows[other]["status"]
-	return rows, {"register": measured, "callouts": decided, "panel": panel}
+	return rows, {"register": measured, "callouts": decided, "panel": panel, "bracket_holes": bracket_holes(seeds["register"], objects)}
 
 
 def settle(root: Path, placed: dict[str, tuple[float, float]]) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
@@ -274,6 +323,8 @@ def references(row: dict[str, Any], origin: list[str]) -> list[str]:
 	if "measurement" in row:
 		for page in (row["measurement"]["page"], *(check["page"] for check in row["measurement"]["checks"] if "page" in check)):
 			refs.append(TABLE_EXTRACTION if page == "board" else PHOTOS)
+	if "drawn" in row:
+		refs.append(MANUAL)
 	if "panel" in row:
 		refs += [PHOTOS, MANUAL] if row["panel"]["settled"] else [PHOTOS]
 	if "follows" in row or row.get("callout", {}).get("agrees"):
@@ -320,6 +371,8 @@ def sentence(name: str, row: dict[str, Any], placed: dict[str, tuple[float, floa
 		elif not row["settled"]:
 			reason = "the photographs' controls enclose it on one playfield only" if item["enclosed"] else "the photographs' controls end short of it"
 			parts.append(f"{reason}, so its printed number is the second check")
+		if "drawn" in row:
+			parts.append(f"the middle of the assembly that the coil location drawing (DR. 7) draws under the number lies {row['drawn']['offset']} away; no photograph shows a fitted deflector")
 		if "object" in row:
 			parts.append(f"the table's {row['object']} lies {row['object_offset']} from it and gives the coordinate")
 	else:
@@ -398,10 +451,10 @@ def summary(root: Path, placed: dict[str, tuple[float, float]]) -> dict[str, Any
 		"photo_register": {
 			**entry("register"), "limit": photos["limit"],
 			"pages": {key: {**results["register"]["pages"][key], "locator": page["locator"], "board": page["board"], "image_sha256": page["image"]["sha256"]} for key, page in photos["pages"].items()},
-			"positions": results["register"]["positions"],
+			"positions": results["register"]["positions"], "deflector_screw_holes": results["bracket_holes"],
 		},
 		"drawing_callouts": {
-			**entry("callouts"), "limit": callouts["limit"], "excluded": callouts["excluded"],
+			**entry("callouts"), "limit": callouts["limit"], "excluded": callouts["excluded"], "measurements": callouts["measurements"],
 			"pages": {key: {**value, "locator": callouts["pages"][key]["locator"]} for key, value in results["callouts"]["pages"].items()},
 			"placements": results["callouts"]["placements"],
 		},

@@ -13,7 +13,8 @@ Coil drawing:
 - 19, 20 and 14 (black) at Kenny, upper right: 19 and 20 either side, 14 in the middle.
 - 9 and 10 (black) at the left and right bumpers, 11 at the bottom bumper.
 - 3 (black) right of centre beside the right inlane guide.
-- 21 and 22 (grey) at the left and right outlanes; 12 and 17 (black) at the left and right slingshots.
+- 21 and 22 (grey) at the left and right outlanes, each on a grey bracket assembly with two mounting ears; the short slot
+  of the adjustable outlane post is drawn beside each assembly. 12 and 17 (black) at the left and right slingshots.
 - 15 and 16 (black) at the left and right flippers; 23 (grey) between the flippers; 1 (black, a long box) along the
   trough and 2 (black) at the shooter lane, lower right.
 

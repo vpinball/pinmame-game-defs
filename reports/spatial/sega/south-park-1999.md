@@ -12,7 +12,7 @@ The coordinates start from the retained table, SHA-256 `39075dcb6ca5fb8f164a9d48
 
 - A table coordinate stays when a measurement lies within 0.02 of it or its printed number confirms it; otherwise the measured position is recorded.
 - The location drawings of the manual only check points that the table or a photograph gave. No placement rests on two drawings. A part on the back panel needs the photographs of one machine and a separate source within 0.02 along the panel; the table is not one.
-- 19 placements moved away from the table: `device.q1-trough-up-kicker.effect` (0.0232), `device.q14-kenny-pivot-dead.effect` (0.056), `device.q19-kenny-left.effect` (0.11), `device.q2-auto-launch.effect` (0.1225), `device.q20-kenny-right.effect` (0.1793), `device.q21-left-outlane-ball-deflector-uk-only.effect` (0.1077), `device.q22-right-outlane-ball-deflector-uk-only.effect` (0.1077), `device.q23-up-down-post-uk-only.effect` (0.059), `device.q5-toilet-seat-lid.effect` (0.0251), `switch.10-5-ball-trough-1-left.sensor` (0.2416), `switch.11-5-ball-trough-2.sensor` (0.1884), `switch.12-5-ball-trough-3.sensor` (0.138), `switch.13-5-ball-trough-4.sensor` (0.0792), `switch.14-5-ball-trough-vuk-opto.sensor` (0.0361), `switch.15-5-ball-stacking-opto.sensor` (0.0361), `switch.43-under-trough-toilet.sensor` (0.0986), `switch.44-under-trough-kenny.sensor` (0.1005), `switch.45-super-vuk.sensor` (0.0538), `switch.48-under-trough-super-vuk.sensor` (0.0981).
+- 19 placements moved away from the table: `device.q1-trough-up-kicker.effect` (0.0232), `device.q14-kenny-pivot-dead.effect` (0.056), `device.q19-kenny-left.effect` (0.11), `device.q2-auto-launch.effect` (0.1225), `device.q20-kenny-right.effect` (0.1793), `device.q21-left-outlane-ball-deflector-uk-only.effect` (0.0901), `device.q22-right-outlane-ball-deflector-uk-only.effect` (0.0957), `device.q23-up-down-post-uk-only.effect` (0.059), `device.q5-toilet-seat-lid.effect` (0.0251), `switch.10-5-ball-trough-1-left.sensor` (0.2416), `switch.11-5-ball-trough-2.sensor` (0.1884), `switch.12-5-ball-trough-3.sensor` (0.138), `switch.13-5-ball-trough-4.sensor` (0.0792), `switch.14-5-ball-trough-vuk-opto.sensor` (0.0361), `switch.15-5-ball-stacking-opto.sensor` (0.0361), `switch.43-under-trough-toilet.sensor` (0.0986), `switch.44-under-trough-kenny.sensor` (0.1005), `switch.45-super-vuk.sensor` (0.0538), `switch.48-under-trough-super-vuk.sensor` (0.0981).
 - The table has no object for one of Q30's back-panel bulbs and for three G.I. sockets; those four placements are measured.
 - The table's G.I. light Gis26 (0.019, 0.205) stands where the playfield picture and the photographs show neither hole nor socket. Its former placement `gi.relay.emitter.29` is withdrawn and the number is not used again.
 - The trough switches 13 to 15, switch 45, Q14, Q19, Q23 and lamp 53 lie at the edge of the photographs' controls, and Q5, Q20 and switch 48 lie between the controls on one playfield only. Two photographs agree on each, and its printed number is the independent check.
@@ -43,8 +43,9 @@ Two pictures must agree within 0.035.
 | --- | --- | --- | --- |
 | manual PDF page 4: the lamp location drawing (DR. 5, right half) | 8 | 0.0109 | 60 |
 | manual PDF page 4: the switch location drawing (DR. 5, left half) | 15 | 0.0115 | 35 |
-| manual PDF page 5: the coil location drawing (DR. 7, left half) | 12 | 0.0068 | 16 |
+| manual PDF page 5: the coil location drawing (DR. 7, left half) | 12 | 0.0068 | 14 |
 | manual PDF page 5: the flash lamp location drawing (DR. 7, right half) | 15 | 0.0135 | 8 |
+| manual PDF page 5: the coil location drawing again, for the two grey UK assemblies at the outlanes, which its controls enclose | 14 | 0.0048 | 0 |
 
 A number must stand within 0.07 of its placement. Placements that no number checks:
 
@@ -55,6 +56,7 @@ A number must stand within 0.07 of its placement. Placements that no number chec
 - `switch.49-left-turbo-bumper.sensor`, `switch.50-right-turbo-bumper.sensor`, `switch.51-bottom-turbo-bumper.sensor`: The printed number stands on the switch's body beside the bumper, 0.1 to its right on all three; the bumper itself is measured instead.
 - `device.q25-stan-flashers-x2.emitter.1`, `device.q25-stan-flashers-x2.emitter.2`, `device.q26-chef-flashers-x2.emitter.1`, `device.q26-chef-flashers-x2.emitter.2`, `device.q27-kenny-flashers-x2.emitter.1`, `device.q27-kenny-flashers-x2.emitter.2`, `device.q28-kyle-flashers-x2.emitter.1`, `device.q28-kyle-flashers-x2.emitter.2`, `device.q29-cartman-flashers-x2.emitter.1`, `device.q29-cartman-flashers-x2.emitter.2`: The printed number stands on the flasher's drawn body, 0.03 to 0.09 from the insert that the flasher lights; the insert is measured instead.
 - `device.q18-top-vuk-flasher.emitter`, `device.q30-kenny-and-back-panel-flashers.emitter.2`, `device.q30-kenny-and-back-panel-flashers.emitter.3`: Drawn behind the bar that stands for the back panel, seen from above; compared along the panel instead (see the back panel).
+- `device.q21-left-outlane-ball-deflector-uk-only.effect`, `device.q22-right-outlane-ball-deflector-uk-only.effect`: The assembly itself is measured on this drawing, so its number on it is no check.
 
 ## Back panel
 
@@ -79,7 +81,7 @@ A number must stand within 0.07 of its placement. Placements that no number chec
 - **Trough optos.** Switches 14 and 15 are the two beams of one opto board pair at the up-kicker; both are recorded at the middle of the board.
 - **Trough up-kicker.** Q1 is recorded at the opening through which the trough serves a ball.
 - **Auto launch.** Q2 is recorded at its coil; the table's Plunger object stands 0.12 in front of it.
-- **UK equipment.** Q21 and Q22 are recorded at the slots for the outlane ball deflectors and Q23 at the hole for the post. The playfield picture and boards 2, 3 and 4 have all three, although only UK machines were fitted with the parts.
+- **UK equipment.** Q21 and Q22 are recorded at the middle of the four screw holes for the brackets of the outlane ball deflectors. The undersides of boards 1 and 2 show all four at each outlane, although only UK machines were fitted with the parts, and the coil location drawing (DR. 7) draws the assemblies there. The short slots about 0.03 away, at (0.041, 0.646) and (0.858, 0.645), hold the adjustable outlane posts, fixed posts with a rubber, as on the photographed boards 2 and 5. Q23 is recorded at the hole between the flippers, 0.014 from the middle of its drawn assembly.
 - **Inserts.** A lamp or flasher under the playfield is recorded at the insert it lights. The two bulbs of Q25 to Q29 share their inserts with the lamps of the same face and arrow.
 - **Back panel.** Q18 and two bulbs of Q30 are on the back panel; their y is that of the panel. Their height on the panel is not recorded.
 

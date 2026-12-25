@@ -11,6 +11,9 @@ over its width, y the row over its height. The table's lights and triggers lie o
 3. **Printed numbers.** The four location drawings of DR. 5 and DR. 7 are fitted to drawn inserts, bumpers, flippers and corners. A
    number confirms a placement within 0.07 of it. Table objects that no photograph shows, and measured parts at the edge
    of the photographs' controls or between the controls of one board only, need their number.
+   No photograph shows a UK outlane deflector (Q21, Q22), but the undersides of boards 1 and 2 show the four screw holes for
+   each bracket. The curator read them on enlarged crops. The holes are the corners of a rectangle; the deflector is placed where
+   its diagonals cross, and the middle of the assembly that DR. 7 draws there must lie within 0.01.
 4. **Back panel.** A photograph of the panel face on gives its windows between its two ends. A photograph from behind shows the two
    bulbs behind the oblong window; it was fitted to the ends of that window and the middle of the red one, and puts the
    panel's right-hand edge 0.007 from where it is. Two separate sources check them within 0.02: a film of a game on another
@@ -21,5 +24,5 @@ over its width, y the row over its height. The table's lights and triggers lie o
 5. **General illumination.** The wiring drawing on printed page 83 letters 30 sockets. Fitted to the measured sockets, each letter
    lies within 0.018 of one of them, and that gives the strings.
 
-Each picture was read in gridded crops by readers who did not see the table's coordinates; the pairing of parts between
+Except for these screw holes, each picture was read in gridded crops by readers who did not see the table's coordinates; the pairing of parts between
 pictures was made afterwards. The offset of every read is in the spatial report.

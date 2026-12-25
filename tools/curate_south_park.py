@@ -724,6 +724,11 @@ def _q_output(number: int) -> dict[str, Any]:
 			"and the Up/Down Post Assembly 500-6293-00 (coil 23-1100). The cabinet's UK-only Sav-A-Ball buttons (switches 1 and 8) "
 			"ask the ROM for them. A standard machine fits none, and the retained US table models none."
 		)
+	if number in (21, 22):
+		notes += (
+			" The deflector is not the adjustable outlane post: that is a fixed post with a rubber, which stands in the short slot beside the "
+			"deflector's place, as photographs of boards 2 and 5 show."
+		)
 	if number == 8:
 		notes += (
 			" The row is printed on a grey band: the European token dispenser is optional equipment, not on a standard machine, and the "
@@ -1355,7 +1360,12 @@ PROJECTIONS = {
 	"trough optos": "Switches 14 and 15 are the two beams of one opto board pair at the up-kicker; both are recorded at the middle of the board.",
 	"trough up-kicker": "Q1 is recorded at the opening through which the trough serves a ball.",
 	"auto launch": "Q2 is recorded at its coil; the table's Plunger object stands 0.12 in front of it.",
-	"UK equipment": "Q21 and Q22 are recorded at the slots for the outlane ball deflectors and Q23 at the hole for the post. The playfield picture and boards 2, 3 and 4 have all three, although only UK machines were fitted with the parts.",
+	"UK equipment": (
+		"Q21 and Q22 are recorded at the middle of the four screw holes for the brackets of the outlane ball deflectors. The undersides of boards 1 and 2 show all four at each outlane, although only UK machines were fitted "
+		"with the parts, and the coil location drawing (DR. 7) draws the assemblies there. The short slots about 0.03 away, at (0.041, 0.646) and (0.858, 0.645), hold the adjustable outlane posts, fixed posts with a rubber, "
+		"as on the photographed boards 2 and 5. "
+		"Q23 is recorded at the hole between the flippers, 0.014 from the middle of its drawn assembly."
+	),
 	"inserts": "A lamp or flasher under the playfield is recorded at the insert it lights. The two bulbs of Q25 to Q29 share their inserts with the lamps of the same face and arrow.",
 	"back panel": "Q18 and two bulbs of Q30 are on the back panel; their y is that of the panel. Their height on the panel is not recorded.",
 }

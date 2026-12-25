@@ -101,9 +101,13 @@ A UK machine adds two outlane ball deflectors (Q21 left, Q22 right, coil 28-1050
 flippers (Q23, coil 23-1100), all on the main I/O board, and two Sav-A-Ball cabinet buttons on 1 (left) and 8 (right).
 The UK-only box of the cabinet wiring diagram prints the two buttons' CN7 pins crossed against the Switch Matrix Grid;
 the wire colours agree with the grid, and the record follows it. The coil location drawing draws the three coils in grey
-boxes at the two outlanes and between the flippers. The playfield is made for them: the slots of the two deflectors and
-the hole of the post are there on the playfield picture and on photographs of three boards, and the three coils are placed
-there.
+boxes at the two outlanes and between the flippers. For the deflectors it draws the bracket assemblies themselves. The bare
+undersides of two US playfields have the four screw holes for each bracket at the same places, a rectangle about three
+times as long as wide, and the deflectors are placed at its middle. The hole through which the plunger rises is missing on
+the bare US playfield. The deflectors are not the
+adjustable outlane posts: those are fixed posts with a rubber, which photographs show in the short slots beside them,
+at (0.041, 0.646) and (0.858, 0.645). Q23 is placed at the hole between the flippers, which the playfield
+picture and photographs of four boards show, 0.014 from the middle of its drawn assembly.
 
 ## Lamps, flashers and general illumination
 

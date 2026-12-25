@@ -102,6 +102,8 @@
         "device.q15-left-flipper.effect": "The printed number stands on the coil, away from the pivot at which a flipper is recorded; the pivot is measured instead.",
         "device.q16-right-flipper.effect": "The printed number stands on the coil, away from the pivot at which a flipper is recorded; the pivot is measured instead.",
         "device.q18-top-vuk-flasher.emitter": "Drawn behind the bar that stands for the back panel, seen from above; compared along the panel instead (see the back panel).",
+        "device.q21-left-outlane-ball-deflector-uk-only.effect": "The assembly itself is measured on this drawing, so its number on it is no check.",
+        "device.q22-right-outlane-ball-deflector-uk-only.effect": "The assembly itself is measured on this drawing, so its number on it is no check.",
         "device.q25-stan-flashers-x2.emitter.1": "The printed number stands on the flasher's drawn body, 0.03 to 0.09 from the insert that the flasher lights; the insert is measured instead.",
         "device.q25-stan-flashers-x2.emitter.2": "The printed number stands on the flasher's drawn body, 0.03 to 0.09 from the insert that the flasher lights; the insert is measured instead.",
         "device.q26-chef-flashers-x2.emitter.1": "The printed number stands on the flasher's drawn body, 0.03 to 0.09 from the insert that the flasher lights; the insert is measured instead.",
@@ -122,6 +124,32 @@
         "switch.83-left-flipper-end-of-stroke.sensor": "DR. 5 draws no number for the end-of-stroke switches; the flipper's pivot is measured instead."
       },
       "limit": 0.07,
+      "measurements": {
+        "device.q21-left-outlane-ball-deflector-uk-only.effect": {
+          "normalized": [
+            0.067,
+            0.662
+          ],
+          "page": "dr7-uk",
+          "part": "the middle between the outer corners of the assembly's two mounting ears",
+          "pixel": [
+            134.5,
+            961
+          ]
+        },
+        "device.q22-right-outlane-ball-deflector-uk-only.effect": {
+          "normalized": [
+            0.837,
+            0.659
+          ],
+          "page": "dr7-uk",
+          "part": "the middle between the outer corners of the assembly's two mounting ears",
+          "pixel": [
+            582,
+            958
+          ]
+        }
+      },
       "pages": {
         "dr5-lamps": {
           "callout_fit": [
@@ -192,19 +220,19 @@
         "dr7-coils": {
           "callout_fit": [
             [
-              0.001789745,
-              -1.56e-06,
-              -0.188228207
+              0.001782388,
+              -8.48e-07,
+              -0.18522802
             ],
             [
-              -1.9176e-05,
-              0.000778316,
-              -0.080085241
+              -2.77e-05,
+              0.000782369,
+              -0.077017973
             ]
           ],
-          "callout_fit_pairs": 16,
-          "callout_loo_max": 0.0611,
-          "callout_pairs": 16,
+          "callout_fit_pairs": 14,
+          "callout_loo_max": 0.0633,
+          "callout_pairs": 14,
           "control_fit": [
             [
               0.001721873,
@@ -254,12 +282,31 @@
           "control_rms": 0.0047,
           "controls": 15,
           "locator": "manual PDF page 5: the flash lamp location drawing (DR. 7, right half)"
+        },
+        "dr7-uk": {
+          "callout_pairs": 0,
+          "control_fit": [
+            [
+              0.001719868,
+              -8.606e-06,
+              -0.156044975
+            ],
+            [
+              -6.27e-07,
+              0.000769864,
+              -0.077919821
+            ]
+          ],
+          "control_loo_max": 0.0048,
+          "control_rms": 0.002,
+          "controls": 14,
+          "locator": "manual PDF page 5: the coil location drawing again, for the two grey UK assemblies at the outlanes, which its controls enclose"
         }
       },
       "placements": {
         "device.q10-right-turbo-bumper.effect": {
           "agrees": true,
-          "callout_offset": 0.0306,
+          "callout_offset": 0.0329,
           "control_offset": 0.0345,
           "label": "10",
           "page": "dr7-coils",
@@ -272,7 +319,7 @@
         },
         "device.q11-bottom-turbo-bumper.effect": {
           "agrees": true,
-          "callout_offset": 0.0611,
+          "callout_offset": 0.0633,
           "control_offset": 0.0364,
           "label": "11",
           "page": "dr7-coils",
@@ -285,7 +332,7 @@
         },
         "device.q12-left-slingshot.effect": {
           "agrees": true,
-          "callout_offset": 0.0402,
+          "callout_offset": 0.0443,
           "control_offset": 0.0409,
           "label": "12",
           "page": "dr7-coils",
@@ -298,7 +345,7 @@
         },
         "device.q13-mr-hankey-down.effect": {
           "agrees": true,
-          "callout_offset": 0.0442,
+          "callout_offset": 0.0425,
           "control_offset": 0.0246,
           "label": "13",
           "page": "dr7-coils",
@@ -311,7 +358,7 @@
         },
         "device.q14-kenny-pivot-dead.effect": {
           "agrees": true,
-          "callout_offset": 0.0119,
+          "callout_offset": 0.0132,
           "control_offset": 0.0207,
           "label": "14",
           "page": "dr7-coils",
@@ -324,7 +371,7 @@
         },
         "device.q17-right-slingshot.effect": {
           "agrees": true,
-          "callout_offset": 0.0412,
+          "callout_offset": 0.0415,
           "control_offset": 0.0433,
           "label": "17",
           "page": "dr7-coils",
@@ -337,7 +384,7 @@
         },
         "device.q19-kenny-left.effect": {
           "agrees": true,
-          "callout_offset": 0.0423,
+          "callout_offset": 0.0413,
           "control_offset": 0.0355,
           "label": "19",
           "page": "dr7-coils",
@@ -350,7 +397,7 @@
         },
         "device.q2-auto-launch.effect": {
           "agrees": true,
-          "callout_offset": 0.0114,
+          "callout_offset": 0.0082,
           "control_offset": 0.0195,
           "label": "2",
           "page": "dr7-coils",
@@ -363,7 +410,7 @@
         },
         "device.q20-kenny-right.effect": {
           "agrees": true,
-          "callout_offset": 0.0235,
+          "callout_offset": 0.0256,
           "control_offset": 0.0339,
           "label": "20",
           "page": "dr7-coils",
@@ -374,35 +421,9 @@
           "point": "symbol_centre",
           "read": 16
         },
-        "device.q21-left-outlane-ball-deflector-uk-only.effect": {
-          "agrees": true,
-          "callout_offset": 0.0285,
-          "control_offset": 0.0294,
-          "label": "21",
-          "page": "dr7-coils",
-          "pixel": [
-            134,
-            962
-          ],
-          "point": "symbol_centre",
-          "read": 17
-        },
-        "device.q22-right-outlane-ball-deflector-uk-only.effect": {
-          "agrees": true,
-          "callout_offset": 0.0126,
-          "control_offset": 0.0233,
-          "label": "22",
-          "page": "dr7-coils",
-          "pixel": [
-            584,
-            959
-          ],
-          "point": "symbol_centre",
-          "read": 18
-        },
         "device.q23-up-down-post-uk-only.effect": {
           "agrees": true,
-          "callout_offset": 0.0147,
+          "callout_offset": 0.0094,
           "control_offset": 0.0147,
           "label": "23",
           "page": "dr7-coils",
@@ -415,7 +436,7 @@
         },
         "device.q3-super-vuk.effect": {
           "agrees": true,
-          "callout_offset": 0.0198,
+          "callout_offset": 0.0196,
           "control_offset": 0.0081,
           "label": "3",
           "page": "dr7-coils",
@@ -480,7 +501,7 @@
         },
         "device.q4-top-vuk.effect": {
           "agrees": true,
-          "callout_offset": 0.0113,
+          "callout_offset": 0.0109,
           "control_offset": 0.0036,
           "label": "4",
           "page": "dr7-coils",
@@ -493,7 +514,7 @@
         },
         "device.q5-toilet-seat-lid.effect": {
           "agrees": true,
-          "callout_offset": 0.0144,
+          "callout_offset": 0.0166,
           "control_offset": 0.0227,
           "label": "5",
           "page": "dr7-coils",
@@ -558,7 +579,7 @@
         },
         "device.q9-left-turbo-bumper.effect": {
           "agrees": true,
-          "callout_offset": 0.0193,
+          "callout_offset": 0.0241,
           "control_offset": 0.0314,
           "label": "9",
           "page": "dr7-coils",
@@ -1807,7 +1828,7 @@
       },
       "read_by": "Independent readers, each of whom saw gridded crops of one sheet at a time and no table data.",
       "seed": "tools/seeds/sega/south-park-1999-callouts.json",
-      "sha256": "40289e799936fa36676195f0be66a671e6c706848ef455f9dd2148d209f5755f"
+      "sha256": "5ba94db62cc9abd978492890fbca705eb5294505d5c60db565624899dc17cf52"
     },
     "measured_parts": {
       "device.q1-trough-up-kicker.effect": "the opening through which the trough serves a ball",
@@ -1815,8 +1836,8 @@
       "device.q19-kenny-left.effect": "the coil",
       "device.q2-auto-launch.effect": "the coil",
       "device.q20-kenny-right.effect": "the coil",
-      "device.q21-left-outlane-ball-deflector-uk-only.effect": "the slot for the deflector",
-      "device.q22-right-outlane-ball-deflector-uk-only.effect": "the slot for the deflector",
+      "device.q21-left-outlane-ball-deflector-uk-only.effect": "the middle of the four screw holes for the deflector's bracket",
+      "device.q22-right-outlane-ball-deflector-uk-only.effect": "the middle of the four screw holes for the deflector's bracket",
       "device.q23-up-down-post-uk-only.effect": "the hole for the post",
       "device.q5-toilet-seat-lid.effect": "the coil",
       "gi.relay.emitter.31": "the socket above the left slingshot's lane guide",
@@ -1841,8 +1862,8 @@
       "device.q19-kenny-left.effect": 0.11,
       "device.q2-auto-launch.effect": 0.1225,
       "device.q20-kenny-right.effect": 0.1793,
-      "device.q21-left-outlane-ball-deflector-uk-only.effect": 0.1077,
-      "device.q22-right-outlane-ball-deflector-uk-only.effect": 0.1077,
+      "device.q21-left-outlane-ball-deflector-uk-only.effect": 0.0901,
+      "device.q22-right-outlane-ball-deflector-uk-only.effect": 0.0957,
       "device.q23-up-down-post-uk-only.effect": 0.059,
       "device.q5-toilet-seat-lid.effect": 0.0251,
       "switch.10-5-ball-trough-1-left.sensor": 0.2416,
@@ -1857,6 +1878,68 @@
       "switch.48-under-trough-super-vuk.sensor": 0.0981
     },
     "photo_register": {
+      "deflector_screw_holes": {
+        "left": {
+          "under-new": {
+            "diagonals": [
+              0.0994,
+              0.0975
+            ],
+            "long": [
+              0.0933,
+              0.0934
+            ],
+            "short": [
+              0.0314,
+              0.031
+            ]
+          },
+          "under-old": {
+            "diagonals": [
+              0.0984,
+              0.0974
+            ],
+            "long": [
+              0.0931,
+              0.0929
+            ],
+            "short": [
+              0.0306,
+              0.0307
+            ]
+          }
+        },
+        "right": {
+          "under-new": {
+            "diagonals": [
+              0.0997,
+              0.0983
+            ],
+            "long": [
+              0.0939,
+              0.0937
+            ],
+            "short": [
+              0.0313,
+              0.0322
+            ]
+          },
+          "under-old": {
+            "diagonals": [
+              0.1006,
+              0.0993
+            ],
+            "long": [
+              0.0949,
+              0.0947
+            ],
+            "short": [
+              0.0313,
+              0.0321
+            ]
+          }
+        }
+      },
       "limit": 0.035,
       "pages": {
         "bare-top": {
@@ -2062,55 +2145,30 @@
         "device.q21-left-outlane-ball-deflector-uk-only.effect": {
           "checks": [
             {
-              "enclosed": false,
-              "offset": 0.0005,
-              "page": "bare-top"
-            },
-            {
-              "enclosed": false,
-              "offset": 0.0056,
-              "page": "under-k-front"
-            },
-            {
-              "enclosed": false,
-              "offset": 0.0035,
-              "page": "top-r"
-            },
-            {
               "enclosed": true,
-              "offset": 0.0065,
-              "page": "top-new"
+              "offset": 0.0018,
+              "page": "under-old"
             }
           ],
           "enclosed": true,
-          "page": "board",
-          "read": "g73",
-          "x": 0.041,
-          "y": 0.646
+          "page": "under-new",
+          "read": "uk-left-middle",
+          "x": 0.068,
+          "y": 0.662
         },
         "device.q22-right-outlane-ball-deflector-uk-only.effect": {
           "checks": [
             {
               "enclosed": true,
-              "offset": 0.003,
-              "page": "bare-top"
-            },
-            {
-              "enclosed": false,
-              "offset": 0.0082,
-              "page": "under-k-front"
-            },
-            {
-              "enclosed": true,
-              "offset": 0.0023,
-              "page": "top-new"
+              "offset": 0.0013,
+              "page": "under-old"
             }
           ],
           "enclosed": true,
-          "page": "board",
-          "read": "g72",
-          "x": 0.858,
-          "y": 0.645
+          "page": "under-new",
+          "read": "uk-right-middle",
+          "x": 0.837,
+          "y": 0.659
         },
         "device.q23-up-down-post-uk-only.effect": {
           "checks": [
@@ -5488,9 +5546,9 @@
           "y": 0.541
         }
       },
-      "read_by": "Independent readers, each of whom saw gridded crops of one picture at a time and no table data. The pairing of the reads of different pictures was made by the curator; the read trough-opening-end is the middle of the two corners of that opening which a reader located.",
+      "read_by": "Independent readers, each of whom saw gridded crops of one picture at a time and no table data. The pairing of the reads of different pictures was made by the curator; the read trough-opening-end is the middle of the two corners of that opening which a reader located. The curator read the four screw holes of each UK outlane deflector (uk-left and uk-right, a to d) on enlarged crops, at the middle of each dark hole; the read middle is where the lines a-c and b-d cross.",
       "seed": "tools/seeds/sega/south-park-1999-photo-register.json",
-      "sha256": "0d4f2acf12c4558a8462e60babdb9969f5503b66a3b2c9bd826ec3fe7efd0471"
+      "sha256": "1a737d009b24c0e45071d73a2d61bbd8c904e28131b9d8cddea84a35fdf464a5"
     },
     "retained_folders": {
       "south-park-1999/photographs": "92159b6bf47679ecc879a4470e730bef178ca63b0d521f62fcc5e465de2ac88a",
@@ -5735,7 +5793,7 @@
   },
   "projections": {
     "Mr. Hankey": "The coils Q6 and Q13 sit on one assembly below the toilet and act on one figure, at which both are recorded. DR. 7 prints 13 within 0.05 of it and 6 0.07 to 0.09 away, on the front left of the assembly, where the trip coil is mounted. No photograph shows either coil.",
-    "UK equipment": "Q21 and Q22 are recorded at the slots for the outlane ball deflectors and Q23 at the hole for the post. The playfield picture and boards 2, 3 and 4 have all three, although only UK machines were fitted with the parts.",
+    "UK equipment": "Q21 and Q22 are recorded at the middle of the four screw holes for the brackets of the outlane ball deflectors. The undersides of boards 1 and 2 show all four at each outlane, although only UK machines were fitted with the parts, and the coil location drawing (DR. 7) draws the assemblies there. The short slots about 0.03 away, at (0.041, 0.646) and (0.858, 0.645), hold the adjustable outlane posts, fixed posts with a rubber, as on the photographed boards 2 and 5. Q23 is recorded at the hole between the flippers, 0.014 from the middle of its drawn assembly.",
     "auto launch": "Q2 is recorded at its coil; the table's Plunger object stands 0.12 in front of it.",
     "back panel": "Q18 and two bulbs of Q30 are on the back panel; their y is that of the panel. Their height on the panel is not recorded.",
     "flippers": "The flipper coils and the end-of-stroke contacts are recorded at the pivot of their flipper.",

@@ -24,6 +24,8 @@ from drawing_callouts import distance, placements_of  # noqa: E402
 DEFINITION_PATH = ROOT / "machines" / "partial" / "sega" / "south-park-1999.json"
 AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "sega" / "south-park-1999.json"
 KENNY = "device.q30-kenny-and-back-panel-flashers"
+LEFT_DEFLECTOR = "device.q21-left-outlane-ball-deflector-uk-only.effect"
+RIGHT_DEFLECTOR = "device.q22-right-outlane-ball-deflector-uk-only.effect"
 PANEL_BULBS = {f"{KENNY}.emitter.2", f"{KENNY}.emitter.3"}
 SEED_PATH = ROOT / "tools" / "seeds" / "sega" / "south-park-1999-spatial.json"
 EVIDENCE_103_PATH = ROOT / "evidence" / "runtime" / "whitestar" / "south-park-sprk-103-stacking-opto-and-gameplay.json"
@@ -324,10 +326,60 @@ class SouthParkMeasurementTests(unittest.TestCase):
 		moved = {name.split("-")[0] for name, row in rows.items() if name in self.placed and distance(self.placed[name], (row["x"], row["y"])) > spatial.TABLE_AGREEMENT}
 		self.assertEqual({f"device.q{number}" for number in (1, 2, 5, 14, 19, 20, 21, 22, 23)} | {f"switch.{number}" for number in (10, 11, 12, 13, 14, 15, 43, 44, 45, 48)}, moved)
 
-	def test_the_drawings_give_no_coordinate(self) -> None:
+	def test_the_drawings_only_check_and_measure_nothing_but_the_uk_deflectors(self) -> None:
 		self.assertFalse([name for name, page in self.seeds["register"]["pages"].items() if "drawing" in page["board"] or page["image"]["root"] == "repository"])
 		for name, item in self.seeds["register"]["positions"].items():
 			self.assertTrue([check for check in item["checks"] if "page" in check], name)
+		self.assertEqual({LEFT_DEFLECTOR, RIGHT_DEFLECTOR}, set(self.seeds["callouts"]["measurements"]))
+
+	def test_the_uk_deflectors_stand_at_their_screw_holes_where_the_drawing_has_them(self) -> None:
+		rows = self.resolve(self.seeds)
+		board = self.seeds["register"]["pages"]["board"]
+		slots = {LEFT_DEFLECTOR: "g73", RIGHT_DEFLECTOR: "g72"}
+		used = {(item["page"], item["read"]) for item in self.seeds["register"]["positions"].values()}
+		for name, slot in slots.items():
+			self.assertEqual((name, "validated", [spatial.PHOTOS, spatial.MANUAL]), (name, rows[name]["status"], spatial.references(rows[name], [spatial.TABLE_EXTRACTION])))
+			self.assertTrue(rows[name]["settled"] and rows[name]["measurement"]["enclosed"], name)
+			self.assertLess(rows[name]["drawn"]["offset"], 0.005, name)
+			x, y = board["reads"][slot]["pixel"]
+			# The slot beside it holds the adjustable outlane post of every machine.
+			self.assertGreater(distance((x / board["image"]["width"], y / board["image"]["height"]), (rows[name]["x"], rows[name]["y"])), 0.02)
+			self.assertNotIn(("board", slot), used)
+		results = spatial.resolve(self.seeds, self.table, self.placed)[1]["callouts"]["pages"]["dr7-uk"]
+		self.assertEqual(14, results["controls"])
+		self.assertLess(results["control_loo_max"], 0.005)
+
+	def test_the_deflectors_screw_holes_are_one_rectangle_on_both_playfields(self) -> None:
+		objects = spatial.object_points(self.seeds, self.table)
+		found = [sides for pages in spatial.bracket_holes(self.seeds["register"], objects).values() for sides in pages.values()]
+		self.assertEqual(4, len(found))
+		for sides in found:
+			self.assertTrue(all(abs(value - 0.031) < 0.0015 for value in sides["short"]) and all(abs(value - 0.094) < 0.0015 for value in sides["long"]), sides)
+		seeds = copy.deepcopy(self.seeds)
+		seeds["register"]["pages"]["under-new"]["reads"]["uk-left-a"]["pixel"][0] += 8
+		with self.assertRaisesRegex(ValueError, "diagonals cross|no rectangle"):
+			self.resolve(seeds)
+
+	def test_the_deflectors_need_two_playfields_and_the_drawing(self) -> None:
+		seeds = copy.deepcopy(self.seeds)
+		seeds["register"]["pages"]["under-old"]["board"] = "board 2"
+		self.assertEqual({"observed"}, {self.resolve(seeds)[name]["status"] for name in (LEFT_DEFLECTOR, RIGHT_DEFLECTOR)})
+		seeds = copy.deepcopy(self.seeds)
+		item = seeds["callouts"]["measurements"][LEFT_DEFLECTOR]
+		item["pixel"], item["normalized"] = [142.5, 961], [0.079, 0.662]
+		with mock.patch.object(spatial.drawing, "measured", lambda callouts, name: tuple(callouts["measurements"][name]["normalized"])):
+			self.assertEqual("observed", self.resolve(seeds)[LEFT_DEFLECTOR]["status"])
+
+	def test_a_drawn_part_needs_controls_around_it(self) -> None:
+		seeds = copy.deepcopy(self.seeds)
+		page = seeds["callouts"]["pages"]["dr7-uk"]
+		page["controls"] = [control for control in page["controls"] if "insert at the end" not in control["feature"]]
+		with self.assertRaisesRegex(ValueError, "do not enclose"):
+			self.resolve(seeds)
+		seeds = copy.deepcopy(self.seeds)
+		seeds["callouts"]["measurements"][LEFT_DEFLECTOR]["pixel"][0] += 5
+		with self.assertRaisesRegex(ValueError, "does not reproduce"):
+			self.resolve(seeds)
 
 	def test_a_part_at_the_edge_of_the_controls_needs_its_number(self) -> None:
 		seeds = copy.deepcopy(self.seeds)
