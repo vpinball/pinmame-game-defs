@@ -37,6 +37,7 @@ CALLOUT_SOURCE = "review.family-guy-drawing-callouts-2026-10-02"
 PINNED_LIBRARY_SHA256 = "deb2c99f44af3ae669a716943e737aca4b6b5126d5a786544206d0e7bd77e83c"
 FIRMWARE_WITH_AUX_COILS = {"fg_300ai", "fg_400a", "fg_800al", "fg_1100al"}
 PANEL_LAMPS = {f"placement.gi-{number}.emitter" for number in range(28, 38)}
+MINI_REAR_SPOT = "placement.gi-27.emitter"
 LATCH_LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
 LATCH_SUMMARY = "family-guy-fg_1200ag-latch-gate-probe.json"
 SWEEP_DRIVERS = ["fg_1200ag", "fg_300ai", "fg_400a", "fg_800al", "fg_1100al"]
@@ -319,7 +320,7 @@ class FamilyGuyDefinitionTests(unittest.TestCase):
 				decision = decisions["placements"].get(placement["id"])
 				status = placement["provenance"]["status"]
 				if decision is None:
-					self.assertEqual("observed" if placement["id"] in PANEL_LAMPS else "validated", status, placement["id"])
+					self.assertEqual("observed" if placement["id"] in PANEL_LAMPS | {MINI_REAR_SPOT} else "validated", status, placement["id"])
 					if (device["binding"]["group"], device["binding"]["device"]) not in {("pinmame.output.solenoid", address) for address in register.SHARED}:
 						self.assertIn(register.REGISTER_SOURCE, placement["provenance"]["source_refs"], placement["id"])
 					continue
@@ -590,15 +591,27 @@ class FamilyGuyRegisterTests(unittest.TestCase):
 		self.assertEqual(sorted(panel), panel)
 		self.assertLess(max(y for _, y in panel), 0.02)
 
-	def test_only_the_lamps_on_the_back_panel_stay_observed(self) -> None:
+	def test_only_the_lamps_on_the_back_panel_and_the_rear_spot_light_stay_observed(self) -> None:
 		placements = {item["id"]: item["provenance"]["status"] for device in self.definition["inputs"] + self.definition["outputs"] for item in (device.get("spatial") or {}).get("placements", [])}
-		self.assertEqual(PANEL_LAMPS, {name for name, status in placements.items() if status != "validated"})
+		self.assertEqual(PANEL_LAMPS | {MINI_REAR_SPOT}, {name for name, status in placements.items() if status != "validated"})
 		audit = load_json(AUDIT)
-		self.assertEqual(PANEL_LAMPS, {item["id"] for item in audit["unresolved_geometry"]})
+		self.assertEqual(PANEL_LAMPS | {MINI_REAR_SPOT}, {item["id"] for item in audit["unresolved_geometry"]})
 		sight = audit["register"]["panel_sight"]
 		self.assertEqual(10, len(sight))
 		# Two machines show every lamp, and no lamp's sight lines meet within the limit of its drawn place.
 		self.assertTrue(all(item["photos"] >= 2 and item["offset"] > audit["register"]["limit"] for item in sight.values()))
+
+	def test_what_the_photographs_do_not_hold_rests_on_something_else(self) -> None:
+		found = load_json(AUDIT)["register"]
+		moves = {name: item for spreads in found["photograph_spreads"] for name, item in spreads["parts"].items()}
+		loose = {name for name, item in moves.items() if item["worst"] > found["limit"]}
+		self.assertEqual({"dome-25", "dome-26", "dome-27", "spot-meg", "stewie-post", "spot-mini-rear"}, loose)
+		self.assertEqual({"stewie-post"}, {name for name, item in moves.items() if item["read_twice"]})
+		for number in (25, 26, 27):
+			dome = found["raised"][f"dome-{number}"]
+			self.assertEqual((f"Primitive.f{number}P", "assembly"), (dome["table_object"], dome["page"]))
+			self.assertLess(dome["table_offset"], 0.02)
+		self.assertEqual("Light.GI_spot1", found["confirmed"]["spot-meg"]["object"])
 
 	def test_a_moved_read_stops_the_build(self) -> None:
 		def pixel(page: str, read: str, dx: float, dy: float):
@@ -617,8 +630,11 @@ class FamilyGuyRegisterTests(unittest.TestCase):
 		def same_art(seed: dict) -> None:
 			seed["positions"]["mini-exit"]["checks"] = [{"page": "mini-print", "read": "exit hole"}]
 
+		def other_dome(seed: dict) -> None:
+			seed["raised"]["dome-25"]["object"] = "Primitive.f26P"
+
 		changes = {
-			"a G.I. hole": pixel("bare-1", "hole-113", 40, 0), "a trough switch": pixel("wiring", "trough switch 2", 0, 120), "the up-kicker": pixel("wiring", "end box centre", 60, 0),
+			"another dome of the table": other_dome, "a G.I. hole": pixel("bare-1", "hole-113", 40, 0), "a trough switch": pixel("wiring", "trough switch 2", 0, 120), "the up-kicker": pixel("wiring", "end box centre", 60, 0),
 			"the clam hole": pixel("bare-2", "rear pocket", 30, 0), "the Lois spot": pixel("assembly", "reflector mid right neck", 30, 0), "a back-panel dome": pixel("assembly", "back dome 1", 40, 0),
 			"the targets' order": swap_targets, "the trough's order": swap_trough, "a check on the same art": same_art,
 		}

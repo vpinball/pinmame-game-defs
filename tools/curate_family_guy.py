@@ -297,6 +297,7 @@ def audit(definition: dict[str, Any], measured: dict[str, Any]) -> dict[str, Any
 	seed = spatial.load_seed()
 	devices = [*definition["inputs"], *definition["outputs"], *definition["displays"]]
 	placed = [device for device in devices if (device.get("spatial") or {}).get("placements")]
+	moves = {name: item for found in measured["figures"]["photograph_spreads"] for name, item in found["parts"].items()}
 	return {
 		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
 		"coordinate_convention": {
@@ -325,21 +326,26 @@ def audit(definition: dict[str, Any], measured: dict[str, Any]) -> dict[str, Any
 			"The bare boards' photographs do not show the apron end enclosed by controls. The trough's slot, the hole of the post between the flippers and the front holes lie beyond the controls of both; both photographs pass the hold-out for that distance and agree within 0.012.",
 			"The up-kicker's box lies 0.010 beyond the controls of the drawing of the underside, which passes the hold-out for that distance.",
 			"The back panel stands upright at the rear edge, so its ten lamps and three domes differ in height rather than in y.",
+			f"The three domes are placed on the assembly drawing, whose controls enclose them, and the retained table's own domes stand within 0.02 of it. The photographs do not settle them: another lens that the controls allow can put the domes up to {max(moves[f'dome-{number}']['worst'] for number in (25, 26, 27)):.3f} away. The same holds for the Meg spot light ({moves['spot-meg']['worst']:.3f}), which the table and the assembly drawing place. Stewie's post keeps the table's place; the photographs put it {measured['figures']['photographs']['stewie-post']['offset']:.3f} away with their best lenses, but two readers saw its blurred foot up to {moves['stewie-post']['read_error_pixels']:.0f} pixels apart, and all lenses and reads together can put it {moves['stewie-post']['worst']:.3f} away.",
 			"Lamps 5 and 6 of the back panel are hidden behind a dome on the assembly drawing. Their x is interpolated between lamps 4 and 7, and the photograph of the panel, which shows all ten, puts them within 0.006 of the panel's width.",
 			"The drawings are pages of one manual and count as one drawing, so none of them checks another.",
-			"The spot light at the rear of the mini playfield is placed by three photographs alone, whose sight lines meet within 2.3 pixels; the retained table's light stands 0.03 away.",
+			"The spot light at the rear of the mini playfield is placed by three photographs alone, which do not hold it within the limit; no drawing draws it, and the retained table's light stands 0.03 away.",
 			"On one picture of post 2987341 the reader marked the lamp beside the drop targets as doubtful, and the picture's read of the Meg spot light differs from four others by 23 pixels. Neither read is used.",
 			"The Lois spot light is not on the general illumination page. The assembly page counts it and draws it, and photographs show it.",
 			"The two coin-door G.I. bulbs are counted, not placed.",
 		],
 		"unresolved_geometry": [
 			{"id": f"placement.gi-{number}.emitter", "reason": f"{measured['positions'][name]['text']}; the sight lines of {measured['figures']['panel_sight'][name]['photos']} photographs meet {measured['figures']['panel_sight'][name]['offset']:.3f} away, outside the limit, so it stays observed"}
-			for number, name in register.GI.items() if measured["positions"][name].get("status") == "observed"
+			for number, name in register.GI.items() if name in measured["figures"]["panel_sight"]
+		] + [
+			{"id": f"placement.gi-{number}.emitter", "reason": f"{measured['positions'][name]['text']}. Resolution path: a photograph straight down on the mini playfield, or one more photograph with controls all around the mini playfield, that shows the spot light at its rear"}
+			for number, name in register.GI.items() if name == "spot-mini-rear" and measured["positions"][name].get("status") == "observed"
 		],
 		"promotion_decision": (
-			"partial: the ten general illumination lamps on top of the back panel are only observed. The assembly drawing (PDF 70) places them, and a photograph shows them in the same order and spacing along the panel. "
+			"partial: the ten general illumination lamps on top of the back panel and the spot light at the rear of the mini playfield are only observed. The assembly drawing (PDF 70) places them, and a photograph shows them in the same order and spacing along the panel. "
 			"How far the panel stands from the rear edge, and where its sides are on the playfield, rests on that drawing alone. Photographs of two machines show every lamp, but their cameras are fitted to inserts far in front of the panel and below it, and miss the drawn places by up to 0.087. "
 			"Resolution path: a photograph straight down on the rear of an opened machine that shows the lamps beside the playfield's rear corners, or one from above of a playfield lifted out with its back panel. An owner of the machine can take either. "
+			"The spot light rests on three photographs whose lenses are too loose to hold it. "
 			"Every other used or optional device has a placement that a bare board, a factory drawing or a photograph confirms, or a disclosed projection onto a confirmed part, or a controlled not-applicable record."
 		),
 	}

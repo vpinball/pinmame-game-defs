@@ -25,6 +25,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+import photo_camera_stability as stability
 import photo_cameras as cameras
 import playfield_register as register
 import wiring_drawing as wiring
@@ -245,6 +246,13 @@ def measure(root: Path = ROOT) -> dict[str, Any]:
 		"positions": pages["positions"], "confirmed": wiring.confirm(seed, objects), "raised": wiring.raised(seed, objects, parts), "photographs": parts,
 		"panel": wiring.panel(seed, objects), "drop_targets": drop_targets(seed, objects), "trough": trough(seed, objects, [pages["positions"][name] for name in seed["trough"]["ends"]]),
 	}
+	for name, item in figures["raised"].items():
+		if key := seed["raised"][name].get("object"):
+			item.update(table_object=key, table_offset=round(math.dist(objects[key], (item["x"], item["y"])), 4))
+			if item["table_offset"] > seed["limit"]:
+				raise ValueError(f"{name}: the table's {key} lies {item['table_offset']} away")
+	figures["photograph_spreads"] = [stability.spreads(view, sight) for view in views]
+	spreads = {name: item for found in figures["photograph_spreads"] for name, item in found["parts"].items()}
 	figures["panel_sight"] = panel_sight(seed, views[0], sight, figures["panel"])
 	positions: dict[str, dict[str, Any]] = {}
 
@@ -269,10 +277,14 @@ def measure(root: Path = ROOT) -> dict[str, Any]:
 		what = "the mean of the retained table's four targets" if item["object"] == DROP_BANK else f"the centre of the retained table's {item['object']}"
 		add(name, item, [check["page"] for check in item["checks"]], f"{what}; {checks}", TABLE)
 	for name, item in figures["raised"].items():
-		add(name, item, [item["page"]], f"measured on {PAGES[item['page']]}; {item['photos']} photographs from above put it {item['offset']:.3f} away", PHOTO_SOURCE)
+		add(name, item, [item["page"]], f"measured on {PAGES[item['page']]}; {item['photos']} photographs from above put it {item['offset']:.3f} away"
+			+ (f", and the retained table's {item['table_object']} stands {item['table_offset']:.3f} away" if "table_object" in item else ""), PHOTO_SOURCE, *([TABLE] if "table_object" in item else []))
 	for name, item in figures["photographs"].items():
 		if "object" not in item:
 			add(name, item, [], f"where the sight lines of {item['photos']} photographs meet, within {item['largest_pixels']:.1f} pixels", PHOTO_SOURCE)
+			if spreads[name]["worst"] > seed["limit"]:
+				positions[name]["status"] = "observed"
+				positions[name]["text"] += f"; other lenses that their controls allow, with reads one pixel off, can put it {spreads[name]['worst']} away, more than the limit of {seed['limit']}"
 		elif name == "spot-mini-front":
 			x, y = objects[item["object"]]
 			add(name, {"x": x, "y": y}, [], f"the centre of the retained table's {item['object']}; {item['photos']} photographs from above put it {item['offset']:.3f} away", TABLE, PHOTO_SOURCE)
@@ -341,7 +353,7 @@ def report(measured: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 		"limit": seed["limit"], "read_by": seed["read_by"], "retained_artifacts": seed["retained_artifacts"],
 		"pages": {key: {"locator": page["locator"], "art": page["art"], "image": page["image"], **figures["pages"][key]} for key, page in seed["pages"].items()},
 		"panel_elevation": {key: seed["panel"]["elevation"][key] for key in ("locator", "art", "image")},
-		**{key: figures[key] for key in ("cameras", "positions", "confirmed", "raised", "photographs", "panel", "panel_sight", "drop_targets", "trough")},
+		**{key: figures[key] for key in ("cameras", "positions", "confirmed", "raised", "photographs", "photograph_spreads", "panel", "panel_sight", "drop_targets", "trough")},
 		"emitters": {str(number): name for number, name in GI.items()},
 	}
 

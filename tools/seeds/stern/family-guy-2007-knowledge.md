@@ -1,6 +1,6 @@
 # Family Guy (Stern, 2007)
 
-Coverage: **partial - the public I/O inventory, factory wiring, parts and firmware family come from the Stern service manual, the ROM's own service tests and pinned PinMAME; every device has a place that a bare board, a factory drawing or a photograph confirms, except the ten general illumination lamps on top of the back panel, whose places rest on one drawing. A photograph straight down on the rear of an opened machine would settle them.**
+Coverage: **partial - the public I/O inventory, factory wiring, parts and firmware family come from the Stern service manual, the ROM's own service tests and pinned PinMAME; every device has a place that a bare board, a factory drawing or a photograph confirms, except the ten general illumination lamps on top of the back panel, whose places rest on one drawing, and the spot light at the rear of the mini playfield, whose place rests on three photographs that do not hold it within the limit. A photograph straight down on the rear of an opened machine would settle them.**
 
 ## Identity and evidence precedence
 
