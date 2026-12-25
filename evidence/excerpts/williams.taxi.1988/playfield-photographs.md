@@ -5,7 +5,10 @@ ball trough, shooter lane and Spinout switches, and the prototype's construction
 
 The files stay external, under the working root's `review-artifacts/williams.taxi.1988/playfield-photos/`, pinned by that
 folder's canonical manifest (`manifest.json`, SHA-256 `7aef0153ed394ece1a693371ffd9299cc5cb0e0465b1fe16caf212740ea2cb64`), with URLs and times in
-`urls.tsv`, the posts in `posts.json` and the readers' pixels in `reads-*.json`. Copyright stays with each photographer; rights
+`urls.tsv`, the posts in `posts.json` and the readers' pixels in `reads-*.json`. Second readings lie beside it: of the
+rail lamps, the ramp exits and the rail post in `photo-reads-second/` (2026-12-25, canonical manifest SHA-256
+`b0c89ddd8aa31b3e49e903d67bd83622f0608ee6a09014c09bf7a2719e1ee22a`), of the bracket flash lamps, the gate wires and the post again in
+`photo-reads-raised/` (2026-12-29, `0cebda6d7f1d2a68b08d2135af797b00068ef7565650bc6b6cdcf906aee16b02`). Copyright stays with each photographer; rights
 and license are `NOASSERTION`. This excerpt records only what the pictures show. Posts and advertisements are Pinside's. Posts
 8729286 to 8751272 are one owner's playfield swap: the old Lola playfield stripped, and a new reproduction, with Marilyn, rebuilt.
 
@@ -104,8 +107,8 @@ read at the height of its wire sleeves. Controls that the reader called doubtful
 | right bracket flash lamp | 0.789, 0.102 | 18 | 2 | 2.7 | inside |
 | top lane gate wire | 0.729, 0.172 | 24 | 2 | 6.8 | inside |
 | left ramp gate wire | 0.2, 0.426 | 28 | 3 | 2.6 | inside |
-| left ramp exit switch plate | 0.192, 0.222 | 26 | 2 | 5.4 | inside |
-| right ramp exit switch plate | 0.758, 0.218 | 135 | 2 | 4.5 | inside |
+| left ramp exit switch plate | 0.203, 0.275 | 129 | 2 | 0.6 | inside |
+| right ramp exit switch plate | 0.75, 0.231 | 159 | 2 | 0.3 | inside |
 | rail lamp rear | 0.953, 0.057 | 50 | 3 | 2.8 | 0.014 beyond |
 | rail lamp middle | 0.953, 0.121 | 55 | 3 | 1.4 | 0.001 beyond |
 | Spinout leads | 0.728, 0.013 | 121 | 2 | 13.6 | 0.04 beyond |
@@ -127,8 +130,10 @@ JOYRIDE insert.
 `solenoid-31` a black-violet one. The lamps on the C side of the A/C relay have orange supply wires, those on outputs 15 and 16 red
 ones.
 
-**Left ramp exit.** The two photographs of switch 33's plate look from almost the same direction, so they fix its height poorly: 26
-here against 135 for the plate of the right ramp. At any height from 30 to 160 both put it within 0.05 of the table's anchor.
+**Ramp exits.** Each switch plate is held by one screw on its rear tab and one on its front tab, and its place is the midpoint of the
+two. Two separate readings of 2026-12-25 agree on these screws within 0.7 pixels. They put the plates 0.014 and 0.017 from the
+table's anchors of switches 33 and 34. The reading of 2026-12-24 took the centre of a plate by eye, 22 pixels off for the left one,
+and had read the screws of the right one 11 pixels off on `8749149-2.jpg`.
 
 **Output 32.** One lamp stands over the hole in the rear right corner. The other lies between the two steel ball guides at the rear
 right (`8729287-6.jpg`, `8729287-1.jpg`), a wedge socket like the one of output 16.
@@ -139,7 +144,33 @@ right (`8729287-6.jpg`, `8729287-1.jpg`), a wedge socket like the one of output 
 **Rail lamps.** The lamps of the strip along the right rail stand in sockets on a small board. On the new playfield three photographs
 show it. Of the photographs of the old playfield, only `8729287-4.jpg` shows the strip in place and with enough controls; on
 `8729287-16.jpg` it hangs loose. Clamps cover the board's rear corners on every photograph from above, and the rail covers its right
-edge, so no control lies further out than the rear and middle lamps.
+edge. At its rear end the rail carries a post for the Spinout, which the table models as `Primitive44` at (0.973, 0.029). It would
+enclose the middle lamp, but it is no control: over the lenses that the photographs allow, its foot at (0.994, 0.061) can lie 0.080 from
+the table's post with the first reading and 0.095 with either, against the limit of 0.07. The rear and middle lamps therefore stay unconfirmed.
+
+**How firm the raised parts are.** The controls of a photograph fix its lens only loosely, so each part is located again with every
+lens that they allow (`tools/photo_camera_stability.py`). The first figure is the largest movement with all reads shifted at once by
+the largest difference between two separate readings (at least one pixel) in the worst directions, the second the largest one
+with any mixture of the two readings. The second decides, and the limit for a raised part is 0.07. A part that was read once has no
+real second figure: only the lenses move it there.
+
+| Part | Reading difference | All reads shifted | Mixtures | Heights |
+| --- | --- | --- | --- | --- |
+| left bracket flash lamp | 10 px | 0.021 | 0.012 | 3 to 31 |
+| left ramp exit switch plate | 1 px | 0.022 | 0.016 | 108 to 153 |
+| left ramp gate wire | 1.6 px | 0.011 | 0.008 | 13 to 36 |
+| rail lamp front | 3.6 px | 0.058 | 0.036 | 21 to 99 |
+| right bracket flash lamp | 8.3 px | 0.024 | 0.02 | -5 to 34 |
+| right ramp exit switch plate | 1 px | 0.026 | 0.02 | 145 to 189 |
+| top lane gate wire | 2.1 px | 0.006 | 0.005 | 22 to 25 |
+| Spinout leads | 1 px, read once | 0.01 | 0.01 | 114 to 128 |
+| Spinout switch | 1 px, read once | 0.017 | 0.016 | 114 to 128 |
+| rail lamp middle | 2.5 px | 0.067 | 0.052 | 16 to 110 |
+| rail lamp rear | 1.6 px | 0.072 | 0.061 | -1 to 111 |
+
+The first figure of the rear rail lamp is beyond the limit. It and the other three parts beyond the controls stay unconfirmed whatever
+these figures are. The ramp exit plates lie 0.014 and 0.017 from the table's anchors, the gate wires 0.012 and 0.007; with these added
+all four stay within the limit.
 
 **Prototypes.** The undersides of two prototypes show the production mechanisms, switches, relay board, lamp board and flash
 lamps in the production places. On the prototype X160005 the front end of the ball trough opening is 0.022 and the free end of the

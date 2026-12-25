@@ -483,6 +483,35 @@ class TaxiSeededDefinitionTests(unittest.TestCase):
 		with self.assertRaisesRegex(ValueError, "rail lamp front: the controls enclose it"):
 			evaluate(lambda seed: seed["beyond"].update({"rail lamp front": seed["parts"].pop("rail lamp front")}))
 
+	def test_a_raised_part_needs_two_readers_and_has_to_stay_within_the_limit_over_every_lens(self) -> None:
+		original = curator._read_json
+
+		def evaluate(change: object) -> dict:
+			seed = json.loads((ROOT / curator.CAMERA_SEED_RELATIVE_PATH).read_text(encoding="utf-8"))
+			change(seed)
+			with mock.patch.object(curator, "_read_json", side_effect=lambda path, *args: (seed, b"") if path.name == curator.CAMERA_SEED_RELATIVE_PATH.name else original(path, *args)):
+				return curator.measure(self.definition, ROOT)["photo_measurement"]
+
+		measured = evaluate(lambda seed: None)
+		parts, limit = measured["spreads"]["parts"], measured["cameras"]["limit"]
+		self.assertEqual(0.07, limit)
+		self.assertEqual({"Spinout leads", "Spinout switch"}, {name for name, item in parts.items() if not item["read_twice"]})
+		excerpt = (ROOT / "evidence/excerpts/williams.taxi.1988/playfield-photographs.md").read_text(encoding="utf-8")
+		report = SPATIAL_REPORT_MARKDOWN_PATH.read_text(encoding="utf-8")
+		for name, item in parts.items():
+			read = f"{item['read_error_pixels']:g} px" + ("" if item["read_twice"] else ", read once")
+			self.assertIn(f"| {name} | {read} | {item['worst']:g} | {item['mixed']:g} | {item['lowest']} to {item['highest']} |", excerpt)
+			self.assertIn(f"| {name} | {item['read_error_pixels']} | {item['worst']} | {item['mixed']} | {'yes' if item['read_twice'] else 'no'} |", report)
+		for name in measured["cameras"]["parts"]:
+			self.assertLessEqual(parts[name]["mixed"] + measured["camera_placement_offsets"][name], limit, name)
+		with self.assertRaisesRegex(RuntimeError, "right bracket flash lamp: only one reader has read it"):
+			evaluate(lambda seed: seed["photos"]["old-right-side"]["second_reads"].pop("dome right bulb"))
+
+		def misread(seed: dict) -> None:
+			seed["photos"]["new-first-parts"]["second_reads"]["strip3"][0] += 60
+		with self.assertRaisesRegex(RuntimeError, "rail lamp front: over the lenses that the controls allow it can lie"):
+			evaluate(misread)
+
 	def test_the_trough_and_lane_switches_need_two_playfields(self) -> None:
 		seed = json.loads((ROOT / curator.REGISTER_SEED_RELATIVE_PATH).read_text(encoding="utf-8"))
 		original = curator._read_json

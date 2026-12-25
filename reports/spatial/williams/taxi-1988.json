@@ -110,7 +110,7 @@
     ],
     "status": "partial"
   },
-  "definition_sha256": "0f2594621783d297fc42ab4c8746877ec98b6daab48ded1dc5eb8073e85811ed",
+  "definition_sha256": "29d0355971bb543fc45b63b1f504450fe497c269556ad0b7b06315712974a762",
   "emitter_policy": "Each emitted placement is reproduced as its own seed placement. Glow sprites and render helpers are not physical socket proof unless the canonical seed records a physical placement and provenance.",
   "format": "pinmame-spatial-blockers",
   "located_devices": [
@@ -1176,7 +1176,7 @@
       "label": "Right Ramp Exit",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw33P: world-space mesh bounds center (202.405365,523.496430) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw33 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 33 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. Two photographs of the ramps show the switch plate at this exit. Their views are too alike to fix its height, but at any height from 30 to 160 VPU both put it within 0.05 of the anchor, which confirms the exit. Factory PDF 62 leader 33 ends 0.095 away, on the ramp's rail.",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw33P: world-space mesh bounds center (202.405365,523.496430) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw33 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 33 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. Two photographs of the ramps put the switch plate at (0.203, 0.275), 0.014 from the anchor, which confirms it. Factory PDF 62 leader 33 ends 0.095 away, on the ramp's rail.",
         "part_number": "5647-12133-04",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -1223,7 +1223,7 @@
       "label": "Left Ramp Exit",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw34P: world-space mesh bounds center (697.897130,450.231950) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw34 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 34 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. Two photographs put the switch plate at (0.758, 0.218), and factory PDF 62 callout 34 ends 0.019 away; both confirm the anchor.",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw34P: world-space mesh bounds center (697.897130,450.231950) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw34 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 34 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. Two photographs put the switch plate at (0.75, 0.231), and factory PDF 62 callout 34 ends 0.019 away; both confirm the anchor.",
         "part_number": "5647-12133-04",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -7583,15 +7583,15 @@
     },
     "camera_placement_offsets": {
       "left bracket flash lamp": 0.0,
-      "left ramp exit switch plate": 0.048,
+      "left ramp exit switch plate": 0.014,
       "left ramp gate wire": 0.012,
       "rail lamp front": 0.0,
       "right bracket flash lamp": 0.0,
-      "right ramp exit switch plate": 0.027,
+      "right ramp exit switch plate": 0.017,
       "top lane gate wire": 0.007
     },
     "camera_seed": "tools/seeds/williams/taxi-1988-photo-cameras.json",
-    "camera_seed_sha256": "88f6508f5f593c079e5eaaedc59c5a0ac819e87d7f5b415e307c1222649ea65a",
+    "camera_seed_sha256": "19fabbd28101dcd8cb41d56bcab2b72616828a6b708b783bc417deee1cfc432a",
     "cameras": {
       "limit": 0.07,
       "parts": {
@@ -7603,11 +7603,11 @@
           "y": 0.119
         },
         "left ramp exit switch plate": {
-          "height": 26,
-          "largest_pixels": 5.4,
+          "height": 129,
+          "largest_pixels": 0.6,
           "photos": 2,
-          "x": 0.192,
-          "y": 0.222
+          "x": 0.203,
+          "y": 0.275
         },
         "left ramp gate wire": {
           "height": 28,
@@ -7631,11 +7631,11 @@
           "y": 0.102
         },
         "right ramp exit switch plate": {
-          "height": 135,
-          "largest_pixels": 4.5,
+          "height": 159,
+          "largest_pixels": 0.3,
           "photos": 2,
-          "x": 0.758,
-          "y": 0.218
+          "x": 0.75,
+          "y": 0.231
         },
         "top lane gate wire": {
           "height": 24,
@@ -8609,7 +8609,214 @@
       }
     },
     "register_seed": "tools/seeds/williams/taxi-1988-photo-register.json",
-    "register_seed_sha256": "799b512be7a259c88eb0298e31ad83fb2772ae9583d2af6b5f75dee71deb32da"
+    "register_seed_sha256": "799b512be7a259c88eb0298e31ad83fb2772ae9583d2af6b5f75dee71deb32da",
+    "spreads": {
+      "lenses": {
+        "new-above-1": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.618,
+          "shortest": 0.51
+        },
+        "new-above-2": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.654,
+          "shortest": 0.559
+        },
+        "new-first-parts": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.617,
+          "shortest": 0.526
+        },
+        "new-ramps-1": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.707,
+          "shortest": 0.614
+        },
+        "new-ramps-2": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.702,
+          "shortest": 0.611
+        },
+        "old-left-1": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.725,
+          "shortest": 0.668
+        },
+        "old-left-2": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.745,
+          "shortest": 0.688
+        },
+        "old-rear": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.851,
+          "shortest": 0.728
+        },
+        "old-right-rear": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.877,
+          "shortest": 0.693
+        },
+        "old-right-side": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.983,
+          "shortest": 0.681
+        }
+      },
+      "parts": {
+        "Spinout leads": {
+          "height": 121,
+          "highest": 128,
+          "lowest": 114,
+          "mixed": 0.01,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.01,
+          "x": 0.728,
+          "y": 0.013
+        },
+        "Spinout switch": {
+          "height": 121,
+          "highest": 128,
+          "lowest": 114,
+          "mixed": 0.016,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.017,
+          "x": 0.764,
+          "y": 0.011
+        },
+        "left bracket flash lamp": {
+          "height": 15,
+          "highest": 31,
+          "lowest": 3,
+          "mixed": 0.012,
+          "read_error_pixels": 10.0,
+          "read_twice": true,
+          "worst": 0.021,
+          "x": 0.061,
+          "y": 0.119
+        },
+        "left ramp exit switch plate": {
+          "height": 129,
+          "highest": 153,
+          "lowest": 108,
+          "mixed": 0.016,
+          "read_error_pixels": 1.0,
+          "read_twice": true,
+          "worst": 0.022,
+          "x": 0.203,
+          "y": 0.275
+        },
+        "left ramp gate wire": {
+          "height": 28,
+          "highest": 36,
+          "lowest": 13,
+          "mixed": 0.008,
+          "read_error_pixels": 1.6,
+          "read_twice": true,
+          "worst": 0.011,
+          "x": 0.2,
+          "y": 0.426
+        },
+        "rail lamp front": {
+          "height": 58,
+          "highest": 99,
+          "lowest": 21,
+          "mixed": 0.036,
+          "read_error_pixels": 3.6,
+          "read_twice": true,
+          "worst": 0.058,
+          "x": 0.953,
+          "y": 0.184
+        },
+        "rail lamp middle": {
+          "height": 55,
+          "highest": 110,
+          "lowest": 16,
+          "mixed": 0.052,
+          "read_error_pixels": 2.5,
+          "read_twice": true,
+          "worst": 0.067,
+          "x": 0.953,
+          "y": 0.121
+        },
+        "rail lamp rear": {
+          "height": 50,
+          "highest": 111,
+          "lowest": -1,
+          "mixed": 0.061,
+          "read_error_pixels": 1.6,
+          "read_twice": true,
+          "worst": 0.072,
+          "x": 0.953,
+          "y": 0.057
+        },
+        "right bracket flash lamp": {
+          "height": 18,
+          "highest": 34,
+          "lowest": -5,
+          "mixed": 0.02,
+          "read_error_pixels": 8.3,
+          "read_twice": true,
+          "worst": 0.024,
+          "x": 0.789,
+          "y": 0.102
+        },
+        "right ramp exit switch plate": {
+          "height": 159,
+          "highest": 189,
+          "lowest": 145,
+          "mixed": 0.02,
+          "read_error_pixels": 1.0,
+          "read_twice": true,
+          "worst": 0.026,
+          "x": 0.75,
+          "y": 0.231
+        },
+        "top lane gate wire": {
+          "height": 24,
+          "highest": 25,
+          "lowest": 22,
+          "mixed": 0.005,
+          "read_error_pixels": 2.1,
+          "read_twice": true,
+          "worst": 0.006,
+          "x": 0.729,
+          "y": 0.172
+        }
+      }
+    }
   },
   "projection_disclosures": [
     {
@@ -9183,7 +9390,7 @@
       "label": "Right Ramp Exit",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw33P: world-space mesh bounds center (202.405365,523.496430) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw33 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 33 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. Two photographs of the ramps show the switch plate at this exit. Their views are too alike to fix its height, but at any height from 30 to 160 VPU both put it within 0.05 of the anchor, which confirms the exit. Factory PDF 62 leader 33 ends 0.095 away, on the ramp's rail.",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw33P: world-space mesh bounds center (202.405365,523.496430) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw33 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 33 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. Two photographs of the ramps put the switch plate at (0.203, 0.275), 0.014 from the anchor, which confirms it. Factory PDF 62 leader 33 ends 0.095 away, on the ramp's rail.",
         "part_number": "5647-12133-04",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -9230,7 +9437,7 @@
       "label": "Left Ramp Exit",
       "physical": {
         "location": "playfield / underplayfield",
-        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw34P: world-space mesh bounds center (697.897130,450.231950) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw34 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 34 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. Two photographs put the switch plate at (0.758, 0.218), and factory PDF 62 callout 34 ends 0.019 away; both confirm the anchor.",
+        "notes": "Factory parts and final wiring; beam rest and ball occupancy are separate from matrix rest polarity. Sensor anchor projects the physical elevated ramp-exit microswitch to the modeled resting wire sw34P: world-space mesh bounds center (697.897130,450.231950) VPU from vpxtool export obj --units vpu. The animated primitive origin and invisible Trigger.sw34 collision center differ and are not used. Factory PDF 62 leader establishes the crossed-ramp exit; script Hit/Unhit supplies address 34 separately. This is a projected recreation wire-actuation site, not a measured microswitch body. Two photographs put the switch plate at (0.75, 0.231), and factory PDF 62 callout 34 ends 0.019 away; both confirm the anchor.",
         "part_number": "5647-12133-04",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -10270,7 +10477,7 @@
           "image": null,
           "image_sha256": null,
           "path": "evidence/excerpts/williams.taxi.1988/playfield-photographs.md",
-          "sha256": "f805dd56b8fa1f4fca6be5d7538996957ff970b0a84cada4f5b59d0ed0aec40c"
+          "sha256": "1006d4933fa8f88347a3e36043aaef8a4fd27923355b26b7643d0e760c102273"
         }
       ],
       "id": "evidence.taxi.playfield-photographs",
@@ -10292,7 +10499,7 @@
       "id": "evidence.taxi.photo-cameras",
       "kind": "human_review",
       "locator": "Pixel reads of raised parts on ten photographs and the cameras that place them (tools/photo_cameras.py)",
-      "sha256": "88f6508f5f593c079e5eaaedc59c5a0ac819e87d7f5b415e307c1222649ea65a",
+      "sha256": "19fabbd28101dcd8cb41d56bcab2b72616828a6b708b783bc417deee1cfc432a",
       "uri": "tools/seeds/williams/taxi-1988-photo-cameras.json"
     }
   ],

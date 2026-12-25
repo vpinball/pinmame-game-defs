@@ -22,6 +22,7 @@ from pinmame_game_defs.jsonio import canonical_bytes, write_json, write_text
 from pinmame_game_defs.schema_validation import validate_against_schema
 from pinmame_game_defs.validation import validate_machine
 import drawing_callouts
+import photo_camera_stability
 import photo_cameras
 import playfield_register
 from build_external_evidence_manifest import check_manifest
@@ -225,6 +226,20 @@ def locate_beyond(seed: Mapping[str, Any], objects: Mapping[str, tuple[float, fl
 	return result
 
 
+def raised_spreads(seed: Mapping[str, Any], objects: Mapping[str, tuple[float, float]], offsets: Mapping[str, float]) -> dict[str, Any]:
+	"""How far each raised part can lie from its place over every lens that the controls allow. A part that settles a placement needs
+	two readers and has to stay within the limit, from the table's anchor too where the record keeps that."""
+	spreads = photo_camera_stability.spreads({**seed, "parts": {**seed["parts"], **seed["beyond"]}}, dict(objects))
+	for name in seed["parts"]:
+		item = spreads["parts"][name]
+		if not item["read_twice"]:
+			raise RuntimeError(f"{name}: only one reader has read it")
+		reach = item["mixed"] + offsets[name]
+		if reach > seed["limit"]:
+			raise RuntimeError(f"{name}: over the lenses that the controls allow it can lie {reach:.3f} from its place")
+	return spreads
+
+
 def measure(definition: Mapping[str, Any], root: Path = ROOT) -> dict[str, Any]:
 	"""Recompute the photograph and drawing measurements and require the seed's placements to state them."""
 	register_path, camera_path, callout_path = (_path(root, path) for path in (REGISTER_SEED_RELATIVE_PATH, CAMERA_SEED_RELATIVE_PATH, CALLOUT_SEED_RELATIVE_PATH))
@@ -284,7 +299,7 @@ def measure(definition: Mapping[str, Any], root: Path = ROOT) -> dict[str, Any]:
 			"register_seed": REGISTER_SEED_RELATIVE_PATH.as_posix(), "register_seed_sha256": hashlib.sha256(register_path.read_bytes()).hexdigest(),
 			"register": register, "not_used_as_checks": register_seed["not_used_as_checks"],
 			"camera_seed": CAMERA_SEED_RELATIVE_PATH.as_posix(), "camera_seed_sha256": hashlib.sha256(camera_path.read_bytes()).hexdigest(),
-			"cameras": cameras, "beyond_controls": beyond, "camera_placement_offsets": offsets,
+			"cameras": cameras, "beyond_controls": beyond, "camera_placement_offsets": offsets, "spreads": raised_spreads(camera_seed, objects, offsets),
 		},
 	}
 
@@ -539,6 +554,10 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 			lines.append(f"  - {name} at ({item['x']}, {item['y']}), height {item['height']}, {item['photos']} photographs")
 		for name, item in measured["beyond_controls"].items():
 			lines.append(f"  - {name} at ({item['x']}, {item['y']}), {item['beyond_hull']} beyond the controls: measured, not confirmed")
+		lines += ["", "How firm the raised parts are:", "", f"| Part | Reading difference, pixels | {photo_camera_stability.SPREAD_COLUMNS} | Read twice |", "| --- | ---: | ---: | ---: | --- |"]
+		for name, item in measured["spreads"]["parts"].items():
+			lines.append(f"| {name} | {item['read_error_pixels']} | {item['worst']} | {item['mixed']} | {'yes' if item['read_twice'] else 'no'} |")
+		lines += ["", f"{photo_camera_stability.describe_spreads()} The second decides. With the distance to the table's anchor of a switch added, it has to stay within {measured['cameras']['limit']} for every part inside the controls. The parts beyond them stay unconfirmed whatever it is.", "", photo_camera_stability.describe_ranges(measured["spreads"]["lenses"])]
 
 	lines.extend(["", "## Emitter policy", "", report["emitter_policy"], ""])
 	return "\n".join(lines)
