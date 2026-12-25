@@ -286,14 +286,15 @@ def topside() -> dict[str, Any]:
 	objects.update(PURSUIT_BULBS)
 	objects["lamp 58"] = LAMP_58
 	solved = photo_cameras.evaluate(seed, objects)
-	stability = photo_camera_stability.evaluate(seed, objects)
+	spreads = photo_camera_stability.spreads(seed, objects)
+	stability = spreads["parts"]
 	socket = solved["parts"][SUBWAY_SOCKET]
 	alone = {key: _at_height(seed["photos"][key], objects, seed["bounds"], SUBWAY_SOCKET, socket["height"]) for key in SUBWAY_SINGLE_VIEWS}
 	offsets = {key: round(math.dist(point, (socket["x"], socket["y"])), 4) for key, point in alone.items()}
 	offsets["recess"] = round(math.dist(SUBWAY_RECESS, (socket["x"], socket["y"])), 4)
 	if max(*offsets.values(), stability[SUBWAY_SOCKET]["worst"]) > seed["limit"]:
 		raise ValueError(f"The socket beside the subway entrance is not settled: {offsets}")
-	return {"photographs": solved["photos"], "parts": solved["parts"], "stability": stability, "limit": seed["limit"], "socket_offsets": offsets}
+	return {"photographs": solved["photos"], "parts": solved["parts"], "stability": stability, "lenses": spreads["lenses"], "limit": seed["limit"], "socket_offsets": offsets}
 
 
 def _at_height(photo: dict[str, Any], objects: dict[str, Point], bounds: list[float], read: str, height: float) -> Point:
@@ -451,14 +452,16 @@ def render(measured: dict[str, Any]) -> list[str]:
 	lines += [f"| {name} | {page['controls']} | {page['rms_pixels']} | {page['largest_pixels']} |" for name, page in above["photographs"].items()]
 	lines += [
 		"",
-		"| Part | x | y | Height | From the table's object | Read error, pixels | Worst, any lens and read error |",
-		"| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+		f"| Part | x | y | Height | From the table's object | Read error, pixels | {photo_camera_stability.SPREAD_COLUMNS} |",
+		"| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
 	]
 	lines += [
-		f"| {name} | {part['x']:.3f} | {part['y']:.3f} | {part['height']} | {part.get('offset', '-')} | {stability[name]['read_error_pixels']} | {stability[name]['worst']} |"
+		f"| {name} | {part['x']:.3f} | {part['y']:.3f} | {part['height']} | {part.get('offset', '-')} | {stability[name]['read_error_pixels']} | {stability[name]['worst']} | {stability[name]['mixed']} |"
 		for name, part in parts.items()
 	]
 	lines += [
+		"",
+		photo_camera_stability.describe_spreads() + " " + photo_camera_stability.describe_ranges(above["lenses"]),
 		"",
 		"**String 2 has one bulb more than the table.** A wedge socket with an orange and a white-orange wire stands above the board behind the JUDGE targets, left of the Subway Entrance hood. It is seen on the "
 		"machine of g425a, on s747 and on the parts machine of r355, and lit on c010; the table has no light there. Its place is the eyelet that fixes the socket, solved from g425a and g425b at "
@@ -469,7 +472,8 @@ def render(measured: dict[str, Any]) -> list[str]:
 		"**Pursuit light bars.** The table's lights F21, F21a, F22 and F22a lie on the artwork in front of the bars. The bars themselves are the meshes Pursuit_LLights and Pursuit_RLights, which the script flashes "
 		"with solenoids 21 and 22, and each holds two bulbs. The flashers take the centres of those four glass globes. The cameras find the bulbs of one machine "
 		f"{min(parts[name]['offset'] for name in parts if 'bar' in name)} to {max(parts[name]['offset'] for name in parts if 'bar' in name)} from them, farther apart along the bar than the table's. "
-		f"With the worst lens and read error together that grows to {max(stability[name]['worst'] for name in parts if 'bar' in name)}; the cameras are a check here and give no place.",
+		f"With the readers' own points and every lens that the controls allow, each stays within {max(stability[name]['mixed'] for name in parts if 'bar' in name)} of its globe; with all reads moved the worst way at once "
+		f"that grows to {max(stability[name]['worst'] for name in parts if 'bar' in name)}, past the limit of {above['limit']}. The cameras are a check here and give no place.",
 	]
 	return lines
 

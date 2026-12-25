@@ -112,18 +112,20 @@ Cameras are fitted to photographs from above on artwork that each shares with th
 | g425c | 35 | 1.2 | 3.1 |
 | s747 | 18 | 0.4 | 0.7 |
 
-| Part | x | y | Height | From the table's object | Read error, pixels | Worst, any lens and read error |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| lamp 58 bulb | 0.358 | 0.275 | 45 | 0.003 | 10.0 | 0.014 |
-| left bar left bulb | 0.164 | 0.387 | 114 | 0.011 | 15.1 | 0.026 |
-| left bar right bulb | 0.313 | 0.366 | 129 | 0.013 | 9.2 | 0.021 |
-| right bar left bulb | 0.651 | 0.462 | 121 | 0.016 | 12.9 | 0.026 |
-| right bar right bulb | 0.800 | 0.488 | 114 | 0.013 | 12.0 | 0.03 |
-| socket eyelet | 0.305 | 0.294 | 22 | - | 3.3 | 0.005 |
+| Part | x | y | Height | From the table's object | Read error, pixels | Farthest from its place | With the readers' own points |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| lamp 58 bulb | 0.358 | 0.275 | 45 | 0.003 | 10.0 | 0.013 | 0.004 |
+| left bar left bulb | 0.164 | 0.387 | 114 | 0.011 | 15.1 | 0.026 | 0.012 |
+| left bar right bulb | 0.313 | 0.366 | 129 | 0.013 | 9.2 | 0.02 | 0.013 |
+| right bar left bulb | 0.651 | 0.462 | 121 | 0.016 | 12.9 | 0.024 | 0.016 |
+| right bar right bulb | 0.800 | 0.488 | 114 | 0.013 | 12.0 | 0.028 | 0.014 |
+| socket eyelet | 0.305 | 0.294 | 22 | - | 3.3 | 0.004 | 0.002 |
+
+The last two columns say how far a part can lie from its recorded place, which is the table's or the drawing's where the camera seed names one. Both try every lens. The first moves all reads the worst way at once, by the largest difference between two readers, or by one pixel where the part was read once; the second takes the readers' own points in every mixture, so a part that was read once only feels the lenses. The focal lengths tried, in lengths of each photograph's long side: `g329` 0.614 to 0.658; `g425a` 0.795 to 0.863; `g425b` 0.754 to 0.777; `g425c` 0.749 to 0.777; `s747` 1.019 to 1.035. A range ends where the residual of the controls has grown by 10 %.
 
 **String 2 has one bulb more than the table.** A wedge socket with an orange and a white-orange wire stands above the board behind the JUDGE targets, left of the Subway Entrance hood. It is seen on the machine of g425a, on s747 and on the parts machine of r355, and lit on c010; the table has no light there. Its place is the eyelet that fixes the socket, solved from g425a and g425b at (0.305, 0.294). At the same height the sight line of s747, the other machine, passes 0.0086 from it, that of g329, the first machine at another time, 0.0052, and the routed recess in the board, bare on s747b, lies 0.0036 away. The socket can be turned: the bulb points to the front on g425a, to the right on g329 and to the left on s747, about .02 to .03 from the eyelet each time. The placement is the eyelet. It stays `observed`, because the rule for sockets that swivel in docs/SPATIAL.md makes no exception for the mounting.
 
-**Pursuit light bars.** The table's lights F21, F21a, F22 and F22a lie on the artwork in front of the bars. The bars themselves are the meshes Pursuit_LLights and Pursuit_RLights, which the script flashes with solenoids 21 and 22, and each holds two bulbs. The flashers take the centres of those four glass globes. The cameras find the bulbs of one machine 0.011 to 0.016 from them, farther apart along the bar than the table's. With the worst lens and read error together that grows to 0.03; the cameras are a check here and give no place.
+**Pursuit light bars.** The table's lights F21, F21a, F22 and F22a lie on the artwork in front of the bars. The bars themselves are the meshes Pursuit_LLights and Pursuit_RLights, which the script flashes with solenoids 21 and 22, and each holds two bulbs. The flashers take the centres of those four glass globes. The cameras find the bulbs of one machine 0.011 to 0.016 from them, farther apart along the bar than the table's. With the readers' own points and every lens that the controls allow, each stays within 0.016 of its globe; with all reads moved the worst way at once that grows to 0.028, past the limit of 0.025. The cameras are a check here and give no place.
 
 ## Counts
 
