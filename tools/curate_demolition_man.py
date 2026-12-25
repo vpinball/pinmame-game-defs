@@ -1,8 +1,8 @@
 """Curate the physical Williams Demolition Man (1994) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail and runtime-derived
-fact as a literal and reads one committed seed for the placements (the retained table's object coordinates, rebuilt
-by tools/demolition_man_spatial_seed.py), so regeneration reproduces the canonical artifact byte-for-byte without
+fact as a literal and reads committed seeds for the placements (the retained table's object coordinates, rebuilt
+by tools/demolition_man_spatial_seed.py, the drawing callouts and the photograph measurements), so regeneration reproduces the canonical artifact byte-for-byte without
 reading the external evidence roots. ``--check`` refuses drift, and ``--regenerate`` is the only path that writes the
 definition, its knowledge note and its spatial report.
 """
@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
+import demolition_man_spatial
 import drawing_callouts
 
 
@@ -52,7 +53,13 @@ GI_TEST_SOURCE = "runtime.demolition-man.gi-test"
 FLIPPER_TEST_SOURCE = "runtime.demolition-man.flipper-coil-test"
 LAMP_TEST_SOURCE = "runtime.demolition-man.single-lamps"
 CALLOUT_SOURCE = "drawing-callouts.demolition-man.2026-10-09"
+ROM_TABLES_SOURCE = "rom-static.demolition-man.name-tables"
+PX5_SOURCE = "runtime.demolition-man.dm-px5.service-tests"
+PA2_SOURCE = "runtime.demolition-man.dm-pa2.service-tests"
+# The ROM-name comparison and the prototype runs, which every used matrix, output and lamp address rests on alike.
+VARIANT_SOURCES = (ROM_TABLES_SOURCE, PX5_SOURCE, PA2_SOURCE)
 EVIDENCE_DIRECTORY = "evidence/runtime/wpc-dcs"
+PROTOTYPE_PINMAME_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
 RUNTIME_LIBRARY_SHA256 = "dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead"
 
 TABLE_NAME = "Demolition Man (Knorr-Kiwi) 1.3.1.vpx"
@@ -100,6 +107,12 @@ _HOME = (
 	"A-16917-50028 sound board prints sockets U8 and U9 as 'Not Used' on the arcade build, so the home sound set fills sockets the "
 	"board already carries; the game ROM runs on the same WPC-DCS CPU and I/O"
 )
+_PROTOTYPE = (
+	"its coil, flasher, general-illumination, switch and lamp name tables hold the same text as LX-4's in every entry, and in the eight service-test runs "
+	"behind this definition (switch edges, claw, solenoid, flasher, general illumination, flipper coil and lamp tests) it drives the same outputs and "
+	"prints the same wire colours as LX-4 run with the same library; some frames caught the blinking name and number dark, so the names rest on the "
+	"tables there. The one difference is in the claw test's menu: after an elevator error LX-4 stays in it, while this ROM lets the next function be selected"
+)
 DRIVER_COMPATIBILITY = {
 	"dm_lx4": ("identical", "Production LX-4 game ROM, the pinned parent driver; the retained known-working Knorr/Kiwi 1.3.1 table binds it directly (Const cGameName = \"dm_lx4\") and every runtime run behind this definition booted it."),
 	"dm_dx4": ("identical", "DX-4: " + _GHOST.format(base="LX-4") + "."),
@@ -115,10 +128,10 @@ DRIVER_COMPATIBILITY = {
 	"dm_h6": ("identical", _HOME.format(name="H-6") + "."),
 	"dm_h6b": ("identical", _HOME.format(name="H-6B ('Coin Play')") + "."),
 	"dm_h6c": ("identical", "H-6C 'Competition MOD' (2019), a community patch of the H-6 home ROM (pinned dm.c: 'L-6H patch 4d2b') with the same eight-ROM sound set."),
-	"dm_pa2": ("unknown", "PA-2 prototype game ROM paired with the prototype P-4 sound ROMs (dmsndp4.u2-u7). Pinned dm.c gives it the production dmGameData, which proves the emulator's routing, not the prototype machines' hardware: no retained source documents their playfield, harness or mechanisms, so its physical compatibility with the production machine stays unknown."),
-	"dm_pa3": ("unknown", "PA-3: " + _GHOST.format(base="the PA-2 prototype") + "; prototype firmware like PA-2, whose hardware no retained source documents."),
-	"dm_px5": ("unknown", "PX-5 prototype game ROM with the prototype P-4 sound ROMs; as dm_pa2, no retained source documents the hardware it ran on."),
-	"dm_px6": ("unknown", "PX-6: " + _GHOST.format(base="the PX-5 prototype") + "; prototype firmware like PX-5, whose hardware no retained source documents."),
+	"dm_pa2": ("compatible", "PA-2 prototype game ROM with the prototype P-4 sound ROMs (dmsndp4.u2-u7). It runs this machine's devices at the same addresses: " + _PROTOTYPE + "."),
+	"dm_pa3": ("compatible", "PA-3: " + _GHOST.format(base="the PA-2 prototype") + ". What holds for dm_pa2 holds for it; the ROM itself is not in the local library and was not run."),
+	"dm_px5": ("compatible", "PX-5 prototype game ROM with the prototype P-4 sound ROMs. It runs this machine's devices at the same addresses: " + _PROTOTYPE + "."),
+	"dm_px6": ("compatible", "PX-6: " + _GHOST.format(base="the PX-5 prototype") + ". What holds for dm_px5 holds for it; the ROM itself is not in the local library and was not run."),
 	"dm_dt099": ("compatible", "FreeWPC 'Demolition Time' 0.99 (2014), community firmware written for the physical machine and paired with the H-5 home sound set. Its game image is 1 MB (pinned dm.c loads a 0x100000-byte ROM) where the production U6 ROM is a 27c040 (512 KB) and the manual's ROM jumper chart covers only 1M/2M/4M parts, so fitting it needs a larger EPROM than the machine shipped with; its rules and its use of the outputs differ from the Williams ROMs."),
 	"dm_dt101": ("compatible", "FreeWPC 'Demolition Time' 1.01 (2014); as dm_dt099. Pinned dm.c's P-ROC hook notes that this firmware 'doesn't use solenoids 28/30', so a recreation cannot assume its output use matches the Williams ROMs."),
 }
@@ -656,6 +669,8 @@ def located(category: str, address: int, identifier: str, role: str) -> dict[str
 
 
 def _placement_note(category: str, address: int) -> str:
+	if address in demolition_man_spatial.MEASURED_ADDRESSES.get(category, ()):
+		return ""
 	entries = _spatial_seed()[category].get(str(address)) or []
 	parts = []
 	for entry in entries:
@@ -692,7 +707,7 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 		notes += " " + UNUSED_SWITCH_NOTES[address] + f" The ROM's T.1 SWITCH EDGES names public {address} 'NOT USED'."
 		return _device(
 			identifier, f"Not Used Matrix Position {address}", "switch", SWITCH_GROUP, address, "unused",
-			(MANUAL_SOURCE, EDGES_SOURCE, CONTROLLER_SOURCE) + ((VPX_SCRIPT_SOURCE,) if address == 75 else ()),
+			(MANUAL_SOURCE, EDGES_SOURCE, CONTROLLER_SOURCE) + VARIANT_SOURCES + ((VPX_SCRIPT_SOURCE,) if address == 75 else ()),
 			physical={"notes": notes}, spatial=not_applicable("unused", MANUAL_SOURCE, EDGES_SOURCE), **extra,
 		)
 	label, part, switch_type, role = SWITCHES[address]
@@ -705,7 +720,7 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 	notes += f' The ROM names it "{ROM_SWITCH_NAMES[address]}" in T.1 SWITCH EDGES.' if address in ROM_SWITCH_NAMES else ""
 	refs: tuple[str, ...] = (MANUAL_SOURCE, CORE_SOURCE)
 	if address in ROM_SWITCH_NAMES:
-		refs += (EDGES_SOURCE,)
+		refs += (EDGES_SOURCE,) + VARIANT_SOURCES
 	if address in SWITCH_NOTES:
 		notes += " " + SWITCH_NOTES[address]
 	if address in STANDUP_TARGETS:
@@ -870,7 +885,7 @@ def _rom_note(address: int) -> tuple[str, tuple[str, ...]]:
 	test, name, number, wires = ROM_OUTPUT_NAMES[address]
 	source = {"T.4": SOLENOID_TEST_SOURCE, "T.5": FLASHER_TEST_SOURCE, "T.12": FLIPPER_TEST_SOURCE}[test]
 	title = {"T.4": "SOLENOID TEST", "T.5": "FLASHER TEST", "T.12": "FLIPPER COIL"}[test]
-	return f' {test} {title}: the ROM pulses public {address} and prints "{name}", number {number}, wires {wires}.', (source,)
+	return f' {test} {title}: the ROM pulses public {address} and prints "{name}", number {number}, wires {wires}.', (source,) + VARIANT_SOURCES
 
 
 def _solenoid_wiring(address: int) -> dict[str, Any]:
@@ -1110,7 +1125,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			if address in UNUSED_LAMPS:
 				notes += f" The lamp matrix and the Lamp Locations list print Not Used, and the ROM's T.8 SINGLE LAMPS names public {address} 'NOT USED'."
 				items.append(
-					_device(identifier, f"Not Used Lamp {address}", "lamp", LAMP_GROUP, address, "unused", (MANUAL_SOURCE, LAMP_TEST_SOURCE, CORE_SOURCE),
+					_device(identifier, f"Not Used Lamp {address}", "lamp", LAMP_GROUP, address, "unused", (MANUAL_SOURCE, LAMP_TEST_SOURCE, CORE_SOURCE) + VARIANT_SOURCES,
 						aliases=aliases, physical={"notes": notes}, wiring=wiring, spatial=not_applicable("unused", MANUAL_SOURCE))
 				)
 				continue
@@ -1137,7 +1152,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				)
 			if address in {61, 62, 63, 64, 65}:
 				notes += " One of the five claw-goal lamps beside the Cryoclaw's drop positions."
-			refs: tuple[str, ...] = (MANUAL_SOURCE, LAMP_TEST_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE)
+			refs: tuple[str, ...] = (MANUAL_SOURCE, LAMP_TEST_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE) + VARIANT_SOURCES
 			extra: dict[str, Any] = {"aliases": aliases, "wiring": wiring}
 			if address in CABINET_LAMPS:
 				notes += (
@@ -1173,7 +1188,7 @@ def gi_outputs() -> list[dict[str, Any]]:
 			+ (f" and {cabinet} toward the coin door." if cabinet else ".")
 			+ f' The ROM\'s T.6 GEN\'L. ILLUM. steps the brightness of public G.I. {address} under the name "{rom_name}".'
 		)
-		refs: tuple[str, ...] = (MANUAL_SOURCE, GI_TEST_SOURCE, CORE_SOURCE)
+		refs: tuple[str, ...] = (MANUAL_SOURCE, GI_TEST_SOURCE, CORE_SOURCE) + VARIANT_SOURCES
 		extra: dict[str, Any] = {
 			"aliases": [{"namespace": "pinmame.gi", "value": str(address)}, {"namespace": "manual.address", "value": f"{address + 1:02d}"}],
 			"wiring": {"board": "WPC power driver board", "driver_transistor": transistor, "control_connection": ", ".join(item for item in (playfield, backbox, cabinet) if item)},
@@ -1182,7 +1197,8 @@ def gi_outputs() -> list[dict[str, Any]]:
 			notes += (
 				f" The retained table's UpdateGI drives collection {GI_TABLE_COLLECTIONS[address]} for this string (wpc.vbs passes zero-based string numbers); "
 				"the placements are that collection's Light objects with co-located render doubles collapsed, kept observed and without a quantity "
-				"because the manual prints no per-string bulb count and no drawing locates G.I. bulbs."
+				"because the manual prints no per-string bulb count, no drawing locates G.I. bulbs, and the wires on the photographed undersides are too "
+				"yellowed to tell the strings apart."
 			)
 			refs += (VPX_SCRIPT_SOURCE, VPX_TABLE_SOURCE)
 			spatial = located("gi", address, identifier, "emitter")
@@ -1491,12 +1507,12 @@ def _manual_excerpts() -> list[dict[str, Any]]:
 	]
 
 
-def _runtime(source_id: str, filename: str, locator: str) -> dict[str, Any]:
+def _runtime(source_id: str, filename: str, locator: str, revision: str = PINMAME_REVISION) -> dict[str, Any]:
 	return {
 		"id": source_id,
 		"kind": "runtime_scenario",
 		"uri": f"internal:{EVIDENCE_DIRECTORY}/{filename}",
-		"revision": PINMAME_REVISION,
+		"revision": revision,
 		"locator": locator,
 		"license": "NOASSERTION",
 		"attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
@@ -1694,6 +1710,27 @@ def source_records() -> list[dict[str, Any]]:
 		},
 		_runtime(LAMP_TEST_SOURCE, "demolition-man-dm-lx4-single-lamps.json", harness.format(scenario="dm-single-lamps", what=(
 			"T.8 SINGLE LAMPS lights each public lamp 11-88 in turn and prints its name."))),
+		*(
+			_runtime(source_id, f"demolition-man-{driver.replace('_', '-')}-service-tests.json", (
+				f"The same eight scenarios run on the prototype ROM {driver}, each from empty NVRAM. Every step drives the outputs it drives on dm_lx4, and "
+				"every frame read there lights the same pixels, apart from a name that blinks."
+			), PROTOTYPE_PINMAME_REVISION)
+			for source_id, driver in ((PX5_SOURCE, "dm_px5"), (PA2_SOURCE, "dm_pa2"))
+		),
+		{
+			"id": ROM_TABLES_SOURCE,
+			"kind": "rom_static_analysis",
+			"uri": "internal:tools/demolition_man_rom_names.py",
+			"sha256": EXCERPT_FILE_HASHES["rom-name-tables.md"],
+			"locator": (
+				"The coil, flasher, general-illumination, switch and lamp name tables of the U6 ROMs of dm_lx4, dm_lx3, dm_la1, dm_h6, dm_px5 and dm_pa2: "
+				"all six sets hold the same text in every entry."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Decoded locally from the user-authorized ROM corpus; ROM bytes remain external",
+			"excerpts": [_excerpt("rom-name-tables", "Every entry of the five name tables of LX-4, compared with the other five sets", method="mixed", credit="tools/demolition_man_rom_names.py")],
+		},
+		*demolition_man_spatial.sources(),
 	]
 
 
@@ -1715,14 +1752,14 @@ def build() -> dict[str, Any]:
 		},
 		"coverage": {
 			"status": "partial",
-			"missing": ["variant_differences", "spatial_placement"],
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
 				"semantic_naming": "validated",
 				"physical_wiring": "validated",
 				"mechanisms": "observed",
-				"variant_coverage": "observed",
+				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
 				"spatial_placement": "observed",
 			},
@@ -1754,6 +1791,7 @@ def build() -> dict[str, Any]:
 	for relationship in definition["relationships"]:
 		if relationship["source"] not in known or relationship["destination"] not in known:
 			raise RuntimeError(f"Demolition Man relationship {relationship['id']} names unknown devices")
+	demolition_man_spatial.apply_to_definition(definition)
 	drawing_callouts.apply_to_definition(definition, load_json(CALLOUT_SEED_PATH), CALLOUT_SOURCE)
 	return definition
 
@@ -1792,6 +1830,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"manual_sha256": MANUAL_SHA256,
 			"spatial_seed_sha256": _file_sha256(SPATIAL_SEED_PATH),
 			"callout_seed_sha256": _file_sha256(CALLOUT_SEED_PATH),
+			"photo_register_seed_sha256": _file_sha256(ROOT / demolition_man_spatial.REGISTER_SEED),
 		},
 		"extraction": {
 			"fail_closed": True,
@@ -1802,23 +1841,27 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"source_ref": VPX_EXTRACTION_SOURCE,
 		},
 		"drawing_callout_check": drawing_callouts.summary(seed, check, "tools/seeds/williams/demolition-man-1994-callouts.json", _file_sha256(CALLOUT_SEED_PATH)),
+		"photo_register": demolition_man_spatial.report(),
 		"placement_status": {name: sorted(items) for name, items in statuses.items()},
 		"not_applicable_device_count": not_applicable_count,
 		"without_placements": sorted(without),
 		"projection_classes": {
-			"switch": "The centre of the VPX object the retained script binds to each matrix switch (trigger, kicker, standup or slingshot wall drag-point centroid, bumper). Sensors the table does not model are projected onto their mechanism's object: the trough optos onto BallRelease, the claw position optos onto the Claw arm's pivot, the elevator index onto ElevatorKicker.",
-			"lamp": "The centre of the insert Light each lamp's NFadeLm call drives (not its 'b' halo double). Lamps 11, 82 and 83 place both bulbs; lamp 83's inner pair comes from l83/l83a, which the table's fader wrongly drives from lamp 82.",
-			"solenoid": "The kicker, slingshot wall, bumper or flipper the script fires; for flashers the script-driven Light at the flasher. The diverter's power winding and the claw motor lines and magnet are projected onto the mechanism they move.",
-			"gi": "The Light members of the collection UpdateGI drives for strings 1-4, with render doubles closer than 0.006 normalized collapsed; observed only, without a quantity.",
+			"switch": "The centre of the VPX object the retained script binds to each matrix switch (trigger, kicker, standup or slingshot wall drag-point centroid, bumper). Sensors the table does not model are projected onto their mechanism's object: the trough optos onto BallRelease, the claw position optos onto the Claw arm's pivot, the elevator index onto ElevatorKicker. The upper rebound (54) and eyeball standup (77) switches are placed where photographs of two undersides show them.",
+			"lamp": "The centre of the insert Light each lamp's NFadeLm call drives (not its 'b' halo double). Lamps 11, 82 and 83 place both bulbs; lamp 83's inner pair comes from l83/l83a, which the table's fader wrongly drives from lamp 82. Lamp 13 is placed at its lettered insert on the bare board.",
+			"solenoid": "The kicker, slingshot wall, bumper or flipper the script fires; for flashers the script-driven Light at the flasher. The diverter's power winding and the claw motor lines and magnet are projected onto the mechanism they move. The flipper windings are placed at the flipper shafts' holes, and the bottom popper (2) and the flashers 52 and 54 at their holes, as photographs of two undersides show them.",
+			"gi": "The Light members of the collection UpdateGI drives for strings 1-4, with render doubles closer than 0.006 normalized collapsed; observed only, without a quantity. Two table lights without a G.I. socket are retired and two photographed sockets that the table lacks are added.",
 		},
 		"unresolved_geometry": [
-			"G.I. string 1 (Back Panel) has no placement: the table models none of its bulbs, and no factory drawing locates G.I. bulbs, so spatial_placement stays in coverage.missing.",
-			"The G.I. placements of strings 2-5 rest on the table's own grouping; no drawing or per-string bulb count validates them.",
-			"Lamps 71-73 (a stacked three-lamp bar on the lamp drawing) and the back-panel flashers 17, 55 and 56 have no placement: the table renders them only as Flasher sprites.",
+			"G.I. string 1 (Back Panel) has no placement: the table models none of its bulbs and no factory drawing locates G.I. bulbs. A photograph of the wired rear of the back panel, with its fronts identified on a second machine, would settle it.",
+			"The G.I. placements of strings 2-5 rest on the table's own grouping. Two photographed undersides show the sockets, but their jumper wires are too yellowed to read a string's colour (white with orange, yellow, green or violet) at any socket. Photographs of two machines with clean wires, or of one string lit alone, would settle them.",
+			"The table lights the holes at x .051, y .503 and x .154, y .479 with both string 3 and string 5. The board has one socket in each, so one of the two strings does not reach it.",
+			"Both undersides also show sockets that the table does not light and whose string is unknown: one at x .360, y .240 and some in the dividers of the rollover lanes.",
+			"Lamps 71-73 (a stacked three-lamp bar on the lamp drawing) and the back-panel flashers 17, 55 and 56 have no placement: the table renders them only as Flasher sprites. They stand above the board, where no fitted photograph measures them.",
+			"Switches 46, 53, 62, 72 and 76, coils 1 and 15, lamps 61 and 62 and flasher 58 keep the table's positions, which the factory drawings do not confirm within the limit and the undersides do not show inside their controls. Photographs that show these parts inside enough controls, on two machines, would settle them.",
 			"The lamp drawing hides its jet bumpers under ramp linework, so its control fit rests on the three flipper pivots and the Cryoclaw pivot hub; its leave-one-out control error is large, and the leave-one-out callout fit carries the check.",
 			"Hidden mechanism contacts (trough optos, claw position optos, elevator index, end-of-stroke switches) have whole-mechanism projections or none.",
 		],
-		"promotion_decision": "partial: every used device has a placement or a controlled not-applicable record except the back-panel G.I. string, three lamps and three back-panel flashers; the factory drawings validate most checked table placements, but the G.I. bulbs cannot be validated from any retained drawing or count.",
+		"promotion_decision": "partial: every used device has a placement or a controlled not-applicable record except the back-panel G.I. string, three lamps and three back-panel flashers, but the G.I. strings and the devices listed above are not validated.",
 	}
 
 
@@ -1858,6 +1901,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {max(item['control_offset'], item['callout_offset']):.3f} normalized away.")
 		else:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {item['reason']}.")
+	lines += demolition_man_spatial.render(report["photo_register"])
 	lines += ["", "## Unresolved physical geometry", ""]
 	lines += [f"- {item}" for item in report["unresolved_geometry"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]

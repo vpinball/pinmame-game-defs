@@ -10,13 +10,17 @@ longer support a stated observation.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import os
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, write_json
+
+from build_external_evidence_manifest import check_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = "williams.demolition-man.1994"
@@ -27,7 +31,6 @@ ROM_ARCHIVE_SHA256 = "63759f135cb709df5908c8014b851822ba09fd16a9e6858d9e39d7255c
 HARNESS_DIRECTORY = "demolition-man-1994/harness"
 SCENARIO_DIRECTORY = "tools/harness-scenarios/wpc-dcs"
 EVIDENCE_DIRECTORY = ROOT / "evidence/runtime/wpc-dcs"
-IDENTIFICATION = "DEMOLITION MAN / 50028 REV. LX-4"
 ATTRIBUTION = (
 	"Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are "
 	"host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation "
@@ -50,6 +53,30 @@ RUNS = {
 	"dm-flipper-coil-test": ("5690840bd7640e2099a2ff4c4183eb19cb311369433ffc7df0b1ff70d47bcc94", 15),
 	"dm-single-lamps": ("082da2b0ad8e260f02dd94c147e23d7c9075876cef205205c2875f44911afacd", 15),
 }
+
+
+@dataclass(frozen=True)
+class Prototype:
+	"""One prototype ROM's runs of the same eight scenarios, retained together under one manifest."""
+
+	game: str
+	revision_name: str
+	archive_sha256: str
+	manifest_sha256: str
+
+
+PROTOTYPE_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
+PROTOTYPE_LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+PROTOTYPE_DIRECTORY = "demolition-man-1994/harness-prototype"
+PROTOTYPES = {
+	"dm_px5": Prototype("dm_px5", "PX-5", "79893e366e8e47f216cca9f2a344c226fa5ab0c73d9b866627242583f35fac72", "c0f8289f9728a0be2b675c10ea6e14d22eaff2977b586131bc71fb0a8ca60fd4"),
+	"dm_pa2": Prototype("dm_pa2", "PA-2", "1c34f36fd99f3a2261edd5be1d5e1d5b6658c3f58262545c0cfc71b48fba4490", "214f9e436668e2b4fd9f212afb5793e26874a864a69803c7564da4eca99cb64d"),
+}
+# LX-4 run again with the library of the prototype runs, so that a difference is the ROM's and not the emulator's.
+CONTROL = Prototype(GAME, "LX-4", ROM_ARCHIVE_SHA256, "3e37acf794d3abbbe85bd440a32d8b99e1f32f48403cfe02e192f5853cfa94ce")
+# Without a simulated elevator every claw-test function ends in ELEVATOR ERROR. LX-4 then stays there, while the prototypes let Up
+# select the next function: (addresses only LX-4 drives, addresses only the prototypes drive) per step.
+CLAW_ERROR_DIFFERENCES = {("dm-claw-test", f"hold Enter on function {index}"): ({18}, {19, 20}) for index in (3, 4)}
 
 # --- T.1 SWITCH EDGES: the name on the ROM's top display line while it reads the switch as active ---------------------
 EDGE_NAMES = {
@@ -177,7 +204,9 @@ def _sha256(path: Path) -> str:
 	return digest.hexdigest()
 
 
-def _load_run(review_root: Path, name: str) -> dict[str, Any]:
+def _load_run(review_root: Path, name: str, rom: Prototype | None = None) -> dict[str, Any]:
+	if rom is not None:
+		return _load_prototype_run(review_root, name, rom)
 	directory = review_root / HARNESS_DIRECTORY / name
 	manifest_sha, mechanics = RUNS[name]
 	if _sha256(directory / "manifest.json") != manifest_sha:
@@ -206,6 +235,20 @@ def _load_run(review_root: Path, name: str) -> dict[str, Any]:
 	return run
 
 
+def _load_prototype_run(review_root: Path, name: str, rom: Prototype) -> dict[str, Any]:
+	directory = review_root / PROTOTYPE_DIRECTORY / rom.game / name
+	run = json.loads((directory / "run.json").read_bytes())
+	run["_directory"] = directory
+	scenario_sha = _sha256(ROOT / SCENARIO_DIRECTORY / f"{name}.json")
+	if run.get("failure") is not None or run.get("game") != rom.game or run.get("library_sha256") != PROTOTYPE_LIBRARY_SHA256:
+		raise ValueError(f"not a successful {rom.game} run of the pinned emulator: {directory}")
+	if run["scenario"]["sha256"] != scenario_sha or _sha256(directory / "scenario.json") != scenario_sha:
+		raise ValueError(f"scenario identity drift: {directory}")
+	if run.get("handle_mechanics") != RUNS[name][1]:
+		raise ValueError(f"run {name} must use --handle-mechanics {RUNS[name][1]}")
+	return run
+
+
 def _snapshot(run: dict[str, Any], label: str) -> dict[str, Any]:
 	matches = [item for item in run["snapshots"] if item["label"] == label]
 	if len(matches) != 1:
@@ -231,7 +274,7 @@ def _frame_matches(run: dict[str, Any], display: dict[str, Any]) -> bool:
 	run_pinmame_harness.py hashes the raw levels and writes them to the PGM unchanged when any exceeds the layout's depth
 	(as this DMD's 0-254 levels do), or scaled to 0-255 (level * 255 / max_level) otherwise; either encoding is accepted.
 	"""
-	path = run["_directory"] / display["artifact"].replace("\\", "/").split("/", 1)[1]
+	path = run["_directory"] / "dmd" / display["artifact"].replace("\\", "/").rsplit("/", 1)[1]
 	layout = display["layout"]
 	header = f"P5\n{layout['width']} {layout['height']}\n255\n".encode("ascii")
 	data = path.read_bytes()
@@ -260,20 +303,20 @@ def _diagnostic(run: dict[str, Any], label: str, text: str) -> dict[str, Any]:
 	}
 
 
-def _frame_rows(review_root: Path, run: dict[str, Any], label: str, rows: slice, columns: slice) -> bytes:
+def _frame_rows(run: dict[str, Any], label: str, rows: slice, columns: slice) -> bytes:
 	"""Pixels of a region of the labelled snapshot's retained PGM frame (128x32, one byte per pixel after the header)."""
 	artifact = _snapshot(run, label)["displays"][0]["artifact"].replace("\\", "/")
-	data = (review_root / HARNESS_DIRECTORY / artifact).read_bytes()
+	data = (run["_directory"] / "dmd" / artifact.rsplit("/", 1)[1]).read_bytes()
 	pixels = data[len(b"P5\n128 32\n255\n"):]
 	if len(pixels) != 128 * 32:
 		raise ValueError(f"unexpected frame size for {label!r}")
 	return b"".join(pixels[row * 128 + columns.start: row * 128 + columns.stop] for row in range(rows.start, rows.stop))
 
 
-def _same_top_line(review_root: Path, run: dict[str, Any], label: str, reference: str) -> bool:
+def _same_top_line(run: dict[str, Any], label: str, reference: str) -> bool:
 	"""True when the labelled frame's top text line (rows 0-9, right of the switch grid) equals the reference frame's."""
 	region = (slice(0, 10), slice(32, 128))
-	return _frame_rows(review_root, run, label, *region) == _frame_rows(review_root, run, reference, *region)
+	return _frame_rows(run, label, *region) == _frame_rows(run, reference, *region)
 
 
 def _seen(run: dict[str, Any]) -> list[int]:
@@ -294,9 +337,9 @@ def _observation(label: str, stimulus: list[int], input_address: int, transition
 	return record
 
 
-def _command(name: str, mechanics: int, detail: str) -> str:
+def _command(name: str, mechanics: int | str, detail: str, game: str = GAME) -> str:
 	return (
-		f"python tools/run_pinmame_harness.py --library <libpinmame> --game {GAME} --rom-path <vpinmame-roms> --work-dir <new-isolated-state> "
+		f"python tools/run_pinmame_harness.py --library <libpinmame> --game {game} --rom-path <vpinmame-roms> --work-dir <new-isolated-state> "
 		f"--handle-mechanics {mechanics} --scenario {SCENARIO_DIRECTORY}/{name}.json --dmd-dir <external-dmd-dir> --output <external-run.json>. "
 		+ detail
 	)
@@ -304,7 +347,8 @@ def _command(name: str, mechanics: int, detail: str) -> str:
 
 def _document(review_root: Path, name: str, run: dict[str, Any], observations: dict[str, Any], detail: str) -> dict[str, Any]:
 	manifest_sha, mechanics = RUNS[name]
-	run_sha = _sha256(review_root / HARNESS_DIRECTORY / name / "run.json")
+	directory = run["_directory"].relative_to(review_root).as_posix()
+	run_sha = _sha256(run["_directory"] / "run.json")
 	return {
 		"driver_ids": [GAME],
 		"extractor": {"id": "tools/demolition_man_runtime_evidence.py", "version": 1},
@@ -324,7 +368,7 @@ def _document(review_root: Path, name: str, run: dict[str, Any], observations: d
 					"initial_switches": run["initial_switches"],
 					"name": name,
 					"nvram_initialization": NVRAM_NOTE,
-					"retained_from": f"external:pinmame-review-artifacts/{HARNESS_DIRECTORY}/{name}/run.json",
+					"retained_from": f"external:pinmame-review-artifacts/{directory}/run.json",
 					"scenario_path": f"{SCENARIO_DIRECTORY}/{name}.json",
 					"scenario_sha256": run["scenario"]["sha256"],
 					"self_test_pulses": 0,
@@ -351,9 +395,9 @@ def _document(review_root: Path, name: str, run: dict[str, Any], observations: d
 	}
 
 
-def build_edges(review_root: Path) -> dict[str, Any]:
+def build_edges(review_root: Path, rom: Prototype | None = None) -> dict[str, Any]:
 	name = "dm-switch-edges"
-	run = _load_run(review_root, name)
+	run = _load_run(review_root, name, rom)
 	idle = "T.1 started, every swept switch at public 0"
 	snapshots = [
 		_diagnostic(run, "Enter 4 (towards MAIN MENU)", "MAIN MENU / B. BOOKKEEPING"),
@@ -363,7 +407,7 @@ def build_edges(review_root: Path) -> dict[str, Any]:
 	for address in EDGE_MATRIX:
 		level = 0 if address in NAMED_AT_ZERO else 1
 		named_label, other_label = f"{address} -> {level}", f"{address} -> {1 - level}"
-		if _same_top_line(review_root, run, named_label, idle) or not _same_top_line(review_root, run, other_label, idle):
+		if _same_top_line(run, named_label, idle) or not _same_top_line(run, other_label, idle):
 			raise ValueError(f"T.1 must name public {address} at {level} only")
 		snapshots.append(_diagnostic(run, named_label, f"{EDGE_NAMES[address]} / T1 LAST SW {address}"))
 		named.append(_observation(f"T.1 names {EDGE_NAMES[address]!r} while host public {address} is {level} and clears it at {1 - level}", [address], address, []))
@@ -378,7 +422,7 @@ def build_edges(review_root: Path) -> dict[str, Any]:
 		))
 	for address in FLIPPER_EOS:
 		step = _step(run, f"{address} -> 1")
-		if _risen(step) or not _same_top_line(review_root, run, f"{address} -> 1", f"{address} -> 0") or not _same_top_line(review_root, run, f"{address} -> 1", idle):
+		if _risen(step) or not _same_top_line(run, f"{address} -> 1", f"{address} -> 0") or not _same_top_line(run, f"{address} -> 1", idle):
 			raise ValueError(f"a host write to end-of-stroke address {address} must change nothing the ROM shows")
 		named.append(_observation(
 			f"T.1 with host public {address} set to 1 and back: the ROM names nothing and fires nothing (host read-back {step['observed_state']})",
@@ -393,9 +437,9 @@ def build_edges(review_root: Path) -> dict[str, Any]:
 	return _document(review_root, name, run, observations, detail)
 
 
-def build_claw_test(review_root: Path) -> dict[str, Any]:
+def build_claw_test(review_root: Path, rom: Prototype | None = None) -> dict[str, Any]:
 	name = "dm-claw-test"
-	run = _load_run(review_root, name)
+	run = _load_run(review_root, name, rom)
 	idle = "T.14 started, every claw switch at public 0"
 	snapshots = [_diagnostic(run, idle, "CLAW TEST / AUTO RUN / no box marked")]
 	named = []
@@ -414,9 +458,9 @@ def build_claw_test(review_root: Path) -> dict[str, Any]:
 	return _document(review_root, name, run, observations, detail)
 
 
-def build_claw_functions(review_root: Path) -> dict[str, Any]:
+def build_claw_functions(review_root: Path, rom: Prototype | None = None) -> dict[str, Any]:
 	name = "dm-claw-functions"
-	run = _load_run(review_root, name)
+	run = _load_run(review_root, name, rom)
 	snapshots = []
 	named = []
 	for index, text, outputs in CLAW_FUNCTIONS:
@@ -446,9 +490,9 @@ def _walk(run: dict[str, Any], rows: tuple, pulse_step: dict[int, str] | None, l
 	return snapshots, named
 
 
-def build_solenoids(review_root: Path) -> dict[str, Any]:
+def build_solenoids(review_root: Path, rom: Prototype | None = None) -> dict[str, Any]:
 	name = "dm-solenoid-test"
-	run = _load_run(review_root, name)
+	run = _load_run(review_root, name, rom)
 	snapshots, named = _walk(run, T4, T4_PULSE_STEP, "T.4 SOLENOID TEST selects public {address} ({text}): the ROM pulses it repeatedly")
 	walk = set().union(*(_risen(step) for step in run["steps"] if step["label"].startswith("T.4 ")))
 	if {17, 18, 19, 20} & walk:
@@ -461,9 +505,9 @@ def build_solenoids(review_root: Path) -> dict[str, Any]:
 	return _document(review_root, name, run, observations, detail)
 
 
-def build_flashers(review_root: Path) -> dict[str, Any]:
+def build_flashers(review_root: Path, rom: Prototype | None = None) -> dict[str, Any]:
 	name = "dm-flasher-test"
-	run = _load_run(review_root, name)
+	run = _load_run(review_root, name, rom)
 	snapshots, named = _walk(run, T5, None, "T.5 FLASHER TEST selects public {address} ({text}): the ROM pulses it repeatedly")
 	observations = {"diagnostic_snapshots": snapshots, "named_action_observations": named, "solenoid_addresses_seen": _seen(run)}
 	detail = (
@@ -473,9 +517,9 @@ def build_flashers(review_root: Path) -> dict[str, Any]:
 	return _document(review_root, name, run, observations, detail)
 
 
-def build_gi(review_root: Path) -> dict[str, Any]:
+def build_gi(review_root: Path, rom: Prototype | None = None) -> dict[str, Any]:
 	name = "dm-gi-test"
-	run = _load_run(review_root, name)
+	run = _load_run(review_root, name, rom)
 	snapshots, named = [], []
 	for strings, label, text in T6:
 		risen = _risen(_step(run, label), "gis")
@@ -492,9 +536,9 @@ def build_gi(review_root: Path) -> dict[str, Any]:
 	return _document(review_root, name, run, observations, detail)
 
 
-def build_flippers(review_root: Path) -> dict[str, Any]:
+def build_flippers(review_root: Path, rom: Prototype | None = None) -> dict[str, Any]:
 	name = "dm-flipper-coil-test"
-	run = _load_run(review_root, name)
+	run = _load_run(review_root, name, rom)
 	snapshots, named = [], []
 	for index, (outputs, label, text) in enumerate(T12):
 		risen = _risen(_step(run, label))
@@ -510,9 +554,9 @@ def build_flippers(review_root: Path) -> dict[str, Any]:
 	return _document(review_root, name, run, observations, detail)
 
 
-def build_lamps(review_root: Path) -> dict[str, Any]:
+def build_lamps(review_root: Path, rom: Prototype | None = None) -> dict[str, Any]:
 	name = "dm-single-lamps"
-	run = _load_run(review_root, name)
+	run = _load_run(review_root, name, rom)
 	snapshots, named = [], []
 	for index, address in enumerate(LAMP_ORDER):
 		position = (index + 63) % 64 + 1
@@ -537,6 +581,119 @@ def build_lamps(review_root: Path) -> dict[str, Any]:
 	return _document(review_root, name, run, observations, detail)
 
 
+def _lit(run: dict[str, Any], label: str) -> frozenset[int]:
+	"""Positions of the lit pixels of a labelled snapshot's retained frame."""
+	return frozenset(index for index, value in enumerate(_frame_rows(run, label, slice(0, 32), slice(0, 128))) if value)
+
+
+# Pixel rows of the wire colours, the third text line of the output tests, which does not blink.
+WIRE_LINE = 22 * 128
+IDENTIFICATION_LABEL = "Enter 1 (towards MAIN MENU)"
+
+
+def _compare_outputs(name: str, production: dict[str, Any], prototype: dict[str, Any]) -> None:
+	"""Refuse a prototype run in which any step drives other solenoids, lamps or G.I. strings than the LX-4 run.
+
+	A test keeps pulsing the selected output, so a pulse can fall on either side of a step's end: an address that only one run
+	shows in a step must appear in the other run within two steps of it (a press and the wait after it are two steps). The lamps of
+	the attract mode, before the first Enter leaves it, are not compared, and CLAW_ERROR_DIFFERENCES are the only other differences.
+	"""
+	if [step["label"] for step in production["steps"]] != [step["label"] for step in prototype["steps"]]:
+		raise ValueError(f"the {name} runs do not take the same steps")
+	menu = next(index for index, step in enumerate(production["steps"]) if step["label"] == IDENTIFICATION_LABEL)
+	for channel in ("solenoids", "lamps", "gis"):
+		first = [_risen(step, channel) for step in production["steps"]]
+		second = [_risen(step, channel) for step in prototype["steps"]]
+		for index, step in enumerate(production["steps"]):
+			if channel == "lamps" and index <= menu:
+				continue
+			only = (first[index] - second[index], second[index] - first[index])
+			if channel == "solenoids" and (name, step["label"]) in CLAW_ERROR_DIFFERENCES:
+				if only != CLAW_ERROR_DIFFERENCES[name, step["label"]]:
+					raise ValueError(f"{prototype['game']} differs from LX-4 in another way at {name} {step['label']!r}")
+				continue
+			for extra, other in zip(only, (second, first)):
+				near = set().union(*other[max(index - 2, 0) : index + 3])
+				if not extra <= near:
+					raise ValueError(f"{prototype['game']} and LX-4 drive different {channel} at {name} {step['label']!r}: {sorted(extra - near)}")
+
+
+def build_prototype(review_root: Path, rom: Prototype) -> dict[str, Any]:
+	"""Compare a prototype ROM's eight service-test runs with the LX-4 runs behind the definition.
+
+	The outputs are compared with an LX-4 control run made with the same library: each LX-4 builder is applied to both runs, and every
+	step must drive the same outputs (_compare_outputs). Every frame that the LX-4 evidence reads is compared by its lit pixels with that
+	evidence's own run: a frame that differs may only lack what blinks (the name and number of the selected output), so its remaining
+	pixels must all be lit in the LX-4 frame and its wire line must be the same.
+	"""
+	for item in (CONTROL, rom):
+		if check_manifest(review_root / PROTOTYPE_DIRECTORY / item.game, item.game) != item.manifest_sha256:
+			raise ValueError(f"retained run manifest drift: {item.game}")
+	raw_runs, observations, snapshots = [], [], []
+	for builder in BUILDERS.values():
+		reference, document = builder(review_root, CONTROL), builder(review_root, rom)
+		name = reference["runtime"]["raw_runs"][0]["name"]
+		production, prototype = _load_run(review_root, name), _load_run(review_root, name, rom)
+		_compare_outputs(name, _load_run(review_root, name, CONTROL), prototype)
+		labels = [item["label"] for item in reference["runtime"]["observations"]["diagnostic_snapshots"]]
+		blinked = 0
+		for label in labels:
+			expected, seen = _lit(production, label), _lit(prototype, label)
+			if seen == expected:
+				continue
+			blinked += 1
+			if not seen < expected or {item for item in seen if item >= WIRE_LINE} != {item for item in expected if item >= WIRE_LINE}:
+				raise ValueError(f"{rom.game} shows something else than LX-4 at {name} {label!r}")
+		text = f"{name}: every step drives the same outputs as in the LX-4 control run, give or take the pulse that falls on a step's edge"
+		if any(key[0] == name for key in CLAW_ERROR_DIFFERENCES):
+			text += (
+				", except that after ELEVATOR ERROR LX-4 stays in it and runs the elevator (public 18) again, while this ROM lets Up select CLAW LEFT and "
+				"CLAW RIGHT and drives the claw motor (19 and 20)"
+			)
+		text += f". {len(labels) - blinked} of the {len(labels)} frames that the LX-4 evidence reads there light the same pixels"
+		if blinked:
+			text += f"; in the other {blinked} the blinking name and number are dark, so they show only the same wire colours and fixed text"
+		outputs = {address for item in document["runtime"]["observations"]["named_action_observations"] for address in item["transitioned_solenoid_addresses"]}
+		observations.append(_observation(text, [], 8, sorted(outputs)))
+		raw_runs.append(document["runtime"]["raw_runs"][0])
+		if name == "dm-solenoid-test":
+			snapshots.append(_diagnostic(prototype, IDENTIFICATION_LABEL, f"DEMOLITION MAN / 50028 REV. {rom.revision_name}"))
+	return {
+		"driver_ids": [rom.game],
+		"extractor": {"id": "tools/demolition_man_runtime_evidence.py", "version": 1},
+		"format": "pinmame-machine-evidence",
+		"machine_ids": [MACHINE_ID],
+		"mechanisms": [],
+		"outputs": [],
+		"recreation_notes": [],
+		"runtime": {
+			"command_template": _command("<scenario>", "<15, or 0 for dm-switch-edges and dm-claw-test>", f"The same eight scenarios as the LX-4 runs. The LX-4 control run is in the sibling folder {GAME}, manifest SHA-256 {CONTROL.manifest_sha256}.", rom.game),
+			"emulator": {"binary": "pinmame64.dll", "built_from_revision": PROTOTYPE_REVISION, "sha256": PROTOTYPE_LIBRARY_SHA256},
+			"game": rom.game,
+			"observations": {"diagnostic_snapshots": snapshots, "named_action_observations": observations},
+			"raw_runs": raw_runs,
+			"rom_archive_sha256": rom.archive_sha256,
+		},
+		"source": {
+			"attribution": (
+				"Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The directory holds one folder per "
+				"scenario with its trace, the copied scenario, the DMD frames and the isolated mutable state."
+			),
+			"kind": "runtime_scenario",
+			"license": "NOASSERTION",
+			"manifest_algorithm": "SHA-256 of the directory's manifest.json as tools/build_external_evidence_manifest.py writes it",
+			"path": f"external:pinmame-review-artifacts/{PROTOTYPE_DIRECTORY}/{rom.game}",
+			"quality": "validated",
+			"repository": "https://github.com/vpinball/pinmame",
+			"revision": PROTOTYPE_REVISION,
+			"sha256": rom.manifest_sha256,
+		},
+		"states": [],
+		"switches": [],
+		"version": 1,
+	}
+
+
 BUILDERS = {
 	"demolition-man-dm-lx4-switch-edges.json": build_edges,
 	"demolition-man-dm-lx4-claw-test.json": build_claw_test,
@@ -546,6 +703,9 @@ BUILDERS = {
 	"demolition-man-dm-lx4-gi-test.json": build_gi,
 	"demolition-man-dm-lx4-flipper-coil-test.json": build_flippers,
 	"demolition-man-dm-lx4-single-lamps.json": build_lamps,
+}
+PROTOTYPE_BUILDERS = {
+	f"demolition-man-{game.replace('_', '-')}-service-tests.json": functools.partial(build_prototype, rom=rom) for game, rom in PROTOTYPES.items()
 }
 
 
@@ -557,7 +717,8 @@ def main() -> None:
 	if not value:
 		raise SystemExit("PINMAME_REVIEW_ARTIFACTS_ROOT is required")
 	review_root = Path(value)
-	for filename, builder in BUILDERS.items():
+	builders = BUILDERS | PROTOTYPE_BUILDERS
+	for filename, builder in builders.items():
 		document = builder(review_root)
 		path = EVIDENCE_DIRECTORY / filename
 		if args.check:
@@ -565,7 +726,7 @@ def main() -> None:
 				raise SystemExit(f"runtime evidence drift: {path}")
 		else:
 			write_json(path, document)
-	print("checked" if args.check else "written", len(BUILDERS))
+	print("checked" if args.check else "written", len(builders))
 
 
 if __name__ == "__main__":

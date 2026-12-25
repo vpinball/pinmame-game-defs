@@ -87,7 +87,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 134 | Avatar | `stern.avatar-limited-edition.2010` | 88% |
 | 134 | Avatar | `stern.avatar-pro.2010` | 88% |
 | 136 | Paragon | `bally.paragon.1979` | 100% |
-| 137 | Demolition Man | `williams.demolition-man.1994` | 88% |
+| 137 | Demolition Man | `williams.demolition-man.1994` | 94% |
 | 137 | Transformers | `stern.transformers-limited-edition.2011` | 100% |
 | 137 | Transformers | `stern.transformers-pro.2011` | 100% |
 | 139 | The Machine: Bride of Pinbot | `williams.the-machine-bride-of-pinbot.1991` | 100% |

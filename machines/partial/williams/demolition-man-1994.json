@@ -14,10 +14,9 @@
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
       "spatial_placement": "observed",
-      "variant_coverage": "observed"
+      "variant_coverage": "validated"
     },
     "missing": [
-      "variant_differences",
       "spatial_placement"
     ],
     "status": "partial"
@@ -198,8 +197,8 @@
       "flags": 0,
       "id": "dm_pa2",
       "manufacturer": "Williams",
-      "physical_compatibility": "unknown",
-      "variant_notes": "PA-2 prototype game ROM paired with the prototype P-4 sound ROMs (dmsndp4.u2-u7). Pinned dm.c gives it the production dmGameData, which proves the emulator's routing, not the prototype machines' hardware: no retained source documents their playfield, harness or mechanisms, so its physical compatibility with the production machine stays unknown.",
+      "physical_compatibility": "compatible",
+      "variant_notes": "PA-2 prototype game ROM with the prototype P-4 sound ROMs (dmsndp4.u2-u7). It runs this machine's devices at the same addresses: its coil, flasher, general-illumination, switch and lamp name tables hold the same text as LX-4's in every entry, and in the eight service-test runs behind this definition (switch edges, claw, solenoid, flasher, general illumination, flipper coil and lamp tests) it drives the same outputs and prints the same wire colours as LX-4 run with the same library; some frames caught the blinking name and number dark, so the names rest on the tables there. The one difference is in the claw test's menu: after an elevator error LX-4 stays in it, while this ROM lets the next function be selected.",
       "year": "1994"
     },
     {
@@ -208,8 +207,8 @@
       "flags": 0,
       "id": "dm_pa3",
       "manufacturer": "Williams",
-      "physical_compatibility": "unknown",
-      "variant_notes": "PA-3: a community 'LED Ghost Fix' revision of the PA-2 prototype, which changes the lamp-matrix timing against LED ghosting and no controller address or playfield device; prototype firmware like PA-2, whose hardware no retained source documents.",
+      "physical_compatibility": "compatible",
+      "variant_notes": "PA-3: a community 'LED Ghost Fix' revision of the PA-2 prototype, which changes the lamp-matrix timing against LED ghosting and no controller address or playfield device. What holds for dm_pa2 holds for it; the ROM itself is not in the local library and was not run.",
       "year": "1994"
     },
     {
@@ -218,8 +217,8 @@
       "flags": 0,
       "id": "dm_px5",
       "manufacturer": "Williams",
-      "physical_compatibility": "unknown",
-      "variant_notes": "PX-5 prototype game ROM with the prototype P-4 sound ROMs; as dm_pa2, no retained source documents the hardware it ran on.",
+      "physical_compatibility": "compatible",
+      "variant_notes": "PX-5 prototype game ROM with the prototype P-4 sound ROMs. It runs this machine's devices at the same addresses: its coil, flasher, general-illumination, switch and lamp name tables hold the same text as LX-4's in every entry, and in the eight service-test runs behind this definition (switch edges, claw, solenoid, flasher, general illumination, flipper coil and lamp tests) it drives the same outputs and prints the same wire colours as LX-4 run with the same library; some frames caught the blinking name and number dark, so the names rest on the tables there. The one difference is in the claw test's menu: after an elevator error LX-4 stays in it, while this ROM lets the next function be selected.",
       "year": "1994"
     },
     {
@@ -228,8 +227,8 @@
       "flags": 0,
       "id": "dm_px6",
       "manufacturer": "Williams",
-      "physical_compatibility": "unknown",
-      "variant_notes": "PX-6: a community 'LED Ghost Fix' revision of the PX-5 prototype, which changes the lamp-matrix timing against LED ghosting and no controller address or playfield device; prototype firmware like PX-5, whose hardware no retained source documents.",
+      "physical_compatibility": "compatible",
+      "variant_notes": "PX-6: a community 'LED Ghost Fix' revision of the PX-5 prototype, which changes the lamp-matrix timing against LED ghosting and no controller address or playfield device. What holds for dm_px5 holds for it; the ROM itself is not in the local library and was not run.",
       "year": "1994"
     },
     {
@@ -701,6 +700,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -754,6 +756,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -806,7 +811,10 @@
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
-          "runtime.demolition-man.switch-edges"
+          "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -859,6 +867,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -911,6 +922,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -971,6 +985,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -1031,6 +1048,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -1091,6 +1111,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -1151,7 +1174,10 @@
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
-          "runtime.demolition-man.switch-edges"
+          "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -1256,6 +1282,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -1308,6 +1337,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -1357,6 +1389,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.claw-test",
           "vpx-table.dm-knorr-kiwi-1-3-1"
@@ -1417,6 +1452,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.claw-test",
           "vpx-table.dm-knorr-kiwi-1-3-1"
@@ -1477,6 +1515,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -1533,7 +1574,10 @@
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.switch-edges",
-          "controller-profile.pinmame-wpc-dcs"
+          "controller-profile.pinmame-wpc-dcs",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -1583,6 +1627,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -1642,6 +1689,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -1701,6 +1751,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -1760,6 +1813,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -1819,6 +1875,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -1878,6 +1937,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -1933,7 +1995,10 @@
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.switch-edges",
-          "controller-profile.pinmame-wpc-dcs"
+          "controller-profile.pinmame-wpc-dcs",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -1983,6 +2048,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2043,6 +2111,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2103,6 +2174,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2163,6 +2237,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2223,6 +2300,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2283,6 +2363,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2343,6 +2426,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2402,6 +2488,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2462,6 +2551,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2522,6 +2614,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2582,6 +2677,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2642,6 +2740,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2692,7 +2793,7 @@
       "label": "Upper Rebound",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 4. Switch Locations description \"Upper Rebound\". The ROM names it \"UPPER REBOUND\" in T.1 SWITCH EDGES. Retained script: UpperRebound_Slingshot pulses it. The ROM's T.1 names it at public 1 and clears the name at public 0, an ordinary normally open contact. Placement from the retained table's Wall UpperRebound. The factory drawing (Williams_1994_Demolition_Man_Operations_Manual_English_OCR_searchable.pdf PDF 101, printed 2-45) draws no callout 54, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 5, return row 4. Switch Locations description \"Upper Rebound\". The ROM names it \"UPPER REBOUND\" in T.1 SWITCH EDGES. Retained script: UpperRebound_Slingshot pulses it. The ROM's T.1 names it at public 1 and clears the name at public 0, an ordinary normally open contact. The place is the hole in the bare board through which the switch's blades reach up: photographs of two wired undersides show the blade stack in it. The switch drawing prints no balloon 54.",
         "part_number": "SW-1A-120",
         "switch_type": "leaf"
       },
@@ -2701,6 +2802,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2712,18 +2816,18 @@
             "id": "switch.matrix-54.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.dm-knorr-kiwi-1-3-1",
-                "vpx-script.dm-knorr-kiwi-1-3-1"
+                "human-review.demolition-man.photo-register",
+                "photo.pinside.demolition-man-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.440243,
-            "y": 0.236145
+            "x": 0.434,
+            "y": 0.247
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC CPU board",
@@ -2760,6 +2864,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2820,6 +2927,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2880,6 +2990,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -2940,6 +3053,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -3000,6 +3116,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -3060,6 +3179,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -3119,6 +3241,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -3179,6 +3304,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -3239,6 +3367,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -3299,6 +3430,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -3359,6 +3493,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.claw-test",
           "vpx-table.dm-knorr-kiwi-1-3-1"
@@ -3415,7 +3552,10 @@
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.switch-edges",
-          "controller-profile.pinmame-wpc-dcs"
+          "controller-profile.pinmame-wpc-dcs",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -3465,6 +3605,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -3525,6 +3668,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -3584,6 +3730,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -3644,6 +3793,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.claw-test",
           "vpx-table.dm-knorr-kiwi-1-3-1"
@@ -3702,6 +3854,9 @@
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.switch-edges",
           "controller-profile.pinmame-wpc-dcs",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -3752,6 +3907,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -3802,7 +3960,7 @@
       "label": "Eyeball Standup",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 7. Switch Locations description \"Eyeball Standup\". The ROM names it \"EYEBALL STANDUP\" in T.1 SWITCH EDGES. The standup the custom Retina Scan captive ball ('eyeball') strikes. A stationary target: the Target Assemblies page (PDF 90, printed 2-34) draws all three of the machine's stationary target assemblies (A-17795-6, A-17799-6, A-18018-4; seven targets in all) with a leaf-contact stack and a diode. Retained script: Standup77_Hit pulses it. The ROM's T.1 names it at public 1 and clears the name at public 0, an ordinary normally open contact. Placement from the retained table's Wall Standup77. The factory drawing (Williams_1994_Demolition_Man_Operations_Manual_English_OCR_searchable.pdf PDF 101, printed 2-45) ends callout 77's leader 0.129 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 7, return row 7. Switch Locations description \"Eyeball Standup\". The ROM names it \"EYEBALL STANDUP\" in T.1 SWITCH EDGES. The standup the custom Retina Scan captive ball ('eyeball') strikes. A stationary target: the Target Assemblies page (PDF 90, printed 2-34) draws all three of the machine's stationary target assemblies (A-17795-6, A-17799-6, A-18018-4; seven targets in all) with a leaf-contact stack and a diode. Retained script: Standup77_Hit pulses it. The ROM's T.1 names it at public 1 and clears the name at public 0, an ordinary normally open contact. Photographs of two wired undersides show the blade stack in its slot, within 0.003 of the table's target. The leader of the switch drawing's balloon 77 ends 0.129 away.",
         "part_number": "A-18018-4",
         "switch_type": "leaf"
       },
@@ -3811,6 +3969,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -3822,18 +3983,18 @@
             "id": "switch.matrix-77.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.dm-knorr-kiwi-1-3-1",
-                "vpx-script.dm-knorr-kiwi-1-3-1"
+                "human-review.demolition-man.photo-register",
+                "photo.pinside.demolition-man-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.054822,
-            "y": 0.362527
+            "x": 0.054,
+            "y": 0.361
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC CPU board",
@@ -3870,6 +4031,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -3930,6 +4094,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -3990,6 +4157,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -4050,6 +4220,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -4110,6 +4283,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -4170,6 +4346,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -4230,6 +4409,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -4290,6 +4472,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -4350,6 +4535,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.switch-edges",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -5650,6 +5838,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -5703,7 +5894,7 @@
       "label": "Bottom Popper",
       "physical": {
         "assembly_part_number": "A-17620",
-        "notes": "Printed solenoid table entry 02 \"Bottom Popper\" (High Power, driver Q80, wire Vio-Red). Kicks the ball up out of the Bottom Popper (the A-17620 Chute Assembly under the 'Underground'/'Computer' shot, opto 76) back to the playfield; the Solenoid Wiring drawing labels the same box 'Bottom Plunger'. T.4 SOLENOID TEST: the ROM pulses public 2 and prints \"BOTTOM POPPER\", number 02, wires VIO-RED RED-BRN. Retained script callback: BottomPopper.SolOut. Placement from the retained table's Kicker sw76. The factory drawing (Williams_1994_Demolition_Man_Operations_Manual_English_OCR_searchable.pdf PDF 103, printed 2-47) draws callout 2 without a leader beside a part 0.077 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed solenoid table entry 02 \"Bottom Popper\" (High Power, driver Q80, wire Vio-Red). Kicks the ball up out of the Bottom Popper (the A-17620 Chute Assembly under the 'Underground'/'Computer' shot, opto 76) back to the playfield; the Solenoid Wiring drawing labels the same box 'Bottom Plunger'. T.4 SOLENOID TEST: the ROM pulses public 2 and prints \"BOTTOM POPPER\", number 02, wires VIO-RED RED-BRN. Retained script callback: BottomPopper.SolOut. The place is the large round hole in the bare board, which photographs of two wired undersides show under the popper's cover, 0.004 from the table's kicker. The leader of the solenoid drawing's balloon 2 ends 0.077 away from that kicker.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5711,6 +5902,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -5722,18 +5916,18 @@
             "id": "device.bottom-popper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.dm-knorr-kiwi-1-3-1",
-                "vpx-script.dm-knorr-kiwi-1-3-1"
+                "human-review.demolition-man.photo-register",
+                "photo.pinside.demolition-man-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.64427,
-            "y": 0.399485
+            "x": 0.645,
+            "y": 0.403
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
@@ -5772,6 +5966,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -5834,6 +6031,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -5896,6 +6096,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -5954,7 +6157,10 @@
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
-          "runtime.demolition-man.solenoid-test"
+          "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -6003,6 +6209,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -6054,7 +6263,10 @@
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
-          "runtime.demolition-man.solenoid-test"
+          "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -6103,6 +6315,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.switch-edges",
           "vpx-table.dm-knorr-kiwi-1-3-1"
@@ -6166,6 +6381,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.switch-edges",
           "vpx-table.dm-knorr-kiwi-1-3-1"
@@ -6229,6 +6447,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.switch-edges",
           "vpx-table.dm-knorr-kiwi-1-3-1"
@@ -6292,6 +6513,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.switch-edges",
           "vpx-table.dm-knorr-kiwi-1-3-1"
@@ -6355,6 +6579,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.switch-edges",
           "vpx-table.dm-knorr-kiwi-1-3-1"
@@ -6418,6 +6645,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -6480,6 +6710,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -6538,7 +6771,10 @@
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
-          "runtime.demolition-man.solenoid-test"
+          "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -6587,6 +6823,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -6811,6 +7050,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -6873,6 +7115,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -6934,6 +7179,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -6996,6 +7244,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -7058,6 +7309,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -7120,6 +7374,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -7182,6 +7439,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -7244,6 +7504,9 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -7471,7 +7734,10 @@
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.claw-functions",
           "vpx-table.dm-knorr-kiwi-1-3-1",
-          "runtime.demolition-man.solenoid-test"
+          "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -7528,7 +7794,10 @@
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
-          "runtime.demolition-man.solenoid-test"
+          "runtime.demolition-man.solenoid-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -7571,7 +7840,7 @@
       "label": "Upper Left Flipper Power",
       "physical": {
         "assembly_part_number": "A-14876-L",
-        "notes": "Upper Left flipper power winding on the Fliptronic II board (driver Q1, J902-3, Yel-Gry); coil FL-11630 (Red). The manual numbers this circuit (35); PinMAME publishes it at 35. T.12 FLIPPER COIL: the ROM pulses public 35 and prints \"U.L. FLIP. POWER\", number 07, wires BLK-BLU GRY-YEL. The ROM fires it together with the lower left flipper from either left cabinet input (114 or 118); the retained table's cFastFlips moves LeftFlipper1 together with LeftFlipper from the left flipper key. Placement from the retained table's Flipper LeftFlipper1.",
+        "notes": "Upper Left flipper power winding on the Fliptronic II board (driver Q1, J902-3, Yel-Gry); coil FL-11630 (Red). The manual numbers this circuit (35); PinMAME publishes it at 35. T.12 FLIPPER COIL: the ROM pulses public 35 and prints \"U.L. FLIP. POWER\", number 07, wires BLK-BLU GRY-YEL. The ROM fires it together with the lower left flipper from either left cabinet input (114 or 118); the retained table's cFastFlips moves LeftFlipper1 together with LeftFlipper from the left flipper key. The place is the hole of its flipper shaft in the bare board, where photographs of two wired undersides show the crank.",
         "part_number": "FL-11630"
       },
       "provenance": {
@@ -7581,7 +7850,10 @@
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.switch-edges",
-          "runtime.demolition-man.flipper-coil-test"
+          "runtime.demolition-man.flipper-coil-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -7591,18 +7863,18 @@
             "id": "device.upper-left-flipper-power.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.dm-knorr-kiwi-1-3-1",
-                "vpx-script.dm-knorr-kiwi-1-3-1"
+                "human-review.demolition-man.photo-register",
+                "photo.pinside.demolition-man-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.238975,
-            "y": 0.40148
+            "x": 0.239,
+            "y": 0.401
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II controller board",
@@ -7633,7 +7905,7 @@
       "label": "Upper Left Flipper Hold",
       "physical": {
         "assembly_part_number": "A-14876-L",
-        "notes": "Upper Left flipper hold winding on the Fliptronic II board (driver Q5, J902-1, Org-Gry); coil FL-11630 (Red). The manual numbers this circuit (36); PinMAME publishes it at 36. T.12 FLIPPER COIL: the ROM pulses public 36 and prints \"U.L. FLIP. HOLD\", number 08, wires ORN-GRY GRY-YEL. The ROM fires it together with the lower left flipper from either left cabinet input (114 or 118); the retained table's cFastFlips moves LeftFlipper1 together with LeftFlipper from the left flipper key. Placement from the retained table's Flipper LeftFlipper1.",
+        "notes": "Upper Left flipper hold winding on the Fliptronic II board (driver Q5, J902-1, Org-Gry); coil FL-11630 (Red). The manual numbers this circuit (36); PinMAME publishes it at 36. T.12 FLIPPER COIL: the ROM pulses public 36 and prints \"U.L. FLIP. HOLD\", number 08, wires ORN-GRY GRY-YEL. The ROM fires it together with the lower left flipper from either left cabinet input (114 or 118); the retained table's cFastFlips moves LeftFlipper1 together with LeftFlipper from the left flipper key. The place is the hole of its flipper shaft in the bare board, where photographs of two wired undersides show the crank.",
         "part_number": "FL-11630"
       },
       "provenance": {
@@ -7643,7 +7915,10 @@
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.switch-edges",
-          "runtime.demolition-man.flipper-coil-test"
+          "runtime.demolition-man.flipper-coil-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -7653,18 +7928,18 @@
             "id": "device.upper-left-flipper-hold.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.dm-knorr-kiwi-1-3-1",
-                "vpx-script.dm-knorr-kiwi-1-3-1"
+                "human-review.demolition-man.photo-register",
+                "photo.pinside.demolition-man-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.238975,
-            "y": 0.40148
+            "x": 0.239,
+            "y": 0.401
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II controller board",
@@ -8007,7 +8282,7 @@
       "label": "Lower Right Flipper Power",
       "physical": {
         "assembly_part_number": "A-15849-R-2",
-        "notes": "Lower Right flipper power winding on the Fliptronic II board (driver Q4, J902-13, Yel-Grn); coil FL-11629 (Blue). The manual numbers this circuit (29); PinMAME publishes it at 45. T.12 FLIPPER COIL: the ROM pulses public 45 and prints \"R. FLIP. POWER\", number 01, wires BLU-VIO BLU-YEL. The retained table drives its RightFlipper object through cFastFlips, which bypasses PinMAME's flipper callbacks and enables the flippers from public 31. Placement from the retained table's Flipper RightFlipper.",
+        "notes": "Lower Right flipper power winding on the Fliptronic II board (driver Q4, J902-13, Yel-Grn); coil FL-11629 (Blue). The manual numbers this circuit (29); PinMAME publishes it at 45. T.12 FLIPPER COIL: the ROM pulses public 45 and prints \"R. FLIP. POWER\", number 01, wires BLU-VIO BLU-YEL. The retained table drives its RightFlipper object through cFastFlips, which bypasses PinMAME's flipper callbacks and enables the flippers from public 31. The place is the hole of its flipper shaft in the bare board, where photographs of two wired undersides show the crank.",
         "part_number": "FL-11629"
       },
       "provenance": {
@@ -8017,7 +8292,10 @@
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.switch-edges",
-          "runtime.demolition-man.flipper-coil-test"
+          "runtime.demolition-man.flipper-coil-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -8027,18 +8305,18 @@
             "id": "device.lower-right-flipper-power.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.dm-knorr-kiwi-1-3-1",
-                "vpx-script.dm-knorr-kiwi-1-3-1"
+                "human-review.demolition-man.photo-register",
+                "photo.pinside.demolition-man-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.609332,
-            "y": 0.84482
+            "x": 0.609,
+            "y": 0.845
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II controller board",
@@ -8069,7 +8347,7 @@
       "label": "Lower Right Flipper Hold",
       "physical": {
         "assembly_part_number": "A-15849-R-2",
-        "notes": "Lower Right flipper hold winding on the Fliptronic II board (driver Q11, J902-11, Org-Grn); coil FL-11629 (Blue). The manual numbers this circuit (30); PinMAME publishes it at 46. T.12 FLIPPER COIL: the ROM pulses public 46 and prints \"R. FLIP. HOLD\", number 02, wires ORN-GRN BLU-YEL. The retained table drives its RightFlipper object through cFastFlips, which bypasses PinMAME's flipper callbacks and enables the flippers from public 31. Placement from the retained table's Flipper RightFlipper.",
+        "notes": "Lower Right flipper hold winding on the Fliptronic II board (driver Q11, J902-11, Org-Grn); coil FL-11629 (Blue). The manual numbers this circuit (30); PinMAME publishes it at 46. T.12 FLIPPER COIL: the ROM pulses public 46 and prints \"R. FLIP. HOLD\", number 02, wires ORN-GRN BLU-YEL. The retained table drives its RightFlipper object through cFastFlips, which bypasses PinMAME's flipper callbacks and enables the flippers from public 31. The place is the hole of its flipper shaft in the bare board, where photographs of two wired undersides show the crank.",
         "part_number": "FL-11629"
       },
       "provenance": {
@@ -8079,7 +8357,10 @@
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.switch-edges",
-          "runtime.demolition-man.flipper-coil-test"
+          "runtime.demolition-man.flipper-coil-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -8089,18 +8370,18 @@
             "id": "device.lower-right-flipper-hold.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.dm-knorr-kiwi-1-3-1",
-                "vpx-script.dm-knorr-kiwi-1-3-1"
+                "human-review.demolition-man.photo-register",
+                "photo.pinside.demolition-man-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.609332,
-            "y": 0.84482
+            "x": 0.609,
+            "y": 0.845
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II controller board",
@@ -8131,7 +8412,7 @@
       "label": "Lower Left Flipper Power",
       "physical": {
         "assembly_part_number": "A-15849-L-2",
-        "notes": "Lower Left flipper power winding on the Fliptronic II board (driver Q3, J902-9, Yel-Blu); coil FL-11629 (Blue). The manual numbers this circuit (31); PinMAME publishes it at 47. T.12 FLIPPER COIL: the ROM pulses public 47 and prints \"L. FLIP. POWER\", number 03, wires BLU-GRY GRY-YEL. The retained table drives its LeftFlipper object through cFastFlips, which bypasses PinMAME's flipper callbacks and enables the flippers from public 31. Placement from the retained table's Flipper LeftFlipper.",
+        "notes": "Lower Left flipper power winding on the Fliptronic II board (driver Q3, J902-9, Yel-Blu); coil FL-11629 (Blue). The manual numbers this circuit (31); PinMAME publishes it at 47. T.12 FLIPPER COIL: the ROM pulses public 47 and prints \"L. FLIP. POWER\", number 03, wires BLU-GRY GRY-YEL. The retained table drives its LeftFlipper object through cFastFlips, which bypasses PinMAME's flipper callbacks and enables the flippers from public 31. The place is the hole of its flipper shaft in the bare board, where photographs of two wired undersides show the crank.",
         "part_number": "FL-11629"
       },
       "provenance": {
@@ -8141,7 +8422,10 @@
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.switch-edges",
-          "runtime.demolition-man.flipper-coil-test"
+          "runtime.demolition-man.flipper-coil-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -8151,18 +8435,18 @@
             "id": "device.lower-left-flipper-power.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.dm-knorr-kiwi-1-3-1",
-                "vpx-script.dm-knorr-kiwi-1-3-1"
+                "human-review.demolition-man.photo-register",
+                "photo.pinside.demolition-man-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.305581,
-            "y": 0.84482
+            "x": 0.306,
+            "y": 0.845
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II controller board",
@@ -8193,7 +8477,7 @@
       "label": "Lower Left Flipper Hold",
       "physical": {
         "assembly_part_number": "A-15849-L-2",
-        "notes": "Lower Left flipper hold winding on the Fliptronic II board (driver Q9, J902-7, Org-Blu); coil FL-11629 (Blue). The manual numbers this circuit (32); PinMAME publishes it at 48. T.12 FLIPPER COIL: the ROM pulses public 48 and prints \"L. FLIP. HOLD\", number 04, wires ORN-BLU GRY-YEL. The retained table drives its LeftFlipper object through cFastFlips, which bypasses PinMAME's flipper callbacks and enables the flippers from public 31. Placement from the retained table's Flipper LeftFlipper.",
+        "notes": "Lower Left flipper hold winding on the Fliptronic II board (driver Q9, J902-7, Org-Blu); coil FL-11629 (Blue). The manual numbers this circuit (32); PinMAME publishes it at 48. T.12 FLIPPER COIL: the ROM pulses public 48 and prints \"L. FLIP. HOLD\", number 04, wires ORN-BLU GRY-YEL. The retained table drives its LeftFlipper object through cFastFlips, which bypasses PinMAME's flipper callbacks and enables the flippers from public 31. The place is the hole of its flipper shaft in the bare board, where photographs of two wired undersides show the crank.",
         "part_number": "FL-11629"
       },
       "provenance": {
@@ -8203,7 +8487,10 @@
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.switch-edges",
-          "runtime.demolition-man.flipper-coil-test"
+          "runtime.demolition-man.flipper-coil-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -8213,18 +8500,18 @@
             "id": "device.lower-left-flipper-hold.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.dm-knorr-kiwi-1-3-1",
-                "vpx-script.dm-knorr-kiwi-1-3-1"
+                "human-review.demolition-man.photo-register",
+                "photo.pinside.demolition-man-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.305581,
-            "y": 0.84482
+            "x": 0.306,
+            "y": 0.845
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II controller board",
@@ -8342,6 +8629,9 @@
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -8395,7 +8685,7 @@
       "label": "Lower Rebound Flasher",
       "physical": {
         "assembly_part_number": "A-17983",
-        "notes": "Printed solenoid table entry 38* \"Lower Rebound Flshr\" (printed type Low Power, driver Q15 on the auxiliary 8-Driver board, J4-4, wire Blk-Wht, flashlamp #89 (1)); the footnote reads '*Note: Controlled from the 8-Driver Board, not the Power Driver Board'. Pinned dm.c's dm_getSol publishes WPC_EXTBOARD1 bit 1 as custom output CORE_CUSTSOLNO(2) = public 52, and init_dm calls wpc_set_modsol_aux_board(1). T.5 FLASHER TEST: the ROM pulses public 52 and prints \"LOWER REBOUND\", number 38, wires BLK-WHT RED-WHT. Retained script callback: Flash138 (SolModCallback). Placement from the retained table's Light l138. The factory drawing (Williams_1994_Demolition_Man_Operations_Manual_English_OCR_searchable.pdf PDF 103, printed 2-47) draws callout 38 without a leader beside a part 0.076 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed solenoid table entry 38* \"Lower Rebound Flshr\" (printed type Low Power, driver Q15 on the auxiliary 8-Driver board, J4-4, wire Blk-Wht, flashlamp #89 (1)); the footnote reads '*Note: Controlled from the 8-Driver Board, not the Power Driver Board'. Pinned dm.c's dm_getSol publishes WPC_EXTBOARD1 bit 1 as custom output CORE_CUSTSOLNO(2) = public 52, and init_dm calls wpc_set_modsol_aux_board(1). T.5 FLASHER TEST: the ROM pulses public 52 and prints \"LOWER REBOUND\", number 38, wires BLK-WHT RED-WHT. Retained script callback: Flash138 (SolModCallback). The place is the hole in the bare board in which photographs of two wired undersides show the flasher socket. The leader of the drawing's balloon 38 ends 0.076 away from the table's light, which stands in the same hole.",
         "quantity": 1
       },
       "provenance": {
@@ -8404,6 +8694,9 @@
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -8414,18 +8707,18 @@
             "id": "device.lower-rebound-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.dm-knorr-kiwi-1-3-1",
-                "vpx-script.dm-knorr-kiwi-1-3-1"
+                "human-review.demolition-man.photo-register",
+                "photo.pinside.demolition-man-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.873451,
-            "y": 0.581748
+            "x": 0.875,
+            "y": 0.583
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A-16100-2 auxiliary 8-driver board",
@@ -8465,6 +8758,9 @@
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -8518,7 +8814,7 @@
       "label": "Center Ramp Flasher",
       "physical": {
         "assembly_part_number": "A-17983",
-        "notes": "Printed solenoid table entry 40* \"Center Ramp Flasher\" (printed type Low Power, driver Q13 on the auxiliary 8-Driver board, J4-6, wire Yel-Wht, flashlamp #89 (1)); the footnote reads '*Note: Controlled from the 8-Driver Board, not the Power Driver Board'. Pinned dm.c's dm_getSol publishes WPC_EXTBOARD1 bit 3 as custom output CORE_CUSTSOLNO(4) = public 54, and init_dm calls wpc_set_modsol_aux_board(1). T.5 FLASHER TEST: the ROM pulses public 54 and prints \"CENTER RAMP\", number 40, wires YEL-WHT RED-WHT. Retained script callback: Flash140 (SolModCallback). Placement from the retained table's Light l140. The factory drawing (Williams_1994_Demolition_Man_Operations_Manual_English_OCR_searchable.pdf PDF 103, printed 2-47) draws callout 40 without a leader beside a part 0.085 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed solenoid table entry 40* \"Center Ramp Flasher\" (printed type Low Power, driver Q13 on the auxiliary 8-Driver board, J4-6, wire Yel-Wht, flashlamp #89 (1)); the footnote reads '*Note: Controlled from the 8-Driver Board, not the Power Driver Board'. Pinned dm.c's dm_getSol publishes WPC_EXTBOARD1 bit 3 as custom output CORE_CUSTSOLNO(4) = public 54, and init_dm calls wpc_set_modsol_aux_board(1). T.5 FLASHER TEST: the ROM pulses public 54 and prints \"CENTER RAMP\", number 40, wires YEL-WHT RED-WHT. Retained script callback: Flash140 (SolModCallback). The place is the hole in the bare board in which photographs of two wired undersides show the flasher socket. The leader of the drawing's balloon 40 ends 0.085 away from the table's light, which stands in the same hole.",
         "quantity": 1
       },
       "provenance": {
@@ -8527,6 +8823,9 @@
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -8537,18 +8836,18 @@
             "id": "device.center-ramp-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.dm-knorr-kiwi-1-3-1",
-                "vpx-script.dm-knorr-kiwi-1-3-1"
+                "human-review.demolition-man.photo-register",
+                "photo.pinside.demolition-man-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.56474,
-            "y": 0.116047
+            "x": 0.567,
+            "y": 0.116
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A-16100-2 auxiliary 8-driver board",
@@ -8587,7 +8886,10 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
-          "runtime.demolition-man.flasher-test"
+          "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -8628,7 +8930,10 @@
           "manual.williams.demolition-man.1994",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
-          "runtime.demolition-man.flasher-test"
+          "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -8669,6 +8974,9 @@
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -8730,6 +9038,9 @@
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "runtime.demolition-man.flasher-test",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -8791,6 +9102,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -8869,6 +9183,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -8923,7 +9240,7 @@
       "label": "Museum Multiball",
       "physical": {
         "assembly_part_number": "A-17898",
-        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 3 (Red-Orange). Lamp matrix label \"Museum Multiball\". Printed bulb 24-8768 #555. T.8 SINGLE LAMPS lights public 13 and prints \"\"MUSEUM MB\"\". Placement from the retained table's Light l13. The lamp matrix page prints this row's connector as J133-; the Power Driver Board connector list and the Section 3 reprint print J134- for the playfield branch, which the wiring here follows. The factory drawing (Williams_1994_Demolition_Man_Operations_Manual_English_OCR_searchable.pdf PDF 99, printed 2-43) draws no callout 13, so this placement stays observed.",
+        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 3 (Red-Orange). Lamp matrix label \"Museum Multiball\". Printed bulb 24-8768 #555. T.8 SINGLE LAMPS lights public 13 and prints \"\"MUSEUM MB\"\". The lamp matrix page prints this row's connector as J133-; the Power Driver Board connector list and the Section 3 reprint print J134- for the playfield branch, which the wiring here follows. The place is the middle of the insert that the board itself letters MUSEUM MULTI-BALL; photographs of two wired undersides show a lamp-board socket behind it. The lamp drawing prints no balloon 13.",
         "quantity": 1
       },
       "provenance": {
@@ -8932,6 +9249,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -8942,18 +9262,18 @@
             "id": "lamp.matrix-13.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.dm-knorr-kiwi-1-3-1",
-                "vpx-script.dm-knorr-kiwi-1-3-1"
+                "human-review.demolition-man.photo-register",
+                "photo.pinside.demolition-man-sale-advertisements"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.456628,
-            "y": 0.791238
+            "x": 0.456,
+            "y": 0.791
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
@@ -8994,6 +9314,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9057,6 +9380,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9120,6 +9446,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9183,6 +9512,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9246,6 +9578,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9309,6 +9644,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9372,6 +9710,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9435,6 +9776,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9498,6 +9842,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9561,6 +9908,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9624,6 +9974,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9687,6 +10040,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9750,6 +10106,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9813,6 +10172,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9876,6 +10238,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -9939,6 +10304,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10002,6 +10370,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10065,6 +10436,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10128,6 +10502,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10191,6 +10568,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10254,6 +10634,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10317,6 +10700,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10380,6 +10766,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10443,6 +10832,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10506,6 +10898,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10569,6 +10964,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10632,6 +11030,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10695,6 +11096,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10758,6 +11162,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10821,6 +11228,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10884,6 +11294,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -10947,6 +11360,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -11010,6 +11426,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -11073,6 +11492,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -11136,6 +11558,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -11199,6 +11624,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -11262,6 +11690,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -11325,6 +11756,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -11387,6 +11821,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -11449,6 +11886,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -11512,6 +11952,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -11575,6 +12018,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -11638,6 +12084,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -11701,6 +12150,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -11764,6 +12216,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -11825,7 +12280,10 @@
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.dm-knorr-kiwi-1-3-1"
+          "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -11867,7 +12325,10 @@
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.dm-knorr-kiwi-1-3-1"
+          "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -11909,7 +12370,10 @@
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.dm-knorr-kiwi-1-3-1"
+          "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -11948,7 +12412,10 @@
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.single-lamps",
-          "pinmame.core.97aa922bf8e4"
+          "pinmame.core.97aa922bf8e4",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -11997,7 +12464,10 @@
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.single-lamps",
-          "pinmame.core.97aa922bf8e4"
+          "pinmame.core.97aa922bf8e4",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -12050,6 +12520,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -12113,6 +12586,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -12176,6 +12652,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -12239,6 +12718,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -12302,6 +12784,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -12380,6 +12865,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -12458,6 +12946,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -12521,6 +13012,9 @@
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -12583,7 +13077,10 @@
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.dm-knorr-kiwi-1-3-1"
+          "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -12638,7 +13135,10 @@
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.dm-knorr-kiwi-1-3-1"
+          "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -12693,7 +13193,10 @@
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.single-lamps",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.dm-knorr-kiwi-1-3-1"
+          "vpx-script.dm-knorr-kiwi-1-3-1",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests"
         ],
         "status": "validated"
       },
@@ -12746,6 +13249,9 @@
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.gi-test",
           "pinmame.core.97aa922bf8e4",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1"
         ],
         "status": "validated"
@@ -12776,13 +13282,16 @@
       "kind": "gi",
       "label": "Upper Right G.I.",
       "physical": {
-        "notes": "Printed general-illumination string 02 (Upper Right G.I.): printed bulbs #44 on the playfield and #555 in the backbox, wire Wht-Org, triac driver Q10; return/feed pins J121-2 / J121-8 toward the playfield and J120-2 / J120-8 toward the backbox. The ROM's T.6 GEN'L. ILLUM. steps the brightness of public G.I. 1 under the name \"UPPER RIGHT\". The retained table's UpdateGI drives collection GIString2 for this string (wpc.vbs passes zero-based string numbers); the placements are that collection's Light objects with co-located render doubles collapsed, kept observed and without a quantity because the manual prints no per-string bulb count and no drawing locates G.I. bulbs."
+        "notes": "Printed general-illumination string 02 (Upper Right G.I.): printed bulbs #44 on the playfield and #555 in the backbox, wire Wht-Org, triac driver Q10; return/feed pins J121-2 / J121-8 toward the playfield and J120-2 / J120-8 toward the backbox. The ROM's T.6 GEN'L. ILLUM. steps the brightness of public G.I. 1 under the name \"UPPER RIGHT\". The retained table's UpdateGI drives collection GIString2 for this string (wpc.vbs passes zero-based string numbers); the placements are that collection's Light objects with co-located render doubles collapsed, kept observed and without a quantity because the manual prints no per-string bulb count, no drawing locates G.I. bulbs, and the wires on the photographed undersides are too yellowed to tell the strings apart."
       },
       "provenance": {
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.gi-test",
           "pinmame.core.97aa922bf8e4",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -12945,13 +13454,16 @@
       "kind": "gi",
       "label": "Upper Left G.I.",
       "physical": {
-        "notes": "Printed general-illumination string 03 (Upper Left G.I.): printed bulbs #44 on the playfield and #555 in the backbox, wire Wht-Yel, triac driver Q14; return/feed pins J121-3 / J121-9 toward the playfield and J120-3 / J120-9 toward the backbox. The ROM's T.6 GEN'L. ILLUM. steps the brightness of public G.I. 2 under the name \"UPPER LEFT\". The retained table's UpdateGI drives collection GIString3 for this string (wpc.vbs passes zero-based string numbers); the placements are that collection's Light objects with co-located render doubles collapsed, kept observed and without a quantity because the manual prints no per-string bulb count and no drawing locates G.I. bulbs."
+        "notes": "Printed general-illumination string 03 (Upper Left G.I.): printed bulbs #44 on the playfield and #555 in the backbox, wire Wht-Yel, triac driver Q14; return/feed pins J121-3 / J121-9 toward the playfield and J120-3 / J120-9 toward the backbox. The ROM's T.6 GEN'L. ILLUM. steps the brightness of public G.I. 2 under the name \"UPPER LEFT\". The retained table's UpdateGI drives collection GIString3 for this string (wpc.vbs passes zero-based string numbers); the placements are that collection's Light objects with co-located render doubles collapsed, kept observed and without a quantity because the manual prints no per-string bulb count, no drawing locates G.I. bulbs, and the wires on the photographed undersides are too yellowed to tell the strings apart. Published emitter 3 is retired: its hole at x .111, y .413 is empty on both photographed undersides. The table lights the holes at x .051, y .503 and x .154, y .479 with both string 3 and string 5, but the board has one socket in each."
       },
       "provenance": {
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.gi-test",
           "pinmame.core.97aa922bf8e4",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -12986,20 +13498,6 @@
             "space": "playfield",
             "x": 0.153296,
             "y": 0.477887
-          },
-          {
-            "id": "gi.string-3.emitter.3",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.dm-knorr-kiwi-1-3-1",
-                "vpx-script.dm-knorr-kiwi-1-3-1"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.111616,
-            "y": 0.4119
           },
           {
             "id": "gi.string-3.emitter.4",
@@ -13170,13 +13668,16 @@
       "kind": "gi",
       "label": "Lower Right G.I.",
       "physical": {
-        "notes": "Printed general-illumination string 04 (Lower Right G.I.): printed bulbs #44 on the playfield and #555 in the backbox, wire Wht-Grn, triac driver Q16; return/feed pins J121-5 / J121-10 toward the playfield and J120-5 / J120-10 toward the backbox. The ROM's T.6 GEN'L. ILLUM. steps the brightness of public G.I. 3 under the name \"LOWER RIGHT\". The retained table's UpdateGI drives collection GIString4 for this string (wpc.vbs passes zero-based string numbers); the placements are that collection's Light objects with co-located render doubles collapsed, kept observed and without a quantity because the manual prints no per-string bulb count and no drawing locates G.I. bulbs."
+        "notes": "Printed general-illumination string 04 (Lower Right G.I.): printed bulbs #44 on the playfield and #555 in the backbox, wire Wht-Grn, triac driver Q16; return/feed pins J121-5 / J121-10 toward the playfield and J120-5 / J120-10 toward the backbox. The ROM's T.6 GEN'L. ILLUM. steps the brightness of public G.I. 3 under the name \"LOWER RIGHT\". The retained table's UpdateGI drives collection GIString4 for this string (wpc.vbs passes zero-based string numbers); the placements are that collection's Light objects with co-located render doubles collapsed, kept observed and without a quantity because the manual prints no per-string bulb count, no drawing locates G.I. bulbs, and the wires on the photographed undersides are too yellowed to tell the strings apart. Emitter 8 is a socket that the table does not light but photographs of two wired undersides show in its hole; it is wired into the chain of the sockets above and below it, which the table puts in this string."
       },
       "provenance": {
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.gi-test",
           "pinmame.core.97aa922bf8e4",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -13281,6 +13782,20 @@
             "space": "playfield",
             "x": 0.868338,
             "y": 0.604313
+          },
+          {
+            "id": "gi.string-4.emitter.8",
+            "provenance": {
+              "source_refs": [
+                "human-review.demolition-man.photo-register",
+                "photo.pinside.demolition-man-sale-advertisements"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.739,
+            "y": 0.724
           }
         ],
         "status": "observed"
@@ -13311,13 +13826,16 @@
       "kind": "gi",
       "label": "Lower Left G.I.",
       "physical": {
-        "notes": "Printed general-illumination string 05 (Lower Left G.I.): printed bulbs #44 on the playfield and #555 in the backbox, wire Wht-Vio, triac driver Q12; return/feed pins J121-6 / J121-11 toward the playfield and J120-6 / J120-11 toward the backbox and J119-3 / J119-1 toward the coin door. The ROM's T.6 GEN'L. ILLUM. steps the brightness of public G.I. 4 under the name \"LOWER LEFT\". The retained table's UpdateGI drives collection GIString5 for this string (wpc.vbs passes zero-based string numbers); the placements are that collection's Light objects with co-located render doubles collapsed, kept observed and without a quantity because the manual prints no per-string bulb count and no drawing locates G.I. bulbs."
+        "notes": "Printed general-illumination string 05 (Lower Left G.I.): printed bulbs #44 on the playfield and #555 in the backbox, wire Wht-Vio, triac driver Q12; return/feed pins J121-6 / J121-11 toward the playfield and J120-6 / J120-11 toward the backbox and J119-3 / J119-1 toward the coin door. The ROM's T.6 GEN'L. ILLUM. steps the brightness of public G.I. 4 under the name \"LOWER LEFT\". The retained table's UpdateGI drives collection GIString5 for this string (wpc.vbs passes zero-based string numbers); the placements are that collection's Light objects with co-located render doubles collapsed, kept observed and without a quantity because the manual prints no per-string bulb count, no drawing locates G.I. bulbs, and the wires on the photographed undersides are too yellowed to tell the strings apart. Published emitter 6 is retired: its hole at x .060, y .611 holds the eject flasher's socket on both. The table lights the holes at x .051, y .503 and x .154, y .479 with both string 3 and string 5, but the board has one socket in each. Emitter 9 is a socket that the table does not light but photographs of two wired undersides show in its hole; two wires run to it from the socket at x .051, y .503, which the table lights with both string 3 and string 5, so string 5 is provisional."
       },
       "provenance": {
         "source_refs": [
           "manual.williams.demolition-man.1994",
           "runtime.demolition-man.gi-test",
           "pinmame.core.97aa922bf8e4",
+          "rom-static.demolition-man.name-tables",
+          "runtime.demolition-man.dm-px5.service-tests",
+          "runtime.demolition-man.dm-pa2.service-tests",
           "vpx-script.dm-knorr-kiwi-1-3-1",
           "vpx-table.dm-knorr-kiwi-1-3-1"
         ],
@@ -13396,20 +13914,6 @@
             "y": 0.753238
           },
           {
-            "id": "gi.string-5.emitter.6",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.dm-knorr-kiwi-1-3-1",
-                "vpx-script.dm-knorr-kiwi-1-3-1"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.064353,
-            "y": 0.611116
-          },
-          {
             "id": "gi.string-5.emitter.7",
             "provenance": {
               "source_refs": [
@@ -13436,6 +13940,20 @@
             "space": "playfield",
             "x": 0.155403,
             "y": 0.479699
+          },
+          {
+            "id": "gi.string-5.emitter.9",
+            "provenance": {
+              "source_refs": [
+                "human-review.demolition-man.photo-register",
+                "photo.pinside.demolition-man-sale-advertisements"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.056,
+            "y": 0.584
           }
         ],
         "status": "observed"
@@ -13920,7 +14438,7 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "2026-10-09 factory location-drawing callout check of PDF 99, 101 and 103 (printed 2-43, 2-45 and 2-47): every callout transcribed independently on the committed excerpt crops, per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads, overlays and the generator are retained under review-artifacts with a pinned manifest.",
-      "sha256": "18dca92883116bf53ed2496b84012f975ac7a6707d96779ccdec71d1c0fa14a8",
+      "sha256": "49f1c0e6e2bdbcf08a4631b6d7aa1f2b82cbb7b5e080e3c332d525aaabca114a",
       "uri": "internal:tools/seeds/williams/demolition-man-1994-callouts.json"
     },
     {
@@ -13931,6 +14449,63 @@
       "locator": "One hash-pinned LibPinMAME harness run of dm_lx4 (library SHA-256 dfcd9f9407dc..., built from 97aa922b) from empty NVRAM (scenario tools/harness-scenarios/wpc-dcs/dm-single-lamps.json): T.8 SINGLE LAMPS lights each public lamp 11-88 in turn and prints its name.",
       "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
       "uri": "internal:evidence/runtime/wpc-dcs/demolition-man-dm-lx4-single-lamps.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.demolition-man.dm-px5.service-tests",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "The same eight scenarios run on the prototype ROM dm_px5, each from empty NVRAM. Every step drives the outputs it drives on dm_lx4, and every frame read there lights the same pixels, apart from a name that blinks.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "internal:evidence/runtime/wpc-dcs/demolition-man-dm-px5-service-tests.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.demolition-man.dm-pa2.service-tests",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "The same eight scenarios run on the prototype ROM dm_pa2, each from empty NVRAM. Every step drives the outputs it drives on dm_lx4, and every frame read there lights the same pixels, apart from a name that blinks.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "internal:evidence/runtime/wpc-dcs/demolition-man-dm-pa2-service-tests.json"
+    },
+    {
+      "attribution": "Decoded locally from the user-authorized ROM corpus; ROM bytes remain external",
+      "excerpts": [
+        {
+          "id": "excerpt.demolition-man.rom-name-tables",
+          "locator": "Every entry of the five name tables of LX-4, compared with the other five sets",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.demolition-man.1994/rom-name-tables.md",
+          "reviewed": true,
+          "sha256": "697a296a9c930e1bed7d2035592af8f407fbf4ff65c4e8de160a4b8768e47c7f",
+          "transcribed_by": "tools/demolition_man_rom_names.py"
+        }
+      ],
+      "id": "rom-static.demolition-man.name-tables",
+      "kind": "rom_static_analysis",
+      "license": "NOASSERTION",
+      "locator": "The coil, flasher, general-illumination, switch and lamp name tables of the U6 ROMs of dm_lx4, dm_lx3, dm_la1, dm_h6, dm_px5 and dm_pa2: all six sets hold the same text in every entry.",
+      "sha256": "697a296a9c930e1bed7d2035592af8f407fbf4ff65c4e8de160a4b8768e47c7f",
+      "uri": "internal:tools/demolition_man_rom_names.py"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "human-review.demolition-man.photo-register",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Holes and one insert of the bare board, and sockets, switches, flipper cranks and the popper cover under two wired playfields, read in pixels (tools/playfield_register.py).",
+      "sha256": "688d852d3cd6046b8a5ff7bf30a04813df7a62ccfd36f18483257d313dfeb61b",
+      "uri": "internal:tools/seeds/williams/demolition-man-1994-photo-register.json"
+    },
+    {
+      "acquired_at": "2026-12-24T23:16:02Z",
+      "attribution": "the sellers of the two advertisements (Pinside)",
+      "id": "photo.pinside.demolition-man-sale-advertisements",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Closed sale advertisements 209592 and 225848: the wired undersides of two machines. provenance.json gives each picture's page, address and time. Retained with the scan of the bare board as external:pinmame-review-artifacts/demolition-man-1994/bare-board-and-photographs, manifest SHA-256 83d1f6374cfc0504a0d90d4e07cf8471c1078bb30996cfe1adc9bfee1d79d452.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/for-sale-demolition-man-226"
     }
   ]
 }

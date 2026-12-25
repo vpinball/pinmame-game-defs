@@ -1,0 +1,454 @@
+{
+  "driver_ids": [
+    "dm_px5"
+  ],
+  "extractor": {
+    "id": "tools/demolition_man_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "williams.demolition-man.1994"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game dm_px5 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics <15, or 0 for dm-switch-edges and dm-claw-test> --scenario tools/harness-scenarios/wpc-dcs/<scenario>.json --dmd-dir <external-dmd-dir> --output <external-run.json>. The same eight scenarios as the LX-4 runs. The LX-4 control run is in the sibling folder dm_lx4, manifest SHA-256 3e37acf794d3abbbe85bd440a32d8b99e1f32f48403cfe02e192f5853cfa94ce.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "dm_px5",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "DEMOLITION MAN / 50028 REV. PX-5",
+          "label": "Enter 1 (towards MAIN MENU)",
+          "nonzero_pixels": 380,
+          "pixel_sha256": "5c85ec877a20dee8577d7b94b674d06b5d99f23b714f1cad2361cc2cc5dc7bca"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dm-switch-edges: every step drives the same outputs as in the LX-4 control run, give or take the pulse that falls on a step's edge. 68 of the 69 frames that the LX-4 evidence reads there light the same pixels; in the other 1 the blinking name and number are dark, so they show only the same wire colours and fixed text",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            35,
+            36,
+            45,
+            46,
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dm-claw-test: every step drives the same outputs as in the LX-4 control run, give or take the pulse that falls on a step's edge, except that after ELEVATOR ERROR LX-4 stays in it and runs the elevator (public 18) again, while this ROM lets Up select CLAW LEFT and CLAW RIGHT and drives the claw motor (19 and 20). 5 of the 5 frames that the LX-4 evidence reads there light the same pixels",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dm-claw-functions: every step drives the same outputs as in the LX-4 control run, give or take the pulse that falls on a step's edge. 6 of the 6 frames that the LX-4 evidence reads there light the same pixels",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18,
+            19,
+            20,
+            33
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dm-solenoid-test: every step drives the same outputs as in the LX-4 control run, give or take the pulse that falls on a step's edge. 18 of the 18 frames that the LX-4 evidence reads there light the same pixels",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            33,
+            34
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dm-flasher-test: every step drives the same outputs as in the LX-4 control run, give or take the pulse that falls on a step's edge. 13 of the 17 frames that the LX-4 evidence reads there light the same pixels; in the other 4 the blinking name and number are dark, so they show only the same wire colours and fixed text",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dm-gi-test: every step drives the same outputs as in the LX-4 control run, give or take the pulse that falls on a step's edge. 6 of the 6 frames that the LX-4 evidence reads there light the same pixels",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dm-flipper-coil-test: every step drives the same outputs as in the LX-4 control run, give or take the pulse that falls on a step's edge. 1 of the 6 frames that the LX-4 evidence reads there light the same pixels; in the other 5 the blinking name and number are dark, so they show only the same wire colours and fixed text",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            35,
+            36,
+            45,
+            46,
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dm-single-lamps: every step drives the same outputs as in the LX-4 control run, give or take the pulse that falls on a step's edge. 64 of the 64 frames that the LX-4 evidence reads there light the same pixels",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 154,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "dm-switch-edges",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/demolition-man-1994/harness-prototype/dm_px5/dm-switch-edges/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-dcs/dm-switch-edges.json",
+        "scenario_sha256": "da0102f08cae370e606e466bd851e060cddc42fee41fbe71cc604f66a56b3407",
+        "self_test_pulses": 0,
+        "sha256": "e2dc0c5726e2b17bafa8e1acc4b75e1a80d7b9548b220d80b5c50b796e1cc67e",
+        "snapshot_count": 155,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118
+        ]
+      },
+      {
+        "action_count": 44,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "dm-claw-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/demolition-man-1994/harness-prototype/dm_px5/dm-claw-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-dcs/dm-claw-test.json",
+        "scenario_sha256": "65cf99f3bd100b0be479641a649138495b177b5bcc4a880a99e3b27e26c74912",
+        "self_test_pulses": 0,
+        "sha256": "6d4730ea8e578a3e6a300e7b482276b4f97f200b5ba67d80330e7e5347af3a3e",
+        "snapshot_count": 51,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22,
+          25,
+          26,
+          67,
+          74
+        ]
+      },
+      {
+        "action_count": 34,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "dm-claw-functions",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/demolition-man-1994/harness-prototype/dm_px5/dm-claw-functions/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-dcs/dm-claw-functions.json",
+        "scenario_sha256": "754bb80850098c9eaf90f054042190d989d63d595c91e908bc70c16790e0a19a",
+        "self_test_pulses": 0,
+        "sha256": "1e6a056270f3ee4269d6d73e5895f3e17236759cf162ea84c990b7aa439d40cf",
+        "snapshot_count": 41,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      },
+      {
+        "action_count": 48,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "dm-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/demolition-man-1994/harness-prototype/dm_px5/dm-solenoid-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-dcs/dm-solenoid-test.json",
+        "scenario_sha256": "237cd6e6639528d48a641c2b6b9180899bba6dfa07a59219e167e5055e29c605",
+        "self_test_pulses": 0,
+        "sha256": "0f9880cde84e24efa36465963f5f6fe583a073e366aa3f200ba51c32b4e92b3c",
+        "snapshot_count": 67,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      },
+      {
+        "action_count": 33,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "dm-flasher-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/demolition-man-1994/harness-prototype/dm_px5/dm-flasher-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-dcs/dm-flasher-test.json",
+        "scenario_sha256": "fe877873a368a9a6f9f52258433c463c9a2a3c3c95210c4569fdb63f028a27b4",
+        "self_test_pulses": 0,
+        "sha256": "5e383fb9addfe5a30ce90d1adbb0bb14628a849b77fba201fdefc8617f268bc6",
+        "snapshot_count": 34,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      },
+      {
+        "action_count": 62,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "dm-gi-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/demolition-man-1994/harness-prototype/dm_px5/dm-gi-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-dcs/dm-gi-test.json",
+        "scenario_sha256": "bd714ce5367b75b59206f1edd17e5fc7215001bf5eb6be28198013d6895d3efa",
+        "self_test_pulses": 0,
+        "sha256": "e71ec4d0f770286b3b17c8a080469198deabdeefa46d3a3b5766ad0057730156",
+        "snapshot_count": 63,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      },
+      {
+        "action_count": 28,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "dm-flipper-coil-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/demolition-man-1994/harness-prototype/dm_px5/dm-flipper-coil-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-dcs/dm-flipper-coil-test.json",
+        "scenario_sha256": "1fe4ded502ca22cb112ed3fe72dfd3baee863c73b6978b215b092d03ab8e8d7f",
+        "self_test_pulses": 0,
+        "sha256": "e3283c99b506750f1ecc38ef018caa902e850e51b2e0a2afd2d335669927986f",
+        "snapshot_count": 29,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      },
+      {
+        "action_count": 86,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "dm-single-lamps",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/demolition-man-1994/harness-prototype/dm_px5/dm-single-lamps/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-dcs/dm-single-lamps.json",
+        "scenario_sha256": "cbdc3f76cb5da4885bdce2292d02959374203b4f1cb2e73b3c2493eed5c755b7",
+        "self_test_pulses": 0,
+        "sha256": "77bbf8dc070ba269447d9118ba8087794677bb2984dff46a1121101bd4089943",
+        "snapshot_count": 157,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "79893e366e8e47f216cca9f2a344c226fa5ab0c73d9b866627242583f35fac72"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The directory holds one folder per scenario with its trace, the copied scenario, the DMD frames and the isolated mutable state.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "SHA-256 of the directory's manifest.json as tools/build_external_evidence_manifest.py writes it",
+    "path": "external:pinmame-review-artifacts/demolition-man-1994/harness-prototype/dm_px5",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "c0f8289f9728a0be2b675c10ea6e14d22eaff2977b586131bc71fb0a8ca60fd4"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

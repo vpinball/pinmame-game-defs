@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import curate_demolition_man as curator  # noqa: E402
 import demolition_man_runtime_evidence as evidence_tool  # noqa: E402
+import demolition_man_spatial as places  # noqa: E402
 import demolition_man_spatial_seed as seed_tool  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "williams" / "demolition-man-1994.json"
@@ -71,10 +72,10 @@ class DemolitionManTests(unittest.TestCase):
 		claimed = {driver["id"] for driver in catalog["drivers"] if driver.get("machine_id") == machine["id"]}
 		self.assertEqual(DRIVER_IDS, claimed)
 		compatibility = {driver["id"]: driver["physical_compatibility"] for driver in self.definition["drivers"]}
-		self.assertEqual({"dm_dt099", "dm_dt101"}, {key for key, value in compatibility.items() if value == "compatible"})
-		self.assertEqual({"dm_pa2", "dm_pa3", "dm_px5", "dm_px6"}, {key for key, value in compatibility.items() if value == "unknown"})
+		self.assertEqual({"dm_dt099", "dm_dt101", "dm_pa2", "dm_pa3", "dm_px5", "dm_px6"}, {key for key, value in compatibility.items() if value == "compatible"})
+		self.assertEqual({"compatible", "identical"}, set(compatibility.values()))
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["variant_differences", "spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertFalse(AUTHOR_READY_PATH.exists())
 		self.assertEqual([], self.definition["conflicts"])
 
@@ -218,12 +219,45 @@ class DemolitionManTests(unittest.TestCase):
 			for placement in (item.get("spatial") or {}).get("placements") or []:
 				raw[placement["id"]] = (placement["x"], placement["y"])
 		decisions = drawing_callouts.evaluate(seed, raw, seed["limit"])
+		measured = set(places.MEASURED)
+		self.assertEqual(12, len(measured))
+		self.assertTrue(measured <= set(seed["excluded_checks"]))
 		for pid, status in statuses.items():
-			expected = "validated" if decisions["placements"].get(pid, {}).get("agrees") else "observed"
+			expected = "validated" if pid in measured or decisions["placements"].get(pid, {}).get("agrees") else "observed"
 			self.assertEqual(expected, status, pid)
-		self.assertEqual(111, sum(status == "validated" for status in statuses.values()))
-		for pid in seed["excluded_checks"]:
-			self.assertEqual("observed", statuses[pid], pid)
+		self.assertEqual(111 + 12, sum(status == "validated" for status in statuses.values()))
+
+	def test_photographs_place_the_measured_parts_within_their_controls(self) -> None:
+		register = places.register()
+		self.assertEqual({"playfield-scan", "underside-209592", "underside-225848"}, set(register["pages"]))
+		for name, item in register["positions"].items():
+			self.assertTrue(item["enclosed"], name)
+			self.assertTrue(all(check["offset"] <= .02 and check.get("enclosed", True) for check in item["checks"]), name)
+		for pid, address, group in (("switch.matrix-54.sensor", 54, "input.switch"), ("device.bottom-popper.effect", 2, "output.solenoid"), ("lamp.matrix-13.emitter", 13, "output.lamp")):
+			device = self.device(group, address)
+			self.assertEqual([pid], [item["id"] for item in device["spatial"]["placements"]])
+			self.assertNotIn("Placement from the retained table", device["physical"]["notes"])
+		places.verify_retained()
+
+	def test_general_illumination_follows_the_photographed_sockets(self) -> None:
+		numbers = {string: [int(item["id"].rsplit(".", 1)[1]) for item in self.outputs[f"gi.string-{string}"]["spatial"]["placements"]] for string in (2, 3, 4, 5)}
+		self.assertEqual({2: list(range(1, 10)), 3: [1, 2, *range(4, 14)], 4: list(range(1, 9)), 5: [1, 2, 3, 4, 5, 7, 8, 9]}, numbers)
+		for string in numbers:
+			spatial = self.outputs[f"gi.string-{string}"]["spatial"]
+			self.assertEqual({"observed"}, {spatial["status"], *(item["provenance"]["status"] for item in spatial["placements"])})
+
+	def test_a_measured_place_outside_its_controls_is_refused(self) -> None:
+		from unittest import mock
+
+		altered = json.loads(json.dumps(places.register()))
+		altered["positions"]["bottom popper hole"]["enclosed"] = False
+		with mock.patch.object(places, "register", return_value=altered), self.assertRaises(RuntimeError):
+			places.measured("bottom popper hole")
+		altered = json.loads(json.dumps(places.register()))
+		for check in altered["positions"]["bottom popper hole"]["checks"]:
+			check["enclosed"] = False
+		with mock.patch.object(places, "register", return_value=altered), self.assertRaises(RuntimeError):
+			places.measured("bottom popper hole")
 
 	def test_the_curator_reproduces_every_artifact(self) -> None:
 		curator.check(ROOT)
@@ -244,7 +278,7 @@ class DemolitionManTests(unittest.TestCase):
 		from pinmame_game_defs.jsonio import canonical_bytes
 
 		root = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
-		for filename, builder in evidence_tool.BUILDERS.items():
+		for filename, builder in (evidence_tool.BUILDERS | evidence_tool.PROTOTYPE_BUILDERS).items():
 			self.assertEqual(canonical_bytes(builder(root)), (RUNTIME_DIRECTORY / filename).read_bytes(), filename)
 
 	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
@@ -266,6 +300,49 @@ class DemolitionManTests(unittest.TestCase):
 			frame.unlink()
 			with self.assertRaises(ValueError):
 				evidence_tool.build_claw_test(root)
+
+	def test_prototype_evidence_covers_the_eight_scenarios_of_the_production_runs(self) -> None:
+		for filename, game, revision in (("demolition-man-dm-px5-service-tests.json", "dm_px5", "PX-5"), ("demolition-man-dm-pa2-service-tests.json", "dm_pa2", "PA-2")):
+			runtime = load(RUNTIME_DIRECTORY / filename)["runtime"]
+			self.assertEqual(game, runtime["game"])
+			self.assertEqual(set(evidence_tool.RUNS), {run["name"] for run in runtime["raw_runs"]})
+			for run in runtime["raw_runs"]:
+				self.assertEqual(run["scenario_sha256"], sha256(SCENARIO_DIRECTORY / f"{run['name']}.json"))
+			self.assertEqual(f"DEMOLITION MAN / 50028 REV. {revision}", runtime["observations"]["diagnostic_snapshots"][0]["interpreted_text"])
+		text = (EXCERPT_DIRECTORY / "rom-name-tables.md").read_text(encoding="utf-8")
+		self.assertEqual(5, text.count("The other five sets hold the same text in every entry."))
+		self.assertNotIn(" differs: ", text)
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
+	def test_prototype_comparison_refuses_a_frame_that_shows_something_else(self) -> None:
+		from unittest import mock
+
+		root = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
+		original = evidence_tool._lit
+
+		# A pixel that LX-4 does not light, and a lit pixel of the wire line that goes dark.
+		reference = original(evidence_tool._load_run(root, "dm-flasher-test", evidence_tool.CONTROL), "T.5 Up 4")
+		for pixel in (0, max(reference)):
+			self.assertEqual(pixel >= evidence_tool.WIRE_LINE, pixel in reference)
+
+			def altered(run: dict, label: str) -> frozenset[int]:
+				lit = original(run, label)
+				return lit ^ {pixel} if run["game"] == "dm_px5" and label == "T.5 Up 4" else lit
+
+			with mock.patch.object(evidence_tool, "_lit", altered), self.assertRaisesRegex(ValueError, "shows something else"):
+				evidence_tool.build_prototype(root, evidence_tool.PROTOTYPES["dm_px5"])
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
+	def test_prototype_comparison_refuses_another_output(self) -> None:
+		root = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
+		load_run = lambda name, rom: evidence_tool._load_run(root, name, rom)
+		prototype = evidence_tool.PROTOTYPES["dm_pa2"]
+		for name, label, address in (("dm-flasher-test", "T.5 Up 4", 7), ("dm-claw-test", "hold Enter on function 3", 33)):
+			control, run = load_run(name, evidence_tool.CONTROL), load_run(name, prototype)
+			evidence_tool._compare_outputs(name, control, run)
+			evidence_tool._step(run, label)["transitions"]["solenoids"].append({"number": address, "states": [1, 0]})
+			with self.assertRaises(ValueError):
+				evidence_tool._compare_outputs(name, control, run)
 
 	@unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained VPX evidence root is not configured")
 	def test_the_retained_extraction_and_placement_seed_match(self) -> None:

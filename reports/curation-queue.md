@@ -168,7 +168,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 162 | 1994 | Goofy Hoops (Redemption) | Romstar | partial | 6% |
 | 163 | 1994 | Sleic Pin-Ball | Sleic (Spain) | partial | 13% |
 | 164 | 1994 | Mach 2 | Spinball (Spain) | partial | 13% |
-| 165 | 1994 | Demolition Man | Williams | partial | 88% |
+| 165 | 1994 | Demolition Man | Williams | partial | 94% |
 | 166 | 1994 | Red and Ted's Road Show | Williams | partial | 19% |
 | 167 | 1994 | The Flintstones | Williams | partial | 94% |
 | 168 | 1993 | Dinosaur Eggs (R02) | Alvin G | partial | 6% |

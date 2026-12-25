@@ -11,7 +11,7 @@
     "y": "y/2162; 0=rear/backglass, 1=apron/player"
   },
   "drawing_callout_check": {
-    "checked": 127,
+    "checked": 121,
     "limit": 0.07,
     "not_validated": {
       "device.ball-release.effect": {
@@ -20,39 +20,16 @@
         "label": "1",
         "page": "pdf-103"
       },
-      "device.bottom-popper.effect": {
-        "callout_offset": 0.0709,
-        "control_offset": 0.0774,
-        "label": "2",
-        "page": "pdf-103"
-      },
-      "device.center-ramp-flasher.emitter": {
-        "callout_offset": 0.085,
-        "control_offset": 0.083,
-        "label": "40",
-        "page": "pdf-103"
-      },
       "device.diverter-hold.effect": {
         "label": "15",
         "page": "pdf-103",
         "reason": "no callout of this label on the drawing"
-      },
-      "device.lower-rebound-flasher.emitter": {
-        "callout_offset": 0.0763,
-        "control_offset": 0.0727,
-        "label": "38",
-        "page": "pdf-103"
       },
       "device.right-ramp-upper-flasher.emitter": {
         "callout_offset": 0.1066,
         "control_offset": 0.1134,
         "label": "44",
         "page": "pdf-103"
-      },
-      "lamp.matrix-13.emitter": {
-        "label": "13",
-        "page": "pdf-99",
-        "reason": "no callout of this label on the drawing"
       },
       "lamp.matrix-61.emitter": {
         "callout_offset": 0.0871,
@@ -78,11 +55,6 @@
         "label": "53",
         "page": "pdf-101"
       },
-      "switch.matrix-54.sensor": {
-        "label": "54",
-        "page": "pdf-101",
-        "reason": "no callout of this label on the drawing"
-      },
       "switch.matrix-62.sensor": {
         "label": "62",
         "page": "pdf-101",
@@ -98,19 +70,13 @@
         "label": "76",
         "page": "pdf-101",
         "reason": "no callout of this label on the drawing"
-      },
-      "switch.matrix-77.sensor": {
-        "callout_offset": 0.1292,
-        "control_offset": 0.1255,
-        "label": "77",
-        "page": "pdf-101"
       }
     },
     "pages": {
       "pdf-101": {
         "callout_fit_pairs": 36,
         "callout_loo_max": 0.069,
-        "callout_pairs": 40,
+        "callout_pairs": 39,
         "control_loo_max": 0.0111,
         "control_rms": 0.0029,
         "controls": 5,
@@ -128,7 +94,7 @@
       "pdf-103": {
         "callout_fit_pairs": 19,
         "callout_loo_max": 0.0601,
-        "callout_pairs": 24,
+        "callout_pairs": 21,
         "control_loo_max": 0.0112,
         "control_rms": 0.0032,
         "controls": 5,
@@ -173,7 +139,7 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/williams/demolition-man-1994-callouts.json",
-    "seed_sha256": "18dca92883116bf53ed2496b84012f975ac7a6707d96779ccdec71d1c0fa14a8",
+    "seed_sha256": "49f1c0e6e2bdbcf08a4631b6d7aa1f2b82cbb7b5e080e3c332d525aaabca114a",
     "validated": 111
   },
   "extraction": {
@@ -187,31 +153,300 @@
   "format": "pinmame-spatial-blockers",
   "machine_id": "williams.demolition-man.1994",
   "not_applicable_device_count": 60,
+  "photo_register": {
+    "limit": 0.02,
+    "pages": {
+      "playfield-scan": {
+        "controls": 0
+      },
+      "underside-209592": {
+        "controls": 29,
+        "leave_one_out_max": 0.0145,
+        "residual_max": 0.0117
+      },
+      "underside-225848": {
+        "controls": 24,
+        "leave_one_out_max": 0.0163,
+        "residual_max": 0.0114
+      }
+    },
+    "placements": {
+      "device.bottom-popper.effect": "bottom popper hole",
+      "device.center-ramp-flasher.emitter": "center ramp flasher hole",
+      "device.lower-left-flipper-hold.effect": "left flipper shaft hole",
+      "device.lower-left-flipper-power.effect": "left flipper shaft hole",
+      "device.lower-rebound-flasher.emitter": "lower rebound flasher hole",
+      "device.lower-right-flipper-hold.effect": "right flipper shaft hole",
+      "device.lower-right-flipper-power.effect": "right flipper shaft hole",
+      "device.upper-left-flipper-hold.effect": "upper left flipper shaft hole",
+      "device.upper-left-flipper-power.effect": "upper left flipper shaft hole",
+      "lamp.matrix-13.emitter": "MUSEUM MULTI-BALL insert",
+      "switch.matrix-54.sensor": "upper rebound switch hole",
+      "switch.matrix-77.sensor": "eyeball standup switch"
+    },
+    "positions": {
+      "MUSEUM MULTI-BALL insert": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside-209592"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "underside-225848"
+          },
+          {
+            "object": "lamp 13 light",
+            "offset": 0.0003
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "MUSEUM MULTI-BALL insert",
+        "x": 0.456,
+        "y": 0.791
+      },
+      "bottom popper hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "underside-209592"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0138,
+            "page": "underside-225848"
+          },
+          {
+            "object": "bottom popper kicker",
+            "offset": 0.004
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "bottom popper hole",
+        "x": 0.645,
+        "y": 0.403
+      },
+      "center ramp flasher hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0075,
+            "page": "underside-209592"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0113,
+            "page": "underside-225848"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "center ramp flasher hole",
+        "x": 0.567,
+        "y": 0.116
+      },
+      "eyeball standup switch": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "underside-209592"
+          },
+          {
+            "object": "eyeball standup wall",
+            "offset": 0.002
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-225848",
+        "read": "eyeball standup switch",
+        "x": 0.054,
+        "y": 0.361
+      },
+      "hole at x.056 y.584": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "underside-209592"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "underside-225848"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.056 y.584",
+        "x": 0.056,
+        "y": 0.584
+      },
+      "hole at x.360 y.240": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "underside-209592"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "underside-225848"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.360 y.240",
+        "x": 0.36,
+        "y": 0.24
+      },
+      "hole at x.739 y.724": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "underside-209592"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "underside-225848"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.739 y.724",
+        "x": 0.739,
+        "y": 0.724
+      },
+      "left flipper shaft hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0115,
+            "page": "underside-209592"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "underside-225848"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "left flipper shaft hole",
+        "x": 0.306,
+        "y": 0.845
+      },
+      "lower rebound flasher hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0121,
+            "page": "underside-209592"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "underside-225848"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "lower rebound flasher hole",
+        "x": 0.875,
+        "y": 0.583
+      },
+      "right flipper shaft hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0073,
+            "page": "underside-209592"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0083,
+            "page": "underside-225848"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "right flipper shaft hole",
+        "x": 0.609,
+        "y": 0.845
+      },
+      "upper left flipper shaft hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "underside-209592"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "underside-225848"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "upper left flipper shaft hole",
+        "x": 0.239,
+        "y": 0.401
+      },
+      "upper rebound switch hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "underside-209592"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0094,
+            "page": "underside-225848"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "upper rebound switch hole",
+        "x": 0.434,
+        "y": 0.247
+      }
+    },
+    "retained_artifacts": {
+      "directory": "demolition-man-1994/bare-board-and-photographs",
+      "manifest_sha256": "83d1f6374cfc0504a0d90d4e07cf8471c1078bb30996cfe1adc9bfee1d79d452"
+    },
+    "retired_gi_emitters": {
+      "gi.string-3.emitter.3": "its hole at x .111, y .413 is empty on both photographed undersides",
+      "gi.string-5.emitter.6": "its hole at x .060, y .611 holds the eject flasher's socket on both"
+    },
+    "seed": "tools/seeds/williams/demolition-man-1994-photo-register.json",
+    "seed_sha256": "688d852d3cd6046b8a5ff7bf30a04813df7a62ccfd36f18483257d313dfeb61b"
+  },
   "placement_status": {
     "candidate": [],
     "observed": [
       "device.ball-release",
-      "device.bottom-popper",
-      "device.center-ramp-flasher",
       "device.claw-magnet",
       "device.claw-motor-left",
       "device.claw-motor-right",
       "device.diverter-hold",
       "device.diverter-power",
       "device.elevator-motor",
-      "device.lower-left-flipper-hold",
-      "device.lower-left-flipper-power",
-      "device.lower-rebound-flasher",
-      "device.lower-right-flipper-hold",
-      "device.lower-right-flipper-power",
       "device.right-ramp-upper-flasher",
-      "device.upper-left-flipper-hold",
-      "device.upper-left-flipper-power",
       "gi.string-2",
       "gi.string-3",
       "gi.string-4",
       "gi.string-5",
-      "lamp.matrix-13",
       "lamp.matrix-61",
       "lamp.matrix-62",
       "switch.matrix-25",
@@ -224,18 +459,18 @@
       "switch.matrix-36",
       "switch.matrix-46",
       "switch.matrix-53",
-      "switch.matrix-54",
       "switch.matrix-62",
       "switch.matrix-67",
       "switch.matrix-72",
-      "switch.matrix-76",
-      "switch.matrix-77"
+      "switch.matrix-76"
     ],
     "validated": [
       "device.auto-plunger",
+      "device.bottom-popper",
       "device.car-chase-center-flasher",
       "device.car-chase-lower-flasher",
       "device.car-chase-upper-flasher",
+      "device.center-ramp-flasher",
       "device.diverter-flasher",
       "device.eject",
       "device.eject-flasher",
@@ -245,14 +480,22 @@
       "device.left-ramp-lower-flasher",
       "device.left-ramp-upper-flasher",
       "device.left-slingshot",
+      "device.lower-left-flipper-hold",
+      "device.lower-left-flipper-power",
+      "device.lower-rebound-flasher",
+      "device.lower-right-flipper-hold",
+      "device.lower-right-flipper-power",
       "device.right-jet-bumper",
       "device.right-ramp-flasher",
       "device.right-slingshot",
       "device.side-ramp-flasher",
       "device.top-popper",
       "device.top-slingshot",
+      "device.upper-left-flipper-hold",
+      "device.upper-left-flipper-power",
       "lamp.matrix-11",
       "lamp.matrix-12",
+      "lamp.matrix-13",
       "lamp.matrix-14",
       "lamp.matrix-15",
       "lamp.matrix-16",
@@ -319,6 +562,7 @@
       "switch.matrix-48",
       "switch.matrix-51",
       "switch.matrix-52",
+      "switch.matrix-54",
       "switch.matrix-55",
       "switch.matrix-56",
       "switch.matrix-57",
@@ -331,6 +575,7 @@
       "switch.matrix-71",
       "switch.matrix-73",
       "switch.matrix-74",
+      "switch.matrix-77",
       "switch.matrix-78",
       "switch.matrix-81",
       "switch.matrix-82",
@@ -343,23 +588,27 @@
     ]
   },
   "projection_classes": {
-    "gi": "The Light members of the collection UpdateGI drives for strings 1-4, with render doubles closer than 0.006 normalized collapsed; observed only, without a quantity.",
-    "lamp": "The centre of the insert Light each lamp's NFadeLm call drives (not its 'b' halo double). Lamps 11, 82 and 83 place both bulbs; lamp 83's inner pair comes from l83/l83a, which the table's fader wrongly drives from lamp 82.",
-    "solenoid": "The kicker, slingshot wall, bumper or flipper the script fires; for flashers the script-driven Light at the flasher. The diverter's power winding and the claw motor lines and magnet are projected onto the mechanism they move.",
-    "switch": "The centre of the VPX object the retained script binds to each matrix switch (trigger, kicker, standup or slingshot wall drag-point centroid, bumper). Sensors the table does not model are projected onto their mechanism's object: the trough optos onto BallRelease, the claw position optos onto the Claw arm's pivot, the elevator index onto ElevatorKicker."
+    "gi": "The Light members of the collection UpdateGI drives for strings 1-4, with render doubles closer than 0.006 normalized collapsed; observed only, without a quantity. Two table lights without a G.I. socket are retired and two photographed sockets that the table lacks are added.",
+    "lamp": "The centre of the insert Light each lamp's NFadeLm call drives (not its 'b' halo double). Lamps 11, 82 and 83 place both bulbs; lamp 83's inner pair comes from l83/l83a, which the table's fader wrongly drives from lamp 82. Lamp 13 is placed at its lettered insert on the bare board.",
+    "solenoid": "The kicker, slingshot wall, bumper or flipper the script fires; for flashers the script-driven Light at the flasher. The diverter's power winding and the claw motor lines and magnet are projected onto the mechanism they move. The flipper windings are placed at the flipper shafts' holes, and the bottom popper (2) and the flashers 52 and 54 at their holes, as photographs of two undersides show them.",
+    "switch": "The centre of the VPX object the retained script binds to each matrix switch (trigger, kicker, standup or slingshot wall drag-point centroid, bumper). Sensors the table does not model are projected onto their mechanism's object: the trough optos onto BallRelease, the claw position optos onto the Claw arm's pivot, the elevator index onto ElevatorKicker. The upper rebound (54) and eyeball standup (77) switches are placed where photographs of two undersides show them."
   },
-  "promotion_decision": "partial: every used device has a placement or a controlled not-applicable record except the back-panel G.I. string, three lamps and three back-panel flashers; the factory drawings validate most checked table placements, but the G.I. bulbs cannot be validated from any retained drawing or count.",
+  "promotion_decision": "partial: every used device has a placement or a controlled not-applicable record except the back-panel G.I. string, three lamps and three back-panel flashers, but the G.I. strings and the devices listed above are not validated.",
   "source_hashes": {
-    "callout_seed_sha256": "18dca92883116bf53ed2496b84012f975ac7a6707d96779ccdec71d1c0fa14a8",
+    "callout_seed_sha256": "49f1c0e6e2bdbcf08a4631b6d7aa1f2b82cbb7b5e080e3c332d525aaabca114a",
     "embedded_script_sha256": "0af7e1f50985d5a36d7b3f74ac1254a9d54594189c92934072a8951e7bf75e12",
     "manual_sha256": "faa0c6f426dcac85fbc9f167e7d3a8b78ac3269b8b65530fb3111e1811f88981",
+    "photo_register_seed_sha256": "688d852d3cd6046b8a5ff7bf30a04813df7a62ccfd36f18483257d313dfeb61b",
     "spatial_seed_sha256": "ccbd774d16d1b815e2157fd7700009b9bd3f00e3d336e52f6f33c452c0ebbab2",
     "table_sha256": "099c70add2201ea3e49c34c9f910e365bd88218d8bf755846ceee93bce82fbd3"
   },
   "unresolved_geometry": [
-    "G.I. string 1 (Back Panel) has no placement: the table models none of its bulbs, and no factory drawing locates G.I. bulbs, so spatial_placement stays in coverage.missing.",
-    "The G.I. placements of strings 2-5 rest on the table's own grouping; no drawing or per-string bulb count validates them.",
-    "Lamps 71-73 (a stacked three-lamp bar on the lamp drawing) and the back-panel flashers 17, 55 and 56 have no placement: the table renders them only as Flasher sprites.",
+    "G.I. string 1 (Back Panel) has no placement: the table models none of its bulbs and no factory drawing locates G.I. bulbs. A photograph of the wired rear of the back panel, with its fronts identified on a second machine, would settle it.",
+    "The G.I. placements of strings 2-5 rest on the table's own grouping. Two photographed undersides show the sockets, but their jumper wires are too yellowed to read a string's colour (white with orange, yellow, green or violet) at any socket. Photographs of two machines with clean wires, or of one string lit alone, would settle them.",
+    "The table lights the holes at x .051, y .503 and x .154, y .479 with both string 3 and string 5. The board has one socket in each, so one of the two strings does not reach it.",
+    "Both undersides also show sockets that the table does not light and whose string is unknown: one at x .360, y .240 and some in the dividers of the rollover lanes.",
+    "Lamps 71-73 (a stacked three-lamp bar on the lamp drawing) and the back-panel flashers 17, 55 and 56 have no placement: the table renders them only as Flasher sprites. They stand above the board, where no fitted photograph measures them.",
+    "Switches 46, 53, 62, 72 and 76, coils 1 and 15, lamps 61 and 62 and flasher 58 keep the table's positions, which the factory drawings do not confirm within the limit and the undersides do not show inside their controls. Photographs that show these parts inside enough controls, on two machines, would settle them.",
     "The lamp drawing hides its jet bumpers under ramp linework, so its control fit rests on the three flipper pivots and the Cryoclaw pivot hub; its leave-one-out control error is large, and the leave-one-out callout fit carries the check.",
     "Hidden mechanism contacts (trough optos, claw position optos, elevator index, end-of-stroke switches) have whole-mechanism projections or none."
   ],

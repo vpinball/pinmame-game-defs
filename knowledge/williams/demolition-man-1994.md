@@ -1,10 +1,9 @@
 # Demolition Man (Williams, 1994)
 
 Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism and
-recreation note is source-reconciled; `variant_differences` is missing because the four prototype
-drivers' hardware is undocumented, and `spatial_placement` because the back-panel G.I. string, three
-lamps and three back-panel flashers have no defensible socket position in the retained table and no
-drawing or bulb count can validate the G.I. bulbs**
+recreation note is source-reconciled; `spatial_placement` is missing because the back-panel G.I.
+string, three lamps and three back-panel flashers have no known position, a few parts keep unconfirmed
+table positions, and nothing yet tells the four playfield G.I. strings' sockets apart**
 
 ## Identity and evidence precedence
 
@@ -20,9 +19,13 @@ sharing one `dmGameData`:
   manual's A-16917-50028 sound board prints sockets U8 and U9 as "Not Used" on the arcade build, so
   the home set fills sockets the board already has. `identical`.
 - Prototypes `dm_pa2`, `dm_px5` and their ghost-fix builds `dm_pa3`, `dm_px6`, with the prototype P-4
-  sound ROMs. `unknown`: they share the production `dmGameData`, which proves PinMAME's routing but
-  not the prototype machines' hardware, and no retained source documents the prototype playfields,
-  so `variant_differences` stays in `coverage.missing`.
+  sound ROMs. `compatible`: the coil, flasher, G.I., switch and lamp name tables of PA-2 and PX-5 hold
+  the same text as those of LX-4, LX-3, LA-1 and H-6 in every entry, and in all eight service-test runs
+  both drive the same outputs and print the same wire colours as LX-4 run with the same library.
+  Some frames caught the blinking name and number dark, so there the names rest on the tables. The
+  one difference is in the claw test's menu: after an elevator error LX-4 stays in it, while the
+  prototypes let the next function be selected. `dm_pa3` and `dm_px6` were not run; they are
+  lamp-timing patches of the two.
 - FreeWPC "Demolition Time" `dm_dt099` and `dm_dt101` (2014): community firmware for this machine, a
   1 MB image where the production U6 part is a 27c040 and the manual's jumper chart covers only
   1M/2M/4M ROMs. `compatible`; pinned dm.c notes that 1.01 does not use solenoids 28 and 30, so its
@@ -159,15 +162,27 @@ the objects the script binds (`tools/demolition_man_spatial_seed.py`). The facto
 (PDF 99, 101 and 103) were read callout by callout by independent readers and fitted to the table's
 jet bumpers, flipper pivots and (on the lamp page, whose bumpers are hidden) the Cryoclaw pivot hub;
 a table placement whose own callout lands within 0.07 normalized under both fits is `validated`, which
-is 111 of the 127 placements checked (`tools/seeds/williams/demolition-man-1994-callouts.json`). The
-16 stay `observed`: switches 46, 53, 72 and 77, lamps 61 and 62, the ball release (1), the bottom popper
-(2) and flashers 38, 40 and 44 (their callouts land beyond the limit); switches 54, 62 and 76 and lamp 13
-(the drawings print no balloon for them); and the diverter hold (15), whose balloon has no leader and sits
-beyond the outline. Projections onto a mechanism (trough optos, claw optos
-and motors, elevator index, the diverter's power winding), the flipper windings and the G.I. are not
-checked. Missing entirely: the Back Panel G.I. string (the table's UpdateGI has no case for string 0),
-lamps 71-73 and flashers 17, 55 and 56 (the table renders them only as Flasher sprites, which are not
-sockets). The playfield G.I. groupings are the table author's and no drawing locates a G.I. bulb.
+is 111 of the 121 placements checked (`tools/seeds/williams/demolition-man-1994-callouts.json`). The
+other 10 stay `observed`: switches 46, 53 and 72, lamps 61 and 62, the ball release (1) and flasher 58
+(their callouts land beyond the limit); switches 62 and 76 (the drawing prints no balloon for them);
+and the diverter hold (15), whose balloon has no leader and sits beyond the outline. Projections onto a
+mechanism (trough optos, claw optos and motors, elevator index, the diverter's power winding) and the
+G.I. are not checked.
+
+A flat scan of the bare board and photographs of two wired undersides (sale advertisements) place what
+the drawings leave open (`tools/demolition_man_spatial.py`): the six flipper windings at the flipper
+shafts' holes, the upper rebound switch (54), the eyeball standup (77), the bottom popper (2), flashers
+52 and 54 and lamp 13. These are `validated`.
+
+The same pictures correct the table's G.I.: the hole at x .111, y .413 is empty, the hole at x .060,
+y .611 holds the eject flasher, and two sockets that the table lacks sit at x .739, y .724 (string 4)
+and x .056, y .584 (string 5). The table lights the holes at x .051, y .503 and x .154, y .479 with both
+string 3 and string 5, though each holds one socket. The strings' wires (WHT-ORN, WHT-YEL, WHT-GRN,
+WHT-VIO) are too yellowed in both pictures to tell apart, so every G.I. placement stays `observed`.
+
+Missing entirely: the Back Panel G.I. string (the table's UpdateGI has no case for string 0), lamps
+71-73 and flashers 17, 55 and 56 (the table renders them only as Flasher sprites, which are not
+sockets).
 
 ## Author construction checklist
 
@@ -183,14 +198,16 @@ sockets). The playfield G.I. groupings are the table author's and no drawing loc
 ## Sources
 
 The operations manual and parts list (IPDB 662), the IPDB page, pinned PinMAME `97aa922b`, the retained
-Knorr/Kiwi 1.3.1 table and script with the wpc.vbs library it loads, and eight hash-pinned LibPinMAME
-harness runs of `dm_lx4` (T.1, two T.14, T.4, T.5, T.6, T.8, T.12). The curator is
+Knorr/Kiwi 1.3.1 table and script with the wpc.vbs library it loads, eight hash-pinned LibPinMAME
+harness runs of `dm_lx4` (T.1, two T.14, T.4, T.5, T.6, T.8, T.12) and the same eight of `dm_px5` and
+`dm_pa2`, a scan of the bare board and photographs of two undersides. The curator is
 `tools/curate_demolition_man.py`; `tools/demolition_man_runtime_evidence.py` builds the runtime
-evidence and `tools/demolition_man_spatial_seed.py` the placement seed.
+evidence, `tools/demolition_man_rom_names.py` the comparison of the ROMs' name tables and
+`tools/demolition_man_spatial_seed.py` the placement seed.
 
 ## Procedural note
 
-`coverage.missing` is `["variant_differences", "spatial_placement"]` and the record remains `partial`. Wiring-detail
+`coverage.missing` is `["spatial_placement"]` and the record remains `partial`. Wiring-detail
 disagreements inside the manual (the lamp matrix's J133 row prefix against the connector list's J134,
 the F2/F6 wire colours swapped between the switch matrix and the flipper pages, the coin-door J2 pin
 numbering, the J133-7 "not used" row-6 pin) are kept literally in the excerpts and stated on the
