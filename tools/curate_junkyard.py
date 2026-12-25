@@ -18,7 +18,9 @@ from pathlib import Path
 from typing import Any
 
 import drawing_callouts
+import junkyard_gi
 import photo_fit
+import playfield_register
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 
@@ -30,6 +32,8 @@ SEED_PATH = ROOT / "tools/seeds/williams/junkyard-1996.json"
 POSITIONS_PATH = ROOT / "tools/seeds/williams/junkyard-1996-positions.json"
 CALLOUTS_PATH = ROOT / "tools/seeds/williams/junkyard-1996-callouts.json"
 PHOTOGRAPH_FITS_PATH = ROOT / "tools/seeds/williams/junkyard-1996-photograph-fits.json"
+REGISTER_PATH = ROOT / "tools/seeds/williams/junkyard-1996-photo-register.json"
+GI_PATH = ROOT / "tools/seeds/williams/junkyard-1996-gi-strings.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/junkyard-1996.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/junkyard-1996.md"
 
@@ -44,11 +48,15 @@ VPX_EXTRACTION_SOURCE = "vpx-extraction.junkyard-mfuegemann"
 CALLOUT_SOURCE = "drawing-callouts.junkyard.2026-12-24"
 UNDERSIDE_SOURCE = "photograph.junkyard-underside-3651580"
 PHOTOS_SOURCE = "photographs.junkyard-owner"
+REGISTER_SOURCE = "photographs.junkyard-bare-boards"
+WIRES_SOURCE = "photographs.junkyard-wired-undersides"
 EVIDENCE_FOLDERS = {
 	"photos": "4fea3a24964ac2a191210c27144e50c6f45d14f24bb87ec2f6a859e41ce59a48",
 	"underside-check": "3654704e2babdc89f97e6dae5e4985ed3848b6834770e8dc6212560b42a68692",
+	"strings-and-holes": "51ae95cc9c4711f6806e907716e0b34c6fd42b74ad77652cf18137998e814d9f",
 }
 PHOTOS_EXCERPT_PATH = "evidence/excerpts/williams.junkyard.1996/owner-photographs.md"
+WIRES_EXCERPT_PATH = "evidence/excerpts/williams.junkyard.1996/general-illumination-wires.md"
 RUNTIME_SOURCES = {
 	"jy_12": "runtime.junkyard.jy-12.switch-edges",
 	"jy_11": "runtime.junkyard.jy-11.switch-edges",
@@ -422,10 +430,10 @@ PROJECTIONS = {
 # Printed solenoid numbers of the outputs measured on the location drawing. Switches carry theirs in the identifier.
 MEASURED_NUMBERS = {"device.shooter-flasher.emitter": "25", "device.cars-flashers.emitter": "28"}
 GI_STRING_BLOCKER = (
-	"Which string a G.I. socket belongs to is not settled. The points are the lights the retained script switches with "
-	"this string, not measured sockets. Owner photographs of the wired underside contradict that split: the socket beside "
-	"one of the script's string-2 lights carries string 1's white-brown wire. Resolution path: photograph the playfield "
-	"in the ROM's T.6 G.I. test with one string lit at a time, or follow the brown and the orange wire pairs from J105 on a machine."
+	"The string of 18 of the 31 general-illumination sockets is not settled: their wires are hidden, blurred, or seen on the re-used "
+	"harness of one machine only. They are listed with the string of the settled sockets on their half of the board. "
+	"Resolution path: photograph the playfield in the ROM's T.6 G.I. test with one string lit at a time, or follow the brown and the "
+	"orange wire pairs from J105 on a machine."
 )
 
 
@@ -507,15 +515,21 @@ class Geometry:
 	"""Every playfield position with the evidence behind it.
 
 	A position is validated only when a check that could have failed supports it: its own callout on a factory
-	location drawing, or a read of the underside photograph that the control points enclose. Everything else is
-	observed, also a point measured on a drawing and a part known only from its place in a bank. A callout that disagrees must be explained in the seed.
+	location drawing, a read of the underside photograph that the control points enclose, or a hole that a bare board
+	confirms. A general-illumination socket also needs its string settled by its wires. Everything else is observed, also a point measured on a drawing and a part known only from its place in a bank. A callout that disagrees must be explained in the seed.
 	"""
 
-	def __init__(self, seed: dict[str, Any] | None = None, callouts: dict[str, Any] | None = None, fits: dict[str, Any] | None = None) -> None:
+	def __init__(self, seed: dict[str, Any] | None = None, callouts: dict[str, Any] | None = None, fits: dict[str, Any] | None = None, register: dict[str, Any] | None = None, strings: dict[str, Any] | None = None) -> None:
 		self.seed = seed or load_json(POSITIONS_PATH)
 		self.callouts = callouts or load_json(CALLOUTS_PATH)
 		self.fits = fits or load_json(PHOTOGRAPH_FITS_PATH)
+		self.register = register or load_json(REGISTER_PATH)
+		self.strings = strings or load_json(GI_PATH)
 		self.entries = self.seed["placements"]
+		self.holes = playfield_register.evaluate(self.register, {})
+		self.wires = junkyard_gi.decide(self.strings)
+		if {name for name in self.entries if name.startswith("gi.")} != set(self.wires):
+			raise RuntimeError("Junk Yard general-illumination positions differ from the sockets with wire readings")
 		controls = [(tuple(item["pixel"]), self._table_point(item)) for item in self.fits["controls"]]
 		self.homography = photo_fit.fit(controls)
 		offsets = photo_fit.leave_one_out(controls)
@@ -523,6 +537,7 @@ class Geometry:
 			raise RuntimeError(f"Junk Yard photograph controls do not fit: {max(offsets)}")
 		self.control_offsets = {item["object"]: offset for item, offset in zip(self.fits["controls"], offsets)}
 		self.outline = photo_fit.convex_hull(pixel for pixel, _ in controls)
+		self.lamp_boards = self._lamp_boards()
 		self.points = {identifier: self._point(identifier) for identifier in self.entries}
 		self.decisions = drawing_callouts.evaluate(self.callouts, self.points, self.callouts["limit"])
 		self.basis = {identifier: self._basis(identifier) for identifier in self.entries}
@@ -535,10 +550,33 @@ class Geometry:
 		x, y = photo_fit.apply(self.homography, pixel)
 		return round(x, 3), round(y, 3)
 
+	def _lamp_boards(self) -> dict[str, tuple[float, float]]:
+		"""The bulb sockets of the two lamp boards behind the car targets, seen on the close photograph of the rear underside."""
+		item = self.register["lamp_board_sockets"]
+		page = self.register["pages"][item["page"]]
+		scan = self.register["pages"]["board-picture"]
+		width, height = scan["image"]["width"], scan["image"]["height"]
+		pairs = []
+		for control in page["controls"]:
+			x, y = scan["reads"][control["read"]]["pixel"]
+			pairs.append((tuple(control["pixel"]), (x / width, y / height)))
+		transform, outline = playfield_register.homography(pairs), playfield_register.hull([pixel for pixel, _ in pairs])
+		result = {}
+		for identifier, read in item["reads"].items():
+			if not playfield_register.inside(tuple(read["pixel"]), outline):
+				raise RuntimeError(f"Junk Yard lamp-board socket lies outside its control points: {identifier}")
+			result[identifier] = playfield_register.project(transform, tuple(read["pixel"]))
+		return result
+
 	def _point(self, identifier: str) -> tuple[float, float]:
 		entry = self.entries[identifier]
 		if "shares" in entry:
 			return self._point(entry["shares"])
+		if "hole" in entry:
+			hole = self.holes["positions"][entry["hole"]]
+			if identifier not in self.register["positions"][entry["hole"]]["placements"]:
+				raise RuntimeError(f"Junk Yard hole belongs to another part: {identifier} {entry['hole']}")
+			return hole["x"], hole["y"]
 		if "photo_measurement" in entry:
 			return self.photographed(self.fits["reads"][entry["photo_measurement"]]["pixel"])
 		if "drawing_measurement" in entry:
@@ -555,6 +593,17 @@ class Geometry:
 			basis.append({"kind": "drawing_callout", "page": decision["page"], "label": decision["label"], "offset": max(decision["control_offset"], decision["callout_offset"]), "checks": True})
 		elif decision and decision["read"] is not None and "drawing_disagrees" not in entry:
 			raise RuntimeError(f"Junk Yard drawing callout disagrees without an explanation: {identifier}")
+		if "hole" in entry:
+			hole = self.holes["positions"][entry["hole"]]
+			basis.append({
+				"kind": "bare_board_hole", "offset": max(check["offset"] for check in hole["checks"]), "enclosed": hole["enclosed"],
+				"pages": [check["page"] for check in hole["checks"]], "checks": hole["enclosed"],
+			})
+		if identifier in self.lamp_boards:
+			offsets = {name: photo_fit.distance(self.points[name], self.lamp_boards[identifier]) for name in self.lamp_boards}
+			if min(offsets, key=lambda name: offsets[name]) != identifier or offsets[identifier] > self.register["lamp_board_sockets"]["limit"]:
+				raise RuntimeError(f"Junk Yard lamp-board socket does not confirm its lamp: {identifier} {offsets[identifier]}")
+			basis.append({"kind": "lamp_board_socket", "offset": round(offsets[identifier], 4), "enclosed": True, "checks": True})
 		if entry.get("object") in self.control_offsets:
 			basis.append({"kind": "photographed_control", "offset": round(self.control_offsets[entry["object"]], 4), "checks": True})
 		for key in ("photo_check", "photo_measurement"):
@@ -574,18 +623,25 @@ class Geometry:
 			measurement = self.callouts["measurements"][identifier]
 			if not measurement["page"] == entry["drawing_measurement"] == ("2-35" if identifier.startswith("switch.") else "2-39"):
 				raise RuntimeError(f"Junk Yard drawing measurement is on another page: {identifier}")
-			family = re.sub(r"\.\d+$", "", identifier)
+			family, printed = re.sub(r"\.\d+$", "", identifier), drawing_callouts.measured(self.callouts, identifier)
 			for other, point in self.points.items():
-				if other != identifier and re.sub(r"\.\d+$", "", other) == family and photo_fit.distance(point, here) <= self.callouts["limit"]:
+				if other != identifier and re.sub(r"\.\d+$", "", other) == family and photo_fit.distance(point, printed) <= self.callouts["limit"]:
 					raise RuntimeError(f"Junk Yard drawing measurement takes the callout of another part of the device: {identifier} {other}")
 			outline = photo_fit.convex_hull(tuple(control["pixel"]) for control in self.callouts["pages"][measurement["page"]]["controls"])
 			basis.append({"kind": "drawing_measurement", "page": measurement["page"], "extrapolated": not photo_fit.inside(measurement["pixel"], outline), "checks": False})
+			if "hole" in entry:
+				offset = photo_fit.distance(printed, here)
+				if offset > self.callouts["limit"]:
+					raise RuntimeError(f"Junk Yard drawing measurement is not at the hole of its part: {identifier} {offset}")
+				basis[-1]["offset"] = round(offset, 4)
 		if "evidence" in entry:
 			basis.append({**entry["evidence"], "checks": False})
 		return basis
 
 	def status(self, identifier: str) -> str:
-		return "validated" if "undecided" not in self.entries[identifier] and any(item["checks"] for item in self.basis[identifier]) else "observed"
+		if not self.wires.get(identifier, {"settled": True})["settled"]:
+			return "observed"
+		return "validated" if any(item["checks"] for item in self.basis[identifier]) else "observed"
 
 	def refs(self, identifier: str) -> list[str]:
 		entry = self.entries[identifier]
@@ -595,8 +651,10 @@ class Geometry:
 			refs += {
 				"drawing_callout": [MANUAL_SOURCE, CALLOUT_SOURCE], "drawing_measurement": [MANUAL_SOURCE, CALLOUT_SOURCE],
 				"photographed_control": [UNDERSIDE_SOURCE], "photo_check": [UNDERSIDE_SOURCE], "photo_measurement": [UNDERSIDE_SOURCE],
-				"target_bank": [MANUAL_SOURCE, UNDERSIDE_SOURCE],
+				"target_bank": [MANUAL_SOURCE, UNDERSIDE_SOURCE], "bare_board_hole": [VPX_TABLE_SOURCE, REGISTER_SOURCE], "lamp_board_socket": [REGISTER_SOURCE],
 			}[item["kind"]]
+		if identifier in self.wires:
+			refs.append(WIRES_SOURCE)
 		return list(dict.fromkeys(refs))
 
 	def located(self, identifier: str, role: str) -> dict[str, Any]:
@@ -915,6 +973,49 @@ def source_records() -> list[dict[str, Any]]:
 					"sha256": _file_sha256(ROOT / PHOTOS_EXCERPT_PATH),
 					"method": "manual",
 					"transcribed_by": "curator, from the independent readers' lists and the photographs",
+					"reviewed": True,
+				},
+			],
+		},
+		{
+			"id": REGISTER_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/junkyard-early-proto-playfield-swap-and-full-restoration/page/3#post-3607103",
+			"sha256": EVIDENCE_FOLDERS["strings-and-holes"],
+			"acquired_at": "2026-12-25T00:00:00Z",
+			"locator": (
+				"Post 3607103: seven photographs of the stripped playfield of an early game, seen from above, and picture 1 of post 3651580, the rear "
+				"half of a new playfield from below. They show the holes that the board picture inside the retained table shows. The post's pictures are in "
+				"external:pinmame-review-artifacts/junkyard-1996/strings-and-holes, whose manifest has this SHA-256, the other one in the folder "
+				"photos. The reads are in tools/seeds/williams/junkyard-1996-photo-register.json."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Photographs posted on Pinside by their owner",
+			"rights": "NOASSERTION",
+		},
+		{
+			"id": WIRES_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/machine/junk-yard/gallery",
+			"sha256": EVIDENCE_FOLDERS["strings-and-holes"],
+			"acquired_at": "2026-12-25T00:00:00Z",
+			"locator": (
+				"Wired undersides of five machines: two in the machine gallery, posts 3765603 and 7027292 of the topic junk-yard-club-all-welcome, and "
+				"posts 3780069, 3797064 and 3803860 of the playfield-swap topic. Two separate readings of the wires at the lamp sockets, the "
+				"second from enlargements without names or expected colours, are retained in external:pinmame-review-artifacts/junkyard-1996/strings-and-holes; "
+				"the SHA-256 is that of the folder's manifest, and sources.json there names the page of each picture."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Photographs posted on Pinside by the machines' owners",
+			"rights": "NOASSERTION",
+			"excerpts": [
+				{
+					"id": "excerpt-junkyard.general-illumination-wires",
+					"locator": "The wires at each general-illumination socket",
+					"path": WIRES_EXCERPT_PATH,
+					"sha256": _file_sha256(ROOT / WIRES_EXCERPT_PATH),
+					"method": "manual",
+					"transcribed_by": "curator, with a separate second reading",
 					"reviewed": True,
 				},
 			],
@@ -1298,9 +1399,12 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			else:
 				if address in {27, 28}:
 					physical["notes"] += (
-						" The location drawing fixes the area. Several sockets of the same size sit there on the underside of the "
-						"playfield, and no retained photograph shows which one this circuit feeds."
+						" Three large flash-lamp sockets sit in the rear area where the location drawing prints 27 once and 28 twice, each beside its own "
+						"number, which is what the printed #89 bulbs ask for; the small sockets around them carry general illumination. The positions "
+						"are the holes of these sockets, confirmed on photographs of a bare board."
 					)
+					if address == 28:
+						physical["notes"] += " A fourth large hole between its two sockets, at (0.357, 0.089), has no socket on any photograph that shows it."
 				if address == 25:
 					physical["notes"] += " The position is read from the location drawing, which prints the bulb beside the shooter lane; the table has no object for it."
 				place(extra, identifier, role)
@@ -1447,13 +1551,17 @@ def gi_outputs() -> list[dict[str, Any]]:
 		extra: dict[str, Any] = {}
 		if address in {0, 1}:
 			notes += (
-				" The manual prints no per-string bulb count. The points come from the retained "
-				"table's light collection for this string, as bound by the script's UpdateGI dispatch (GI address 0 "
-				"drives collection GIString1 plus the six bloom lights GI22-GI27; GI address 1 drives GIString2). "
-				+ GI_STRING_BLOCKER
+				" The manual prints no per-string bulb count. The points are the holes of the sockets, read on the board picture inside the "
+				"retained table and confirmed on photographs of a bare board. "
+				+ (
+					"This string feeds sockets of the right half: brown and white wires end at the rear right corner, at the right edge and beside "
+					"the lower right lanes. "
+					if address == 0
+					else "This string feeds sockets of the left half: orange wires end beside the lower left lanes and at the left slingshot. "
+				)
+				+ "The retained script's UpdateGI splits the lights differently, 28 against four at the rear left, and several of its lights stand where the board has no socket; the wires "
+				"disprove that split. " + GI_STRING_BLOCKER
 			)
-			if address == 0:
-				notes += " GIString1 contains 22 named members (including the Light1-Light5/Light41 apron lights); all are included."
 			extra["physical"] = {"notes": notes}
 			place(extra, identifier, "emitter")
 		else:
@@ -1491,7 +1599,7 @@ def gi_outputs() -> list[dict[str, Any]]:
 				"pinmame.output.gi",
 				address,
 				"used",
-				(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, *((PHOTOS_SOURCE,) if address in {0, 1} else ())),
+				(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, *((PHOTOS_SOURCE, REGISTER_SOURCE, WIRES_SOURCE) if address in {0, 1} else ())),
 				aliases=[
 					{"namespace": "pinmame.gi", "value": str(address)},
 					{"namespace": "manual.address", "value": f"{address + 1:02d}"},
@@ -1868,7 +1976,6 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"status": "partial",
 		"blockers": [
 			"G.I. strings 1 and 2: " + GI_STRING_BLOCKER,
-			"Flashers 27 and 28: the drawing fixes the area, but not which of the sockets there each circuit feeds. Resolution path: a photograph of the rear underside with the BLU-ORG and BLU-YEL drive wires readable, or the ROM's flasher test on a machine.",
 			"The other observed positions have no check that could have failed: their drawing callout ends beside the part, the drawing gives the position itself, or the photograph's control points do not enclose them. Resolution path: a photograph of the wired underside of the front and rear ends of the playfield, square to the board.",
 		],
 		"coordinate_convention": {
@@ -1893,6 +2000,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"table_sha256": TABLE_SHA256,
 			"positions_seed_sha256": _file_sha256(POSITIONS_PATH),
 			"photograph_fits_seed_sha256": _file_sha256(PHOTOGRAPH_FITS_PATH),
+			"photo_register_seed_sha256": _file_sha256(REGISTER_PATH),
+			"gi_strings_seed_sha256": _file_sha256(GI_PATH),
 		},
 		"placement_count": len(placements),
 		"placements_by_status": by_status,
@@ -1904,10 +2013,9 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"control_leave_one_out_max": round(max(GEOMETRY.control_offsets.values()), 4),
 			"check_limit": GEOMETRY.fits["check_limit"],
 		},
-		"photographed_gi_sockets": [
-			{"position": list(GEOMETRY.photographed(item["pixel"])), "read": item["read"]["index"], **({"wires": item["wires"]} if "wires" in item else {})}
-			for item in GEOMETRY.fits["gi_sockets"]
-		],
+		"bare_boards": {"source_ref": REGISTER_SOURCE, "limit": GEOMETRY.register["limit"], "pages": GEOMETRY.holes["pages"]},
+		"general_illumination": GEOMETRY.wires,
+		"retired_placements": GEOMETRY.strings["retired_placements"],
 		"not_applicable_devices": {reason: sorted(devices) for reason, devices in sorted(not_applicable_devices.items())},
 		"projections": [{"placement": identifier, "reason": reason} for identifier, reason in sorted(PROJECTIONS.items())] + [
 			{"placement": identifier, "reason": f"Shares the point of {entry['shares']}: the same assembly."}
@@ -1938,11 +2046,14 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"{summary['validated']} of {summary['checked']} checked positions agree within {summary['limit']}.",
 		f"- Underside photograph, Pinside post 3651580: {photograph['controls']} control points, largest leave-one-out offset "
 		f"{photograph['control_leave_one_out_max']}. A read validates a position only inside the outline of the control points.",
+		f"- Bare boards: {len(report['bare_boards']['pages']) - 1} photographs show the holes that the board picture inside the table shows. Each hole used here agrees within "
+		f"{report['bare_boards']['limit']} on at least one photograph whose control points enclose it. The close photograph of the rear underside also "
+		"shows the sockets of lamps 11-16 on their boards; they stand above the wood, so they confirm the lamps only within 0.05 and in the right order.",
 		"",
 		"## Observed positions",
 		"",
 		*[f"- `{identifier}`" for identifier in report["placements_by_status"]["observed"] if not identifier.startswith("gi.")],
-		"- all G.I. positions",
+		"- the G.I. sockets marked open below",
 		"",
 		"## Positions read off a drawing",
 		"",
@@ -1950,16 +2061,21 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"extrapolated lie outside the outline of the page's control points, where the fit is only an estimate. A second drawing or "
 		"photograph with control points around them would confirm them.",
 		"",
-		*[f"- `{identifier}`: page {item['page']}{', extrapolated' if item['extrapolated'] else ''}" for identifier, basis in sorted(report["basis"].items()) for item in basis if item["kind"] == "drawing_measurement"],
+		*[f"- `{identifier}`: page {item['page']}{', extrapolated' if item['extrapolated'] else ''}" for identifier, basis in sorted(report["basis"].items()) for item in basis if item["kind"] == "drawing_measurement" and "offset" not in item],
 		"",
-		"## Sockets of the size G.I. uses, measured in the underside photograph",
+		"## General illumination",
 		"",
-		"Wires are what independent readers saw in owner photographs of the wired playfield. String 1 is white-brown and brown at J105, string 2 white-orange and orange. "
-		"One of the rear sockets near the crane belongs to flasher 28. Positions near the board's edges lie outside the control points and are good to about 0.02.",
+		"The holes are certain; only the string of a socket can be open. A string is settled where two separate readings agree on the feed, or on a jumper to such a socket, and a machine "
+		"with its factory wiring shows every step. What each photograph shows is in the excerpt `general-illumination-wires.md`.",
 		"",
-		"| Position | Wires |",
-		"| --- | --- |",
-		*[f"| {item['position'][0]:.3f}, {item['position'][1]:.3f} | {item.get('wires', 'not readable')} |" for item in report["photographed_gi_sockets"]],
+		"| Socket | Position | String |",
+		"| --- | --- | --- |",
+		*[
+			f"| `{name}` | {GEOMETRY.points[name][0]:.3f}, {GEOMETRY.points[name][1]:.3f} | {'settled' if item['settled'] else 'open, wires seen on one re-used harness' if item['wire'] else 'open'} |"
+			for name, item in report["general_illumination"].items()
+		],
+		"",
+		"Retired numbers, never to be used again: " + ", ".join(f"`{name}`" for name in report["retired_placements"]) + ". They stood at lights of the table.",
 		"",
 		"## Projections",
 		"",
@@ -1991,6 +2107,9 @@ def verify_positions(source_root: Path, seed: dict[str, Any] | None = None) -> i
 		if not any(abs(x - entry["raw"][0]) < 0.001 and abs(y - entry["raw"][1]) < 0.001 for x, y in centres(entry["object"])):
 			raise RuntimeError(f"Junk Yard position differs from its table object: {entry['object']}")
 		checked += 1
+	picture = GEOMETRY.register["pages"]["board-picture"]["image"]
+	if _file_sha256(source_root / EXTRACTION_RELATIVE_PATH / "images" / picture["file"]) != picture["sha256"]:
+		raise RuntimeError("Junk Yard board picture differs from the retained extraction")
 	for page in GEOMETRY.callouts["pages"].values():
 		for control in page["controls"]:
 			if not any(abs(x / TABLE_WIDTH - control["xy"][0]) < 0.000001 and abs(y / TABLE_HEIGHT - control["xy"][1]) < 0.000001 for x, y in centres(control["object"])):
@@ -2014,6 +2133,29 @@ def verify_reads(review_artifacts: Path, callouts: dict[str, Any] | None = None,
 	source = photographs[fits["photograph"]["file"]]
 	if (source["page"], source["sha256"], source["acquired_at"]) != tuple(fits["photograph"][key] for key in ("page", "sha256", "acquired_at")):
 		raise RuntimeError("Junk Yard underside photograph differs from its retained record")
+	for page in GEOMETRY.register["pages"].values():
+		if page.get("frame") != "table" and _file_sha256(folder / ("photos" if page["image"]["file"].startswith("3651580") else "strings-and-holes") / page["image"]["file"]) != page["image"]["sha256"]:
+			raise RuntimeError(f"Junk Yard bare-board photograph changed: {page['image']['file']}")
+	boards = GEOMETRY.register["lamp_board_sockets"]
+	listed_sockets = load_json(folder / "underside-check" / boards["list"])["board_sockets"]
+	for identifier, item in boards["reads"].items():
+		if listed_sockets[item["index"]]["pixel"] != item["pixel"]:
+			raise RuntimeError(f"Junk Yard lamp-board socket differs from its retained entry: {identifier}")
+	crops = load_json(folder / "strings-and-holes" / "crop-key.json")
+	second = {}
+	for number in (1, 2, 3):
+		second.update(load_json(folder / "strings-and-holes" / f"second-reading-{number}.json"))
+	sure = {
+		(item["placement"], crop): second[crop][letter]["sure"]
+		for crop, picture in crops.items() for letter, item in picture["sockets"].items() if item["placement"] in GEOMETRY.wires
+	}
+	cited = {
+		(name, crop): value
+		for name, socket in GEOMETRY.strings["sockets"].items() for reading in socket["readings"]
+		for crop, value in zip(reading["crops"], reading["second_reading"], strict=True)
+	}
+	if cited != sure:
+		raise RuntimeError(f"Junk Yard wire readings differ from the crops of their sockets: {sorted(set(cited.items()) ^ set(sure.items()))}")
 	for identifier, item in callouts["measurements"].items():
 		if item["page"] != ("2-35" if identifier.startswith("switch.") else "2-39"):
 			raise RuntimeError(f"Junk Yard drawing measurement is on another page: {identifier}")
@@ -2053,7 +2195,7 @@ def verify_reads(review_artifacts: Path, callouts: dict[str, Any] | None = None,
 			checked += 1
 	lists = load_json(folder / "underside-check" / "reads-3651580-02.json")
 	taken: dict[tuple[str, int], str] = {}
-	for label, item in [*fits["reads"].items(), *((control["object"], control) for control in fits["controls"]), *(("G.I. socket", socket) for socket in fits["gi_sockets"])]:
+	for label, item in [*fits["reads"].items(), *((control["object"], control) for control in fits["controls"])]:
 		key = (item["read"]["list"], item["read"]["index"])
 		found = lists[key[0]][key[1]]
 		if item["read"]["file"] != "reads-3651580-02.json" or found.get("foot", found.get("pixel")) != item["pixel"]:

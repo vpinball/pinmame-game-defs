@@ -316,9 +316,14 @@ class JunkyardDefinitionTests(unittest.TestCase):
 			self.assertEqual("observed", self.gi[address]["spatial"]["status"], address)
 			self.assertIn("Resolution path:", self.gi[address]["physical"]["notes"])
 			self.assertNotIn("quantity", self.gi[address]["physical"], address)
-			self.assertIn("photographs.junkyard-owner", self.gi[address]["provenance"]["source_refs"], address)
-		self.assertEqual(28, len(self.gi[0]["spatial"]["placements"]))
-		self.assertEqual(4, len(self.gi[1]["spatial"]["placements"]))
+			self.assertIn("photographs.junkyard-wired-undersides", self.gi[address]["provenance"]["source_refs"], address)
+		self.assertEqual(16, len(self.gi[0]["spatial"]["placements"]))
+		self.assertEqual(15, len(self.gi[1]["spatial"]["placements"]))
+		# String 1 feeds the right half of the playfield, string 2 the left half.
+		self.assertGreater(min(item["x"] for item in self.gi[0]["spatial"]["placements"]), 0.5)
+		self.assertLess(max(item["x"] for item in self.gi[1]["spatial"]["placements"]), 0.5)
+		settled = {item["id"] for address in (0, 1) for item in self.gi[address]["spatial"]["placements"] if item["provenance"]["status"] == "validated"}
+		self.assertEqual({f"gi.string-1.emitter.{number}" for number in (1, 2, 4, 33, 34, 36, 40)} | {f"gi.string-2.emitter.{number}" for number in range(13, 19)}, settled)
 		for address in (2, 3, 4):
 			self.assertEqual("not_applicable", self.gi[address]["spatial"]["status"], address)
 			self.assertEqual("cabinet_or_service", self.gi[address]["spatial"]["reason"], address)
@@ -363,9 +368,9 @@ class JunkyardDefinitionTests(unittest.TestCase):
 				self.assertIn(placement["provenance"]["status"], {"validated", "observed"})
 		report = load_json(SPATIAL_REPORT_PATH)
 		self.assertEqual("partial", report["status"])
-		self.assertEqual(170, located)
+		self.assertEqual(169, located)
 		self.assertEqual(located, report["placement_count"])
-		self.assertEqual((104, 66), tuple(len(report["placements_by_status"][status]) for status in ("validated", "observed")))
+		self.assertEqual((124, 45), tuple(len(report["placements_by_status"][status]) for status in ("validated", "observed")))
 
 	def test_every_fitted_device_has_a_position_and_none_lies_off_the_playfield(self) -> None:
 		for device in self.definition["inputs"] + self.definition["outputs"]:
@@ -687,14 +692,82 @@ class JunkyardCuratorTests(unittest.TestCase):
 			curator.Geometry(fits=fits)
 
 
+	def test_a_hole_must_be_confirmed_by_a_photograph_whose_controls_enclose_it(self) -> None:
+		import curate_junkyard as curator
+
+		for name, entry in curator.GEOMETRY.entries.items():
+			if "hole" in entry:
+				(basis,) = [item for item in curator.GEOMETRY.basis[name] if item["kind"] == "bare_board_hole"]
+				self.assertTrue(basis["enclosed"], name)
+				self.assertLessEqual(basis["offset"], 0.012, name)
+		register = load_json(curator.REGISTER_PATH)
+		register["pages"]["right-front"]["reads"]["gi.string-1.emitter.4"]["pixel"][0] += 60
+		with self.assertRaisesRegex(ValueError, "do not confirm"):
+			curator.Geometry(register=register)
+		seed = load_json(curator.POSITIONS_PATH)
+		seed["placements"]["device.dog-house-flasher.emitter"]["hole"] = "device.cars-flashers.emitter"
+		with self.assertRaisesRegex(RuntimeError, "another part"):
+			curator.Geometry(seed=seed)
+		# The sockets of the lamp boards have to come in the order of their lamps.
+		register = load_json(curator.REGISTER_PATH)
+		reads = register["lamp_board_sockets"]["reads"]
+		reads["lamp.matrix-12.emitter"], reads["lamp.matrix-13.emitter"] = reads["lamp.matrix-13.emitter"], reads["lamp.matrix-12.emitter"]
+		with self.assertRaisesRegex(RuntimeError, "does not confirm its lamp"):
+			curator.Geometry(register=register)
+
+	def test_only_agreed_wires_confirmed_on_factory_wiring_settle_a_string(self) -> None:
+		import curate_junkyard as curator
+		import junkyard_gi
+
+		seed = load_json(curator.GI_PATH)
+		result = junkyard_gi.decide(seed)
+		self.assertEqual((31, 13), (len(result), sum(item["settled"] for item in result.values())))
+		self.assertEqual({"observed"}, {curator.GEOMETRY.status(name) for name, item in result.items() if not item["settled"]})
+		# One re-used harness settles nothing, neither at the feed nor along a jumper.
+		seed["machines"]["gallery-28"]["factory"] = False
+		result = junkyard_gi.decide(seed)
+		self.assertTrue(result["gi.string-1.emitter.34"]["wire"])
+		self.assertFalse(result["gi.string-1.emitter.34"]["settled"])
+		# A jumper to a socket of the other string is a contradiction.
+		seed = load_json(curator.GI_PATH)
+		seed["sockets"]["gi.string-2.emitter.16"]["readings"][0]["jumper_to"] = "gi.string-1.emitter.4"
+		with self.assertRaisesRegex(ValueError, "its wires lead to"):
+			junkyard_gi.decide(seed)
+		seed = load_json(curator.GI_PATH)
+		(excluding,) = [item for item in seed["sockets"]["gi.string-1.emitter.40"]["readings"] if "excludes" in item]
+		excluding["excludes"] = 1
+		with self.assertRaisesRegex(ValueError, "exclude string 1"):
+			junkyard_gi.decide(seed)
+		seed = load_json(curator.GI_PATH)
+		seed["retired_placements"].append("gi.string-1.emitter.1")
+		with self.assertRaisesRegex(ValueError, "retired"):
+			junkyard_gi.decide(seed)
+
+	def test_the_wire_excerpt_lists_the_readings_of_the_seed(self) -> None:
+		import curate_junkyard as curator
+		import junkyard_gi
+
+		seed = load_json(curator.GI_PATH)
+		result = junkyard_gi.decide(seed)
+		rows = [line.split(" | ") for line in (ROOT / curator.WIRES_EXCERPT_PATH).read_text(encoding="utf-8").splitlines() if line.startswith("| `gi.")]
+		expected = [(name, reading) for name, socket in seed["sockets"].items() for reading in socket["readings"]]
+		self.assertEqual(len(expected), len(rows))
+		for (name, reading), row in zip(expected, rows):
+			self.assertEqual(f"| `{name}`", row[0])
+			self.assertEqual("{:.3f}, {:.3f}".format(*curator.GEOMETRY.points[name]), row[1])
+			self.assertEqual([reading["machine"], ", ".join(reading["crops"]) or "-"], row[2:4])
+			self.assertTrue(row[4].startswith(reading["seen"]), name)
+			self.assertEqual([", ".join(reading["second_reading"]) or "-", "yes" if reading["agreed"] else "no", "settled |" if result[name]["settled"] else "open |"], row[5:])
+
+
 @unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT") and os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained evidence roots are not configured")
 class JunkyardRetainedPositionTests(unittest.TestCase):
 	def test_seeds_match_the_retained_table_and_reads(self) -> None:
 		import curate_junkyard as curator
 
 		sources, artifacts = Path(os.environ["PINMAME_VPX_SOURCES_ROOT"]), Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
-		self.assertEqual(299, curator.verify_positions(sources))
-		self.assertEqual(354, curator.verify_reads(artifacts))
+		self.assertEqual(267, curator.verify_positions(sources))
+		self.assertEqual(324, curator.verify_reads(artifacts))
 		seed = load_json(curator.POSITIONS_PATH)
 		seed["placements"]["switch.matrix-71.sensor"]["raw"][0] += 5
 		with self.assertRaises(RuntimeError):

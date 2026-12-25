@@ -208,6 +208,12 @@ report lists the basis of each one.
 - Lamps 67 and 78 each have two bulbs, in the holes behind the slingshot.
 - Solenoid 19 lights two sockets under the long red slot above the drain.
 - Lamps 11-16 sit on two small boards under the upper target banks.
+- The retained script gives string 1 28 lights and string 2 four at the rear left.
+  Several of them stand where the board has no socket, and the wires disprove
+  the split. The record uses the holes of the 31 sockets instead.
+- Flasher 27 sits in the large hole beside the dog house, the two bulbs of
+  flasher 28 in the large holes behind the car targets. A fourth large hole at
+  (0.357, 0.089) has no socket.
 - Flashers 20, 23, 24 and 26 each have a second bulb on the insert panel.
 - The trough optos 31-35, switches 28, 36 and 37 and flasher 25 are read from the
   drawings, because the table has no object for them there.
@@ -217,22 +223,18 @@ report lists the basis of each one.
 
 ## Unresolved
 
-Which general-illumination string feeds which socket. The underside photograph
-shows 32 short sockets; three of them belong to flashers 27 and 28, so 29 are
-general illumination. The manual prints two playfield strings, white-brown and
-white-orange, and no bulb count or position. Photographs of the wired playfield
-show string 1's wires at sockets at the rear centre right, along the right edge
-and beside the sewer, and an orange wire at the front left. At the rear left
-socket the wires are red-brown, so a plain left/right split does not hold. The
-other wires cannot be read. The retained script switches 28 lights with string 1
-and four rear ones with string 2, which does not fit the wires either: one of
-those four stands beside a socket with white-brown wires. The record keeps the
-script's lights as `observed` positions and lists the measured sockets in the
-spatial report. A photograph of the ROM's T.6 G.I. test with one string lit at a
-time would settle it, and so would following the two wire pairs from J105.
+The string of 18 of the 31 general-illumination sockets. Wired undersides of five
+machines show that string 1 (white-brown and brown) feeds sockets of the right
+half and string 2 (white-orange and orange) sockets of the left half. Thirteen
+sockets are settled: two separate readings agree on their feed, or on a jumper
+to such a socket, and a machine with its factory wiring shows every step. At
+the others the wires are hidden, blurred, or seen on one re-used harness only.
+They are listed with the string of the settled sockets on their half of the
+board. The film found shows both strings always at the same brightness. A
+photograph of the ROM's T.6 G.I. test with one string lit at a time would settle
+them, and so would following the two wire pairs from J105.
 
-Flashers 27 and 28 have several equal sockets in the area the drawing marks. The
-other `observed` positions are listed in the spatial report.
+The other `observed` positions are listed in the spatial report.
 
 ## Sources
 
@@ -246,6 +248,11 @@ other `observed` positions are listed in the spatial report.
   `tools/seeds/williams/junkyard-1996-callouts.json`.
 - Photographs of a Junk Yard playfield swap from one Pinside topic, described in
   `evidence/excerpts/williams.junkyard.1996/owner-photographs.md`.
+- Holes of the lamp sockets, read on the table's picture of a bare board and on
+  photographs of two boards: `tools/seeds/williams/junkyard-1996-photo-register.json`.
+- Wired undersides of five machines from the Pinside gallery and two topics,
+  described in
+  `evidence/excerpts/williams.junkyard.1996/general-illumination-wires.md`.
 - T.1 SWITCH EDGES runs of `jy_12`, `jy_11` and `jy_03` on the pinned-revision
   library (`pinmame64.dll`, SHA-256
   `deb2c99f44af3ae669a716943e737aca4b6b5126d5a786544206d0e7bd77e83c`) with
