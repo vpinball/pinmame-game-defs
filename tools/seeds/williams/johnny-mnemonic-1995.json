@@ -13,11 +13,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -5505,7 +5507,7 @@
       "label": "Clear Matrix",
       "physical": {
         "assembly_part_number": "A-20446",
-        "notes": "Printed solenoid/flasher table entry 05 (High Power). Retained script: DoClearMatrix (kicks every ball held in the nine Matrix kickers out of the matrix). AE-25-1000 coil of the A-20446 coil bracket under the A-20447 Cyber Space Assembly; its plunger and link drive the assembly's pivot arm (04-10213) on the Cyber Space base (04-10215), which rides two nylined bearings. The retained script models the stroke as kicking every held ball out of the matrix. Placement: the coil's centre, located on photographs of three wired undersides from cameras solved on the playfield's holes; it sits in a rectangular cutout behind the matrix's right rear corner. Callout 05 of the solenoid/flashlamp location drawing (printed 2-37) ends 0.02 away.",
+        "notes": "Printed solenoid/flasher table entry 05 (High Power). Retained script: DoClearMatrix (kicks every ball held in the nine Matrix kickers out of the matrix). AE-25-1000 coil of the A-20446 coil bracket under the A-20447 Cyber Space Assembly; its plunger and link drive the assembly's pivot arm (04-10213) on the Cyber Space base (04-10215), which rides two nylined bearings. The retained script models the stroke as kicking every held ball out of the matrix. Placement: observed only. The coil sits in a rectangular cutout behind the matrix's right rear corner, on every photographed underside, and is placed at the cutout's middle; photographs do not hold the coil's own centre within the record's limit. Callout 05 of the solenoid/flashlamp location drawing (printed 2-37) ends 0.02 away.",
         "part_number": "AE-25-1000"
       },
       "provenance": {
@@ -5525,11 +5527,13 @@
                 "manual.williams.johnny-mnemonic.1995.operations-manual",
                 "human-review.johnny-mnemonic.drawing-callouts",
                 "human-review.johnny-mnemonic.underside-cameras",
+                "human-review.johnny-mnemonic.underside-stability",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
                 "photo.pinside.johnny-mnemonic-project",
                 "photo.pinside.johnny-mnemonic-playfield-with-harness",
                 "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
@@ -5537,7 +5541,7 @@
             "y": 0.04
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-Security power driver board",
@@ -6760,7 +6764,7 @@
       "label": "Hand Popper Flasher",
       "physical": {
         "assembly_part_number": "04-10280",
-        "notes": "Printed solenoid/flasher table entry 27 (Gen. Purpose), flashlamp type #89. Hand Popper Flasher, assembly 04-10280, at the popper mechanism at the rear left, below where the hand catches the ball. Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash127 (SolModCallBack); its light l127 is a lightmap driver parked at the cabinet edge, not a socket. Placement: the bulb's globe, located on photographs of three wired undersides from cameras solved on the playfield's holes. It hangs in the popper's frame three to four inches below the wood, so its place is good to about 0.01. Callout 27 of the location drawing (printed 2-37) ends 0.05 away, in linework that hides its tip.",
+        "notes": "Printed solenoid/flasher table entry 27 (Gen. Purpose), flashlamp type #89. Hand Popper Flasher, assembly 04-10280, at the popper mechanism at the rear left, below where the hand catches the ball. Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash127 (SolModCallBack); its light l127 is a lightmap driver parked at the cabinet edge, not a socket. Placement: observed only: the bulb's globe on photographs of wired undersides, from cameras solved on the playfield's holes. It hangs in the popper's frame three to four inches below the wood, and over every lens the photographs allow its place moves by more than the record's limit. Callout 27 of the location drawing (printed 2-37) ends 0.05 away, in linework that hides its tip.",
         "quantity": 1
       },
       "provenance": {
@@ -6780,11 +6784,12 @@
                 "manual.williams.johnny-mnemonic.1995.operations-manual",
                 "human-review.johnny-mnemonic.drawing-callouts",
                 "human-review.johnny-mnemonic.underside-cameras",
+                "human-review.johnny-mnemonic.underside-stability",
                 "photo.pinside.johnny-mnemonic-project",
                 "photo.pinside.johnny-mnemonic-playfield-with-harness",
                 "photo.pinside.johnny-mnemonic-mirror-blades"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6792,7 +6797,7 @@
             "y": 0.107
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-Security power driver board",
@@ -12969,6 +12974,15 @@
       "locator": "Cameras of four photographs of three wired undersides and one more, each solved from holes of the bare underside at four focal lengths, and pixel reads of the globe of flasher 27 and of the Clear Matrix coil.",
       "sha256": "085a59bb8b114370ff11261472699ed21eaa8e5763f1c809925891a362a4d1ee",
       "uri": "internal:tools/seeds/williams/johnny-mnemonic-1995-underside-cameras.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "human-review.johnny-mnemonic.underside-stability",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Three of those undersides again, with new controls over the whole board and a second set of reads of both parts. They show that neither part's place holds within the record's limit.",
+      "sha256": "fc325954731803335070dd7ed15bd0f016ce8bc523067354c243ed03abebdc28",
+      "uri": "internal:tools/seeds/williams/johnny-mnemonic-1995-underside-stability.json"
     },
     {
       "acquired_at": "2026-12-24T15:02:28Z",

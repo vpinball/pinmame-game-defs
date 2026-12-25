@@ -1,5 +1,18 @@
 {
-  "blockers": [],
+  "blockers": [
+    {
+      "placements": [
+        "device.hand-popper-flasher.emitter"
+      ],
+      "reason": "Two photographs of wired undersides show the globe. Over every lens their controls allow and both sets of reads its place moves by up to 0.027 (0.014 with the two readers' own points instead of the worst direction); the limit is 0.0125. The bulb hangs in the popper's frame inside a large cutout, so the bare playfield has no hole for it, and the location drawing (printed 2-37) ends callout 27 in the popper's linework without drawing the bulb. Resolution path: a photograph of the underside from another direction that shows the globe of flasher 27 and holes on all sides of it, or a measurement on a machine."
+    },
+    {
+      "placements": [
+        "device.clear-matrix.effect"
+      ],
+      "reason": "The coil sits in its own rectangular cutout, whose middle on the bare playfield is the recorded place. Three photographs, read once and with four assumed focal lengths, had put its centre within 0.001 of that. One of them is a crop whose lens centre is unknown and is left out now, the controls allow more lenses than those four, and a second reader took another point of the body for its centre, because each photograph shows a different part of it. Together that moves the centre by up to 0.113 (0.039 with the readers' own points); the limit is 0.0125. The round pin in the coil's end plate is one definite point. It lies at (0.851, 0.03), but wires hide half of it and three readers differ by up to 7.9 pixels, so it moves by up to 0.031 (0.007 with the readers' own points). The coil's bracket A-20446 belongs to the Cyber Space Assembly on top of the wood, and no underside shows a screw that holds it to the playfield, so the bare board has no holes for it. The location drawing (printed 2-37) draws the cutout, not the coil. Resolution path: a photograph of the cutout that shows the whole end plate without wires in front of it, or a measurement on a machine."
+    }
+  ],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 2162.0,
@@ -23,7 +36,7 @@
     ],
     "drawing_measurements": "flashers 17, 19, 20, 25 and 26, the plain circles of the solenoid drawing, and the hand's switches 12, 37 and 74-77, the callout ends of the switch drawing, rounded to three places",
     "object_centers": "every other table placement uses its retained object's own center",
-    "photograph_measurements": "the G.I. sockets on the wood, the spotlight of G.I. string 4, flashers 18 and 27 and the Clear Matrix coil (5), rounded to three places"
+    "photograph_measurements": "the G.I. sockets on the wood, the spotlight of G.I. string 4 and flashers 18 and 27, rounded to three places; the Clear Matrix coil (5) is at the middle of its cutout, which the photographs' reading of the coil also gave"
   },
   "excluded_object_classes": [
     "Flasher lights l117-l128 and G.I. light l143a: lightmap drivers parked in a row at the cabinet edge (y 2129), not sockets.",
@@ -42,7 +55,7 @@
     "total_bytes": 729809766,
     "vpxtool_version": "vpxtool git:v0.33.3"
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "machine_id": "williams.johnny-mnemonic.1995",
   "manual_reconciliation": {
     "left_diverter": "The drawing's callout 33 ends about 0.06 from the table's left diverter walls, which the script swings.",
@@ -262,6 +275,16 @@
       }
     ]
   },
+  "observed_output_bindings": [
+    {
+      "address": 5,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 27,
+      "group": "pinmame.output.solenoid"
+    }
+  ],
   "photo_cameras": {
     "limit": 0.0125,
     "parts": {
@@ -1460,10 +1483,6 @@
       "group": "pinmame.output.solenoid"
     },
     {
-      "address": 5,
-      "group": "pinmame.output.solenoid"
-    },
-    {
       "address": 6,
       "group": "pinmame.output.solenoid"
     },
@@ -1524,10 +1543,6 @@
       "group": "pinmame.output.solenoid"
     },
     {
-      "address": 27,
-      "group": "pinmame.output.solenoid"
-    },
-    {
       "address": 28,
       "group": "pinmame.output.solenoid"
     },
@@ -1581,9 +1596,10 @@
     "photo_register_seed_sha256": "d036a8cde362c39fb1a9d01e05b65ef7abc86612123c9059a5bb76183e6c6eed",
     "photographs_manifest_sha256": "e9d167367ab8f3bd65bda3c07e1d8a4e2645d01141adc80408fecc490a523cf1",
     "table_sha256": "234c81299f3bff614fee39f9fa5594f060dbc06f49d96f8e68673fb07c03acf8",
-    "underside_camera_seed_sha256": "085a59bb8b114370ff11261472699ed21eaa8e5763f1c809925891a362a4d1ee"
+    "underside_camera_seed_sha256": "085a59bb8b114370ff11261472699ed21eaa8e5763f1c809925891a362a4d1ee",
+    "underside_stability_seed_sha256": "fc325954731803335070dd7ed15bd0f016ce8bc523067354c243ed03abebdc28"
   },
-  "status": "validated",
+  "status": "partial",
   "underside_cameras": {
     "focal_lengths": [
       0.66,
@@ -1630,6 +1646,84 @@
           0.1055,
           0.1076
         ]
+      }
+    }
+  },
+  "underside_stability": {
+    "focal_lengths_in_long_sides": {
+      "1059": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 0.805,
+        "shortest": 0.668
+      },
+      "27": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 0.74,
+        "shortest": 0.657
+      },
+      "57": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 1.077,
+        "shortest": 0.554
+      }
+    },
+    "limit": 0.0125,
+    "parts": {
+      "clear matrix coil": {
+        "height": -11,
+        "highest": 77,
+        "lowest": -46,
+        "mixed": 0.039,
+        "read_error_pixels": 13.5,
+        "worst": 0.113,
+        "x": 0.841,
+        "y": 0.048
+      },
+      "clear matrix coil pin": {
+        "height": -36,
+        "highest": -27,
+        "lowest": -52,
+        "mixed": 0.007,
+        "read_error_pixels": 7.9,
+        "worst": 0.031,
+        "x": 0.851,
+        "y": 0.03
+      },
+      "flasher 27 bulb": {
+        "height": -175,
+        "highest": -153,
+        "lowest": -220,
+        "mixed": 0.014,
+        "read_error_pixels": 9.0,
+        "worst": 0.027,
+        "x": 0.282,
+        "y": 0.108
+      }
+    },
+    "photographs": {
+      "1059": {
+        "controls": 23,
+        "largest_pixels": 1.8,
+        "rms_pixels": 1.2
+      },
+      "27": {
+        "controls": 12,
+        "largest_pixels": 1.9,
+        "rms_pixels": 1.1
+      },
+      "57": {
+        "controls": 24,
+        "largest_pixels": 2.6,
+        "rms_pixels": 1.3
       }
     }
   },

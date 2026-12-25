@@ -1,0 +1,588 @@
+{
+  "bounds": [
+    964,
+    2162
+  ],
+  "format": "pinmame-photo-cameras",
+  "frame_points": {
+    "C13": [
+      0.0577,
+      0.49212
+    ],
+    "C20": [
+      0.20232,
+      0.35625
+    ],
+    "C27": [
+      0.0674,
+      0.02636
+    ],
+    "C28": [
+      0.93035,
+      0.02832
+    ],
+    "D1": [
+      0.62766,
+      0.10229
+    ],
+    "Q1": [
+      0.81195,
+      0.06533
+    ],
+    "Q2": [
+      0.88503,
+      0.06569
+    ],
+    "S1": [
+      0.35557,
+      0.37867
+    ],
+    "S2": [
+      0.38802,
+      0.48207
+    ],
+    "S3": [
+      0.67136,
+      0.34241
+    ],
+    "S4": [
+      0.65332,
+      0.0876
+    ],
+    "S5": [
+      0.59734,
+      0.20563
+    ],
+    "S6": [
+      0.86007,
+      0.28733
+    ],
+    "T1": [
+      0.1881,
+      0.98947
+    ],
+    "T10": [
+      0.72074,
+      0.81495
+    ],
+    "T11": [
+      0.78621,
+      0.79493
+    ],
+    "T12": [
+      0.24354,
+      0.7779
+    ],
+    "T14": [
+      0.65974,
+      0.77739
+    ],
+    "T15": [
+      0.72275,
+      0.7576
+    ],
+    "T17": [
+      0.18099,
+      0.69702
+    ],
+    "T19": [
+      0.72305,
+      0.69641
+    ],
+    "T2": [
+      0.80769,
+      0.98892
+    ],
+    "T20": [
+      0.04617,
+      0.63373
+    ],
+    "T21": [
+      0.20957,
+      0.42221
+    ],
+    "T22": [
+      0.26883,
+      0.34707
+    ],
+    "T23": [
+      0.88725,
+      0.45352
+    ],
+    "T24": [
+      0.14846,
+      0.27419
+    ],
+    "T30": [
+      0.58371,
+      0.21964
+    ],
+    "T7": [
+      0.18232,
+      0.81584
+    ],
+    "T8": [
+      0.11624,
+      0.79539
+    ]
+  },
+  "frame_points_source": "Holes, cutouts and screw holes read on the two photographs of the bare underside and brought into the table's frame. The board and the cameras of all five photographs were then solved together, which takes the lens distortion of the bare photographs out of the places; no point moved by more than 0.005. Both states are in control-reads.json of the same directory.",
+  "limit": 0.0125,
+  "machine_id": "williams.johnny-mnemonic.1995",
+  "omitted": {
+    "1059, coil": "wires hide the coil's body there, and the two reads took different points of it",
+    "57, coil pin": "the controls bound that photograph's lens so loosely that it only widens the result; with its best lens it moves the pin by 0.002",
+    "57, globe": "an LED lamp of another shape is fitted there",
+    "92": "a crop of a photograph, so its lens centre is unknown"
+  },
+  "parts": {
+    "clear matrix coil": {
+      "placement": "device.clear-matrix.effect",
+      "reads": {
+        "27": "coil",
+        "57": "coil"
+      }
+    },
+    "clear matrix coil pin": {
+      "reads": {
+        "1059": "coil pin",
+        "27": "coil pin"
+      }
+    },
+    "flasher 27 bulb": {
+      "placement": "device.hand-popper-flasher.emitter",
+      "reads": {
+        "1059": "globe",
+        "27": "globe"
+      }
+    }
+  },
+  "photos": {
+    "1059": {
+      "controls": {
+        "C13": "C13",
+        "C27": "C27",
+        "C28": "C28",
+        "D1": "D1",
+        "S1": "S1",
+        "S2": "S2",
+        "S3": "S3",
+        "S4": "S4",
+        "S5": "S5",
+        "S6": "S6",
+        "T1": "T1",
+        "T11": "T11",
+        "T12": "T12",
+        "T14": "T14",
+        "T15": "T15",
+        "T17": "T17",
+        "T19": "T19",
+        "T2": "T2",
+        "T20": "T20",
+        "T21": "T21",
+        "T22": "T22",
+        "T23": "T23",
+        "T7": "T7"
+      },
+      "image": {
+        "height": 3000,
+        "path": "johnny-mnemonic/photographs/pinside.r-blades-amp-pinstadiums.post-8645532.59.jpg",
+        "sha256": "ef59e27c36ba2364a538b92b8faf6d960981e3a364299267e5644451f001d91e",
+        "width": 2250
+      },
+      "reads": {
+        "C13": [
+          498.2,
+          1576.3
+        ],
+        "C27": [
+          565.8,
+          2748.9
+        ],
+        "C28": [
+          1537.7,
+          2704.5
+        ],
+        "D1": [
+          1197.1,
+          2539.7
+        ],
+        "S1": [
+          871.0,
+          1863.4
+        ],
+        "S2": [
+          902.3,
+          1593.9
+        ],
+        "S3": [
+          1242.1,
+          1945.5
+        ],
+        "S4": [
+          1227.5,
+          2574.0
+        ],
+        "S5": [
+          1160.9,
+          2289.4
+        ],
+        "S6": [
+          1462.1,
+          2077.8
+        ],
+        "T1": [
+          586.0,
+          106.2
+        ],
+        "T11": [
+          1379.1,
+          715.1
+        ],
+        "T12": [
+          693.5,
+          769.1
+        ],
+        "T14": [
+          1220.2,
+          768.2
+        ],
+        "T15": [
+          1296.5,
+          824.8
+        ],
+        "T17": [
+          624.4,
+          1005.8
+        ],
+        "T19": [
+          1298.3,
+          1001.4
+        ],
+        "T2": [
+          1409.9,
+          114.6
+        ],
+        "T20": [
+          463.1,
+          1187.0
+        ],
+        "T21": [
+          692.4,
+          1757.3
+        ],
+        "T22": [
+          770.7,
+          1949.2
+        ],
+        "T23": [
+          1493.6,
+          1655.9
+        ],
+        "T7": [
+          608.1,
+          656.1
+        ],
+        "coil pin": [
+          1458.8,
+          2730.8
+        ],
+        "globe": [
+          775.5,
+          2685.5
+        ]
+      },
+      "second_reads": {
+        "coil pin": [
+          1459.8,
+          2731.8
+        ],
+        "globe": [
+          778.5,
+          2694.0
+        ]
+      },
+      "start": [
+        2.25,
+        0.0,
+        -3.0361,
+        0.0276,
+        -0.0605,
+        -0.5373,
+        1.1131,
+        1.8923
+      ]
+    },
+    "27": {
+      "controls": {
+        "C13": "C13",
+        "C27": "C27",
+        "C28": "C28",
+        "Q1": "Q1",
+        "S1": "S1",
+        "S2": "S2",
+        "S3": "S3",
+        "S5": "S5",
+        "T21": "T21",
+        "T22": "T22",
+        "T24": "T24",
+        "T30": "T30"
+      },
+      "image": {
+        "height": 3000,
+        "path": "johnny-mnemonic/photographs/pinside.ohnny-mnemonic-project-1.3931765.jpg",
+        "sha256": "f4833b10897da6f31b7d6b9a7c0b29cd2b75d631fed982952f0aee36d08f9099",
+        "width": 2250
+      },
+      "reads": {
+        "C13": [
+          187.0,
+          396.7
+        ],
+        "C27": [
+          331.5,
+          2394.4
+        ],
+        "C28": [
+          1878.7,
+          2390.6
+        ],
+        "Q1": [
+          1671.1,
+          2250.4
+        ],
+        "S1": [
+          813.9,
+          940.9
+        ],
+        "S2": [
+          870.4,
+          445.6
+        ],
+        "S3": [
+          1442.5,
+          1105.9
+        ],
+        "S5": [
+          1290.3,
+          1695.1
+        ],
+        "T21": [
+          515.8,
+          735.9
+        ],
+        "T22": [
+          647.4,
+          1084.1
+        ],
+        "T24": [
+          427.7,
+          1404.0
+        ],
+        "T30": [
+          1262.7,
+          1635.2
+        ],
+        "coil": [
+          1725.8,
+          2329.2
+        ],
+        "coil pin": [
+          1756,
+          2421.5
+        ],
+        "globe": [
+          631.0,
+          2252.0
+        ]
+      },
+      "second_reads": {
+        "coil": [
+          1723.5,
+          2342.5
+        ],
+        "coil pin": [
+          1762.5,
+          2426
+        ],
+        "globe": [
+          629.0,
+          2252.0
+        ]
+      },
+      "start": [
+        2.25,
+        0.0,
+        -2.9824,
+        -0.0007,
+        0.0242,
+        -0.4928,
+        0.5361,
+        1.2236
+      ]
+    },
+    "57": {
+      "controls": {
+        "C13": "C13",
+        "C20": "C20",
+        "C27": "C27",
+        "C28": "C28",
+        "D1": "D1",
+        "Q2": "Q2",
+        "S1": "S1",
+        "S2": "S2",
+        "S3": "S3",
+        "S4": "S4",
+        "S5": "S5",
+        "S6": "S6",
+        "T10": "T10",
+        "T11": "T11",
+        "T12": "T12",
+        "T14": "T14",
+        "T15": "T15",
+        "T17": "T17",
+        "T19": "T19",
+        "T20": "T20",
+        "T22": "T22",
+        "T30": "T30",
+        "T7": "T7",
+        "T8": "T8"
+      },
+      "image": {
+        "height": 3000,
+        "path": "johnny-mnemonic/photographs/pinside.than-new-johnny-mnemonic.4232238.jpg",
+        "sha256": "162454cde06076a80da7192923fe5ccbf875b658c6cd2e390ff1577ad7e1e841",
+        "width": 1688
+      },
+      "reads": {
+        "C13": [
+          245.6,
+          1426.2
+        ],
+        "C20": [
+          417.1,
+          1801.3
+        ],
+        "C27": [
+          233.0,
+          2678.2
+        ],
+        "C28": [
+          1255.7,
+          2672.3
+        ],
+        "D1": [
+          908.7,
+          2479.6
+        ],
+        "Q2": [
+          1206.3,
+          2575.3
+        ],
+        "S1": [
+          606.6,
+          1743.5
+        ],
+        "S2": [
+          653.0,
+          1467.6
+        ],
+        "S3": [
+          980.4,
+          1848.2
+        ],
+        "S4": [
+          938.3,
+          2517.9
+        ],
+        "S5": [
+          881.6,
+          2210.9
+        ],
+        "S6": [
+          1197.2,
+          1998.0
+        ],
+        "T10": [
+          1085.9,
+          555.3
+        ],
+        "T11": [
+          1163.1,
+          616.5
+        ],
+        "T12": [
+          491.5,
+          632.4
+        ],
+        "T14": [
+          1007.6,
+          658.4
+        ],
+        "T15": [
+          1083.7,
+          718.7
+        ],
+        "T17": [
+          408.2,
+          859.1
+        ],
+        "T19": [
+          1076.6,
+          890.6
+        ],
+        "T20": [
+          236.7,
+          1030.9
+        ],
+        "T22": [
+          498.3,
+          1826.7
+        ],
+        "T30": [
+          865.9,
+          2173.2
+        ],
+        "T7": [
+          416.1,
+          520.3
+        ],
+        "T8": [
+          332.4,
+          577.4
+        ],
+        "coil": [
+          1158.1,
+          2625.2
+        ]
+      },
+      "second_reads": {
+        "coil": [
+          1160.5,
+          2636.5
+        ]
+      },
+      "start": [
+        2.25,
+        0.0,
+        -3.1037,
+        -0.044,
+        -0.1294,
+        -0.5551,
+        1.0007,
+        1.7816
+      ]
+    }
+  },
+  "pixel_limit": 15,
+  "points": {
+    "coil": "the middle of the coil's body as far as the cutout shows it",
+    "coil pin": "the centre of the round pin in the middle of the coil's black end plate, from the arc of its edge that wires and a cable tie leave visible",
+    "globe": "the centre of the circle that the rounded end of flasher 27's glass outlines"
+  },
+  "read_by": "The controls and the first reads were made by eye on enlarged crops. The second reads of the globe and the coil were made by a reader who saw only the crops in review-artifacts johnny-mnemonic-20261225-underside-cameras (manifest 5750391da0a4c2ef1513e2783cb280d1a7784f259e5283fff4f912fdc61a5153) and a sentence saying which point to read. The pin was read on enlarged crops too and then by two readers apart, of whom the one farther off on each photograph is recorded: review-artifacts johnny-mnemonic-20261225-coil-pin (manifest 122a03029ebc38bc495accd6d8db2a38e037b8267dbd90f0e993ef1081f0f908).",
+  "retained_artifacts": {
+    "directory": "johnny-mnemonic/photographs",
+    "manifest_sha256": "e9d167367ab8f3bd65bda3c07e1d8a4e2645d01141adc80408fecc490a523cf1"
+  }
+}

@@ -1,6 +1,6 @@
 # Johnny Mnemonic (Williams, 1995) spatial review
 
-Status: validated. Every switch, coil, magnet and lamp that has a playfield location is placed; the others carry a controlled `not_applicable` record. The table's objects place the switches, coils and controlled lamps. The G.I. sockets are the holes of a bare playfield. The flashers, the Clear Matrix coil and the spotlight of G.I. string 4, which the table models nowhere near their place, come from the manual's location drawing, photographs of real machines and the table's baked mesh.
+Status: partial. Every switch, coil, magnet and lamp that has a playfield location is placed; the others carry a controlled `not_applicable` record. Two of the places, the Clear Matrix coil and flasher 27, are only observed. The table's objects place the switches, coils and controlled lamps. The G.I. sockets are the holes of a bare playfield. The flashers, the Clear Matrix coil and the spotlight of G.I. string 4, which the table models nowhere near their place, come from the manual's location drawing, photographs of real machines and the table's baked mesh.
 
 The geometry source is the retained known-working `Johnny Mnemonic (Williams 1995) VPW v1.2.2.vpx` (SHA-256 `234c81299f3bff614fee39f9fa5594f060dbc06f49d96f8e68673fb07c03acf8`); its embedded script (SHA-256 `1a70a6128f293072261657597b4b62c404d16d5e88e50080a3bc163b2fe1d5ef`) is the runtime binding authority. Exact playfield bounds are `left=0 top=0 right=964 bottom=2162`; every table coordinate is x/964 and y/2162 rounded to six places.
 
@@ -26,12 +26,11 @@ Distance between each published place and the other measurement of the same part
 - dome 25 top: 0.004
 - dome 26 base: 0.002
 
-The Clear Matrix coil and flashers 18 and 27 are placed by the photographs themselves, and the drawing's callouts are their only second measurement. The spotlight's bulb has none: its bolt, read on the same photographs, lies 0.002 from the bolt in the table's mesh.
+Flashers 18 and 27 are placed by the photographs themselves, and so was the Clear Matrix coil; the drawing's callouts are their only second measurement, and a callout only tells which part is meant. The spotlight's bulb has none: its bolt, read on the same photographs, lies 0.002 from the bolt in the table's mesh.
 
 ## Weaker points
 
 - Flasher 18's bulb is hidden behind its sign, so its place is that of the sign's rivet beside its leads.
-- Flasher 27's bulb hangs three to four inches below the wood; its place is good to about 0.01.
 - Flasher 28 rests on the table's modelled dome and the drawing's callout; photographs from the front put its base about 0.02 away, outside their controls.
 - Reads that disagreed most with the others were left out of the camera seed, which lists them under `omitted_reads`. With them every place moves by at most 0.003.
 - The switch-location drawing prints the callouts of the two hand encoder pairs at each other's drive. They are placed by the Hand Assembly drawing's mechanics instead (74/75 on the fixed X motor, 76/77 on the travelling Y motor). The solenoid location drawing exchanges the two motors' lines the same way, so both location drawings speak against this reading; the retained script's X mechanism speaks for it. No photograph shows the boards.
@@ -49,11 +48,19 @@ The Clear Matrix coil and flashers 18 and 27 are placed by the photographs thems
 - pinmame.output.gi 1: Bulb 11 stands in the right jet bumper and is placed at its centre.
 - pinmame.output.gi 2: Bulbs 11 and 12 stand in the bottom and left jet bumpers and are placed at their centres.
 
+## Unsettled places
+
+- device.hand-popper-flasher.emitter: Two photographs of wired undersides show the globe. Over every lens their controls allow and both sets of reads its place moves by up to 0.027 (0.014 with the two readers' own points instead of the worst direction); the limit is 0.0125. The bulb hangs in the popper's frame inside a large cutout, so the bare playfield has no hole for it, and the location drawing (printed 2-37) ends callout 27 in the popper's linework without drawing the bulb. Resolution path: a photograph of the underside from another direction that shows the globe of flasher 27 and holes on all sides of it, or a measurement on a machine.
+- device.clear-matrix.effect: The coil sits in its own rectangular cutout, whose middle on the bare playfield is the recorded place. Three photographs, read once and with four assumed focal lengths, had put its centre within 0.001 of that. One of them is a crop whose lens centre is unknown and is left out now, the controls allow more lenses than those four, and a second reader took another point of the body for its centre, because each photograph shows a different part of it. Together that moves the centre by up to 0.113 (0.039 with the readers' own points); the limit is 0.0125. The round pin in the coil's end plate is one definite point. It lies at (0.851, 0.03), but wires hide half of it and three readers differ by up to 7.9 pixels, so it moves by up to 0.031 (0.007 with the readers' own points). The coil's bracket A-20446 belongs to the Cyber Space Assembly on top of the wood, and no underside shows a screw that holds it to the playfield, so the bare board has no holes for it. The location drawing (printed 2-37) draws the cutout, not the coil. Resolution path: a photograph of the cutout that shows the whole end plate without wires in front of it, or a measurement on a machine.
+
+The focal lengths tried, in lengths of each photograph's long side: `1059` 0.668 to 0.805; `27` 0.657 to 0.74; `57` 0.554 to 1.077. A range ends where the residual of the controls has grown by 10 %.
+
 ## Counts
 
 - Placements: 172
 - Validated input addresses: 48
-- Validated output bindings: 93
+- Validated output bindings: 91
+- Observed output bindings: 2
 - Inputs with a controlled `cabinet_or_service` record: 18
 - Inputs with a controlled `constant` record: 1
 - Inputs with a controlled `dip_switch` record: 8
@@ -67,7 +74,7 @@ The Clear Matrix coil and flashers 18 and 27 are placed by the photographs thems
 
 ## Promotion decision
 
-Promoted. Every playfield device has a placement from a measurement or a disclosed projection; the weaker ones are listed above.
+Not promoted. The record stays partial for `spatial_placement` until the two unsettled places above are measured; every other playfield device has a placement from a measurement or a disclosed projection.
 
 ## Retained evidence
 

@@ -15,9 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
-DEFINITION_PATH = ROOT / "machines" / "author-ready" / "williams" / "johnny-mnemonic-1995.json"
+DEFINITION_PATH = ROOT / "machines" / "partial" / "williams" / "johnny-mnemonic-1995.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "johnny-mnemonic-1995.json"
-PARTIAL_PATH = ROOT / "machines" / "partial" / "williams" / "johnny-mnemonic-1995.json"
+AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "williams" / "johnny-mnemonic-1995.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "williams" / "johnny-mnemonic-1995.md"
 SPATIAL_REPORT_PATH = ROOT / "reports" / "spatial" / "williams" / "johnny-mnemonic-1995.json"
 CATALOG_PATH = ROOT / "catalog" / "pinmame.json"
@@ -26,6 +26,7 @@ NEW_SEEDS = {
 	"photo_register_seed_sha256": "johnny-mnemonic-1995-photo-register.json",
 	"camera_seed_sha256": "johnny-mnemonic-1995-cameras.json",
 	"underside_camera_seed_sha256": "johnny-mnemonic-1995-underside-cameras.json",
+	"underside_stability_seed_sha256": "johnny-mnemonic-1995-underside-stability.json",
 	"callout_seed_sha256": "johnny-mnemonic-1995-callouts.json",
 }
 
@@ -66,18 +67,18 @@ class JohnnyMnemonicTests(unittest.TestCase):
 		cls.sources = {source["id"]: source for source in cls.definition["sources"]}
 		cls.mechanisms = {mechanism["id"]: mechanism for mechanism in cls.definition["mechanisms"]}
 
-	def test_identity_and_author_ready_coverage(self) -> None:
+	def test_identity_and_partial_coverage(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual((MACHINE_ID, "Johnny Mnemonic", "Williams", 1995), (machine["id"], machine["name"], machine["manufacturer"], machine["year"]))
 		self.assertEqual((3683, "GR6W8-Mb55B", "physical_pinball"), (machine["ipdb_id"], machine["opdb_id"], machine["kind"]))
 		coverage = self.definition["coverage"]
-		self.assertEqual("author_ready", coverage["status"])
-		self.assertEqual([], coverage["missing"])
-		self.assertEqual("validated", coverage["dimensions"]["spatial_placement"])
+		self.assertEqual("partial", coverage["status"])
+		self.assertEqual(["spatial_placement"], coverage["missing"])
+		self.assertEqual("observed", coverage["dimensions"]["spatial_placement"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("pinmame.wpc-security", self.definition["controller"]["platform"])
 		self.assertEqual({"path": "knowledge/williams/johnny-mnemonic-1995.md", "status": "complete"}, self.definition["knowledge"])
-		self.assertFalse(PARTIAL_PATH.exists())
+		self.assertFalse(AUTHOR_READY_PATH.exists())
 
 	def test_catalog_maps_exactly_the_three_drivers_here(self) -> None:
 		catalog = load_json(CATALOG_PATH)
@@ -195,11 +196,12 @@ class JohnnyMnemonicTests(unittest.TestCase):
 			spatial = device["spatial"]
 			if spatial["status"] == "not_applicable":
 				continue
-			self.assertEqual("validated", spatial["status"], device["id"])
+			status = "observed" if device["id"] in {"device.clear-matrix", "device.hand-popper-flasher"} else "validated"
+			self.assertEqual(status, spatial["status"], device["id"])
 			for placement in spatial["placements"]:
 				ids.append(placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
-				self.assertEqual("validated", placement["provenance"]["status"])
+				self.assertEqual(status, placement["provenance"]["status"], placement["id"])
 		self.assertEqual(len(ids), len(set(ids)))
 		self.assertEqual("cabinet_or_service", self.gis[4]["spatial"]["reason"])
 
@@ -306,6 +308,23 @@ class JohnnyMnemonicTests(unittest.TestCase):
 		with self.assertRaises(RuntimeError):
 			curator.underside_result(seed)
 
+	def test_the_photographs_do_not_hold_the_two_observed_parts(self) -> None:
+		import curate_johnny_mnemonic as curator
+
+		found = curator.underside_stability()
+		self.assertEqual(0.0125, found["limit"])
+		self.assertEqual({"27", "57", "1059"}, set(found["photographs"]))
+		self.assertEqual({("controls", "controls")}, {tuple(item["ended_by"]) for item in found["focal_lengths_in_long_sides"].values()})
+		self.assertEqual({"flasher 27 bulb", "clear matrix coil", "clear matrix coil pin"}, set(found["parts"]))
+		for name, part in found["parts"].items():
+			self.assertGreater(part["worst"], found["limit"], name)
+			if name != "clear matrix coil pin":
+				self.assertGreater(part["mixed"], found["limit"], name)
+			self.assertGreater(part["worst"], part["mixed"], name)
+		blockers = curator.unsettled_parts()
+		self.assertEqual([["device.hand-popper-flasher.emitter"], ["device.clear-matrix.effect"]], [item["placements"] for item in blockers])
+		self.assertTrue(all("Resolution path: " in item["reason"] for item in blockers))
+
 	def test_moved_placements_are_refused(self) -> None:
 		import curate_johnny_mnemonic as curator
 
@@ -324,7 +343,8 @@ class JohnnyMnemonicTests(unittest.TestCase):
 
 	def test_the_report_pins_the_seeds_and_names_the_weaker_points(self) -> None:
 		report = load_json(SPATIAL_REPORT_PATH)
-		self.assertEqual(("pinmame-spatial-audit", "validated", []), (report["format"], report["status"], report["blockers"]))
+		self.assertEqual(("pinmame-spatial-blockers", "partial", 2), (report["format"], report["status"], len(report["blockers"])))
+		self.assertEqual([5, 27], [item["address"] for item in report["observed_output_bindings"]])
 		for key, name in NEW_SEEDS.items():
 			path = ROOT / "tools/seeds/williams" / name
 			self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), report["source_hashes"][key])

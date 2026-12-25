@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 import drawing_callouts
+import photo_camera_stability
 import photo_cameras
 import playfield_register
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
@@ -30,11 +31,12 @@ ROOT = Path(__file__).resolve().parents[1]
 # G.I. sockets are measured as holes in a bare playfield.
 PARTIAL_PATH = ROOT / "machines/partial/williams/johnny-mnemonic-1995.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/johnny-mnemonic-1995.json"
-DEFINITION_PATH = AUTHOR_READY_PATH
+DEFINITION_PATH = PARTIAL_PATH
 SEED_PATH = ROOT / "tools/seeds/williams/johnny-mnemonic-1995.json"
 REGISTER_SEED_RELATIVE = "tools/seeds/williams/johnny-mnemonic-1995-photo-register.json"
 CAMERA_SEED_RELATIVE = "tools/seeds/williams/johnny-mnemonic-1995-cameras.json"
 UNDERSIDE_SEED_RELATIVE = "tools/seeds/williams/johnny-mnemonic-1995-underside-cameras.json"
+STABILITY_SEED_RELATIVE = "tools/seeds/williams/johnny-mnemonic-1995-underside-stability.json"
 CALLOUT_SEED_RELATIVE = "tools/seeds/williams/johnny-mnemonic-1995-callouts.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/johnny-mnemonic-1995.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/johnny-mnemonic-1995.md"
@@ -59,6 +61,7 @@ CALLOUT_SOURCE = "human-review.johnny-mnemonic.drawing-callouts"
 REGISTER_SOURCE = "human-review.johnny-mnemonic.photo-register"
 CAMERA_SOURCE = "human-review.johnny-mnemonic.photo-cameras"
 UNDERSIDE_SOURCE = "human-review.johnny-mnemonic.underside-cameras"
+STABILITY_SOURCE = "human-review.johnny-mnemonic.underside-stability"
 BARE_PHOTO_SOURCE = "photo.pinside.johnny-mnemonic-bare-playfield"
 PROJECT_PHOTO_SOURCE = "photo.pinside.johnny-mnemonic-project"
 HARNESS_PHOTO_SOURCE = "photo.pinside.johnny-mnemonic-playfield-with-harness"
@@ -385,6 +388,9 @@ MESH_DOMES = {
 }
 # Parts whose published place is itself the photographs' measurement; their check only guards the literal above.
 PHOTOGRAPH_PLACED = {"sign right rivet", "spotlight bulb", "clear matrix coil", "flasher 27 bulb"}
+# Solenoids whose place no source holds within the record's limit; the reasons are in ``unsettled_parts``.
+OBSERVED_SOLENOIDS = {5: "clear matrix coil", 27: "flasher 27 bulb"}
+COVERAGE_MISSING = ("spatial_placement",)
 # How far a bumper's centre may lie from the middle of its two switch-spoon holes.
 BUMPER_LIMIT = 0.005
 
@@ -659,6 +665,53 @@ def underside_result(seed: dict[str, Any] | None = None) -> dict[str, Any]:
 			"photos": len(seed["parts"][name]["photos"]), "largest_pixels": round(worst[name], 1),
 		}
 	return result
+
+
+@functools.lru_cache(maxsize=1)
+def underside_stability() -> dict[str, Any]:
+	"""How far the globe of flasher 27 and the Clear Matrix coil move over every lens and both sets of reads.
+
+	The seed's controls cover the whole board and were read against the bare underside, so each
+	photograph ends its own range of lenses.
+	"""
+	seed = load_json(ROOT / STABILITY_SEED_RELATIVE)
+	points = {name: tuple(point) for name, point in seed["frame_points"].items()}
+	return {
+		"limit": seed["limit"], "photographs": photo_cameras.evaluate(seed, points)["photos"],
+		"focal_lengths_in_long_sides": photo_camera_stability.lens_ranges(seed, points),
+		"parts": photo_camera_stability.measure(seed, points, seed["parts"], lens_range="controls"),
+	}
+
+
+def unsettled_parts() -> list[dict[str, Any]]:
+	"""The two placements that stay observed, with what each source gives."""
+	found = underside_stability()
+	bulb, coil, pin = (found["parts"][name] for name in ("flasher 27 bulb", "clear matrix coil", "clear matrix coil pin"))
+	if min(bulb["mixed"], coil["mixed"], pin["worst"]) <= found["limit"]:
+		raise RuntimeError("A part listed as unsettled holds within the limit")
+	return [
+		{
+			"placements": [f"{output_id(SOLENOID_LABELS[27])}.emitter"],
+			"reason": (
+				f"Two photographs of wired undersides show the globe. Over every lens their controls allow and both sets of reads its place moves by up to {bulb['worst']} "
+				f"({bulb['mixed']} with the two readers' own points instead of the worst direction); the limit is {found['limit']}. The bulb hangs in the popper's frame inside a large cutout, so the bare "
+				"playfield has no hole for it, and the location drawing (printed 2-37) ends callout 27 in the popper's linework without drawing the bulb. Resolution path: a photograph of "
+				"the underside from another direction that shows the globe of flasher 27 and holes on all sides of it, or a measurement on a machine."
+			),
+		},
+		{
+			"placements": [f"{output_id(SOLENOID_LABELS[5])}.effect"],
+			"reason": (
+				f"The coil sits in its own rectangular cutout, whose middle on the bare playfield is the recorded place. Three photographs, read once and with four assumed focal lengths, had put its "
+				f"centre within 0.001 of that. One of them is a crop whose lens centre is unknown and is left out now, the controls allow more lenses than those four, and a second reader took another "
+				f"point of the body for its centre, because each photograph shows a different part of it. Together that moves the centre by up to {coil['worst']} ({coil['mixed']} with the "
+				f"readers' own points); the limit is {found['limit']}. The round pin in the coil's end plate is one definite point. It lies at ({pin['x']}, {pin['y']}), but wires hide half of it and three readers differ by up to "
+				f"{pin['read_error_pixels']} pixels, so it moves by up to {pin['worst']} ({pin['mixed']} with the readers' own points). The coil's bracket A-20446 belongs to the Cyber Space Assembly on top of the wood, and "
+				"no underside shows a screw that holds it to the playfield, so the bare board has no holes for it. The location drawing (printed 2-37) draws the cutout, not the coil. Resolution path: a "
+				"photograph of the cutout that shows the whole end plate without wires in front of it, or a measurement on a machine."
+			),
+		},
+	]
 
 
 @functools.lru_cache(maxsize=1)
@@ -1064,6 +1117,11 @@ def source_records() -> list[dict[str, Any]]:
 			"Cameras of four photographs of three wired undersides and one more, each solved from holes of the bare underside at four "
 			"focal lengths, and pixel reads of the globe of flasher 27 and of the Clear Matrix coil.",
 		),
+		_seed_record(
+			STABILITY_SOURCE, STABILITY_SEED_RELATIVE,
+			"Three of those undersides again, with new controls over the whole board and a second set of reads of both parts. They show that neither "
+			"part's place holds within the record's limit.",
+		),
 		_photo(
 			BARE_PHOTO_SOURCE, "johnny-mnemonic-playfield-nice-jm#post-5629562", "2026-12-24T15:02:28Z", "Pinside contributor caylegeorge",
 			"Photographs of a bare playfield offered for sale: the whole upper side and the whole underside without any part, so every hole shows.",
@@ -1439,9 +1497,9 @@ def _solenoid_notes(address: int, printed_type: str) -> str:
 		notes += (
 			" AE-25-1000 coil of the A-20446 coil bracket under the A-20447 Cyber Space Assembly; its plunger and link drive the "
 			"assembly's pivot arm (04-10213) on the Cyber Space base (04-10215), which rides two nylined bearings. The retained script "
-			"models the stroke as kicking every held ball out of the matrix. Placement: the coil's centre, located on photographs of "
-			"three wired undersides from cameras solved on the playfield's holes; it sits in a rectangular cutout behind the matrix's "
-			"right rear corner. Callout 05 of the solenoid/flashlamp location drawing (printed 2-37) ends 0.02 away."
+			"models the stroke as kicking every held ball out of the matrix. Placement: observed only. The coil sits in a rectangular cutout behind "
+			"the matrix's right rear corner, on every photographed underside, and is placed at the cutout's middle; photographs do not hold the coil's own "
+			"centre within the record's limit. Callout 05 of the solenoid/flashlamp location drawing (printed 2-37) ends 0.02 away."
 		)
 	if address == 6:
 		notes += (
@@ -1547,8 +1605,8 @@ def _flasher_notes(address: int, printed_type: str, part: str) -> str:
 		),
 		26: "the circle the location drawing (printed 2-37) draws beside the right loop. The blue dome lies within 0.01 of it on photographs of real machines and in the retained table's mesh.",
 		27: (
-			"the bulb's globe, located on photographs of three wired undersides from cameras solved on the playfield's holes. It hangs in the popper's frame three to four inches below the "
-			"wood, so its place is good to about 0.01. Callout 27 of the location drawing (printed 2-37) ends 0.05 away, in linework that hides its tip."
+			"observed only: the bulb's globe on photographs of wired undersides, from cameras solved on the playfield's holes. It hangs in the popper's frame three to four inches below the "
+			"wood, and over every lens the photographs allow its place moves by more than the record's limit. Callout 27 of the location drawing (printed 2-37) ends 0.05 away, in linework that hides its tip."
 		),
 		28: "the centre of the red dome the retained table models on its back panel. Callout 28 of the location drawing (printed 2-37) ends 0.02 away. Photographs of real machines show the dome at the panel's right end; from the front they put its base about 0.02 from the table's, outside their controls, so they only support it.",
 	}[address]
@@ -1622,12 +1680,15 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 					17: (REGISTER_SOURCE, BARE_PHOTO_SOURCE),
 					18: (CAMERA_SOURCE, SECOND_PROJECT_PHOTO_SOURCE, PROJECT_PHOTO_SOURCE, LOADED_PHOTO_SOURCE, FIFTH_PHOTO_SOURCE),
 					25: (CAMERA_SOURCE, VPX_TABLE_SOURCE, ARCHIVE_TABLE_SOURCE),
-					27: (UNDERSIDE_SOURCE, PROJECT_PHOTO_SOURCE, HARNESS_PHOTO_SOURCE, MIRROR_BLADES_PHOTO_SOURCE),
+					27: (UNDERSIDE_SOURCE, STABILITY_SOURCE, PROJECT_PHOTO_SOURCE, HARNESS_PHOTO_SOURCE, MIRROR_BLADES_PHOTO_SOURCE),
 					28: (VPX_TABLE_SOURCE,),
 				}
-				extra["spatial"] = located(identifier, "emitter", [FLASHER_POSITIONS[address]], MANUAL_SOURCE, CALLOUT_SOURCE, *refs_by_address.get(address, (CAMERA_SOURCE, VPX_TABLE_SOURCE)))
+				extra["spatial"] = located(
+					identifier, "emitter", [FLASHER_POSITIONS[address]], MANUAL_SOURCE, CALLOUT_SOURCE, *refs_by_address.get(address, (CAMERA_SOURCE, VPX_TABLE_SOURCE)),
+					status="observed" if address in OBSERVED_SOLENOIDS else "validated",
+				)
 			elif address == 5:
-				extra["spatial"] = located(identifier, "effect", [CLEAR_MATRIX_POSITION], MANUAL_SOURCE, CALLOUT_SOURCE, UNDERSIDE_SOURCE, PROJECT_PHOTO_SOURCE, HARNESS_PHOTO_SOURCE, RESTORED_PHOTO_SOURCE)
+				extra["spatial"] = located(identifier, "effect", [CLEAR_MATRIX_POSITION], MANUAL_SOURCE, CALLOUT_SOURCE, UNDERSIDE_SOURCE, STABILITY_SOURCE, BARE_PHOTO_SOURCE, PROJECT_PHOTO_SOURCE, HARNESS_PHOTO_SOURCE, RESTORED_PHOTO_SOURCE, status="observed")
 			else:
 				coordinate_refs: tuple[str, ...] = (VPX_TABLE_SOURCE,)
 				if address in SOLENOID_PROJECTIONS or address in {33, 34}:
@@ -1987,8 +2048,8 @@ def build() -> dict[str, Any]:
 			"opdb_id": "GR6W8-Mb55B",
 		},
 		"coverage": {
-			"status": "author_ready",
-			"missing": [],
+			"status": "partial",
+			"missing": list(COVERAGE_MISSING),
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
@@ -1997,7 +2058,7 @@ def build() -> dict[str, Any]:
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "validated",
+				"spatial_placement": "observed",
 			},
 		},
 		"controller": {
@@ -2037,6 +2098,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		placement_count += len(spatial["placements"])
 		located_inputs.append(address)
 	located_outputs: list[dict[str, Any]] = []
+	observed_outputs: list[dict[str, Any]] = []
 	not_applicable_outputs: dict[str, list[dict[str, Any]]] = {}
 	for device in definition["outputs"]:
 		binding = {"group": device["binding"]["group"], "address": int(device["binding"]["device"])}
@@ -2045,14 +2107,14 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			not_applicable_outputs.setdefault(spatial["reason"], []).append(binding)
 			continue
 		placement_count += len(spatial["placements"])
-		located_outputs.append(binding)
+		(located_outputs if spatial["status"] == "validated" else observed_outputs).append(binding)
 	order = lambda item: (item["group"], item["address"])  # noqa: E731
 	return {
-		"format": "pinmame-spatial-audit",
+		"format": "pinmame-spatial-blockers",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
-		"status": "validated",
-		"blockers": [],
+		"status": "partial",
+		"blockers": unsettled_parts(),
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": 964.0, "bottom": 2162.0},
@@ -2078,6 +2140,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"photographs_manifest_sha256": _evidence_manifest(),
 			"table_sha256": TABLE_SHA256,
 			"underside_camera_seed_sha256": _file_sha256(ROOT / UNDERSIDE_SEED_RELATIVE),
+			"underside_stability_seed_sha256": _file_sha256(ROOT / STABILITY_SEED_RELATIVE),
 		},
 		"manual_reconciliation": {
 			"switch_drawing": "The switch-location drawing (printed 2-35) was compared by eye: every placed switch's callout reaches the feature its table object stands on, and the drawing's Cyber Space Assy. inset puts 51/52/53 on the rear row and 71/72/73 at the front, as the script binds the Matrix kickers.",
@@ -2093,11 +2156,13 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		},
 		"photo_cameras": checks["cameras"],
 		"underside_cameras": checks["underside"],
+		"underside_stability": underside_stability(),
 		"second_measurements": {name: offset for name, offset in checks["offsets"].items() if name not in PHOTOGRAPH_PLACED},
 		"placed_by_photographs": sorted(PHOTOGRAPH_PLACED),
 		"placement_count": placement_count,
 		"resolved_input_addresses": sorted(located_inputs),
 		"resolved_output_bindings": sorted(located_outputs, key=order),
+		"observed_output_bindings": sorted(observed_outputs, key=order),
 		"not_applicable_inputs": {reason: sorted(addresses) for reason, addresses in sorted(not_applicable_inputs.items())},
 		"not_applicable_outputs": {reason: sorted(bindings, key=order) for reason, bindings in sorted(not_applicable_outputs.items())},
 		"projections": [
@@ -2114,7 +2179,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"drag_point_means": ["Wall Leftslingshot (switch 25, solenoid 9)", "Wall Rightslingshot (switch 26, solenoid 10)", "Wall sw38", "Wall sw43 (switch 43, solenoids 15/16)", "Wall LeftDiverterOpen (solenoids 33/34)", "Wall RightDiverterOpen (solenoids 35/36)"],
 			"object_centers": "every other table placement uses its retained object's own center",
 			"drawing_measurements": "flashers 17, 19, 20, 25 and 26, the plain circles of the solenoid drawing, and the hand's switches 12, 37 and 74-77, the callout ends of the switch drawing, rounded to three places",
-			"photograph_measurements": "the G.I. sockets on the wood, the spotlight of G.I. string 4, flashers 18 and 27 and the Clear Matrix coil (5), rounded to three places",
+			"photograph_measurements": "the G.I. sockets on the wood, the spotlight of G.I. string 4 and flashers 18 and 27, rounded to three places; the Clear Matrix coil (5) is at the middle of its cutout, which the photographs' reading of the coil also gave",
 			"baked_mesh": "flasher 28, the centre of the dome in Primitive.BM_Parts",
 		},
 		"excluded_object_classes": [
@@ -2134,7 +2199,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"# Johnny Mnemonic (Williams, 1995) spatial review",
 		"",
 		f"Status: {report['status']}. Every switch, coil, magnet and lamp that has a playfield location is placed; the others carry a "
-		"controlled `not_applicable` record. The table's objects place the switches, coils and controlled lamps. The G.I. sockets are "
+		"controlled `not_applicable` record. Two of the places, the Clear Matrix coil and flasher 27, are only observed. The table's objects place the switches, coils and controlled lamps. The G.I. sockets are "
 		"the holes of a bare playfield. The flashers, the Clear Matrix coil and the spotlight of G.I. string 4, which the table models "
 		"nowhere near their place, come from the manual's location drawing, photographs of real machines and the table's baked mesh.",
 		"",
@@ -2165,13 +2230,12 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines += [f"- {name}: {offset}" for name, offset in report["second_measurements"].items()]
 	lines += [
 		"",
-		"The Clear Matrix coil and flashers 18 and 27 are placed by the photographs themselves, and the drawing's callouts are their only second "
-		"measurement. The spotlight's bulb has none: its bolt, read on the same photographs, lies 0.002 from the bolt in the table's mesh.",
+		"Flashers 18 and 27 are placed by the photographs themselves, and so was the Clear Matrix coil; the drawing's callouts are their only second "
+		"measurement, and a callout only tells which part is meant. The spotlight's bulb has none: its bolt, read on the same photographs, lies 0.002 from the bolt in the table's mesh.",
 		"",
 		"## Weaker points",
 		"",
 		"- Flasher 18's bulb is hidden behind its sign, so its place is that of the sign's rivet beside its leads.",
-		"- Flasher 27's bulb hangs three to four inches below the wood; its place is good to about 0.01.",
 		"- Flasher 28 rests on the table's modelled dome and the drawing's callout; photographs from the front put its base about 0.02 away, outside their controls.",
 		"- Reads that disagreed most with the others were left out of the camera seed, which lists them under `omitted_reads`. With them every place moves by at most 0.003.",
 		"- The switch-location drawing prints the callouts of the two hand encoder pairs at each other's drive. They are placed by the Hand Assembly drawing's "
@@ -2186,6 +2250,10 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 	]
 	lines += [f"- {entry['group']} {entry['address']}: {entry['reason']}" for entry in report["projections"]]
+	lines += ["", "## Unsettled places", ""]
+	lines += [f"- {', '.join(blocker['placements'])}: {blocker['reason']}" for blocker in report["blockers"]]
+	stability = report["underside_stability"]
+	lines += ["", photo_camera_stability.describe_ranges(stability["focal_lengths_in_long_sides"])]
 	lines += [
 		"",
 		"## Counts",
@@ -2193,6 +2261,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"- Placements: {report['placement_count']}",
 		f"- Validated input addresses: {len(report['resolved_input_addresses'])}",
 		f"- Validated output bindings: {len(report['resolved_output_bindings'])}",
+		f"- Observed output bindings: {len(report['observed_output_bindings'])}",
 	]
 	lines += [f"- Inputs with a controlled `{reason}` record: {len(addresses)}" for reason, addresses in report["not_applicable_inputs"].items()]
 	lines += [f"- Outputs with a controlled `{reason}` record: {len(bindings)}" for reason, bindings in report["not_applicable_outputs"].items()]
@@ -2200,7 +2269,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Promotion decision",
 		"",
-		"Promoted. Every playfield device has a placement from a measurement or a disclosed projection; the weaker ones are listed above.",
+		"Not promoted. The record stays partial for `spatial_placement` until the two unsettled places above are measured; every other playfield device has a "
+		"placement from a measurement or a disclosed projection.",
 		"",
 		"## Retained evidence",
 		"",
@@ -2220,7 +2290,7 @@ def generate(root: Path = ROOT) -> Path:
 	report = build_spatial_report(definition)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
-	stale = root / PARTIAL_PATH.relative_to(ROOT)
+	stale = root / AUTHOR_READY_PATH.relative_to(ROOT)
 	if stale.exists():
 		stale.unlink()
 	return root / DEFINITION_PATH.relative_to(ROOT)
@@ -2229,8 +2299,8 @@ def generate(root: Path = ROOT) -> Path:
 def check(root: Path = ROOT) -> None:
 	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
 	seed_path = root / SEED_PATH.relative_to(ROOT)
-	if (root / PARTIAL_PATH.relative_to(ROOT)).exists():
-		raise RuntimeError("Stale Johnny Mnemonic partial definition is still present")
+	if (root / AUTHOR_READY_PATH.relative_to(ROOT)).exists():
+		raise RuntimeError("Stale Johnny Mnemonic author-ready definition is still present")
 	for path in (definition_path, seed_path):
 		if not path.is_file():
 			raise RuntimeError(f"Johnny Mnemonic artifact is missing: {path}")

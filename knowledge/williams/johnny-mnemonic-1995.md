@@ -1,11 +1,12 @@
 # Johnny Mnemonic (Williams 1995)
 
-Coverage: **author-ready**. Every address is enumerated and named; construction, polarity, mechanism
-and variant facts are validated from the factory operations manual, its service bulletins, pinned
-PinMAME and the retained known-working table; and no conflict is open. The table models neither the
-flashers nor the Clear Matrix coil nor the string 4 lamp at their places, so those come from the
-manual's location drawing and from photographs of real machines. The spatial report lists the weaker
-placements.
+Coverage: **partial** (`spatial_placement`). Every address is enumerated and named; construction,
+polarity, mechanism and variant facts are validated from the factory operations manual, its service
+bulletins, pinned PinMAME and the retained known-working table; and no conflict is open. The table
+models neither the flashers nor the Clear Matrix coil nor the string 4 lamp at their places, so those
+come from the manual's location drawing and from photographs of real machines. Two of them, the Clear
+Matrix coil and flasher 27, are only observed, because the photographs do not hold them within the
+record's limit. The spatial report says what would settle them and lists the weaker placements.
 
 ## Identity and drivers
 
@@ -172,7 +173,7 @@ sits at the top of the left orbit and its right diverter at the rear, just right
   and 28 a red dome at the right end of the back panel.
 - 18 is hidden behind the upper right corner of the Crazy Bob's sign. The record places it at the rivet
   there.
-- 27 hangs in the popper's frame three to four inches below the wood.
+- 27 hangs in the popper's frame three to four inches below the wood. Its place is observed only.
 - The location drawing prints no callout 25. Its one unlabelled circle stands where photographs show the
   only dome on the left ramp, and the 2020 archive table (Alessio) drives its solenoid-25 glow there.
 
