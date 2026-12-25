@@ -56,9 +56,8 @@ class CompletionScoreTests(unittest.TestCase):
 		self.assertEqual(100, by_id["williams.monster-bash.1998"]["completion_score"])
 		# The Lord of the Rings has one open requirement: the places of its back-panel bulbs and reflectors.
 		self.assertEqual(94, by_id["stern.lord-of-the-rings.2003"]["completion_score"])
-		# Guns N' Roses now resolves thirteen requirements; exact socket placement,
-		# fitted G.I. inventory and the conflicting upper-flipper coil part remain open.
-		self.assertEqual(81, by_id["data-east.guns-n-roses.1994"]["completion_score"])
+		# Guns N' Roses resolves fifteen requirements; its trough switches and a few other places remain open.
+		self.assertEqual(94, by_id["data-east.guns-n-roses.1994"]["completion_score"])
 		# Jurassic Park resolves fifteen requirements; the places of the two switches on its subway remain open.
 		self.assertEqual(94, by_id["data-east.jurassic-park.1993"]["completion_score"])
 		# The Big Buck Hunter Pro curation replaced its generated stub with an honest partial:

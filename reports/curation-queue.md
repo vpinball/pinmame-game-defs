@@ -157,7 +157,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 151 | 1994 | The Addams Family Gold | Bally | author_ready | 100% |
 | 152 | 1994 | The Shadow | Bally | partial | 94% |
 | 153 | 1994 | World Cup Soccer | Bally | author_ready | 100% |
-| 154 | 1994 | Guns N' Roses | Data East | partial | 81% |
+| 154 | 1994 | Guns N' Roses | Data East | partial | 94% |
 | 155 | 1994 | Maverick | Data East | partial | 69% |
 | 156 | 1994 | The Who's Tommy Pinball Wizard | Data East | partial | 75% |
 | 157 | 1994 | WWF Royal Rumble | Data East | partial | 94% |

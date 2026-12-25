@@ -1,8 +1,9 @@
 # Guns N' Roses (Data East, 1994)
 
 This definition describes the production machine and all three pinned 3.00 ROM
-variants. It remains partial for the explicit socket/geometry and upper-coil
-blockers in the spatial report; address enumeration is complete.
+variants. It is partial for one reason: a few places on the playfield are not settled. The
+seven trough switches have none, and those listed at the end are only observed. The I/O contract,
+names, wiring, mechanisms and all other positions are settled.
 
 Six balls circulate and one remains captive. Initialize trough switches 9-14
 active before starting the controller. Switch 15 is a real seventh/right trough
@@ -29,34 +30,38 @@ button copies. Public outputs 45-48 are synthetic controller states. Public 36
 never drives a GnR coil. The upper staged flipper works through de.vbs/core.vbs
 cvpmFlips2 direct callback capture while 23 enables flippers. A recreation must
 provide the third physical flipper and staged host control without inventing
-a CPU coil 36 or ROM switch 88. Upper coil factory chart 25-1100 versus BOM 23-1100
-is recorded honestly.
+a CPU coil 36 or ROM switch 88. Its coil is 23-1100: the labels on two machines agree with the
+assembly's parts list, and the 25-1100 of the coil chart is a misprint.
 
 Output 10 selects the PPB left/right mux: 1-8 are mechanical left loads and 25-32
-are right flasher banks. Output 11 is a physical GI relay, despite PinMAME's
-reversed #44 brightness model. Asserted binary 11 cuts GI; release restores it.
-No separate Data East GI output namespace exists. Each flasher bank has four
-bulbs: 14 playfield, 16 backbox insert and 2 rear playfield back-panel bulbs
-in total. Bank 1R (public 25) has two playfield bulbs and two back-panel bulbs
-at the rear playfield corners. PDF 41 / printed page 37 distinguishes Backpanel
-from Insert; the PDF 40 / printed page 36 Backbox Flash Lamps drawing includes
-only 2R-8R. Their playfield bulbs are placed as candidates where the PDF 40
-leaders end; a leader marks the lamp, not its exact socket centre.
+are right flasher banks. Output 11 is the general-illumination relay on the power supply
+board. All four 6.3 VAC strings pass its closed contacts, so asserting 11 darkens the playfield,
+the backbox and the coin door together; PinMAME models it as a #44 bulb with reversed brightness and
+has no separate illumination output. The yellow string (with the coin door) and the violet string light
+the playfield: twenty-three sockets under the board and at the slingshots, and four spotlights above it.
+Each flasher bank has four bulbs: 14 playfield, 16 backbox insert and 2 rear playfield back-panel bulbs
+in total. Bank 1R (public 25) has two playfield bulbs at the rear corners and two domes on the back panel.
+Bank 2R lights the two clear domes at the right side, 3R two holes at the left side, 4R the window behind
+the bumpers and the skull's window in front of the DUFF targets, 5R and 6R share the windows of
+lamps 34 and 39, 7R has the two white windows under the R ramp and 8R the two yellow ones under the G ramp.
+The PDF 40 / printed page 36 Backbox Flash Lamps drawing includes only 2R-8R.
+
+Public 37-44 are the CPU board's printer port. Its three lowest lines also drive the magnet board, so
+37-39 mirror the magnets 51-53. 40-44 carry only the audit printout, which waits for a printer that PinMAME
+does not model, and stay 0; a coin on every chute and a game start moved none of the eight in any ROM set.
+
 The older Team PP script shares glow objects, reverses output 31
 and has bad l2/l3 timer bindings.
 Those implementation defects stay in notes; they do not change factory wiring.
 
-The exact retained geometry has bounds 1000x1902. Positions use player view,
-x left-to-right and y rear-to-front. Collidable walls use polygon area centroid;
-coil effects project to their actual mechanism. Primitive origins, Flasher sprites,
-lightmaps, blooms and reflections are excluded. The local old tables contain
-three flipper pivots. The upper-left is LeftFlipper1; the older embedded script
-moves it with the lower-left, while VPW supplies staged control. No per-contact
-trough geometry is present. Each sling switch is placed on its sling wall, the
-kicking rubber its two leaf contacts sit behind. The retained visual helpers
-cannot establish fitted GI sockets.
-
-A factory location-drawing callout check validates 101 of the 114 table placements it covers: every callout on PDF 37, 39 and 40 was transcribed independently, each page was fitted against independently read controls (jet-bumper caps and flipper pivots; on PDF 39, whose pivots balloons hide, the two inlane rollover slots stand in for them) and against its other callouts, and a placement validates when its own callout lands within 0.07 normalized under both fits. The rest stay observed, each with a note on its device: coils 14; switches 18, 20, 21, 22, 23, 28, 29, 33, 36, 52, 58, 60. Most of those are balloons drawn on the part without a leader, which do not locate it that closely; the drawing transposes the 28/29 sling callouts.
+Positions use the player's view, x left to right and y rear to front. Flat parts were measured on
+photographs of bare boards and wired undersides, raised lamps and ramp switches on photographs of assembled machines.
+The Laser Kick's coil stands above the board in a recess below the left outlane. Six lamps on brackets, 9 and 36
+on the apron, 35, 40, 54 and the second bulb of 55 over the ramps, have no window in the board; neither have 62 and the
+first bulb of 55 at the shooter lanes. The brackets are thin: on one machine lamp 54 is bent 0.03 away.
+The retained table draws the four ramp switches, the top switch of the left orbit and the two outer magnets 0.03 to 0.05
+from the real parts, and its flipper objects include the upper-left pivot LeftFlipper1, which the older embedded
+script moves with the lower-left flipper, while VPW supplies staged control.
 
 ROM evidence uses the verified pinned DLL and US 3.00 in new empty state.
 The bounded DMD adapter matches exact header pixels and waits for game-on 23
@@ -135,7 +140,7 @@ Same SSFB timed power/hold topology with a right cabinet button. Host 82 copies 
 
 ## Staged upper-left flipper
 
-Third physical flipper, driven directly by a staged cabinet contact through SSFB channel C. No upper EOS in the factory flipper chart. VPW cvpmFlips2 captures the callback keyed by 36 and invokes it from the host staged input; core cannot publish 36. Factory chart 25-1100 conflicts with assembly 23-1100; retain that unresolved part difference and do not invent an active ROM coil.
+Third physical flipper, driven directly by a staged cabinet contact through SSFB channel C. No upper EOS in the factory flipper chart. VPW cvpmFlips2 captures the callback keyed by 36 and invokes it from the host staged input; core cannot publish 36; do not invent an active ROM coil. The coil is 23-1100, 090-5030-00, as the assembly's parts list says and as the label on the coils of two machines confirms; the 25-1100 of the coil chart is a misprint.
 
 ## Left turbo bumper
 
@@ -167,4 +172,13 @@ Two leaf contacts detect rubber deflection through one matrix circuit. The ROM d
 
 ## Evidence and remaining work
 
-Factory transcriptions: evidence/excerpts/data-east/guns-n-roses-1994/. Exact object locators/hashes: tools/guns_n_roses_geometry.json. Runtime hashes and expected transitions: tools/guns_n_roses_runtime.json and reusable tools/harness-scenarios/gnr-300-magnet-laser.json. Complete originals, extraction manifests, ROM inventory, fresh-state traces and native renders remain under the external working root.
+Factory transcriptions: evidence/excerpts/data-east/guns-n-roses-1994/. Positions: reports/spatial/data-east/guns-n-roses-1994.md, with the photo register and cameras in tools/seeds/data-east/guns-n-roses-1994-photo-register.json and guns-n-roses-1994-photo-cameras.json beside it. Runtime hashes and expected transitions: tools/guns_n_roses_runtime.json, tools/guns_n_roses_printer.json and reusable tools/harness-scenarios/gnr-300-magnet-laser.json. Complete originals, extraction manifests, ROM inventory, fresh-state traces and native renders remain under the external working root.
+
+Remaining, with the way to settle each:
+
+- The trough switches 9 to 15 have no place, and coil 1, the trough's lockout, only the end of a drawing's arrow. A photograph of the trough with the apron off would settle all eight.
+- The switch at the G ramp's exit (52) was measured on photographs, but beyond the parts of the board that they were checked on. Photographs with a flat part to its left in view would settle it.
+- The two domes of bank 1R on the back panel need a straight view of the panel on two machines.
+- One of the two holes of bank 3R needs a picture of the wires at its socket.
+- The four spotlights can be turned and stand elsewhere on another machine; they are placed as one machine has them.
+- Ten further holes may hold illumination bulbs. A lit photograph without ramps would show them.

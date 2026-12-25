@@ -32,7 +32,9 @@ It shows two 55 bulbs (left-shooter and left-ramp) and cabinet 63/64.
 PDF 37 / printed page 33 draws 28/29 on opposite slings from its own table; the
 matrix, parts rows and exact scripts establish 28 right and 29 left.
 Upper flipper PDF 41 / printed page 37 says 25-1100; PDF 57 / printed page 53
-assembly 500-5694-02 says 23-1100, 090-5030-00. This part conflict remains open.
+assembly 500-5694-02 says 23-1100, 090-5030-00. The labels on the upper flipper coils of two
+machines (listing 175723, picture 21, and listing 178703, picture 13) read 090-5030-00, so the
+assembly page is right and the chart is misprinted.
 Gun 62 parts row says 180-5093-00; gun assembly PDF 70 lists 180-5143-00.
 PDF 58 gives two 180-5054-00 leaf switches per lower or upper slingshot;
 one matrix number represents the assembly, not one fitted physical contact.

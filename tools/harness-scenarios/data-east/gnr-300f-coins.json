@@ -1,0 +1,104 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "gnr_300f",
+  "notes": "Fresh empty CMOS, six balls in the trough. A coin on every chute, then a game start, with the printer port at public 37-44 watched.",
+  "watch_switches": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball on 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball on 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball on 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball on 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball on 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball on 14"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 100,
+      "settle_s": 4,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 100,
+      "settle_s": 4,
+      "label": "center coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 4,
+      "label": "right coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 100,
+      "settle_s": 4,
+      "label": "fourth coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 100,
+      "settle_s": 4,
+      "label": "left coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 10,
+      "label": "credit button"
+    }
+  ]
+}

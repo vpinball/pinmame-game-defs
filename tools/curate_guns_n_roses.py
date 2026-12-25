@@ -1,8 +1,8 @@
 """Deterministic, game-scoped curation of Data East Guns N' Roses (1994).
 
 Factory tables are literal checked transcriptions in guns_n_roses_data.py.
-Geometry is pinned to one retained complete extraction, never a different
-script's object names. --check regenerates in memory and refuses all drift.
+Positions come from guns_n_roses_spatial.py: a photo register, cameras and the
+manual's drawings over one retained table. --check regenerates in memory and refuses all drift.
 External verification is separate and explicit; bare CI needs no private files.
 """
 from __future__ import annotations
@@ -16,6 +16,8 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_bytes
 from pinmame_game_defs.workspace import pinmame_source_at
 from pinmame_flipper_column import flipper_column_inputs, flipper_column_relationships
 import drawing_callouts
+import guns_n_roses_printer
+import guns_n_roses_spatial as placed
 from guns_n_roses_data import (
     ASSEMBLY_TABLES, COIL_CHART, FLIPPER_CHART, LAMP_COLUMNS, LAMP_NAMES,
     LAMP_ROWS, SWITCH_COLUMNS, SWITCH_NAMES, SWITCH_PARTS, SWITCH_ROWS,
@@ -35,6 +37,8 @@ SCRIPT = "vpx-script.guns-n-roses.team-pp"
 VPW = "vpx-script.guns-n-roses.vpw-1-2-1"
 RUNTIME = "runtime.guns-n-roses.us-3-00"
 ACTIVE_RUNTIME = "runtime.guns-n-roses.active-switches"
+COIN_RUNTIME = "runtime.guns-n-roses.coins"
+TOPIC, MARKET, SCAN = placed.TOPIC, placed.MARKET, placed.SCAN
 VBS = "vpm-library.guns-n-roses"
 CORE_VBS = "vpm-core-library.guns-n-roses"
 SB63 = "service-sb63.guns-n-roses.1994"
@@ -57,6 +61,119 @@ CALLOUT_DATA = load_json(CALLOUT_SEED)
 MANUAL_ACQUISITIONS = load_json(ROOT / "tools/guns_n_roses_manual_provenance.json")["records"]
 
 
+PRINTER = load_json(ROOT / "tools/guns_n_roses_printer.json")
+# Latest acquisition time among the pictures of each folder.
+TOPIC_ACQUIRED, MARKET_ACQUIRED = "2026-12-25T05:18:28Z", "2026-12-25T05:17:56Z"
+
+SPATIAL_METHOD = """# Guns N' Roses: spatial method and retained table
+
+## Frame
+
+The frame is the Team PP table (SHA-256 `4e54ffbde40cc949256252244745c92e75ef00c6a498150b3d4eecb4fb52d71b`; vpxtool git:v0.33.3 extraction, 1204 files, 117209740 bytes, manifest `3de342d5609b109f1762002e83819540a88e3e9c71c80298e4f766e5ad1e8d66`). Its bounds are 0, 0 to 1000, 1902, and its picture `images/playfield guns Neo.png` (2000x3804) covers them edge to edge. The picture is a photograph of a bare board. Its wear and marks differ from those of the retained scan, so the two show two boards.
+
+## Method
+
+`tools/seeds/data-east/guns-n-roses-1994-photo-register.json` holds every read, control and check of the flat parts, `-photo-cameras.json` those of the raised ones, `-callouts.json` the callouts of the manual's drawings, and `-geometry.json` the table objects used, with their file hashes. Flat parts are measured on the playfield picture or another bare board and checked on the scan, on two boards from a forum post, on three wired undersides and on the manual's coil drawing. Raised parts are located by fitted cameras. `reports/spatial/data-east/guns-n-roses-1994.md` gives the results.
+
+## What marks each device
+
+| Public address | Part measured |
+| --- | --- |
+| lamps in the board, flash banks 26-32 | the window or hole; the bulb stands in a socket below it, or under a dome above it |
+| lamps 9, 36, 62 and the first bulb of 55; switch 40; solenoid 2 | the table's object, confirmed by the callout check of the manual's drawings |
+| lamps 35, 40 and the second bulb of 55; switches 49-51 | raised, by cameras |
+| lamp 54 | the table's light, confirmed by cameras on two machines |
+| rollover switches 16, 21-24, 48, 53-56, 58, 60 | the slot of the switch's wire |
+| switches 17-20 | the slot of the standup target |
+| switches 33-36, 57, 59; solenoids 9, 12 | the drop target in the bank's opening; the middle of the opening |
+| switches 28-30; solenoids 20-22 | the two openings behind the slingshot's rubber; the slot of the kicker arm |
+| switches 25-27; solenoids 17-19 | the jet bumper's centre |
+| switches 37-39; solenoids 4-6 | the ball's hole |
+| solenoid 7 | the hole below the G ramp's trap door |
+| solenoid 14 | the coil's body, on a photograph of a stripped board that still carries it and on the coil drawing |
+| solenoids 51-53 | the window above the magnet's core |
+| solenoid 11 | the illumination bulbs on the playfield |
+| switch 52, solenoid 1, back-panel domes of 25, second hole of 27, spotlights of 11 | observed only |
+| switches 9-15 | no place |
+"""
+
+PHOTOGRAPHS = """# What the photographs of Guns N' Roses machines show
+
+The pictures lie under `external:pinmame-manuals/by-machine/data-east.guns-n-roses.1994/photos/`: `pinside-topic` (a forum post), `pinside-market` (machines offered for sale) and `playfield-scan`. `sources.json` in each folder gives every picture's origin and digest. Pictures of one listing show one machine.
+
+| Machine | Pictures | What they show |
+| --- | --- | --- |
+| post 9176764 | two | a bare replacement board; beside it the old, stripped board, which still carries the coil of the Laser Kick |
+| listing 175723 | eight | the assembled playfield from several sides; a wired underside |
+| listing 178703 | two | the assembled playfield; a whole wired underside |
+| listing 192853 | seven | the assembled playfield from several sides |
+| listing 211913 | two | the assembled playfield |
+| listing 194506 | three | the assembled playfield; a wired underside |
+| listing 178290 | two | the assembled playfield; a whole wired underside |
+| listing 179066 | one | the assembled playfield |
+
+## Coils
+
+- The coil of the upper flipper carries the label 090-5030-00 SOLID STATE on listing 175723 (picture 21) and on listing 178703 (picture 13). The lower ones carry 090-5032-00.
+- The coil of the Laser Kick on the old board of post 9176764 carries the label 090-5001-00, 23-800. It stands on a bracket in a routed recess below the left outlane, above the board.
+
+## Lamps
+
+- Two lamps under coloured caps stand side by side over the G ramp, one over the entrance of the R ramp, one in front of the snake's mouth, and two on the apron.
+- Two clear domes stand over the two holes at the right edge, bank 2R. Two more domes sit on the back panel, left and right, bank 1R.
+- Four spotlights stand on posts at the rear. They do not stand in the same place on listings 192853 and 175723.
+
+## Illumination
+
+The three wired undersides show sockets in twenty-three holes and clips that belong to neither a lamp of the matrix nor a flash bank. In ten further holes wires or parts are in the way.
+
+## Trough
+
+The seven switches sit on the ball trough, which hangs far below the board behind a steel strap. Only parts of the row are visible.
+"""
+
+ILLUMINATION = """# General illumination and flash-lamp wiring
+
+From the retained schematics `Data_East_1994_Guns_N_Roses_Schematics_paginated.pdf`: PDF 26 and 27 (printed 79) Power Supply Board 520-5047-02, PDF 7 (printed 69) and 15 (printed 73) wiring, PDF 9 (printed 70) flash lamps; and from the main manual, PDF 8, the fuse list.
+
+## Strings
+
+All four strings carry 6.3 VAC. Pins 1 and 3 of CN9 pass the two normally closed contacts of relay RY1 to CN8 pins 1-4; pins 2 and 4 of CN9 go straight to CN8 pins 6-9. Relay coil: CN7-1, BRN/ORG, output 11; CN7-3, +34 V. When output 11 pulls the relay in, all four strings go dark.
+
+| CN8 pin | Wire | Other side | Wire | String | Fuse, 5 A S.B. |
+| ---: | --- | ---: | --- | --- | --- |
+| 1 | BRN | 6 | WHT/BRN | backbox door | F4 |
+| 2 | YEL | 7 | WHT/YEL | playfield and coin door | F3 |
+| 3 | GRN | 8 | WHT/GRN | backbox door and speaker panel | F2 |
+| 4 | VIO | 9 | WHT/VIO | playfield | F1 |
+
+Pin 5 is the key. The playfield connector carries 1 YEL, 2 WHT-YEL, 3 VIO, 4 WHT-VIO.
+
+## Flash-lamp drives
+
+| Bank | Output | Wire | Bulbs outside the backbox insert |
+| --- | ---: | --- | --- |
+| 1R | 25 | BLK/BRN | (2) back panel, and two at the rear corners |
+| 2R | 26 | BLK/RED | (2) right playfield |
+| 3R | 27 | BLK/ORG | (2) left playfield |
+| 4R | 28 | BLK/YEL | (2) at the bumpers |
+| 5R | 29 | BLK/GRN | (1) in front of the R ramp |
+| 6R | 30 | BLK/BLU | (1) in front of the G ramp |
+| 7R | 31 | BLK/VIO | (2) under the R ramp |
+| 8R | 32 | BLK/GRY | (2) under the G ramp |
+
+The common feed is ORG.
+"""
+
+PRINTER_PORT = """# The printer port behind public 37-44
+
+PinMAME publishes port B of PIA 2 at 37-44 because the driver sets S11_PRINTERLINE. The CPU sheet of the schematics (PDF 6) calls CN3 pins 7-9 data lines to printer and magnet, and pins 1-5 data lines to the printer. Jumper W7, printed J8 on the board, is the country jumper read on port A.
+
+The record below joins four fresh-state runs with the places in the CPU ROMs of all three drivers that touch the port. The ROM places are addresses only. Two byte patterns look like an index load near the port and are none: the one at 55DD lies inside the instruction at 55DB, and the one at B469 loads a two-byte value that the ROM stores at 114E. A control run without coins shows that the game starts only with counted coins.
+
+"""
+
+
 def prov(*refs: str, status: str = "validated") -> dict:
     # PIN names the controller contract; retain every exact file in its chain.
     expanded = [item for ref in refs for item in
@@ -66,19 +183,6 @@ def prov(*refs: str, status: str = "validated") -> dict:
 
 def na(reason: str, *refs: str) -> dict:
     return {"status": "not_applicable", "reason": reason, "provenance": prov(*refs)}
-
-
-def spatial(identifier: str, role: str, *objects: str) -> dict:
-    return {
-        "status": "observed",
-        "placements": [
-            {"id": f"{identifier}.{role}-{i}", "role": role, "space": "playfield",
-             "x": GEOMETRY["objects"][obj]["xy"][0],
-             "y": GEOMETRY["objects"][obj]["xy"][1],
-             "provenance": prov(TABLE, SCRIPT, MANUAL, status="observed")}
-            for i, obj in enumerate(objects, 1)
-        ],
-    }
 
 
 def legacy(group: str, address: int, fallback: str) -> tuple[str, list]:
@@ -99,15 +203,6 @@ def device(group: str, address: int, label: str, kind: str,
     return {"id": identifier, "label": label, "kind": kind,
             "binding": {"group": group, "device": address}, "aliases": aliases,
             "availability": availability, "provenance": prov(*refs)}
-
-
-SWITCH_OBJECTS = {
-    **{n: f"sw{n}" for n in [16, 21, 22, 23, 24, 37, 38, 39, 40, 48, 49, 50, 51, 52,
-                              53, 54, 55, 56, 58, 60]},
-    **{n: f"SW{n}" for n in [17, 18, 19, 20, 33, 34, 35, 59]},
-    36: "sw36", 57: "sw57", 25: "Bumper1", 26: "Bumper2", 27: "Bumper3",
-    28: "RightSlingShot", 29: "LeftSlingShot", 30: "LeftSlingShotH",
-}
 
 
 def inputs() -> list:
@@ -137,13 +232,8 @@ def inputs() -> list:
                 " Public 1 is the active closure: GnR invSw is zero and Data East pia4a_r "
                 "returns core_getSwCol without complementing. The exact scripts set 1 on "
                 "Hit and 0 on UnHit (or hold drop state until reset). Do not reinvert.")
-            if address in SWITCH_OBJECTS:
-                d["spatial"] = spatial(d["id"], "sensor", SWITCH_OBJECTS[address])
-                obj = SWITCH_OBJECTS[address]
-                d["physical"]["notes"] += f" Geometry anchor: {obj}; sensor location on the named mechanism, not the coil winding."
-            elif address <= 8 or address >= 62:
+            if address <= 8 or address >= 62:
                 d["spatial"] = na("cabinet_or_service", MANUAL, PIN)
-            # Seven under-apron trough contacts have no separate local geometry.
         if address in {63, 64}:
             d["physical"]["notes"] += (
                 f" ROM-readable copy only; direct writes are overwritten by core_updateSw. "
@@ -166,10 +256,7 @@ def inputs() -> list:
             d["physical"].update(quantity=2, switch_type="leaf")
             d["physical"]["notes"] += (
                 " Factory PDF 58 lists two 180-5054-00 leaf contacts and two diodes per "
-                "slingshot assembly, represented by this one matrix circuit. The placement "
-                "is the sling's collision wall, whose Slingshot event the script reports on "
-                "this address: the kicking rubber the two contacts sit behind, as on every "
-                "other curated machine, not either contact's own centre.")
+                "slingshot assembly, represented by this one matrix circuit.")
         if address == 62:
             d["physical"]["switch_type"] = "microswitch"
             d["physical"]["notes"] += (
@@ -215,10 +302,6 @@ def coil_wiring(row: tuple) -> dict:
 def outputs() -> list:
     records = []
     chart = {row[0]: row for row in COIL_CHART}
-    anchors = {2: "BallRelease", 3: "sw16", 4: "sw37", 5: "sw39", 6: "sw38",
-               7: "TrapDoor", 9: "SW35", 12: "SW34", 14: "sw24",
-               17: "Bumper1", 18: "Bumper2", 19: "Bumper3",
-               20: "LeftSlingShot", 21: "RightSlingShot", 22: "LeftSlingShotH"}
     for address in range(1, 65):
         row = chart.get(f"{address}L" if address <= 8 else f"{address:02d}")
         if row and row[1] != "Not Used":
@@ -237,17 +320,20 @@ def outputs() -> list:
                 d["physical"]["part_number"] = "25-1240"
                 d["physical"]["assembly_part_number"] = "500-5839-00"
                 d["physical"]["notes"] += " Printed page 37 says 23-800; wiring diagram and VUK BOM item 7 both specify 25-1240."
-            if address in anchors:
-                d["spatial"] = spatial(d["id"], "effect", anchors[address])
-                d["physical"]["notes"] += " Placement projects the coil's effect onto its mechanism, not a winding-center measurement."
-            elif address in {8, 10, 11}:
+            if address in {8, 10}:
                 d["spatial"] = na("cabinet_or_service", MANUAL)
+            if address == 14:
+                d["physical"]["notes"] += (
+                    " The coil still fitted to a stripped board carries the label 090-5001-00, 23-800.")
             if address == 11:
                 d["physical"]["notes"] += (
-                    " Physical relay on power supply; public state is modeled as reversed #44 "
-                    "6.3VAC brightness by PinMAME. No separate GI channel. Asserted binary "
-                    "11 switches GI off in the scripts; deasserted restores it. Actual PF "
-                    "GI sockets must be mapped separately from this internal relay.")
+                    " Relay RY1 on Power Supply Board 520-5047-02. All four 6.3 VAC general-illumination "
+                    "strings run through its closed contacts, so the asserted output 11 cuts the whole "
+                    "illumination and releasing it restores it; both scripts do the same. PinMAME models the "
+                    "output as a #44 bulb at 6.3 VAC with reversed brightness and has no separate illumination "
+                    "channel. The quantity 1 counts the relay. Two strings serve the playfield: yellow (shared with the coin door) and violet. "
+                    "The other two, brown and green, light the backbox. illumination.md has the wiring.")
+                d["provenance"] = prov(MANUAL, SCHEMATICS, PIN, VPW)
         elif 25 <= address <= 32:
             row = chart[f"{address-24}R"]
             d = device("pinmame.output.solenoid", address, row[1], "flasher", "used", MANUAL, PIN, VPW)
@@ -264,29 +350,16 @@ def outputs() -> list:
                 d["physical"]["notes"] += (
                     " PDF 41 / printed page 37 distinguishes Backpanel from Insert. "
                     "PDF 40 / printed page 36 places the two back-panel bulbs at the "
-                    "rear playfield corners and lists only 2R-8R in the Backbox Flash Lamps drawing.")
-            measured = sorted(pid for pid, item in CALLOUT_DATA["measurements"].items() if item["device"] == d["id"])
-            if measured:
-                d["spatial"] = {"status": "candidate", "placements": [
-                    {"id": pid, "role": "emitter", "space": "playfield",
-                     "x": drawing_callouts.measured(CALLOUT_DATA, pid)[0], "y": drawing_callouts.measured(CALLOUT_DATA, pid)[1],
-                     "provenance": prov(MANUAL, CALLOUTS, status="candidate")} for pid in measured]}
+                    "rear playfield corners, where photographs show their domes on the panel, and lists only 2R-8R in the Backbox Flash Lamps drawing.")
+            if address == 27:
                 d["physical"]["notes"] += (
-                    f" Spatial: {len(measured)} playfield bulb position{'s' if len(measured) > 1 else ''} measured where the "
-                    f"PDF 40 (printed 36) {address-24}R leader{'s end' if len(measured) > 1 else ' ends'}, through that page's "
-                    "jet-bumper and flipper-pivot fit (tools/seeds/data-east/guns-n-roses-1994-callouts.json). The leader marks the "
-                    "flash lamp, not its socket centre, so each placement is a candidate good to about 0.03 normalized. "
-                    + CALLOUT_DATA["measurements"][measured[0]]["note"])
-            elif address == 27:
-                d["physical"]["notes"] += (
-                    " Spatial: the PDF 40 (printed 36) 3R balloon's two tails merge into the left lane "
-                    "guides on this scan and cannot be followed to their arrowheads, so its playfield "
-                    "bulbs stay unplaced.")
+                    " The balloon 3R of the PDF 40 drawing has two short arrows. The lower one ends in the hole on "
+                    "the left side near the lane guides; the upper one merges with the rails beside another hole.")
             if address == 28:
                 d["physical"]["notes"] += (
-                    " Table calls this captive-ball flash; location drawing labels 4R Turbo "
-                    "Bumpers X2. Preserve both names: an illuminated target is not necessarily "
-                    "the bulb location. The diagram establishes bumper-area placement.")
+                    " Table calls this captive-ball flash; the location drawing labels 4R Turbo "
+                    "Bumpers X2. Its arrows end at the window behind the bumpers and at the skull's "
+                    "window in front of the captive ball's DUFF targets, so both names are right.")
         else:
             meaningful = address in {23, 37, 38, 39, 45, 46, 47, 48}
             names = {
@@ -301,7 +374,7 @@ def outputs() -> list:
             }
             label = names.get(address, f"Unused output {address}")
             if 40 <= address <= 44:
-                label = f"Unconnected printer bit {address-37}"
+                label = f"Printer data bit {address-37}"
             d = device("pinmame.output.solenoid", address, label, "virtual",
                        "used" if meaningful else "unused", PIN)
             d["spatial"] = na("virtual", PIN)
@@ -312,11 +385,19 @@ def outputs() -> list:
                 "Factory chart explicitly leaves 13,15,16 unfitted.")}
             if 40 <= address <= 44:
                 d["physical"]["notes"] = (
-                    f"Raw printer-line transport bit {address-37}; the magnet board has "
-                    "only three output transistors. Addendum schematic grounds unused "
-                    "latch inputs 4-8. This enumerated unused physical channel is not "
-                    "a fourth magnet or a fitted coil; byte readback remains a transport detail.")
-                d["provenance"] = prov(PIN, ADDENDUM)
+                    f"Bit {address-37} of the CPU board's printer port, PIA 2 port B, which PinMAME publishes at 37-44 because the "
+                    "driver sets S11_PRINTERLINE. The schematics call this line a data line to the printer only; the magnet board takes "
+                    "bits 0-2 and grounds its unused latch inputs. The ROM's magnet routine writes nothing above bit 2. Only the audit "
+                    "printout writes all eight bits, and it waits before each character for the printer's ready signal on CA2, which "
+                    "PinMAME never gives, so the line stays 0. In runs of all three ROM sets, with a coin on every chute and a game "
+                    "started, none of 37-44 moved.")
+                d["provenance"] = prov(PIN, SCHEMATICS, ADDENDUM, COIN_RUNTIME)
+            if address in {37, 38, 39}:
+                d["physical"]["notes"] = (
+                    f"Bit {address-37} of the CPU board's printer port, PIA 2 port B. The schematics call this line a data line to printer "
+                    f"and magnet: the ROM's magnet routine drives it, and PinMAME publishes the same state at {address+14}, the magnet itself. "
+                    "It is an alias, not another coil. The ROM's audit printout writes the port too, but only after a printer's ready signal.")
+                d["provenance"] = prov(PIN, SCHEMATICS, ADDENDUM, RUNTIME, COIN_RUNTIME)
             if 45 <= address <= 48:
                 d["physical"]["notes"] = (
                     "core_updateSw fabricates button-derived lower-flipper states when 23 "
@@ -337,14 +418,14 @@ def outputs() -> list:
                     "here in a fresh run. This unused compatibility alias is separate "
                     "from the physical rose plunger.")
             if address in {51, 52, 53}:
-                side, obj, physical_number, out_pin, data_pin, wire = {
-                    51: ("Left", "leftMagnet", 2, 4, 6, "BLU-GRY"),
-                    52: ("Center", "CenterMagnet", 1, 3, 7, "BLU-VIO"),
-                    53: ("Right", "RightMagnet", 3, 7, 8, "BLU-WHT"),
+                side, physical_number, out_pin, data_pin, wire = {
+                    51: ("Left", 2, 4, 6, "BLU-GRY"),
+                    52: ("Center", 1, 3, 7, "BLU-VIO"),
+                    53: ("Right", 3, 7, 8, "BLU-WHT"),
                 }[address]
+                del d["spatial"]
                 d["kind"] = "magnet"; d["label"] = f"{side} playfield magnet"; d["availability"] = "used"
                 d["provenance"] = prov(PIN, ADDENDUM, MANUAL, VPW, SCRIPT, RUNTIME)
-                d["spatial"] = spatial(d["id"], "effect", obj)
                 d["wiring"] = {
                     "board": "Magnet Board 520-5068-00", "control_wire": wire,
                     "control_connection": f"J2-{out_pin}",
@@ -369,25 +450,23 @@ def outputs() -> list:
         d["physical"] = {"quantity": 2 if address == 55 else 1,
                          "notes": "Full factory matrix and bulb-location drawing determine name and fitment."}
         if address < 63:
-            d["spatial"] = spatial(d["id"], "emitter", f"l{address}",
-                                   *(["l55a"] if address == 55 else []))
-            d["physical"]["notes"] += (
-                " Named Light center is cross-checked against the factory insert/socket "
-                "symbol. An insert overlay is not counted as an extra bulb.")
+            if address in placed.RAISED_LAMPS:
+                d["physical"]["notes"] += " The lamp stands above the board."
             if address in {2, 3}:
                 d["physical"]["notes"] += (
-                    " This older table incorrectly gives l2/l3 TimerInterval=18; their "
+                    " The older retained table incorrectly gives l2/l3 TimerInterval=18; their "
                     "ROCK insert positions are established by the factory drawing. "
                     "That local runtime bug does not redefine factory lamp 2 or 3.")
             if address == 39:
                 d["physical"]["notes"] += (
-                    " This older table leaves l39 (TimerInterval 39) out of its AllLamps "
+                    " The older retained table leaves l39 (TimerInterval 39) out of its AllLamps "
                     "collection, so vpmMapLights never drives it; it instead lights the "
                     "co-located JackpotAm light from SolCallback(30) SolFlash30. The insert "
-                    "position is established by the factory drawing (PDF 39) and the l39 "
-                    "object centre; that local runtime bug does not redefine factory lamp 39.")
+                    "position is established by the board and the factory drawing (PDF 39); that local runtime bug does not redefine factory lamp 39.")
             if address == 55:
-                d["physical"]["notes"] += " Factory shows two 55 locations (left shooter and left ramp); retained l55/l55a are distinct bulbs."
+                d["physical"]["notes"] += (
+                    " The lamp drawing shows two bulbs of 55: one at the left shooter lane, one over the G ramp, the left of the "
+                    "two capped lamps there. The right one is lamp 40.")
         else:
             d["spatial"] = na("cabinet_or_service", MANUAL)
         records.append(d)
@@ -477,8 +556,9 @@ def mechanisms(ins: list, outs: list) -> list:
          "Third physical flipper, driven directly by a staged cabinet contact through "
          "SSFB channel C. No upper EOS in the factory flipper chart. VPW cvpmFlips2 "
          "captures the callback keyed by 36 and invokes it from the host staged input; "
-         "core cannot publish 36. Factory chart 25-1100 conflicts with assembly 23-1100; "
-         "retain that unresolved part difference and do not invent an active ROM coil."),
+         "core cannot publish 36; do not invent an active ROM coil. The coil is 23-1100, "
+         "090-5030-00, as the assembly's parts list says and as the label on the coils of two "
+         "machines confirms; the 25-1100 of the coil chart is a misprint."),
     ]
     result = []
     for key, label, kind, actuators, sensors, assembly, behavior in rows:
@@ -604,7 +684,9 @@ It shows two 55 bulbs (left-shooter and left-ramp) and cabinet 63/64.
 PDF 37 / printed page 33 draws 28/29 on opposite slings from its own table; the
 matrix, parts rows and exact scripts establish 28 right and 29 left.
 Upper flipper PDF 41 / printed page 37 says 25-1100; PDF 57 / printed page 53
-assembly 500-5694-02 says 23-1100, 090-5030-00. This part conflict remains open.
+assembly 500-5694-02 says 23-1100, 090-5030-00. The labels on the upper flipper coils of two
+machines (listing 175723, picture 21, and listing 178703, picture 13) read 090-5030-00, so the
+assembly page is right and the chart is misprinted.
 Gun 62 parts row says 180-5093-00; gun assembly PDF 70 lists 180-5143-00.
 PDF 58 gives two 180-5054-00 leaf switches per lower or upper slingshot;
 one matrix number represents the assembly, not one fitted physical contact.
@@ -718,25 +800,10 @@ Complete raw run, snapshots, ROM archive hashes, DLL identity and manifest
 remain external. Compact checked observations are in runtime-summary.md.
 Host switch readback alone is not evidence of ROM behavior.
 """
-    result["geometry.md"] = (
-        "# Exact retained geometry\n\nSelected Team PP original sha256 "
-        "4e54ffbde40cc949256252244745c92e75ef00c6a498150b3d4eecb4fb52d71b. "
-        "Full vpxtool git:v0.33.3 extraction: 1204 files, 117209740 bytes. "
-        "Canonical manifest: 57014dfc9904bf08aa9e9e33a9e4bffd6b2d38983efe302519f753bb24e22eaa. "
-        "Manifest algorithm: every relative POSIX path sorted, byte size and full-file "
-        "SHA256; UTF8 compact JSON array sorted keys, no final newline.\n\n"
-        "Bounds left 0, top 0, right 1000, bottom 1902. "
-        "x=raw_x/1000; y=raw_y/1902; six-decimal rounding. Wall contact regions use "
-        "signed shoelace area centroid, not the enclosing decoration. Exact "
-        "JSON paths, item ordinals, raw coordinates, methods and hashes are in "
-        "tools/guns_n_roses_geometry.json. No primitive or Flasher sprite is eligible.\n\n"
-        "Manual control points: bumper 25 left/Bumper1, 26 bottom/Bumper2, 27 right/Bumper3; "
-        "lamps 57/58/59 over JAM, central GUNS/ROSES insert rings, 55 left shooter and "
-        "55 upper ramp; switches 37/39 left/right rear cups. Manual callout leaders "
-        "are identity cross-checks, not pixel socket measurements. Three Flipper "
-        "objects exist; LeftFlipper1 (120.20107, 797.88635) is the upper-left pivot. "
-        "The older script ties it to the lower-left; VPW supplies staged semantics. "
-        "Four unique local candidates are retained; selected manifest remains exact.\n")
+    result["spatial-method.md"] = SPATIAL_METHOD
+    result["photographs.md"] = PHOTOGRAPHS
+    result["illumination.md"] = ILLUMINATION
+    result["printer-port.md"] = PRINTER_PORT + "```json\n" + canonical_bytes(PRINTER).decode() + "```\n"
     result["transport-and-runtime.md"] += "\nExact pinned transport files (full-file SHA256):\n\n"
     for name, digest, locator in PIN_FILES:
         result["transport-and-runtime.md"] += f"- src/wpc/{name}: `{digest}`; lines {locator}.\n"
@@ -751,11 +818,14 @@ Host switch readback alone is not evidence of ROM behavior.
     return result
 
 
+NEW_TEXTS = {"spatial-method.md", "photographs.md", "illumination.md", "printer-port.md"}
+
+
 def excerpt(name: str, locator: str, text: str) -> dict:
     return {"id": "excerpt.guns-n-roses."+name.removesuffix(".md"), "locator": locator,
             "path": f"{EXCERPTS}/{name}", "sha256": hashlib.sha256(text.encode()).hexdigest(),
             "method": "manual",
-            "transcribed_by": "curator, 2026-09-30", "reviewed": True}
+            "transcribed_by": "curator, 2026-12-25" if name in NEW_TEXTS else "curator, 2026-09-30", "reviewed": True}
 
 
 IMAGES = {
@@ -809,8 +879,10 @@ def sources(texts: dict) -> list:
         source(SCHEMATICS, "manual",
                "external:manuals/by-machine/data-east.guns-n-roses.1994/ipdb/Data_East_1994_Guns_N_Roses_Schematics_paginated.pdf",
                "5cc6567b0d56ff1ceb970fab346b4f6f49f22315c59d007eefea35ee6d63b8dd",
-               "PDF 43-45 SSFB theory and two halves of connector schematic",
-               [ex("factory-corrections.md", "PDF 43-45 SSFB timing/EOS/connector labels")],
+               "PDF 6, 7, 9, 15, 26 and 27 CPU, printer, flash-lamp and power supply sheets; PDF 43-45 SSFB theory and two halves of connector schematic",
+               [ex("factory-corrections.md", "PDF 43-45 SSFB timing/EOS/connector labels"),
+                ex("illumination.md", "PDF 7, 9, 15, 26 and 27 illumination strings, relay RY1 and flash-lamp wires"),
+                ex("printer-port.md", "PDF 6 CPU connector CN3")],
                "Data East Pinball, Inc.", source_id="IPDB1100"),
         source(PIN, "pinmame_core",
                "https://github.com/vpinball/pinmame/blob/"+REVISION+"/src/wpc/degames.c",
@@ -827,8 +899,8 @@ def sources(texts: dict) -> list:
         source(TABLE, "vpx_table",
                "external:vpx-sources/data-east/guns-n-roses-1994/tables/team-pp-2019-4e54ffbde40c/Guns and Roses (Data East 1994) Team PP 180 Final 1.08 MB.vpx",
                "4e54ffbde40cc949256252244745c92e75ef00c6a498150b3d4eecb4fb52d71b",
-               "complete vpxtool extraction; gamedata.json bounds; gameitems per geometry.json",
-               [ex("geometry.md", "Exact extraction manifest and source JSON locators")],
+               "complete vpxtool extraction; gamedata.json bounds; gameitems per tools/seeds/data-east/guns-n-roses-1994-geometry.json",
+               [ex("spatial-method.md", "Table identity, extraction manifest and the use of its objects and picture")],
                "Team PP (retained table metadata and embedded script credits)", known_working=True,
                original_filename="Guns and Roses (Data East 1994) Team PP 180 Final 1.08 MB.vpx"),
         source(SCRIPT, "vpx_script", "external:vpx-sources/"+TABLE_SUBDIR+"/script.vbs",
@@ -867,6 +939,22 @@ def sources(texts: dict) -> list:
                "Fresh US 3.00 Active Switch Test; distinct header and output 23 readiness; ten held screenshots visually read",
                [ex("active-switches.md", "Raw run and scenario hashes; every held screenshot pixel/PGM hash and displayed label")],
                "Primary curator; legally supplied user ROMs", revision=REVISION),
+        source(COIN_RUNTIME, "runtime_scenario",
+               f"external:pinmame-review-artifacts/{KEY}/session-20261225/runtime/gnr_300/run.json", PRINTER["runs"]["gnr_300"]["raw_sha256"],
+               f"fresh state, a coin on every chute and a game start with public 37-44 watched; the runs of the other ROM sets and the control run stand beside it; scenario {PRINTER['runs']['gnr_300']['scenario_sha256']}",
+               [ex("printer-port.md", "Four runs, and the places in the CPU ROMs that write the port")],
+               "Primary curator; legally supplied user ROMs", revision=PRINTER["pinmame_revision"]),
+        *[source(identifier, "human_review", uri, placed.FOLDERS[folder][2],
+                 f"{what}, retained at external:pinmame-manuals/{placed.FOLDERS[folder][1].as_posix()}. The digest is that of the folder's manifest; sources.json there gives every picture's {given}.",
+                 [ex("photographs.md", "Which picture shows which machine, and what was read from it"), ex("spatial-method.md", "Frame, register, cameras and the part that marks each device")],
+                 credit, acquired_at=acquired)
+          for identifier, folder, uri, what, given, credit, acquired in (
+              (TOPIC, "topic", "https://pinside.com/pinball/forum/", "Owner's photographs of two bare boards from Pinside forum post 9176764", "address and digest",
+               "Pinside member; the post number is in each file name", TOPIC_ACQUIRED),
+              (MARKET, "market", "https://pinside.com/pinball/market/classifieds/archive/", "Photographs of machines offered in the Pinside market", "address and digest",
+               "Pinside members; the listing number is in each file name", MARKET_ACQUIRED),
+              (SCAN, "scan", f"external:pinmame-manuals/{placed.FOLDERS['scan'][1].as_posix()}/manifest.json", "Scan of a bare playfield from the contributor's pinball resource library",
+               "origin and digest", "Unknown; the file names no author", "2026-12-25T00:00:00Z"))],
     ]
     result.append({"id": CALLOUTS, "kind": "human_review", "uri": "internal:" + CALLOUT_SEED.relative_to(ROOT).as_posix(),
                    "sha256": hashlib.sha256(CALLOUT_SEED.read_bytes()).hexdigest(), "locator":
@@ -908,9 +996,7 @@ def build() -> dict:
         "format": "pinmame-machine-definition", "schema_version": 1,
         "machine": {"id": KEY, "name": "Guns N' Roses", "manufacturer": "Data East",
                     "year": 1994, "kind": "physical_pinball", "ipdb_id": 1100,
-                    "opdb_id": "GrPKV-MyNoP", "model_number": "500-5529-01",
-                    "playfield": {"width":1000,"height":1902,"units":"vpx",
-                                  "provenance":prov(TABLE, status="observed")}},
+                    "opdb_id": "GrPKV-MyNoP", "model_number": "500-5529-01"},
         "controller": {"platform":"pinmame.dataeast","hardware_generation":"0x4000",
                        "inversion_applied_by_emulator":True},
         "drivers": [
@@ -930,114 +1016,35 @@ def build() -> dict:
         "sources":sources(texts),
         "knowledge":{"path":f"knowledge/{STEM}.md","status":"complete"},
         "coverage":{"status":"partial",
-                    "missing":["spatial_placement","unresolved_conflicts","output_semantics"],
+                    "missing":["spatial_placement"],
                     "dimensions":{"catalog_identity":"validated","address_enumeration":"validated",
                                   "semantic_naming":"validated","physical_wiring":"observed",
                                   "mechanisms":"validated","variant_coverage":"validated",
                                   "recreation_knowledge":"validated","spatial_placement":"observed",
                                   "runtime_observation":"observed","causal_exercise":"observed"}},
-        "conflicts":[{
-            "id":"conflict.upper-flipper-coil",
-            "path":"mechanisms.mechanism.upper-left-flipper",
-            "description":"Factory coil chart specifies 25-1100 while its own upper "
-            "assembly drawing and BOM specify 23-1100, 090-5030-00. "
-            "Resolution path: check a production serial-numbered assembly or an "
-            "attributable factory correction before selecting the upper coil part.",
-            "source_refs":[MANUAL,ASSEMBLY_MANUAL],"status":"unresolved"}],
+        "conflicts":[],
     }
-    # Factory location-drawing callouts promote the placements they confirm.
-    drawing_callouts.apply_to_definition(machine, CALLOUT_DATA, CALLOUTS)
-    return machine
-
-
-def callout_check(machine: dict) -> dict:
-    """The drawing callout check's report record, recomputed from the committed seed."""
-    decisions = drawing_callouts.evaluate(CALLOUT_DATA, drawing_callouts.placements_of(machine))
-    return drawing_callouts.summary(CALLOUT_DATA, decisions, CALLOUT_SEED.relative_to(ROOT).as_posix(),
-                                    hashlib.sha256(CALLOUT_SEED.read_bytes()).hexdigest())
-
-
-CALLOUT_PAGE_KINDS = {"pdf-37": "switch", "pdf-39": "lamp", "pdf-40": "coil"}
-
-
-def callout_sentence(machine: dict) -> str:
-    check = callout_check(machine)
-    rest: dict[str, list[str]] = {}
-    for item in check["not_validated"].values():
-        rest.setdefault(CALLOUT_PAGE_KINDS[item["page"]], []).append(item["label"])
-    order = lambda label: (int("".join(c for c in label if c.isdigit())), label)
-    parts = [f"{kind}{'es' if kind == 'switch' else 's'} {', '.join(sorted(labels, key=order))}" for kind, labels in sorted(rest.items())]
-    return (f"A factory location-drawing callout check validates {check['validated']} of the {check['checked']} table "
-            "placements it covers: every callout on PDF 37, 39 and 40 was transcribed independently, each page was fitted "
-            "against independently read controls (jet-bumper caps and flipper pivots; on PDF 39, whose pivots balloons "
-            "hide, the two inlane rollover slots stand in for them) and against its other callouts, and a placement validates "
-            "when its own callout lands within 0.07 normalized under both fits. The rest stay observed, each with a note on "
-            f"its device: {'; '.join(parts)}. Most of those are balloons drawn on the part without a leader, which do not "
-            "locate it that closely; the drawing transposes the 28/29 sling callouts.")
+    return placed.apply(machine, ROOT)
 
 
 def report(machine: dict) -> dict:
-    missing_spatial = [d["id"] for d in machine["inputs"]+machine["outputs"] if "spatial" not in d]
-    return {
-        "format":"pinmame-spatial-blockers","version":1,"machine_id":KEY,
-        "decision":"partial; independent cross-provider review belongs to coordinator",
-        "coordinate_convention":"x=0 left, 1 right; y=0 rear, 1 front",
-        "bounds":GEOMETRY["bounds"],
-        "transform":"x=raw_x/1000; y=raw_y/1902; round to 6 decimals. Wall polygons use signed area centroid.",
-        "selected_extraction":{"root":"external:vpx-sources/"+TABLE_SUBDIR,
-                               "files":1204,"bytes":117209740,
-                               "manifest_sha256":"57014dfc9904bf08aa9e9e33a9e4bffd6b2d38983efe302519f753bb24e22eaa",
-                               "algorithm":"Sorted POSIX paths, sizes and full SHA256; compact sorted-key UTF8 JSON array, no newline."},
-        "object_evidence":GEOMETRY["objects"],
-        "physical_flipper_anchors": [
-            {"mechanism": f"mechanism.{key}", "object":obj,
-             "role":"effect","space":"playfield",
-             "x":GEOMETRY["objects"][obj]["xy"][0],
-             "y":GEOMETRY["objects"][obj]["xy"][1],
-             "provenance":prov(TABLE,SCRIPT,MANUAL,VPW,status="observed")}
-            for key,obj in [("lower-left-flipper","LeftFlipper"),
-                            ("lower-right-flipper","RightFlipper"),
-                            ("upper-left-flipper","LeftFlipper1")]],
-        "manual_crosschecks":["PDF 37 bumper/switch/drop/cup identities","PDF 39 all 62 playfield lamp addresses including two 55 bulbs",
-                              "PDF 40-41 physical coils and playfield/backbox insert/back-panel flasher split",
-                              "PDF 55 trough/lock separate assemblies","PDF 56-57 three flippers",
-                              "Addendum PDF 2-3 magnet input permutation"],
-        "drawing_callout_check": callout_check(machine),
-        "projections":{"wall_sensor":"Exact collidable contact-region polygon area centroid; the three sling switches use their sling wall, the kicking rubber whose Slingshot event the script reports.",
-                       "factory_drawing_measurement":"Flash-lamp bank bulbs measured where the PDF 40 R-bank leaders end, through that page's control fit; candidate only.",
-                       "coil_effect":"Bumper/sling/drop/kicker mechanism, not winding center.",
-                       "insert_bulb":"Named Light center reconciled to factory location symbol; no overlay duplication.",
-                       "magnet_effect":"Exact cvpmMagnet event Trigger center; force radius not construction size."},
-        "unplaced_records":missing_spatial,
-        "blockers":[
-            {"dimension":"spatial_placement","records":missing_spatial,
-             "reason":"Seven individual trough contacts and the trough eject have no separate object in the older exact table, "
-             "and the factory drawing only labels the under-apron trough. Placements outside the drawing callout "
-             "check's 0.07 limit stay observed, and the flash-lamp bank bulbs are candidate drawing measurements: the "
-             "script reuses glow/reflection lights, so no table object locates a flash lamp.",
-             "resolution":"Acquire exact VPW geometry or measured production photos; fit factory frame/control points "
-             "and retain per-socket measurements. Request recorded in external session/status.md."},
-            {"dimension":"output_semantics","records":[sol["id"] for sol in machine["outputs"] if sol["binding"]=={"group":"pinmame.output.solenoid","device":11}],
-             "reason":"GI relay identity, wiring and inverse runtime sense are settled; complete fitted GI socket inventory, "
-             "playfield/backbox/cabinet split and individual playfield positions are not settled by aggregate stock counts.",
-             "resolution":"Reconcile power-supply schematic GI feeds with socket photos/exact table; exclude apron and glow helpers."},
-            {"dimension":"unresolved_conflicts","records":["conflict.upper-flipper-coil"],
-             "reason":"Factory 25-1100 versus assembly 23-1100.",
-             "resolution":"Production assembly or factory service correction."},
-        ],
-        "promotion":{"allowed":False,"missing":machine["coverage"]["missing"]},
-        "evidence_paths":{"manual":"external:manuals/by-machine/"+KEY,
-                          "vpx":"external:vpx-sources/data-east/guns-n-roses-1994/inventory",
-                          "runtime":"external:pinmame-review-artifacts/"+KEY+"/session-20260930/runtime"},
-    }
+    data = placed.report(machine, ROOT)
+    data["physical_flipper_anchors"] = [
+        {"mechanism": f"mechanism.{key}", "object": obj, "role": "effect", "space": "playfield",
+         "x": GEOMETRY["objects"][obj]["xy"][0], "y": GEOMETRY["objects"][obj]["xy"][1],
+         "provenance": prov(TABLE, SCRIPT, MANUAL, VPW, status="observed")}
+        for key, obj in [("lower-left-flipper", "LeftFlipper"), ("lower-right-flipper", "RightFlipper"),
+                         ("upper-left-flipper", "LeftFlipper1")]]
+    return data
 
 
 def knowledge(machine: dict) -> str:
     text = """# Guns N' Roses (Data East, 1994)
 
 This definition describes the production machine and all three pinned 3.00 ROM
-variants. It remains partial for the explicit socket/geometry and upper-coil
-blockers in the spatial report; address enumeration is complete.
+variants. It is partial for one reason: a few places on the playfield are not settled. The
+seven trough switches have none, and those listed at the end are only observed. The I/O contract,
+names, wiring, mechanisms and all other positions are settled.
 
 Six balls circulate and one remains captive. Initialize trough switches 9-14
 active before starting the controller. Switch 15 is a real seventh/right trough
@@ -1064,34 +1071,38 @@ button copies. Public outputs 45-48 are synthetic controller states. Public 36
 never drives a GnR coil. The upper staged flipper works through de.vbs/core.vbs
 cvpmFlips2 direct callback capture while 23 enables flippers. A recreation must
 provide the third physical flipper and staged host control without inventing
-a CPU coil 36 or ROM switch 88. Upper coil factory chart 25-1100 versus BOM 23-1100
-is recorded honestly.
+a CPU coil 36 or ROM switch 88. Its coil is 23-1100: the labels on two machines agree with the
+assembly's parts list, and the 25-1100 of the coil chart is a misprint.
 
 Output 10 selects the PPB left/right mux: 1-8 are mechanical left loads and 25-32
-are right flasher banks. Output 11 is a physical GI relay, despite PinMAME's
-reversed #44 brightness model. Asserted binary 11 cuts GI; release restores it.
-No separate Data East GI output namespace exists. Each flasher bank has four
-bulbs: 14 playfield, 16 backbox insert and 2 rear playfield back-panel bulbs
-in total. Bank 1R (public 25) has two playfield bulbs and two back-panel bulbs
-at the rear playfield corners. PDF 41 / printed page 37 distinguishes Backpanel
-from Insert; the PDF 40 / printed page 36 Backbox Flash Lamps drawing includes
-only 2R-8R. Their playfield bulbs are placed as candidates where the PDF 40
-leaders end; a leader marks the lamp, not its exact socket centre.
+are right flasher banks. Output 11 is the general-illumination relay on the power supply
+board. All four 6.3 VAC strings pass its closed contacts, so asserting 11 darkens the playfield,
+the backbox and the coin door together; PinMAME models it as a #44 bulb with reversed brightness and
+has no separate illumination output. The yellow string (with the coin door) and the violet string light
+the playfield: twenty-three sockets under the board and at the slingshots, and four spotlights above it.
+Each flasher bank has four bulbs: 14 playfield, 16 backbox insert and 2 rear playfield back-panel bulbs
+in total. Bank 1R (public 25) has two playfield bulbs at the rear corners and two domes on the back panel.
+Bank 2R lights the two clear domes at the right side, 3R two holes at the left side, 4R the window behind
+the bumpers and the skull's window in front of the DUFF targets, 5R and 6R share the windows of
+lamps 34 and 39, 7R has the two white windows under the R ramp and 8R the two yellow ones under the G ramp.
+The PDF 40 / printed page 36 Backbox Flash Lamps drawing includes only 2R-8R.
+
+Public 37-44 are the CPU board's printer port. Its three lowest lines also drive the magnet board, so
+37-39 mirror the magnets 51-53. 40-44 carry only the audit printout, which waits for a printer that PinMAME
+does not model, and stay 0; a coin on every chute and a game start moved none of the eight in any ROM set.
+
 The older Team PP script shares glow objects, reverses output 31
 and has bad l2/l3 timer bindings.
 Those implementation defects stay in notes; they do not change factory wiring.
 
-The exact retained geometry has bounds 1000x1902. Positions use player view,
-x left-to-right and y rear-to-front. Collidable walls use polygon area centroid;
-coil effects project to their actual mechanism. Primitive origins, Flasher sprites,
-lightmaps, blooms and reflections are excluded. The local old tables contain
-three flipper pivots. The upper-left is LeftFlipper1; the older embedded script
-moves it with the lower-left, while VPW supplies staged control. No per-contact
-trough geometry is present. Each sling switch is placed on its sling wall, the
-kicking rubber its two leaf contacts sit behind. The retained visual helpers
-cannot establish fitted GI sockets.
-
-CALLOUT_SENTENCE
+Positions use the player's view, x left to right and y rear to front. Flat parts were measured on
+photographs of bare boards and wired undersides, raised lamps and ramp switches on photographs of assembled machines.
+The Laser Kick's coil stands above the board in a recess below the left outlane. Six lamps on brackets, 9 and 36
+on the apron, 35, 40, 54 and the second bulb of 55 over the ramps, have no window in the board; neither have 62 and the
+first bulb of 55 at the shooter lanes. The brackets are thin: on one machine lamp 54 is bent 0.03 away.
+The retained table draws the four ramp switches, the top switch of the left orbit and the two outer magnets 0.03 to 0.05
+from the real parts, and its flipper objects include the upper-left pivot LeftFlipper1, which the older embedded
+script moves with the lower-left flipper, while VPW supplies staged control.
 
 ROM evidence uses the verified pinned DLL and US 3.00 in new empty state.
 The bounded DMD adapter matches exact header pixels and waits for game-on 23
@@ -1113,28 +1124,36 @@ prototype description stay external, hashed and attributable. No physical
 ball-path force, animation timer or magnet radius is inferred from VPX tuning.
 
 """
-    text = text.replace("CALLOUT_SENTENCE", callout_sentence(machine))
     for mechanism in machine["mechanisms"]:
         text += f"## {mechanism['label']}\n\n{mechanism['behavior']}\n\n"
     text += (
         "## Evidence and remaining work\n\n"
-        f"Factory transcriptions: {EXCERPTS}/. Exact object locators/hashes: "
-        "tools/guns_n_roses_geometry.json. Runtime hashes and expected transitions: "
-        "tools/guns_n_roses_runtime.json and reusable tools/harness-scenarios/"
+        f"Factory transcriptions: {EXCERPTS}/. Positions: reports/spatial/{STEM}.md, with the photo register and cameras in "
+        f"tools/seeds/{STEM}-photo-register.json and guns-n-roses-1994-photo-cameras.json beside it. Runtime hashes and expected transitions: "
+        "tools/guns_n_roses_runtime.json, tools/guns_n_roses_printer.json and reusable tools/harness-scenarios/"
         "gnr-300-magnet-laser.json. Complete originals, extraction manifests, ROM "
         "inventory, fresh-state traces and native renders remain under the external "
-        "working root.\n")
+        "working root.\n\n"
+        "Remaining, with the way to settle each:\n\n"
+        "- The trough switches 9 to 15 have no place, and coil 1, the trough's lockout, only the end of a drawing's arrow. A photograph of the trough with the apron off would settle all eight.\n"
+        "- The switch at the G ramp's exit (52) was measured on photographs, but beyond the parts of the board that they were checked on. Photographs with a flat part to its left in view would settle it.\n"
+        "- The two domes of bank 1R on the back panel need a straight view of the panel on two machines.\n"
+        "- One of the two holes of bank 3R needs a picture of the wires at its socket.\n"
+        "- The four spotlights can be turned and stand elsewhere on another machine; they are placed as one machine has them.\n"
+        "- Ten further holes may hold illumination bulbs. A lit photograph without ramps would show them.\n")
     return text
 
 
 def artifacts() -> dict[Path, bytes]:
     machine = build()
     payload = canonical_bytes(machine)
+    audit = report(machine)
     result = {
         Path(f"machines/partial/{STEM}.json"):payload,
         Path(f"tools/seeds/{STEM}.json"):payload,
         Path(f"knowledge/{STEM}.md"):knowledge(machine).encode(),
-        Path(f"reports/spatial/{STEM}.json"):canonical_bytes(report(machine)),
+        Path(f"reports/spatial/{STEM}.json"):canonical_bytes(audit),
+        Path(f"reports/spatial/{STEM}.md"):placed.report_markdown(audit).encode(),
     }
     result.update({Path(f"{EXCERPTS}/{name}"):text.encode()
                    for name,text in transcriptions().items()})
@@ -1202,7 +1221,7 @@ def verify_external(working: Path) -> None:
         uri = source["uri"]
         if uri.startswith("external:"):
             relative = uri.removeprefix("external:")
-            relative = relative.replace("pinmame-review-artifacts/","review-artifacts/",1)
+            relative = relative.replace("pinmame-review-artifacts/","review-artifacts/",1).replace("pinmame-manuals/","manuals/",1)
             path = working/relative
         elif source["id"] == PIN:
             path = pinmame_source_at(REVISION, ROOT)/"src/wpc/degames.c"
@@ -1244,6 +1263,13 @@ def verify_external(working: Path) -> None:
     if check_manifest(runtime_dir,"gnr_300") != provenance["manifest"]["sha256"]:
         raise ValueError("Runtime directory manifest drift")
     drawing_callouts.verify_retained(CALLOUT_DATA, ROOT, working/"manuals", working/"review-artifacts")
+    roots = {"PINMAME_VPX_SOURCES_ROOT":"vpx-sources","PINMAME_MANUALS_ROOT":"manuals","PINMAME_REVIEW_ARTIFACTS_ROOT":"review-artifacts"}
+    placed.verify_external(ROOT, lambda name: working/roots[name])
+    coins = working/"review-artifacts"/KEY/"session-20261225/runtime"
+    if check_manifest(coins,"gnr_300") != PRINTER["manifest_sha256"]:
+        raise ValueError("Coin run manifest drift")
+    if {name: guns_n_roses_printer.run_record(coins, name) for name in guns_n_roses_printer.RUNS} != PRINTER["runs"]:
+        raise ValueError("Coin run record drift")
 
 
 def main() -> None:

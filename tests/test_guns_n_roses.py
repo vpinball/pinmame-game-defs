@@ -19,6 +19,8 @@ from pinmame_game_defs.validation import validate_machine
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import curate_guns_n_roses as curator
+import guns_n_roses_printer as printer
+import guns_n_roses_spatial as spatial
 from guns_n_roses_harness import MASKS, match_header
 
 
@@ -40,8 +42,8 @@ class GunsNRosesTests(unittest.TestCase):
         self.assertTrue(all(d["physical_compatibility"] == "identical" for d in self.machine["drivers"]))
         self.assertEqual((128,32,0),tuple(self.machine["displays"][0][k] for k in ["width","height","controller_index"]))
         self.assertEqual("partial",self.machine["coverage"]["status"])
-        self.assertEqual({"spatial_placement","output_semantics","unresolved_conflicts"},
-                         set(self.machine["coverage"]["missing"]))
+        self.assertEqual(["spatial_placement"],self.machine["coverage"]["missing"])
+        self.assertEqual([],self.machine["conflicts"])
         self.assertFalse((ROOT/"machines/author-ready/data-east/guns-n-roses-1994.json").exists())
         self.assertEqual([],validate_machine(self.machine,ROOT))
 
@@ -71,6 +73,9 @@ class GunsNRosesTests(unittest.TestCase):
         upper = next(m for m in self.machine["mechanisms"] if m["id"] == "mechanism.upper-left-flipper")
         self.assertEqual([],upper["actuators"])
         self.assertIn("staged",upper["behavior"])
+        # Two machines' coil labels and the assembly page agree against the chart's 25-1100.
+        self.assertIn("23-1100",upper["behavior"])
+        self.assertIn("misprint",upper["behavior"])
 
     def test_factory_wiring_typo_resolution_and_magnet_permutation(self):
         self.assertEqual("PPB J2-7",self.solenoids[7]["wiring"]["control_connection"])
@@ -109,18 +114,9 @@ class GunsNRosesTests(unittest.TestCase):
                 self.assertEqual(expected, described)
                 self.assertEqual(4, physical["quantity"])
                 self.assertEqual(physical["quantity"], sum(described.values()))
-                if address == 27:
-                    self.assertNotIn("spatial", flasher, "3R's tails cannot be followed on the scan")
-                else:
-                    # Candidate bulb positions measured at the PDF 40 leader ends, never promoted.
-                    placements = flasher["spatial"]["placements"]
-                    self.assertEqual("candidate", flasher["spatial"]["status"])
-                    self.assertEqual(expected.get("playfield", 0) + expected.get("rear playfield back-panel", 0), len(placements))
-                    for placement in placements:
-                        self.assertEqual(("emitter", "candidate"), (placement["role"], placement["provenance"]["status"]))
-                        self.assertIn(curator.CALLOUTS, placement["provenance"]["source_refs"])
-                        self.assertEqual(curator.drawing_callouts.measured(curator.CALLOUT_DATA, placement["id"]),
-                                         (placement["x"], placement["y"]))
+                placements = flasher["spatial"]["placements"]
+                self.assertEqual(expected.get("playfield", 0) + expected.get("rear playfield back-panel", 0), len(placements))
+                self.assertEqual({"emitter"}, {p["role"] for p in placements})
                 for region, count in described.items():
                     totals[region] += count
                 self.assertEqual(
@@ -145,17 +141,11 @@ class GunsNRosesTests(unittest.TestCase):
             self.assertNotIn(obj["type"],{"Primitive","Flasher"})
             self.assertEqual([round(obj["raw_xy"][0]/1000,6),
                               round(obj["raw_xy"][1]/1902,6)],obj["xy"])
-        self.assertEqual([0.362401,0.174744],
-                         [self.switches[25]["spatial"]["placements"][0][k] for k in ["x","y"]])
         self.assertEqual(2,self.lamps[55]["physical"]["quantity"])
-        self.assertEqual(2,len(self.lamps[55]["spatial"]["placements"]))
+        self.assertEqual(2,len(self.places(self.lamps[55])))
         self.assertTrue(all("spatial" not in self.switches[n] for n in range(9,16)))
-        self.assertTrue(all(self.switches[n]["physical"]["quantity"] == 2 for n in [28,29,30]))
-        # Each sling switch sits on its sling wall, the object its kicker coil already uses.
-        for switch, coil in ((28, 21), (29, 20), (30, 22)):
-            self.assertEqual([(p["x"], p["y"]) for p in self.solenoids[coil]["spatial"]["placements"]],
-                             [(p["x"], p["y"]) for p in self.switches[switch]["spatial"]["placements"]])
-        self.assertEqual([27], [n for n in range(25, 33) if "spatial" not in self.solenoids[n]])
+        for n in (28,29,30):
+            self.assertEqual((2,2),(self.switches[n]["physical"]["quantity"],len(self.places(self.switches[n]))))
         self.assertTrue(all(self.solenoids[n]["physical"]["quantity"] == 4 for n in range(25,33)))
         self.assertEqual("pinmame-spatial-blockers",
                          load_json(ROOT/"reports/spatial/data-east/guns-n-roses-1994.json")["format"])
@@ -164,32 +154,86 @@ class GunsNRosesTests(unittest.TestCase):
         upper=next(a for a in audit["physical_flipper_anchors"] if a["object"]=="LeftFlipper1")
         self.assertEqual((0.120201,0.419499),(upper["x"],upper["y"]))
 
-    def test_drawing_callout_check_decides_every_placement_status(self):
-        seed = curator.CALLOUT_DATA
-        decisions = curator.drawing_callouts.evaluate(seed, curator.drawing_callouts.placements_of(self.machine))
-        measured = set(seed["measurements"])
-        checked = 0
-        for device in self.machine["inputs"] + self.machine["outputs"]:
-            for placement in (device.get("spatial") or {}).get("placements") or []:
-                decision = decisions["placements"].get(placement["id"])
-                status = placement["provenance"]["status"]
-                if placement["id"] in measured:
-                    self.assertIsNone(decision, "a drawing measurement is never checked against its own drawing")
-                    self.assertEqual("candidate", status)
-                    continue
-                if decision is None:
-                    self.assertEqual("observed", status, placement["id"])
-                    continue
-                checked += 1
-                self.assertEqual("validated" if decision["agrees"] else "observed", status, placement["id"])
-                self.assertEqual(decision["agrees"], curator.CALLOUTS in placement["provenance"]["source_refs"])
-                self.assertEqual(not decision["agrees"], "stays observed" in device["physical"]["notes"], placement["id"])
-        self.assertEqual(len(seed["checks"]), checked)
-        report = load_json(ROOT/"reports/spatial/data-east/guns-n-roses-1994.json")
-        self.assertEqual(curator.callout_check(self.machine), report["drawing_callout_check"])
-        # The drawing transposes the sling callouts 28/29, so neither may validate.
-        self.assertEqual("observed", self.switches[28]["spatial"]["status"])
-        self.assertEqual("observed", self.switches[29]["spatial"]["status"])
+    def places(self, device):
+        return [(p["x"],p["y"]) for p in device["spatial"]["placements"]]
+
+    def by_id(self):
+        return {p["id"]:p for d in self.machine["inputs"]+self.machine["outputs"] for p in (d.get("spatial") or {}).get("placements",[])}
+
+    def test_parts_without_a_settled_place_stay_open(self):
+        open_ids={i for i,p in self.by_id().items() if p["provenance"]["status"]!="validated"}
+        self.assertEqual({"switch.g-ramp-made.sensor-1","device.trough-eject.effect-1","device.flasher-1.emitter-2","device.flasher-1.emitter-3",
+                          "device.flasher-3.emitter-2",*(f"device.gi-relay.emitter-{n}" for n in range(24,28))},open_ids)
+        report=load_json(ROOT/"reports/spatial/data-east/guns-n-roses-1994.json")
+        self.assertEqual(open_ids,{row["placement_id"] for row in report["unresolved"]})
+        self.assertTrue(all("Resolution path:" in row["reason"] for row in report["unresolved"]))
+        self.assertEqual({self.switches[n]["id"] for n in range(9,16)},
+                         {d["id"] for d in self.machine["inputs"]+self.machine["outputs"]+self.machine["displays"] if "spatial" not in d})
+        self.assertEqual(10,len(spatial.UNREAD_HOLES))
+
+    def test_published_placements_keep_their_ids(self):
+        ids=self.by_id()
+        self.assertEqual(164,len(ids))
+        for expected in ("switch.top-bumper.sensor-1","lamp.lamp-55.emitter-2","device.flasher-1.emitter-1","device.flasher-1.emitter-4","device.kickback.effect-1"):
+            self.assertIn(expected,ids)
+        # The corner bulbs keep the numbers that the drawing's candidates had.
+        self.assertGreater(ids["device.flasher-1.emitter-1"]["y"],0)
+        self.assertEqual((0,0),(ids["device.flasher-1.emitter-2"]["y"],ids["device.flasher-1.emitter-3"]["y"]))
+
+    def test_illumination_is_switched_by_the_relay_as_a_whole(self):
+        gi=self.solenoids[11]
+        self.assertEqual([f"device.gi-relay.emitter-{n}" for n in range(1,28)],[p["id"] for p in gi["spatial"]["placements"]])
+        self.assertEqual(27,len(set(self.places(gi))))
+        self.assertIn("closed contacts",gi["physical"]["notes"])
+        self.assertIn(curator.SCHEMATICS,gi["provenance"]["source_refs"])
+        text=(ROOT/curator.EXCERPTS/"illumination.md").read_text(encoding="utf-8")
+        for row in ("| 1 | BRN | 6 | WHT/BRN | backbox door | F4 |","| 2 | YEL | 7 | WHT/YEL | playfield and coin door | F3 |",
+                    "| 3 | GRN | 8 | WHT/GRN | backbox door and speaker panel | F2 |","| 4 | VIO | 9 | WHT/VIO | playfield | F1 |"):
+            self.assertIn(row,text)
+
+    def test_parts_of_one_mechanism_share_their_place(self):
+        for switch,coil in ((25,17),(26,18),(27,19),(37,4),(38,6),(39,5)):
+            self.assertEqual(self.places(self.switches[switch]),self.places(self.solenoids[coil]))
+        self.assertEqual(self.places(self.lamps[34]),self.places(self.solenoids[29]))
+        self.assertEqual(self.places(self.lamps[39]),self.places(self.solenoids[30]))
+        # Lamp 40 is the right cap over the G ramp and 55 the left one.
+        self.assertGreater(self.places(self.lamps[40])[0][0],self.places(self.lamps[55])[1][0])
+
+    def test_raised_parts_keep_the_limit_under_every_lens(self):
+        raised=load_json(ROOT/"reports/spatial/data-east/guns-n-roses-1994.json")["raised"]
+        self.assertEqual(0.025,raised["limit"])
+        for name,row in raised["stability"].items():
+            self.assertLessEqual(row["worst"],raised["limit"],name)
+        self.assertNotIn("ramp-g-exit",raised["stability"])
+        self.assertIn("ramp-g-exit",raised["beyond_the_controls"])
+
+    def test_the_seeds_refuse_a_change(self):
+        with patch.object(spatial,"CAMERAS_SHA","f"*64):
+            with self.assertRaisesRegex(RuntimeError,"absent or changed"):spatial.camera_seed(ROOT)
+
+    def test_drawing_callouts_decide_only_the_table_objects_no_photograph_settles(self):
+        report=load_json(ROOT/"reports/spatial/data-east/guns-n-roses-1994.json")
+        self.assertEqual(spatial.callout_check(self.machine,ROOT),report["drawing_callout_check"])
+        ids=self.by_id()
+        decided={i for i,p in ids.items() if p["provenance"]["status"]=="validated" and curator.CALLOUTS in p["provenance"]["source_refs"]}
+        self.assertTrue({"switch.snake-funnel.sensor-1","device.ball-release-shooter-lane.effect-1","lamp.lamp-9.emitter-1","lamp.lamp-36.emitter-1",
+                         "lamp.lamp-55.emitter-1","lamp.lamp-62.emitter-1"}<=decided)
+        decisions=curator.drawing_callouts.evaluate(curator.CALLOUT_DATA,curator.drawing_callouts.placements_of(self.machine))["placements"]
+        self.assertTrue(all(decisions[i]["agrees"] for i in decided if i in decisions))
+
+    def test_printer_port_carries_the_magnets_and_never_moves_on_coins(self):
+        record=load_json(printer.OUTPUT)
+        self.assertEqual({"gnr_300","gnr_300d","gnr_300f"},{run["driver"] for run in record["runs"].values()})
+        for run in record["runs"].values():
+            self.assertEqual([],run["printer_lines_that_moved"])
+            self.assertEqual(run["coins"]>0,run["game_started"])
+            self.assertEqual(run["scenario_sha256"],hashlib.sha256((ROOT/run["scenario"]).read_bytes()).hexdigest())
+        self.assertEqual({"gnr_300","gnr_300d","gnr_300f"},set(record["cpu_roms"]))
+        for n in (37,38,39):
+            self.assertEqual(("virtual","used"),(self.solenoids[n]["kind"],self.solenoids[n]["availability"]))
+        for n in range(40,45):
+            self.assertEqual(("virtual","unused"),(self.solenoids[n]["kind"],self.solenoids[n]["availability"]))
+            self.assertIn(curator.COIN_RUNTIME,self.solenoids[n]["provenance"]["source_refs"])
 
     @unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT") and os.environ.get("PINMAME_MANUALS_ROOT"),
                          "retained review artifacts and manuals not configured")
@@ -235,7 +279,8 @@ class GunsNRosesTests(unittest.TestCase):
 
     def test_reusable_scenarios_and_header_fail_closed(self):
         schema=load_json(ROOT/"schemas/harness-scenario.schema.json")
-        for name in ["gnr-300-magnet-laser.json","gnr-300-active-switches.json"]:
+        for name in ["gnr-300-magnet-laser.json","gnr-300-active-switches.json","data-east/gnr-300-coins.json","data-east/gnr-300d-coins.json",
+                     "data-east/gnr-300f-coins.json","data-east/gnr-300-no-coin.json"]:
             Draft202012Validator(schema).validate(load_json(ROOT/"tools/harness-scenarios"/name))
         for title,mask in MASKS.items():
             frame=mask+bytes(4096-len(mask))
@@ -254,6 +299,13 @@ class GunsNRosesExternalTests(unittest.TestCase):
 
     def test_complete_retained_extraction_manual_and_runtime(self):
         curator.verify_external(self.working)
+
+    def test_printer_record_rebuilds_from_the_retained_runs(self):
+        roms=Path(os.environ.get("PINMAME_ROMS_ROOT","L:/Visual Pinball/VPinMAME/roms"))
+        if not all((roms/f"{game}.zip").is_file() for game in ("gnr_300","gnr_300d","gnr_300f")):
+            self.skipTest("the CPU ROM archives are not available")
+        record=printer.build(self.working/"review-artifacts"/curator.KEY/"session-20261225/runtime",roms)
+        self.assertEqual(load_json(printer.OUTPUT),json.loads(json.dumps(record)))
 
     def test_runtime_wrong_game_output_mirror_and_emulator_fail_closed(self):
         raw=load_json(self.working/"review-artifacts"/curator.KEY/
