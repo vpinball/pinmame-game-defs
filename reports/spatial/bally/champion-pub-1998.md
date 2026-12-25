@@ -1,6 +1,6 @@
 # The Champion Pub (1998) spatial audit
 
-The game remains partial. Public address and mechanism inventories are complete, while exact serial LED pin routing, individual emitter/socket geometry and several hidden sensor coordinates remain unresolved. Observed assembly projections retain concrete per-device blockers.
+The game remains partial. Every address is named and the serial LED outputs are routed to their diodes. Open are positions: the contacts and optos hidden on the rotating boxer, scoops, rope, speed bag, flippers and trough, the moving assemblies that the retained table alone places, five flash lamps, the danger-zone switch and seventeen general-illumination sockets that harnesses cover, only one machine shows wired or no second picture encloses.
 
 Coordinates use the retained table's 970 × 2100 bounds. Each placement retains its exact object or reproducible factory measurement in the JSON audit.
 
@@ -30,11 +30,11 @@ Coordinates use the retained table's 970 × 2100 bounds. Each placement retains 
 | switch.matrix-26 | pinmame.input.switch:26 | validated |  |
 | switch.matrix-27 | pinmame.input.switch:27 | validated |  |
 | switch.matrix-28 | pinmame.input.switch:28 | validated |  |
-| switch.matrix-31 | pinmame.input.switch:31 | unplaced | Logical bsTrough has no individual five-opto geometry. Factory2-52 labels are remote callout circles, so neither those circles nor the Drain helper center is used as a sensor point. |
-| switch.matrix-32 | pinmame.input.switch:32 | unplaced | Logical bsTrough has no individual five-opto geometry. Factory2-52 labels are remote callout circles, so neither those circles nor the Drain helper center is used as a sensor point. |
-| switch.matrix-33 | pinmame.input.switch:33 | unplaced | Logical bsTrough has no individual five-opto geometry. Factory2-52 labels are remote callout circles, so neither those circles nor the Drain helper center is used as a sensor point. |
-| switch.matrix-34 | pinmame.input.switch:34 | unplaced | Logical bsTrough has no individual five-opto geometry. Factory2-52 labels are remote callout circles, so neither those circles nor the Drain helper center is used as a sensor point. |
-| switch.matrix-35 | pinmame.input.switch:35 | unplaced | Logical bsTrough has no individual five-opto geometry. Factory2-52 labels are remote callout circles, so neither those circles nor the Drain helper center is used as a sensor point. |
+| switch.matrix-31 | pinmame.input.switch:31 | observed | The five trough optos are spaced along the trough by the ball diameter; no picture shows them singly. |
+| switch.matrix-32 | pinmame.input.switch:32 | observed | The five trough optos are spaced along the trough by the ball diameter; no picture shows them singly. |
+| switch.matrix-33 | pinmame.input.switch:33 | observed | The five trough optos are spaced along the trough by the ball diameter; no picture shows them singly. |
+| switch.matrix-34 | pinmame.input.switch:34 | observed | The five trough optos are spaced along the trough by the ball diameter; no picture shows them singly. |
+| switch.matrix-35 | pinmame.input.switch:35 | observed | The five trough optos are spaced along the trough by the ball diameter; no picture shows them singly. |
 | switch.matrix-36 | pinmame.input.switch:36 | validated |  |
 | switch.matrix-37 | pinmame.input.switch:37 | validated |  |
 | switch.matrix-38 | pinmame.input.switch:38 | validated |  |
@@ -46,8 +46,8 @@ Coordinates use the retained table's 970 × 2100 bounds. Each placement retains 
 | switch.matrix-46 | pinmame.input.switch:46 | observed | Exact individual A-22260 opto/impact contact coordinates are absent from retained geometry; assembly projection is supplied for review. |
 | switch.matrix-47 | pinmame.input.switch:47 | observed | Exact individual A-22260 opto/impact contact coordinates are absent from retained geometry; assembly projection is supplied for review. |
 | switch.matrix-48 | pinmame.input.switch:48 | observed | Exact individual A-22260 opto/impact contact coordinates are absent from retained geometry; assembly projection is supplied for review. |
-| switch.matrix-51 | pinmame.input.switch:51 | observed | Observed rubber_contact_projection at LeftSlingShot; individual hidden contact/effect or emitter location is not independently resolved. Scoring contact 51 projected to the rubber wall's drag-point centroid; A-17800 kick and A-17794 score contacts are distinct and exact under-rubber contact offsets remain unresolved. |
-| switch.matrix-52 | pinmame.input.switch:52 | observed | Observed rubber_contact_projection at RightSlingShot; individual hidden contact/effect or emitter location is not independently resolved. Scoring contact 52 projected to the rubber wall's drag-point centroid; exact physical score contact offset remains unresolved. |
+| switch.matrix-51 | pinmame.input.switch:51 | validated |  |
+| switch.matrix-52 | pinmame.input.switch:52 | validated |  |
 | switch.matrix-53 | pinmame.input.switch:53 | validated |  |
 | switch.matrix-54 | pinmame.input.switch:54 | validated |  |
 | switch.matrix-55 | pinmame.input.switch:55 | validated |  |
@@ -64,7 +64,7 @@ Coordinates use the retained table's 970 × 2100 bounds. Each placement retains 
 | switch.matrix-68 | pinmame.input.switch:68 | observed | Exact individual A-22260 opto/impact contact coordinates are absent from retained geometry; assembly projection is supplied for review. |
 | switch.matrix-71 | pinmame.input.switch:71 | validated |  |
 | switch.matrix-72 | pinmame.input.switch:72 | validated |  |
-| switch.matrix-73 | pinmame.input.switch:73 | unplaced |  |
+| switch.matrix-73 | pinmame.input.switch:73 | observed | Only the switch drawing shows this switch. A photograph of the right rail from above without its plastics, or of the bracket A-22168 on a stripped board, would settle it. |
 | switch.matrix-74 | pinmame.input.switch:74 | validated |  |
 | switch.matrix-75 | pinmame.input.switch:75 | observed | Observed assembly_sensor_projection at ForceField; individual hidden contact/effect or emitter location is not independently resolved. A-22173 position contact projects to post collision wall centroid; exact hidden contact is not a ball collision coordinate. |
 | switch.matrix-76 | pinmame.input.switch:76 | validated |  |
@@ -95,31 +95,31 @@ Coordinates use the retained table's 970 × 2100 bounds. Each placement retains 
 | dip.cpu-7 | pinmame.input.dip:7 | not_applicable |  |
 | dip.cpu-8 | pinmame.input.dip:8 | not_applicable |  |
 | coil.solenoid-1 | pinmame.output.solenoid:1 | observed | Observed world_mesh_assembly at P_Catapult; individual hidden contact/effect or emitter location is not independently resolved. World-space assembly/effect footprint, reconciled with factory page 2-47 and the live callback. This locates the moving assembly, not a hidden coil bobbin. |
-| coil.solenoid-2 | pinmame.output.solenoid:2 | unplaced | A-19963 trough ejection geometry is not retained; BallRelease helper is a virtual staging kicker and factory callout02 is remote. |
+| coil.solenoid-2 | pinmame.output.solenoid:2 | observed | The kicker stands under the eject opening; its own place below the board is not measured. |
 | coil.solenoid-3 | pinmame.output.solenoid:3 | observed | Observed world_mesh_assembly at P_LScoopMech1; individual hidden contact/effect or emitter location is not independently resolved. World-space assembly/effect footprint, reconciled with factory page 2-47 and the live callback. This locates the moving assembly, not a hidden coil bobbin. |
 | coil.solenoid-4 | pinmame.output.solenoid:4 | observed | Observed world_mesh_assembly at P_RScoopMech1; individual hidden contact/effect or emitter location is not independently resolved. World-space assembly/effect footprint, reconciled with factory page 2-47 and the live callback. This locates the moving assembly, not a hidden coil bobbin. |
 | coil.solenoid-5 | pinmame.output.solenoid:5 | observed | Observed world_mesh_assembly at P_CornerKickout; individual hidden contact/effect or emitter location is not independently resolved. World-space assembly/effect footprint, reconciled with factory page 2-47 and the live callback. This locates the moving assembly, not a hidden coil bobbin. |
-| coil.solenoid-6 | pinmame.output.solenoid:6 | observed | Observed world_mesh_assembly at P_Post; individual hidden contact/effect or emitter location is not independently resolved. World-space assembly/effect footprint, reconciled with factory page 2-47 and the live callback. This locates the moving assembly, not a hidden coil bobbin. |
+| coil.solenoid-6 | pinmame.output.solenoid:6 | validated |  |
 | magnet.solenoid-7 | pinmame.output.solenoid:7 | observed | Observed world_mesh_assembly at PRope; individual hidden contact/effect or emitter location is not independently resolved. World-space assembly/effect footprint, reconciled with factory page 2-47 and the live callback. This locates the moving assembly, not a hidden coil bobbin. |
-| coil.solenoid-8 | pinmame.output.solenoid:8 | observed | Observed world_mesh_assembly at P_DangerZonePost; individual hidden contact/effect or emitter location is not independently resolved. World-space assembly/effect footprint, reconciled with factory page 2-47 and the live callback. This locates the moving assembly, not a hidden coil bobbin. |
+| coil.solenoid-8 | pinmame.output.solenoid:8 | validated |  |
 | coil.solenoid-9 | pinmame.output.solenoid:9 | observed | Observed world_mesh_assembly at P_LScoopMech1; individual hidden contact/effect or emitter location is not independently resolved. World-space assembly/effect footprint, reconciled with factory page 2-47 and the live callback. This locates the moving assembly, not a hidden coil bobbin. |
 | coil.solenoid-10 | pinmame.output.solenoid:10 | observed | Observed world_mesh_assembly at P_RScoopMech1; individual hidden contact/effect or emitter location is not independently resolved. World-space assembly/effect footprint, reconciled with factory page 2-47 and the live callback. This locates the moving assembly, not a hidden coil bobbin. |
 | coil.solenoid-11 | pinmame.output.solenoid:11 | observed | Observed world_mesh_assembly at rightArm; individual hidden contact/effect or emitter location is not independently resolved. World-space assembly/effect footprint, reconciled with factory page 2-47 and the live callback. This locates the moving assembly, not a hidden coil bobbin. |
-| coil.solenoid-12 | pinmame.output.solenoid:12 | observed | Observed world_mesh_assembly at P_Post; individual hidden contact/effect or emitter location is not independently resolved. World-space assembly/effect footprint, reconciled with factory page 2-47 and the live callback. This locates the moving assembly, not a hidden coil bobbin. |
+| coil.solenoid-12 | pinmame.output.solenoid:12 | validated |  |
 | coil.solenoid-13 | pinmame.output.solenoid:13 | observed | Observed world_mesh_assembly at leftArm; individual hidden contact/effect or emitter location is not independently resolved. World-space assembly/effect footprint, reconciled with factory page 2-47 and the live callback. This locates the moving assembly, not a hidden coil bobbin. |
 | coil.solenoid-14 | pinmame.output.solenoid:14 | validated |  |
 | coil.solenoid-15 | pinmame.output.solenoid:15 | validated |  |
 | coil.solenoid-16 | pinmame.output.solenoid:16 | validated |  |
-| flasher.solenoid-17 | pinmame.output.solenoid:17 | unplaced | Bound Lights paint the boxer/danger-zone target surfaces. Factory flasher socket locations must be measured or matched to actual lamp fixtures; glow centers are rejected. |
-| flasher.solenoid-18 | pinmame.output.solenoid:18 | unplaced | Bound Lights paint the boxer/danger-zone target surfaces. Factory flasher socket locations must be measured or matched to actual lamp fixtures; glow centers are rejected. |
+| flasher.solenoid-17 | pinmame.output.solenoid:17 | observed | The two reflector lamps beside the ramps rest on the solenoid drawing alone. A top view with the ramps in place that shows them would settle both. |
+| flasher.solenoid-18 | pinmame.output.solenoid:18 | validated |  |
 | flasher.solenoid-19 | pinmame.output.solenoid:19 | observed | Fixture mesh center is retained, but exact bulb socket/lens center is not proven. Mixed circuit quantity includes insert-panel bulbs which are cabinet devices. |
-| flasher.solenoid-20 | pinmame.output.solenoid:20 | observed | Fixture mesh center is retained, but exact bulb socket/lens center is not proven. Mixed circuit quantity includes insert-panel bulbs which are cabinet devices. |
-| flasher.solenoid-21 | pinmame.output.solenoid:21 | observed | Fixture mesh center is retained, but exact bulb socket/lens center is not proven. Mixed circuit quantity includes insert-panel bulbs which are cabinet devices. |
-| flasher.solenoid-22 | pinmame.output.solenoid:22 | unplaced | Bound Lights paint the boxer/danger-zone target surfaces. Factory flasher socket locations must be measured or matched to actual lamp fixtures; glow centers are rejected. |
+| flasher.solenoid-20 | pinmame.output.solenoid:20 | validated |  |
+| flasher.solenoid-21 | pinmame.output.solenoid:21 | validated |  |
+| flasher.solenoid-22 | pinmame.output.solenoid:22 | validated |  |
 | flasher.solenoid-23 | pinmame.output.solenoid:23 | observed | Fixture mesh center is retained, but exact bulb socket/lens center is not proven. Mixed circuit quantity includes insert-panel bulbs which are cabinet devices. |
 | flasher.solenoid-24 | pinmame.output.solenoid:24 | observed | Fixture mesh center is retained, but exact bulb socket/lens center is not proven. Mixed circuit quantity includes insert-panel bulbs which are cabinet devices. |
 | motor.solenoid-25 | pinmame.output.solenoid:25 | observed | Observed world_mesh_assembly at PRope; individual hidden contact/effect or emitter location is not independently resolved. World-space assembly/effect footprint, reconciled with factory page 2-47 and the live callback. This locates the moving assembly, not a hidden coil bobbin. |
-| control_signal.solenoid-26 | pinmame.output.solenoid:26 | unplaced |  |
+| control_signal.solenoid-26 | pinmame.output.solenoid:26 | observed | The relay board turns with the boxer assembly below the board and rests on the solenoid drawing alone. |
 | motor.solenoid-27 | pinmame.output.solenoid:27 | observed | Observed world_mesh_assembly at Boxer; individual hidden contact/effect or emitter location is not independently resolved. World-space assembly/effect footprint, reconciled with factory page 2-47 and the live callback. This locates the moving assembly, not a hidden coil bobbin. |
 | coil.solenoid-28 | pinmame.output.solenoid:28 | validated |  |
 | virtual.solenoid-29 | pinmame.output.solenoid:29 | not_applicable |  |
@@ -161,7 +161,7 @@ Coordinates use the retained table's 970 × 2100 bounds. Each placement retains 
 | lamp.lamp-27 | pinmame.output.lamp:27 | validated |  |
 | lamp.lamp-28 | pinmame.output.lamp:28 | validated |  |
 | lamp.lamp-31 | pinmame.output.lamp:31 | validated |  |
-| lamp.lamp-32 | pinmame.output.lamp:32 | unplaced | Fitted Left Hook To Win bulb is omitted from live AllLights. Factory2-45 insert is identified, but a measured frame/control-point fit is required before its drawing can supply coordinates. |
+| lamp.lamp-32 | pinmame.output.lamp:32 | validated |  |
 | lamp.lamp-33 | pinmame.output.lamp:33 | validated |  |
 | lamp.lamp-34 | pinmame.output.lamp:34 | validated |  |
 | lamp.lamp-35 | pinmame.output.lamp:35 | validated |  |
@@ -208,40 +208,40 @@ Coordinates use the retained table's 970 × 2100 bounds. Each placement retains 
 | lamp.lamp-86 | pinmame.output.lamp:86 | validated |  |
 | lamp.lamp-87 | pinmame.output.lamp:87 | not_applicable |  |
 | lamp.lamp-88 | pinmame.output.lamp:88 | not_applicable |  |
-| lamp.lamp-91 | pinmame.output.lamp:91 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-92 | pinmame.output.lamp:92 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-93 | pinmame.output.lamp:93 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-94 | pinmame.output.lamp:94 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-95 | pinmame.output.lamp:95 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-96 | pinmame.output.lamp:96 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-97 | pinmame.output.lamp:97 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-98 | pinmame.output.lamp:98 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-101 | pinmame.output.lamp:101 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-102 | pinmame.output.lamp:102 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-103 | pinmame.output.lamp:103 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-104 | pinmame.output.lamp:104 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-105 | pinmame.output.lamp:105 | unplaced | Resolve the 4094 output pin to serial-board connector routing before classifying this unbound exported bit as a physical emitter or unused output. |
-| lamp.lamp-106 | pinmame.output.lamp:106 | unplaced | Resolve the 4094 output pin to serial-board connector routing before classifying this unbound exported bit as a physical emitter or unused output. |
-| lamp.lamp-107 | pinmame.output.lamp:107 | unplaced | Resolve the 4094 output pin to serial-board connector routing before classifying this unbound exported bit as a physical emitter or unused output. |
-| lamp.lamp-108 | pinmame.output.lamp:108 | unplaced | Resolve the 4094 output pin to serial-board connector routing before classifying this unbound exported bit as a physical emitter or unused output. |
-| lamp.lamp-111 | pinmame.output.lamp:111 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-112 | pinmame.output.lamp:112 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-113 | pinmame.output.lamp:113 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-114 | pinmame.output.lamp:114 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-115 | pinmame.output.lamp:115 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-116 | pinmame.output.lamp:116 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-117 | pinmame.output.lamp:117 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-118 | pinmame.output.lamp:118 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-121 | pinmame.output.lamp:121 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-122 | pinmame.output.lamp:122 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-123 | pinmame.output.lamp:123 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-124 | pinmame.output.lamp:124 | observed | A-21991-1 physical quantity 2 versus one rendered bar Light; retained table lacks separate emitter centers. |
-| lamp.lamp-125 | pinmame.output.lamp:125 | unplaced | Resolve the 4094 output pin to serial-board connector routing before classifying this unbound exported bit as a physical emitter or unused output. |
-| lamp.lamp-126 | pinmame.output.lamp:126 | unplaced | Resolve the 4094 output pin to serial-board connector routing before classifying this unbound exported bit as a physical emitter or unused output. |
-| lamp.lamp-127 | pinmame.output.lamp:127 | unplaced | Resolve the 4094 output pin to serial-board connector routing before classifying this unbound exported bit as a physical emitter or unused output. |
-| lamp.lamp-128 | pinmame.output.lamp:128 | unplaced | Resolve the 4094 output pin to serial-board connector routing before classifying this unbound exported bit as a physical emitter or unused output. |
-| gi.string-1 | pinmame.output.gi:0 | unplaced | GI collection includes lightmap/reflection helpers; exact individual #44 socket inventory must be reconciled against factory lamp harness and modelled lamp fixtures. No helper count is asserted as bulb quantity. |
-| gi.string-2 | pinmame.output.gi:1 | unplaced | GI collection includes lightmap/reflection helpers; exact individual #44 socket inventory must be reconciled against factory lamp harness and modelled lamp fixtures. No helper count is asserted as bulb quantity. |
+| lamp.lamp-91 | pinmame.output.lamp:91 | validated |  |
+| lamp.lamp-92 | pinmame.output.lamp:92 | validated |  |
+| lamp.lamp-93 | pinmame.output.lamp:93 | validated |  |
+| lamp.lamp-94 | pinmame.output.lamp:94 | validated |  |
+| lamp.lamp-95 | pinmame.output.lamp:95 | validated |  |
+| lamp.lamp-96 | pinmame.output.lamp:96 | validated |  |
+| lamp.lamp-97 | pinmame.output.lamp:97 | validated |  |
+| lamp.lamp-98 | pinmame.output.lamp:98 | validated |  |
+| lamp.lamp-101 | pinmame.output.lamp:101 | validated |  |
+| lamp.lamp-102 | pinmame.output.lamp:102 | validated |  |
+| lamp.lamp-103 | pinmame.output.lamp:103 | validated |  |
+| lamp.lamp-104 | pinmame.output.lamp:104 | validated |  |
+| lamp.lamp-105 | pinmame.output.lamp:105 | not_applicable |  |
+| lamp.lamp-106 | pinmame.output.lamp:106 | not_applicable |  |
+| lamp.lamp-107 | pinmame.output.lamp:107 | not_applicable |  |
+| lamp.lamp-108 | pinmame.output.lamp:108 | not_applicable |  |
+| lamp.lamp-111 | pinmame.output.lamp:111 | validated |  |
+| lamp.lamp-112 | pinmame.output.lamp:112 | validated |  |
+| lamp.lamp-113 | pinmame.output.lamp:113 | validated |  |
+| lamp.lamp-114 | pinmame.output.lamp:114 | validated |  |
+| lamp.lamp-115 | pinmame.output.lamp:115 | validated |  |
+| lamp.lamp-116 | pinmame.output.lamp:116 | validated |  |
+| lamp.lamp-117 | pinmame.output.lamp:117 | validated |  |
+| lamp.lamp-118 | pinmame.output.lamp:118 | validated |  |
+| lamp.lamp-121 | pinmame.output.lamp:121 | validated |  |
+| lamp.lamp-122 | pinmame.output.lamp:122 | validated |  |
+| lamp.lamp-123 | pinmame.output.lamp:123 | validated |  |
+| lamp.lamp-124 | pinmame.output.lamp:124 | validated |  |
+| lamp.lamp-125 | pinmame.output.lamp:125 | not_applicable |  |
+| lamp.lamp-126 | pinmame.output.lamp:126 | not_applicable |  |
+| lamp.lamp-127 | pinmame.output.lamp:127 | not_applicable |  |
+| lamp.lamp-128 | pinmame.output.lamp:128 | not_applicable |  |
+| gi.string-1 | pinmame.output.gi:0 | observed | Nine of the eighteen sockets are observed only: R1, R2, R7, R12 and R18 because only one machine shows their wires, R3, R4 and R9 because their wires run out of sight, and R16 because no second picture encloses it. Undersides photographed with the harness folded back would settle them. |
+| gi.string-2 | pinmame.output.gi:1 | observed | Eight of the sixteen sockets are observed only: L1, L3, L5 and L9 under the harness, L14 and L16 because only one machine shows their wires, and L2 and L13 because no second picture encloses them. Undersides photographed with the harness folded back would settle them. |
 | gi.string-3 | pinmame.output.gi:2 | not_applicable |  |
 | gi.string-4 | pinmame.output.gi:3 | not_applicable |  |
 | gi.string-5 | pinmame.output.gi:4 | not_applicable |  |

@@ -2,6 +2,8 @@
 
 VPX SHA-256 e1a52381d34b086667f55b1feefcf77c6865f15dc4292ef0b540bdf8ba049560. Exact bounds 0, 0, 970, 2100. Each point keeps its exact extracted JSON SHA or exported world-space OBJ SHA. A validated contact or insert point is distinct from an observed assembly/fixture projection.
 
+The rows record what the table holds. The definition takes the switches 31 to 35, 51, 52 and 73, the lamps 32 and 91 to 128, the solenoids 2, 6, 8, 12, 17, 18, 20, 21, 22 and 26 and the G.I. strings from the photo register instead; the row of solenoid 8 names the fixed danger-zone post, which that coil does not move.
+
 World-space export SHA-256 a3af01801adc3f8badfee5a6a501909433202368581a13cea45fc714a7007cf0; 44,122,125 bytes. Command: vpxtool export obj <retained Champion Pub (1998).vpx> --units vpu --output-dir <external world-geometry>. OBJ X/Y are retained VPX player-view X/Y; exporter negates vertical Z only. Independent flipper pivots, RopePopper and scoop capture controls reconcile the assembly footprints.
 
 | Binding | Status | Object | Raw X | Raw Y | Method / hash |

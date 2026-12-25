@@ -20,6 +20,8 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, wri
 from pinmame_game_defs.spatial import _round_point
 from pinmame_game_defs.workspace import pinmame_source_at, resolve_working_root
 
+import champion_pub_spatial
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = "bally.champion-pub.1998"
@@ -93,8 +95,22 @@ def device(kind: str, label: str, group: str, address: int, *, availability: str
 
 
 def add_spatial(item: dict[str, Any], data: dict[str, Any], role: str) -> None:
-	key = f"{item['binding']['group']}:{item['binding']['device']}"
-	record = data["positions"].get(key)
+	group, address = item["binding"]["group"], item["binding"]["device"]
+	kind = group.split(".")[-1]
+	measured = champion_pub_spatial.placements(kind, address)
+	if measured:
+		item["spatial"] = {
+			"status": "observed" if any(status == "observed" for _, status, _ in measured) else "validated",
+			"placements": [
+				{"id": f"{item['id']}.placement-{index}", "role": role, "space": "playfield", "x": x, "y": y, "provenance": provenance(*refs, status=status)}
+				for index, ((x, y), status, refs) in enumerate(measured, 1)
+			],
+		}
+		if note := champion_pub_spatial.NOTES.get((kind, address)):
+			physical = item.setdefault("physical", {})
+			physical["notes"] = f"{physical.get('notes', '')} {note}".strip()
+		return
+	record = data["positions"].get(f"{group}:{address}")
 	if not record:
 		return
 	placements = []
@@ -227,7 +243,7 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 		"coverage": data["coverage"], "drivers": data["drivers"], "inputs": inputs(data), "outputs": outputs(data),
 		"displays": [{"id": "display.main", "label": "Main Dot Matrix Display", "kind": "dmd", "width": 128, "height": 32,
 			"controller_index": 0, "provenance": provenance(CORE, MANUAL), "spatial": not_applicable("cabinet_or_service", CORE, MANUAL)}],
-		"mechanisms": data["mechanisms"], "relationships": data["relationships"], "sources": data["sources"],
+		"mechanisms": data["mechanisms"], "relationships": data["relationships"], "sources": data["sources"] + champion_pub_spatial.sources(),
 		"knowledge": {"path": KNOWLEDGE_PATH.as_posix(), "status": data["knowledge_status"]}, "conflicts": data["conflicts"],
 	}
 
@@ -246,7 +262,7 @@ def spatial_report(definition: dict[str, Any], data: dict[str, Any]) -> dict[str
 		"coordinate_convention": "x=0 left, x=1 right; y=0 rear, y=1 front; normalized VPX/player view.",
 		"bounds": data["bounds"], "transformation": "x/right, y/bottom, rounded with the repository spatial helper to six decimals.",
 		"extraction": data["extraction"], "source_artifacts": data["artifacts"], "world_mesh": data["world_mesh"],
-		"manual_reconciliation": data["manual_reconciliation"],
+		"manual_reconciliation": data["manual_reconciliation"], "photo_register": champion_pub_spatial.report(),
 		"devices": records, "coverage": definition["coverage"], "promotion_decision": data["promotion_decision"]}
 
 
@@ -309,6 +325,7 @@ def verify_evidence(root: Path = ROOT) -> None:
 	digest = hashlib.sha256(json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 	if len(rows) != extraction["file_count"] or sum(row["bytes"] for row in rows) != extraction["total_bytes"] or digest != extraction["manifest_sha256"]:
 		raise RuntimeError("Retained Champion Pub extraction manifest drift")
+	champion_pub_spatial.verify_retained()
 	print("Champion Pub retained source bytes and complete extraction verified.")
 
 
