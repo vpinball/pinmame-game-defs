@@ -187,9 +187,9 @@ class JurassicParkTests(unittest.TestCase):
         self.assertEqual({"emitter"}, {p["role"] for p in gi["spatial"]["placements"]})
         self.assertEqual(33, len(set(self.places(gi))))
 
-    def test_only_the_subway_switches_stay_observed(self):
+    def test_parts_without_a_settled_place_stay_observed(self):
         open_ids = {p["id"] for d in self.machine["inputs"] + self.machine["outputs"] for p in d["spatial"].get("placements", []) if p["provenance"]["status"] != "validated"}
-        self.assertEqual({"switch.t-rex-trough.sensor-sw59", "switch.right-scoop-trough.sensor-sw60"}, open_ids)
+        self.assertEqual({"switch.t-rex-trough.sensor-sw59", "switch.right-scoop-trough.sensor-sw60", "lamp.outputs-17.emitter-l17", "lamp.outputs-18.emitter-l18", "device.gi.emitter-32", "device.gi.emitter-33"}, open_ids)
         self.assertEqual({"observed"}, {self.switches[n]["spatial"]["status"] for n in (59, 60)})
         report = load_json(ROOT / "reports/spatial/data-east/jurassic-park-1993.json")
         self.assertEqual("pinmame-spatial-blockers", report["format"])
@@ -206,13 +206,15 @@ class JurassicParkTests(unittest.TestCase):
         self.assertEqual(0.025, raised["limit"])
         for row in raised["placements"]:
             if row["part"] in raised["stability"]:
-                self.assertEqual("validated", row["status"])
+                misses = raised["other_machines_off_by_pixels"].get(row["part"], {})
+                self.assertEqual("observed" if max(misses.values(), default=0) > 14 else "validated", row["status"], row["part"])
                 self.assertLessEqual(raised["stability"][row["part"]]["worst"], raised["limit"], row["part"])
         self.assertEqual({17, 18, 33, 34, 57, 58, 46, 37, 2, 47, 48, 60}, {row["address"] for row in raised["placements"] if row["group"] == "lamp"})
         for top, bottom in ((18, 17), (34, 33), (58, 57)):
             part = {row["address"]: row["part"] for row in raised["placements"] if row["group"] == "lamp"}
             self.assertGreater(raised["parts"][part[top]]["height"], raised["parts"][part[bottom]]["height"])
         self.assertEqual({"33", "34", "59"}, set(raised["table_objects_elsewhere"]))
+        self.assertEqual({"box-spot", "gate-spot", "left-scoop-top", "left-scoop-bottom"}, set(raised["other_machines_off_by_pixels"]))
 
     def test_published_placements_keep_their_ids(self):
         ids = [p["id"] for d in self.machine["inputs"] + self.machine["outputs"] for p in d["spatial"].get("placements", [])]

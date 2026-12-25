@@ -26,7 +26,7 @@ FOLDERS = {
 	"scan": ("PINMAME_MANUALS_ROOT", PHOTOS / "playfield-scan", "fbbea86c53b12e8b95434e76e0d8b19b00612ce7547fb0738b6a4cdda7773bf5"),
 }
 CAMERAS = Path("tools/seeds/data-east/jurassic-park-1993-photo-cameras.json")
-CAMERAS_SHA = "6e3a68ce79ccf51ba7b7160fc82948e5fc52e5a84b475d43b5aaed328047b695"
+CAMERAS_SHA = "ac0c4f879cbcd185e2dbe35fa0237901425f48c4c574a588d373f82658a4a7b0"
 
 Planned = str | tuple[str, ...]
 WINDOWS: dict[int, Planned] = {
@@ -153,7 +153,7 @@ PROJECTIONS: dict[placements.Key, str] = {
 	**{("lamp", n): _WINDOW for n in WINDOWS if n not in (1, 10, 19, 28, 37, 55, 64)}, **{("lamp", n): "the two windows in the board; one bulb stands below each" for n in (1, 19, 28, 55)},
 	("lamp", 10): "the window in the board, and the hole at the rear behind the captive ball, in which the second bulb stands", ("lamp", 37): "the T-Rex window of the map, and the bulb on the T-Rex paddock's box, which stands above the board",
 	("lamp", 64): "the wide window in the board; both bulbs stand below it", **{("lamp", lamp): _BUMPER + "; the bulb is in the bumper's body" for _, _, lamp in BUMPERS.values()},
-	**{("lamp", n): _SCOOP for n in (17, 18, 33, 34, 57, 58)}, **{("lamp", n): _ARCH for n in (2, 47, 48, 60)}, ("lamp", 46): "the lamps on the gate over the entrance of the right ramp, the left one first",
+	**{("lamp", n): _SCOOP for n in (33, 34, 57, 58)}, **{("lamp", n): _SCOOP + ". Measured on one machine; on others the bracket holds the caps elsewhere" for n in (17, 18)}, **{("lamp", n): _ARCH for n in (2, 47, 48, 60)}, ("lamp", 46): "the lamps on the gate over the entrance of the right ramp, the left one first",
 	**{("switch", n): "the slot in the board in which the rollover's wire stands" for n in ROLLOVERS}, **{("switch", n): _TARGET for n in TARGETS}, **{("switch", n): _TREX for n in TREX_SWITCHES},
 	**{("switch", switch): _BUMPER for switch, _, _ in BUMPERS.values()}, **{("solenoid", coil): _BUMPER for _, coil, _ in BUMPERS.values()},
 	**{(group, address): _HOLE for pair in KICK_HOLES.values() for group, address in zip(("switch", "solenoid"), pair)}, **{(group, address): _SLING for pair in SLINGSHOTS.values() for group, address in zip(("switch", "solenoid"), pair)},
@@ -164,7 +164,7 @@ PROJECTIONS: dict[placements.Key, str] = {
 	**{("solenoid", n): _TREX for n in TREX_CONTROLS}, ("solenoid", 2): _TROUGH_END + ", from which the coil lifts it into the shooter lane", ("solenoid", 3): "the front end of the shooter lane's slot, where the launcher's plunger strikes the ball",
 	("solenoid", 6): "the hole of the diverter's pivot in the board", ("solenoid", 9): "the slot in the raptor pit's lane, along which the kicker strikes the ball",
 	("solenoid", 16): "the coil of the Lock Ball Assembly below the board, on two photographs of one machine; the manual's coil drawing prints its number 0.01 away",
-	("solenoid", GI): "the playfield bulbs that the relay switches, each its socket's hole in the board, the clip socket on a slingshot or lane guide, or the spotlight; the last two are the spotlights on the ramp's gate and on the T-Rex paddock's box. The relay is on the power supply board",
+	("solenoid", GI): "the playfield bulbs that the relay switches, each its socket's hole in the board, the clip socket on a slingshot or lane guide, or the spotlight; the last two are the spotlights on the ramp's gate and on the T-Rex paddock's box, measured on one machine each, which stand elsewhere on others. The relay is on the power supply board",
 	("solenoid", 25): "the two holes of the flash lamps in the raptor pit", ("solenoid", 26): "the hole at the right front, the hole of the dome on the right side and the window beside it",
 	("solenoid", 27): "the four windows along the two orbits", ("solenoid", 28): "windows 1, 3 and 5 under the right ramp and the hole of the red dome in the rear right corner",
 	("solenoid", 29): "windows 2, 4 and 6 under the right ramp and the hole of the red dome in the rear left corner", ("solenoid", 30): "the hole at the left front, the hole of the dome on the left side and the window beside it",
@@ -242,6 +242,26 @@ def _subway(seed: dict[str, Any], points: dict[str, register.Point]) -> dict[str
 	return result
 
 
+def _elsewhere(seed: dict[str, Any], points: dict[str, register.Point], located: dict[str, Any]) -> dict[str, dict[str, float]]:
+	"""How many pixels the place of a part, measured on one machine, misses the same part on photographs of other machines."""
+	bounds, result = tuple(seed["bounds"]), {}
+	for part, reads in seed["elsewhere"].items():
+		place, result[part] = located["parts"][part], {}
+		for key, read in reads.items():
+			photo = seed["photos"][key]
+			size = (photo["image"]["width"], photo["image"]["height"])
+			camera = cameras.solve_camera(photo["start"], size, camera_stability._controls(photo, seed["levels"], bounds, points), photo.get("focal"))
+			seen = cameras.image_of(camera, size, [place["x"] * bounds[0], place["y"] * bounds[1], -place["height"]])
+			result[part][key] = round(math.dist(seen, photo["reads"][read]), 1)
+	return result
+
+
+def _elsewhere_reason(seed: dict[str, Any], misses: dict[str, float]) -> str:
+	seen = " and ".join(f"{miss} pixels on the {seed['photos'][key]['machine']}" for key, miss in misses.items() if miss > seed["pixel_limit"])
+	return (f"it was measured on one machine, and it does not stand there on every machine: seen from there, the part is off by {seen}, more than the {seed['pixel_limit']} allowed. "
+		"Resolution path: photographs of the part from two sides on further machines, to say where it usually stands")
+
+
 def _drawn_subway(chute: dict[str, Any], points: dict[str, register.Point], bounds: tuple[float, float]) -> dict[str, register.Point]:
 	"""Where the assembly drawing puts the switches when its three ball holes are laid over the board's: a bottom view, so mirrored, over two pages."""
 	left = chute["manual"][0]
@@ -265,7 +285,8 @@ def _drawn_subway(chute: dict[str, Any], points: dict[str, register.Point], boun
 @functools.lru_cache(maxsize=2)
 def _measured(root: Path, digests: tuple[str, ...]) -> str:
 	seed, points = camera_seed(root), matched(root)
-	return json.dumps({"located": cameras.evaluate(seed, points), "stability": camera_stability.evaluate(seed, points, lens_range="controls"), "lenses": camera_stability.lens_ranges(seed, points), "subway": _subway(seed, points)})
+	located = cameras.evaluate(seed, points)
+	return json.dumps({"located": located, "elsewhere": _elsewhere(seed, points, located), "stability": camera_stability.evaluate(seed, points, lens_range="controls"), "lenses": camera_stability.lens_ranges(seed, points), "subway": _subway(seed, points)})
 
 
 def measured(root: Path) -> dict[str, Any]:
@@ -293,7 +314,9 @@ def raised_rows(root: Path) -> list[dict[str, Any]]:
 		for end, part in parts:
 			item, seen = seed["parts"][part], result["located"]["parts"][part]
 			place = points[item["object"]] if "object" in item else (seen["x"], seen["y"])
-			row(key, end, part, place, result["stability"][part]["worst"], cameras._photos_of(item), "table object, confirmed by photographs" if "object" in item else "measured on photographs")
+			misses = result["elsewhere"].get(part, {})
+			reason = _elsewhere_reason(seed, misses) if any(miss > seed["pixel_limit"] for miss in misses.values()) else None
+			row(key, end, part, place, result["stability"][part]["worst"], cameras._photos_of(item) | set(misses), "table object, confirmed by photographs" if "object" in item else "measured on photographs", reason)
 	for number, item in result["subway"].items():
 		row(("switch", int(number)), f"sw{number}", f"subway switch {number}", (item["x"], item["y"]), max(item["worst"].values()), set(item["photos"]), "measured on photographs at the drawing's depth", _subway_reason(number, item, seed["limit"]))
 	return rows
@@ -338,7 +361,7 @@ def report(definition: dict[str, Any], root: Path) -> dict[str, Any]:
 	data["raised"] = {
 		"limit": seed["limit"], "pixel_limit": seed["pixel_limit"], "read_by": seed["read_by"], "levels": seed["levels"], "lenses_tried": result["lenses"], "stability": result["stability"], "parts": parts, "placements": raised,
 		"further_machines": {part: {"part": other, "apart": round(register.distance((parts[part]["x"], parts[part]["y"]), (parts[other]["x"], parts[other]["y"])), 3)} for part, other in FURTHER.items()},
-		"subway": result["subway"], "table_objects_elsewhere": {str(n): {"object": name, "x": points[name][0], "y": points[name][1], "apart": round(register.distance(points[name], places[n]), 3)} for n, name in MISPLACED.items()},
+		"other_machines_off_by_pixels": result["elsewhere"], "subway": result["subway"], "table_objects_elsewhere": {str(n): {"object": name, "x": points[name][0], "y": points[name][1], "apart": round(register.distance(points[name], places[n]), 3)} for n, name in MISPLACED.items()},
 		"not_used": seed["not_used"],
 		"photos": {key: {"image": photo["image"]["path"], "sha256": photo["image"]["sha256"], "machine": photo["machine"], **result["located"]["photos"][key]} for key, photo in seed["photos"].items()}}
 	return data
@@ -362,8 +385,10 @@ def report_markdown(data: dict[str, Any]) -> str:
 		lines.append(f"| `{name}` | {item['x']} | {item['y']} | {item['height']} | {item['photos']} | {f'`{item['object']}`, {item['offset']}' if 'object' in item else '-'} | {stable['read_error_pixels']} | {stable['worst']} | {stable['mixed']} |")
 	lines += ["", "The parts whose names end in `-m2` are the same parts on other machines. They are compared and decide nothing:", "", "| Part | On other machines | Apart |", "| --- | --- | ---: |",
 		*(f"| `{part}` | `{item['part']}` | {item['apart']} |" for part, item in raised["further_machines"].items()), "",
-		"The two lamps of the left scoop and the two spotlights of the illumination rest on one machine each. On the right scoop the two machines carry the green and the clear cap the other way round, so a scoop's lamps are told apart "
-		"by their height, as the names Top and Bottom say.", "", "## The subway's switches", "",
+		"The two lamps of the left scoop and the two spotlights of the illumination were measured on one machine each, and other machines carry them elsewhere. The table says how far, in pixels, the measured place misses the "
+		f"part on photographs of other machines; {raised['pixel_limit']} are allowed. These four places stay observed.", "", "| Part | Photograph | Off by, pixels |", "| --- | --- | ---: |",
+		*(f"| `{part}` | `{key}` | {miss} |" for part, misses in raised["other_machines_off_by_pixels"].items() for key, miss in misses.items()), "",
+		"On the right scoop the two machines carry the green and the clear cap the other way round, so a scoop's lamps are told apart by their height, as the names Top and Bottom say.", "", "## The subway's switches", "",
 		"Switches 59 and 60 sit below the clear subway that leads from the T-Rex, with a side arm from the right scoop, to the right up-kicker. One photograph each of two machines shows them. The manual's Under Chute Assembly drawing "
 		"(printed page 69) gives the channel's depth, so each photograph places the switch by itself, and the published place is the mean of both. Both switches stay observed. The wires name the switches: white-orange at 59, white-yellow at 60.", "",
 		"| Switch | x | y | Heights | The two photographs apart | Read errors, pixels | Farthest that one photograph alone can put it | Drawing laid over the board's holes | Apart |", "| ---: | ---: | ---: | --- | ---: | --- | --- | --- | ---: |"]

@@ -830,9 +830,9 @@ def transcriptions() -> dict[str, str]:
         "## Flash lamps and illumination\n\n"
         "- The raptor pit has two holes for flash lamps. A third raptor bulb, which the schematic prints for bank 1R, has no hole on any board.\n"
         "- The undersides show two illumination strings on the playfield: violet wires at the rear and right, yellow ones at the front. They feed 31 sockets in the holes and on the slingshots and lane guides that the register lists.\n"
-        "- Two spotlights stand above the board, one on the gate over the right ramp's entrance and one on the box of the T-Rex paddock.\n\n"
+        "- Two spotlights stand above the board, one on the gate over the right ramp's entrance and one on the box of the T-Rex paddock. Neither stands in the same place on every machine.\n\n"
         "## Lamps above the board\n\n"
-        "- Each scoop carries two bulbs under coloured caps on one bracket, one above the other. On the right scoop post 4249640 and listing 40874 carry the green and the clear cap the other way round.\n"
+        "- Each scoop carries two bulbs under coloured caps on one bracket, one above the other. On the right scoop post 4249640 and listing 40874 carry the green and the clear cap the other way round. The left scoop's caps stand elsewhere on listings 40874, 40144 and 40258 than on post 4249640.\n"
         "- The gate over the right ramp's entrance carries two lamps, the two bulbs of lamp 46. The second bulb of lamp 37 stands on the paddock's box.\n"
         "- The letters T, R, E and X stand on a raised arch over the left return lane.\n\n"
         "## Below the board\n\n"
@@ -1106,7 +1106,7 @@ board's holes agree on where they are, except in bank 1R: it has two bulbs in th
 fourth bulbs of 4R and 5R stand under the red domes in the rear corners. Only playfield bulbs are placed. Output 11 is a physical general-illumination relay (K-1): asserting it cuts GI, although
 PinMAME models it as a reversed #44 6.3 VAC brightness output. The manual fuses four 6.3 VAC GI strings (F1 Playfield, F2 Backbox Door & Speaker Panel, F3 Playfield
 & Coin Door, F4 Backbox Door). On the playfield, wired undersides show a violet string at the rear and right and a yellow one at the front, together 31 sockets, and two spotlights stand above
-the board: one on the gate over the right ramp's entrance, one on the T-Rex paddock's box. Outputs 12-15 are the T-Rex direction and motor relays and 13 the jaw coil; 16 is the trough lock-out; 17-21 the turbo
+the board: one on the gate over the right ramp's entrance, one on the T-Rex paddock's box. Other machines have both spotlights elsewhere; they are placed as one machine has them. Outputs 12-15 are the T-Rex direction and motor relays and 13 the jaw coil; 16 is the trough lock-out; 17-21 the turbo
 bumpers and slingshots, and 22 the cabinet shaker. Output 23 is the game-on / switched-solenoid enable, 24, 33-36 and 50 dead addresses, 45-48 PinMAME's synthetic flipper
 states (only while 23 is on), 49 the shared simulator output and 51-64 return zero. Outputs 37-44 are the CPU board's printer port. The ROM can print its audits
 (Adjustment 53, PRINTER INTERFACE), but it sends a character only when a printer reports ready, and PinMAME models no such signal, so these lines stay 0.
@@ -1114,7 +1114,7 @@ states (only while 23 is on), 49 the shared simulator output and 51-64 return ze
 Lamps 1-64 are all fitted. The credit button lamp (9) is in the cabinet; 1, 10, 19, 28, 46, 55 and 64 print (2 Bulbs); 31, 32 and 62 are the turbo-bumper bulbs; 41-45 spell CHAOS.
 The retained table lights 31, 32 and 62 from the bumper solenoids as an effect, drives lamps through Controller.ChangedLamps with nFadeL/nFadeLm twins for glow, and models only a coloured
 glow for the scoop and gate lamps. On a real machine each scoop has two capped bulbs on its bracket, one above the other (left 18 over 17, center 34 over 33, right 58 over 57). The owners' machines
-differ in which cap is green on the right scoop, so tell the two apart by height. Lamp 46 is a pair on the gate over the right ramp's entrance. The second bulb of 37 stands on the T-Rex paddock's box, and the
+differ in which cap is green on the right scoop, so tell the two apart by height. The left scoop's caps do not stand in one place on every machine, so 17 and 18 are placed as one machine has them. Lamp 46 is a pair on the gate over the right ramp's entrance. The second bulb of 37 stands on the T-Rex paddock's box, and the
 second bulb of 10 in a hole at the rear that it shares with a flash lamp of bank 8R. The four arch lamps 2, 47, 48 and 60 stand on a raised arch over the left return lane.
 
 ## Recreation notes

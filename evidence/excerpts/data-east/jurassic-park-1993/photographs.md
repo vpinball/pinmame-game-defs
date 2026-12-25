@@ -19,11 +19,11 @@ The pictures lie under `external:pinmame-manuals/by-machine/data-east.jurassic-p
 
 - The raptor pit has two holes for flash lamps. A third raptor bulb, which the schematic prints for bank 1R, has no hole on any board.
 - The undersides show two illumination strings on the playfield: violet wires at the rear and right, yellow ones at the front. They feed 31 sockets in the holes and on the slingshots and lane guides that the register lists.
-- Two spotlights stand above the board, one on the gate over the right ramp's entrance and one on the box of the T-Rex paddock.
+- Two spotlights stand above the board, one on the gate over the right ramp's entrance and one on the box of the T-Rex paddock. Neither stands in the same place on every machine.
 
 ## Lamps above the board
 
-- Each scoop carries two bulbs under coloured caps on one bracket, one above the other. On the right scoop post 4249640 and listing 40874 carry the green and the clear cap the other way round.
+- Each scoop carries two bulbs under coloured caps on one bracket, one above the other. On the right scoop post 4249640 and listing 40874 carry the green and the clear cap the other way round. The left scoop's caps stand elsewhere on listings 40874, 40144 and 40258 than on post 4249640.
 - The gate over the right ramp's entrance carries two lamps, the two bulbs of lamp 46. The second bulb of lamp 37 stands on the paddock's box.
 - The letters T, R, E and X stand on a raised arch over the left return lane.
 
