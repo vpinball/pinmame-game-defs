@@ -12,7 +12,7 @@ Authority follows the runbook: the operating, preliminary and parts manuals for 
 location, the ROM's own coil, lamp and switch tests for the printed-to-public pairing, the known-working
 v2.4 script for runtime bindings and pinned PinMAME for topology. Coordinates come from the v2.4 table's
 objects, checked against the manual's location drawings and against a photograph of a bare reproduction
-playfield. ``--verify-evidence`` finds the retained files through PINMAME_VPX_SOURCES_ROOT,
+playfield, or from ``tools/dungeons_dragons_register.py``, which measures bare boards, undersides and Figure IIa. ``--verify-evidence`` finds the retained files through PINMAME_VPX_SOURCES_ROOT,
 PINMAME_MANUALS_ROOT and PINMAME_REVIEW_ARTIFACTS_ROOT, names a root that is not set and needs at least one.
 """
 
@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
 
 import drawing_callouts  # noqa: E402
+import dungeons_dragons_register as register  # noqa: E402
 import photo_fit  # noqa: E402
 from build_external_evidence_manifest import check_manifest  # noqa: E402
 from dungeons_dragons_data import (  # noqa: E402
@@ -74,6 +75,8 @@ RUNTIME = "runtime.dungeons-dragons.harness"
 CALLOUTS = "review.dungeons-dragons.drawing-callouts"
 REPRODUCTION = "photo.dungeons-dragons.reproduction-playfield"
 OWNER_PHOTOS = "photo.dungeons-dragons.owner-photographs"
+BOARD_PHOTOS = "photo.dungeons-dragons.board-photographs"
+REGISTER = "review.dungeons-dragons.photo-register"
 
 CONTROL_BOARD = "A084-91786 control board"
 SWITCH_PARTS = {
@@ -92,21 +95,21 @@ SWITCH_NOTES = {
 	11: "The cabinet sheet marks it EUROPE ONLY.",
 	12: "Two star rollovers in series along the lane, wired in parallel. While the Auto Saver is active, a closure fires the left ball saver (20).",
 	13: "Two star rollovers in series along the lane, wired in parallel. While the Auto Saver is active, a closure fires the right ball saver (18).",
-	21: "Two contacts in parallel, one near each end of the slingshot's rubber. The table draws one wall for both, so each is placed at its number on Figure IIa.",
-	22: "Two contacts in parallel, one near each end of the slingshot's rubber. The table draws one wall for both, so each is placed at its number on Figure IIa.",
+	21: "Two contacts in parallel, one near each end of the slingshot's rubber. Each stands at the inner end of its own oval opening, where Figure IIa draws the contact against the rubber.",
+	22: "Two contacts in parallel, one near each end of the slingshot's rubber. Each stands at the inner end of its own oval opening, where Figure IIa draws the contact against the rubber.",
 	23: "Under the ball that rests against the left kicker (8).",
-	24: "Under the ball that rests against the right kicker (9). Figure IIa prints 24 up the kicker lane, 0.085 from the table's rollover, and the slot on the reproduction playfield lies 0.042 behind it, so the position stays unconfirmed.",
+	24: "Under the ball that rests against the right kicker (9). The position is the front end of the kicker's slot, where Figure IIa draws the plunger's tip; the table's rollover lies 0.021 in front of it.",
 	31: "Closed while the target block is down. The manual and the ROM call it EMPTY; the switch sheet prints LEFT HIDE A BALL UP. The harness settles the sense: closed alone, the ROM fires the left teleport coil (10) again and again until it opens; closed together with 32 it reports a captured ball.",
 	32: "Closed by a ball trapped in the lowered block. Closed on its own, the ROM keeps serving balls.",
 	33: "Front target of three in line. A ball can reach it only while the right teleport is down, which lowers the ramp in front of it.",
 	36: "First rollover of the inclined lane at the upper left.",
 	37: "Second rollover of the inclined lane at the upper left.",
-	38: "Wire gate at the hole through which the inclined lane passes the back panel. A ball that closes it and then rolls back down the lane earns the skill shot. The manual calls it SKILL 3 TOP, after its place above the two rollovers. Figure IIa prints 38 over the upper rollover slot, which belongs to 37, so the drawing does not settle this position.",
+	38: "Wire gate at the hole through which the inclined lane passes the back panel. A ball that closes it and then rolls back down the lane earns the skill shot. The manual calls it SKILL 3 TOP, after its place above the two rollovers. Figure IIa prints 38 over the upper rollover slot, which belongs to 37, so the number does not settle this position. The gate hangs behind the upright back panel: no photograph found shows it together with enough of the playfield to measure it.",
 	39: "Closed while the target block is down. The manual and the ROM call it EMPTY; the switch sheet prints RIGHT HIDE A BALL UP. The harness settles the sense: closed alone, the ROM fires the right teleport coil (11) again and again until it opens; closed together with 40 it reports a captured ball.",
 	40: "Closed by a ball trapped in the lowered block. Closed on its own, the ROM keeps serving balls.",
-	41: "Gate at the lower end of the left wire ramp, which the ball leaves toward the playfield. The identification table prints LEFT RETURN LANE, the switch sheet LEFT BOTTOM GATE and the ROM LEFT GATE.",
+	41: "Gate at the lower end of the left wire ramp, which the ball leaves toward the playfield. The identification table prints LEFT RETURN LANE, the switch sheet LEFT BOTTOM GATE and the ROM LEFT GATE. Owners place the gate at the left teleport, with its contact below the board (Pinside posts 7498751 and 8237716); no photograph found shows it fitted. The two leaf contacts beside the teleport on the undersides carry the wires of 31 and 32.",
 	42: "Gate at the exit of the plastic ramp behind the back panel. The Dungeon Level, the release of the teleports and the Million Shot follow its closing. The rules say the ball breaks this switch; the wiring sheet draws it normally open and the ROM acts when it closes.",
-	43: "Gate behind the three drop targets. Its closing, after the drop targets, qualifies the Million Shot and starts that shot's timer. In the harness it scored nothing without a right teleport capture; the drop targets scored either way.",
+	43: "Gate at the left of the three drop targets, near the rear of the Bell Tower. Figure IIa draws its slanting bracket, and the position is the middle of it. Its closing, after the drop targets, qualifies the Million Shot and starts that shot's timer. In the harness it scored nothing without a right teleport capture; the drop targets scored either way.",
 	46: "Optical trough position, left; the ball there is the last to be served. Public 1 is a ball present: the detector closes the matrix contact when its beam is broken.",
 	47: "Optical trough position, middle. Public 1 is a ball present: the detector closes the matrix contact when its beam is broken.",
 	48: "Optical trough position in front of the trough eject (12). Public 1 is a ball present: the detector closes the matrix contact when its beam is broken.",
@@ -119,8 +122,8 @@ SOLENOID_NOTES = {
 	10: "Frees a ball held in the left teleport: after a pulse the block stands above the playfield again. No source shows which way the energised plunger moves; the retained tables lower the block while the coil is on and raise it when it goes off. Sheet 1 misprints its connection as CJ6-9; the driver listing and the ROM's coil test give CJ9-3.",
 	11: "Frees a ball held in the right teleport: after a pulse the block stands above the playfield again and the Bell Tower ramp is up. No source shows which way the energised plunger moves; the retained tables lower the block while the coil is on and raise it when it goes off.",
 	12: "Serves the ball at 48 to the shooter lane.",
-	14: "Kicks a ball from the outhole into the trough.",
-	15: "Bolted under the front left corner of the playfield. The position is measured on Figure IIa, whose square 15 stands beside it.",
+	14: "Kicks a ball from the outhole into the trough. The position is the centre of the slanting opening through which the ball drops.",
+	15: "Bolted under the front left corner of the playfield. The position is the middle of the coil on the undersides of two machines.",
 	18: "Turns the gate at the end of the right return lane so that a ball there returns to the flipper; without current the lane is an outlane. The manual calls it FLEXSAVE RIGHT, the ROM RIGHT GATE. In the harness each firing lasted about 1.6 seconds with the factory settings; the manual's initial setting is 1.50 seconds and adjustable.",
 	20: "Turns the gate at the end of the left return lane so that a ball there returns to the flipper; without current the lane is an outlane. The manual calls it FLEXSAVE LEFT, the ROM LEFT GATE. The ROM's coil test shows J07-03 for it, the driver listing and sheet 1 CJ9-10. In the harness each firing lasted about 1.6 seconds with the factory settings; the manual's initial setting is 1.50 seconds and adjustable.",
 }
@@ -133,7 +136,7 @@ BRIGHT_FUSES = {
 # The four bright lights whose fuse board pins backbox sheet 1 prints exchanged.
 BACKBOX_SHEET_PINS = {29: 11, 77: 12, 13: 13, 61: 14}
 LAMP_NOTES = {
-	29: "The rear one of the three bulbs behind the Shield targets, measured on Figure IIb. The table lights it on the rear illumination socket instead, 0.03 away.",
+	29: "The rear one of the three bulbs behind the Shield targets, measured on Figure IIa and on two undersides. The table lights it on the rear illumination socket instead, 0.03 away.",
 	13: "At the centre of the back panel; it flashes while the Million Shot is open.",
 	19: "The insert between the flippers. The identification table adds (BACK PANEL), which belongs to number 72: the rules, a photograph and the reproduction playfield all put EXTRA LIFE between the flippers.",
 	93: "Behind the back panel at the right; it shows that Extra Life is qualified. The manual calls it BRITE EXTRA BALL and marks it SHOOT-AGAIN.",
@@ -148,7 +151,7 @@ GI_LABELS = {
 	"upper-left-lane-slot": "between the inclined lane and the left bumper", "upper-right": "between the top and right bumpers", "right-ramp-upper": "beside the Bell Tower ramp, rear", "right-ramp-lower": "beside the Bell Tower ramp, front",
 	"behind-dust-bank": "behind the Dust targets, in the post area", "left-edge-1": "left edge, rear", "left-edge-2": "left edge, middle", "left-edge-3": "left edge, front", "right-edge-1": "right edge, first from the rear",
 	"right-edge-2": "right edge, second", "right-edge-3": "right edge, third", "right-edge-4": "right edge, fourth", "left-return-upper": "behind the rebound rubber, rear", "left-return-lower": "behind the rebound rubber, front",
-	"left-return-outer": "left edge at the return lane", "left-slingshot": "left slingshot", "right-slingshot": "right slingshot", "million-lane-rear": "Bell Tower, right rear corner", "million-lane-side": "Bell Tower, left of the drop targets",
+	"left-return-outer": "left edge at the return lane", "left-lane": "left lane, rear", "right-return": "between the upper right flipper and the right return lane", "left-slingshot": "left slingshot", "right-slingshot": "right slingshot", "million-lane-rear": "Bell Tower, right rear corner", "million-lane-side": "Bell Tower, left of the drop targets",
 	"dust-bank-1": "Dust targets, left", "dust-bank-2": "Dust targets, middle", "dust-bank-3": "Dust targets, right", "shield-bank-1": "Shield targets, rear", "shield-bank-2": "Shield targets, front",
 	"sword-bank-1": "Sword targets, rear", "sword-bank-2": "Sword targets, front",
 }
@@ -201,6 +204,7 @@ class Placer:
 		# A pixel outside the hull of its page's controls is extrapolated and validates nothing.
 		self.photo_hull = photo_fit.convex_hull(tuple(item["pixel"]) for item in self.photo["controls"])
 		self.drawing_hull = photo_fit.convex_hull(tuple(c["pixel"]) for c in page["controls"])
+		self.register = json.loads(register.SEED.read_text(encoding="utf-8"))
 		self.photo_checks: dict[str, dict] = {}
 		self.used: set[str] = set()
 
@@ -263,7 +267,39 @@ class Placer:
 			x, y = round(point[0], 3), round(point[1], 3)
 			placements.append({"id": f"placement.gi.playfield.{item['name']}", "provenance": provenance(*refs, status=status), "role": "emitter", "space": "playfield", "x": x, "y": y})
 			rows[item["name"]] = {"x": x, "y": y, "method": method, "check": "drawing" if "photo_pixel" in item else item.get("table_light", "none"), "offset": None if offset is None else round(offset, 4), "enclosed": enclosed, "status": status}
+		for name in GI_LABELS:
+			if name not in rows:
+				# The drawing leaves these circles unshaded; the bare boards place them in ``apply_register``.
+				placements.append({"id": f"placement.gi.playfield.{name}", "provenance": provenance(status="observed"), "role": "emitter", "space": "playfield", "x": 0.0, "y": 0.0})
+				rows[name] = {"x": 0.0, "y": 0.0, "method": "", "check": "", "offset": None, "enclosed": False, "status": "observed"}
 		return self.spatial(placements), rows
+
+
+PAGE_SOURCES = {"reproduction": REPRODUCTION, "bell-tower-reproduction": REPRODUCTION, "figure-iia": PRELIMINARY}
+
+
+def apply_register(definition: dict, placer: Placer, gi_rows: dict[str, dict]) -> dict:
+	"""Give the placements that the register supports their coordinate, their sources and their status."""
+	seed = placer.register
+	points = {p["id"]: (d, p) for d in definition["inputs"] + definition["outputs"] for p in d["spatial"].get("placements", [])}
+	measured = {name for name in seed["positions"] if name in points}
+	recorded = {name: (p["x"], p["y"]) for name, (_, p) in points.items()}
+	if measured != set(seed["positions"]) or not set(seed["drawn"]) <= set(points):
+		raise ValueError("the photo register measures placements that the definition lacks")
+	for name, (x, y) in register.place(seed, recorded, placer.points).items():
+		points[name][1].update(x=x, y=y)
+	result = register.verify(definition, seed, placer.points)
+	for name, item in {**result["positions"], **result["drawn"]}.items():
+		pages = [item["page"], *(check["page"] for check in item["checks"] if "page" in check)] if "page" in item else ["figure-iia"]
+		table = [TABLE] if item["keeps_table"] or name in result["drawn"] else []
+		d, placement = points[name]
+		placement["provenance"] = provenance(*table, *(PAGE_SOURCES.get(page, BOARD_PHOTOS) for page in pages), REGISTER, status="validated")
+		d["spatial"] = Placer.spatial(placer, d["spatial"]["placements"])
+		short = name.removeprefix("placement.gi.playfield.")
+		if short in gi_rows:
+			offset = max(check["offset"] for check in item["checks"] if "page" in check)
+			gi_rows[short].update(x=item["x"], y=item["y"], method=item["page"].replace("-", " "), check=", ".join(page.replace("-", " ") for page in pages[1:]), offset=offset, enclosed=item["enclosed"], status="validated")
+	return result
 
 
 def build_inputs(placer: Placer) -> list[dict]:
@@ -379,10 +415,10 @@ def build_solenoids(placer: Placer) -> list[dict]:
 def build_lamp(address: int, placer: Placer) -> dict:
 	if address in RELAY_LAMPS:
 		phase = "A" if address == 47 else "B"
-		d = device("lamp", address, f"solid-state-relay-phase-{phase.lower()}", f"Solid State Relay, Phase {phase}", "control_signal", "unknown", provenance(PRELIMINARY, RUNTIME, status="candidate"))
+		d = device("lamp", address, f"solid-state-relay-phase-{phase.lower()}", f"Solid State Relay, Phase {phase}", "control_signal", "unused", provenance(PRELIMINARY, MANUAL, RUNTIME, BOARD_PHOTOS, status="validated"))
 		d["wiring"] = {"board": CONTROL_BOARD, "driver_transistor": "Q69", "drive_connection": "CJ13-7", "drive_wire": colour("91")}
-		d["physical"] = {"notes": f"Playfield sheet 3 prints SOLID STATE RELAY on phase {phase} of CJ13-7 and draws nothing behind it. Backbox sheet 2 lists the pin with wire 91 and leaves its name blank, the driver listing and the parts manual do not mention it, and the ROM's single lamps test has no entry for it. The ROM flashes the address in its all lamps test only, like the unfitted ones, and never in the scripted play. Whether a relay is fitted, and what it would switch, is unknown."}
-		d["spatial"] = not_applicable("internal_nonvisual", PRELIMINARY, status="candidate")
+		d["physical"] = {"notes": f"No load is fitted. Playfield sheet 3 prints SOLID STATE RELAY on phase {phase} of CJ13-7 and draws nothing behind it, backbox sheet 2 leaves the pin's name blank, and the driver listing, the parts manual and the ROM's single lamps test do not mention it. On the control boards of two machines the plug at J13 has no wire in way 7. The ROM flashes the address in its all lamps test, which drives every output of the board except the bright lights, and never in the scripted play."}
+		d["spatial"] = not_applicable("no_physical_device", PRELIMINARY, MANUAL, BOARD_PHOTOS)
 		return d
 	if address in UNFITTED_LAMPS:
 		d = device("lamp", address, f"unfitted-{address}", f"Unfitted Lamp Output {address}", "virtual", "unused", provenance(PRELIMINARY, MANUAL, RUNTIME, status="validated"))
@@ -425,12 +461,11 @@ def build_illumination(placer: Placer) -> tuple[list[dict], dict[str, dict]]:
 	ac = {"nominal_voltage_v": 5.9, "voltage_type": "ac"}
 	board = "A084-91785-D000 power module, uncontrolled"
 	base = "It is on whenever the game is on: no relay, transistor or PinMAME address switches it, so the binding is this record's own."
-	unplaced = GI_PRINTED - len(rows)
 	return [
 		{"aliases": [], "availability": "used", "binding": {"device": 1, "group": "physical.output.gi"}, "id": "gi.playfield", "kind": "gi", "label": "Playfield General Illumination",
-		 "physical": {"location": "Playfield", "part_number": "555", "quantity": GI_PRINTED,
-		  "notes": f"{base} The manual counts {GI_PRINTED} shaded circles on Figure IIb, and this quantity follows it; the power sheet prints 32 GI LAMPS for the same two pins without listing them. {len(rows)} circles are placed. {sum('hole' in row['method'] for row in rows.values())} fall on holes routed through a reproduction playfield, which give their coordinates. The other {sum('hole' not in row['method'] for row in rows.values())} stand on the raised Bell Tower playfield or behind the three target banks and are measured on the drawing; owners' photographs show the bulbs behind the banks. {unplaced} circle is not identified, so its socket has no position. The power module sheet returns this string on J1-5 and J1-6, but the power distribution sheet marks both pins N/U, so the return pins stay open."},
-		 "provenance": provenance(MANUAL, PRELIMINARY, PARTS, REPRODUCTION, OWNER_PHOTOS, status="validated"),
+		 "physical": {"location": "Playfield", "part_number": "555", "quantity": len(rows),
+		  "notes": f"{base} {len(rows)} sockets are placed. The bare boards show the routed hole of every one outside the three target banks and the Bell Tower. The manual shades {GI_PRINTED} circles on Figure IIb: the sockets of the left lane and beside the upper right flipper are drawn there without shading although machines have them, and one shaded circle is not identified. The front circle of the Sword bank is shaded too, but no photograph found shows a socket there. The power sheet prints 32 GI LAMPS for the same two pins without listing them. The power module sheet returns this string on J1-5 and J1-6, but the power distribution sheet marks both pins N/U, so the return pins stay open."},
+		 "provenance": provenance(MANUAL, PRELIMINARY, PARTS, REPRODUCTION, OWNER_PHOTOS, BOARD_PHOTOS, status="validated"),
 		 "wiring": {"board": board, "power_connection": "PJ1-9, PJ1-11", "power_wire": colour("43"), **ac}, "spatial": spatial},
 		{"aliases": [], "availability": "used", "binding": {"device": 2, "group": "physical.output.gi"}, "id": "gi.backbox", "kind": "gi", "label": "Backbox Lamp",
 		 "physical": {"location": "Backbox", "quantity": 1, "notes": "One 34 W miser lamp lights the backglass from its own 120 V winding of the transformer. " + base},
@@ -525,6 +560,10 @@ def build_sources(placer: Placer, table_excerpt: bytes) -> list[dict]:
 		 "excerpts": [excerpt("playfield-photographs", "What the reproduction playfield and the owners' photographs show", transcribed_by="curator, read on enlargements of the photographs")]},
 		{"id": OWNER_PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/official-dungeons-and-dragons-dd-club-all-welcome", "sha256": photo["photographs"]["pinside-photos"], "acquired_at": "2026-12-24T00:00:00Z",
 		 "locator": f"Photographs of posts 1221828, 6811854, 6819810, 6906288 and 8237716; the hash is that of manifest.json beside the retained copies in external:pinmame-review-artifacts/{SLUG}/pinside-photos", "license": "NOASSERTION", "attribution": "Pinside members"},
+		{"id": BOARD_PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/dungeons-and-dragons-rebuild", "sha256": photo["photographs"]["board-photographs-2026-12-25"], "acquired_at": "2026-12-25T00:00:00Z",
+		 "locator": f"Two factory playfields (post 1714471 and topic bally-midway-dungens-and-dragons-pinball-machine-playfield-w), the undersides, Bell Tower and control boards of Pinside ads 94171, 145827, 194774, 221033 and 226561, and posts 7500212 and 8237716; the hash is that of manifest.json beside the retained copies in external:pinmame-review-artifacts/{SLUG}/board-photographs-2026-12-25, whose README.md names the source of each file", "license": "NOASSERTION", "attribution": "Pinside members"},
+		{"id": REGISTER, "kind": "human_review", "uri": f"internal:{register.SEED.relative_to(ROOT).as_posix()}", "sha256": file_sha256(register.SEED), "acquired_at": "2026-12-25T00:00:00Z",
+		 "locator": "Pixel readings of the boards, the undersides, the Bell Tower playfields and Figure IIa with their controls; the raw readings are retained outside the repository", "license": "MIT", "attribution": "This repository"},
 		{"id": CALLOUTS, "kind": "human_review", "uri": f"internal:{CALLOUT_SEED.relative_to(ROOT).as_posix()}", "sha256": file_sha256(CALLOUT_SEED), "acquired_at": "2026-12-24T00:00:00Z",
 		 "locator": "Independent readings of Figures IIa and IIb with their control fits; renders, reads and overlays are retained outside the repository", "license": "MIT", "attribution": "This repository"},
 		{"id": RUNTIME, "kind": "runtime_scenario", "uri": f"internal:{RUNTIME_SUMMARY}", "revision": PINMAME_REVISION, "sha256": file_sha256(ROOT / RUNTIME_SUMMARY), "acquired_at": "2026-12-24T00:00:00Z",
@@ -549,9 +588,9 @@ def build_definition(placer: Placer, table_excerpt: bytes) -> tuple[dict, dict]:
 		"coverage": {
 			"dimensions": {
 				"address_enumeration": "validated", "catalog_identity": "validated", "display_inventory": "validated", "mechanisms": "observed", "physical_wiring": "validated",
-				"recreation_knowledge": "observed", "semantic_naming": "observed", "spatial_placement": "observed", "variant_coverage": "validated",
+				"recreation_knowledge": "observed", "semantic_naming": "validated", "spatial_placement": "observed", "variant_coverage": "validated",
 			},
-			"missing": ["output_semantics", "spatial_placement"], "status": "partial",
+			"missing": ["spatial_placement"], "status": "partial",
 		},
 		"displays": [{
 			"controller_index": index, "id": f"display.{index + 1}", "kind": "segment", "label": label, "physical_location": "cabinet_or_service", "provenance": provenance(CORE, RUNTIME, PARTS, status="validated"),
@@ -572,7 +611,8 @@ def build_definition(placer: Placer, table_excerpt: bytes) -> tuple[dict, dict]:
 		"sources": build_sources(placer, table_excerpt),
 	}
 	decisions = drawing_callouts.apply_to_definition(definition, placer.callouts, CALLOUTS)
-	return definition, {"decisions": decisions, "gi": gi_rows}
+	measured = apply_register(definition, placer, gi_rows)
+	return definition, {"decisions": decisions, "gi": gi_rows, "register": measured}
 
 
 def render_json(document: dict) -> bytes:
@@ -624,18 +664,21 @@ def build_report(definition: dict, definition_bytes: bytes, placer: Placer, resu
 			"seed": PHOTO_SEED.relative_to(ROOT).as_posix(), "seed_sha256": file_sha256(PHOTO_SEED), "image": placer.photo["image"], "controls": len(placer.controls), "largest_leave_one_out": round(placer.photo_error, 4),
 			"limit": placer.photo["limit"], "checks": placer.photo_checks,
 		},
+		"photo_register": {"seed": register.SEED.relative_to(ROOT).as_posix(), "seed_sha256": file_sha256(register.SEED), **register.report(placer.register, results["register"])},
 		"placement_status_counts": dict(sorted(statuses.items())),
 		"projection_disclosures": [
 			{"class": "slingshot wall centre: the kicker arm works through it", "devices": ["solenoid.left-slingshot", "solenoid.right-slingshot"]},
-			{"class": "table kicker or teleport opening at the ball the coil moves; the coil sits below or beside it", "devices": ["solenoid.left-lair-kicker", "solenoid.left-teleport", "solenoid.outhole-kicker", "solenoid.right-lair-kicker", "solenoid.right-teleport", "solenoid.trough-eject"]},
+			{"class": "opening of the board or table kicker at the ball the coil moves; the coil sits below or beside it", "devices": ["solenoid.left-lair-kicker", "solenoid.left-teleport", "solenoid.outhole-kicker", "solenoid.right-lair-kicker", "solenoid.right-teleport", "solenoid.trough-eject"]},
+			{"class": "inner end of the oval opening through which the contact reaches the rubber", "devices": ["switch.left-slingshot", "switch.right-slingshot"]},
 			{"class": "middle target of the bank its coil resets", "devices": ["solenoid.drop-target-reset"]},
-			{"class": "pivot of the table's saver gate", "devices": ["solenoid.left-ball-saver", "solenoid.right-ball-saver"]},
+			{"class": "pivot hole of the saver gate; the coil sits beside it", "devices": ["solenoid.left-ball-saver", "solenoid.right-ball-saver"]},
 			{"class": "flipper pivot; the coil sits beside it", "devices": ["solenoid.left-flipper", "solenoid.right-flippers"]},
-			{"class": "number on Figure IIa beside the part, measured", "devices": ["solenoid.knocker", "switch.left-slingshot", "switch.right-slingshot"]},
-			{"class": "bulb circle on Figure IIb, measured", "devices": ["lamp.shield-flash"]},
+			{"class": "middle of the coil on the undersides, below the board", "devices": ["solenoid.knocker"]},
+			{"class": "middle of the gate's bracket", "devices": ["switch.million-gate"]},
+			{"class": "bulb circle on Figure IIa, measured", "devices": ["lamp.shield-flash"]},
 			{"class": "insert, dome or bulb light of the table; the drawing confirms the numbered insert or bulb", "devices": sorted(d["id"] for d in definition["outputs"] if d["id"].startswith("lamp.") and d["id"] != "lamp.shield-flash" and d["spatial"]["status"] != "not_applicable")},
 		],
-		"promotion_decision": f"Not promotable. Figure IIb is said to mark {GI_PRINTED} general illumination sockets and {len(results['gi'])} are identified; the last needs a photograph of a wired playfield's underside or its bare board. The placements listed as open rest on one source, or on two of which one is extrapolated. Outside the spatial evidence, the load of public lamps 47 and 95 is unknown.",
+		"promotion_decision": "Not promotable: spatial placement is open. The gates 38 and 42 hang behind the upright back panel and 41 hangs at the left teleport; the table alone places them. Two photographs of one machine from different directions, taken from above or behind the panel, that show each gate's wire and at least twelve identifiable points of the playfield would settle 38 and 42, and one plan view of a machine with its left gate fitted would settle 41. The front lamp of the Sword bank is shaded on Figure IIb, but no photograph found shows its socket; an unobstructed view of that bank from above would settle it. The rear lamp of the Bell Tower is measured on the drawing and the table alone: the controls of the two photographs that show its hole predict one another within 0.021, more than the limit of 0.02, so a sharper plan view of a Bell Tower playfield would settle it.",
 		"open_placements": sorted(open_items),
 		"source_hashes": {
 			"extraction_manifest_sha256": placer.geometry["extraction_manifest_sha256"], "geometry_seed_sha256": file_sha256(GEOMETRY_SEED), "operating_manual_sha256": OPERATING_SHA256,
@@ -651,20 +694,30 @@ def render_report_md(report: dict) -> bytes:
 	lines = [
 		"# Dungeons & Dragons spatial report", "",
 		f"Machine `{MACHINE_ID}`, coverage `{report['coverage']['status']}`, missing {', '.join('`' + m + '`' for m in report['coverage']['missing'])}.", "",
-		f"Coordinates come from the v2.4 table (SHA-256 `{report['source_hashes']['vpx_table_sha256']}`), whose objects are listed in `{EXCERPT_DIR}/vpx-table.md`. Two sources check them: the manual's location drawings (`{drawing['seed']}`) and a photograph of a bare reproduction playfield (`{photo['seed']}`).", "",
+		f"Most coordinates come from the v2.4 table (SHA-256 `{report['source_hashes']['vpx_table_sha256']}`), whose objects are listed in `{EXCERPT_DIR}/vpx-table.md`. {len(report['photo_register']['measured_positions'])} positions are measured on bare boards, undersides and Figure IIa instead (`{report['photo_register']['seed']}`), where the table has no object, a wrong one or one no other source shows. Two sources check the table's: the manual's location drawings (`{drawing['seed']}`) and a photograph of a bare reproduction playfield (`{photo['seed']}`).", "",
 		"Placements: " + ", ".join(f"{v} {k}" for k, v in report["placement_status_counts"].items()) + ". Not applicable: " + ", ".join(f"{v} {k}" for k, v in report["not_applicable_counts"].items()) + ".", "",
 		"## Drawings", "", f"{drawing['rule']} The limit is {drawing['limit']}. {drawing['validated']} of {drawing['checked']} checked placements agree.", "",
 		"| Page | Controls | Largest control error | Pairs |", "|---|---:|---:|---:|",
 	]
 	lines += [f"| {page['locator']} | {page['controls']} | {page['control_loo_max']} | {page['callout_pairs']} |" for page in drawing["pages"].values()]
 	lines += ["", "Checked and not confirmed: " + ", ".join(f"`{pid}` ({item.get('control_offset')} by the controls, {item.get('callout_offset')} by the other callouts)" for pid, item in drawing["not_validated"].items()) + ".", "",
-		"A square stands beside its coil rather than on it, so the numbers of 5, 7 and 8 leave those coils unconfirmed; the photograph confirms 5 and 6.", "",
-		"The number 38 stands over the upper rollover slot of the inclined lane. That slot lies 0.0005 from the table's 37, and the rules put 38 beyond both rollovers, so the read confirms neither and both stay open.", "",
+		"A square stands beside its coil rather than on it, so the numbers of 5, 7 and 8 confirm nothing. The reproduction playfield confirms 5 and 6, the drawn target slots 7 and the kicker's slot 8.", "",
+		"The number 38 stands over the upper rollover slot of the inclined lane. That slot lies 0.0005 from the table's 37, and the rules put 38 beyond both rollovers, so the number confirms neither. The drawn slot confirms 37; 38 stays open.", "",
 		"Figure IIa's squares 16 to 19 do not follow the solenoid table's numbers, so they check nothing.", "",
-		"## Photograph", "", f"{photo['controls']} controls fit the photograph to the table; the largest leave-one-out error is {photo['largest_leave_one_out']}. A placement agrees within {photo['limit']}. A feature outside the outline of the controls is extrapolated: its offset is printed, but it validates nothing.", "",
+		"## Reproduction playfield against the table", "", f"{photo['controls']} controls fit the photograph to the table; the largest leave-one-out error is {photo['largest_leave_one_out']}. A placement agrees within {photo['limit']}. A feature outside the outline of the controls is extrapolated: its offset is printed, but it validates nothing. The openings that it cannot settle are measured in the next section.", "",
 		"| Placement | Feature | Offset | Agrees | Inside the controls |", "|---|---|---:|---|---|"]
 	lines += [f"| `{pid}` | {item['feature'].replace('-', ' ')} | {item['offset']} | {'yes' if item['agrees'] else 'no'} | {'yes' if item['enclosed'] else 'no'} |" for pid, item in sorted(photo["checks"].items())]
-	lines += ["", "## General illumination", "", f"The manual counts {gi['printed_count']} shaded circles on Figure IIb. {gi['placed']} are placed. A socket is validated only when two positions agree and the controls of every page used enclose it. The edges have no control beyond them, so most sockets stay observed although both sources agree.", "", "| Socket | x | y | Position from | Checked by | Offset | Inside the controls | Status |", "|---|---:|---:|---|---|---:|---|---|"]
+	boards = report["photo_register"]
+	pages = [f"{key} ({page['controls']} controls, leave-one-out error at most {page['leave_one_out_max']})" for key, page in boards["pages"].items() if page.get("controls")]
+	lines += ["", "## Boards, undersides and Figure IIa", "",
+		f"`{boards['seed']}` holds pixel readings of three bare boards, two undersides, two photographs of the Bell Tower playfield and Figure IIa, and `tools/dungeons_dragons_register.py` checks every position against them with a limit of {boards['limit']}. The table's playfield picture is the frame: points of the printed artwork fit the boards to it, and the undersides, the drawing and the Bell Tower are fitted by parts that the boards and the table place. The pages are {', '.join(pages)}. No two pages differ by more than {boards['worst_page_offset']} on any position. {len(boards['measured_positions'])} positions are measured and {len(boards['confirmed_table_positions'])} confirm the table's coordinate.", "",
+		"These lie outside the controls of a photograph and are accepted by the extrapolation rule of `docs/SPATIAL.md`:", ""]
+	lines += [f"- `{name}`: {text}." for name, text in boards["extrapolated"].items()]
+	lines += ["", "Two holes near the front corners, measured by the same rule, are controls of the undersides:", ""]
+	lines += [f"- `{name}` {text}." for name, text in boards["landmarks"].items()]
+	lines += ["", "These parts are drawn on Figure IIa inside its controls, and a table object agrees:", "", "| Placement | Drawn at x | y | Table object | Offset |", "|---|---:|---:|---|---:|"]
+	lines += [f"| `{name}` | {item['x']} | {item['y']} | {'its own' if item['object'] == name else item['object']} | {item['offset']} |" for name, item in boards["drawn"].items()]
+	lines += ["", "## General illumination", "", f"{gi['placed']} sockets are placed. The manual shades {gi['printed_count']} circles on Figure IIb; it draws the sockets of the left lane and beside the upper right flipper without shading, and one shaded circle is not identified. A socket is validated when at least two sources agree and either their controls enclose it or the extrapolation rule accepts it.", "", "| Socket | x | y | Position from | Checked by | Offset | Inside the controls | Status |", "|---|---:|---:|---|---|---:|---|---|"]
 	lines += [f"| {GI_LABELS[name]} | {row['x']} | {row['y']} | {row['method']} | {row['check']} | {'' if row['offset'] is None else row['offset']} | {'yes' if row['enclosed'] else 'no'} | {row['status']} |" for name, row in gi["sockets"].items()]
 	lines += ["", "## Projections", ""]
 	lines += [f"- {item['class']}: {', '.join('`' + d + '`' for d in item['devices'])}" for item in report["projection_disclosures"]]

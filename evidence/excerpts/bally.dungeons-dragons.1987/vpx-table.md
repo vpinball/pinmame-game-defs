@@ -132,6 +132,11 @@ Objects of `Dungeons and Dragons (Bally 1987) v.2.4.vpx` (SHA-256 `ab66d26a385e9
 | Primitive.Flasherbase1 | lamp.87 | 195.5878 | 189.2722 | 0.199579 | 0.089702 |
 | Primitive.Flasherbase2 | lamp.13 | 468.6510 | 189.5894 | 0.478215 | 0.089853 |
 | Primitive.Flasherbase3 | lamp.56 | 725.9601 | 189.5061 | 0.740776 | 0.089813 |
+| Primitive.capNut004 | control | 911.8750 | 222.1870 | 0.930485 | 0.105302 |
+| Primitive.capNut005 | control | 802.4896 | 336.2714 | 0.818867 | 0.159370 |
+| Primitive.capNut006 | control | 837.5186 | 471.7778 | 0.854611 | 0.223591 |
+| Primitive.screwTop003 | control | 935.5271 | 471.0231 | 0.954619 | 0.223234 |
+| Primitive.screwTop004 | control | 935.5271 | 334.3543 | 0.954619 | 0.158462 |
 | Trigger.Skill36 | switch.36 | 75.2500 | 459.9375 | 0.076786 | 0.217980 |
 | Trigger.Skill37 | switch.37 | 75.2500 | 293.9375 | 0.076786 | 0.139307 |
 | Trigger.Skill38 | switch.38 | 75.2500 | 186.0531 | 0.076786 | 0.088177 |

@@ -1,12 +1,8 @@
 # Dungeons & Dragons (Bally, 1987)
 
 Coverage is **partial**. Every controller address has a disposition, and the ROM's own coil, lamp and switch
-tests confirm how each printed number reaches its public address. Two things are open:
-
-- **Outputs.** One schematic sheet labels the pin of public lamps 47 and 95 "SOLID STATE RELAY" and draws no load.
-  Whether a relay is fitted, and what it would switch, is unknown.
-- **Placement.** The manual counts 27 general illumination sockets and 26 are placed. A few coils and switches rest on
-  the table's own objects without a second source (see [Spatial evidence](#spatial-evidence)).
+tests confirm how each printed number reaches its public address. What is open is the placement of five parts: the gates 38, 41
+and 42, the rear lamp of the Bell Tower and the front lamp of the Sword bank (see [Spatial evidence](#spatial-evidence)).
 
 ## Identity and driver
 
@@ -35,6 +31,9 @@ same pin is 48 higher. Each lamp device carries its printed number as a `manual.
 The ROM's all lamps test flashes every output of the board except the 16 bright lights, fitted or not. It
 therefore proves nothing about a lamp; the single lamps test names the fitted ones.
 
+Public 47 and 95 share a pin that one schematic sheet labels "SOLID STATE RELAY" without drawing a load. Nothing is fitted: on two
+machines the plug has no wire in that way.
+
 The ROM pulses public 13 once for every coin. The parts manual lists no coil for it, but the playfield schematic draws one, so
 a German export machine may differ. No source here settles that.
 
@@ -59,7 +58,8 @@ All contacts are normally open and 1 means closed
 - **Teleports.** 31 and 39 are closed while the block is down, 32 and 40 while a ball is trapped in it. The manual's
   switch table says EMPTY for the first pair and its schematic says UP; the ROM's behaviour settles that closed is down.
 - **Back panel ramp.** 38 is its entrance gate and 42 its exit gate. The rules say the ball breaks the exit switch, but the
-  schematic draws it normally open and the ROM acts when it closes. 41 is the gate at the foot of the left wire ramp.
+  schematic draws it normally open and the ROM acts when it closes. 41 is the gate at
+  the foot of the left wire ramp; owners place it at the left teleport, with its contact below the board.
 - **45** is not fitted.
 
 With all balls in the trough, 46, 47 and 48 are closed and everything else is open. That is how the harness runs and the
@@ -113,7 +113,7 @@ The ROM decides when a ball comes out:
 ### Bell Tower
 
 A raised playfield at the upper right with three drop targets one behind the other (33 front, 34, 35) and a gate
-(43) behind them. The ramp that leads up is down only while the right teleport holds a ball, and no output moves it: tie it to
+(43) behind them at the left. The ramp that leads up is down only while the right teleport holds a ball, and no output moves it: tie it to
 the teleport block. That ramp is the only thing that keeps balls out; the ROM scores the three targets with or without a
 capture. The gate scored nothing in the harness without one. Coil 7 resets the targets when the next ball is served.
 
@@ -158,8 +158,9 @@ Condensed from the [manual's rule pages](../../evidence/excerpts/bally.dungeons-
 
 The playfield illumination is one 5.9 V string on two pins that nothing switches. The backglass has a single
 34 W lamp on its own 120 V winding of the transformer, and the coin door two lamps
-([power sheets](../../evidence/excerpts/bally.dungeons-dragons.1987/power-and-illumination.md)). The manual counts 27
-playfield sockets; the power sheet says 32 without listing them.
+([power sheets](../../evidence/excerpts/bally.dungeons-dragons.1987/power-and-illumination.md)). The manual shades 27
+playfield sockets and the power sheet says 32 without listing them. Bare boards and undersides also show sockets in the left lane and beside
+the upper right flipper, which the manual draws unshaded. The front one of the two shaded at the Sword bank was not found on any photograph.
 
 Sixteen bright lights (912 bulbs) run on a 48 V winding with a grounded centre tap. Each hangs on one half of it through a diode
 and its own fuse in the backbox, so it gets half-waves of the 24 V side, not 48 V. Eleven are on the
@@ -168,25 +169,23 @@ above the backglass, two of them strobes at its ends and three behind the dragon
 
 ## Spatial evidence
 
-Positions are the objects of the retained v2.4 table, normalized to its playfield
-([spatial report](../../reports/spatial/bally/dungeons-dragons-1987.md)). Two sources check them:
+Positions are the objects of the retained v2.4 table, normalized to its playfield, or measurements where the table has no object or a
+wrong one ([spatial report](../../reports/spatial/bally/dungeons-dragons-1987.md)). These sources give or check them:
 
 - the manual's location drawings, which confirm every playfield lamp except the Shield flash, and most switches;
-- a photograph of a bare reproduction playfield, whose routed holes confirm both slingshots.
-
-Seventeen illumination sockets take their position from the holes of that playfield. The other nine stand on the
-raised Bell Tower playfield or behind the target banks, and are measured on the drawing. Where a socket has a second
-position, the two agree within 0.035. Most sockets still stay observed, because they lie at the edges, where no
-control point encloses them; only the three behind the Dust targets are validated.
+- three bare boards, a reproduction and two factory ones, whose routed holes place the illumination sockets, the flipper and ball saver
+  pivots, the teleport, lair and outhole openings and the slingshot contacts;
+- the undersides of two machines, which show the knocker and the sockets behind the target banks;
+- two photographs of the raised Bell Tower playfield.
 
 The Shield flash (public 29) is the rear one of the three bulbs behind the Shield targets. The retained table puts its light on the
-rear illumination socket, so the drawing gives the position.
+rear illumination socket, so the drawing and the undersides give the position. The table's ball saver pivots, outhole kicker, knocker and slingshot
+wall are also up to 0.034 off the real parts.
 
-These need a closer source: the illumination sockets apart from those three, the Shield flash, the flippers, both teleport coils
-and the left block contact (the photograph shows them where the table has them, but outside its controls), the outhole kicker,
-both ball savers, the drop target reset coil, the left lair's kicker and rollover, the right lair's rollover, the second lane rollover (37), the
-gates 38, 41, 42 and 43, the knocker and the slingshot contacts. The 27th illumination socket is not identified at all. A photograph
-of the underside of a wired playfield would settle most of them.
+Five parts are open. The gates 38 and 42 hang behind the upright back panel, where photographs of the playfield do not reach, and 41 is
+missing on the machines whose left teleport was photographed. The table alone places these three. Two views of one machine from above or behind the panel, from
+different directions and with a dozen recognizable playfield points, would settle 38 and 42; a plan view of a machine with its left gate would settle 41.
+The rear lamp of the Bell Tower and the front lamp of the Sword bank need a sharp view from above.
 
 The mini playfields and back panel are part of the same coordinate space: a lamp on the back panel is placed where the panel
 stands, near y = 0.

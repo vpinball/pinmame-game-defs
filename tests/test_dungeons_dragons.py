@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import curate_dungeons_dragons as curator  # noqa: E402
 import dungeons_dragons_data as data  # noqa: E402
+import dungeons_dragons_register as register  # noqa: E402
 from pinmame_game_defs.jsonio import file_sha256  # noqa: E402
 
 DEFINITION = ROOT / "machines" / "partial" / "bally" / "dungeons-dragons-1987.json"
@@ -67,9 +68,9 @@ class DungeonsDragonsDefinitionTests(unittest.TestCase):
 		self.assertEqual(["dungdrag"], [d["id"] for d in catalog["drivers"] if d["machine_id"] == curator.MACHINE_ID])
 
 	def test_coverage_names_what_is_open(self) -> None:
-		self.assertEqual({"missing": ["output_semantics", "spatial_placement"], "status": "partial"}, {k: self.definition["coverage"][k] for k in ("missing", "status")})
+		self.assertEqual({"missing": ["spatial_placement"], "status": "partial"}, {k: self.definition["coverage"][k] for k in ("missing", "status")})
 		unsettled = {d["id"] for d in self.devices if d["provenance"]["status"] != "validated" or d["availability"] == "unknown"}
-		self.assertEqual({"lamp.solid-state-relay-phase-a", "lamp.solid-state-relay-phase-b"}, unsettled)
+		self.assertEqual(set(), unsettled)
 		self.assertEqual([], self.definition["conflicts"])
 
 	def test_every_address_has_a_disposition(self) -> None:
@@ -187,8 +188,11 @@ class DungeonsDragonsDefinitionTests(unittest.TestCase):
 	def test_unfitted_and_unexplained_lamp_outputs(self) -> None:
 		fitted = {d["binding"]["device"] for d in self.self_test("lamp").values()}
 		others = {address: d for (g, address), d in self.by_address.items() if g == "lamp" and address not in fitted}
-		self.assertEqual({47, 95}, {a for a, d in others.items() if d["availability"] == "unknown"})
-		unused = {a for a, d in others.items() if d["availability"] == "unused"}
+		self.assertEqual({"unused"}, {d["availability"] for d in others.values()})
+		relay = {47, 95}
+		self.assertEqual({"control_signal"}, {others[a]["kind"] for a in relay})
+		self.assertTrue(all("no wire in way 7" in others[a]["physical"]["notes"] and curator.BOARD_PHOTOS in others[a]["provenance"]["source_refs"] for a in relay))
+		unused = set(others) - relay
 		self.assertEqual(12, len(unused))
 		# Eleven of them are the second phase of a pin whose first phase is fitted, one the first phase.
 		self.assertEqual({3}, {a for a in unused if a < 48})
@@ -204,12 +208,15 @@ class DungeonsDragonsDefinitionTests(unittest.TestCase):
 		groups = {g["id"]: g for g in load(ROOT / "controllers" / "pinmame" / "by6803.json")["groups"]}
 		self.assertEqual({}, groups["physical.output.gi"]["transports"])
 		gi = self.by_address["gi", 1]
-		self.assertEqual(27, gi["physical"]["quantity"])
-		self.assertEqual(26, len(gi["spatial"]["placements"]))
+		self.assertEqual(28, gi["physical"]["quantity"])
+		self.assertEqual(28, len(gi["spatial"]["placements"]))
 		self.assertEqual("observed", gi["spatial"]["status"])
-		validated = {p["id"].rsplit(".", 1)[1] for p in gi["spatial"]["placements"] if p["provenance"]["status"] == "validated"}
-		self.assertEqual({"dust-bank-1", "dust-bank-2", "dust-bank-3"}, validated)
-		self.assertEqual(validated, {name for name, row in self.report["general_illumination"]["sockets"].items() if row["enclosed"]})
+		status = {p["id"].rsplit(".", 1)[1]: p["provenance"]["status"] for p in gi["spatial"]["placements"]}
+		self.assertEqual({"million-lane-rear", "sword-bank-2"}, {name for name, value in status.items() if value != "validated"})
+		rows = self.report["general_illumination"]["sockets"]
+		self.assertEqual(status, {name: row["status"] for name, row in rows.items()})
+		extrapolated = {name.rsplit(".", 1)[1] for name in self.report["photo_register"]["extrapolated"]}
+		self.assertTrue(all(rows[name]["enclosed"] or name in extrapolated for name, value in status.items() if value == "validated"))
 		self.assertEqual({p["id"].rsplit(".", 1)[1] for p in gi["spatial"]["placements"]}, set(curator.GI_LABELS))
 
 	def test_placements(self) -> None:
@@ -232,8 +239,7 @@ class DungeonsDragonsDefinitionTests(unittest.TestCase):
 	def test_open_placements_are_listed(self) -> None:
 		observed = sorted(p["id"] for d in self.devices for p in d["spatial"].get("placements", []) if p["provenance"]["status"] != "validated")
 		self.assertEqual(observed, self.report["open_placements"])
-		self.assertEqual(47, len(observed))
-		self.assertIn("placement.switch.38.1", observed)
+		self.assertEqual(["placement.gi.playfield.million-lane-rear", "placement.gi.playfield.sword-bank-2", "placement.switch.38.1", "placement.switch.41.1", "placement.switch.42.1"], observed)
 		self.assertEqual(file_sha256(DEFINITION), self.report["definition_sha256"])
 
 	def test_a_moved_object_loses_its_photograph_check(self) -> None:
@@ -251,7 +257,7 @@ class DungeonsDragonsDefinitionTests(unittest.TestCase):
 
 	def test_the_shield_flash_stands_clear_of_the_illumination(self) -> None:
 		(flash,) = self.by_address["lamp", 29]["spatial"]["placements"]
-		self.assertEqual((0.23, 0.438, "observed"), (flash["x"], flash["y"], flash["provenance"]["status"]))
+		self.assertEqual((0.234, 0.443, "validated"), (flash["x"], flash["y"], flash["provenance"]["status"]))
 		for socket in self.by_address["gi", 1]["spatial"]["placements"]:
 			self.assertGreater(math.dist((flash["x"], flash["y"]), (socket["x"], socket["y"])), 0.03)
 
@@ -262,6 +268,31 @@ class DungeonsDragonsDefinitionTests(unittest.TestCase):
 		socket["photo_pixel"][1] += 90
 		with self.assertRaisesRegex(ValueError, "right-edge-2"):
 			placer.general_illumination()
+
+	def test_the_register_supports_the_recorded_places(self) -> None:
+		result = register.verify(self.definition, register.load(), register.table_objects())
+		self.assertEqual({"placement.solenoid.7.1", "placement.switch.37.1", "placement.switch.43.1"}, set(result["drawn"]))
+		at = {p["id"]: p for d in self.devices for p in d["spatial"].get("placements", [])}
+		self.assertTrue(all(at[name]["provenance"]["status"] == "validated" and curator.REGISTER in at[name]["provenance"]["source_refs"] for name in (*result["positions"], *result["drawn"])))
+		# The kicker and the contact of the outhole share its opening, and a lair's contact lies at its kicker.
+		self.assertEqual(*((at[name]["x"], at[name]["y"]) for name in ("placement.solenoid.14.1", "placement.switch.8.1")))
+		self.assertLess(math.dist(*((at[name]["x"], at[name]["y"]) for name in ("placement.solenoid.8.1", "placement.switch.23.1"))), 0.01)
+
+	def test_the_register_refuses_a_moved_place(self) -> None:
+		for name in ("placement.solenoid.18.1", "placement.lamp.29.1", "placement.switch.43.1", "placement.gi.playfield.left-lane"):
+			moved = copy.deepcopy(self.definition)
+			for d in moved["inputs"] + moved["outputs"]:
+				for p in d["spatial"].get("placements", []):
+					if p["id"] == name:
+						p["x"] = round(p["x"] + 0.004, 6)
+			with self.assertRaises(ValueError, msg=name):
+				register.verify(moved, register.load(), register.table_objects())
+
+	def test_a_drawn_part_needs_its_table_object(self) -> None:
+		objects = register.table_objects()
+		objects["Gate.Gate5"] = (0.80, 0.16)
+		with self.assertRaisesRegex(ValueError, "placement.switch.43.1: the drawing lies"):
+			register.verify(self.definition, register.load(), objects)
 
 	def test_mechanisms_cover_the_moving_parts(self) -> None:
 		used = {i for m in self.definition["mechanisms"] for i in m["actuators"]}
@@ -299,6 +330,10 @@ class DungeonsDragonsDefinitionTests(unittest.TestCase):
 		self.assertNotIn("catalog stub", text)
 		for target in re.findall(r"\]\(([^)#]+)\)", text):
 			self.assertTrue((curator.KNOWLEDGE_PATH.parent / target).resolve().is_file(), target)
+
+	@unittest.skipUnless(all(os.environ.get(name) for name in register.ROOT_VARIABLES.values()), "optional evidence roots not configured")
+	def test_retained_register_pictures(self) -> None:
+		register.verify_images(register.load(), {root: Path(os.environ[name]) for root, name in register.ROOT_VARIABLES.items()})
 
 	@unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "optional table evidence root not configured")
 	def test_retained_table(self) -> None:
