@@ -148,7 +148,7 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/stern/transformers-pro-2011-callouts.json",
-    "seed_sha256": "42fc921b9dc6e3512b53195ef90181a27cc3a5e432eb3874ddaed6dfea97ea98",
+    "seed_sha256": "02cc5c785b242075c13fc66c2fdf805ae7cc567685ff80aa5857f6f296f57e78",
     "validated": 71
   },
   "drawn_twice": {
@@ -656,17 +656,15 @@
     },
     "device.decepticon-flasher.emitter": {
       "check": "open",
-      "reason": "label 17 has no leader and no part is distinct under it; the photographs place the part"
+      "reason": "label 17 has no leader and no part is distinct under it"
     },
     "device.left-flipper.effect": {
       "check": "projection",
       "reason": "the callout stands on the coil under the playfield, up to 0.13 from the bat pivot, where the coil acts"
     },
     "device.left-ramp-flasher.emitter": {
-      "check": "photographs",
-      "offset": 0.015,
-      "reason": "label 18 has no leader and no part is distinct under it; the photographs place the part",
-      "worst_offset": 0.055
+      "check": "open",
+      "reason": "label 18 has no leader and no part is distinct under it"
     },
     "device.left-slingshot-flasher.emitter": {
       "check": "photographs",
@@ -714,7 +712,7 @@
     },
     "device.right-ramp-flasher.emitter": {
       "check": "open",
-      "reason": "the label is a box in the rear right corner; the photograph check places the dome"
+      "reason": "the label is a box in the rear right corner"
     },
     "device.right-side-flasher.emitter": {
       "check": "socket",
@@ -725,7 +723,7 @@
       "check": "photographs",
       "offset": 0.01,
       "reason": "label 27 has no leader and no part is distinct under it; the photographs place the part",
-      "worst_offset": 0.047
+      "worst_offset": 0.044
     },
     "device.right-slingshot.effect": {
       "check": "underside",
@@ -767,7 +765,7 @@
       "check": "photographs",
       "offset": 0.0,
       "reason": "one box serves lamps 57 and 58, and stands nearer lamp 57; measured on the photographs, at the figure's head",
-      "worst_offset": 0.016
+      "worst_offset": 0.017
     },
     "lamp.right-outlane-11.emitter": {
       "check": "board",
@@ -783,7 +781,7 @@
       "check": "photographs",
       "offset": 0.0,
       "reason": "label 53 has no leader and no part is distinct under it; the photographs place the part",
-      "worst_offset": 0.01
+      "worst_offset": 0.011
     },
     "lamp.top-lane-purple-bottom-50.emitter": {
       "check": "board",
@@ -815,7 +813,7 @@
       "check": "photographs",
       "offset": 0.01,
       "reason": "label 2 stands beside the left ramp, 0.10 from the target it names; the photograph check places it",
-      "worst_offset": 0.024
+      "worst_offset": 0.027
     },
     "switch.left-flipper-end-of-stroke.sensor": {
       "check": "projection",
@@ -825,11 +823,11 @@
       "check": "photographs",
       "offset": 0.033,
       "reason": "label 4 is a box in the open field left of the ramp, 0.11 from the ramp entrance; the photograph check places it",
-      "worst_offset": 0.044
+      "worst_offset": 0.041
     },
     "switch.left-ramp-exit.sensor": {
       "check": "open",
-      "reason": "label 10 is a box in the rear left corner of the drawing with no part under it; the photograph check places it"
+      "reason": "label 10 is a box in the rear left corner of the drawing with no part under it"
     },
     "switch.left-slingshot.sensor.lower": {
       "check": "point",
@@ -883,17 +881,17 @@
       "check": "photographs",
       "offset": 0.042,
       "reason": "label 34 has no leader and no part is distinct under it; the photographs place the part",
-      "worst_offset": 0.054
+      "worst_offset": 0.048
     },
     "switch.right-ramp-entrance.sensor": {
       "check": "photographs",
       "offset": 0.013,
       "reason": "label 35 has no leader and no part is distinct under it; the photographs place the part",
-      "worst_offset": 0.041
+      "worst_offset": 0.057
     },
     "switch.right-ramp-exit.sensor": {
       "check": "open",
-      "reason": "label 14 has no leader and no part is distinct under it; the photographs place the part"
+      "reason": "label 14 has no leader and no part is distinct under it"
     },
     "switch.right-slingshot.sensor.lower": {
       "check": "point",
@@ -1197,145 +1195,269 @@
     "spinner-plate": 0.042
   },
   "photograph_stability": {
-    "cube": {
-      "highest": 215,
-      "lowest": 150,
-      "mixed": 0.045,
-      "read_error_pixels": 4.3,
-      "worst": 0.067
+    "lenses": {
+      "A": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 0.774,
+        "shortest": 0.721
+      },
+      "B": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 0.832,
+        "shortest": 0.738
+      },
+      "C": {
+        "ended_by": [
+          "edge",
+          "controls"
+        ],
+        "longest": 0.51,
+        "shortest": 0.5
+      },
+      "P": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 0.922,
+        "shortest": 0.683
+      },
+      "R": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 0.926,
+        "shortest": 0.76
+      }
     },
-    "energon-target-centre": {
-      "highest": 36,
-      "lowest": 26,
-      "mixed": 0.014,
-      "read_error_pixels": 2.2,
-      "worst": 0.022
-    },
-    "energon-target-left": {
-      "highest": 17,
-      "lowest": 4,
-      "mixed": 0.017,
-      "read_error_pixels": 1.8,
-      "worst": 0.024
-    },
-    "energon-target-right": {
-      "highest": 35,
-      "lowest": 13,
-      "mixed": 0.027,
-      "read_error_pixels": 3.0,
-      "worst": 0.035
-    },
-    "left-ramp-dome": {
-      "highest": 175,
-      "lowest": 135,
-      "mixed": 0.052,
-      "read_error_pixels": 1.4,
-      "worst": 0.055
-    },
-    "left-ramp-entry-wire": {
-      "highest": 71,
-      "lowest": 63,
-      "mixed": 0.042,
-      "read_error_pixels": 2.2,
-      "worst": 0.044
-    },
-    "left-ramp-exit-gate": {
-      "highest": 157,
-      "lowest": 135,
-      "mixed": 0.071,
-      "read_error_pixels": 18.1,
-      "worst": 0.103
-    },
-    "left-sling-dome": {
-      "highest": 126,
-      "lowest": 70,
-      "mixed": 0.022,
-      "read_error_pixels": 6.3,
-      "worst": 0.042
-    },
-    "megatron-head": {
-      "highest": 123,
-      "lowest": 111,
-      "mixed": 0.011,
-      "read_error_pixels": 3.2,
-      "worst": 0.016
-    },
-    "megatron-lamp": {
-      "highest": 172,
-      "lowest": 142,
-      "mixed": 0.025,
-      "read_error_pixels": 1.5,
-      "worst": 0.038
-    },
-    "optimus-chest": {
-      "highest": 227,
-      "lowest": 183,
-      "mixed": 0.042,
-      "read_error_pixels": 11.3,
-      "worst": 0.078
-    },
-    "right-inlane-switch-slot": {
-      "highest": 49,
-      "lowest": -15,
-      "mixed": 0.025,
-      "read_error_pixels": 7.4,
-      "worst": 0.044
-    },
-    "right-ramp-dome": {
-      "highest": 213,
-      "lowest": 160,
-      "mixed": 0.064,
-      "read_error_pixels": 2.3,
-      "worst": 0.076
-    },
-    "right-ramp-entry-wire": {
-      "highest": 117,
-      "lowest": 84,
-      "mixed": 0.032,
-      "read_error_pixels": 3.1,
-      "worst": 0.041
-    },
-    "right-ramp-exit-gate": {
-      "highest": 230,
-      "lowest": 149,
-      "mixed": 0.111,
-      "read_error_pixels": 26.3,
-      "worst": 0.165
-    },
-    "right-ramp-spotlight": {
-      "highest": 187,
-      "lowest": 151,
-      "mixed": 0.036,
-      "read_error_pixels": 14.6,
-      "worst": 0.071
-    },
-    "right-sling-dome": {
-      "highest": 155,
-      "lowest": 68,
-      "mixed": 0.03,
-      "read_error_pixels": 7.0,
-      "worst": 0.047
-    },
-    "sign-extra-ball": {
-      "highest": 156,
-      "lowest": 152,
-      "mixed": 0.005,
-      "read_error_pixels": 1.6,
-      "worst": 0.006
-    },
-    "sign-special": {
-      "highest": 159,
-      "lowest": 153,
-      "mixed": 0.005,
-      "read_error_pixels": 3.2,
-      "worst": 0.01
-    },
-    "spinner-plate": {
-      "highest": 68,
-      "lowest": 57,
-      "mixed": 0.048,
-      "read_error_pixels": 3.2,
-      "worst": 0.054
+    "parts": {
+      "cube": {
+        "height": 193,
+        "highest": 212,
+        "lowest": 150,
+        "mixed": 0.045,
+        "read_error_pixels": 4.3,
+        "read_twice": true,
+        "worst": 0.067,
+        "x": 0.103,
+        "y": 0.449
+      },
+      "energon-target-centre": {
+        "height": 33,
+        "highest": 36,
+        "lowest": 25,
+        "mixed": 0.014,
+        "read_error_pixels": 2.2,
+        "read_twice": true,
+        "worst": 0.022,
+        "x": 0.46,
+        "y": 0.391
+      },
+      "energon-target-left": {
+        "height": 8,
+        "highest": 15,
+        "lowest": 0,
+        "mixed": 0.02,
+        "read_error_pixels": 1.8,
+        "read_twice": true,
+        "worst": 0.027,
+        "x": 0.334,
+        "y": 0.391
+      },
+      "energon-target-right": {
+        "height": 5,
+        "highest": 10,
+        "lowest": -5,
+        "mixed": 0.025,
+        "read_error_pixels": 3.0,
+        "read_twice": true,
+        "worst": 0.029,
+        "x": 0.795,
+        "y": 0.345
+      },
+      "left-ramp-dome": {
+        "height": 108,
+        "highest": 115,
+        "lowest": 91,
+        "mixed": 0.094,
+        "read_error_pixels": 1.4,
+        "read_twice": true,
+        "worst": 0.101,
+        "x": 0.073,
+        "y": 0.024
+      },
+      "left-ramp-entry-wire": {
+        "height": 63,
+        "highest": 68,
+        "lowest": 59,
+        "mixed": 0.039,
+        "read_error_pixels": 2.2,
+        "read_twice": true,
+        "worst": 0.041,
+        "x": 0.258,
+        "y": 0.393
+      },
+      "left-ramp-exit-gate": {
+        "height": 132,
+        "highest": 150,
+        "lowest": 128,
+        "mixed": 0.059,
+        "read_error_pixels": 18.1,
+        "read_twice": true,
+        "worst": 0.097,
+        "x": 0.064,
+        "y": 0.332
+      },
+      "left-sling-dome": {
+        "height": 94,
+        "highest": 124,
+        "lowest": 70,
+        "mixed": 0.022,
+        "read_error_pixels": 6.3,
+        "read_twice": true,
+        "worst": 0.042,
+        "x": 0.177,
+        "y": 0.72
+      },
+      "megatron-head": {
+        "height": 107,
+        "highest": 112,
+        "lowest": 101,
+        "mixed": 0.01,
+        "read_error_pixels": 3.2,
+        "read_twice": true,
+        "worst": 0.017,
+        "x": 0.379,
+        "y": 0.319
+      },
+      "megatron-lamp": {
+        "height": 159,
+        "highest": 174,
+        "lowest": 140,
+        "mixed": 0.024,
+        "read_error_pixels": 1.5,
+        "read_twice": true,
+        "worst": 0.038,
+        "x": 0.339,
+        "y": 0.268
+      },
+      "optimus-chest": {
+        "height": 153,
+        "highest": 177,
+        "lowest": 143,
+        "mixed": 0.079,
+        "read_error_pixels": 11.3,
+        "read_twice": true,
+        "worst": 0.131,
+        "x": 0.549,
+        "y": 0.08
+      },
+      "right-inlane-switch-slot": {
+        "height": 8,
+        "highest": 48,
+        "lowest": -14,
+        "mixed": 0.025,
+        "read_error_pixels": 7.4,
+        "read_twice": true,
+        "worst": 0.042,
+        "x": 0.782,
+        "y": 0.747
+      },
+      "right-ramp-dome": {
+        "height": 111,
+        "highest": 131,
+        "lowest": 95,
+        "mixed": 0.145,
+        "read_error_pixels": 2.3,
+        "read_twice": true,
+        "worst": 0.16,
+        "x": 0.769,
+        "y": -0.078
+      },
+      "right-ramp-entry-wire": {
+        "height": 66,
+        "highest": 73,
+        "lowest": 55,
+        "mixed": 0.046,
+        "read_error_pixels": 3.1,
+        "read_twice": true,
+        "worst": 0.057,
+        "x": 0.779,
+        "y": 0.23
+      },
+      "right-ramp-exit-gate": {
+        "height": 109,
+        "highest": 161,
+        "lowest": 83,
+        "mixed": 0.152,
+        "read_error_pixels": 26.3,
+        "read_twice": true,
+        "worst": 0.245,
+        "x": 0.981,
+        "y": 0.021
+      },
+      "right-ramp-spotlight": {
+        "height": 150,
+        "highest": 153,
+        "lowest": 127,
+        "mixed": 0.031,
+        "read_error_pixels": 14.6,
+        "read_twice": true,
+        "worst": 0.071,
+        "x": 0.774,
+        "y": 0.265
+      },
+      "right-sling-dome": {
+        "height": 112,
+        "highest": 149,
+        "lowest": 71,
+        "mixed": 0.027,
+        "read_error_pixels": 7.0,
+        "read_twice": true,
+        "worst": 0.044,
+        "x": 0.736,
+        "y": 0.728
+      },
+      "sign-extra-ball": {
+        "height": 152,
+        "highest": 153,
+        "lowest": 151,
+        "mixed": 0.004,
+        "read_error_pixels": 1.6,
+        "read_twice": true,
+        "worst": 0.006,
+        "x": 0.783,
+        "y": 0.442
+      },
+      "sign-special": {
+        "height": 154,
+        "highest": 156,
+        "lowest": 152,
+        "mixed": 0.005,
+        "read_error_pixels": 3.2,
+        "read_twice": true,
+        "worst": 0.011,
+        "x": 0.847,
+        "y": 0.455
+      },
+      "spinner-plate": {
+        "height": 58,
+        "highest": 61,
+        "lowest": 54,
+        "mixed": 0.042,
+        "read_error_pixels": 3.2,
+        "read_twice": true,
+        "worst": 0.048,
+        "x": 0.814,
+        "y": 0.441
+      }
     }
   },
   "placed_device_count": 131,
@@ -1352,6 +1474,7 @@
     "output 15": "The position is a projection onto the bat's pivot, where the coil acts. The coil itself hangs under the playfield beside it, at about 0.17, 0.86.",
     "output 16": "The position is a projection onto the bat's pivot, where the coil acts. The coil itself hangs under the playfield beside it, at about 0.70, 0.82.",
     "output 17": "The lamp behind the Decepticon emblem that is cut out of the left ramp. No photograph shows the bulb: the position is the table's light, a projection with an uncertainty of about 0.04, and stays observed. An opening for the wires lies 0.02 from it.",
+    "output 18": "The red dome beside the left ramp. The position is the table's dome; two photographs of one machine show the dome 0.015 from it, but do not hold it within the limit with every lens, so the position stays observed.",
     "output 19": "The table's light, the drilled hole of the bare playfield and a lit opening on the photograph of the underside agree within 0.03.",
     "output 2": "The coil of the launcher at the lower end of the shooter lane, on the drawing of the playfield bottom. Photographs of the underside show the foot plate beside it within 0.02 of its drawn place. The coil drawing prints the number 0.03 nearer the player, on the same launcher.",
     "output 20": "A chrome cone reflector on a clear post beside the entrance of the right ramp, pointed left at Bumblebee; the bulb is dark on photographs that show the general illumination lit. The position is the centre of the reflector's front rim, placed from two photographs about 0.18 of the playfield width above the surface; the bulb sits deeper in the cone, to the right of it. The table lights the car at 0.781, 0.187 instead, and the drawing's box lies in the right-hand channel at 0.90, 0.28 with no part under it. A second reader could not make out the reflector with confidence, so the position stays observed.",
@@ -1381,7 +1504,7 @@
     "switch 81": "The contact sits on the flipper mechanism; the position is a projection onto the bat's pivot.",
     "switch 83": "The contact sits on the flipper mechanism; the position is a projection onto the bat's pivot."
   },
-  "promotion_decision": "partial: 13 positions stay observed (see unresolved_geometry). Every other used or optional playfield device has a position confirmed on a factory drawing or on photographs of the Pro, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.",
+  "promotion_decision": "partial: 14 positions stay observed (see unresolved_geometry). Every other used or optional playfield device has a position confirmed on a factory drawing or on photographs of the Pro, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.",
   "retained_manifests": {
     "review-artifacts/stern.transformers-pro.2011-second-reads": "48ef76eef12e156751bcf3adc5df4c746b5250f96d4e6988f7441bae012d9fae",
     "review-artifacts/stern.transformers-pro.2011/callout-check": "3a9136cbe07e428a431c43d3eec86bdf269d5a75726087db558f7c6f24d9f102",
@@ -1391,7 +1514,7 @@
     "review-artifacts/stern.transformers-pro.2011/scan": "97895dc3a93f796e92fd8468e43b8a3189312814bd20afe5da9a9e2a41e8eecc"
   },
   "source_hashes": {
-    "callouts_seed_sha256": "42fc921b9dc6e3512b53195ef90181a27cc3a5e432eb3874ddaed6dfea97ea98",
+    "callouts_seed_sha256": "02cc5c785b242075c13fc66c2fdf805ae7cc567685ff80aa5857f6f296f57e78",
     "cameras_seed_sha256": "6bf3e192d3356ef51243307c68359245e7a02edfcc74ac502209b09e56f78197",
     "embedded_script_sha256": "9233c306cce78e9cd7848aab7fc10fb11b348c02f837437c3eb537b736c13e86",
     "extraction_manifest_sha256": "6977294e5af1a052c381730fa09815bae9519336cc75293c17a183f0edd48fcb",
@@ -1789,6 +1912,11 @@
       "needed": "Sharp photographs of one machine from two sides that show the bulb or its reflector, or an underside that shows its holder and the colours of its wires.",
       "placement": "device.optimus-prime-flasher.emitter",
       "reason": "The place is the table's light. No photograph shows the bulb, and the box of the coil drawing marks no part."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the bulb or its reflector, or an underside that shows its holder and the colours of its wires.",
+      "placement": "device.left-ramp-flasher.emitter",
+      "reason": "Two photographs of one machine and two of others show the dome near the table's, but over the lenses that their controls allow neither pair holds it within the limit."
     },
     {
       "needed": "Sharp photographs of one machine from two sides that show the bulb or its reflector, or an underside that shows its holder and the colours of its wires.",

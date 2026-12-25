@@ -137,7 +137,7 @@ PART_POINTS = {"symbol_centre", "label_beside_part"}
 # The seeds as reviewed, by the digest of their canonical content: a changed read has to be read again on its photograph or drawing.
 REVIEWED_SEEDS = {
 	SPATIAL_SEED_PATH: "2046ee9a74524f8387c4714c8b8b0c4c229375ce736e1f8bae94a51a2bc64b62",
-	CALLOUT_SEED_PATH: "709adabab69d2924167615da8561cd0db47211ec1ea4227b23d5c6b13deb4e52",
+	CALLOUT_SEED_PATH: "ecf9ab55926eb81c4b8b223f6105add217451e16ca29992070b3ba7c7e0b17cc",
 	CAMERA_SEED_PATH: "ba08e0e603c36270e937f980ac109e3d6782cb9a1c4e47844d6caf872769b1cf",
 	SOCKET_SEED_PATH: "060e81cd3911f690a2e66b21d733e7cdf36ea74f506803bd2e54dc50d1a88d6c",
 	UNDERSIDE_SEED_PATH: "d09ed8f56149876fdaf412951713eadb8012fdb0c72f47bcb64f1e0fa8188303",
@@ -165,13 +165,13 @@ DRAWN_TWICE = {
 # ``projection`` that the device's note must disclose. An ``open`` position has none and is listed in UNRESOLVED.
 OTHER_CHECKS = {
 	**{identifier: ("photographs", None) for identifier in (
-		"device.allspark-flasher.emitter", "device.left-ramp-flasher.emitter", "device.left-slingshot-flasher.emitter", "device.megatron-flasher.emitter",
+		"device.allspark-flasher.emitter", "device.left-slingshot-flasher.emitter", "device.megatron-flasher.emitter",
 		"device.right-slingshot-flasher.emitter", "lamp.extra-ball-55.emitter", "lamp.megatron-top-58.emitter", "lamp.special-53.emitter",
 		"switch.energon-center-target.sensor", "switch.energon-left-target.sensor", "switch.left-ramp-entrance.sensor",
 		"switch.right-orbit-spinner.sensor", "switch.right-ramp-entrance.sensor",
 	)},
 	**{identifier: ("open", None) for identifier in (
-		"device.bumblebee-flasher.emitter", "device.decepticon-flasher.emitter", "device.optimus-prime-flasher.emitter", "device.right-ramp-flasher.emitter",
+		"device.bumblebee-flasher.emitter", "device.decepticon-flasher.emitter", "device.left-ramp-flasher.emitter", "device.optimus-prime-flasher.emitter", "device.right-ramp-flasher.emitter",
 		"switch.left-ramp-exit.sensor", "switch.optimus-prime-target.sensor", "switch.right-ramp-exit.sensor",
 	)},
 	**{identifier: ("underside", None) for identifier in UNDERSIDE_PARTS},
@@ -209,6 +209,7 @@ UNRESOLVED = {
 	"device.bumblebee-flasher.emitter": ("The second reader could not make out the reflector with confidence on either photograph, and the two reads lie 15 pixels apart on one.", "right-ramp-spotlight"),
 	"device.decepticon-flasher.emitter": ("The place is the table's light. The second reader found the emblem in front of the lamp on one photograph only, so nothing measures it.", None),
 	"device.optimus-prime-flasher.emitter": ("The place is the table's light. No photograph shows the bulb, and the box of the coil drawing marks no part.", None),
+	"device.left-ramp-flasher.emitter": ("Two photographs of one machine and two of others show the dome near the table's, but over the lenses that their controls allow neither pair holds it within the limit.", "left-ramp-dome"),
 	"device.right-ramp-flasher.emitter": ("Three photographs show the dome, but with other lenses and the read error it can lie beyond the limit from the table's dome.", "right-ramp-dome"),
 	"switch.left-ramp-exit.sensor": ("The two readers read the wire on photograph C 18 pixels apart, too far to hold the table's place.", "left-ramp-exit-gate"),
 	"switch.right-ramp-exit.sensor": ("The two readers read the wire up to 26 pixels apart, too far to hold the table's place.", "right-ramp-exit-gate"),
@@ -240,6 +241,7 @@ OUTPUT_NOTES = {
 	16: "The position is a projection onto the bat's pivot, where the coil acts. The coil itself hangs under the playfield beside it, at about 0.70, 0.82.",
 	12: "The coil sits under the board on the side of the figure's right foot, which is the left one as the player sees it, and pushes a metal plate on the foot upwards, which rocks the figure back. The position is the middle of its winding, measured on two photographs of the underside. The two screws of its flange lie within 0.022 of their marks on the drawing of the playfield bottom, whose parts list calls it a 30 degree eject assembly for Optimus.",
 	17: "The lamp behind the Decepticon emblem that is cut out of the left ramp. No photograph shows the bulb: the position is the table's light, a projection with an uncertainty of about 0.04, and stays observed. An opening for the wires lies 0.02 from it.",
+	18: "The red dome beside the left ramp. The position is the table's dome; two photographs of one machine show the dome 0.015 from it, but do not hold it within the limit with every lens, so the position stays observed.",
 	19: "The table's light, the drilled hole of the bare playfield and a lit opening on the photograph of the underside agree within 0.03.",
 	20: "A chrome cone reflector on a clear post beside the entrance of the right ramp, pointed left at Bumblebee; the bulb is dark on photographs that show the general illumination lit. The position is the centre of the reflector's front rim, placed from two photographs about 0.18 of the playfield width above the surface; the bulb sits deeper in the cone, to the right of it. The table lights the car at 0.781, 0.187 instead, and the drawing's box lies in the right-hand channel at 0.90, 0.28 with no part under it. A second reader could not make out the reflector with confidence, so the position stays observed.",
 	25: "A flasher under the OPTIMUS PRIME CHALLENGE insert, which it shares with lamp 59. The position is the centre of the insert, 0.002 from its place on the scan of the bare board: a projection, since the photographs of the undersides show two bulb holders there and do not tell which is the flasher.",
@@ -381,13 +383,13 @@ class Evidence:
 		fit = homography([(tuple(control["pixel"]), self.objects[control["object"]] if "object" in control else lamp_sockets.CORNERS[control["corner"]]) for control in controls])
 		return lambda pixel: project(fit, tuple(pixel))
 
-	def _stability(self, seed: dict[str, Any]) -> dict[str, dict[str, float]]:
-		"""How far each part that stands for a placement can move with other lenses and other reads."""
+	def _stability(self, seed: dict[str, Any]) -> dict[str, Any]:
+		"""How far each part that stands for a placement can move over all lenses that the controls allow and with other reads."""
 		parts = {name: part for name, part in seed["parts"].items() if "agrees_with" not in part and all(read in seed["photos"][key].get("second_reads", {}) for key, read in part["reads"].items())}
 		unread = {part["placement"] for part in seed["parts"].values() if "placement" in part} - {part.get("placement") for part in parts.values()}
 		if unread:
 			raise ValueError(f"placements whose part no second reader has read: {sorted(unread)}")
-		return photo_camera_stability.evaluate({**seed, "parts": parts}, self.objects)
+		return photo_camera_stability.spreads({**seed, "parts": parts}, self.objects)
 
 	def under_board(self, identifier: str) -> tuple[float, float]:
 		"""The place of a part that the photographs of the underside hold; the largest offset must stay within their limit."""
@@ -620,7 +622,7 @@ def confirm_unsettled(definition: dict[str, Any], evidence: Evidence) -> dict[st
 		if kind == "photographs" and identifier in parts:
 			entry = evidence.cameras["parts"][parts[identifier]]
 			offset, limit = distance((entry["x"], entry["y"]), place), evidence.cameras["limit"]
-			extra = {"worst_offset": evidence.photograph_stability[parts[identifier]]["worst"]}
+			extra = {"worst_offset": evidence.photograph_stability["parts"][parts[identifier]]["worst"]}
 			if extra["worst_offset"] > limit:
 				raise ValueError(f"{identifier}: other lenses and reads move it {extra['worst_offset']} away")
 		elif kind == "underside":
@@ -649,7 +651,7 @@ def confirm_unsettled(definition: dict[str, Any], evidence: Evidence) -> dict[st
 # --- Build ---------------------------------------------------------------------------------------------
 def _open_places(definition: dict[str, Any], evidence: Evidence) -> None:
 	"""Take the status of a finished position from every place in ``UNRESOLVED``, which must be those that the evidence leaves open."""
-	loose = {part for part, moves in evidence.photograph_stability.items() if moves["worst"] > evidence.cameras["limit"] and "placement" in _load(CAMERA_SEED_PATH)["parts"][part]}
+	loose = {part for part, moves in evidence.photograph_stability["parts"].items() if moves["worst"] > evidence.cameras["limit"] and "placement" in _load(CAMERA_SEED_PATH)["parts"][part]}
 	if loose != {part for _, part in UNRESOLVED.values() if part}:
 		raise ValueError(f"the photographs leave other parts open than those reviewed: {sorted(loose)}")
 	named = {identifier for identifier in UNRESOLVED if not identifier.startswith("gi.")}
@@ -704,12 +706,12 @@ Three lamps stand behind or inside the Megatron figure and are easily confused: 
 
 Positions are normalized: x 0 is left and 1 right, y 0 the rear and 1 the apron. Most come from the VPW table, whose playfield measures 952 by 2164 units, and are confirmed by the callouts of the three factory location drawings. Four kinds of part needed other evidence:
 
-- Parts above the playfield whose drawing label is a box set aside in free space: photographs of one Pro from three directions, the factory flyer and a photograph of another machine place them. That covers the entries of the ramps, the spinner, the Energon targets, the left ramp's and the slingshots' domes, the Allspark cube, the sign lamps 53 and 55, the light at the top of Megatron (58) and flasher 28. For lamp 58 the position is the figure's head; the photographs do not show the lamp itself.
+- Parts above the playfield whose drawing label is a box set aside in free space: photographs of one Pro from three directions, the factory flyer and a photograph of another machine place them. That covers the entries of the ramps, the spinner, the Energon targets, the slingshots' domes, the Allspark cube, the sign lamps 53 and 55, the light at the top of Megatron (58) and flasher 28. For lamp 58 the position is the figure's head; the photographs do not show the lamp itself.
 - General-illumination sockets: the drilled holes of a bare playfield place them. The photographed undersides of two Pros show 25 of the 29 lit; the other four, at the return lanes, rest on the factory drawing of the playfield bottom, the holes and the table.
 - Coils and motors under the playfield: the drawing of the playfield bottom shows both slingshot coils, the launcher and the coil under Optimus Prime, and three photographs of the underside of one machine agree with it within 0.03. That last coil sits at about 0.45, 0.14, on the side of the foot at the left as the player sees it, and not at the middle of the figure.
 - Parts no source draws individually: the trough and ball-trap contacts are spread along the drawn assemblies, the end switches of the ramp stand between the two switches that the photographs of the underside show on its motor, because nothing tells which is which, and the end-of-stroke contacts at the flipper pivots. Where the ramp's relay is mounted is not documented; its position is a projection onto the motor it switches, not a mounting place.
 
-Thirteen positions are open and keep the record partial: the six bulbs of the back panel, which only one photograph shows; flashers 17, 20, 23 and 31; the exits of both ramps (switches 10 and 14); and the target in Optimus Prime's leg (switch 51). They keep the best place at hand, most of them the table's.
+Fourteen positions are open and keep the record partial: the six bulbs of the back panel, which only one photograph shows; flashers 17, 18, 20, 23 and 31; the exits of both ramps (switches 10 and 14); and the target in Optimus Prime's leg (switch 51). They keep the best place at hand, most of them the table's.
 
 `reports/spatial/stern/transformers-pro-2011.md` lists every offset and every reason.
 
@@ -725,7 +727,7 @@ def _replace_once(text: str, old: str, new: str) -> str:
 
 
 def knowledge() -> str:
-	text = _replace_once(PRO_KNOWLEDGE, "**author-ready - physical inventory, PinMAME bindings, mechanism behavior, and edition differences validated**", "**partial - physical inventory, PinMAME bindings, mechanism behavior, and edition differences validated; thirteen of the playfield positions are open**")
+	text = _replace_once(PRO_KNOWLEDGE, "**author-ready - physical inventory, PinMAME bindings, mechanism behavior, and edition differences validated**", "**partial - physical inventory, PinMAME bindings, mechanism behavior, and edition differences validated; fourteen of the playfield positions are open**")
 	text = _replace_once(text, "## Author construction checklist", SPATIAL_KNOWLEDGE + "## Author construction checklist")
 	return _replace_once(
 		text, "- `review.pinball-news.transformers.2011`",
@@ -789,9 +791,9 @@ def render_report(report: dict[str, Any]) -> str:
 		*[f"| {key} | {photo['controls']} | {photo['largest_pixels']} |" for key, photo in cameras["photos"].items()], "",
 		"| Part | x, y | Height above the playfield | Photographs | Compared with | Offset | From the published position |", "| --- | --- | --- | --- | --- | --- | --- |",
 		*[f"| {name} | {part['x']}, {part['y']} | {part['height']} | {part['photos']} | {part.get('object') or part.get('agrees_with') or 'measured'} | {part.get('offset', '')} | {report['photo_placement_offsets'][name]} |" for name, part in cameras["parts"].items() if name in report["photo_placement_offsets"]], "",
-		"Two readers read every part that stands for a position. The next table moves each part with every focal length within five per cent of the best, with and without lens distortion: `worst` with all its reads moved by the largest distance between the two readers at once, `mixed` with every mixture of their reads. A part counts only if `worst` stays within the limit.", "",
-		"| Part | Read error in pixels | Worst | Mixed | Lowest and highest |", "| --- | --- | --- | --- | --- |",
-		*[f"| {name} | {moves['read_error_pixels']} | {moves['worst']} | {moves['mixed']} | {moves['lowest']} to {moves['highest']} |" for name, moves in report["photograph_stability"].items()], "",
+		f"Two readers read every part that stands for a position. {photo_camera_stability.describe_spreads()} A part counts only if the first stays within the limit. {photo_camera_stability.describe_ranges(report['photograph_stability']['lenses'])}", "",
+		f"| Part | Read error in pixels | Lowest and highest | {photo_camera_stability.SPREAD_COLUMNS} |", "| --- | --- | --- | --- | --- |",
+		*[f"| {name} | {moves['read_error_pixels']} | {moves['lowest']} to {moves['highest']} | {moves['worst']} | {moves['mixed']} |" for name, moves in report["photograph_stability"]["parts"].items()], "",
 		"## Parts under the playfield", "",
 		"Three photographs of the underside of one machine are fitted to {holes} holes of the bare board. They look almost square on to the board, which leaves the focal length open, so every part is located with {lenses} lenses, the same for all three photographs: {focal} of the picture's long side, each with and without distortion. The last three columns give the largest distance from the drawing of the playfield bottom (PDF page 48), or from the part's own middle place where it is not drawn: over the lenses, with every read moved by the readers' largest disagreement, and over every mixture of their reads. The limit is {limit}.".format(
 			holes=len(_load(UNDERSIDE_SEED_PATH)["holes"]), lenses=2 * len(report["underside"]["focal_lengths"]), focal=", ".join(map(str, report["underside"]["focal_lengths"])), limit=report["underside"]["limit"]), "",

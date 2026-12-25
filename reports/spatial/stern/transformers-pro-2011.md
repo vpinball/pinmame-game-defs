@@ -11,7 +11,6 @@ A label that stands clear of any part, serves several parts or is not printed co
 | Placement | Why the callout does not settle it | Check | Offset |
 | --- | --- | --- | --- |
 | `device.allspark-flasher.emitter` | label 32 has no leader and no part is distinct under it; the photographs place the part | photographs | 0.012 |
-| `device.left-ramp-flasher.emitter` | label 18 has no leader and no part is distinct under it; the photographs place the part | photographs | 0.015 |
 | `device.left-slingshot-flasher.emitter` | label 26 has no leader and no part is distinct under it; the photographs place the part | photographs | 0.011 |
 | `device.megatron-flasher.emitter` | label 28 has no leader and no part is distinct under it; the photographs place the part | photographs | 0.0 |
 | `device.right-slingshot-flasher.emitter` | label 27 has no leader and no part is distinct under it; the photographs place the part | photographs | 0.01 |
@@ -24,12 +23,13 @@ A label that stands clear of any part, serves several parts or is not printed co
 | `switch.right-orbit-spinner.sensor` | label 34 has no leader and no part is distinct under it; the photographs place the part | photographs | 0.042 |
 | `switch.right-ramp-entrance.sensor` | label 35 has no leader and no part is distinct under it; the photographs place the part | photographs | 0.013 |
 | `device.bumblebee-flasher.emitter` | the label is a box in the right-hand channel, 0.14 from the spotlight; measured on the photographs | open |  |
-| `device.decepticon-flasher.emitter` | label 17 has no leader and no part is distinct under it; the photographs place the part | open |  |
+| `device.decepticon-flasher.emitter` | label 17 has no leader and no part is distinct under it | open |  |
+| `device.left-ramp-flasher.emitter` | label 18 has no leader and no part is distinct under it | open |  |
 | `device.optimus-prime-flasher.emitter` | label 31 is a box over the figure with no part under it; its position is a projection | open |  |
-| `device.right-ramp-flasher.emitter` | the label is a box in the rear right corner; the photograph check places the dome | open |  |
-| `switch.left-ramp-exit.sensor` | label 10 is a box in the rear left corner of the drawing with no part under it; the photograph check places it | open |  |
+| `device.right-ramp-flasher.emitter` | the label is a box in the rear right corner | open |  |
+| `switch.left-ramp-exit.sensor` | label 10 is a box in the rear left corner of the drawing with no part under it | open |  |
 | `switch.optimus-prime-target.sensor` | label 51 is a box beside the figure, 0.08 from the table's target; the photographs show the chest of the figure whose left leg holds the target | open |  |
-| `switch.right-ramp-exit.sensor` | label 14 has no leader and no part is distinct under it; the photographs place the part | open |  |
+| `switch.right-ramp-exit.sensor` | label 14 has no leader and no part is distinct under it | open |  |
 | `device.auto-launch.effect` | the number stands on the launcher but marks no point of it; the drawing of the playfield bottom shows the coil, and the photographs of the underside its foot plate | underside | 0.019 |
 | `device.left-slingshot.effect` | the number stands on the coil assembly but marks no point of it; the drawing of the playfield bottom shows the coil, and the photographs of the underside the bracket over it | underside | 0.006 |
 | `device.right-slingshot.effect` | the number stands on the coil assembly but marks no point of it; the drawing of the playfield bottom shows the coil, and the photographs of the underside the bracket over it | underside | 0.005 |
@@ -87,6 +87,7 @@ The scan of the bare board shows 55 inserts, slots and openings that stand for a
 - `device.bumblebee-flasher.emitter`: The second reader could not make out the reflector with confidence on either photograph, and the two reads lie 15 pixels apart on one. Needed: Sharp photographs of one machine from two sides that show the bulb or its reflector, or an underside that shows its holder and the colours of its wires.
 - `device.decepticon-flasher.emitter`: The place is the table's light. The second reader found the emblem in front of the lamp on one photograph only, so nothing measures it. Needed: Sharp photographs of one machine from two sides that show the bulb or its reflector, or an underside that shows its holder and the colours of its wires.
 - `device.optimus-prime-flasher.emitter`: The place is the table's light. No photograph shows the bulb, and the box of the coil drawing marks no part. Needed: Sharp photographs of one machine from two sides that show the bulb or its reflector, or an underside that shows its holder and the colours of its wires.
+- `device.left-ramp-flasher.emitter`: Two photographs of one machine and two of others show the dome near the table's, but over the lenses that their controls allow neither pair holds it within the limit. Needed: Sharp photographs of one machine from two sides that show the bulb or its reflector, or an underside that shows its holder and the colours of its wires.
 - `device.right-ramp-flasher.emitter`: Three photographs show the dome, but with other lenses and the read error it can lie beyond the limit from the table's dome. Needed: Sharp photographs of one machine from two sides that show the bulb or its reflector, or an underside that shows its holder and the colours of its wires.
 - `switch.left-ramp-exit.sensor`: The two readers read the wire on photograph C 18 pixels apart, too far to hold the table's place. Needed: Sharp photographs of one machine from two sides that show the switch or its wire.
 - `switch.right-ramp-exit.sensor`: The two readers read the wire up to 26 pixels apart, too far to hold the table's place. Needed: Sharp photographs of one machine from two sides that show the switch or its wire.
@@ -131,30 +132,30 @@ Five photographs are fitted to the table's insert lamps: A, B and C show one Pro
 | optimus-chest | 0.547, 0.131 | 198 | 3 | sw51 | 0.015 | 0.015 |
 | spinner-plate | 0.812, 0.446 | 63 | 2 | sw34 | 0.042 | 0.042 |
 
-Two readers read every part that stands for a position. The next table moves each part with every focal length within five per cent of the best, with and without lens distortion: `worst` with all its reads moved by the largest distance between the two readers at once, `mixed` with every mixture of their reads. A part counts only if `worst` stays within the limit.
+Two readers read every part that stands for a position. The last two columns say how far a part can lie from its recorded place, which is the table's or the drawing's where the camera seed names one. Both try every lens. The first moves all reads the worst way at once, by the largest difference between two readers, or by one pixel where the part was read once; the second takes the readers' own points in every mixture, so a part that was read once only feels the lenses. A part counts only if the first stays within the limit. The focal lengths tried, in lengths of each photograph's long side: `A` 0.721 to 0.774; `B` 0.738 to 0.832; `C` 0.5 to 0.51; `P` 0.683 to 0.922; `R` 0.76 to 0.926. A range ends where the residual of the controls has grown by 10 %, but for the short end of `C`: there the controls allow every ordinary lens on that side and the range ends at 0.5 or 3.0.
 
-| Part | Read error in pixels | Worst | Mixed | Lowest and highest |
+| Part | Read error in pixels | Lowest and highest | Farthest from its place | With the readers' own points |
 | --- | --- | --- | --- | --- |
-| left-ramp-dome | 1.4 | 0.055 | 0.052 | 135 to 175 |
-| right-ramp-dome | 2.3 | 0.076 | 0.064 | 160 to 213 |
-| cube | 4.3 | 0.067 | 0.045 | 150 to 215 |
-| energon-target-left | 1.8 | 0.024 | 0.017 | 4 to 17 |
-| energon-target-centre | 2.2 | 0.022 | 0.014 | 26 to 36 |
-| energon-target-right | 3.0 | 0.035 | 0.027 | 13 to 35 |
-| left-sling-dome | 6.3 | 0.042 | 0.022 | 70 to 126 |
-| right-sling-dome | 7.0 | 0.047 | 0.03 | 68 to 155 |
-| megatron-head | 3.2 | 0.016 | 0.011 | 111 to 123 |
-| left-ramp-entry-wire | 2.2 | 0.044 | 0.042 | 63 to 71 |
-| left-ramp-exit-gate | 18.1 | 0.103 | 0.071 | 135 to 157 |
-| right-ramp-entry-wire | 3.1 | 0.041 | 0.032 | 84 to 117 |
-| right-ramp-exit-gate | 26.3 | 0.165 | 0.111 | 149 to 230 |
-| right-inlane-switch-slot | 7.4 | 0.044 | 0.025 | -15 to 49 |
-| sign-special | 3.2 | 0.01 | 0.005 | 153 to 159 |
-| sign-extra-ball | 1.6 | 0.006 | 0.005 | 152 to 156 |
-| right-ramp-spotlight | 14.6 | 0.071 | 0.036 | 151 to 187 |
-| megatron-lamp | 1.5 | 0.038 | 0.025 | 142 to 172 |
-| optimus-chest | 11.3 | 0.078 | 0.042 | 183 to 227 |
-| spinner-plate | 3.2 | 0.054 | 0.048 | 57 to 68 |
+| left-ramp-dome | 1.4 | 91 to 115 | 0.101 | 0.094 |
+| right-ramp-dome | 2.3 | 95 to 131 | 0.16 | 0.145 |
+| cube | 4.3 | 150 to 212 | 0.067 | 0.045 |
+| energon-target-left | 1.8 | 0 to 15 | 0.027 | 0.02 |
+| energon-target-centre | 2.2 | 25 to 36 | 0.022 | 0.014 |
+| energon-target-right | 3.0 | -5 to 10 | 0.029 | 0.025 |
+| left-sling-dome | 6.3 | 70 to 124 | 0.042 | 0.022 |
+| right-sling-dome | 7.0 | 71 to 149 | 0.044 | 0.027 |
+| megatron-head | 3.2 | 101 to 112 | 0.017 | 0.01 |
+| left-ramp-entry-wire | 2.2 | 59 to 68 | 0.041 | 0.039 |
+| left-ramp-exit-gate | 18.1 | 128 to 150 | 0.097 | 0.059 |
+| right-ramp-entry-wire | 3.1 | 55 to 73 | 0.057 | 0.046 |
+| right-ramp-exit-gate | 26.3 | 83 to 161 | 0.245 | 0.152 |
+| right-inlane-switch-slot | 7.4 | -14 to 48 | 0.042 | 0.025 |
+| sign-special | 3.2 | 152 to 156 | 0.011 | 0.005 |
+| sign-extra-ball | 1.6 | 151 to 153 | 0.006 | 0.004 |
+| right-ramp-spotlight | 14.6 | 127 to 153 | 0.071 | 0.031 |
+| megatron-lamp | 1.5 | 140 to 174 | 0.038 | 0.024 |
+| optimus-chest | 11.3 | 143 to 177 | 0.131 | 0.079 |
+| spinner-plate | 3.2 | 54 to 61 | 0.048 | 0.042 |
 
 ## Parts under the playfield
 
@@ -264,6 +265,7 @@ What the published position of each of these devices stands for, and the limits 
 - output 15: The position is a projection onto the bat's pivot, where the coil acts. The coil itself hangs under the playfield beside it, at about 0.17, 0.86.
 - output 16: The position is a projection onto the bat's pivot, where the coil acts. The coil itself hangs under the playfield beside it, at about 0.70, 0.82.
 - output 17: The lamp behind the Decepticon emblem that is cut out of the left ramp. No photograph shows the bulb: the position is the table's light, a projection with an uncertainty of about 0.04, and stays observed. An opening for the wires lies 0.02 from it.
+- output 18: The red dome beside the left ramp. The position is the table's dome; two photographs of one machine show the dome 0.015 from it, but do not hold it within the limit with every lens, so the position stays observed.
 - output 19: The table's light, the drilled hole of the bare playfield and a lit opening on the photograph of the underside agree within 0.03.
 - output 20: A chrome cone reflector on a clear post beside the entrance of the right ramp, pointed left at Bumblebee; the bulb is dark on photographs that show the general illumination lit. The position is the centre of the reflector's front rim, placed from two photographs about 0.18 of the playfield width above the surface; the bulb sits deeper in the cone, to the right of it. The table lights the car at 0.781, 0.187 instead, and the drawing's box lies in the right-hand channel at 0.90, 0.28 with no part under it. A second reader could not make out the reflector with confidence, so the position stays observed.
 - output 23: The red dome at the rear right. The position is the table's dome; three photographs show the dome 0.026 from it, but do not hold it within the limit with every lens and read, so the position stays observed.
@@ -281,4 +283,4 @@ What the published position of each of these devices stands for, and the limits 
 
 ## Promotion decision
 
-partial: 13 positions stay observed (see unresolved_geometry). Every other used or optional playfield device has a position confirmed on a factory drawing or on photographs of the Pro, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.
+partial: 14 positions stay observed (see unresolved_geometry). Every other used or optional playfield device has a position confirmed on a factory drawing or on photographs of the Pro, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.

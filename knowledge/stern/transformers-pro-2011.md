@@ -1,6 +1,6 @@
 # Transformers Pro (Stern, 2011)
 
-Coverage: **partial - physical inventory, PinMAME bindings, mechanism behavior, and edition differences validated; thirteen of the playfield positions are open**
+Coverage: **partial - physical inventory, PinMAME bindings, mechanism behavior, and edition differences validated; fourteen of the playfield positions are open**
 
 ## Identity and evidence precedence
 
@@ -40,12 +40,12 @@ Three lamps stand behind or inside the Megatron figure and are easily confused: 
 
 Positions are normalized: x 0 is left and 1 right, y 0 the rear and 1 the apron. Most come from the VPW table, whose playfield measures 952 by 2164 units, and are confirmed by the callouts of the three factory location drawings. Four kinds of part needed other evidence:
 
-- Parts above the playfield whose drawing label is a box set aside in free space: photographs of one Pro from three directions, the factory flyer and a photograph of another machine place them. That covers the entries of the ramps, the spinner, the Energon targets, the left ramp's and the slingshots' domes, the Allspark cube, the sign lamps 53 and 55, the light at the top of Megatron (58) and flasher 28. For lamp 58 the position is the figure's head; the photographs do not show the lamp itself.
+- Parts above the playfield whose drawing label is a box set aside in free space: photographs of one Pro from three directions, the factory flyer and a photograph of another machine place them. That covers the entries of the ramps, the spinner, the Energon targets, the slingshots' domes, the Allspark cube, the sign lamps 53 and 55, the light at the top of Megatron (58) and flasher 28. For lamp 58 the position is the figure's head; the photographs do not show the lamp itself.
 - General-illumination sockets: the drilled holes of a bare playfield place them. The photographed undersides of two Pros show 25 of the 29 lit; the other four, at the return lanes, rest on the factory drawing of the playfield bottom, the holes and the table.
 - Coils and motors under the playfield: the drawing of the playfield bottom shows both slingshot coils, the launcher and the coil under Optimus Prime, and three photographs of the underside of one machine agree with it within 0.03. That last coil sits at about 0.45, 0.14, on the side of the foot at the left as the player sees it, and not at the middle of the figure.
 - Parts no source draws individually: the trough and ball-trap contacts are spread along the drawn assemblies, the end switches of the ramp stand between the two switches that the photographs of the underside show on its motor, because nothing tells which is which, and the end-of-stroke contacts at the flipper pivots. Where the ramp's relay is mounted is not documented; its position is a projection onto the motor it switches, not a mounting place.
 
-Thirteen positions are open and keep the record partial: the six bulbs of the back panel, which only one photograph shows; flashers 17, 20, 23 and 31; the exits of both ramps (switches 10 and 14); and the target in Optimus Prime's leg (switch 51). They keep the best place at hand, most of them the table's.
+Fourteen positions are open and keep the record partial: the six bulbs of the back panel, which only one photograph shows; flashers 17, 18, 20, 23 and 31; the exits of both ramps (switches 10 and 14); and the target in Optimus Prime's leg (switch 51). They keep the best place at hand, most of them the table's.
 
 `reports/spatial/stern/transformers-pro-2011.md` lists every offset and every reason.
 

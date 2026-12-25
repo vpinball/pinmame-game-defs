@@ -279,7 +279,7 @@ class TransformersProSpatialTests(unittest.TestCase):
 					self.assertEqual({key: "observed" if key in pro_spatial.UNRESOLVED else "validated" for key in states}, states)
 					self.assertEqual("observed" if "observed" in states.values() else "validated", spatial["status"])
 					self.assertIn(device["availability"], {"used", "optional"})
-		self.assertEqual(13, len(pro_spatial.UNRESOLVED))
+		self.assertEqual(14, len(pro_spatial.UNRESOLVED))
 		self.assertLess(set(pro_spatial.UNRESOLVED), set(self.places))
 		cabinet = {device["id"] for device in self.pro["outputs"] if device["spatial"].get("reason") == "cabinet_or_service"}
 		self.assertEqual({"device.shaker-motor", "device.coin-meter", *(device["id"] for device in self.pro["outputs"] if device["binding"] in ({"group": "pinmame.output.lamp", "device": 1}, {"group": "pinmame.output.lamp", "device": 2}))}, cabinet)
