@@ -1,7 +1,7 @@
 # Spatial report — williams.swords-of-fury.1988
 
 Format: `pinmame-spatial-audit` v1
-Definition SHA-256: `d97dda60a2e8573622856966b7d4aaa6f219a1ddd0e8cd14ba723782f560852d`
+Definition SHA-256: `89b68950a0e2685cda260cfb31615b6652ab8675a0bd01f03b2b6644c265e5d4`
 
 ## Coordinate convention
 
