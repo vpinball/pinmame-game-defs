@@ -576,6 +576,42 @@ class HarleyDavidsonMeasurementTests(unittest.TestCase):
 		self.assertEqual(sorted(borrowed), report["evidence"]["stand_ins"])
 		self.assertFalse(borrowed & set(report["evidence"]["moved_from_the_table"]))
 
+	def test_the_uk_deflectors_stand_at_their_brackets_screw_holes_and_not_at_the_adjustable_posts(self) -> None:
+		found = self.results["deflectors"]
+		self.assertEqual({21: (0.078, 0.668), 22: (0.845, 0.66)}, {int(name[8:10]): (item["x"], item["y"]) for name, item in found.items()})
+		for name, item in found.items():
+			self.assertTrue(item["settled"], name)
+			self.assertEqual(3, len({self.seeds["register"]["pages"][page]["board"] for page in item["photographs"]}), name)
+			self.assertTrue(all(view["enclosed"] and view["offset"] < 0.01 and view["read_moves"] < 0.005 for view in item["photographs"].values()), name)
+			self.assertTrue(item["drawn_circle"]["enclosed"], name)
+			self.assertGreater(item["post_slot_offset"], 2 * self.seeds["deflectors"]["limit"], name)
+			device = next(device for device in load(DEFINITION_PATH)["outputs"] if device["id"] == name.rsplit(".", 1)[0])
+			self.assertIn("535-6857-02", device["physical"]["notes"])
+			self.assertIn("holds the adjustable outlane post on its plate 535-5091-02", device["physical"]["notes"])
+			self.assertEqual([spatial.PHOTOS, spatial.MANUAL], device["spatial"]["placements"][0]["provenance"]["source_refs"])
+		self.assertEqual({name for name in self.rows if name.startswith(("device.q21-", "device.q22-"))}, set(found))
+
+	def test_a_deflector_needs_the_pattern_two_playfields_and_the_drawn_circle(self) -> None:
+		left, right = sorted(self.seeds["deflectors"]["positions"])
+		objects = spatial.object_points(self.seeds, self.table)
+
+		def settled(change) -> tuple[bool, bool]:
+			seeds = copy.deepcopy(self.seeds)
+			change(seeds)
+			found = spatial.deflectors(seeds, objects)
+			return found[left]["settled"], found[right]["settled"]
+		at = lambda seeds, name: seeds["deflectors"]["positions"][name]
+		self.assertEqual((True, True), settled(lambda seeds: None))
+		# A hole that does not belong to the pattern, and a pair of holes too far apart for it.
+		self.assertEqual((True, False), settled(lambda seeds: at(seeds, right)["photographs"]["under-d"].update(b=[1801.7, 860.0])))
+		self.assertEqual((False, True), settled(lambda seeds: at(seeds, left)["photographs"]["under-a"].update(b=[285.0, 954.6])))
+		# The other side of a short pair, one playfield alone, and a circle elsewhere.
+		self.assertEqual((False, True), settled(lambda seeds: at(seeds, left)["photographs"].update({"under-a": {"a": [279.5, 957.3], "b": [246.3, 973.8]}})))
+		self.assertEqual((True, False), settled(lambda seeds: at(seeds, right).update(photographs={"under-d": at(seeds, right)["photographs"]["under-d"]})))
+		self.assertEqual((False, True), settled(lambda seeds: at(seeds, left)["drawn_circle"].update(pixel=[77.3, 1035.5])))
+		# Without the two inserts the drawing's controls end short of the circles.
+		self.assertEqual((False, False), settled(lambda seeds: seeds["deflectors"]["added_controls"].pop("dr7-coils")))
+
 	def test_seeds_are_pinned(self) -> None:
 		for name, (path, _) in spatial.SEEDS.items():
 			with mock.patch.dict(spatial.SEEDS, {name: (path, "f" * 64)}), self.assertRaisesRegex(RuntimeError, "absent or changed"):

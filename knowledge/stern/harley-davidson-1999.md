@@ -129,8 +129,11 @@ bottom) and the bracket that carries opto 37, so it stands at the motorcycle ent
 
 A UK machine adds two outlane ball deflectors (Q21 left, Q22 right) on the main I/O board. The chart prints a 28-1050
 coil and the UK Ball Deflector Assembly page a 26-1200; the record keeps the chart's number. The US table models
-neither. All playfields seen have the five holes of the deflector's plate beside each outlane, and the two coils are
-placed there.
+neither. The deflector is not the adjustable outlane post: that post stands in the short slot beside each outlane on every
+machine, on the plate 535-5091-02 under the playfield, while the deflector's bracket 535-6857-02 has four screw holes of its
+own nearby, which the undersides of four US playfields show. The two coils are placed at the middle of those four holes. The hole through
+which the plunger rises is only drawn (a dashed circle on the coil location drawing); the table's picture of a US
+playfield does not have it.
 
 ## Lamps, flashers and general illumination
 

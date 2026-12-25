@@ -46,7 +46,7 @@ Two pictures must agree within 0.035.
 | manual PDF page 7: the switch location drawing (DR. 5, left half) | 10 | 0.0144 | 33 |
 | manual PDF page 9: the coil location drawing (DR. 7, left half) | 8 | 0.0137 | 13 |
 | manual PDF page 9: the flash lamp location drawing (DR. 7, right half) | 11 | 0.0146 | 15 |
-| manual PDF page 101: the bottom of the playfield on the General Illumination Circuit page | 47 | 0.0317 | 40 |
+| manual PDF page 101: the bottom of the playfield on the General Illumination Circuit page | 47 | 0.0317 | 38 |
 
 A number or letter must stand within 0.07 of its placement. Placements that no mark checks:
 
@@ -62,6 +62,7 @@ A number or letter must stand within 0.07 of its placement. Placements that no m
 - `device.q29-motorcycle-flashers-x4.emitter.4`: The place was read on a drawing of the same manual, so another drawing of it cannot confirm it; the playfield picture does.
 - `switch.41-motorcycle-trough-4-top.sensor`, `switch.42-motorcycle-trough-3.sensor`, `switch.43-motorcycle-trough-2.sensor`, `switch.44-motorcycle-trough-1-bottom.sensor`: The place was read on the plan of the trough and the drawing of the wired playfield, pages of the same manual, so DR. 5 cannot confirm it.
 - `switch.27-right-ramp-mid.sensor`: It is measured on the drawn gate itself; the table's object checks it.
+- `device.q21-left-outlane-ball-deflector-uk-only.effect`, `device.q22-right-outlane-ball-deflector-uk-only.effect`: DR. 7 draws the deflector's hole as a dashed circle without a number; the circle checks the holes of the bracket instead.
 
 ## Parts above the playfield
 
@@ -127,6 +128,25 @@ The table does not model switches 41 to 44, no hole shows them and the trough hi
 | `switch.43-motorcycle-trough-2.sensor` | 0.355 | 0.151 | 0.0118 |
 | `switch.44-motorcycle-trough-1-bottom.sensor` | 0.346 | 0.128 | 0.0118 |
 
+## UK outlane ball deflectors
+
+Two different parts stand beside each outlane. The short slot holds the adjustable outlane post of every machine, on the Outlane Adjustable Post Plate 535-5091-02 under the playfield (PDF page 70, item 4). The UK ball deflector (Q21, Q22) is another assembly, 500-5788-02, whose Coil Mounting Bracket 535-6857-02 four screws hold below the playfield (PDF page 94). An earlier version of this record put the deflectors at the slots.
+
+No photograph shows a fitted deflector, but the undersides show the bracket's screw holes. The Top View of the Ball Deflector Assembly 500-5788-02 (PDF page 94) gives their pattern, a rectangle about three times as long as wide. Two or three of the four holes are free at each outlane; the pattern, turned and scaled, is laid onto them and gives the middle of all four. With only one short pair seen, the pattern could lie on either side of it; the side is the one that the third playfield's diagonal pair, whose middle needs no choice, and the drawing show. A fourth check is the coil location drawing (DR. 7), which draws a dashed circle there. All must agree within 0.02, the holes must fit the pattern within 0.001, and its scale may differ by at most 5% between photographs. The last column is the largest move of the middle when one hole is read 3 pixels wrong.
+
+| Deflector | Picture | x | y | Holes seen | Largest hole residual | Scale | From the recorded place | Between the controls | Largest leave-one-out error | Read error moves it |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `device.q21-left-outlane-ball-deflector-uk-only.effect` | the underside of board 1 | 0.0747 | 0.6687 | 2 | 0.0 | 0.973 | 0.0034 | yes | 0.0247 | 0.0038 |
+| `device.q21-left-outlane-ball-deflector-uk-only.effect` | the underside of board 2 | 0.0756 | 0.6638 | 2 | 0.0 | 0.984 | 0.0048 | yes | 0.0185 | 0.0036 |
+| `device.q21-left-outlane-ball-deflector-uk-only.effect` | the front underside of board 3 | 0.0843 | 0.6729 | 2 | 0.0 | 1.043 | 0.008 | yes | 0.0197 | 0.0012 |
+| `device.q21-left-outlane-ball-deflector-uk-only.effect` | the dashed circle on the coil location drawing (DR. 7) | 0.0701 | 0.676 | | | | 0.0112 | yes | | |
+| `device.q22-right-outlane-ball-deflector-uk-only.effect` | the underside of board 1 | 0.8414 | 0.663 | 3 | 0.00049 | 1.001 | 0.0047 | yes | 0.0247 | 0.0012 |
+| `device.q22-right-outlane-ball-deflector-uk-only.effect` | the underside of board 2 | 0.8469 | 0.6553 | 3 | 0.00034 | 1.014 | 0.0051 | yes | 0.0185 | 0.0011 |
+| `device.q22-right-outlane-ball-deflector-uk-only.effect` | the underside of board 4 | 0.8481 | 0.6626 | 3 | 0.0005 | 0.984 | 0.004 | yes | 0.0132 | 0.0006 |
+| `device.q22-right-outlane-ball-deflector-uk-only.effect` | the dashed circle on the coil location drawing (DR. 7) | 0.8532 | 0.6653 | | | | 0.0098 | yes | | |
+
+The recorded places are the means of the photographs: `device.q21-left-outlane-ball-deflector-uk-only.effect` (0.078, 0.668), 0.0444 from the slot of the adjustable post; `device.q22-right-outlane-ball-deflector-uk-only.effect` (0.845, 0.66), 0.0423 from the slot of the adjustable post. Three fits have more controls here than above: the underside of board 2: the insert 2 Xtra Balls at the left outlane, at its socket; the front underside of board 3: the middle hole of the left adjustable outlane post's plate; the coil location drawing (DR. 7): the drawn insert 2 Xtra Balls at the left outlane, the drawn insert 2 Xtra Balls at the right outlane.
+
 ## Projections
 
 - **Flippers.** The flipper coils and the end-of-stroke contacts are recorded at the pivot of their flipper.
@@ -140,7 +160,7 @@ The table does not model switches 41 to 44, no hole shows them and the trough hi
 - **Stop light.** Lamps 57 to 59 are recorded at the lenses on the front of the housing; x and y are those of the lens, not of the point below it on a photograph.
 - **Red domes.** The bulbs of Q26 and Q28 are recorded at the base of their domes. The domes lie on flat plastics, two of them at the rear edge, and are seen in plan; none stands on an upright back panel.
 - **Inserts.** A lamp or flasher under the playfield is recorded at the insert, plastic or hole it lights.
-- **UK equipment.** Q21 and Q22 are recorded at the five holes for the outlane ball deflectors, which every photographed playfield has, although only UK machines were fitted with the parts.
+- **UK equipment.** Q21 and Q22 are recorded at the middle of the four screw holes for the bracket of the outlane ball deflectors, which are drilled in the playfields although only UK machines were fitted with the parts. The plunger stands 0.003 from that middle.
 
 ## Counts
 

@@ -960,12 +960,12 @@ def _q_output(number: int) -> dict[str, Any]:
 		refs += (TECH_BRIEF_SOURCE, RUNTIME_SOURCE, RUNTIME_A30_SOURCE)
 	if number in (21, 22):
 		notes += (
-			" UK only: the chart row is printed on a dark grey band and the coil location drawing does not draw it. The cabinet wiring "
+			" UK only: the chart row is printed on a dark grey band, and the coil location drawing draws a dashed circle at the deflector's hole but no number. The cabinet wiring "
 			f"diagram's UK note: 'The {'Left' if number == 21 else 'Right'} Button operates the {'Left' if number == 21 else 'Right'} "
 			"Outlane Ball Deflector.' The UK ONLY OPTIONAL Ball Deflector Assemblies 500-5788-02 (Qty. 2) list a 26-1200 coil "
 			"(090-5044-00T), on a Ball Deflector Coil Mounting Bracket 535-6857-02, where the chart "
 			"prints 28-1050; the chart's number is recorded. A standard machine fits neither, and the retained US table models neither. "
-			"All playfields seen have the five holes of the deflector's plate beside each outlane."
+			"US playfields have the screw holes for that bracket all the same."
 		)
 	if number == 23:
 		notes += (
@@ -1424,6 +1424,10 @@ IMAGE_DERIVATIONS = {
 		f"{MANUAL_NAME} page 89, crop box 0.03268,0.42298,0.915033,0.707071, scanned page rendered at its native resolution (embedded "
 		"image xref 4194, 2576px across 7.00in), rendered at 200 dpi, capped to 1500px wide, grayscale, 1501x626 WebP quality 70" + RENDERER
 	),
+	"ball-deflector": (
+		f"{MANUAL_NAME} page 94, crop box 0.49,0.49,0.93,0.94, born-digital page rendered for legibility (smallest type in region "
+		"12.0pt, targeting 32px glyphs), rendered at 192 dpi, grayscale, 719x952 WebP quality 80" + RENDERER
+	),
 	"flipper-circuit": (
 		f"{MANUAL_NAME} page 104, crop box 0.05,0.03,0.99,0.97, born-digital page rendered for legibility (smallest type in region "
 		"5.0pt, targeting 11px glyphs), rendered at 158 dpi, grayscale, 1266x1639 WebP quality 80" + RENDERER
@@ -1455,6 +1459,7 @@ def _manual_excerpts() -> list[dict[str, Any]]:
 		_excerpt("gi-wiring", "PDF page 101, printed Section 5, Chapter 2, Page 85, General Illumination Circuit Detailed Wiring Diagram"),
 		_excerpt("mechanism-wiring", "PDF page 103, printed Section 5, Chapter 2, Page 87, bottom of the playfield with its assemblies, terminal strips, diode board and fuses"),
 		_excerpt("kick-out-trough", "PDF page 89, Kick-Out Trough Assembly 500-6397-00, plan of the trough with switches 41-44 and coil Q5"),
+		_excerpt("ball-deflector", "PDF page 94, Ball Deflector Assembly 500-5788-02, UK only optional, Top View and side view with its parts list; PDF page 70 item 4, Outlane Adjustable Post Plate; PDF page 9, the dashed circles on the coil location drawing"),
 		_excerpt("backbox-display", "PDF page 67, printed Section 4, Chapter 1, Page 49, speaker panel assembly of the backbox; PDF page 62, printed Section 3, Chapter 6, Page 44, backbox layout"),
 		_excerpt("flipper-circuit", "PDF page 104, printed Section 5, Chapter 2, Page 88, 2-Flipper Circuit Wiring Diagram"),
 		_excerpt("cabinet-wiring", "PDF page 106, printed Section 5, Chapter 3, Page 90, Cabinet / Coin Door Wiring Diagram"),
@@ -1769,7 +1774,7 @@ PROJECTIONS = {
 	"stop light": "Lamps 57 to 59 are recorded at the lenses on the front of the housing; x and y are those of the lens, not of the point below it on a photograph.",
 	"red domes": "The bulbs of Q26 and Q28 are recorded at the base of their domes. The domes lie on flat plastics, two of them at the rear edge, and are seen in plan; none stands on an upright back panel.",
 	"inserts": "A lamp or flasher under the playfield is recorded at the insert, plastic or hole it lights.",
-	"UK equipment": "Q21 and Q22 are recorded at the five holes for the outlane ball deflectors, which every photographed playfield has, although only UK machines were fitted with the parts.",
+	"UK equipment": "Q21 and Q22 are recorded at the middle of the four screw holes for the bracket of the outlane ball deflectors, which are drilled in the playfields although only UK machines were fitted with the parts. The plunger stands 0.003 from that middle.",
 }
 
 
@@ -1807,7 +1812,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 
 def render_spatial_report(report: dict[str, Any]) -> str:
 	evidence = report["evidence"]
-	photos, drawings, views, drawn = (evidence[key] for key in ("photo_register", "drawing_callouts", "photo_cameras", "drawn_parts"))
+	photos, drawings, views, drawn, holes = (evidence[key] for key in ("photo_register", "drawing_callouts", "photo_cameras", "drawn_parts", "uk_deflectors"))
 	lines = [
 		"# Harley-Davidson (Stern, 1999) spatial review", "",
 		f"Status: {report['status']}. The machine record is `author_ready` at `{DEFINITION_PATH.relative_to(ROOT).as_posix()}`.", "",
@@ -1873,6 +1878,27 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"| Placement | x | y | Largest leave-one-out error of the plan |", "| --- | --- | --- | --- |",
 	]
 	lines += [f"| `{name}` | {item['x']} | {item['y']} | {item['leave_one_out_max']} |" for name, item in drawn["positions"].items()]
+	lines += [
+		"", "## UK outlane ball deflectors", "",
+		"Two different parts stand beside each outlane. The short slot holds the adjustable outlane post of every machine, on the Outlane Adjustable Post Plate 535-5091-02 under the playfield (PDF page 70, item 4). The UK ball deflector "
+		"(Q21, Q22) is another assembly, 500-5788-02, whose Coil Mounting Bracket 535-6857-02 four screws hold below the playfield (PDF page 94). An earlier version of this record put the deflectors at the slots.",
+		"", f"No photograph shows a fitted deflector, but the undersides show the bracket's screw holes. The Top View of the Ball Deflector Assembly 500-5788-02 (PDF page 94) gives their pattern, a rectangle about three times as long as wide. Two or three of the four holes are free at each outlane; "
+		"the pattern, turned and scaled, is laid onto them and gives the middle of all four. With only one short pair seen, the pattern could lie on either side of it; the side is the one that the third playfield's diagonal pair, whose middle needs no "
+		f"choice, and the drawing show. A fourth check is the coil location drawing (DR. 7), which draws a dashed circle there. All must agree within {holes['limit']}, the holes must fit the pattern within {holes['residual_limit']}, "
+		f"and its scale may differ by at most {holes['scale_tolerance']:.0%} between photographs. The last column is the largest move of the middle when one hole is read {holes['read_error']:g} pixels wrong.", "",
+		"| Deflector | Picture | x | y | Holes seen | Largest hole residual | Scale | From the recorded place | Between the controls | Largest leave-one-out error | Read error moves it |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+	]
+	for name, item in holes["positions"].items():
+		lines += [
+			f"| `{name}` | {spatial_evidence.PAGE_NAMES[page]} | {view['x']} | {view['y']} | {view['holes']} | {view['residual']} | {view['scale']} | {view['offset']} | {'yes' if view['enclosed'] else 'no'} | {view['leave_one_out_max']} | {view['read_moves']} |"
+			for page, view in item["photographs"].items()
+		]
+		circle = item["drawn_circle"]
+		lines.append(f"| `{name}` | the dashed circle on {spatial_evidence.PAGE_NAMES[circle['page']]} | {circle['x']} | {circle['y']} | | | | {circle['offset']} | {'yes' if circle['enclosed'] else 'no'} | | |")
+	lines += [
+		"", "The recorded places are the means of the photographs: " + "; ".join(f"`{name}` ({item['x']}, {item['y']}), {item['post_slot_offset']} from the slot of the adjustable post" for name, item in holes["positions"].items())
+		+ ". Three fits have more controls here than above: " + "; ".join(f"{spatial_evidence.PAGE_NAMES[page]}: {', '.join(item['feature'] for item in items)}" for page, items in holes["added_controls"].items()) + ".",
+	]
 	lines += ["", "## Projections", ""]
 	lines += [f"- **{name if name[:2] == 'UK' else name[0].upper() + name[1:]}.** {text}" for name, text in report["projections"].items()]
 	lines += [

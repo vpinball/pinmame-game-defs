@@ -1,12 +1,13 @@
 """Measured positions of the Harley-Davidson records of Stern and Sega.
 
-Four pinned seeds carry the evidence. The photo register compares holes, inserts, sockets and assemblies on photographs of six
+Five pinned seeds carry the evidence. The photo register compares holes, inserts, sockets and assemblies on photographs of six
 playfields and on two factory drawings of the playfield's bottom with the retained table's playfield picture and with the table's
 objects. The callout seed fits the numbers of the manual's switch, lamp, coil and flash lamp location drawings and the circuit letters
 of its general illumination drawing. The camera seed locates the parts that stand above the playfield, the stop light, the Next City
 lamp, the red domes and the ramp's gates, on angled photographs of two machines; ``stability`` tests how firmly the photographs hold
 them, and a part that they do not hold rests on the table and the drawings. The drawn-parts seed holds the four switches inside the
-motorcycle trough, which only a factory drawing shows. ``apply`` settles every playfield placement of the definition; ``summary``
+motorcycle trough, which only a factory drawing shows. The deflector seed holds the screw holes of the UK outlane deflectors, which
+the photographed playfields have although only UK machines carry the parts. ``apply`` settles every playfield placement of the definition; ``summary``
 reports how each was settled.
 
 All drawings come from one manual and count as one source. They check points that the table, the playfield picture or a photograph gave.
@@ -34,10 +35,11 @@ from pinmame_game_defs.jsonio import load_json
 MACHINE_ID = "stern.harley-davidson.1999"
 GAME = "harl_a40"
 SEEDS = {
-	"register": (Path("tools/seeds/stern/harley-davidson-1999-photo-register.json"), "99b4e0fa90deebec27bb2f85cc3f955a99f2c78216372640cb0e9e6f5d6e91fa"),
-	"callouts": (Path("tools/seeds/stern/harley-davidson-1999-callouts.json"), "e3fe3e76b13a24dbeb921322b845ffe36ab99292d7560b143b0821448963ceff"),
+	"register": (Path("tools/seeds/stern/harley-davidson-1999-photo-register.json"), "ddf336c6b1b61b3ad61caaba2acd319ec386dc958eaf1f8eb5bec6c9c03f1a7a"),
+	"callouts": (Path("tools/seeds/stern/harley-davidson-1999-callouts.json"), "cfdb4a802be2affa0f24457407c61dcf74e727d6231278b126eada743dd4d460"),
 	"cameras": (Path("tools/seeds/stern/harley-davidson-1999-cameras.json"), "f1e785abb6b2c20ab67a4e105743bd13bd7ae5c531e35c69159860172dfe34c6"),
 	"drawn": (Path("tools/seeds/stern/harley-davidson-1999-drawn-parts.json"), "a3dd6cec96423115e6feeec9e1c24f5c4ee05fc8823a4d378e53f1f51603e03d"),
+	"deflectors": (Path("tools/seeds/stern/harley-davidson-1999-deflector-holes.json"), "7bb7be5746cdaaa7dba68195ed3b7d92b2908c5dcc57e121b8ba6b69270a2b1d"),
 }
 TABLE_SEED = Path("tools/seeds/stern/harley-davidson-1999-spatial.json")
 RETAINED = "harley-davidson-stern-1999"
@@ -81,8 +83,7 @@ MEASURED_PART = {
 	"device.q7-right-4-bank-drop-target-reset.effect": "the middle of the bank's cut-out",
 	"device.q14-magnet.effect": "the magnet's core",
 	"device.q19-motor-relay.effect": "the relay board under the rear left of the playfield",
-	"device.q21-left-outlane-ball-deflector-uk-only.effect": "the middle hole of the five for the deflector",
-	"device.q22-right-outlane-ball-deflector-uk-only.effect": "the middle hole of the five for the deflector",
+	**{f"device.q{number}-{side}-outlane-ball-deflector-uk-only.effect": "the middle of the four screw holes for the deflector's bracket" for number, side in ((21, "left"), (22, "right"))},
 	"device.q23-up-down-post-skill.effect": "the opening for the post",
 	**{f"lamp.{number}-stop-light-{colour}.emitter": f"the {colour} lens on the front of the stop light" for number, colour in ((57, "green"), (58, "yellow"), (59, "red"))},
 	"lamp.72-next-city.emitter": "the white globe under the Next City plate of one machine, where the lit lamp of another glows",
@@ -213,6 +214,73 @@ def drawn_parts(seeds: dict[str, dict[str, Any]], objects: dict[str, tuple[float
 	return result
 
 
+def _bracket(corners: dict[str, list[float]], seen: dict[str, tuple[float, float]]) -> tuple[tuple[float, float], float, float]:
+	"""Lay the drawn screw holes of the bracket onto the ones seen, turned and scaled but not bent.
+
+	Returns the middle of the four holes, the scale and the largest residual. ``seen`` is in units of the playfield's width.
+	"""
+	middle = sum(complex(*corner) for corner in corners.values()) / len(corners)
+	drawn, found = [complex(*corners[name]) - middle for name in seen], [complex(*point) for point in seen.values()]
+	here, there = sum(drawn) / len(drawn), sum(found) / len(found)
+	turn = sum((a - here).conjugate() * (b - there) for a, b in zip(drawn, found)) / sum(abs(a - here) ** 2 for a in drawn)
+	place = there - turn * here
+	return (place.real, place.imag), abs(turn), max(abs(place + turn * a - b) for a, b in zip(drawn, found))
+
+
+def deflectors(seeds: dict[str, dict[str, Any]], objects: dict[str, tuple[float, float]]) -> dict[str, dict[str, Any]]:
+	"""The two UK outlane deflectors, at the middle of the four screw holes for their bracket.
+
+	The manual draws the bracket with its holes, and the undersides show two or three of the four at each outlane; a second drawing
+	shows the deflector's own hole as a dashed circle. Pictures of two playfields must enclose the place, all of them and the circle
+	must agree on it, and the drawn pattern must fit at one scale. ``read_moves`` is how far one wrong hole read moves a picture's place.
+	"""
+	seed, photos = seeds["deflectors"], seeds["register"]
+	picture = photos["pages"]["board"]["image"]
+	stretch = picture["height"] / picture["width"]
+
+	def controls(page: str) -> list[tuple[tuple[float, float], tuple[float, float]]]:
+		added = [(tuple(item.get("pixel") or photos["pages"][page]["reads"][item["read"]]["pixel"]), objects[item["point"]]) for item in seed["added_controls"].get(page, [])]
+		if page in photos["pages"]:
+			return register._pairs(photos, page, objects) + added
+		return [(tuple(control["pixel"]), tuple(control["xy"])) for control in seeds["callouts"]["pages"][page]["controls"]] + added
+
+	result = {}
+	for name, item in seed["positions"].items():
+		views = {}
+		for page, holes in item["photographs"].items():
+			pairs = controls(page)
+			flat, outer = register.homography(pairs), register.hull([target for _, target in pairs])
+
+			def place(pixels: dict[str, list[float]]) -> tuple[tuple[float, float], float, float]:
+				points = {hole: register.project(flat, tuple(pixel)) for hole, pixel in pixels.items()}
+				(x, y), scale, residual = _bracket(seed["bracket"]["holes"], {hole: (x, y * stretch) for hole, (x, y) in points.items()})
+				return (x, y / stretch), scale, residual
+			here, scale, residual = place(holes)
+			turned = [(seed["read_error"] * math.cos(math.radians(angle)), seed["read_error"] * math.sin(math.radians(angle))) for angle in range(0, 360, 45)]
+			moves = max(math.dist(here, place({**holes, hole: [x + dx, y + dy]})[0]) for hole, (x, y) in holes.items() for dx, dy in turned)
+			views[page] = {
+				"x": round(here[0], 4), "y": round(here[1], 4), "holes": len(holes), "enclosed": register.inside(here, outer), "scale": scale, "residual": round(residual, 5),
+				"leave_one_out_max": round(max(register._left_out(pairs)), 4), "read_moves": round(moves, 4),
+			}
+		size = sum(view["scale"] for view in views.values()) / len(views)
+		for view in views.values():
+			view["scale"] = round(view["scale"] / size, 3)
+		x, y = (round(sum(view[axis] for view in views.values()) / len(views), 3) for axis in ("x", "y"))
+		for view in views.values():
+			view["offset"] = round(math.dist((view["x"], view["y"]), (x, y)), 4)
+		circle = item["drawn_circle"]
+		pairs = controls(circle["page"])
+		drawn = drawing.apply(drawing.fit(pairs), tuple(circle["pixel"]))
+		mark = {"page": circle["page"], "x": round(drawn[0], 4), "y": round(drawn[1], 4), "enclosed": register.inside(tuple(circle["pixel"]), register.hull([pixel for pixel, _ in pairs])), "offset": round(math.dist(drawn, (x, y)), 4)}
+		boards = {photos["pages"][page]["board"] for page, view in views.items() if view["enclosed"]}
+		result[name] = {
+			"x": x, "y": y, "photographs": views, "drawn_circle": mark, "post_slot_offset": round(math.dist(objects[item["post_slot"]], (x, y)), 4),
+			"settled": len(boards) > 1 and mark["enclosed"] and max(mark["offset"], *(view["offset"] for view in views.values())) <= seed["limit"]
+			and all(view["residual"] <= seed["residual_limit"] and abs(view["scale"] - 1) <= seed["scale_tolerance"] for view in views.values()),
+		}
+	return result
+
+
 def _ends(part: dict[str, Any]) -> list[dict[str, str]]:
 	return part.get("ends") or [part["reads"]]
 
@@ -333,7 +401,7 @@ def resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, floa
 	measured = measured or register.evaluate(seeds["register"], objects)
 	located = cameras.evaluate(seeds["cameras"], objects)
 	check_controls(seeds["callouts"], objects)
-	drawn = drawn_parts(seeds, objects)
+	drawn, holes = drawn_parts(seeds, objects), deflectors(seeds, objects)
 	boards = {name: page["board"] for name, page in seeds["register"]["pages"].items()}
 	rows: dict[str, dict[str, Any]] = {}
 	parts: dict[str, dict[str, Any]] = {}
@@ -348,6 +416,8 @@ def resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, floa
 		rows[name] = {**parts[part], "pivot": part}
 	for name, item in drawn.items():
 		rows[name] = {"x": item["x"], "y": item["y"], "drawn": item, "settled": item["settled"]}
+	for name, item in holes.items():
+		rows[name] = {"x": item["x"], "y": item["y"], "bracket": item, "settled": item["settled"]}
 	firm = stability(seeds, objects)
 	for part, item in seeds["cameras"]["parts"].items():
 		name, seen = item["placement"], {**located["parts"][part], "stability": firm[part]}
@@ -375,7 +445,7 @@ def resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, floa
 	cameras.check_placements(seeds["cameras"], located, places)
 	for row in rows.values():
 		row["status"] = "validated" if row.get("settled") or row.get("callout", {}).get("agrees") else "observed"
-	return rows, {"register": measured, "callouts": decided, "cameras": located, "drawn": drawn, "stability": firm}
+	return rows, {"register": measured, "callouts": decided, "cameras": located, "drawn": drawn, "deflectors": holes, "stability": firm}
 
 
 def settle(root: Path, placed: dict[str, tuple[float, float]]) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
@@ -388,6 +458,8 @@ def references(row: dict[str, Any], origin: list[str]) -> list[str]:
 	if "measurement" in row:
 		for page in (row["measurement"]["page"], *(check["page"] for check in row["measurement"]["checks"] if "page" in check)):
 			refs.append(TABLE_EXTRACTION if page == "board" else MANUAL if page.endswith("-drawing") else PHOTOS)
+	if "bracket" in row:
+		refs += [PHOTOS, MANUAL]
 	if "cameras" in row:
 		refs.append(PHOTOS)
 	if "gate" in row:
@@ -406,7 +478,14 @@ def sentence(name: str, row: dict[str, Any], placed: dict[str, tuple[float, floa
 			"the switch in the drawn motorcycle trough, measured on the plan of the trough (PDF page 89), which eight features of the trough lay onto the manual's drawing of the wired "
 			"playfield; the place rests on the drawings of this one manual alone, as the switch hides inside the trough on every photograph; the photographs do confirm the trough's coil (Q5)"
 		)
-	if "pivot" in row:
+	if "bracket" in row:
+		item = row["bracket"]
+		parts.append(
+			f"{what}, 535-6857-02, seen on the undersides of {len(item['photographs'])} playfields without the part, which agree within {max(view['offset'] for view in item['photographs'].values())} of their mean; "
+			f"the hole that DR. 7 draws there as a dashed circle stands {item['drawn_circle']['offset']} away. This is not the short slot beside it, {item['post_slot_offset']} away, which holds the adjustable outlane post "
+			"on its plate 535-5091-02"
+		)
+	elif "pivot" in row:
 		kind = next(text for key, text in PIVOT_NAMES.items() if key in row["pivot"])
 		others = max(check["offset"] for check in row["measurement"]["checks"] if "page" in check)
 		parts.append(f"{kind} at the table's {row['object']}, {row['object_offset']} from it on {PAGE_NAMES[row['measurement']['page']]} and found again within {others} on other pictures")
@@ -505,7 +584,7 @@ def summary(root: Path, placed: dict[str, tuple[float, float]]) -> dict[str, Any
 	"""The part of the spatial report that shows the measurements; ``placed`` as in ``resolve``."""
 	seeds = read_seeds(root)
 	rows, results = settle(root, placed)
-	photos, callouts, views, drawn = seeds["register"], seeds["callouts"], seeds["cameras"], seeds["drawn"]
+	photos, callouts, views, drawn, holes = seeds["register"], seeds["callouts"], seeds["cameras"], seeds["drawn"], seeds["deflectors"]
 	entry = lambda name: {"seed": SEEDS[name][0].as_posix(), "sha256": SEEDS[name][1], "read_by": seeds[name]["read_by"]}
 	borrowed = stand_ins(root, placed)
 	moved = {name: round(drawing.distance(placed[name], (row["x"], row["y"])), 4) for name, row in rows.items() if name in placed and name not in borrowed}
@@ -532,6 +611,10 @@ def summary(root: Path, placed: dict[str, tuple[float, float]]) -> dict[str, Any
 			**entry("drawn"), "limit": drawn["limit"], "locator": drawn["trough_plan"]["locator"], "image_sha256": drawn["trough_plan"]["image"]["sha256"],
 			"positions": results["drawn"],
 		},
+		"uk_deflectors": {
+			**entry("deflectors"), **{key: holes[key] for key in ("limit", "residual_limit", "scale_tolerance", "read_error", "added_controls")},
+			"locator": holes["bracket"]["locator"], "image_sha256": holes["bracket"]["image"]["sha256"], "positions": results["deflectors"],
+		},
 		"moved_from_the_table": {name: offset for name, offset in sorted(moved.items()) if offset > TABLE_AGREEMENT},
 		"stand_ins": sorted(borrowed),
 		"measured_parts": MEASURED_PART,
@@ -547,7 +630,7 @@ def verify_external(root: Path, vpx_sources: Path | None, review_artifacts: Path
 		for name, digest in FOLDERS.items():
 			if check_manifest(review_artifacts / RETAINED / name, GAME) != digest:
 				raise RuntimeError(f"retained folder changed: {name}")
-	pages = [*seeds["register"]["pages"].values(), *seeds["callouts"]["pages"].values(), *seeds["cameras"]["photos"].values(), seeds["drawn"]["trough_plan"]]
+	pages = [*seeds["register"]["pages"].values(), *seeds["callouts"]["pages"].values(), *seeds["cameras"]["photos"].values(), seeds["drawn"]["trough_plan"], seeds["deflectors"]["bracket"]]
 	for page in pages:
 		folder = roots[page["image"]["root"]]
 		if folder is not None and sha(folder / page["image"]["path"]) != page["image"]["sha256"]:

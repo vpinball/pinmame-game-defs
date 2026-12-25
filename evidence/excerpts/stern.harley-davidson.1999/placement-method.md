@@ -21,8 +21,13 @@ over its width, y the row over its height. The table's lights and triggers lie o
 4. **Switches 41 to 44.** They hide inside the motorcycle trough. The manual's plan of the trough (PDF page 89) draws the four
    switches; eight features of the trough lay it onto the drawing of PDF page 103, which is fitted to the playfield picture. The
    controls of both steps enclose the switches. This place rests on the drawings of one manual alone.
-5. **General illumination.** The circuit letters of PDF page 101 stand on 38 sockets. Each lies on a hole of the playfield
+5. **UK outlane deflectors.** No photograph shows a fitted one. The manual draws the bracket with its four screw holes (PDF page
+   94), and the undersides of boards 1 to 4 show two or three of the four beside an outlane. The curator read them on enlarged
+   crops. The drawn pattern, turned and scaled, is laid onto the holes seen and gives the middle of all four. The photographs of
+   three playfields for each side agree within 0.02 of their mean, and so does the dashed circle that the coil location drawing
+   (DR. 7) has there. The short slot beside it holds the adjustable outlane post, another part.
+6. **General illumination.** The circuit letters of PDF page 101 stand on 38 sockets. Each lies on a hole of the playfield
    picture, which gives the string that feeds it.
 
-Each picture was read in gridded crops by readers who did not see the table's coordinates; the pairing of parts between
+Except for the deflectors' holes, each picture was read in gridded crops by readers who did not see the table's coordinates; the pairing of parts between
 pictures was made afterwards. The offset of every read is in the spatial report.
