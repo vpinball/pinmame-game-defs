@@ -18,8 +18,10 @@ The matching source is the retained known-working `Getaway, The - High Speed II 
 - The gear shifter (33/34) is a lever on the cabinet front and has no playfield position.
 - Switches 31/32 (slingshots) and solenoid 54's causing pair (2/3, the ramp lift) are documented projections onto the mechanism object the retained script actually manipulates in the same event that sets the switch/solenoid state, not onto an unrelated placeholder.
 - GI addresses 0 and 1 are both playfield-wired per the manual, and the retained script drives one shared 25-member collection for either. The ROM blinks them against each other when multiball starts. In recordings of that moment every pixel is fitted to the two strings' brightness, and a socket gets a string where at least three quarters of the light around it, out to 1.7 inches or halfway to the next socket, comes from one string on two machines, or on one machine and its wires agree. A machine is used only if it reads the traced sockets as their wires show; machine-3, filmed from low down, fails that and is left out. Machine-2 has added spotlights at the slingshots and is not used there.
-- The harness run fixes which series is which string: string 2 goes dark first and string 1 0.125 s later. The two used recordings that show the first blink have 0.125 s and 0.130 s. The traced sockets, one on string 1 and two on string 2, agree without having been used for it.
-- G.I. wiring is not the same on every machine. Left of the jet bumpers the heavy pairs of the two strings sit on exchanged sockets on three photographed machines, so those sockets stay open whatever a recording shows.
+- The harness run fixes which series is which string: string 2 goes dark first and string 1 0.125 s later. The two used recordings that show the first blink have 0.125 s and 0.130 s. The traced sockets, one on string 1 and three on string 2, agree without having been used for it.
+- The socket in front of the right ramp (0.7990, 0.2992) has string 2's heavy white-orange pair on three machines (advertisements 64786, 49763 and 65351), read twice, and machine-1's recording agrees.
+- Photographed machines differ in their G.I. wiring at some sockets. The front socket of the group left of the jet bumpers (0.2423, 0.2280) has string 1's heavy brown pair on ten machines (six clear, four probable) and string 2's heavy orange pair on two (one clear, one probable); seven more could not be read. Whether the difference is the factory's or a later repair's is not known. Of the other three sockets too few could be read: the back one has string 1 on two machines (one clear, one probable) and string 2 on two (both probable); the middle and the inner one each have string 1 on one and string 2 on two, all probable. The lower bulb of the left slingshot (0.2108, 0.7626) has string 2's orange and white-orange on 72683 and string 1's brown on 41176. All of these stay open whatever a recording shows. The machine of post 4309486 is not counted: its parts were moved to another playfield.
+- At the jet bumper socket (0.5134, 0.2733) and the bank socket (0.4443, 0.2964) machine-1 reads string 1, machine-2 and machine-4 string 2. No photograph shows the wires of both ends, so whether these two vary too is open.
 - The 128x32 DMD is backbox hardware, so its spatial record is a controlled `not_applicable` with both PinMAME core and manual provenance.
 
 ## Explicit projections
@@ -44,7 +46,7 @@ The matching source is the retained known-working `Getaway, The - High Speed II 
 
 ## Counts
 
-- Placements: 162
+- Placements: 163
 - Located input addresses: 48
 - Located output bindings: 91
 - Unresolved (no spatial key) input addresses: 0
@@ -65,6 +67,6 @@ This record stays `partial` with `coverage.missing = ["spatial_placement"]`. The
 
 ## Retained evidence
 
-- Drawing renders, callout readings and the playfield scan: `external:pinmame-review-artifacts/getaway/callout-check`; photographs: `pinside-underside-8353865`, `pinside-gallery`, `owner-photographs-2026-12-24` and `gameplay-video-2026-12-24` beside it, each with a manifest.
+- Drawing renders, callout readings and the playfield scan: `external:pinmame-review-artifacts/getaway/callout-check`; photographs: `pinside-underside-8353865`, `pinside-gallery`, `owner-photographs-2026-12-24`, `gameplay-video-2026-12-24` and `market-photographs-2026-12-25` beside it, each with a manifest.
 - Extraction manifest `external:pinmame-vpx-sources/williams/the-getaway-high-speed-ii-1992/extracted-vpxtool.manifest.json`, 875 files.
 - Human transcription of every printed table read from the rendered manual pages, SHA-256 `a450922126d99280fb9accedbe3c40cf00a70fde102ad541fb322b0521f0743f`.

@@ -114,7 +114,7 @@ Machine-3 takes no part in the last column: it reads the traced socket left-lane
 | right-edge-front | 0.9464, 0.422 | - | 0.49 / 0.19 | 0.61 / 0.07 | 0.37 / 0.08 | open |
 | right-edge-rear | 0.9459, 0.3882 | - | 0.99 / 0.33 | 0.85 / 0.48 | 0.92 / 0.13 | 1 |
 | right-guide | 0.6881, 0.8213 | 0.08 / 0.35 | 0.06 / 0.39 | 0.38 / 0.65 | 0.13 / 0.39 | 2 |
-| right-ramp-front | 0.799, 0.2992 | 0.03 / 0.37 | 0.44 / 0.28 | 0.89 / 0.58 | 0.38 / 0.17 | open |
+| right-ramp-front | 0.799, 0.2992 | 0.03 / 0.37 | 0.44 / 0.28 | 0.89 / 0.58 | 0.38 / 0.17 | 2 |
 | right-ramp-rear | 0.8165, 0.2703 | 1.00 / 0.22 | 0.93 / 0.11 | 0.96 / 0.55 | 1.00 / 0.26 | 1 |
 | right-sling-lower | 0.6948, 0.7625 | 0.84 / 0.43 | 1.00 / 0.74 | 0.98 / 0.85 | 0.99 / 0.22 | 1 |
 | right-sling-upper | 0.7312, 0.7011 | 0.19 / 0.09 | 0.53 / 0.37 | 0.53 / 0.05 | 0.17 / 0.20 | 2 |
@@ -124,10 +124,47 @@ Photographs in the same folder:
 - `2683397-546e5f3558f6.jpg`, a whole underside. Left of the jet bumpers the heavy orange pair goes to the front
   socket (0.2423, 0.2280), the heavy brown and white-brown to the rear one (0.2387, 0.1749). The hole at
   (0.867, 0.1317) is empty.
-- `4309486-461cae92ea04.jpg`, another machine: orange and white-orange on the front socket, brown and white-brown on
-  the inner one (0.2856, 0.1851), thin yellow on the other two.
-- Post 8353865's machine has them the other way round: heavy brown on the front socket, heavy orange on the rear one.
+- `4309486-461cae92ea04.jpg`, another machine, whose parts were moved to a new playfield, so its wiring says nothing about
+  production: orange and white-orange on the front socket, brown and white-brown on the inner one (0.2856, 0.1851), thin
+  yellow on the other two.
+- Post 8353865's machine: heavy brown on the front socket; heavy orange probably on the rear one.
 - `2612526-dc8c7c416652.jpg`, a stripped playfield: a bulb stands in the middle of each jet bumper.
+
+## Undersides in sale advertisements (`market-photographs-2026-12-25/`)
+
+Nineteen machines, named by the number of the advertisement (3061442 is a forum post). `readings.json` holds the readings
+made from crops with neutral names. A wire counts where no reading disagrees on its colour or its socket. "Probable" includes wires
+that one reading gives and the other could not tell: 74312, the back socket on 41254 and the inner one on 72683.
+
+The front socket of the group left of the jet bumpers (0.2423, 0.2280):
+
+| Heavy wires | Clear | Probable |
+| --- | --- | --- |
+| brown (string 1) | 49763, 52393, 65185, 72683, 41254 and post 8353865 | 65351, 74239, 74312, 41176 |
+| orange (string 2) | 3061442 | post 2683397 |
+
+Not readable: 41747, 42997, 50656, 53389, 67029, 31473, and 69906, whose pair one reading calls orange-brown and the other
+red-brown. The other three sockets of the group:
+
+| Socket | String 1 | String 2 |
+| --- | --- | --- |
+| back (0.2387, 0.1749) | post 2683397 clear, 52393 probable | post 8353865 and 41254 probable |
+| middle (0.2492, 0.2052) | 69906 probable | 49763 and post 8353865 probable |
+| inner (0.2856, 0.1851) | 69906 probable | 49763 and 72683 probable |
+
+On several machines a heavy white pair ends beside the middle socket; its lug may belong to the front socket, so it is
+not counted.
+
+Other sockets:
+
+| Place | Heavy wires on the lugs | Machines |
+| --- | --- | --- |
+| (0.7990, 0.2992), in front of the right ramp | two white-orange, read twice | 49763, 64786, 65351 |
+| (0.2108, 0.7626), left slingshot, lower bulb | orange and white-orange | 72683 |
+| the same socket | brown | 41176 |
+
+A yellow label "INSPECTED BY W. SEGARRA" is on 69906 (`69906-d33f7031aad9.jpg`) and on 41176 (`41176-63ad1fe78e89.jpg`),
+"INSPECTED BY A. ROMERO" on 64786 (`64786-65d267d87316.jpg`).
 
 ## Pinside machine gallery (`pinside-gallery/`)
 

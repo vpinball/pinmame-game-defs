@@ -11937,7 +11937,7 @@
       "kind": "gi",
       "label": "Illumination String 2",
       "physical": {
-        "notes": "Printed general-illumination string 02 (Illumination String 2); printed bulb type #44. Routed exclusively to the playfield (General Illumination Circuits page, printed 3-22). The retained script's UpdateGI sub ignores its own GI-address parameter and drives one shared 25-member \"GI\" object collection for every GI address, so the table names no string for any bulb. At the start of multiball the ROM blinks strings 1 and 2 against each other, string 2 going dark first; recordings of that moment on owners' machines give this string 5 sockets. Those positions are the socket holes of the bare playfield. The string has more bulbs, so no quantity is stated: the other sockets are lit by both strings at once in the recordings, or change strings from machine to machine."
+        "notes": "Printed general-illumination string 02 (Illumination String 2); printed bulb type #44. Routed exclusively to the playfield (General Illumination Circuits page, printed 3-22). The retained script's UpdateGI sub ignores its own GI-address parameter and drives one shared 25-member \"GI\" object collection for every GI address, so the table names no string for any bulb. At the start of multiball the ROM blinks strings 1 and 2 against each other, string 2 going dark first; recordings of that moment on owners' machines give this string 6 sockets. Those positions are the socket holes of the bare playfield. The string has more bulbs, so no quantity is stated: the other sockets are lit by both strings at once in the recordings, or change strings from machine to machine."
       },
       "provenance": {
         "source_refs": [
@@ -12013,6 +12013,22 @@
             "space": "playfield",
             "x": 0.6881,
             "y": 0.8213
+          },
+          {
+            "id": "gi.string-2.emitter.right-ramp-front",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi",
+                "photographs.getaway.sale-advertisements"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.799,
+            "y": 0.2992
           },
           {
             "id": "gi.string-2.emitter.right-sling-upper",
@@ -12461,7 +12477,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/photographs.md",
           "reviewed": true,
-          "sha256": "7ce03621e7c8720444a7c8137ad5efca1da9747b19d1dde4ce113cc070826b93",
+          "sha256": "d8f078ee4b85291bba58dbe9b5cd4fe0455a2c35d9ed0901599169fa6c668292",
           "transcribed_by": "curator; photographs read visually"
         }
       ],
@@ -12483,7 +12499,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/photographs.md",
           "reviewed": true,
-          "sha256": "7ce03621e7c8720444a7c8137ad5efca1da9747b19d1dde4ce113cc070826b93",
+          "sha256": "d8f078ee4b85291bba58dbe9b5cd4fe0455a2c35d9ed0901599169fa6c668292",
           "transcribed_by": "curator; photographs read visually"
         }
       ],
@@ -12505,7 +12521,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/photographs.md",
           "reviewed": true,
-          "sha256": "7ce03621e7c8720444a7c8137ad5efca1da9747b19d1dde4ce113cc070826b93",
+          "sha256": "d8f078ee4b85291bba58dbe9b5cd4fe0455a2c35d9ed0901599169fa6c668292",
           "transcribed_by": "curator; photographs read visually"
         }
       ],
@@ -12527,7 +12543,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/photographs.md",
           "reviewed": true,
-          "sha256": "7ce03621e7c8720444a7c8137ad5efca1da9747b19d1dde4ce113cc070826b93",
+          "sha256": "d8f078ee4b85291bba58dbe9b5cd4fe0455a2c35d9ed0901599169fa6c668292",
           "transcribed_by": "curator; photographs read visually"
         }
       ],
@@ -12538,6 +12554,28 @@
       "rights": "NOASSERTION; retained locally for curation and not redistributed",
       "sha256": "9e7172a3130fe0836058796390c4fda4356133a35c4038789f758991696f7e09",
       "uri": "https://www.youtube.com/watch?v=vBFwToTjWy4"
+    },
+    {
+      "acquired_at": "2026-12-25T21:35:00Z",
+      "attribution": "Pinside sellers",
+      "excerpts": [
+        {
+          "id": "excerpt.getaway.sale-advertisements",
+          "locator": "The photographs named in the text",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/photographs.md",
+          "reviewed": true,
+          "sha256": "d8f078ee4b85291bba58dbe9b5cd4fe0455a2c35d9ed0901599169fa6c668292",
+          "transcribed_by": "curator; photographs read visually"
+        }
+      ],
+      "id": "photographs.getaway.sale-advertisements",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Undersides of nineteen machines from sale advertisements (the address is one of them), retained at external:pinmame-review-artifacts/getaway/market-photographs-2026-12-25 with the address of each and the wire readings; this record's digest is that folder's manifest.",
+      "rights": "NOASSERTION; retained locally for curation and not redistributed",
+      "sha256": "f36917984f1f07622d7b4f253a01f66e7561cca6b3af8787dfe44f914a442191",
+      "uri": "https://pinside.com/pinball/market/classifieds/archive/for-sale-getaway-high-speed-ii-the-11"
     },
     {
       "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",

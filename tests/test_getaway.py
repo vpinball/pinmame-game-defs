@@ -341,6 +341,7 @@ class GetawayDefinitionTests(unittest.TestCase):
 		self.assertEqual(curator.UNDERSIDE_MANIFEST_SHA256, check_manifest(folder / "pinside-underside-8353865", "gw_l5"))
 		self.assertEqual(curator.GALLERY_MANIFEST_SHA256, check_manifest(folder / "pinside-gallery", "gw_l5"))
 		self.assertEqual(curator.OWNER_MANIFEST_SHA256, check_manifest(folder / "owner-photographs-2026-12-24", "gw_l5"))
+		self.assertEqual(curator.MARKET_MANIFEST_SHA256, check_manifest(folder / "market-photographs-2026-12-25", "gw_l5"))
 		for photograph in seed["trough_photographs"]["photographs"].values():
 			self.assertTrue((Path(root) / photograph["path"]).is_file(), photograph["path"])
 
@@ -401,7 +402,7 @@ class GetawayDefinitionTests(unittest.TestCase):
 				"jet-left", "jet-right", "left-guide", "left-lane-inner", "left-lane-rear", "rear-right-1",
 				"right-edge-rear", "right-ramp-rear", "right-sling-lower",
 			},
-			1: {"left-lane-front", "left-lane-middle", "left-orbit", "right-guide", "right-sling-upper"},
+			1: {"left-lane-front", "left-lane-middle", "left-orbit", "right-guide", "right-ramp-front", "right-sling-upper"},
 		}
 		for address in (0, 1):
 			prefix = f"gi.string-{address + 1}.emitter."
@@ -439,9 +440,14 @@ class GetawayDefinitionTests(unittest.TestCase):
 		# Only recordings that read the traced sockets as their wires show take part.
 		used = {clip_id for clip_id, clip in seed["clips"].items() if gi_video.reads_traced_sockets(seed, clip)}
 		self.assertEqual({"machine-1", "machine-2", "machine-4"}, used)
-		self.assertEqual({"right-guide": 2, "left-lane-middle": 2, "right-sling-lower": 1}, {
+		self.assertEqual({"right-guide": 2, "left-lane-middle": 2, "right-ramp-front": 2, "right-sling-lower": 1}, {
 			name: socket["traced"] for name, socket in seed["sockets"].items() if "traced" in socket
 		})
+		self.assertEqual(2, decided["right-ramp-front"])
+		self.assertEqual(
+			{"left-sling-lower", "rear-left-back", "rear-left-front", "rear-left-inner", "rear-left-middle", "rear-right-edge"},
+			{name for name, socket in seed["sockets"].items() if "varies" in socket},
+		)
 		for name, socket in seed["sockets"].items():
 			if "varies" in socket:
 				self.assertIsNone(decided[name], name)

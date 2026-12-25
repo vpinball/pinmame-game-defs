@@ -49,6 +49,7 @@ UNDERSIDE_SOURCE = "photographs.getaway.underside"
 GALLERY_SOURCE = "photographs.getaway.gallery"
 OWNER_SOURCE = "photographs.getaway.owners"
 VIDEO_SOURCE = "gameplay-video.getaway"
+MARKET_SOURCE = "photographs.getaway.sale-advertisements"
 MULTIBALL_SOURCE = "runtime.getaway.gw-l5.multiball-gi"
 RUNTIME_PINMAME_REVISION = "8371478a7640f1896dcdf565aed340dc5df989ba"
 SWITCH_EDGES_SOURCES = {
@@ -62,11 +63,12 @@ SCRIPT_SHA256 = "4f91dbf71bf134b1113939a517900c27d87fa1a142109e79ad64306a40aeb78
 MANUAL_SHA256 = "9d59b0d38fff9cf8b87cbee5defb205700ae42b79f00cdd509a1137a7ce96558"
 MANUAL_TRANSCRIPTION_SHA256 = "a450922126d99280fb9accedbe3c40cf00a70fde102ad541fb322b0521f0743f"
 
-PHOTOGRAPHS_EXCERPT_SHA256 = "7ce03621e7c8720444a7c8137ad5efca1da9747b19d1dde4ce113cc070826b93"
+PHOTOGRAPHS_EXCERPT_SHA256 = "d8f078ee4b85291bba58dbe9b5cd4fe0455a2c35d9ed0901599169fa6c668292"
 UNDERSIDE_MANIFEST_SHA256 = "ec0128038559dda82ff1d2c45132999086e3c4002c1ea3bc974e5d04f8c98d61"
 GALLERY_MANIFEST_SHA256 = "46e05f7e485b8b2629ea7bc6d6ccdf039cfd2af416320582767123063716de9b"
 OWNER_MANIFEST_SHA256 = "7af7c8ae4f2e7fe0cbaba7516f05dc6fdeb10b469670e1d51fe0dfc7f25a9bd0"
 VIDEO_MANIFEST_SHA256 = "9e7172a3130fe0836058796390c4fda4356133a35c4038789f758991696f7e09"
+MARKET_MANIFEST_SHA256 = "f36917984f1f07622d7b4f253a01f66e7561cca6b3af8787dfe44f914a442191"
 PLAYFIELD_SCAN_SHA256 = "396b003e4a2f43040b5f512e62af3803a9f518ef390283761f85c5397654af9c"
 
 EXTRACTION_RELATIVE_PATH = Path("williams/the-getaway-high-speed-ii-1992/extracted-vpxtool")
@@ -712,7 +714,9 @@ def gi_spatial(address: int, identifier: str) -> dict[str, Any]:
 		if item["string"] != address + 1:
 			continue
 		x, y = seed["sockets"][name]["xy"]
-		refs = (SCAN_SOURCE, VIDEO_SOURCE, MULTIBALL_SOURCE) + ((UNDERSIDE_SOURCE,) if item["traced"] else ())
+		refs = (SCAN_SOURCE, VIDEO_SOURCE, MULTIBALL_SOURCE)
+		if item["traced"]:
+			refs += (MARKET_SOURCE if name == "right-ramp-front" else UNDERSIDE_SOURCE,)
 		placements.append({
 			"id": f"{identifier}.emitter.{name}", "role": "emitter", "space": "playfield", "x": x, "y": y,
 			"provenance": provenance(*refs),
@@ -1085,6 +1089,22 @@ def source_records() -> list[dict[str, Any]]:
 			"rights": "NOASSERTION; retained locally for curation and not redistributed",
 			"attribution": "YouTube uploaders of the four videos; Pinside forum contributors",
 			"excerpts": [{**PHOTOGRAPHS_EXCERPT, "id": "excerpt.getaway.gameplay-video"}],
+		},
+		{
+			"id": MARKET_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/market/classifieds/archive/for-sale-getaway-high-speed-ii-the-11",
+			"sha256": MARKET_MANIFEST_SHA256,
+			"acquired_at": "2026-12-25T21:35:00Z",
+			"locator": (
+				"Undersides of nineteen machines from sale advertisements (the address is one of them), retained at external:pinmame-review-artifacts/"
+				"getaway/market-photographs-2026-12-25 with the address of each and the wire readings; this record's digest "
+				"is that folder's manifest."
+			),
+			"license": "NOASSERTION",
+			"rights": "NOASSERTION; retained locally for curation and not redistributed",
+			"attribution": "Pinside sellers",
+			"excerpts": [{**PHOTOGRAPHS_EXCERPT, "id": "excerpt.getaway.sale-advertisements"}],
 		},
 		{
 			"id": MULTIBALL_SOURCE,
@@ -2138,12 +2158,15 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"blockers": [
 			f"G.I. strings 1 and 2 (public 0 and 1): {settled} sockets have their string; the string of the others is "
 			"open. Recordings of the multiball light show separate a socket only where its own bulb is resolved, and "
-			"the rest are lit by both strings there or hidden under ramps and plastics. The four sockets left of the jet "
-			"bumpers change strings from machine to machine: the socket at (0.2423, 0.2280) has string 1's brown pair on "
-			"the machine of post 8353865 and string 2's orange pair on those of posts 2683397 and 4309486. One picture "
+			"the rest are lit by both strings there or hidden under ramps and plastics. Photographed machines differ at "
+			"some sockets: the one at (0.2423, 0.2280), left of the jet bumpers, has string 1's brown pair on ten machines "
+			"(six clear reads, four probable) and string 2's orange pair on two (one clear, one probable), and the lower "
+			"bulb of the left slingshot has string 2 on one machine and string 1 on another. Whether the difference is the "
+			"factory's or a later repair's is not known. The three "
+			"other sockets left of the jet bumpers can be read on too few machines to count. One picture "
 			"of the playfield with only connector J120's string 1 plugged in and one with only string 2, ramps and "
 			"plastics off and the room dark, would settle every socket of that machine; a second machine "
-			"photographed the same way would show which sockets production wired either way.",
+			"photographed the same way would show at which sockets machines differ.",
 		],
 		"coordinate_convention": {
 			"space": "playfield",
@@ -2304,10 +2327,21 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"traced sockets as their wires show; machine-3, filmed from low down, fails that and is left out. Machine-2 has "
 		"added spotlights at the slingshots and is not used there.",
 		"- The harness run fixes which series is which string: string 2 goes dark first and string 1 0.125 s later. The "
-		"two used recordings that show the first blink have 0.125 s and 0.130 s. The traced sockets, one on string 1 and two on "
+		"two used recordings that show the first blink have 0.125 s and 0.130 s. The traced sockets, one on string 1 and three on "
 		"string 2, agree without having been used for it.",
-		"- G.I. wiring is not the same on every machine. Left of the jet bumpers the heavy pairs of the two strings sit "
-		"on exchanged sockets on three photographed machines, so those sockets stay open whatever a recording shows.",
+		"- The socket in front of the right ramp (0.7990, 0.2992) has string 2's heavy white-orange pair on three "
+		"machines (advertisements 64786, 49763 and 65351), read twice, and machine-1's recording agrees.",
+		"- Photographed machines differ in their G.I. wiring at some sockets. The front socket of the group left of the jet bumpers "
+		"(0.2423, 0.2280) has string 1's heavy brown pair on ten machines (six clear, four probable) and string 2's "
+		"heavy orange pair on two (one clear, one probable); seven more could not be read. Whether the "
+		"difference is the factory's or a later repair's is not known. Of the other three sockets too few could be read: the "
+		"back one has string 1 on two machines (one clear, one probable) and string 2 on two (both probable); the middle and "
+		"the inner one each have string 1 on one and string 2 on two, all probable. The lower bulb of the left slingshot (0.2108, 0.7626) has string 2's orange and white-orange on "
+		"72683 and string 1's brown on 41176. All of these stay open whatever a recording shows. The machine of post "
+		"4309486 is not counted: its parts were moved to another playfield.",
+		"- At the jet bumper socket (0.5134, 0.2733) and the bank socket (0.4443, 0.2964) machine-1 reads string 1, "
+		"machine-2 and machine-4 string 2. No photograph shows the wires of both ends, so whether "
+		"these two vary too is open.",
 		"- The 128x32 DMD is backbox hardware, so its spatial record is a controlled `not_applicable` with both "
 		"PinMAME core and manual provenance.",
 		"",
@@ -2342,7 +2376,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"- Drawing renders, callout readings and the playfield scan: "
 		"`external:pinmame-review-artifacts/getaway/callout-check`; photographs: `pinside-underside-8353865`, "
-		"`pinside-gallery`, `owner-photographs-2026-12-24` and `gameplay-video-2026-12-24` beside it, each with a manifest.",
+		"`pinside-gallery`, `owner-photographs-2026-12-24`, `gameplay-video-2026-12-24` and `market-photographs-2026-12-25` beside "
+		"it, each with a manifest.",
 		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, {EXTRACTION_FILE_COUNT} files.",
 		f"- Human transcription of every printed table read from the rendered manual pages, SHA-256 "
 		f"`{MANUAL_TRANSCRIPTION_SHA256}`.",

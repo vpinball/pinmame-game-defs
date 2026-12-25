@@ -187,14 +187,24 @@ so do the four bulbs down the left lane. When multiball starts the ROM uses this
 eighth of a second later as string 1 goes dark, and the two alternate about four times a second while the display says
 SHOOT THE SUPERCHARGER. The bulbs in the jet bumpers belong to the same strings.
 
-The manual gives no list of sockets and the retained script lights one collection of 25 lights for both strings. The
-definition places the 14 sockets whose string is proved, by recordings of that light show and at three sockets by
-the string's own heavy wires (string 1 brown and white-brown, string 2 orange and white-orange): the inner hole of the
-right guide plate (0.6881, 0.8213) and the hole inside the left lane at (0.0817, 0.4386) are on string 2, the socket
-beside the lower lamp board (0.6948, 0.7625) is on string 1. The other sockets exist but are not placed, because their
-string is open. Machines were not all wired alike: in the group of four left of the jet bumpers the two strings sit on
-exchanged sockets on some of them, so either arrangement is right there. Two pictures of the playfield in a dark
-room, each with only one string plugged in at J120, would settle all of them.
+The manual gives no list of sockets and no count per string, and the retained script lights one collection of 25
+lights for both strings. The definition places the 15 sockets whose string is proved, by recordings of that light show
+and at four sockets by the string's own heavy wires (string 1 brown and white-brown, string 2 orange and white-orange):
+the inner hole of the right guide plate (0.6881, 0.8213), the hole inside the left lane at (0.0817, 0.4386) and the
+socket in front of the right ramp (0.7990, 0.2992) are on string 2, the socket beside the lower lamp board
+(0.6948, 0.7625) is on string 1. The other sockets exist but are not placed, because their string is open.
+
+Photographed machines do not agree at some sockets. Whether the factory wired them differently or a later repair did is
+not known, so these sockets stay open:
+
+- Four sockets stand left of the jet bumpers. On photographs of nineteen machines the front one (0.2423, 0.2280) has
+  string 1's heavy brown pair on ten (six clear, four only probable) and string 2's heavy orange pair on two (one
+  clear, one probable); on the other seven it could not be read. The three sockets behind it are too well hidden to be counted.
+- The lower bulb of the left slingshot (0.2108, 0.7626) is on string 2 on one photographed machine and on string 1 on
+  another.
+
+Two pictures of the playfield in a dark room, each with only one string plugged in at J120, would settle every socket of
+the machine they show.
 
 ## Flashers
 
