@@ -1,7 +1,7 @@
 # Star Wars Trilogy (Sega, 1997)
 
-Coverage: **author-ready - every I/O address, controller binding, polarity, wiring detail, mechanism, variant, placement
-and recreation note is source-reconciled**
+Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and recreation
+note is source-reconciled; the places of the three spotlights are observed only**
 
 ## Identity and evidence precedence
 
@@ -118,6 +118,16 @@ both coils itself; PinMAME fakes no flipper output from a button.
   brackets above it, at the left beside F-A-L-C-O-N, right of the top centre and at the right wall. The manual draws most sockets
   on its bottom view of the playfield but assigns none to a circuit. The backglass is lit by a fluorescent tube that no output
   controls.
+
+  The brackets of the three spotlights can be turned, and three owners' machines have them differently, so their places are
+  observed only (`tools/aimed_lamps.py` measures them):
+
+- Left spotlight: held by a bracket above the board, so it can be turned. It stands differently on 3 machines, up to 0.073 apart; the limit is 0.03. The machines stand 0.006 (machine 137859), 0.001 (machine 167879), 0.074 (machine 212814) from the place (0.196, 0.261). With other controls on the photographs the distance between the machines is between 0.04 and 0.09, always more than the limit. Its place is therefore observed only. The screw of its bracket is at (0.125, 0.264), up to 0.018 apart on 3 machines.
+- Spotlight right of the top centre: held by a bracket above the board, so it can be turned. It stands differently on 3 machines, up to 0.060 apart; the limit is 0.03. The machines stand 0.064 (machine 137859), 0.023 (machine 167879), 0.004 (machine 212814) from the place (0.679, 0.188). With other controls on the photographs the distance between the machines is between 0.04 and 0.09, always more than the limit. Its place is therefore observed only. The screw of its bracket is at (0.711, 0.219), up to 0.033 apart on 3 machines.
+- Right spotlight: held by a bracket above the board, so it can be turned. It stands differently on 3 machines, up to 0.073 apart by the second reader and 0.049 by the first; the limit is 0.03. The machines stand 0.055 (machine 137859), 0.006 (machine 167879), 0.016 (machine 212814) from the place (0.907, 0.369). With other controls on the photographs the distance between the machines is between 0.04 and 0.09, always more than the limit. Its place is therefore observed only.
+
+  A Sega picture that shows how the factory turned them, or a rule that places a lamp that can be turned at its fixed mounting,
+  would settle the places.
 
 ## Rules a recreation meets
 

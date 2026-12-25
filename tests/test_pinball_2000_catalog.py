@@ -117,14 +117,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Metallica Pro did too, for its two reflectors.
 		# Both Iron Man records did too, for their two reflectors.
 		# No Good Gofers did too, for its five spotlights.
+		# Star Wars Trilogy did too, for its three spotlights.
 		self.assertEqual(
 			{
-				"author_ready_count": 96,
+				"author_ready_count": 95,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
-				"partial_count": 723,
+				"partial_count": 724,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

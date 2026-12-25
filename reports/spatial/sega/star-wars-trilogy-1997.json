@@ -108,7 +108,7 @@
     "source_ref": "vpx-extraction.star-wars-trilogy",
     "total_bytes": 61392714
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "machine_id": "sega.star-wars-trilogy.1997",
   "measurements": {
     "assembly_plan": {
@@ -1984,7 +1984,9 @@
   "not_applicable_device_count": 69,
   "placement_status": {
     "candidate": [],
-    "observed": [],
+    "observed": [
+      "gi.relay"
+    ],
     "validated": [
       "device.q1-trough-up-kicker",
       "device.q10-left-turbo-bumper",
@@ -2015,7 +2017,6 @@
       "device.q6-bottom-vuk",
       "device.q7-ramp-magnet",
       "device.q9-top-turbo-bumper",
-      "gi.relay",
       "lamp.11-left-orbit-arrow-land-speeder",
       "lamp.12-right-orbit-arrow-land-speeder",
       "lamp.13-top-vuk-arrow",
@@ -2140,7 +2141,7 @@
     "solenoid": "The coil or magnet itself, the bumper's opening, the slingshot's kicker slot, the flipper's shaft or the flasher's insert. Projected: the trip coils 20-23 onto the slot of the target each one drops, and the reset coil 3 onto the middle of the bank it lifts. Q18 is the relay board, not the motor it switches.",
     "switch": "The part that carries the switch: trigger slot, target, trough switch, reed or roller switch. Projected: the bumper switches 49-52 onto the bumper the ball hits (the location drawing marks their brackets 0.08 to 0.13 away), and the end-of-stroke contacts 81 and 83 onto the flipper shafts."
   },
-  "promotion_decision": "author_ready: every placement is confirmed by a second source. The table objects agree with their callouts on the location drawings; every other position is measured on one picture and found again on another, or located on several photographs, and none rests on the manual's drawings alone.",
+  "promotion_decision": "partial: the three spotlights can be turned and stand differently on three machines, so their places are observed only. Every other placement is confirmed by a second source. The table objects agree with their callouts on the location drawings; every other position is measured on one picture and found again on another, or located on several photographs, and none rests on the manual's drawings alone.",
   "source_hashes": {
     "callout_seed_sha256": "4154fcdf0ae849147f8d22312575fcc83e9d83ac8b4272622564299e67ace82e",
     "embedded_script_sha256": "0bb91109471a7c035d563db0c7ef1964681a3ae10d246315d483c826193ab81c",
@@ -2148,7 +2149,20 @@
     "spatial_seed_sha256": "22401bb24910398466646b797295efc4ee178ea27c5322bfda72c432facfda44",
     "table_sha256": "d326bcdf2695b66af80d45d1e9e6e16464b8cc40989f7fd1a54e0f1d10937227"
   },
-  "unresolved_geometry": [],
+  "unresolved_geometry": [
+    {
+      "id": "gi.relay.emitter.15",
+      "reason": "Left spotlight: held by a bracket above the board, so it can be turned. It stands differently on 3 machines, up to 0.073 apart; the limit is 0.03. The machines stand 0.006 (machine 137859), 0.001 (machine 167879), 0.074 (machine 212814) from the place (0.196, 0.261). With other controls on the photographs the distance between the machines is between 0.04 and 0.09, always more than the limit. Its place is therefore observed only. The screw of its bracket is at (0.125, 0.264), up to 0.018 apart on 3 machines. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting."
+    },
+    {
+      "id": "gi.relay.emitter.35",
+      "reason": "Spotlight right of the top centre: held by a bracket above the board, so it can be turned. It stands differently on 3 machines, up to 0.060 apart; the limit is 0.03. The machines stand 0.064 (machine 137859), 0.023 (machine 167879), 0.004 (machine 212814) from the place (0.679, 0.188). With other controls on the photographs the distance between the machines is between 0.04 and 0.09, always more than the limit. Its place is therefore observed only. The screw of its bracket is at (0.711, 0.219), up to 0.033 apart on 3 machines. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting."
+    },
+    {
+      "id": "gi.relay.emitter.18",
+      "reason": "Right spotlight: held by a bracket above the board, so it can be turned. It stands differently on 3 machines, up to 0.073 apart by the second reader and 0.049 by the first; the limit is 0.03. The machines stand 0.055 (machine 137859), 0.006 (machine 167879), 0.016 (machine 212814) from the place (0.907, 0.369). With other controls on the photographs the distance between the machines is between 0.04 and 0.09, always more than the limit. Its place is therefore observed only. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting."
+    }
+  ],
   "version": 1,
   "without_placements": []
 }

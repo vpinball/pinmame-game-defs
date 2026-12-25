@@ -24,8 +24,8 @@ import star_wars_trilogy_spatial as spatial  # noqa: E402
 import star_wars_trilogy_spatial_seed as seed_tool  # noqa: E402
 
 MACHINE_ID = "sega.star-wars-trilogy.1997"
-DEFINITION_PATH = ROOT / "machines/author-ready/sega/star-wars-trilogy-1997.json"
-PARTIAL_PATH = ROOT / "machines/partial/sega/star-wars-trilogy-1997.json"
+DEFINITION_PATH = ROOT / "machines/partial/sega/star-wars-trilogy-1997.json"
+AUTHOR_READY_PATH = ROOT / "machines/author-ready/sega/star-wars-trilogy-1997.json"
 SEED_PATH = ROOT / "tools/seeds/sega/star-wars-trilogy-1997-spatial.json"
 CALLOUT_SEED_PATH = ROOT / "tools/seeds/sega/star-wars-trilogy-1997-callouts.json"
 EVIDENCE_403 = "evidence/runtime/whitestar/star-wars-trilogy-swtril43-service-tests-and-gameplay.json"
@@ -82,10 +82,10 @@ class StarWarsTrilogyTests(unittest.TestCase):
 		self.assertEqual(("swtril43", "swtril43"), (drivers["swtril41"]["clone_of"], drivers["swtril30"]["clone_of"]))
 		self.assertNotIn("clone_of", drivers["swtril43"])
 		self.assertIn("was not run", drivers["swtril30"]["variant_notes"])
-		self.assertEqual("author_ready", self.definition["coverage"]["status"])
-		self.assertEqual([], self.definition["coverage"]["missing"])
+		self.assertEqual("partial", self.definition["coverage"]["status"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertEqual([], self.definition["conflicts"])
-		self.assertFalse(PARTIAL_PATH.exists())
+		self.assertFalse(AUTHOR_READY_PATH.exists())
 		catalog = load(ROOT / "catalog/pinmame.json")
 		self.assertEqual(DRIVER_IDS, {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] == MACHINE_ID})
 
@@ -211,10 +211,10 @@ class StarWarsTrilogyTests(unittest.TestCase):
 		self.assertEqual({f"gi.relay.emitter.{index}" for index in GI_PLACEMENTS}, {placement["id"] for placement in gi["spatial"]["placements"]})
 		self.assertEqual(len(GI_PLACEMENTS), gi["physical"]["quantity"])
 
-	def test_every_placement_is_confirmed_by_a_second_source(self) -> None:
+	def test_every_placement_but_the_spotlights_is_confirmed_by_a_second_source(self) -> None:
 		seed = load(CALLOUT_SEED_PATH)
 		placements = {placement["id"]: placement for item in self.devices for placement in item["spatial"].get("placements", [])}
-		self.assertEqual({"validated"}, {placement["provenance"]["status"] for placement in placements.values()})
+		self.assertEqual({f"gi.relay.emitter.{index}" for index in SPOTLIGHTS}, {name for name, placement in placements.items() if placement["provenance"]["status"] != "validated"})
 		settled = spatial.settled(ROOT)
 		devices = {self.device(group, address)["id"] for group, addresses in MEASURED.items() for address in addresses}
 		self.assertEqual(devices, {spatial.split(name)[0] for name in settled})

@@ -23,6 +23,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+import aimed_lamps  # noqa: E402
 import drawing_callouts  # noqa: E402
 import star_wars_trilogy_spatial as spatial  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text  # noqa: E402
@@ -30,9 +31,10 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, wri
 MACHINE_ID = "sega.star-wars-trilogy.1997"
 PARTIAL_PATH = ROOT / "machines/partial/sega/star-wars-trilogy-1997.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/sega/star-wars-trilogy-1997.json"
-DEFINITION_PATH = AUTHOR_READY_PATH
+DEFINITION_PATH = PARTIAL_PATH
 KNOWLEDGE_PATH = ROOT / "knowledge/sega/star-wars-trilogy-1997.md"
 KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/sega/star-wars-trilogy-1997.md"
+SPOTLIGHTS = "tools/seeds/sega/star-wars-trilogy-1997-aimed-lamps.json"
 SPATIAL_SEED_PATH = ROOT / "tools/seeds/sega/star-wars-trilogy-1997-spatial.json"
 CALLOUT_SEED_PATH = ROOT / "tools/seeds/sega/star-wars-trilogy-1997-callouts.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/sega/star-wars-trilogy-1997.json"
@@ -925,18 +927,20 @@ def gi_outputs() -> list[dict[str, Any]]:
 		f"The quantity {len(rows)} counts the playfield. {len(sockets)} bulbs stand in socket holes of the board, each measured on {spatial.PAGE_NAMES['scan']} and found within "
 		f"{largest:.3f} on a photograph of a stripped playfield, an underside or the manual's bottom view, which draws the staple-down sockets (PDF page 71). Placements 15, 18 "
 		"and 35 are the bulbs of three spotlights on brackets above the board, one at the left, one right of the top centre and one at the right, each located on two to "
-		"four photographs; an owner can bend such a bracket, so a spotlight may stand a little elsewhere on another machine. The parts pages (printed pages 65 and "
+		"four photographs of the record's own cameras. The parts pages (printed pages 65 and "
 		"66) total 64 #555 and 36 #44 bulbs; without the 57 #555 and 8 #44 of the lamp matrix, 35 bulbs are left for the G.I., the coin door's included. "
 		"The retained table binds the relay to its GI collection (UpdateGI, lines 137-148). Its light GI_62 near 0.289, 0.302 has no "
 		"socket on the board and is left out, and it has no light for the sockets 33 and 34 and the spotlight 35. The manual assigns no socket to a circuit."
 	)
-	return [_device(
+	device = _device(
 		"gi.relay", "General Illumination Relay", "gi", GI_GROUP, 0, "used", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, VPX_SCRIPT_SOURCE, PHOTO_SOURCE, VPX_EXTRACTION_SOURCE) + BOTH_RUNS,
 		aliases=[{"namespace": "pinmame.gi", "value": "0"}],
 		physical={"location": "playfield and coin door", "quantity": len(rows), "notes": notes},
 		wiring={"board": f"{IO_BOARD} G.I. relay", "power_wire": "BRN, YEL, GRN and VIO circuits through F24-F27", "power_connection": "J14/J15", "nominal_voltage_v": 6.3, "voltage_type": "ac"},
 		spatial={"status": "validated", "placements": measured_placements(rows, "emitter")},
-	)]
+	)
+	aimed_lamps.apply(device, SPOTLIGHTS)
+	return [device]
 
 
 def displays() -> list[dict[str, Any]]:
@@ -1178,6 +1182,7 @@ def source_records() -> list[dict[str, Any]]:
 			),
 			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
 		},
+		aimed_lamps.source(SPOTLIGHTS),
 		{
 			"id": PHOTO_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/machine/star-wars-trilogy", "acquired_at": "2026-12-24T17:33:29Z",
 			"sha256": spatial.FOLDERS["star-wars-trilogy-1997/photos"],
@@ -1303,11 +1308,11 @@ def build() -> dict[str, Any]:
 			"playfield": {"width": PLAYFIELD_WIDTH, "height": PLAYFIELD_HEIGHT, "units": "vpx"},
 		},
 		"coverage": {
-			"status": "author_ready",
-			"missing": [],
+			"status": "partial",
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
-				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "validated",
+				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "observed",
 			},
 		},
 		"controller": {"platform": "pinmame.whitestar", "inversion_applied_by_emulator": True},
@@ -1323,7 +1328,7 @@ def build() -> dict[str, Any]:
 	}
 	drawing_callouts.apply_to_definition(definition, _callout_seed(), CALLOUT_SOURCE)
 	open_placements = [placement["id"] for device in definition["inputs"] + definition["outputs"] for placement in device["spatial"].get("placements", []) if placement["provenance"]["status"] != "validated"]
-	if open_placements:
+	if set(open_placements) != set(aimed_lamps.places(SPOTLIGHTS)):
 		raise RuntimeError(f"Star Wars Trilogy placements are not validated: {open_placements}")
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
@@ -1397,7 +1402,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	seed_sha256 = _file_sha256(CALLOUT_SEED_PATH)
 	decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed["limit"])
 	return {
-		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
+		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
 		"coordinate_convention": {
 			"space": "playfield", "source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
 			"x": f"x/{PLAYFIELD_WIDTH:g}; 0=left, 1=right", "y": f"y/{PLAYFIELD_HEIGHT:g}; 0=rear/backglass, 1=apron/player",
@@ -1431,9 +1436,9 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			),
 			"gi": "The socket holes of the board and the bulbs of the three spotlights; no socket is assigned to a circuit.",
 		},
-		"unresolved_geometry": [],
+		"unresolved_geometry": aimed_lamps.unresolved(SPOTLIGHTS),
 		"promotion_decision": (
-			"author_ready: every placement is confirmed by a second source. The table objects agree with their callouts on the location drawings; every other position is "
+			"partial: the three spotlights can be turned and stand differently on three machines, so their places are observed only. Every other placement is confirmed by a second source. The table objects agree with their callouts on the location drawings; every other position is "
 			"measured on one picture and found again on another, or located on several photographs, and none rests on the manual's drawings alone."
 		),
 	}
@@ -1481,6 +1486,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines += ["", "Assembly drawings laid over the photographed parts:", ""]
 	for plan in below["plans"].values():
 		lines += [f"- {plan['locator']}: " + ", ".join(f"`{name}` at {item['x']}, {item['y']} ({item['offset']} away)" for name, item in plan["predicted"].items()) + "."]
+	lines += ["", "## Open", ""] + [f"- `{item['id']}`: {item['reason']}" for item in report["unresolved_geometry"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
 	return "\n".join(lines)
 
@@ -1501,13 +1507,13 @@ def generate() -> Path:
 	for path, content in _expected():
 		path.parent.mkdir(parents=True, exist_ok=True)
 		path.write_bytes(content)
-	PARTIAL_PATH.unlink(missing_ok=True)
+	AUTHOR_READY_PATH.unlink(missing_ok=True)
 	return DEFINITION_PATH
 
 
 def check() -> None:
-	if PARTIAL_PATH.exists():
-		raise RuntimeError(f"Stale partial Star Wars Trilogy artifact: {PARTIAL_PATH}")
+	if AUTHOR_READY_PATH.exists():
+		raise RuntimeError(f"Stale author-ready Star Wars Trilogy artifact: {AUTHOR_READY_PATH}")
 	for path, content in _expected():
 		if not path.is_file() or path.read_bytes() != content:
 			raise RuntimeError(f"Star Wars Trilogy deterministic artifact drift: {path}")

@@ -6,8 +6,8 @@ Bounds: `left=0 top=0 right=952 bottom=2162`. Coordinates from table objects are
 
 ## Placement status
 
-- `validated`: 146 devices
-- `observed`: 0 devices
+- `validated`: 145 devices
+- `observed`: 1 devices
 - `candidate`: 0 devices
 - controlled `not_applicable` records: 69
 - used devices with no placement record: 0
@@ -181,6 +181,12 @@ Assembly drawings laid over the photographed parts:
 - PDF page 84, printed page 81, X-Wing Drive (Motor) Assembly 500-6175-00-56, plan view: `switch.35-x-wing-home.sensor` at 0.155, 0.565 (0.01 away), `switch.36-x-wing-enable.sensor` at 0.103, 0.589 (0.005 away).
 - PDF page 83, printed page 80, Complete X-Wing Assembly 515-6651-00-56, plan view: `switch.37-x-wing-loaded.sensor` at 0.151, 0.541 (0.019 away).
 
+## Open
+
+- `gi.relay.emitter.15`: Left spotlight: held by a bracket above the board, so it can be turned. It stands differently on 3 machines, up to 0.073 apart; the limit is 0.03. The machines stand 0.006 (machine 137859), 0.001 (machine 167879), 0.074 (machine 212814) from the place (0.196, 0.261). With other controls on the photographs the distance between the machines is between 0.04 and 0.09, always more than the limit. Its place is therefore observed only. The screw of its bracket is at (0.125, 0.264), up to 0.018 apart on 3 machines. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting.
+- `gi.relay.emitter.35`: Spotlight right of the top centre: held by a bracket above the board, so it can be turned. It stands differently on 3 machines, up to 0.060 apart; the limit is 0.03. The machines stand 0.064 (machine 137859), 0.023 (machine 167879), 0.004 (machine 212814) from the place (0.679, 0.188). With other controls on the photographs the distance between the machines is between 0.04 and 0.09, always more than the limit. Its place is therefore observed only. The screw of its bracket is at (0.711, 0.219), up to 0.033 apart on 3 machines. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting.
+- `gi.relay.emitter.18`: Right spotlight: held by a bracket above the board, so it can be turned. It stands differently on 3 machines, up to 0.073 apart by the second reader and 0.049 by the first; the limit is 0.03. The machines stand 0.055 (machine 137859), 0.006 (machine 167879), 0.016 (machine 212814) from the place (0.907, 0.369). With other controls on the photographs the distance between the machines is between 0.04 and 0.09, always more than the limit. Its place is therefore observed only. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting.
+
 ## Promotion decision
 
-author_ready: every placement is confirmed by a second source. The table objects agree with their callouts on the location drawings; every other position is measured on one picture and found again on another, or located on several photographs, and none rests on the manual's drawings alone.
+partial: the three spotlights can be turned and stand differently on three machines, so their places are observed only. Every other placement is confirmed by a second source. The table objects agree with their callouts on the location drawings; every other position is measured on one picture and found again on another, or located on several photographs, and none rests on the manual's drawings alone.
