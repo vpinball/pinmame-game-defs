@@ -375,7 +375,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Both editions of The Lord of the Rings moved back from author_ready to partial.
 		# Transformers Limited Edition moved back from author_ready to partial.
 		# Shrek moved from partial to author_ready.
-		self.assertEqual(102, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
+		# Apollo 13 moved from partial to author_ready.
+		self.assertEqual(103, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		report = build_coverage_report(ROOT)
 		self.assertEqual(catalog["summary"]["machine_count"], report["catalog_record_count"])
@@ -400,7 +401,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		self.assertEqual(821, report["machine_count"])
 		# Congo's and Whirlwind's promotions each move one more partial to author_ready.
 		# X-Men Limited Edition moved back from author_ready to partial.
-		self.assertEqual(102, report["author_ready_count"])
+		self.assertEqual(103, report["author_ready_count"])
 		# The 2026-08-28 Junk Yard curation and the Big Buck Hunter Pro pass each replaced one
 		# stub with an honest partial, and the 2026-08-29 catalog-wide identity promotion
 		# converted every residual generated stub into an identity-only partial, so no stubs
@@ -484,7 +485,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Catacomb moved from partial to author_ready.
 		# Stars moved from partial to author_ready.
 		# Johnny Mnemonic returned to partial for spatial_placement.
-		self.assertEqual(702, report["partial_count"])
+		self.assertEqual(701, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
 		self.assertEqual(844, report["catalog_record_count"])
@@ -700,7 +701,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Catacomb is author ready, removing one.
 		# Stars is author ready, removing one.
 		# Johnny Mnemonic returned to partial for spatial_placement.
-		self.assertEqual(686, report["missing_requirement_counts"]["spatial_placement"])
+		# Apollo 13 is author ready, removing one.
+		self.assertEqual(685, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
@@ -800,7 +802,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Austin Powers' settled UK post order removes one.
 		# Creature from the Black Lagoon's settled chase-board wiring removes one.
 		# Corvette's settled G.I. string wiring removes one.
-		self.assertEqual(36, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# Apollo 13's settled up-kicker coil and orbit flame lamps remove one.
+		self.assertEqual(35, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.
@@ -812,7 +815,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		self.assertEqual(844, len(catalog["machines"]))
 		self.assertEqual(821, catalog["summary"]["game_count"])
 		self.assertEqual(844, catalog["summary"]["machine_count"])
-		self.assertEqual(102, catalog["summary"]["author_ready_count"])
+		self.assertEqual(103, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
 		# test-fixture/test-chip records classified diagnostic_software by the 2026-08-30 review
@@ -867,7 +870,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Catacomb's promotion moves one more to author_ready.
 		# Stars's promotion moves one more to author_ready.
 		# Johnny Mnemonic returned to partial for spatial_placement.
-		self.assertEqual(716, catalog["summary"]["partial_count"])
+		self.assertEqual(715, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
 		self.assertEqual(3, len(note_paths))

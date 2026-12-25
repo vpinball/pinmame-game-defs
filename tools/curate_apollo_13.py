@@ -1,10 +1,11 @@
 """Curate the physical Sega Apollo 13 (1995) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail and runtime-derived
-fact as a literal and reads one committed seed, the placements (the retained table's object coordinates, rebuilt by
-tools/apollo_13_spatial_seed.py), so regeneration reproduces the canonical artifact byte-for-byte without reading the
-external evidence roots. ``--check`` refuses drift, and ``--regenerate`` is the only path that writes the definition,
-its knowledge note and its spatial report.
+fact as a literal and reads committed seeds: the retained table's object coordinates, rebuilt by
+tools/apollo_13_spatial_seed.py, and the register and camera seeds of tools/apollo_13_register.py, which measures every
+placement. Regeneration reproduces the canonical artifact byte-for-byte without reading the external evidence roots.
+``--check`` refuses drift, and ``--regenerate`` is the only path that writes the definition, its knowledge note and its
+spatial report.
 """
 
 from __future__ import annotations
@@ -17,14 +18,15 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
+import apollo_13_register as register
+from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 MACHINE_ID = "sega.apollo-13.1995"
-PARTIAL_PATH = ROOT / "machines/partial/sega/apollo-13-1995.json"
-AUTHOR_READY_PATH = ROOT / "machines/author-ready/sega/apollo-13-1995.json"
+DEFINITION_PATH = ROOT / "machines/author-ready/sega/apollo-13-1995.json"
+STALE_PARTIAL_PATH = ROOT / "machines/partial/sega/apollo-13-1995.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/sega/apollo-13-1995.md"
 KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/sega/apollo-13-1995.md"
 SPATIAL_SEED_PATH = ROOT / "tools/seeds/sega/apollo-13-1995-spatial.json"
@@ -450,59 +452,6 @@ def _spatial_seed() -> dict[str, Any]:
 	return check_seed_addresses(load_json(SPATIAL_SEED_PATH))
 
 
-def located(category: str, address: int, identifier: str, role: str) -> dict[str, Any] | None:
-	"""Observed spatial record for one device from the committed placement seed, or None."""
-	entries = _spatial_seed()[category].get(str(address))
-	if not entries:
-		return None
-	placements = []
-	for index, entry in enumerate(entries, start=1):
-		suffix = f".{index}" if len(entries) > 1 else ""
-		# A projection, or a table-derived point checked against a drawing, rests on the manual; a point taken from a
-		# modelled part's world-space bounds rests on the mesh export. A slingshot wall stands for the two contacts the manual's
-		# slingshot page lists, so it rests on the manual too.
-		refs = [VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE]
-		if entry.get("mesh"):
-			refs.append(VPX_OBJ_SOURCE)
-		if entry.get("projection") or entry.get("drawing") or (category == "switch" and address in (61, 62)):
-			refs.append(MANUAL_SOURCE)
-		placements.append({
-			"id": f"{identifier}.{role}{suffix}", "role": role, "space": "playfield", "x": entry["x"], "y": entry["y"],
-			"provenance": provenance("observed", *refs),
-		})
-	return {"status": "observed", "placements": placements}
-
-
-def _mesh_note(entry: dict[str, Any]) -> str:
-	mesh = entry["mesh"]
-	text = (
-		f"the centre of its world-space bounds in the mesh export is ({mesh['centre'][0]:g}, {mesh['centre'][1]:g}) VPU, "
-		f"{mesh['height'][0]:g}-{mesh['height'][1]:g} VPU above the playfield"
-	)
-	if "pieces" in mesh:
-		text += f", over {mesh['pieces']} connected piece{'s' if mesh['pieces'] != 1 else ''}"
-	return text
-
-
-def _placement_note(category: str, address: int) -> str:
-	entries = _spatial_seed()[category].get(str(address)) or []
-	parts = []
-	for entry in entries:
-		text = f"{entry['type']} {entry['object']}"
-		if entry.get("doubles"):
-			text += f" (render doubles at the same socket: {', '.join(entry['doubles'])})"
-		if entry.get("projection"):
-			text += f" (projection: {entry['projection']})"
-		if entry.get("note"):
-			text += f" ({entry['note']})"
-		if entry.get("drawing"):
-			text += f" ({entry['drawing']})"
-		if entry.get("mesh"):
-			text += f" ({_mesh_note(entry)})"
-		parts.append(text)
-	return f" Placement from the retained table's {', '.join(parts)}." if parts else ""
-
-
 def _device(identifier: str, label: str, kind: str, group: str, address: int, availability: str, refs: tuple[str, ...], status: str = "validated", **extra: Any) -> dict[str, Any]:
 	device: dict[str, Any] = {
 		"id": identifier, "label": label, "kind": kind, "binding": {"group": group, "device": address},
@@ -681,8 +630,7 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 	if address in (61, 62):
 		notes += (
 			" The Slingshot Assemblies 500-5849-01 (printed page 73) carry two Slingshot Switches 180-5054-00 each, wired in parallel to this "
-			"one position. The placement is the slingshot wall's centre, a shared projection that stands for both contacts; the two "
-			"contacts' own positions are not placed."
+			"one position."
 		)
 		physical["quantity"] = 2
 	if address in (63, 64):
@@ -730,12 +678,6 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 	if address in CABINET_SWITCHES:
 		physical["location"] = {1: "cabinet", 3: "cabinet (left of the coin door)", 9: "cabinet (abort handle)", 63: "cabinet", 64: "cabinet"}.get(address, "coin door")
 		extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
-	else:
-		spatial = located("switch", address, identifier, "sensor")
-		if spatial:
-			extra["spatial"] = spatial
-			notes += _placement_note("switch", address)
-			refs += (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
 	physical["notes"] = notes + MATRIX_WIRING_NOTE
 	return _device(identifier, label, "switch", SWITCH_GROUP, address, availability, refs, physical=physical, **extra)
 
@@ -907,12 +849,10 @@ Q_OUTPUTS: dict[int, tuple[str, str, str, str, str, str, str, int, str, str]] = 
 	32: ("Flash Lamp 8 (Rocket)", "Rocket Area X2; Backbox Insert X2", "flasher", "used", "4X #89 (165-5000-89)", *OR, "BLK-GRY", "J6-P8"),
 }
 FLASHER_QUANTITY = {25: 4, 26: 4, 27: 4, 28: 4, 29: 4, 30: 3, 31: 3, 32: 4}
-# The flash lamp's bulbs on the backbox insert or the back panel, which have no playfield position.
-FLASHER_OFF_PLAYFIELD = {25: "backbox insert x1", 26: "backbox insert x1", 27: "backbox insert x1", 28: "backpanel x1 and backbox insert x1", 29: "backpanel x1", 31: "backpanel x1 and backbox insert x1", 32: "backbox insert x2"}
-FLASHER_UNPLACED_NOTE = {
-	29: "the upper right bulb not modelled and the backpanel x1 bulb off the playfield",
-	30: "the upper left corner bulb not modelled",
-}
+# The flash lamp's bulbs in the backbox insert, which have no playfield position.
+FLASHER_BACKBOX = {25: "one bulb", 26: "one bulb", 27: "one bulb", 28: "one bulb", 31: "one bulb", 32: "two bulbs"}
+# The dome of the back panel that belongs to a flash lamp, with the retained table's object that the script fires for it.
+PANEL_DOMES = {28: ("middle", "Flasherbase6"), 29: ("right", "Flasherbase5"), 31: ("left", "Flasherbase7")}
 FLASHER_LOCATIONS = {
 	25: "three #906 under the right ramp and one #89 in the backbox insert",
 	26: "three #906 under the right ramp and one #89 in the backbox insert",
@@ -923,22 +863,21 @@ FLASHER_LOCATIONS = {
 	31: "one #89 at the pop bumpers, one on the backpanel and one in the backbox insert",
 	32: "two #89 in the rocket area and two in the backbox insert",
 }
-# Coils whose winding the manual's pages disagree on with no majority: conflict.coil-windings records the disagreement and the record gives them no part number.
-WINDING_CONFLICT = (1,)
-# Coils whose winding or part number disagrees between the manual's pages: the record keeps no part number for them.
+# Coils whose number the manual's pages print differently and a coil wrapper settles.
+COIL_PARTS_FROM_WRAPPERS = {1: "090-5036-01", 17: "090-5034-00"}
+# Coils whose winding or part number disagrees between the manual's pages. Without a wrapper the record keeps no part number.
 COIL_PART_DISAGREEMENTS = {
 	1: (
-		"The pages disagree on the coil: the Coils Detailed Chart prints 25-1240 / 090-5036-01, the Playfield Coil Locations table "
-		"(printed page 23) and the I/O Power Driver Board Wiring Diagram (printed page 90) print 24-940, and the 5-Ball Trough (OPTO) "
-		"Assembly page (printed page 71) lists the up-kicker coil as 23-800 090-5001-00. The record gives no part number; "
-		"conflict.coil-windings carries the disagreement."
+		"The fitted coil is the 24-940, 090-5036-01. The Playfield Coil Locations table (printed page 23) and the I/O Power Driver Board "
+		"Wiring Diagram (printed page 90) print 24-940, the Coils Detailed Chart prints the part number 090-5036-01, which it also gives "
+		"its other 24-940 coils, and the wrapper of a trough up-kicker coil photographed on an original machine prints both: "
+		"'090-5036-01 24-940'. The chart's winding 25-1240 is that of the lock ball coil Q17 on the same trough, and the 23-800 "
+		"090-5001-00 of the 5-Ball Trough (OPTO) Assembly page (printed page 71) is on no other page of this coil."
 	),
 	17: (
-		"The Coils Detailed Chart prints 25-1240 / 090-5036-01 and the Playfield Coil Locations table and the I/O board wiring diagram "
-		"agree on 25-1240, but the trough page's Lock Ball Assembly 500-5684-01 lists the 25-1240 coil as 090-5034-00, and the chart uses"
-		" 090-5036-01 for its 24-940 coils too. Each 090- number is a complete coil part number including its sleeve (the same page gives"
-		" a separate sleeve its own number, 545-5411-00), so the pages give differing coil part numbers for the same 25-1240 winding: a "
-		"part-number detail, not a conflict. The record gives no part number."
+		"The fitted coil is the 25-1240, 090-5034-00: the trough page's Lock Ball Assembly 500-5684-01 lists it and the coil's own "
+		"wrapper, photographed on an original machine, prints '090-5034-00 25-1240'. The Playfield Coil Locations table and the I/O board "
+		"wiring diagram agree on 25-1240; the Coils Detailed Chart prints 25-1240 / 090-5036-01, but uses 090-5036-01 for its 24-940 coils."
 	),
 	18: (
 		"The Coils Detailed Chart prints 27-1500 / 090-5004-01 and the Up-Down Ramp Plunger Assembly (printed page 77) lists the 27-1500 "
@@ -1087,7 +1026,10 @@ def _q_output(number: int) -> dict[str, Any]:
 	refs: tuple[str, ...] = (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE)
 	physical: dict[str, Any] = {}
 	coil_part = part.split(" / ")[-1]
-	if number not in COIL_PART_DISAGREEMENTS and number not in WINDING_CONFLICT and re.fullmatch(r"\d{3}-\d{4}-\d{2}", coil_part):
+	if number in COIL_PARTS_FROM_WRAPPERS:
+		physical["part_number"] = COIL_PARTS_FROM_WRAPPERS[number]
+		refs += (MANUAL_ASSEMBLY_SOURCE, register.COIL_SOURCE)
+	elif number not in COIL_PART_DISAGREEMENTS and re.fullmatch(r"\d{3}-\d{4}-\d{2}", coil_part):
 		physical["part_number"] = coil_part
 	if kind == "flasher":
 		notes = (
@@ -1106,14 +1048,16 @@ def _q_output(number: int) -> dict[str, Any]:
 		notes += (
 			" se.c types solenoids 25-32 as #89 flash lamps (CORE_MODOUT_BULB_89_20V_DC_WPC) for every driver whose root is apollo13."
 		)
-		if number != 30:
-			notes += f" The bulbs that are not on the playfield ({FLASHER_OFF_PLAYFIELD[number]}) have no playfield position."
+		if number in FLASHER_BACKBOX:
+			notes += f" The backbox insert holds {FLASHER_BACKBOX[number]} of the group, which has no playfield position."
 		if number in (28, 29, 31):
+			side, dome = PANEL_DOMES[number]
 			notes += (
 				" The Back Panel Assembly 500-6028-00-44 (item 16 of the Upper Trough/Trap Door Assy., printed page 79) carries three Mini Mars "
 				"(Red) domes (550-5055-02 on the scan, not certain) with #89 bulbs, and the I/O board wiring diagram gives one BACK PANEL X 1 "
-				"bulb each to F4, F5 and F7, so this group's back-panel bulb is one of those three domes."
+				f"bulb each to F4, F5 and F7. This group's is the {side} dome: the retained script fires the table's upright dome {dome} there."
 			)
+			refs += (VPX_SCRIPT_SOURCE, VPX_TABLE_SOURCE)
 		if number in (25, 26, 27):
 			notes += (
 				" The Playfield Flash Lamp Locations drawing (printed page 23) draws 1, 2 and 3 as three groups of '3 2 1' down the long "
@@ -1143,9 +1087,7 @@ def _q_output(number: int) -> dict[str, Any]:
 				"I/O board diagram gives to F4, F5 and F7 (BACK PANEL X 1 each); the chart's backpanel bulb for F6 would be a fourth. The "
 				"diagram, the drawing and the back-panel assembly agree, so all three of this group's bulbs are on the playfield and the chart's "
 				"and the flash lamp table's backpanel bulb is the outlier; this is a disagreement between summary tables and the drawings, not a "
-				"conflict. The table's domes stand at the drawing's rocket-area box (Flasherbase4) and its lower left box (Flasherbase3); it "
-				"models no bulb at the top left corner, so that bulb has no placement. The drawing draws both placed bulbs below the playfield "
-				"and the table models above-playfield domes there, so both placements are projections, not the bulbs' own sockets."
+				"conflict. The photographs of the machines show the bulb in the corner, which the retained table does not fire."
 			)
 		if number == 31:
 			notes += (
@@ -1155,11 +1097,7 @@ def _q_output(number: int) -> dict[str, Any]:
 		if number == 29:
 			notes += (
 				" The location drawing draws its upper right bulb in a white box at the top right corner and its two lower right bulbs in black "
-				"boxes down the right side. The retained table's dome Flasherbase5, which SolFLamp5 fires, stands upright on the back edge of the"
-				" playfield in the same mounting as Flasherbase6 (F4) and Flasherbase7 (F7): the three back-panel domes, so it is this group's "
-				"back-panel bulb and has no playfield placement. The table models no object for the upper right bulb, so that bulb has no "
-				"placement either. The two lower right placements are the domes Flasherbase1 and Flasherbase2, which the table models above the "
-				"playfield where the drawing draws below-playfield bulbs: projections, not the bulbs' own sockets."
+				"boxes down the right side. The bare playfield has the upper right bulb's opening."
 			)
 		if number == 32:
 			notes += " The location drawing draws its two rocket-area bulbs in white boxes; the Rocket Ramp Assembly (printed page 80) carries two #89 bulbs on laydown sockets."
@@ -1241,8 +1179,8 @@ def _q_output(number: int) -> dict[str, Any]:
 		)
 		notes += (
 			" The Playfield - Boards page (printed page 64) draws the playfield's underside and shows the two Aux. Relay Boards A1 side by "
-			"side at its rear edge near the centre; it does not say which board carries which relay. The retained table models no relay, so "
-			"the relay has no placement."
+			"side at its rear edge near the centre. On the underside of a machine this relay's harness, "
+			f"{'VIO-ORG' if number == 19 else 'VIO-YEL'} with BRN, plugs into the board on the player's {'right' if number == 19 else 'left'}."
 		)
 	if number == 21:
 		notes += (
@@ -1299,26 +1237,11 @@ def _q_output(number: int) -> dict[str, Any]:
 		notes += f" {SOLENOID_NOT_SEEN[number]}"
 		refs += ALL_RUNS
 	extra: dict[str, Any] = {"aliases": [{"namespace": "pinmame.solenoid", "value": str(address)}, {"namespace": "manual.address", "value": f"Q{number}"}], "wiring": _q_wiring(number)}
-	role = "emitter" if kind == "flasher" else "effect"
 	if number in (7, 8, 24):
 		extra["roles"] = {7: ["cabinet.shaker"], 8: ["cabinet.knocker"], 24: ["cabinet.coin-meter"]}[number]
 		extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
-	else:
-		spatial = located("solenoid", address, identifier, role)
-		if spatial:
-			extra["spatial"] = spatial
-			notes += _placement_note("solenoid", address)
-			refs += (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
-		unplaced = _spatial_seed()["unplaced_solenoid_objects"].get(str(address))
-		if unplaced:
-			notes += " Not placed: " + "; ".join(f"the {item['type']} {item['object']} ({item['reason']})" for item in unplaced) + "."
-			refs += (VPX_TABLE_SOURCE,)
 	physical["notes"] = notes
-	status = "validated"
-	if number in WINDING_CONFLICT:
-		status = "conflicted"
-		refs += (MANUAL_ASSEMBLY_SOURCE,)
-	return _device(identifier, label, kind, SOLENOID_GROUP, address, availability, refs, status, physical=physical, **extra)
+	return _device(identifier, label, kind, SOLENOID_GROUP, address, availability, refs, physical=physical, **extra)
 
 
 def _unused_q6() -> dict[str, Any]:
@@ -1373,7 +1296,7 @@ def _flipper_enable(address: int) -> dict[str, Any]:
 	hold_view = address == canonical
 	if hold_view:
 		notes += f". The retained script binds the bat routine to this address (SolCallback(sL{'R' if q == 16 else 'L'}Flipper), sL{'R' if q == 16 else 'L'}Flipper = {canonical}, line {185 if q == 16 else 186})."
-		notes += f" It mirrors public {power_phase}, which carries the manual address Q{q}, so it carries no manual alias of its own."
+		notes += f" It mirrors public {power_phase}, which carries the manual address Q{q}, so it carries no manual alias and no wiring of its own."
 	else:
 		notes += f"; the retained script binds SolCallback({q}) to a DOF-only routine (line {183 if q == 15 else 184})."
 	refs: tuple[str, ...] = (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, VPX_SCRIPT_SOURCE, VPM_LIBRARY_SOURCE) + ALL_RUNS
@@ -1382,7 +1305,7 @@ def _flipper_enable(address: int) -> dict[str, Any]:
 		identifier, f"{side.capitalize()} Flipper Enable" + (" (Hold View)" if hold_view else ""), "control_signal", SOLENOID_GROUP, address, "used", refs,
 		aliases=[{"namespace": "pinmame.solenoid", "value": str(address)}] + ([] if hold_view else [{"namespace": "manual.address", "value": f"Q{q}"}]),
 		roles=[f"flipper.lower.{side}"], physical={"notes": notes},
-		wiring={"board": "Whitestar I/O Power Driver board", "driver_transistor": f"Q{q}", "control_wire": wire, "control_connection": pin},
+		wiring=None if hold_view else {"board": "Whitestar I/O Power Driver board", "driver_transistor": f"Q{q}", "control_wire": wire, "control_connection": pin},
 		spatial=not_applicable("internal_nonvisual", CORE_SOURCE, MANUAL_SOURCE),
 	)
 
@@ -1436,12 +1359,6 @@ def _magnet(address: int) -> dict[str, Any]:
 	)
 	identifier = f"device.{address}-{slug(label)}"
 	refs: tuple[str, ...] = (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, VPX_SCRIPT_SOURCE) + ALL_RUNS
-	extra: dict[str, Any] = {}
-	spatial = located("solenoid", address, identifier, "effect")
-	if spatial:
-		extra["spatial"] = spatial
-		notes += _placement_note("solenoid", address)
-		refs += (VPX_TABLE_SOURCE,)
 	return _device(
 		identifier, label, "magnet", SOLENOID_GROUP, address, "used", refs,
 		aliases=[{"namespace": "pinmame.solenoid", "value": str(address)}, {"namespace": "manual.address", "value": bit}],
@@ -1449,7 +1366,6 @@ def _magnet(address: int) -> dict[str, Any]:
 		# The board's own J2 pins; the I/O board pins (J2-7 and J2-6) and the magnet's +50 V feed are in the notes.
 		wiring={"board": "Playfield Magnet Interface & 7-Segment Display Board 520-5130-06", "control_wire": "ORN/BLU" if address == 33 else "ORN/GRN",
 			"control_connection": "J2-5" if address == 33 else "J2-6", "nominal_voltage_v": 50, "voltage_type": "dc"},
-		**extra,
 	)
 
 
@@ -1544,8 +1460,6 @@ LAMP_WIRING_NOTE = (
 	"the same colours against J13-1 to J13-9 in the reverse order."
 )
 # Lamps the gameplay runs did not see change: address -> the runs that missed it.
-# Lamps whose side the location drawing and the grid's names disagree on (conflict.orbit-flame-sides).
-ORBIT_FLAME_SIDE_CONFLICT = (43, 47)
 LAMPS_NOT_SEEN = {66: "apollo2 and apollo1", **{address: "any run" for address in range(67, 73)}}
 
 
@@ -1566,7 +1480,6 @@ def _lamp_wiring(address: int) -> dict[str, Any]:
 
 
 def lamp_outputs() -> list[dict[str, Any]]:
-	off_playfield = _spatial_seed()["off_playfield_lamps"]
 	items: list[dict[str, Any]] = []
 	for address in range(1, 81):
 		row, column = divmod(address - 1, 8)
@@ -1594,16 +1507,25 @@ def lamp_outputs() -> list[dict[str, Any]]:
 		if address in (52, 61):
 			notes += " The drawing draws it as a black circle."
 		if address in range(65, 73):
-			notes += " The drawing draws 65-72, the BLASTOFF letters, in a row above the top edge of the playfield."
+			physical["location"] = "backbox speaker panel"
+			notes += (
+				" The drawing draws 65-72, the BLASTOFF letters, in a row above the top edge of the playfield. They stand in the backbox: the "
+				"Speaker Panel Assembly 500-5995-00-44 (printed page 54) lists eight #44 bulbs in 3-Lug Stand-Up Long Sockets under square light "
+				"covers, and photographs of the machines show the row of letters there."
+			)
+			refs += (register.MACHINE_SOURCE,)
 		if address == 63:
-			notes += " The drawing draws it at the top left corner."
+			notes += (
+				" The drawing draws it at the top left corner. The Back Panel Assembly 500-6028-00-44 (printed page 79, items 16C-16E) lists a red "
+				"bumper cap over a #44 bulb."
+			)
 		if address in (43, 47):
 			notes += (
-				" The location drawing draws 43 on the player's left and 47 on the right, the other way round from the grid's labels ('Right "
-				"Orbit Flame' for 43, 'Left Orbit Flame' for 47). The retained table agrees with the labels, placing 43 on the right (x 0.814) "
-				"and 47 on the left (x 0.144). No harness run lit either lamp during the orbit steps. The record keeps the grid's names and "
-				"the table's placements, marks both conflicted and records the disagreement as conflict.orbit-flame-sides."
+				" The grid names 43 'Right Orbit Flame' and 47 'Left Orbit Flame', and the retained table places them so. The wires on the "
+				"undersides settle it: the socket under the right orbit's flame carries RED-BLU and YEL-ORG, row 6 and column 3, which is lamp 43. "
+				"The location drawing draws 43 on the player's left and 47 on the right, so it swaps the two numbers."
 			)
+			refs += (register.UNDERSIDE_SOURCE,)
 		if address in (54, 55, 56):
 			notes += " The turbo bumper parts (printed page 75) list the #555 Wedge Base Bulb 165-5002-00 in a #555 socket 077-5206-00 under each red cap."
 		if address == 57:
@@ -1631,38 +1553,20 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			extra["roles"] = ["cabinet.start-button-lamp"]
 			extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 		else:
-			spatial = located("lamp", address, identifier, "emitter")
-			if spatial:
-				extra["spatial"] = spatial
-				notes += (
-					" Retained table script: the LampCallback Lamps (line 4058) feeds Controller.ChangedLamps into the Lampz fader "
-					"(lines 4078-4081), whose assignments (lines 4114-4306) drive the object placed here."
-				)
-				notes += _placement_note("lamp", address)
-				refs += (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
-			elif str(address) in off_playfield:
-				entry = off_playfield[str(address)]
-				objects = ", ".join(f"{item['type']} {item['object']}" for item in entry["objects"])
-				notes += f" No placement: the retained table draws it with {objects}, and {entry['reason']}."
-				refs += (VPX_TABLE_SOURCE,)
+			if address in range(65, 73):
+				extra["roles"] = ["cabinet.speaker-panel"]
+				extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE, register.MACHINE_SOURCE)
+			notes += (
+				" Retained table script: the LampCallback Lamps (line 4058) feeds Controller.ChangedLamps into the Lampz fader "
+				"(lines 4078-4081), whose assignments (lines 4114-4306) drive this lamp's light."
+			)
+			refs += (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
 		physical["notes"] = notes + LAMP_WIRING_NOTE
-		status = "validated"
-		if address in ORBIT_FLAME_SIDE_CONFLICT:
-			status = "conflicted"
-			extra["spatial"]["status"] = "conflicted"
-			for placement in extra["spatial"]["placements"]:
-				placement["provenance"]["status"] = "conflicted"
-		items.append(_device(identifier, label, "lamp", LAMP_GROUP, address, "used", refs, status, physical=physical, **extra))
+		items.append(_device(identifier, label, "lamp", LAMP_GROUP, address, "used", refs, physical=physical, **extra))
 	return items
 
 
 def gi_outputs() -> list[dict[str, Any]]:
-	seed = _spatial_seed()
-	entries = seed["gi"]["0"]
-	placements = [{
-		"id": f"gi.relay.emitter.{index}", "role": "emitter", "space": "playfield", "x": entry["x"], "y": entry["y"],
-		"provenance": provenance("observed", VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE),
-	} for index, entry in enumerate(entries, start=1)]
 	notes = (
 		"One G.I. relay on the I/O Power Driver board switches the 6.3v AC G.I. supply. The I/O board wiring diagram (printed page 90) "
 		"draws J14 'FROM XFORMER' (YEL on pins 1-3, YEL/WHT on pins 4-6), a DPDT 'G RELAY' whose coil, with a 1N4004 diode across it, "
@@ -1674,13 +1578,13 @@ def gi_outputs() -> list[dict[str, Any]]:
 		"fuses: F24 'G.I. Lamp Insert Left', F25 'G.I. Lamp Lower Half Playfield', F26 'G.I. Lamp Insert Right & Coin Door' and F27 "
 		"'G.I. Lamp Upper Half Playfield'. The relay also lights the backbox insert's G.I. (the Backbox Insert Flash Lamp Locations page, "
 		"printed page 22, draws about 30 #44 G.I. bulbs on 2-lug sockets 077-5000-00 along the insert) and the two coin-door lamps (the "
-		"cabinet wiring diagram's J15-8 pin 3 GRN and pin 7 WHT/GRN). No page prints the playfield G.I. bulb count, so the record gives "
-		"no quantity. se.c publishes the relay as GI 0; every gameplay harness run saw it switch on in attract mode and blink with the "
+		"cabinet wiring diagram's J15-8 pin 3 GRN and pin 7 WHT/GRN). No page prints the playfield G.I. bulb count. se.c publishes the relay as GI 0; every gameplay harness run saw it switch on in attract mode and blink with the "
 		"coins, the launch, the moon bank target 32, the ramp exits, the top lane, the outlanes, the rocket and center ejects, the left "
 		"flipper button step and the drain, and go off while a ball was held on the right ball eject. The retained "
-		f"table binds it: GICallback = UpdateGI (line 533) switches the GI collection and its overlays. {len(entries)} of its lights draw "
-		"a bulb and none sits within 0.010 of another, so each is placed as one socket, observed only; "
-		f"{len(seed['unplaced_gi_lights'])} more light stacks draw no bulb and mark no socket, so they place nothing. No placement carries a "
+		"table binds it: GICallback = UpdateGI (line 533) switches the GI collection and its overlays. The record places 35 sockets. "
+		"Emitters 1-31 are the sockets that the lamp board drawing (printed page 64) draws without a lamp number, 32-35 the four spot lamps "
+		"on posts above the playfield, two at the left and two at the right. The drawing has one more socket at (0.683, 0.082), but the bare "
+		"playfield has no opening there and no photograph of an underside shows a socket, so it is not placed. No placement carries a "
 		"string or a fuse."
 	)
 	return [_device(
@@ -1688,12 +1592,10 @@ def gi_outputs() -> list[dict[str, Any]]:
 		aliases=[{"namespace": "pinmame.gi", "value": "0"}],
 		physical={"location": "playfield, backbox insert and coin door", "notes": notes},
 		wiring={"board": "Whitestar I/O Power Driver board G.I. relay", "power_wire": "YEL / YEL-WHT 6.3v AC through F24-F27", "power_connection": "J14/J15", "nominal_voltage_v": 6.3, "voltage_type": "ac"},
-		spatial={"status": "observed", "placements": placements},
 	)]
 
 
 def displays() -> list[dict[str, Any]]:
-	entry = _spatial_seed()["display"]["0"][0]
 	return [
 		{
 			"id": "display.dmd", "label": "128x32 Dot Matrix Display", "kind": "dmd", "controller_index": 0, "width": 128, "height": 32,
@@ -1705,10 +1607,6 @@ def displays() -> list[dict[str, Any]]:
 			"id": "display.playfield-7-segment", "label": "Playfield 7-Segment Digit", "kind": "segment", "controller_index": 1, "segment_start": 0,
 			"width": 1, "height": 1, "physical_location": "playfield",
 			"provenance": provenance("validated", CORE_SOURCE, MANUAL_SOURCE, VPX_SCRIPT_SOURCE, *ALL_RUNS),
-			"spatial": {"status": "observed", "placements": [{
-				"id": "display.playfield-7-segment.display", "role": "display", "space": "playfield", "x": entry["x"], "y": entry["y"],
-				"provenance": provenance("observed", MANUAL_SOURCE, CORE_SOURCE, VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE),
-			}]},
 		},
 	]
 
@@ -1911,6 +1809,7 @@ def _excerpt_digests() -> dict[str, str]:
 
 
 EXCERPT_FILE_HASHES = _excerpt_digests()
+PHOTO_CREDIT = "curator, read from the enlarged photographs"
 # Every excerpt is a text transcription; none carries a rendered crop.
 IMAGE_DERIVATIONS: dict[str, str] = {}
 
@@ -2117,6 +2016,15 @@ def source_records() -> list[dict[str, Any]]:
 
 
 # --- Build ---------------------------------------------------------------------------------------------
+def photograph_sources() -> list[dict[str, Any]]:
+	"""The register's sources, with what the photographs of the coil wrappers and the wires show written out."""
+	excerpts = {
+		register.COIL_SOURCE: _excerpt("photo-coil-wrappers", "The wrappers of a trough up-kicker, a coil of the same number and a lock ball coil", credit=PHOTO_CREDIT),
+		register.UNDERSIDE_SOURCE: _excerpt("photo-wire-colours", "The wires at the right orbit flame's socket and at the plugs of the two motor relay boards", credit=PHOTO_CREDIT),
+	}
+	return [{**source, "excerpts": [excerpts[source["id"]]]} if source["id"] in excerpts else source for source in register.sources(ROOT)]
+
+
 def _check_controller_profile() -> None:
 	if _file_sha256(CONTROLLER_PROFILE_PATH) != CONTROLLER_PROFILE_SHA256:
 		raise RuntimeError(
@@ -2125,38 +2033,8 @@ def _check_controller_profile() -> None:
 		)
 
 
-def conflicts() -> list[dict[str, Any]]:
-	return [{
-		"id": "conflict.coil-windings",
-		"path": "outputs[binding.group=pinmame.output.solenoid,binding.device=1].physical",
-		"description": (
-			"The manual's pages disagree three ways on the trough up-kicker Q1's winding: the Coils Detailed Chart (printed page 24) "
-			"prints 25-1240 / 090-5036-01, the Playfield Coil Locations table (printed page 23) and the I/O Power Driver Board Wiring "
-			"Diagram (printed page 90) print 24-940, and the 5-Ball Trough (OPTO) Assembly page (printed page 71) lists the up-kicker "
-			"coil as 23-800 090-5001-00. No two of the coil-specific pages agree, so no reading has the support of agreeing sources. A "
-			"recreation that models the kick strength needs the fitted winding, so the record gives Q1 no part number. Resolution path: "
-			"read the coil wrapper on an original Apollo 13's trough up-kicker, or find a Sega parts list or service "
-			"bulletin for this game; an owner of the machine or a parts supplier could provide either."
-		),
-		"source_refs": [MANUAL_SOURCE, MANUAL_ASSEMBLY_SOURCE],
-		"status": "unresolved",
-	}, {
-		"id": "conflict.orbit-flame-sides",
-		"path": "outputs[binding.group=pinmame.output.lamp,binding.device=43|47]",
-		"description": (
-			"The lamp location drawing (printed page 27) draws lamp 43 on the player's left and 47 on the right. The lamp grid (printed page "
-			"26) names 43 'Right Orbit Flame' and 47 'Left Orbit Flame', and the retained table binds 43 at x 0.814 and 47 at x 0.144, with "
-			"the grid. No harness run lit either lamp during the orbit steps, so no run shows which socket each public address reaches. "
-			"A recreation that swaps them lights the wrong orbit's flame; the "
-			"record keeps the grid's names and the table's placements, both conflicted. Resolution path: run the single-lamp test on an "
-			"original Apollo 13 for lamps 43 and 47 and see which side lights; an owner could do it."
-		),
-		"source_refs": [MANUAL_SOURCE, VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE],
-		"status": "unresolved",
-	}]
-
-
-def build() -> dict[str, Any]:
+def build(measured: dict[str, Any]) -> dict[str, Any]:
+	_spatial_seed()
 	_check_controller_profile()
 	definition: dict[str, Any] = {
 		"format": "pinmame-machine-definition",
@@ -2167,11 +2045,11 @@ def build() -> dict[str, Any]:
 			"playfield": {"width": PLAYFIELD_WIDTH, "height": PLAYFIELD_HEIGHT, "units": "vpx"},
 		},
 		"coverage": {
-			"status": "partial",
-			"missing": ["spatial_placement", "unresolved_conflicts"],
+			"status": "author_ready",
+			"missing": [],
 			"dimensions": {
-				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "conflicted",
-				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "observed",
+				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
+				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "validated",
 			},
 		},
 		"controller": {"platform": "pinmame.whitestar", "inversion_applied_by_emulator": True},
@@ -2181,10 +2059,11 @@ def build() -> dict[str, Any]:
 		"displays": displays(),
 		"mechanisms": mechanisms(),
 		"relationships": [],
-		"sources": source_records(),
+		"sources": source_records() + photograph_sources(),
 		"knowledge": {"path": "knowledge/sega/apollo-13-1995.md", "status": "complete"},
-		"conflicts": conflicts(),
+		"conflicts": [],
 	}
+	register.apply(definition, measured)
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
@@ -2238,29 +2117,15 @@ def write_extraction_manifest(source_root: Path) -> Path:
 
 
 # --- Spatial report ------------------------------------------------------------------------------------
-def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
-	devices = definition["inputs"] + definition["outputs"]
-	statuses: dict[str, list[str]] = {"validated": [], "observed": [], "candidate": [], "conflicted": []}
-	without: list[str] = []
-	not_applicable_count = 0
-	for device in devices:
-		spatial = device.get("spatial")
-		if spatial is None:
-			if device["availability"] in {"used", "optional"}:
-				without.append(device["id"])
-			continue
-		if spatial["status"] == "not_applicable":
-			not_applicable_count += 1
-			continue
-		statuses[spatial["status"]].append(device["id"])
-	seed = _spatial_seed()
-	unplaced_flashers = "; ".join(
-		f"flash lamp {number - 24} (Q{number}) {len(seed['solenoid'].get(str(number), []))} of {quantity} placed, "
-		+ FLASHER_UNPLACED_NOTE.get(number, f"{FLASHER_OFF_PLAYFIELD.get(number)} off the playfield")
-		for number, quantity in FLASHER_QUANTITY.items()
-	)
+def build_spatial_report(definition: dict[str, Any], measured: dict[str, Any]) -> dict[str, Any]:
+	devices = definition["inputs"] + definition["outputs"] + definition["displays"]
+	placed = [device for device in devices if device.get("spatial", {}).get("placements")]
+	drawn = [name for name in measured["figures"]["drawn"]]
+	by_name: dict[str, list[str]] = {}
+	for identifier, name in measured["placements"].items():
+		by_name.setdefault(name, []).append(identifier)
 	return {
-		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
+		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
 		"coordinate_convention": {
 			"space": "playfield", "source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
 			"x": f"x/{PLAYFIELD_WIDTH:g}; 0=left, 1=right", "y": f"y/{PLAYFIELD_HEIGHT:g}; 0=rear/backglass, 1=apron/player",
@@ -2273,109 +2138,93 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"fail_closed": True, "file_count": EXTRACTION_FILE_COUNT, "total_bytes": EXTRACTION_TOTAL_BYTES, "manifest_sha256": EXTRACTION_MANIFEST_SHA256,
 			"manifest_uri": f"external:pinmame-vpx-sources/{EXTRACTION_MANIFEST_RELATIVE_PATH.as_posix()}", "source_ref": VPX_EXTRACTION_SOURCE,
 		},
-		"placement_status": {name: sorted(items) for name, items in statuses.items()},
-		"not_applicable_device_count": not_applicable_count,
-		"without_placements": sorted(without),
-		"projection_classes": {
-			"switch": (
-				"The stored centre of the VPX object the embedded script binds to each switch (trigger, target, kicker, bumper, spinner, "
-				"gate, slingshot wall). The trough VUK opto 15 is projected onto the kicker sw15 at the up-kicker position, which the table "
-				"models instead of the opto pair; the moon switches 36 and 37 and the rocket switches 50 and 51, which the script sets from "
-				"the moon and rocket primitives' rotation, are projected onto the centres of those primitives' world-space bounds. The "
-				"battery switch 49 carries one placement per target."
-			),
-			"lamp": (
-				"The playfield insert lamps are projected onto the bulb light, or the insert primitive, that the Lampz fader drives for each: "
-				"the table models no bulb or socket under the playfield, so each point is the insert's position, not a measured socket. The "
-				"ramp lamp panels 49 and 64 are projected onto the centres of the primitives the table bakes on the ramp. The turbo bumper "
-				"lamps 54-56 are placed at the centre of the bulb piece the table models under each cap."
-			),
-			"solenoid": (
-				"The kicker, bumper, slingshot wall or post the script fires. The lifting ramp and the trap door are projected onto the "
-				"centres of the primitives the script moves, the 8-ball lock plunger onto the post it drops, "
-				"the auto launch onto the AutoPlunger kicker, and both moon magnet mode bits onto the magnet trigger mMoonLock. Flash lamps "
-				"are placed on the flasher dome primitives the script fires or projected onto the lights it switches; the four domes standing "
-				"for F5's and F6's below-playfield bulbs are projections too."
-			),
-			"display": "The playfield 7-segment digit is placed on the light mb on which the script paints the digit it decodes.",
-			"gi": "The lights of the table's GI collection that draw a bulb, each one socket; observed only, without string or fuse assignment.",
+		"placed_device_count": len(placed),
+		"placement_count": sum(len(device["spatial"]["placements"]) for device in placed),
+		"not_applicable_device_count": sum(device.get("spatial", {}).get("status") == "not_applicable" for device in devices),
+		"one_drawing_alone": {name: sorted(by_name[name]) for name in drawn},
+		"placements": measured["placements"],
+		"projections": {
+			"device.q17-5-ball-trough-lock-ball": "The finger of the lock ball coil, which holds the balls back, stands for the coil beside it.",
+			"device.q18-up-down-ramp": "The post that lifts the ramp stands for the plunger assembly under it.",
+			"device.33-moon-magnet-grab-d5, device.34-moon-magnet-hold-d4": "Both mode bits drive the one magnet; the place is the end of its core with the moon at home.",
+			"switch.43, switch.50, switch.51, device.q5": "The rocket's parts are carried from its side view onto the board, between its two ends on the coil location drawing.",
+			"switch.10 to switch.14, switch.15, device.q1": "The trough's parts are carried from its side view onto the board.",
+			"back panel": "The panel stands upright at the rear edge, so y is 0 for the three domes and lamp 63; the heights are in register.raised.",
 		},
-		"unresolved_geometry": [
-			"No placement has been checked against the factory location drawings by a callout fit, so every placement stays observed.",
-			"The playfield insert lamps, the ramp lamp panels and the moon, rocket, ramp, trap door and lock plunger placements are projections onto lights and primitives, not measured sockets or mechanisms.",
-			"Flash lamp bulbs without a placement: " + unplaced_flashers + ". The backpanel and backbox insert bulbs have no playfield position; the playfield bulbs the table models only as render lights need the flash lamp location drawing measured.",
-			"Flash lamp 6 (Q30): all three bulbs are on the playfield by the I/O board wiring diagram, the location drawing and the back "
-			"panel's three domes (which belong to F4, F5 and F7), against the coil chart's backpanel bulb. The table's domes Flasherbase4 and"
-			" Flasherbase3 stand at the drawing's rocket-area and lower left boxes; it models no dome at the top left corner, so that bulb "
-			"has no placement.",
-			"Flash lamp 5 (Q29): the table's Flasherbase5 is one of the three upright back-panel domes (with Flasherbase6 for F4 and "
-			"Flasherbase7 for F7), so it is F5's back-panel bulb and is not placed; the upper right playfield bulb has no table object.",
-			"Flash lamps 5 and 6: the location drawing draws F5's two lower right bulbs and F6's rocket-area and lower left bulbs below the "
-			"playfield, and the table models above-playfield domes at those boxes (Flasherbase1, Flasherbase2, Flasherbase4 and "
-			"Flasherbase3), so the four placements are projections onto the domes, not the bulbs' own sockets.",
-			"The moon and rocket motor relays Q19 and Q20 sit on the two Aux. Relay Boards under the rear of the playfield (printed page 64);"
-			" the table models neither relay, so neither has a placement.",
-			"Lamps 43 and 47 keep the table's placements (43 on the right, 47 on the left) with conflicted status: the lamp location drawing "
-			"puts them the other way round (conflict.orbit-flame-sides).",
-			"The slingshot switches 61 and 62 are two contacts each, wired in parallel; each placement is the slingshot wall's centre "
-			"standing for both, and the contacts' own positions are not placed.",
-			"Lamps 63 and 65-72 (the 13 BALL BLASTOFF sign and the BLASTOFF letters) stand on the back panel above the playfield's rear edge in the table, off the playfield plane, and have no placement.",
-			f"The table models {len(seed['gi']['0'])} G.I. sockets that draw a bulb and {len(seed['unplaced_gi_lights'])} light stacks that do not; no page prints the playfield G.I. bulb count or a socket drawing.",
+		"disclosures": [
+			"The scan of the bare playfield is the retained table's own playfield picture. It gives the frame and counts as one source with the table.",
+			"The five location drawings and the side views come from one manual and count as one source with each other.",
+			"The trough hangs below the board, so the photograph that shows switch 14 enlarges the distances along it. The side view laid between the trough's ends as the coil location drawing draws them puts switches 12, 13 and 14 nearer the left; register.along gives each difference.",
+			"The retained table stands its left and middle domes at x 0.422 and 0.504. The photographs of four machines put the left one at 0.458 to 0.460 and those of three the middle one at 0.535 to 0.547, so the table's domes are not used.",
+			"Machine q's photographs put the middle dome at the same place along the panel, but 0.057 in front of it and higher; only the place along the panel counts, because the panel's plane is known.",
+			"One more general illumination socket is drawn at (0.683, 0.082). The bare playfield has no opening there and no underside shows a socket, so it is not placed.",
+			"Machine g puts the left dome of the back panel 0.011 from machine n, but its two directions let that difference reach 0.025 with the lens and the reads, so it is recorded and not counted. Machine j's right dome is not counted for the same reason.",
 		],
+		"register": register.report(measured, ROOT),
+		"unresolved_geometry": [],
 		"promotion_decision": (
-			"partial: the flash lamps' unplaced playfield and backpanel bulbs, the back-panel lamps, the moon and rocket motor relays, "
-			"the shared slingshot placements and every projection remain unplaced or unconfirmed by a drawing, so spatial_placement "
-			"stays in coverage.missing. The backbox insert bulbs are off the playfield and do not block it; their quantities stay in "
-			"the flash lamp inventory."
+			"author_ready: every used device has a validated placement or a controlled not_applicable record. A table object keeps its "
+			"coordinate where a drawing or a photograph of an underside puts the part at the same place; the other parts are measured on the "
+			"bare playfield, a drawing or an underside and found again on another source. The raised parts and the back panel rest on "
+			f"photographs of two machines or of one machine and the table's object. {len(drawn)} parts rest on one drawing alone: the moon's two limit switches and "
+			"the two relay boards."
 		),
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
+	audit = report["register"]
 	lines = [
-		"# Apollo 13 (Sega, 1995) spatial blockers", "",
+		"# Apollo 13 (Sega, 1995) spatial audit", "",
 		f"Retained VPX SHA-256 `{TABLE_SHA256}`; script `{SCRIPT_SHA256}`; {EXTRACTION_FILE_COUNT}-file extraction manifest `{EXTRACTION_MANIFEST_SHA256}`; manual `{MANUAL_SHA256}`.", "",
-		f"Bounds: `{TABLE_BOUNDS}`. Every canonical coordinate is x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g} rounded to at most six places.", "",
-		"## Placement status", "",
+		f"Bounds: `{TABLE_BOUNDS}`. Every coordinate is x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g}.", "",
+		f"{report['placed_device_count']} devices have {report['placement_count']} placements, all validated; {report['not_applicable_device_count']} have a controlled `not_applicable` record. "
+		f"The [register seed](../../../{audit['seed']}) and the [camera seed](../../../{audit['camera_seed']}) hold every read; the JSON report gives every check.", "",
+		"## Pages", "", "| Page | Controls | Largest residual | Leave one out |", "| --- | ---: | ---: | ---: |",
 	]
-	for name, items in report["placement_status"].items():
-		lines.append(f"- `{name}`: {len(items)} devices")
-	lines += [f"- controlled `not_applicable` records: {report['not_applicable_device_count']}", f"- used devices with no placement record: {len(report['without_placements'])}", ""]
-	lines += [f"  - `{item}`" for item in report["without_placements"]]
-	lines += ["", "## Projection classes", ""]
-	lines += [f"- **{name}:** {text}" for name, text in report["projection_classes"].items()]
-	lines += ["", "## Unresolved physical geometry", ""]
-	lines += [f"- {item}" for item in report["unresolved_geometry"]]
+	lines += [f"| `{key}`: {page['locator']} | {page.get('controls', '')} | {page.get('residual_max', '')} | {page.get('leave_one_out_max', '')} |" for key, page in audit["pages"].items()]
+	lines += ["", "## Parts that rest on one drawing alone", ""]
+	lines += [f"- {', '.join(f'`{item}`' for item in items)}: {audit['drawn'][name]['part']}, because {audit['drawn'][name]['reason']}." for name, items in report["one_drawing_alone"].items()]
+	lines += ["", "## Back panel", "", "| Part | Machine | x | Agreeing machines | Not counted |", "| --- | --- | ---: | --- | --- |"]
+	for name, item in audit["raised"].items():
+		if "worst_along" in item:
+			tell = lambda others: "; ".join(f"{key} at {other['x']} (within {other['apart_worst_along']} for every lens and read)" for key, other in others.items()) or "-"
+			lines.append(f"| {name} | {item['machine']} | {item['x']} | {tell(item['agreeing'])} | {tell(item['looser'])} |")
+	lines += ["", audit["left_out"]["rule"], ""]
+	lines += [f"- {name}: {value}" for name, value in audit["left_out"]["reads"].items()]
+	lines += ["", audit["left_out"]["dropped"], "", "## Projections", ""]
+	lines += [f"- **{name}:** {text}" for name, text in report["projections"].items()]
+	lines += ["", "## Disclosures", ""]
+	lines += [f"- {item}" for item in report["disclosures"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
 	return "\n".join(lines)
 
 
 # --- Generation ----------------------------------------------------------------------------------------
-def generate(root: Path = ROOT) -> Path:
-	if AUTHOR_READY_PATH.exists():
-		raise RuntimeError(f"Refusing to overwrite an author-ready Apollo 13 artifact: {AUTHOR_READY_PATH}")
-	definition = build()
-	write_json(PARTIAL_PATH, definition)
-	report = build_spatial_report(definition)
-	write_json(SPATIAL_REPORT_PATH, report)
-	write_text(SPATIAL_REPORT_MARKDOWN_PATH, render_spatial_report(report))
-	KNOWLEDGE_PATH.parent.mkdir(parents=True, exist_ok=True)
-	KNOWLEDGE_PATH.write_bytes(KNOWLEDGE_SEED_PATH.read_bytes())
-	return PARTIAL_PATH
-
-
-def check(root: Path = ROOT) -> None:
-	if AUTHOR_READY_PATH.exists():
-		raise RuntimeError(f"Stale Apollo 13 author-ready artifact: {AUTHOR_READY_PATH}")
-	definition = build()
-	report = build_spatial_report(definition)
-	expected = (
-		(PARTIAL_PATH, canonical_bytes(definition)),
+def artifacts() -> tuple[tuple[Path, bytes], ...]:
+	register.verify_external(ROOT)
+	measured = register.measure(ROOT)
+	definition = build(measured)
+	report = build_spatial_report(definition, measured)
+	return (
+		(DEFINITION_PATH, canonical_bytes(definition)),
 		(SPATIAL_REPORT_PATH, canonical_bytes(report)),
 		(SPATIAL_REPORT_MARKDOWN_PATH, render_spatial_report(report).encode("utf-8")),
 		(KNOWLEDGE_PATH, KNOWLEDGE_SEED_PATH.read_bytes()),
 	)
-	for path, content in expected:
+
+
+def generate() -> Path:
+	for path, content in artifacts():
+		path.parent.mkdir(parents=True, exist_ok=True)
+		path.write_bytes(content)
+	return DEFINITION_PATH
+
+
+def check() -> None:
+	if STALE_PARTIAL_PATH.exists():
+		raise RuntimeError(f"Stale Apollo 13 partial artifact: {STALE_PARTIAL_PATH}")
+	for path, content in artifacts():
 		if not path.is_file() or path.read_bytes() != content:
 			raise RuntimeError(f"Apollo 13 deterministic artifact drift: {path}")
 	print("Apollo 13 definition, knowledge note and spatial report match the deterministic curator.")
@@ -2399,9 +2248,9 @@ def main() -> None:
 		verify_extraction_manifest(source_root)
 		print("Apollo 13 retained extraction matches its pinned manifest identity.")
 	elif args.check:
-		check(ROOT)
+		check()
 	else:
-		print(f"Wrote {generate(ROOT)}")
+		print(f"Wrote {generate()}")
 
 
 if __name__ == "__main__":

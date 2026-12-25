@@ -14,13 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
+import apollo_13_register as register_tool  # noqa: E402
 import apollo_13_runtime_evidence as evidence_tool  # noqa: E402
 import apollo_13_spatial_seed as seed_tool  # noqa: E402
 import curate_apollo_13 as curator  # noqa: E402
 
 MACHINE_ID = "sega.apollo-13.1995"
-DEFINITION_PATH = ROOT / "machines" / "partial" / "sega" / "apollo-13-1995.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "sega" / "apollo-13-1995.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "sega" / "apollo-13-1995.json"
+STALE_PARTIAL_PATH = ROOT / "machines" / "partial" / "sega" / "apollo-13-1995.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "sega" / "apollo-13-1995.md"
 SEED_PATH = ROOT / "tools" / "seeds" / "sega" / "apollo-13-1995-spatial.json"
 EXCERPT_DIRECTORY = ROOT / "evidence" / "excerpts" / MACHINE_ID
@@ -85,7 +86,7 @@ class Apollo13Tests(unittest.TestCase):
 	def device(self, group: str, address: int) -> dict:
 		return self.by_binding[(f"pinmame.{group}", address)]
 
-	def test_identity_drivers_and_the_honest_gate(self) -> None:
+	def test_identity_drivers_and_the_gate(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual((MACHINE_ID, 3592, "G411e-MJrEL", 1995, "44"), (machine["id"], machine["ipdb_id"], machine["opdb_id"], machine["year"], machine["model_number"]))
 		drivers = {driver["id"]: driver for driver in self.definition["drivers"]}
@@ -96,34 +97,13 @@ class Apollo13Tests(unittest.TestCase):
 			self.assertEqual("apollo13", drivers[clone]["clone_of"], clone)
 		self.assertIn("alone publishes the fast-flip", drivers["apollo13"]["variant_notes"])
 		self.assertIn("No harness run booted it", drivers["apollo14"]["variant_notes"])
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["spatial_placement", "unresolved_conflicts"], self.definition["coverage"]["missing"])
-		self.assertEqual("conflicted", self.definition["coverage"]["dimensions"]["physical_wiring"])
-		self.assertFalse(AUTHOR_READY_PATH.exists())
-		# Two conflicts: the pages disagree three ways on the trough up-kicker's winding, and the lamp location drawing puts the
-		# orbit flame lamps on the sides opposite their grid names.
-		conflicts = self.definition["conflicts"]
-		self.assertEqual(["conflict.coil-windings", "conflict.orbit-flame-sides"], [conflict["id"] for conflict in conflicts])
-		sides = conflicts[1]
-		self.assertEqual(("unresolved", "outputs[binding.group=pinmame.output.lamp,binding.device=43|47]"), (sides["status"], sides["path"]))
-		self.assertEqual([curator.MANUAL_SOURCE, curator.VPX_TABLE_SOURCE, curator.VPX_SCRIPT_SOURCE], sides["source_refs"])
-		self.assertTrue(sides["description"].endswith(
-			"Resolution path: run the single-lamp test on an original Apollo 13 for lamps 43 and 47 and see which side lights; an owner could do it."
-		))
-		self.assertEqual({43, 47}, {address for address in range(1, 81) if self.device("output.lamp", address)["provenance"]["status"] == "conflicted"})
-		conflict = conflicts[0]
-		self.assertEqual("unresolved", conflict["status"])
-		self.assertTrue(conflict["path"].endswith("binding.device=1].physical"))
-		self.assertIn("Resolution path:", conflict["description"])
-		self.assertEqual([curator.MANUAL_SOURCE, curator.MANUAL_ASSEMBLY_SOURCE], conflict["source_refs"])
-		for winding in ("25-1240", "24-940", "23-800"):
-			self.assertIn(winding, conflict["description"], winding)
-		for address in (1,):
-			coil = self.device("output.solenoid", address)
-			self.assertEqual("conflicted", coil["provenance"]["status"], address)
-			self.assertNotIn("part_number", coil["physical"], address)
-			self.assertIn(curator.MANUAL_ASSEMBLY_SOURCE, coil["provenance"]["source_refs"], address)
-		self.assertEqual({1}, {address for address in range(1, 51) if self.device("output.solenoid", address)["provenance"]["status"] == "conflicted"})
+		coverage = self.definition["coverage"]
+		self.assertEqual(("author_ready", []), (coverage["status"], coverage["missing"]))
+		self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
+		self.assertEqual([], self.definition["conflicts"])
+		self.assertFalse(STALE_PARTIAL_PATH.exists())
+		for item in self.definition["inputs"] + self.definition["outputs"] + self.definition["displays"] + self.definition["mechanisms"]:
+			self.assertEqual("validated", item["provenance"]["status"], item["id"])
 		catalog = load(ROOT / "catalog/pinmame.json")
 		claimed = {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] == MACHINE_ID}
 		self.assertEqual(DRIVER_IDS, claimed)
@@ -408,7 +388,7 @@ class Apollo13Tests(unittest.TestCase):
 		for change, message in cases:
 			with mock.patch.object(curator, "load_json", damaged(change)):
 				with self.assertRaisesRegex(SystemExit, message):
-					curator.check(curator.ROOT)
+					curator.check()
 		for category, addresses in curator.SEED_ADDRESSES.items():
 			self.assertEqual(addresses, {int(address) for address in load(SEED_PATH)[category]}, category)
 
@@ -476,7 +456,8 @@ class Apollo13Tests(unittest.TestCase):
 			self.assertIn("4A 250v Slo-Blo", notes, address)
 		for address in (43, 47):
 			lamp = self.device("output.lamp", address)
-			self.assertIn("draws 43 on the player's left and 47 on the right", lamp["physical"]["notes"], address)
+			self.assertIn("RED-BLU", lamp["physical"]["notes"], address)
+			self.assertIn("swap", lamp["physical"]["notes"], address)
 		x = {address: self.device("output.lamp", address)["spatial"]["placements"][0]["x"] for address in (43, 47)}
 		self.assertGreater(x[43], 0.5)
 		self.assertLess(x[47], 0.5)
@@ -489,9 +470,12 @@ class Apollo13Tests(unittest.TestCase):
 		self.assertEqual(("Q1", "BRN-BLK", "J8-P1", "YEL-VIO", "J10-P4/5", 50), tuple(trough["wiring"][key] for key in ("driver_transistor", "control_wire", "control_connection", "power_wire", "power_connection", "nominal_voltage_v")))
 		lock = self.device("output.solenoid", 17)["wiring"]
 		self.assertEqual(("VIO-BRN", "J7-P2", "BRN", "J7-P1", 20), (lock["control_wire"], lock["control_connection"], lock["power_wire"], lock["power_connection"], lock["nominal_voltage_v"]))
-		# The pages disagree on the trough coils' winding or coil part number, so neither carries a part number.
-		for address in (1, 17):
-			self.assertNotIn("part_number", self.device("output.solenoid", address)["physical"], address)
+		# The wrappers of the coils settle the three windings that the pages print for the trough up-kicker.
+		for address, part, winding in ((1, "090-5036-01", "24-940"), (17, "090-5034-00", "25-1240")):
+			coil = self.device("output.solenoid", address)
+			self.assertEqual(part, coil["physical"]["part_number"], address)
+			self.assertIn(f"{part} {winding}", coil["physical"]["notes"], address)
+			self.assertIn(register_tool.COIL_SOURCE, coil["provenance"]["source_refs"], address)
 		# The bumpers and slingshots follow the agreeing chart, wiring diagram and assembly pages.
 		for address in (9, 10, 11, 12, 13):
 			self.assertEqual("090-5044-00", self.device("output.solenoid", address)["physical"]["part_number"], address)
@@ -515,20 +499,17 @@ class Apollo13Tests(unittest.TestCase):
 		self.assertNotIn("through three 2.5A fuses", shaker_notes)
 		# The slingshot positions are two contacts each, wired in parallel.
 		for address in (61, 62):
-			sling = self.device("input.switch", address)["physical"]
-			self.assertEqual(2, sling["quantity"], address)
-			self.assertIn("shared projection", sling["notes"], address)
+			sling = self.device("input.switch", address)
+			self.assertEqual(2, sling["physical"]["quantity"], address)
+			self.assertEqual(2, len(sling["spatial"]["placements"]), address)
 		# Flash lamp 6: the I/O board diagram, the drawing and the back panel's three domes put all three bulbs on the playfield.
 		flash6 = self.device("output.solenoid", 30)["physical"]
 		for reading in ("UPR-LT X1, LWR-LT X1, BP", "UPPER LEFT X 1 / ROCKET X 1 LOWER LEFT X 1", "left of the rocket", "500-6028-00-44", "Mini Mars", "all three of this group's bulbs are on the playfield"):
 			self.assertIn(reading, flash6["notes"], reading)
 		self.assertNotIn("unsettled", flash6["location"] + flash6["notes"])
 		self.assertTrue(flash6["location"].startswith("three #89 on the playfield"))
-		self.assertNotIn(30, curator.FLASHER_OFF_PLAYFIELD)
 		for address in (28, 29, 31):
 			self.assertIn("three Mini Mars", self.device("output.solenoid", address)["physical"]["notes"], address)
-		report = load(curator.SPATIAL_REPORT_PATH)
-		self.assertFalse([line for line in report["unresolved_geometry"] if "unsettled" in line])
 		# The coin meter keeps the cabinet page's 5 VDC reading and states the I/O board diagram's 20 VDC branch.
 		meter = self.device("output.solenoid", 24)
 		self.assertEqual(("RED", "J16-P7", 5), (meter["wiring"]["power_wire"], meter["wiring"]["power_connection"], meter["wiring"]["nominal_voltage_v"]))
@@ -615,22 +596,23 @@ class Apollo13Tests(unittest.TestCase):
 		for address in (25, 26, 27):
 			self.assertIn("lists 15 #906 Wedge Base Bulbs 165-5004-00, where the flash lamps account for nine", self.device("output.solenoid", address)["physical"]["notes"], address)
 
-	def test_flash_lamp_5_back_panel_dome_and_below_playfield_projections(self) -> None:
-		seed = load(SEED_PATH)
-		placed = {str(number): {entry["object"]: entry for entry in seed["solenoid"].get(str(number), [])} for number in (28, 29, 30, 31)}
-		self.assertEqual({"Flasherbase1", "Flasherbase2"}, set(placed["29"]))
-		self.assertEqual({"Flasherbase3", "Flasherbase4"}, set(placed["30"]))
-		for number, name in (("29", "Flasherbase1"), ("29", "Flasherbase2"), ("30", "Flasherbase3"), ("30", "Flasherbase4")):
-			self.assertIn("below the playfield", placed[number][name]["projection"], name)
-		self.assertFalse({"Flasherbase5", "Flasherbase6", "Flasherbase7"} & {name for entries in placed.values() for name in entries})
-		self.assertEqual({"Flasherbase5"}, {entry["object"] for entry in seed["unplaced_solenoid_objects"].get("29", [])})
-		for address, count in ((29, 2), (30, 2)):
-			device = self.device("output.solenoid", address)
-			self.assertEqual(count, len(device["spatial"]["placements"]), address)
-			self.assertEqual(count, device["physical"]["notes"].count("(projection: the flash lamp drawing draws this bulb in a black box, below the playfield"), address)
-		self.assertIn("The table models no object for the upper right bulb", self.device("output.solenoid", 29)["physical"]["notes"])
-		report = load(ROOT / "reports" / "spatial" / "sega" / "apollo-13-1995.json")
-		self.assertIn("Flasherbase5 is one of the three upright back-panel domes", json.dumps(report))
+	def test_the_flash_lamps_of_the_back_panel(self) -> None:
+		"""Left to right F7, F4 and F5; the table's left and middle domes stand too far left and place nothing."""
+		panel = {address: [item for item in self.device("output.solenoid", address)["spatial"]["placements"] if item["y"] == 0] for address in range(25, 33)}
+		self.assertEqual({28, 29, 31}, {address for address, items in panel.items() if items})
+		x = [panel[address][0]["x"] for address in (31, 28, 29)]
+		self.assertEqual(sorted(x), x)
+		objects = load(SEED_PATH)["unplaced_solenoid_objects"]
+		self.assertEqual({"Flasherbase5"}, {entry["object"] for entry in objects.get("29", [])})
+		cap = self.device("output.lamp", 63)["spatial"]["placements"]
+		self.assertEqual([0], [item["y"] for item in cap])
+		# The panel's places come from one machine's photographs and agree with a second machine's along the panel.
+		raised = load(curator.SPATIAL_REPORT_PATH)["register"]["raised"]
+		for name in ("f7-panel", "f4-panel", "f5-panel", "lamp-63"):
+			self.assertTrue(raised[name]["agreeing"], name)
+			for machine, other in raised[name]["agreeing"].items():
+				self.assertNotEqual(raised[name]["machine"], machine, name)
+				self.assertLessEqual(other["apart_worst_along"], 0.02, (name, machine))
 
 	def test_table_and_library_defects_stay_out_of_the_conflicts(self) -> None:
 		self.assertIn("sw22_Unhit", self.device("input.switch", 22)["physical"]["notes"])
@@ -662,61 +644,88 @@ class Apollo13Tests(unittest.TestCase):
 		foreign = {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] != MACHINE_ID and len(driver["id"]) >= 5}
 		texts = [DEFINITION_PATH.read_text(encoding="utf-8"), KNOWLEDGE_PATH.read_text(encoding="utf-8")]
 		words = set(re.findall(r"[a-z0-9_]{5,}", "\n".join(texts)))
-		# "rotation" is another machine's driver id and also the English word the moon and rocket notes use.
-		self.assertEqual(set(), words & foreign - {"rotation"})
+		# "rotation" and "pinball" are other machines' driver ids and also English words the notes and credits use.
+		self.assertEqual(set(), words & foreign - {"rotation", "pinball"})
 
-	def test_placements_are_in_range_unique_and_from_the_seed(self) -> None:
+	def test_every_placement_is_the_measured_position(self) -> None:
 		seed = load(SEED_PATH)
 		self.assertEqual(curator.TABLE_SHA256, seed["table"]["sha256"])
-		placement_ids = []
+		register, report = load(ROOT / register_tool.REGISTER_SEED), load(curator.SPATIAL_REPORT_PATH)
+		published = {}
 		for item in self.definition["inputs"] + self.definition["outputs"] + self.definition["displays"]:
-			spatial = item.get("spatial")
-			if not spatial or spatial["status"] == "not_applicable":
+			spatial = item["spatial"]
+			if spatial["status"] == "not_applicable":
 				continue
-			conflicted = item.get("binding", {}).get("group") == "pinmame.output.lamp" and item["binding"]["device"] in (43, 47)
-			self.assertEqual("conflicted" if conflicted else "observed", spatial["status"], item["id"])
+			self.assertEqual("validated", spatial["status"], item["id"])
 			for placement in spatial["placements"]:
-				self.assertEqual("conflicted" if conflicted else "observed", placement["provenance"]["status"], placement["id"])
-				placement_ids.append(placement["id"])
+				self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
+				self.assertIn(register_tool.REGISTER_SOURCE, placement["provenance"]["source_refs"], placement["id"])
+				self.assertNotIn(placement["id"], published)
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
-		self.assertEqual(len(placement_ids), len(set(placement_ids)))
-		# The back-panel lamps and the two motor relays, which sit on the Aux. Relay Boards under the rear of the playfield, are
-		# the only used devices without a placement.
-		missing = {(item["binding"]["group"], item["binding"]["device"]) for item in self.definition["inputs"] + self.definition["outputs"] if item["availability"] in {"used", "optional"} and "spatial" not in item}
-		self.assertEqual({("pinmame.output.solenoid", 19), ("pinmame.output.solenoid", 20), *(("pinmame.output.lamp", address) for address in (63, *range(65, 73)))}, missing)
-		self.assertFalse({"19", "20"} & set(seed["solenoid"]))
-		for address in (19, 20):
-			notes = self.device("output.solenoid", address)["physical"]["notes"]
-			self.assertIn("two Aux. Relay Boards A1 side by side at its rear edge near the centre", notes, address)
-			self.assertIn("so the relay has no placement", notes, address)
-		self.assertEqual({63, *range(65, 73)}, {int(address) for address in seed["off_playfield_lamps"]})
-		for category, group in (("switch", "input.switch"), ("solenoid", "output.solenoid"), ("lamp", "output.lamp")):
-			for address, entries in seed[category].items():
-				device = self.device(group, int(address))
-				self.assertEqual(len(entries), len(device["spatial"]["placements"]), (category, address))
-				for entry, placement in zip(entries, device["spatial"]["placements"]):
-					self.assertEqual((entry["x"], entry["y"]), (placement["x"], placement["y"]), (category, address))
-					# A slingshot wall stands for the manual's two contacts, so it rests on the manual too.
-					manual = "projection" in entry or "drawing" in entry or (category == "switch" and address in ("61", "62"))
-					self.assertEqual(manual, curator.MANUAL_SOURCE in placement["provenance"]["source_refs"], (category, address))
-					self.assertEqual("mesh" in entry, curator.VPX_OBJ_SOURCE in placement["provenance"]["source_refs"], (category, address))
-		self.assertEqual(3, len(self.device("input.switch", 49)["spatial"]["placements"]))
+				published[placement["id"]] = (placement["x"], placement["y"])
+		self.assertEqual(set(register["placements"]), set(published))
+		measured = {name: (item["x"], item["y"]) for kind in ("positions", "confirmed", "along", "drawn", "raised") for name, item in report["register"][kind].items()}
+		self.assertEqual(published, {key: measured[name] for key, name in register["placements"].items()})
 		placed = {address: len(self.device("output.solenoid", address)["spatial"]["placements"]) for address in range(25, 33)}
-		self.assertEqual({25: 3, 26: 3, 27: 3, 28: 2, 29: 2, 30: 2, 31: 1, 32: 2}, placed)
-		gi = self.device("output.gi", 0)
-		self.assertEqual(len(seed["gi"]["0"]), len(gi["spatial"]["placements"]))
-		self.assertNotIn("quantity", gi["physical"])
+		self.assertEqual({25: 3, 26: 3, 27: 3, 28: 3, 29: 4, 30: 3, 31: 2, 32: 2}, placed)
+		self.assertEqual(3, len(self.device("input.switch", 49)["spatial"]["placements"]))
+		self.assertEqual(35, len(self.device("output.gi", 0)["spatial"]["placements"]))
 		digit = next(display for display in self.definition["displays"] if display["id"] == "display.playfield-7-segment")
 		self.assertEqual((1, 0, 1, "playfield"), (digit["controller_index"], digit["segment_start"], digit["width"], digit["physical_location"]))
-		self.assertEqual("mb", seed["display"]["0"][0]["object"])
 		refs = digit["spatial"]["placements"][0]["provenance"]["source_refs"]
 		self.assertTrue({curator.MANUAL_SOURCE, curator.CORE_SOURCE, curator.VPX_TABLE_SOURCE} <= set(refs))
-		for address in (7, 8, 24, 57):
-			group = "output.lamp" if address == 57 else "output.solenoid"
-			self.assertEqual("not_applicable", self.device(group, address)["spatial"]["status"], address)
+		for address in (7, 8, 24):
+			self.assertEqual("not_applicable", self.device("output.solenoid", address)["spatial"]["status"], address)
+		# The start button's lamp and the eight letters of the backbox's speaker panel.
+		self.assertEqual({57, *range(65, 73)}, {address for address in range(1, 81) if self.device("output.lamp", address)["availability"] == "used" and self.device("output.lamp", address)["spatial"]["status"] == "not_applicable"})
+
+	def test_four_parts_rest_on_one_drawing_and_say_so(self) -> None:
+		parts = {"switch.36-moon-home-position", "switch.37-moon-forward-position", "device.q19-moon-motor-relay", "device.q20-rocket-motor-relay"}
+		devices = {item["id"]: item for item in self.definition["inputs"] + self.definition["outputs"]}
+		self.assertEqual(parts, {identifier for identifier, item in devices.items() if "it rests on one drawing alone" in item["physical"].get("notes", "")})
+		report = load(curator.SPATIAL_REPORT_PATH)["register"]
+		self.assertEqual(4, len(report["drawn"]))
+		for name, item in report["drawn"].items():
+			self.assertTrue(item["reason"], name)
+		# The wire colours tell the relays apart: the rocket's is the left one.
+		x = {address: self.device("output.solenoid", address)["spatial"]["placements"][0]["x"] for address in (19, 20)}
+		self.assertLess(x[20], x[19])
+
+	def test_the_register_refuses_a_moved_read_and_a_moved_table_object(self) -> None:
+		from unittest import mock
+
+		original = register_tool.load_json
+
+		def damaged(path_name: str, change):
+			def load_seed(path: Path):
+				data = original(path)
+				if Path(path) == ROOT / path_name:
+					change(data)
+				return data
+			return load_seed
+
+		def move_board_hole(data: dict) -> None:
+			name = next(name for name, item in data["positions"].items() if item["page"] == "board")
+			reads = data["pages"]["board"]["reads"]
+			reads[data["positions"][name]["read"]]["pixel"][0] += 200
+
+		def move_insert(data: dict) -> None:
+			data["lamp"]["9"][0]["x"] += 0.1
+
+		for path_name, change in ((register_tool.REGISTER_SEED, move_board_hole), (register_tool.SPATIAL_SEED, move_insert)):
+			with mock.patch.object(register_tool, "load_json", damaged(path_name, change)):
+				with self.assertRaises((ValueError, RuntimeError), msg=path_name):
+					register_tool.measure(ROOT)
+
+	def test_the_camera_seeds_reproduce_the_raised_parts(self) -> None:
+		register_tool.check_cameras(ROOT)
 
 	def test_the_curator_reproduces_every_artifact(self) -> None:
-		curator.check(curator.ROOT)
+		curator.check()
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
+	def test_the_retained_pictures_and_reads_match_their_pins(self) -> None:
+		register_tool.verify_external(ROOT)
 
 	def test_the_seed_builder_refuses_an_unpinned_extraction(self) -> None:
 		with tempfile.TemporaryDirectory() as directory:
@@ -759,7 +768,7 @@ class Apollo13Tests(unittest.TestCase):
 					continue
 				# The coverage the sources state: the placed matrix switches the scenario never toggles are the ones it holds
 				# closed from boot (10-13, 17-24, 36, 50) and the two it never writes (37, 51).
-				placed = {address for address in range(1, 65) if self.device("input.switch", address).get("spatial", {}).get("status") == "observed"}
+				placed = {address for address in range(1, 65) if self.device("input.switch", address)["spatial"]["status"] == "validated"}
 				self.assertEqual({10, 11, 12, 13, *range(17, 25), 36, 37, 50, 51}, placed - toggled, raw["name"])
 				self.assertEqual({address: 1 for address in (10, 11, 12, 13, *range(17, 25), 36, 50)}, {address: state for address, state in initial.items() if address in placed - toggled}, raw["name"])
 		for source in self.definition["sources"]:

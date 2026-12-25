@@ -104,14 +104,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Catacomb's likewise.
 		# Stars's too.
 		# Shrek's promotion moves one more to author_ready.
+		# Apollo 13's likewise.
 		self.assertEqual(
 			{
-				"author_ready_count": 102,
+				"author_ready_count": 103,
 				"driver_count": 2981,
 				"game_count": 821,
 				"machine_count": 844,
 				"non_game_count": 23,
-				"partial_count": 716,
+				"partial_count": 715,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
