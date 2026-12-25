@@ -1,6 +1,6 @@
 # The Shadow (Bally, 1994) spatial review
 
-Status: partial. Every switch, coil, motor, magnet, lamp, flasher and G.I. bulb of the playfield is placed, 6 of them `observed` only; the other devices carry a controlled `not_applicable` record.
+Status: partial. Every switch, coil, motor, magnet, lamp, flasher and G.I. bulb of the playfield is placed, 15 of them `observed` only; the other devices carry a controlled `not_applicable` record.
 
 The geometry source is `The Shadow (Bally 1994) VPW Mod v1.0.vpx` (SHA-256 `f256caa5f7af3f17c5da3fa62b23ae49a6f4e9f80ab24acaac953db8d2cfe13e`); its embedded script (SHA-256 `973a9ad5b2ccbc31334dc3752e065f7a94265c69f9a89f3bcf58e2f3eec51f77`) is the runtime binding authority. Exact playfield bounds are `left=0 top=0 right=975 bottom=1974`; every table coordinate is x/975 and y/1974 rounded to six places. Measured places are rounded to three or four.
 
@@ -8,10 +8,11 @@ The geometry source is `The Shadow (Bally 1994) VPW Mod v1.0.vpx` (SHA-256 `f256
 
 - The VPW script is the runtime authority; the November 1994 operations manual is the physical inventory, construction and wiring authority; pinned PinMAME owns controller topology; the retained table supplies geometry where the drawings and the real boards agree with it.
 - **G.I. and playfield flash bulbs.** 66 holes and openings were measured on a bare reproduction board and checked on a stripped original board; the largest disagreement is 0.0087. Wires on nine undersides decide the string of each bulb (`gi-sockets-and-wires.md`). The table had eight of its bulbs in the wrong string.
-- **Parts above the playfield.** Ten photographs from above carry fitted cameras. Two groups of machines, which share no photograph, measured each ramp ring, dome and ramp switch and the mini playfield's side inserts; the published place lies between them. The groups differ by at most 0.02 with the best lens of each photograph. Another lens moves them: where every photograph takes the lens that its controls allow and that moves the part most, and the reads are off by one pixel, ring 84's two places stand 0.038 apart and those of switches 76 and 77 0.029 and 0.031. Ring 84 is therefore observed only; the two switches rest on their callouts too, 0.009 and 0.018 from their places.
+- **Parts above the playfield.** Nine photographs from above carry fitted cameras, each with the lens that its own controls give. Two groups of machines, which share no photograph, measured each ramp ring, dome and ramp switch and the mini playfield's side inserts; the published place lies between them. The groups differ by at most 0.02 with the best lens of each photograph. Another lens moves them: where every photograph takes the lens that its controls allow and that moves the part most, and the reads are off by one pixel or by as much as two readers differ, the two places of rings 83 and 84 stand 0.049 and 0.042 apart and those of switches 76 and 77 0.029 and 0.037. The two rings are therefore observed only; the two switches rest on their callouts too, 0.009 and 0.018 from their places.
+- **The domes on the back panel** were read anew by two readers, and the first readings were replaced: they marked the middle of the whole lens with the ring behind it, and the two readers the middle of the ribbed face that points to the viewer, up to 14 pixels away on the photographs from low down.
 - **The table's picture is stretched.** Read as table units, the round lamp holes of the bare board are about four percent wider than long, and one fit of all photographs is closest when the playfield is 975 by 2122. The cameras use that shape. Places on the wood are normalized to the playfield's edges, so the stretch does not touch them.
-- **The table's mini playfield stands in the wrong place**, about 0.07 too far left and front. Its layout is right: carried by the six measured side inserts, its rear inserts and targets lie within 0.018 of the places the photographs show. The four rear drop targets lie behind all six inserts, and the photographs' place for them moves by more than the limit with the lens, so they are observed only.
-- **Location drawings.** 109 callouts of 2-39, 2-41 and 2-43 agree with their placements. The mini playfield's insets, fitted on its ten inserts, agree within 0.0249 (limit 0.04). The inserts do not surround the rear bank or the parts at the mini playfield's front, so the insets only check those places.
+- **The table's mini playfield stands in the wrong place**, about 0.07 too far left and front. Its layout is right: carried by the six measured side inserts, its rear inserts and targets lie within 0.025 of the places the photographs show. The four rear drop targets lie behind all six inserts, and the photographs' place for them moves by more than the limit with the lens, so they are observed only. So are the left side targets 71-74, which the photographs put up to 0.047 away.
+- **Location drawings.** 109 callouts of 2-39, 2-41 and 2-43 agree with their placements. The mini playfield's insets, fitted on its ten inserts, agree within 0.0245 (limit 0.04). The inserts do not surround the rear bank or the parts at the mini playfield's front, so the insets only check those places.
 - **Lockup switches 63-65** are placed at their callouts, which lie on the slot that both bare boards have for the lockup.
 - G.I. strings 3 and 4 (the insert strings) and the backbox bulbs of flashers 17, 18 and 26-28 are backbox devices and are not placed.
 
@@ -19,7 +20,7 @@ The geometry source is `The Shadow (Bally 1994) VPW Mod v1.0.vpx` (SHA-256 `f256
 
 - The trough optos share the ball release's place; the drawing spreads 42-45 along the trough to its left.
 - The rings turn on the ramps' wires, so their places vary by up to about 0.03 between machines.
-- The photographs look at the left side targets 71-74 almost straight down past the cabinet's edge; their reads differ by up to 35 pixels, about 0.01 of the picture.
+- The photographs look at the left side targets 71-74 almost straight down past the cabinet's edge.
 - The rear inserts 64, 65, 74 and 75 show on three older photographs too, nearly edge on. Those put the row up to 0.028 further front and are not used.
 - The kicker head moves; the 2-43 inset draws it about 0.03 right of the middle of its travel.
 - 28 of the 42 bulbs on the wood lie outside the controls of at least one board, because the artwork patches do not reach its edges. Both boards have their own fits and agree on each of them within 0.0062, and controls held out over twice the distance are predicted within 0.02. The report's `photo_register` has the figures.
@@ -62,32 +63,26 @@ Distance between each published place and an opening of the bare boards, an inte
 - switch 63: 0.0044
 - switch 64: 0.0027
 - switch 65: 0.0014
-- switch 37: 0.0025
-- switch 38: 0.0019
+- switch 37: 0.0039
+- switch 38: 0.0023
 - insert 61: 0.003
 - insert 61, other machines: 0.003
 - insert 62: 0.003
-- insert 62, other machines: 0.004
-- insert 63: 0.005
-- insert 63, other machines: 0.005
-- insert 64: 0.008
-- insert 65: 0.007
-- insert 71: 0.002
-- insert 71, other machines: 0.002
+- insert 62, other machines: 0.003
+- insert 63: 0.003
+- insert 63, other machines: 0.003
+- insert 64: 0.005
+- insert 65: 0.006
+- insert 71: 0.003
+- insert 71, other machines: 0.003
 - insert 72: 0.002
 - insert 72, other machines: 0.002
-- insert 73: 0.003
-- insert 73, other machines: 0.003
-- insert 74: 0.005
-- insert 75: 0.005
-- left panel dome: 0.004
-- left panel dome, other machines: 0.03
+- insert 73: 0.001
+- insert 73, other machines: 0.001
+- insert 74: 0.004
+- insert 75: 0.003
 - left ramp dome: 0.002
 - left ramp dome, other machines: 0.002
-- middle panel dome: 0.001
-- middle panel dome, other machines: 0.029
-- right panel dome: 0.002
-- right panel dome, other machines: 0.03
 - right ramp dome: 0.003
 - right ramp dome, other machines: 0.003
 - right side dome: 0.003
@@ -101,24 +96,46 @@ Distance between each published place and an opening of the bare boards, an inte
 - ring 84: 0.01
 - ring 84, other machines: 0.01
 - sun insert: 0.003
-- sun insert, other machines: 0.002
+- sun insert, other machines: 0.001
 - switch 75: 0.004
 - switch 75, other machines: 0.004
 - switch 76: 0.009
 - switch 76, other machines: 0.009
 - switch 77: 0.009
 - switch 77, other machines: 0.008
-- target 71: 0.003
-- target 72: 0.008
-- target 73: 0.009
-- target 74: 0.008
-- target 81: 0.016
-- target 82: 0.019
-- target 84: 0.015
-- target 85: 0.018
-- target 86: 0.012
-- target 87: 0.008
-- target 88: 0.005
+- target 81: 0.018
+- target 82: 0.018
+- target 84: 0.014
+- target 85: 0.025
+- target 86: 0.019
+- target 87: 0.014
+- target 88: 0.011
+
+## Parts that the photographs do not settle
+
+The place with the best lenses; worst: how far it moves with every photograph at a lens that raises the residual of its controls by at most a tenth, and with the reads as far off as two readers differ, at least one pixel, in the worst directions; mixed: the same with every mixture of the two readers' reads. Apart: how far the places of two groups of machines stand from each other when both move so. For the domes all are along the panel.
+
+| part | x | y | height | read error, pixels | worst | mixed | from its object | apart, worst | apart, mixed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ring 83 | 0.629 | 0.149 | 271 | 2.0 | 0.032 | 0.02 | - | - | - |
+| ring 83, other machines | 0.624 | 0.145 | 292 | 1.5 | 0.02 | 0.01 | - | 0.049 | 0.032 |
+| ring 84 | 0.928 | 0.2 | 243 | 1.0 | 0.013 | 0.009 | - | - | - |
+| ring 84, other machines | 0.91 | 0.209 | 284 | 1.0 | 0.011 | 0.005 | - | 0.042 | 0.031 |
+| switch 58, on the clear exit tube | 0.475 | 0.046 | 141 | 4.7 | 0.05 | 0.027 | 0.01 | - | - |
+| target 85 | 0.176 | 0.048 | 282 | 1.0 | 0.06 | 0.058 | 0.025 | - | - |
+| target 86 | 0.232 | 0.047 | 282 | 1.0 | 0.049 | 0.047 | 0.019 | - | - |
+| target 87 | 0.288 | 0.047 | 281 | 1.0 | 0.041 | 0.04 | 0.014 | - | - |
+| target 88 | 0.343 | 0.046 | 279 | 1.0 | 0.035 | 0.033 | 0.011 | - | - |
+| left panel dome | 0.65 | 0.033 | 239 | 4.7 | 0.011 | 0.005 | - | - | - |
+| left panel dome, other machines | 0.656 | 0.027 | 232 | 12.5 | 0.012 | 0.007 | - | 0.027 | 0.015 |
+| middle panel dome | 0.773 | 0.028 | 237 | 5.7 | 0.017 | 0.008 | - | - | - |
+| middle panel dome, other machines | 0.767 | 0.032 | 237 | 2.6 | 0.011 | 0.01 | - | 0.033 | 0.022 |
+| right panel dome | 0.889 | 0.027 | 238 | 4.0 | 0.019 | 0.011 | - | - | - |
+| right panel dome, other machines | 0.88 | 0.035 | 239 | 4.7 | 0.02 | 0.015 | - | 0.047 | 0.033 |
+| target 71 | 0.065 | 0.018 | 212 | 1.0 | 0.091 | 0.087 | 0.047 | - | - |
+| target 72 | 0.064 | 0.06 | 221 | 1.0 | 0.076 | 0.073 | 0.041 | - | - |
+| target 73 | 0.058 | 0.095 | 218 | 1.0 | 0.073 | 0.071 | 0.044 | - | - |
+| target 74 | 0.066 | 0.141 | 233 | 1.0 | 0.055 | 0.053 | 0.03 | - | - |
 
 ## Callouts that were not checked
 
@@ -157,10 +174,10 @@ Distance between each published place and an opening of the bare boards, an inte
 ## Counts
 
 - Placements: 191
-- Validated input addresses: 50
-- Validated output bindings: 98
-- Observed input addresses: 85, 86, 87, 88
-- Observed output bindings: lamp 84, solenoid 24
+- Validated input addresses: 45
+- Validated output bindings: 94
+- Observed input addresses: 58, 71, 72, 73, 74, 85, 86, 87, 88
+- Observed output bindings: lamp 83, lamp 84, solenoid 24, solenoid 26, solenoid 27, solenoid 28
 - Inputs with a controlled `cabinet_or_service` record: 19
 - Inputs with a controlled `constant` record: 1
 - Inputs with a controlled `dip_switch` record: 8
@@ -171,11 +188,16 @@ Distance between each published place and an opening of the bare boards, an inte
 
 ## Blockers
 
-- `lamp.matrix-84.emitter`: The two groups of photographs put the jewel of ring 84 0.02 apart, but each group's place moves with the lens that is assumed for its photographs. With every photograph at the lens that its controls allow and that moves the jewel most, the two places stand 0.029 apart, and 0.038 when the reads are off by one pixel as well; the limit is 0.03. The table's rings stand up to 0.06 from the real ones, and the 2-39 drawing shows the ring only in an inset that has no controls around it. Resolution path: two or more photographs of one machine from above, taken with one lens, that show the ring's jewel and marks of the playfield on all sides of it.
-- `switch.matrix-85.sensor`, `switch.matrix-86.sensor`, `switch.matrix-87.sensor`, `switch.matrix-88.sensor`, `device.mini-drop-bank.effect`: The four rear drop targets come from the table's mini playfield, carried to its real place by the six side inserts, which all lie in front of them. Three photographs show the targets within 0.018 of that place, but the photographs' own place moves with the lens that is assumed: up to 0.047, 0.038, 0.031 and 0.025 for 85, 86, 87 and 88 with reads off by one pixel, against a limit of 0.03. 88 alone stays inside it, but the four are one bank and are carried as one. The 2-41 inset draws the bank, but its ten controls, the inserts, do not surround it either. The reset coil 24 is placed from targets 86 and 87. Resolution path: a bare mini playfield photographed square on that shows the slots of the four targets and the holes of the ten inserts.
+- `lamp.matrix-83.emitter`: Only the photographs place the jewel of ring 83. Both groups put it within 0.007 of each other, but with the lenses that the controls allow and the reads as far off as two readers differ, the first group's place moves by up to 0.032 and the two places stand up to 0.049 apart; the limit is 0.03. The 2-39 drawing shows the ring only in an inset that has no controls around it. Resolution path: a photograph from above, or a second one with the lens of the first, that shows the ring's jewel and marks of the playfield on all sides of it.
+- `lamp.matrix-84.emitter`: The two groups of photographs put the jewel of ring 84 0.02 apart, but each group's place moves with the lens that is assumed for its photographs. With the lenses that the controls allow and the reads off by one pixel, the two places stand up to 0.042 apart; the limit is 0.03. The table's rings stand up to 0.06 from the real ones, and the 2-39 drawing shows the ring only in an inset that has no controls around it. Resolution path: two or more photographs of one machine from above, taken with one lens, that show the ring's jewel and marks of the playfield on all sides of it.
+- `switch.matrix-58.sensor`: The placement is the table's trigger. Four photographs show a switch on the clear exit tube 0.01 away, but a second reader found it on only two of them, and with the lenses that the controls allow and the reads as far off as the two readers differ the place moves by up to 0.05; the limit is 0.03. The callout on the 2-41 drawing ends in the bare orbit, 0.15 away. Resolution path: a photograph from above that shows the switch and its lever on the clear exit tube, with marks of the playfield around it.
+- `switch.matrix-71.sensor`, `switch.matrix-72.sensor`, `switch.matrix-73.sensor`, `switch.matrix-74.sensor`: The four left side targets come from the table's mini playfield, carried to its real place by the six side inserts, which all lie to the right of them. The three photographs that show them look almost straight down past the cabinet's edge: they put them 0.03 to 0.047 away, and that place moves by up to 0.091 with the lens and the reads, against a limit of 0.03. The 2-41 inset puts them within 0.03, but its ten controls, the inserts, do not surround them. Resolution path: a bare mini playfield photographed square on that shows the slots of the four targets and the holes of the ten inserts.
+- `switch.matrix-85.sensor`, `switch.matrix-86.sensor`, `switch.matrix-87.sensor`, `switch.matrix-88.sensor`, `device.mini-drop-bank.effect`: The four rear drop targets come from the table's mini playfield, carried to its real place by the six side inserts, which all lie in front of them. Three photographs show the targets within 0.025 of that place, but the photographs' own place moves with the lenses that their controls allow and with reads off by one pixel: up to 0.06, 0.049, 0.041 and 0.035 for 85, 86, 87 and 88, against a limit of 0.03. The 2-41 inset draws the bank, but its ten controls, the inserts, do not surround it either. The reset coil 24 is placed from targets 86 and 87. Resolution path: a bare mini playfield photographed square on that shows the slots of the four targets and the holes of the ten inserts.
+- `device.left-back-flasher.emitter`, `device.center-back-flasher.emitter`, `device.right-back-flasher.emitter`: A part on the upright back panel needs two sources that put it at the same place along the panel within 0.02. Photographs of two groups of machines put the three domes 0.006, 0.006 and 0.009 apart along the panel. With the lenses that the controls allow and the reads as far off as two readers differ, no group's place moves by more than 0.02, but the two places then stand up to 0.027, 0.033 and 0.047 apart, so neither confirms the other within 0.02. The 2-43 drawing crowds the three into the right corner. Resolution path: the back panel photographed square on, on another machine, with the ends of the panel or parts of known place along it, or a drawing of the panel.
 
 ## Retained evidence
 
 - Extraction manifest `external:pinmame-vpx-sources/bally/the-shadow-1994/vpw-mod-1.0/extracted-vpxtool.manifest.json`, SHA-256 `0ffe2c6f22c92bae205ece4dcc8d2d904009c1ed80dbc3d9693d0bfccedc1b59`, 1608 files, 203264122 bytes.
 - Operations manual SHA-256 `900c94825a940a34abaae5d14284098b44dda1e6c7f79d47a92e60f7bd0c4b9e`.
 - Photographs, parts list and pixel reads `external:pinmame-review-artifacts/the-shadow/photographs`, manifest SHA-256 `e3620106e2448dfd401d737ae3b707c89c3f5be1cc1cda8a0096f7424aa1d817`.
+- The parts read again `external:pinmame-review-artifacts/the-shadow/second-reads`, manifest SHA-256 `149f9fd5ef29674a9cd8edf03ba1cdcddfc40ca7641b4191c817db99c1fa83f8`.

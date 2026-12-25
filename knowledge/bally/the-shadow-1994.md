@@ -158,7 +158,7 @@ Battlefield (85-88) and their reset coil (24) are observed only. The spatial rep
     primitives named Anello..., Italian for ring), each within 0.013 of one F18x sprite, but up to 0.06 from
     the rings of real machines.
   - **The mini playfield stands in the wrong place.** The table (and its older relative) sets the whole Battlefield about
-    0.07 too far left and front, against ten photographs. Its layout is right. The record carries the table's points to
+    0.07 too far left and front, against nine photographs. Its layout is right. The record carries the table's points to
     the real place, so a recreation should move the assembly as one piece.
   - The table's triggers for 75, 76 and 77 stand 0.09, 0.02 and 0.13 from the real switches.
   - The table lights the left edge with string 2 and the right edge with string 5, four lights each; the wires show

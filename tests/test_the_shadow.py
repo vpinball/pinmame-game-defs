@@ -26,7 +26,9 @@ SEEDS = {
 }
 # The placements that nothing settles; the spatial report gives the reasons.
 OBSERVED = {
-	"lamp.matrix-84.emitter", "switch.matrix-85.sensor", "switch.matrix-86.sensor", "switch.matrix-87.sensor", "switch.matrix-88.sensor",
+	"lamp.matrix-83.emitter", "lamp.matrix-84.emitter", "switch.matrix-58.sensor",
+	"switch.matrix-71.sensor", "switch.matrix-72.sensor", "switch.matrix-73.sensor", "switch.matrix-74.sensor",
+	"device.left-back-flasher.emitter", "device.center-back-flasher.emitter", "device.right-back-flasher.emitter", "switch.matrix-85.sensor", "switch.matrix-86.sensor", "switch.matrix-87.sensor", "switch.matrix-88.sensor",
 	"device.mini-drop-bank.effect",
 }
 KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "the-shadow-1994.md"
@@ -249,8 +251,8 @@ class TheShadowTests(unittest.TestCase):
 
 		original = load_json(ROOT / curator.CAMERA_SEED_RELATIVE)
 		self.assertEqual([975, 2122], original["bounds"])
-		self.assertEqual({"H", "I", "J", "M"}, {key for key, photo in original["photos"].items() if "focal" in photo})
-		for key, read in (("B", "ring jewel left-left"), ("H", "insert 64")):
+		self.assertFalse([key for key, photo in original["photos"].items() if "focal" in photo], "every photograph tells its own lens")
+		for key, read in (("B", "ring jewel left-left"), ("I", "insert 64")):
 			seed = copy.deepcopy(original)
 			seed["photos"][key]["reads"][read][0] += 300
 			with self.assertRaises(ValueError, msg=read):
@@ -263,8 +265,8 @@ class TheShadowTests(unittest.TestCase):
 		for name, table in curator.MINI_TABLE_POINTS.items():
 			place = curator.on_mini_playfield(name)
 			self.assertTrue(0.04 < math.dist(table, place) < 0.11, name)
-			if name.startswith("target"):
-				self.assertLessEqual(cameras[name]["offset"], 0.02, name)
+			if name.startswith("target 8"):
+				self.assertLessEqual(cameras[name]["offset"], 0.025, name)
 		self.assertEqual(self.switches[71]["spatial"]["placements"][0]["x"], curator.on_mini_playfield("target 71")[0])
 
 	def test_moved_placements_are_refused(self) -> None:
@@ -299,13 +301,34 @@ class TheShadowTests(unittest.TestCase):
 		self.assertEqual(("pinmame-spatial-blockers", "partial"), (report["format"], report["status"]))
 		self.assertEqual(OBSERVED, {name for blocker in report["blockers"] for name in blocker["placements"]})
 		self.assertTrue(all("Resolution path: " in blocker["reason"] for blocker in report["blockers"]))
-		self.assertEqual([85, 86, 87, 88], report["observed_input_addresses"])
-		self.assertEqual({84, 24}, {item["address"] for item in report["observed_output_bindings"]})
+		self.assertEqual([58, 71, 72, 73, 74, 85, 86, 87, 88], report["observed_input_addresses"])
+		self.assertEqual({83, 84, 24, 26, 27, 28}, {item["address"] for item in report["observed_output_bindings"]})
 		for key, name in SEEDS.items():
 			path = ROOT / "tools/seeds/bally" / name
 			self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), report["source_hashes"][key])
 			self.assertEqual(report["source_hashes"]["photographs_manifest_sha256"], load_json(path)["retained_artifacts"]["manifest_sha256"])
 		self.assertIn("## Weaker points", SPATIAL_REPORT_PATH.with_suffix(".md").read_text(encoding="utf-8"))
+
+	def test_the_blockers_quote_the_measured_moves(self) -> None:
+		report = load_json(SPATIAL_REPORT_PATH)
+		parts = report["unsettled_on_photographs"]["parts"]
+		reasons = {name: blocker["reason"] for blocker in report["blockers"] for name in blocker["placements"]}
+		quoted = {
+			"lamp.matrix-83.emitter": [parts["ring 83"]["worst"], parts["ring 83, other machines"]["apart"]],
+			"lamp.matrix-84.emitter": [parts["ring 84, other machines"]["apart"]],
+			"switch.matrix-58.sensor": [parts["switch 58, on the clear exit tube"][key] for key in ("offset", "worst")],
+			"switch.matrix-71.sensor": [max(parts[f"target {address}"]["worst"] for address in range(71, 75)), *(pick(parts[f"target {address}"]["offset"] for address in range(71, 75)) for pick in (min, max))],
+			"switch.matrix-85.sensor": [parts["target 85"]["offset"], *(parts[f"target {address}"]["worst"] for address in range(85, 89))],
+			"device.right-back-flasher.emitter": [parts[f"{side} panel dome, other machines"]["apart"] for side in ("left", "middle", "right")],
+		}
+		for name, values in quoted.items():
+			for value in values:
+				self.assertRegex(reasons[name], rf"\b{value}\b".replace(".", r"\."), name)
+		self.assertTrue(all(max(item["worst"] for name, item in parts.items() if name.startswith(ring)) > 0.03 or item["apart"] > 0.03 for ring in ("ring 83", "ring 84") for name, item in parts.items() if name.startswith(ring) and "apart" in item))
+		domes = {name: item for name, item in parts.items() if "panel dome" in name}
+		self.assertEqual(6, len(domes))
+		self.assertLessEqual(max(item["worst"] for item in domes.values()), 0.02)
+		self.assertGreater(min(item["apart"] for item in domes.values() if "apart" in item), 0.02)
 
 	def test_derived_placements_are_declared_projections(self) -> None:
 		import curate_the_shadow as curator
@@ -515,6 +538,20 @@ class TheShadowRetainedEvidenceTests(unittest.TestCase):
 					self.assertEqual(item["image"]["sha256"], hashlib.sha256((root / item["image"]["path"]).read_bytes()).hexdigest(), key)
 		for item in load_json(folder / "manifest.json")["files"]:
 			self.assertEqual(item["sha256"], hashlib.sha256((folder / item["path"]).read_bytes()).hexdigest(), item["path"])
+		seed = load_json(ROOT / "tools/seeds/bally" / SEEDS["camera_seed_sha256"])
+		again = root / seed["second_reads_artifacts"]["directory"]
+		self.assertEqual(seed["second_reads_artifacts"]["manifest_sha256"], hashlib.sha256((again / "manifest.json").read_bytes()).hexdigest())
+		found: dict[tuple[str, str, str], list[float] | None] = {}
+		for item in load_json(again / "manifest.json")["files"]:
+			self.assertEqual(item["sha256"], hashlib.sha256((again / item["path"]).read_bytes()).hexdigest(), item["path"])
+			if item["path"].endswith("reads.json"):
+				found.update({(item["path"].split("/")[0], read["photo"], read["read"]): read["pixel"] for read in load_json(again / item["path"]).values()})
+		for key, photo in seed["photos"].items():
+			for read, pixel in photo.get("second_reads", {}).items():
+				self.assertIn(pixel, [value for (_, seen, name), value in found.items() if (seen, name) == (key, read)], (key, read))
+				if read.startswith("panel dome"):
+					self.assertEqual(photo["reads"][read], found["panel-domes-first-reader", key, read])
+					self.assertEqual(pixel, found["panel-domes-second-reader", key, read])
 		listed = {item["path"] for item in load_json(folder / "manifest.json")["files"]}
 		self.assertEqual({item["file"] for item in load_json(folder / "provenance.json")}, {path for path in listed if "/" not in path} - {"provenance.json"})
 

@@ -24,6 +24,7 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, wri
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import drawing_callouts  # noqa: E402
+import photo_camera_stability  # noqa: E402
 import photo_cameras  # noqa: E402
 import playfield_register  # noqa: E402
 
@@ -221,20 +222,46 @@ DIP_COUNTRY_CHART = {
 
 # Placements that nothing settles, and why. They keep the best position there is and stay ``observed``.
 MINI_DROP_TARGETS = (85, 86, 87, 88)
+MINI_LEFT_TARGETS = (71, 72, 73, 74)
 UNSETTLED: dict[tuple[str, ...], str] = {
+	("lamp.matrix-83.emitter",): (
+		"Only the photographs place the jewel of ring 83. Both groups put it within 0.007 of each other, but with the lenses that the controls allow and "
+		"the reads as far off as two readers differ, the first group's place moves by up to 0.032 and the two places stand up to 0.049 apart; the limit is 0.03. The 2-39 drawing shows the ring "
+		"only in an inset that has no controls around it. Resolution path: a photograph from above, or a second one with the lens of the first, that shows "
+		"the ring's jewel and marks of the playfield on all sides of it."
+	),
 	("lamp.matrix-84.emitter",): (
 		"The two groups of photographs put the jewel of ring 84 0.02 apart, but each group's place moves with the lens that is assumed for "
-		"its photographs. With every photograph at the lens that its controls allow and that moves the jewel most, the two places stand "
-		"0.029 apart, and 0.038 when the reads are off by one pixel as well; the limit is 0.03. The table's rings stand up to 0.06 from the real ones, and the "
+		"its photographs. With the lenses that the controls allow and the reads off by one pixel, the two places stand up to "
+		"0.042 apart; the limit is 0.03. The table's rings stand up to 0.06 from the real ones, and the "
 		"2-39 drawing shows the ring only in an inset that has no controls around it. Resolution path: two or more photographs of one machine "
 		"from above, taken with one lens, that show the ring's jewel and marks of the playfield on all sides of it."
 	),
+	("switch.matrix-58.sensor",): (
+		"The placement is the table's trigger. Four photographs show a switch on the clear exit tube 0.01 away, but a second reader found it on only two of "
+		"them, and with the lenses that the controls allow and the reads as far off as the two readers differ the place moves by up to 0.05; the limit is 0.03. "
+		"The callout on the 2-41 drawing ends in the bare orbit, 0.15 away. Resolution path: a photograph from above that shows the switch and its lever on "
+		"the clear exit tube, with marks of the playfield around it."
+	),
+	(*(f"switch.matrix-{address}.sensor" for address in MINI_LEFT_TARGETS),): (
+		"The four left side targets come from the table's mini playfield, carried to its real place by the six side inserts, which all lie to the right of "
+		"them. The three photographs that show them look almost straight down past the cabinet's edge: they put them 0.03 to 0.047 away, and that place "
+		"moves by up to 0.091 with the lens and the reads, against a limit of 0.03. The 2-41 inset puts them within 0.03, but its ten controls, the inserts, do not surround "
+		"them. Resolution path: a bare mini playfield photographed square on that shows the slots of the four targets and the holes of the ten inserts."
+	),
 	(*(f"switch.matrix-{address}.sensor" for address in MINI_DROP_TARGETS), "device.mini-drop-bank.effect"): (
 		"The four rear drop targets come from the table's mini playfield, carried to its real place by the six side inserts, which all lie "
-		"in front of them. Three photographs show the targets within 0.018 of that place, but the photographs' own place moves with the "
-		"lens that is assumed: up to 0.047, 0.038, 0.031 and 0.025 for 85, 86, 87 and 88 with reads off by one pixel, against a limit of 0.03. 88 "
-		"alone stays inside it, but the four are one bank and are carried as one. The 2-41 inset draws the bank, but its ten controls, the inserts, do not surround it either. The reset coil 24 is placed from targets 86 and 87. Resolution "
+		"in front of them. Three photographs show the targets within 0.025 of that place, but the photographs' own place moves with the "
+		"lenses that their controls allow and with reads off by one pixel: up to 0.06, 0.049, 0.041 and 0.035 for 85, 86, 87 and 88, against a limit of 0.03. "
+		"The 2-41 inset draws the bank, but its ten controls, the inserts, do not surround it either. The reset coil 24 is placed from targets 86 and 87. Resolution "
 		"path: a bare mini playfield photographed square on that shows the slots of the four targets and the holes of the ten inserts."
+	),
+	("device.left-back-flasher.emitter", "device.center-back-flasher.emitter", "device.right-back-flasher.emitter"): (
+		"A part on the upright back panel needs two sources that put it at the same place along the panel within 0.02. Photographs of two groups of machines "
+		"put the three domes 0.006, 0.006 and 0.009 apart along the panel. With the lenses that the controls allow and the reads as far off as two readers differ, no group's place moves by more than "
+		"0.02, but the two places then stand up to 0.027, 0.033 and 0.047 apart, so neither confirms the other within 0.02. The 2-43 "
+		"drawing crowds the three into the right corner. Resolution path: the back panel photographed square on, on another machine, with the ends of the panel or parts of known "
+		"place along it, or a drawing of the panel."
 	),
 }
 UNSETTLED_PLACEMENTS = frozenset(name for names in UNSETTLED for name in names)
@@ -254,7 +281,7 @@ MINI_TABLE_POINTS = {
 	"kicker head": (0.189547, 0.287608),
 	"left front post": (0.017436, 0.232599), "right front post": (0.352836, 0.232599),
 }
-MINI_INSERTS = {61: (0.156, 0.17), 62: (0.158, 0.134), 63: (0.1585, 0.099), 71: (0.3375, 0.1685), 72: (0.3385, 0.134), 73: (0.34, 0.0995)}
+MINI_INSERTS = {61: (0.157, 0.1715), 62: (0.1585, 0.136), 63: (0.1595, 0.1015), 71: (0.338, 0.1695), 72: (0.339, 0.1355), 73: (0.34, 0.101)}
 
 
 def on_mini_playfield(name: str) -> tuple[float, float]:
@@ -420,9 +447,9 @@ SOLENOID_POSITIONS = {
 	5: [(0.766178, 0.152853)], 6: [(0.766178, 0.152853)], 8: [(0.55453, 0.120905)], 9: [(0.215103, 0.719041)],
 	10: [(0.674512, 0.718964)], 11: [(0.83759, 0.200763)], 12: [(0.326137, 0.36152)], 13: [(0.866575, 0.873897)],
 	14: [(0.455185, 0.119123)], 15: [on_mini_playfield("kicker head")], 16: [(0.55453, 0.120905)], 19: [on_mini_playfield("kicker head")], 20: [on_mini_playfield("kicker head")],
-	17: [(0.249, 0.105)], 18: [(0.054, 0.528)],
+	17: [(0.249, 0.107)], 18: [(0.054, 0.528)],
 	21: [(0.863, 0.4105)], 22: [(0.8715, 0.261)], 23: [(0.0955, 0.3575)], 24: [mini_midpoint("target 86", "target 87")],
-	25: [(0.421425, 0.15843)], 26: [(0.651, 0.0)], 27: [(0.7705, 0.0)], 28: [(0.8855, 0.0)],
+	25: [(0.421425, 0.15843)], 26: [(0.653, 0.0)], 27: [(0.77, 0.0)], 28: [(0.8845, 0.0)],
 	33: [(0.898598, 0.44595)], 34: [(0.898598, 0.44595)], 35: [(0.553504, 0.172914)], 36: [(0.421425, 0.15843)],
 	45: [(0.608205, 0.843465)], 46: [(0.608205, 0.843465)], 47: [(0.282051, 0.843465)], 48: [(0.282051, 0.843465)],
 }
@@ -755,6 +782,41 @@ def camera_result(seed: dict[str, Any] | None = None) -> dict[str, Any]:
 	return photo_cameras.evaluate(seed, {**objects, "Trigger sw58": SWITCH_POSITIONS[58], **mini_playfield_objects()})
 
 
+# The parts of the camera seed whose photographs do not settle them, besides its ``unsettled`` ones.
+MOVING_PARTS = (
+	"ring 83", "ring 83, other machines", "ring 84", "ring 84, other machines", "switch 58, on the clear exit tube",
+	*(f"target {address}" for address in MINI_DROP_TARGETS),
+)
+
+
+@functools.lru_cache(maxsize=1)
+def unsettled_places() -> dict[str, dict[str, Any]]:
+	"""Where the photographs put the parts that they do not settle, and how far the lenses and the reads move them.
+
+	A read that nobody repeated counts as one pixel off. For the second of two groups, ``apart`` is the largest distance between the two when both move.
+	"""
+	seed = load_json(ROOT / CAMERA_SEED_RELATIVE)
+	objects = {**{name: tuple(point) for name, point in seed["frame_points"].items()}, "Trigger sw58": SWITCH_POSITIONS[58], **mini_playfield_objects()}
+	domes = {name for name in seed["unsettled"] if "panel dome" in name}
+	parts = {**{name: seed["parts"][name] for name in MOVING_PARTS}, **seed["unsettled"]}
+	alone = {name: {key: value for key, value in part.items() if key != "agrees_with"} | ({"panel": True} if name in domes else {}) for name, part in parts.items()}
+	pairs = {f"{name}, apart": {**alone[name], "agrees_with": part["agrees_with"]} for name, part in parts.items() if "agrees_with" in part}
+	seed["parts"] = {**alone, **pairs}
+	for photo in seed["photos"].values():
+		photo["second_reads"] = {**photo["reads"], **photo.get("second_reads", {})}
+	result: dict[str, dict[str, Any]] = {}
+	found = photo_camera_stability.measure(seed, objects, seed["parts"], lens_range="controls")
+	for name in parts:
+		item = found[name]
+		along = "_along" if name in domes else ""
+		result[name] = {"x": item["x"], "y": item["y"], "height": item["height"], "read_error_pixels": item["read_error_pixels"], "worst": item["worst" + along], "mixed": item["mixed" + along]}
+		if "object" in parts[name]:
+			result[name]["offset"] = round(math.dist((item["x"], item["y"]), objects[parts[name]["object"]]), 3)
+		if f"{name}, apart" in found:
+			result[name].update(apart=found[f"{name}, apart"]["worst" + along], apart_mixed=found[f"{name}, apart"]["mixed" + along])
+	return result
+
+
 @functools.lru_cache(maxsize=1)
 def _measurements() -> tuple[dict[str, Any], dict[str, Any]]:
 	return photo_register(), camera_result()
@@ -766,8 +828,12 @@ def camera_means(seed: dict[str, Any], cameras: dict[str, Any]) -> dict[str, tup
 	for name, part in seed["parts"].items():
 		if "agrees_with" in part:
 			first, second = cameras["parts"][part["agrees_with"]], cameras["parts"][name]
-			y = 0.0 if seed["parts"][part["agrees_with"]].get("panel") else (first["y"] + second["y"]) / 2
-			places[part["placement"]] = ((first["x"] + second["x"]) / 2, y)
+			places[part["placement"]] = ((first["x"] + second["x"]) / 2, (first["y"] + second["y"]) / 2)
+	for name, part in seed["unsettled"].items():
+		if "agrees_with" in part:
+			first, second = unsettled_places()[part["agrees_with"]], unsettled_places()[name]
+			# The panel stands at the rear edge.
+			places[part["placement"]] = ((first["x"] + second["x"]) / 2, 0.0)
 	return places
 
 
@@ -951,7 +1017,7 @@ def measurement_records() -> list[dict[str, Any]]:
 	return [
 		_seed_record(CALLOUT_SOURCE, CALLOUT_SEED_RELATIVE, "The callouts of the manual's lamp, switch and solenoid/flasher location drawings (printed 2-39, 2-41, 2-43) and of their mini-playfield insets, with the lockup switches measured on 2-41."),
 		_seed_record(REGISTER_SOURCE, REGISTER_SEED_RELATIVE, "The bulb holes and openings of two bare playfields, a reproduction and a stripped original, and the undersides of two mini playfields."),
-		_seed_record(CAMERA_SOURCE, CAMERA_SEED_RELATIVE, "Cameras fitted to ten photographs from above, and the ramps' rings, domes and switches, the back panel's domes and the mini playfield located with them."),
+		_seed_record(CAMERA_SOURCE, CAMERA_SEED_RELATIVE, "Cameras fitted to nine photographs from above, and the ramps' rings, domes and switches, the back panel's domes and the mini playfield located with them."),
 		{
 			"id": PARTS_LIST_SOURCE,
 			"kind": "manual",
@@ -1229,9 +1295,11 @@ def _switch_notes(address: int, column: int, row: int) -> str:
 	if address in SWITCH_PROJECTIONS:
 		notes += " " + SWITCH_PROJECTIONS[address]
 	elif address in MINI_TARGETS:
-		notes += f" Placement: the table's Wall sw{address}, carried with the mini playfield to its real place, where photographs of {'three' if address in MINI_DROP_TARGETS else 'four'} machines show the target."
+		notes += f" Placement: the table's Wall sw{address}, carried with the mini playfield to its real place{'' if address in MINI_LEFT_TARGETS else ', where photographs of three machines show the target'}."
 		if address in MINI_DROP_TARGETS:
 			notes += " The place is only observed: the inserts that carry it all lie in front of the target, and the photographs' own place moves too far with the lens that is assumed for them."
+		if address in MINI_LEFT_TARGETS:
+			notes += " The place is only observed: the inserts that carry it all lie to the right of the target, and the photographs look almost straight down on it and do not settle it."
 	elif address in {37, 38}:
 		notes += " Placement: the interrupter seen on two raised mini playfields from below, located from the lamp holders around it."
 	elif address in LOCKUP_SWITCHES:
@@ -1240,6 +1308,8 @@ def _switch_notes(address: int, column: int, row: int) -> str:
 		notes += f" Placement: measured on photographs of the ramps from above, between two groups of machines; its callout on the 2-41 drawing agrees. The table's Trigger sw{address} stands {RAMP_TABLE_OFFSETS[address]} away."
 	elif address in SWITCH_OBJECTS:
 		notes += f" Placement: retained VPW table object {SWITCH_OBJECTS[address]}."
+		if address == 58:
+			notes += " The place is only observed: a second reader found the switch on two of the four photographs that show the tube, and its callout ends elsewhere."
 	return notes
 
 
@@ -1496,7 +1566,7 @@ def _solenoid_notes(address: int, printed_type: str) -> str:
 			"two groups of machines)."
 		)
 	if address in {26, 27, 28}:
-		notes += " B-12156 flasher on the back panel (printed '22-8802', which the page legend decodes as 24-8802 #906); the output also lights one #906 backbox bulb, which is not placed. Placement: its dome on the panel, located on photographs from above; the panel stands at the rear edge."
+		notes += " B-12156 flasher on the back panel (printed '22-8802', which the page legend decodes as 24-8802 #906); the output also lights one #906 backbox bulb, which is not placed. Placement: its dome on the panel, located on photographs from above; the panel stands at the rear edge. The place is only observed: the places that two groups of machines give for it can stand more than 0.02 apart along the panel."
 	if address in {33, 34}:
 		notes += (
 			" Upper right flipper (A-15849-R-4, FL-15411 orange coil) on the right side of the playfield. tsGameData sets "
@@ -2059,6 +2129,13 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		},
 		"photo_register": checks["register"],
 		"photo_cameras": checks["cameras"],
+		"unsettled_on_photographs": {
+			"rule": (
+				"The place with the best lenses; worst: how far it moves with every photograph at a lens that raises the residual of its controls by at most a tenth, and with the reads as far off "
+				"as two readers differ, at least one pixel, in the worst directions; mixed: the same with every mixture of the two readers' reads. Apart: how far the places of two groups of machines stand from each other when both move so. For the domes all are along the panel."
+			),
+			"parts": unsettled_places(),
+		},
 		"second_measurements": {
 			"openings_of_the_bare_boards": checks["openings"],
 			"interrupters_seen_from_below": checks["interrupters"],
@@ -2109,6 +2186,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	insets = report["manual_reconciliation"]["mini_playfield_insets"]
 	largest_hole = max(check["offset"] for name, item in register["positions"].items() for check in item["checks"])
 	groups = {name: part["offset"] for name, part in cameras["parts"].items() if "agrees_with" in part}
+	loose = report["unsettled_on_photographs"]
 	unsettled = {name for blocker in report["blockers"] for name in blocker["placements"]}
 	controls = {name: part["offset"] for name, part in cameras["parts"].items() if "object" in part}
 	bulbs = {name: item["checks"][0]["offset"] for name, item in register["positions"].items() if not name.startswith("opening.")}
@@ -2131,17 +2209,21 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"- **G.I. and playfield flash bulbs.** {len(register['positions'])} holes and openings were measured on a bare reproduction board and checked on a "
 		f"stripped original board; the largest disagreement is {largest_hole}. Wires on nine undersides decide the string of each bulb "
 		"(`gi-sockets-and-wires.md`). The table had eight of its bulbs in the wrong string.",
-		f"- **Parts above the playfield.** Ten photographs from above carry fitted cameras. Two groups of machines, which share no photograph, "
+		f"- **Parts above the playfield.** Nine photographs from above carry fitted cameras, each with the lens that its own controls give. Two groups of machines, which share no photograph, "
 		f"measured each ramp ring, dome and ramp switch and the mini playfield's side inserts; the published place lies between them. The groups differ by at most {max(groups.values())} "
 		"with the best lens of each photograph. Another lens moves them: where every photograph takes the lens that its controls allow and that moves the part most, and the reads "
-		"are off by one pixel, ring 84's two places stand 0.038 apart and those of switches 76 and 77 0.029 and 0.031. Ring 84 is therefore observed only; "
+		"are off by one pixel or by as much as two readers differ, the two places of rings 83 and 84 stand 0.049 and 0.042 apart and those of switches 76 and 77 0.029 and 0.037. The two rings are therefore observed only; "
 		"the two switches rest on their callouts too, 0.009 and 0.018 from their places.",
+		"- **The domes on the back panel** were read anew by two readers, and the first readings were replaced: they marked the middle of the whole lens with the ring behind it, "
+		"and the two readers the middle of the ribbed face that points to the viewer, up to 14 pixels away on the photographs from low down.",
 		"- **The table's picture is stretched.** Read as table units, the round lamp holes of the bare board are about four percent wider than "
 		"long, and one fit of all photographs is closest when the playfield is 975 by 2122. The cameras use that shape. Places on the "
 		"wood are normalized to the playfield's edges, so the stretch does not touch them.",
 		"- **The table's mini playfield stands in the wrong place**, about 0.07 too far left and front. Its layout is right: carried by the six "
 		f"measured side inserts, its rear inserts and targets lie within {max(offset for name, offset in controls.items() if name.startswith(('insert', 'target')))} of the places the photographs show. "
-		"The four rear drop targets lie behind all six inserts, and the photographs' place for them moves by more than the limit with the lens, so they are observed only.",
+		"The four rear drop targets lie behind all six inserts, and the photographs' place for them moves by more than the limit with the lens, so they are observed only. So are the left side "
+		"targets 71-74, which the photographs put up to "
+		f"{max(loose['parts'][f'target {address}']['offset'] for address in MINI_LEFT_TARGETS)} away.",
 		f"- **Location drawings.** {drawings['checked']} callouts of 2-39, 2-41 and 2-43 agree with their placements. The mini playfield's insets, "
 		f"fitted on its ten inserts, agree within {max(insets['offsets'].values())} (limit {insets['limit']}). "
 		"The inserts do not surround the rear bank or the parts at the mini playfield's front, so the insets only check those places.",
@@ -2152,7 +2234,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"- The trough optos share the ball release's place; the drawing spreads 42-45 along the trough to its left.",
 		"- The rings turn on the ramps' wires, so their places vary by up to about 0.03 between machines.",
-		"- The photographs look at the left side targets 71-74 almost straight down past the cabinet's edge; their reads differ by up to 35 pixels, about 0.01 of the picture.",
+		"- The photographs look at the left side targets 71-74 almost straight down past the cabinet's edge.",
 		"- The rear inserts 64, 65, 74 and 75 show on three older photographs too, nearly edge on. Those put the row up to 0.028 further front and are not used.",
 		"- The kicker head moves; the 2-43 inset draws it about 0.03 right of the middle of its travel.",
 		f"- {len(outside)} of the {len(bulbs)} bulbs on the wood lie outside the controls of at least one board, because the artwork patches do not reach its edges. "
@@ -2166,6 +2248,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	]
 	for group in report["second_measurements"].values():
 		lines += [f"- {name}: {offset}" for name, offset in group.items()]
+	lines += ["", "## Parts that the photographs do not settle", "", loose["rule"], "", "| part | x | y | height | read error, pixels | worst | mixed | from its object | apart, worst | apart, mixed |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+	lines += [f"| {name} | {item['x']} | {item['y']} | {item['height']} | {item['read_error_pixels']} | {item['worst']} | {item['mixed']} | {item.get('offset', '-')} | {item.get('apart', '-')} | {item.get('apart_mixed', '-')} |" for name, item in loose["parts"].items()]
 	lines += ["", "## Callouts that were not checked", ""]
 	lines += [f"- `{name}`: {reason}" for name, reason in sorted(load_json(ROOT / CALLOUT_SEED_RELATIVE)["not_checked"].items())]
 	lines += ["", "## Explicit projections", ""]
@@ -2196,6 +2280,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"{EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
 		f"- Operations manual SHA-256 `{MANUAL_SHA256}`.",
 		f"- Photographs, parts list and pixel reads `external:pinmame-review-artifacts/the-shadow/photographs`, manifest SHA-256 `{report['source_hashes']['photographs_manifest_sha256']}`.",
+		f"- The parts read again `external:pinmame-review-artifacts/the-shadow/second-reads`, manifest SHA-256 `{load_json(ROOT / CAMERA_SEED_RELATIVE)['second_reads_artifacts']['manifest_sha256']}`.",
 		"",
 	]
 	return "\n".join(lines)
