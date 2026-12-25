@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from pinmame_game_defs.jsonio import write_json, write_text
 
+import aimed_lamps  # noqa: E402
 from curate_iron_man import (
 	CORE_SOURCE,
 	FLASHER_QUANTITIES,
@@ -100,10 +102,11 @@ LAMP_POSITIONS = {
 
 # The exact VPW collection contains 31 giNNN objects and two Lspot sources. The
 # manual count/geography and table history identify gi024/gi027/gi030/gi031 as
-# rear-wall render pools. The two Lspot objects are the manual's above-playfield
+# rear-wall render pools. The two Lspot objects stand on the brackets of the manual's above-playfield
 # #555 bulbs; nearby gi004/gi014 are their separated under-playfield halo passes,
 # not two additional sockets. The 25 remaining giNNN sources plus both Lspots
 # reconcile exactly to manual circuits B=10, Y=7, and V=10.
+REFLECTORS = "tools/seeds/stern/iron-man-2010-aimed-lamps.json"
 GI_PLAYFIELD_POSITIONS = [
 	("brown.01", 0.072786, 0.100092), ("brown.02", 0.226237, 0.129580),
 	("brown.03", 0.174595, 0.269730), ("brown.04", 0.191563, 0.297950),
@@ -265,20 +268,47 @@ def apply_spatial(
 			_located(device, "emitter", [*GI_PLAYFIELD_POSITIONS, *GI_REAR_PANEL_POSITIONS], (geometry_source,))
 			for index in range(len(GI_PLAYFIELD_POSITIONS), len(GI_PLAYFIELD_POSITIONS) + len(GI_REAR_PANEL_POSITIONS)):
 				_set_placement_sources(device, index, projection_source)
+			reflectors = aimed_lamps.places(REFLECTORS)
+			for placement in device["spatial"]["placements"]:
+				if placement["id"] in reflectors:
+					place = reflectors[placement["id"]]
+					placement.update({"x": place["x"], "y": place["y"], "provenance": {"status": place["status"], "source_refs": [aimed_lamps.source(REFLECTORS)["id"]]}})
+			device["spatial"]["status"] = "observed"
 			physical = device.setdefault("physical", {})
 			if preserve_existing_gi_construction:
 				construction_notes = str(physical.get("notes", "")).strip()
-				spatial_notes = "The shared 2D frame uses exact Lspot1/Lspot2 source centers for placement IDs yellow.above-playfield-555 and violet.above-playfield-555. Nearby gi004/gi014 are separated halo/render passes, not additional placement points. The other 25 playfield points are exact reconciled giNNN objects. VPW gi024/gi027/gi030/gi031 are four rear-wall render pools, not physical sockets; the rear-row anchors are explicit evenly spaced projections at y=0 from the reviewed shared layout rather than independently measurable centers. These geometry notes do not transfer Vault bulb inventory, circuit counts, or cabinet construction to the original edition."
+				spatial_notes = "The placement IDs yellow.above-playfield-555 and violet.above-playfield-555 are the two reflectors above the slingshots, measured on photographs. The table's lights Lspot1/Lspot2 stand on their brackets. Nearby gi004/gi014 are separated halo/render passes, not additional placement points. The other 25 playfield points are exact reconciled giNNN objects. VPW gi024/gi027/gi030/gi031 are four rear-wall render pools, not physical sockets; the rear-row anchors are explicit evenly spaced projections at y=0 from the reviewed shared layout rather than independently measurable centers. These geometry notes do not transfer Vault bulb inventory, circuit counts, or cabinet construction to the original edition."
 				physical["notes"] = " ".join(part for part in (construction_notes, spatial_notes) if part)
 			else:
-				spatial_notes = "The manual fixes playfield circuits B/Y/V at 10/7/10 and rear circuit G at 10. The playfield inventory is 25 under-playfield #44 bulbs plus two above-playfield #555 bulbs: placement IDs yellow.above-playfield-555 and violet.above-playfield-555 use exact Lspot1/Lspot2 source centers. Nearby gi004/gi014 are separated halo/render passes for those spot bulbs, not additional sockets; VPW's changelog says the spotlight bulbs were separated and its ball-shadow code treats Lspot1/Lspot2 as the light sources. The other 25 playfield points are exact reconciled giNNN objects. VPW gi024/gi027/gi030/gi031 are four rear-wall render pools, not physical sockets. Ten rear #44 sockets are projected as an explicitly documented evenly spaced y=0 row because the perspective drawing proves the row/count but not ten exact centers. The US cabinet's two #555 coin-door bulbs intentionally have no playfield coordinate; European cabinets use three instead, for a total physical quantity of 40 rather than 39."
+				spatial_notes = "The manual fixes playfield circuits B/Y/V at 10/7/10 and rear circuit G at 10. The playfield inventory is 25 under-playfield #44 bulbs plus two above-playfield #555 bulbs: placement IDs yellow.above-playfield-555 and violet.above-playfield-555 are the two reflectors above the slingshots, measured on photographs. The table's lights Lspot1/Lspot2 stand on their brackets. Nearby gi004/gi014 are separated halo/render passes for those spot bulbs, not additional sockets; VPW's changelog says the spotlight bulbs were separated. The other 25 playfield points are exact reconciled giNNN objects. VPW gi024/gi027/gi030/gi031 are four rear-wall render pools, not physical sockets. Ten rear #44 sockets are projected as an explicitly documented evenly spaced y=0 row because the perspective drawing proves the row/count but not ten exact centers. The US cabinet's two #555 coin-door bulbs intentionally have no playfield coordinate; European cabinets use three instead, for a total physical quantity of 40 rather than 39."
 				physical.update({
 					"quantity": 39,
 					"location": "27 playfield bulbs, 10 rear-panel bulbs, and two US coin-door bulbs; European cabinets use three coin-door bulbs",
 					"notes": spatial_notes,
 				})
+			physical["notes"] += " " + " ".join(place["text"] for place in reflectors.values())
 		else:
 			raise ValueError(f"{product_label} output {group} {address} ({kind}) has no reviewed spatial disposition")
+
+
+def observed(definition: dict[str, Any]) -> None:
+	"""Both editions stay partial while the two reflectors above the slingshots are only observed."""
+	definition["sources"].append(aimed_lamps.source(REFLECTORS))
+	definition["coverage"]["status"] = "partial"
+	definition["coverage"]["missing"] = ["spatial_placement"]
+	definition["coverage"]["dimensions"]["spatial_placement"] = "observed"
+
+
+def with_reflectors(knowledge: str) -> str:
+	section = (
+		"## The two reflectors above the slingshots\n\n"
+		"Both parts lists name two light reflectors (Vault manual page 36: item 7, `545-5409-01`, with retaining clip `535-1532-00`; 2010 parts book page 25: item 5, silver plastic), but neither shows how they are turned. They were measured on photographs of one machine of each edition (`tools/aimed_lamps.py`):\n\n"
+		+ "".join(f"- {place['text']}\n" for place in aimed_lamps.places(REFLECTORS).values())
+		+ "\nA second photograph of each machine, taken from another side, would measure the height. A Stern picture that shows how the factory turned the reflectors would settle the places.\n\n"
+	)
+	source = aimed_lamps.source(REFLECTORS)
+	head, rest = knowledge.split("## Author construction checklist\n")
+	return head + section + "## Author construction checklist\n" + rest.rstrip("\n") + f"\n- `{source['id']}`: {source['locator']}\n"
 
 
 def promote() -> None:
@@ -287,14 +317,11 @@ def promote() -> None:
 		definition["sources"].append(TABLE_SOURCE_RECORD)
 	definition["schema_version"] = 2
 	definition["machine"]["kind"] = "physical_pinball"
-	definition["coverage"]["status"] = "author_ready"
-	definition["coverage"]["missing"] = []
-	definition["coverage"]["dimensions"]["spatial_placement"] = "validated"
+	observed(definition)
 	apply_spatial(definition)
-	write_json(AUTHOR_READY_PATH, definition)
-	write_text(ROOT / "knowledge/stern/iron-man-vault-edition-2014.md", VE_KNOWLEDGE)
-	if PARTIAL_PATH.exists():
-		PARTIAL_PATH.unlink()
+	write_json(PARTIAL_PATH, definition)
+	write_text(ROOT / "knowledge/stern/iron-man-vault-edition-2014.md", with_reflectors(VE_KNOWLEDGE))
+	AUTHOR_READY_PATH.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

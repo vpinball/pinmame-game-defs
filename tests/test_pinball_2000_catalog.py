@@ -115,14 +115,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Future Spa moved from partial to author_ready.
 		# Metallica Premium / Limited Edition went back to partial: its three G.I. reflectors are observed only.
 		# Metallica Pro did too, for its two reflectors.
+		# Both Iron Man records did too, for their two reflectors.
 		self.assertEqual(
 			{
-				"author_ready_count": 99,
+				"author_ready_count": 97,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
-				"partial_count": 720,
+				"partial_count": 722,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

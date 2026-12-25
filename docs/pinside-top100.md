@@ -34,8 +34,8 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 46 | Cirqus Voltaire | `bally.cirqus-voltaire.1997` | 100% |
 | 48 | TRON: Legacy | `stern.tron-legacy-limited-edition.2011` | 94% |
 | 48 | TRON: Legacy | `stern.tron-legacy-pro.2011` | 94% |
-| 55 | Iron Man | `stern.iron-man-vault-edition.2014` | 100% |
-| 55 | Iron Man | `stern.iron-man.2010` | 100% |
+| 55 | Iron Man | `stern.iron-man-vault-edition.2014` | 94% |
+| 55 | Iron Man | `stern.iron-man.2010` | 94% |
 | 60 | The Walking Dead | `stern.the-walking-dead-premium-limited-edition.2014` | 100% |
 | 60 | The Walking Dead | `stern.the-walking-dead-pro.2014` | 100% |
 | 61 | The Shadow | `bally.the-shadow.1994` | 94% |

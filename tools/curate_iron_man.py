@@ -636,7 +636,7 @@ def build(vault_edition: bool) -> dict[str, object]:
 
 ORIGINAL_KNOWLEDGE = """# Iron Man (Stern, 2010)
 
-Coverage: **author-ready - complete physical I/O inventory, PinMAME bindings, wiring, mechanism causality, original-versus-Vault boundary, and recreation behavior validated**
+Coverage: **partial - complete physical I/O inventory, PinMAME bindings, wiring, mechanism causality, original-versus-Vault boundary and recreation behavior validated; the places of the two reflectors above the slingshots are observed only**
 
 ## Identity and evidence precedence
 
@@ -692,7 +692,7 @@ This promotion is deliberately two-dimensional and edition-safe. It reuses only 
 
 VE_KNOWLEDGE = """# Iron Man Pro Vault Edition (Stern, 2014)
 
-Coverage: **author-ready - complete physical I/O inventory, PinMAME bindings, wiring, custom mechanisms, edition construction, and recreation behavior validated**
+Coverage: **partial - complete physical I/O inventory, PinMAME bindings, wiring, custom mechanisms, edition construction and recreation behavior validated; the places of the two reflectors above the slingshots are observed only**
 
 ## Identity and evidence precedence
 
@@ -718,7 +718,7 @@ Flippers are outputs 15/16 with button/EOS pairs 84/83 and 82/81; EOS contacts a
 
 Player-view positions use x=0 left, x=1 right, y=0 rear/backglass, and y=1 apron. Exact coordinates come from the organized 245,182,464-byte VPW table after semantic reconciliation against the official switch, lamp, coil, and GI maps. The controller script is runtime ground truth, but VLM light-map callbacks, reflections, transmission layers, and room/VR effects are renderer helpers rather than physical devices. Jam opto 22 has no table object; its disclosed approximate anchor is a least-squares continuation of the exact consecutive sw18-sw21 centers, with about plus or minus 0.02 normalized x/y uncertainty.
 
-The official GI schematic fixes 27 playfield emitters on circuits B/Y/V (10/7/10), ten rear-panel emitters on circuit G, and two US or three European coin-door bulbs. Playfield construction is 25 under-playfield #44 bulbs plus one above-playfield #555 bulb on circuit Y and one on circuit V. The latter use exact `Lspot1`/`Lspot2` source centers: the VPW changelog says spotlight bulbs were separated and its ball-shadow code treats those objects as sources. Nearby `gi004`/`gi014` are the separated halo/render passes, not two more sockets; the other 25 physical playfield positions use exact `giNNN` centers. Objects `gi024`, `gi027`, `gi030`, and `gi031` are four rear-wall render pools introduced for backwall illumination, not physical sockets. The ten physical rear #44 sockets are represented by an explicit evenly spaced y=0 projection across the manual's single rear-panel row because the perspective sketch proves row and count but not ten independently measurable centers. The US coin-door branch has two #555 bulbs and the European branch three; cabinet bulbs intentionally have no playfield coordinate. The JSON uses US quantity 39 and documents European quantity 40.
+The official GI schematic fixes 27 playfield emitters on circuits B/Y/V (10/7/10), ten rear-panel emitters on circuit G, and two US or three European coin-door bulbs. Playfield construction is 25 under-playfield #44 bulbs plus one above-playfield #555 bulb on circuit Y and one on circuit V. The latter two are the reflectors above the slingshots; the table's lights `Lspot1`/`Lspot2` stand on their brackets, and the VPW changelog says the spotlight bulbs were separated. Nearby `gi004`/`gi014` are the separated halo/render passes, not two more sockets; the other 25 physical playfield positions use exact `giNNN` centers. Objects `gi024`, `gi027`, `gi030`, and `gi031` are four rear-wall render pools introduced for backwall illumination, not physical sockets. The ten physical rear #44 sockets are represented by an explicit evenly spaced y=0 projection across the manual's single rear-panel row because the perspective sketch proves row and count but not ten independently measurable centers. The US coin-door branch has two #555 bulbs and the European branch three; cabinet bulbs intentionally have no playfield coordinate. The JSON uses US quantity 39 and documents European quantity 40.
 
 Physical multiplicity follows the service maps even when VPW combines light output: Q22 has two modules at one War Machine-front cluster, Q27 has three War Machine modules, Q28 has three moving Iron Monger chest modules at one toy anchor, Q30 has two separately located Mark VI flashers around one combined table pool, and Q31 has two separately located lower-left-ramp emitters around one combined table pool. Lamp 55 likewise drives two separately mapped physical Mark VI emitters through one address while VPW exposes one central pool. Hidden row-10 lamps 73/79/80 are explicit internal nonvisual electrical loads with no invented playfield position; they are not cabinet devices. Cluster anchors preserve the correct construction region and quantity without misclassifying visual fanout as additional hardware.
 

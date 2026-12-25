@@ -1,6 +1,6 @@
 # Iron Man (Stern, 2010)
 
-Coverage: **author-ready - complete physical I/O inventory, PinMAME bindings, wiring, mechanism causality, original-versus-Vault boundary, and recreation behavior validated**
+Coverage: **partial - complete physical I/O inventory, PinMAME bindings, wiring, mechanism causality, original-versus-Vault boundary and recreation behavior validated; the places of the two reflectors above the slingshots are observed only**
 
 ## Identity and evidence precedence
 
@@ -25,6 +25,15 @@ Output 6 commands the orbit up-post and output 12 the center-lane up-post; both 
 ## Lamps, flashers, and controller capacity
 
 Lamp addresses 1-63 are populated, 64-72 are unused, 73/79/80 are hidden clear #555 row-10 bulbs, and 74-78 are unused. Address 55 has quantity two and Q20-23/Q25-32 carry explicit physical quantities, including the two Q31 lower-left-ramp emitters. Those multiplicities are documented cross-edition inferences from the same logical/playfield layout: the numbered callouts are in the 2014 Vault location maps and the exact working table is the Vault VPW, while the 2010 parts book does not number lamp or coil addresses. The original parts drawing shows unnumbered twist-lock sockets over the playfield underside; population of 73/79/80 is likewise a documented cross-edition inference from that construction, Stern's shared-code compatibility, and the later service grid rather than a numbered 2010 callout. Preserve original incandescent construction for every shared emitter, and bind lamp matrix 1-80, GI 0, synthetic game-on 33, explicit unused auxiliary compatibility addresses 51-66, and the 128x32 four-bit DMD. Public solenoids 34-36 are legacy aliases of game-on 33 and are not physical outputs.
+
+## The two reflectors above the slingshots
+
+Both parts lists name two light reflectors (Vault manual page 36: item 7, `545-5409-01`, with retaining clip `535-1532-00`; 2010 parts book page 25: item 5, silver plastic), but neither shows how they are turned. They were measured on photographs of one machine of each edition (`tools/aimed_lamps.py`):
+
+- Left slingshot reflector: held by a bracket on a post, so it can be turned. It was measured on 2 machines, up to 0.025 apart by the second reader and 0.022 by the first; the limit is 0.025. The place (0.271, 0.662) is the middle of these machines, and they stand 0.011 (machine 2010), 0.011 (machine 2014) from it. Each machine is seen on one photograph only, so the height of 120 VPX units is an assumption and the exactness of the place can't be measured; another choice of controls moves the places and the distances by about 0.002. The place that the record had before is that of the bracket, not of the bulb. Its place is therefore observed only. The foot of its bracket is at (0.23, 0.691), up to 0.004 apart on 2 machines.
+- Right slingshot reflector: held by a bracket on a post, so it can be turned. It was measured on 2 machines, up to 0.005 apart; the limit is 0.025. The place (0.74, 0.673) is the middle of these machines, and they stand 0.002 (machine 2010), 0.003 (machine 2014) from it. Each machine is seen on one photograph only, so the height of 120 VPX units is an assumption and the exactness of the place can't be measured; another choice of controls moves the places and the distances by about 0.002. The place that the record had before is that of the bracket, not of the bulb. Its place is therefore observed only. The screw at its lower end is at (0.768, 0.701), up to 0.003 apart on 2 machines.
+
+A second photograph of each machine, taken from another side, would measure the height. A Stern picture that shows how the factory turned the reflectors would settle the places.
 
 ## Author construction checklist
 
@@ -51,3 +60,4 @@ This promotion is deliberately two-dimensional and edition-safe. It reuses only 
 - `runtime.iron-man-vault.boot-start`: exact-ROM compatible-code trace SHA-256 `2b1f7d59482a7428eaf4413dfa3fdf25a5eccc8bdad5479da5532947cecbdab9`; ROM bytes remain external.
 - `evidence/vpx/source-candidate-register/stern/iron-man-2010.json`: deterministic four-tier VPX candidate register with full-table hashes, page identities, decisions, and retained extraction hashes.
 - `human-review.iron-man-original-shared-layout.2026-08-04`: fail-closed reconciliation of both manuals, the reviewed Vault geometry, and three original-product candidate reports; licenses no inference beyond normalized 2D shared layout.
+- `photos.iron-man.2026-12-25`: Photographs of one Vault Edition machine (Pinside market ad 223611, https://pinside.com/pinball/market/classifieds/ad/<number>) and of one original machine (picture 31 of the Pinside gallery of Iron Man), retained under review-artifacts/iron-man-vault-edition-2014/photographs-spotlights/; sources.json there gives the address of each and manifest.json its SHA-256.

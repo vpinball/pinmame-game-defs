@@ -12,11 +12,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -13101,7 +13103,7 @@
       "label": "General illumination master",
       "physical": {
         "location": "Playfield general illumination",
-        "notes": "PinMAME exposes the machine's general illumination as aggregate channel 0. Original 2010 playfield uses incandescent GI; do not project the Vault Edition LED conversion backward. The shared 2D frame uses exact Lspot1/Lspot2 source centers for placement IDs yellow.above-playfield-555 and violet.above-playfield-555. Nearby gi004/gi014 are separated halo/render passes, not additional placement points. The other 25 playfield points are exact reconciled giNNN objects. VPW gi024/gi027/gi030/gi031 are four rear-wall render pools, not physical sockets; the rear-row anchors are explicit evenly spaced projections at y=0 from the reviewed shared layout rather than independently measurable centers. These geometry notes do not transfer Vault bulb inventory, circuit counts, or cabinet construction to the original edition."
+        "notes": "PinMAME exposes the machine's general illumination as aggregate channel 0. Original 2010 playfield uses incandescent GI; do not project the Vault Edition LED conversion backward. The placement IDs yellow.above-playfield-555 and violet.above-playfield-555 are the two reflectors above the slingshots, measured on photographs. The table's lights Lspot1/Lspot2 stand on their brackets. Nearby gi004/gi014 are separated halo/render passes, not additional placement points. The other 25 playfield points are exact reconciled giNNN objects. VPW gi024/gi027/gi030/gi031 are four rear-wall render pools, not physical sockets; the rear-row anchors are explicit evenly spaced projections at y=0 from the reviewed shared layout rather than independently measurable centers. These geometry notes do not transfer Vault bulb inventory, circuit counts, or cabinet construction to the original edition. Left slingshot reflector: held by a bracket on a post, so it can be turned. It was measured on 2 machines, up to 0.025 apart by the second reader and 0.022 by the first; the limit is 0.025. The place (0.271, 0.662) is the middle of these machines, and they stand 0.011 (machine 2010), 0.011 (machine 2014) from it. Each machine is seen on one photograph only, so the height of 120 VPX units is an assumption and the exactness of the place can't be measured; another choice of controls moves the places and the distances by about 0.002. The place that the record had before is that of the bracket, not of the bulb. Its place is therefore observed only. The foot of its bracket is at (0.23, 0.691), up to 0.004 apart on 2 machines. Right slingshot reflector: held by a bracket on a post, so it can be turned. It was measured on 2 machines, up to 0.005 apart; the limit is 0.025. The place (0.74, 0.673) is the middle of these machines, and they stand 0.002 (machine 2010), 0.003 (machine 2014) from it. Each machine is seen on one photograph only, so the height of 120 VPX units is an assumption and the exactness of the place can't be measured; another choice of controls moves the places and the distances by about 0.002. The place that the record had before is that of the bracket, not of the bulb. Its place is therefore observed only. The screw at its lower end is at (0.768, 0.701), up to 0.003 apart on 2 machines."
       },
       "provenance": {
         "source_refs": [
@@ -13276,14 +13278,14 @@
             "id": "gi.master.emitter.yellow.above-playfield-555",
             "provenance": {
               "source_refs": [
-                "human-review.iron-man-original-shared-layout.2026-08-04"
+                "photos.iron-man.2026-12-25"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.230629,
-            "y": 0.685078
+            "x": 0.271,
+            "y": 0.662
           },
           {
             "id": "gi.master.emitter.yellow.04",
@@ -13380,14 +13382,14 @@
             "id": "gi.master.emitter.violet.above-playfield-555",
             "provenance": {
               "source_refs": [
-                "human-review.iron-man-original-shared-layout.2026-08-04"
+                "photos.iron-man.2026-12-25"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.743541,
-            "y": 0.692584
+            "x": 0.74,
+            "y": 0.673
           },
           {
             "id": "gi.master.emitter.violet.05",
@@ -13598,7 +13600,7 @@
             "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       }
     }
   ],
@@ -13893,6 +13895,15 @@
       "locator": "Edition-safe manual/VPX reconciliation: original manual PDF pages 25-26, Vault maps on pages 17/19/21, the reviewed exact VPW frame, and the 309/419/436-point original-product candidate reports with SHA-256 9ed49e4c58e18d6b0e1cbc18dbc489a3ea42d409cec53d9b85cc678c9f5e639b, 216e555ff20da69526fd08666d672bb690b54a1ab9a5e6df135a316a13b3e9df, and aa21d1e7ac6d0a0e59f4c7b090b737f329b2e27c44d441261f4fcb6b88648f21. Conflicting raw centers such as sw37 are never averaged. Licenses only normalized 2D shared-layout positions; original construction remains controlled by the 2010 parts book, and Z/heights, Vault-only hardware, and renderer helpers remain excluded.",
       "sha256": "320c6c34f6333954eb1e1851a073fc5d5b3cab9439ed8cd320f5e8041c2e0b72",
       "uri": "evidence:vpx/source-candidate-register/stern/iron-man-2010.json"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "The owners and sellers who posted the photographs on Pinside",
+      "id": "photos.iron-man.2026-12-25",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of one Vault Edition machine (Pinside market ad 223611, https://pinside.com/pinball/market/classifieds/ad/<number>) and of one original machine (picture 31 of the Pinside gallery of Iron Man), retained under review-artifacts/iron-man-vault-edition-2014/photographs-spotlights/; sources.json there gives the address of each and manifest.json its SHA-256.",
+      "uri": "https://pinside.com/pinball/machine/iron-man/gallery"
     }
   ]
 }

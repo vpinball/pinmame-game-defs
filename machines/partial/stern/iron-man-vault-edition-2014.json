@@ -12,11 +12,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -13103,7 +13105,7 @@
       "label": "General illumination master",
       "physical": {
         "location": "27 playfield bulbs, 10 rear-panel bulbs, and two US coin-door bulbs; European cabinets use three coin-door bulbs",
-        "notes": "The manual fixes playfield circuits B/Y/V at 10/7/10 and rear circuit G at 10. The playfield inventory is 25 under-playfield #44 bulbs plus two above-playfield #555 bulbs: placement IDs yellow.above-playfield-555 and violet.above-playfield-555 use exact Lspot1/Lspot2 source centers. Nearby gi004/gi014 are separated halo/render passes for those spot bulbs, not additional sockets; VPW's changelog says the spotlight bulbs were separated and its ball-shadow code treats Lspot1/Lspot2 as the light sources. The other 25 playfield points are exact reconciled giNNN objects. VPW gi024/gi027/gi030/gi031 are four rear-wall render pools, not physical sockets. Ten rear #44 sockets are projected as an explicitly documented evenly spaced y=0 row because the perspective drawing proves the row/count but not ten exact centers. The US cabinet's two #555 coin-door bulbs intentionally have no playfield coordinate; European cabinets use three instead, for a total physical quantity of 40 rather than 39.",
+        "notes": "The manual fixes playfield circuits B/Y/V at 10/7/10 and rear circuit G at 10. The playfield inventory is 25 under-playfield #44 bulbs plus two above-playfield #555 bulbs: placement IDs yellow.above-playfield-555 and violet.above-playfield-555 are the two reflectors above the slingshots, measured on photographs. The table's lights Lspot1/Lspot2 stand on their brackets. Nearby gi004/gi014 are separated halo/render passes for those spot bulbs, not additional sockets; VPW's changelog says the spotlight bulbs were separated. The other 25 playfield points are exact reconciled giNNN objects. VPW gi024/gi027/gi030/gi031 are four rear-wall render pools, not physical sockets. Ten rear #44 sockets are projected as an explicitly documented evenly spaced y=0 row because the perspective drawing proves the row/count but not ten exact centers. The US cabinet's two #555 coin-door bulbs intentionally have no playfield coordinate; European cabinets use three instead, for a total physical quantity of 40 rather than 39. Left slingshot reflector: held by a bracket on a post, so it can be turned. It was measured on 2 machines, up to 0.025 apart by the second reader and 0.022 by the first; the limit is 0.025. The place (0.271, 0.662) is the middle of these machines, and they stand 0.011 (machine 2010), 0.011 (machine 2014) from it. Each machine is seen on one photograph only, so the height of 120 VPX units is an assumption and the exactness of the place can't be measured; another choice of controls moves the places and the distances by about 0.002. The place that the record had before is that of the bracket, not of the bulb. Its place is therefore observed only. The foot of its bracket is at (0.23, 0.691), up to 0.004 apart on 2 machines. Right slingshot reflector: held by a bracket on a post, so it can be turned. It was measured on 2 machines, up to 0.005 apart; the limit is 0.025. The place (0.74, 0.673) is the middle of these machines, and they stand 0.002 (machine 2010), 0.003 (machine 2014) from it. Each machine is seen on one photograph only, so the height of 120 VPX units is an assumption and the exactness of the place can't be measured; another choice of controls moves the places and the distances by about 0.002. The place that the record had before is that of the bracket, not of the bulb. Its place is therefore observed only. The screw at its lower end is at (0.768, 0.701), up to 0.003 apart on 2 machines.",
         "quantity": 39
       },
       "provenance": {
@@ -13279,14 +13281,14 @@
             "id": "gi.master.emitter.yellow.above-playfield-555",
             "provenance": {
               "source_refs": [
-                "vpx-table.iron-man-vault-vpw-1.0-geometry"
+                "photos.iron-man.2026-12-25"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.230629,
-            "y": 0.685078
+            "x": 0.271,
+            "y": 0.662
           },
           {
             "id": "gi.master.emitter.yellow.04",
@@ -13383,14 +13385,14 @@
             "id": "gi.master.emitter.violet.above-playfield-555",
             "provenance": {
               "source_refs": [
-                "vpx-table.iron-man-vault-vpw-1.0-geometry"
+                "photos.iron-man.2026-12-25"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.743541,
-            "y": 0.692584
+            "x": 0.74,
+            "y": 0.673
           },
           {
             "id": "gi.master.emitter.violet.05",
@@ -13601,7 +13603,7 @@
             "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       }
     }
   ],
@@ -13818,6 +13820,15 @@
       "rights": "NOASSERTION",
       "sha256": "c0abc5d90d77a4cf7c3f0455cff91d4f0b9f7e750264742b987e9ddb30ab7a4b",
       "uri": "external:pinmame-vpx-sources/stern/iron-man-vault-edition-2014/source/Iron Man Vault Edition (Stern 2010) VPW v1.0.vpx"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "The owners and sellers who posted the photographs on Pinside",
+      "id": "photos.iron-man.2026-12-25",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of one Vault Edition machine (Pinside market ad 223611, https://pinside.com/pinball/market/classifieds/ad/<number>) and of one original machine (picture 31 of the Pinside gallery of Iron Man), retained under review-artifacts/iron-man-vault-edition-2014/photographs-spotlights/; sources.json there gives the address of each and manifest.json its SHA-256.",
+      "uri": "https://pinside.com/pinball/machine/iron-man/gallery"
     }
   ]
 }

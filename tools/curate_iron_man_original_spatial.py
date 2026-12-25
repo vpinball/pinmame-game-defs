@@ -7,7 +7,7 @@ from pathlib import Path
 from pinmame_game_defs.jsonio import file_sha256, write_json, write_text
 
 from curate_iron_man import CANDIDATE_REGISTER_PATH, ORIGINAL_KNOWLEDGE, ORIGINAL_MANUAL_SOURCE, build
-from curate_iron_man_vault_spatial import apply_spatial
+from curate_iron_man_vault_spatial import apply_spatial, observed, with_reflectors
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,9 +29,7 @@ def promote() -> None:
 		"acquired_at": "2026-08-04T00:00:00Z",
 	})
 	definition["schema_version"] = 2
-	definition["coverage"]["status"] = "author_ready"
-	definition["coverage"]["missing"] = []
-	definition["coverage"]["dimensions"]["spatial_placement"] = "validated"
+	observed(definition)
 	apply_spatial(
 		definition,
 		geometry_source=SHARED_LAYOUT_SOURCE,
@@ -40,10 +38,9 @@ def promote() -> None:
 		product_label="Iron Man 2010",
 		preserve_existing_gi_construction=True,
 	)
-	write_json(AUTHOR_READY_PATH, definition)
-	write_text(ROOT / "knowledge/stern/iron-man-2010.md", ORIGINAL_KNOWLEDGE)
-	if PARTIAL_PATH.exists():
-		PARTIAL_PATH.unlink()
+	write_json(PARTIAL_PATH, definition)
+	write_text(ROOT / "knowledge/stern/iron-man-2010.md", with_reflectors(ORIGINAL_KNOWLEDGE))
+	AUTHOR_READY_PATH.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
