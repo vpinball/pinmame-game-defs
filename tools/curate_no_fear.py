@@ -17,6 +17,9 @@ from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
+import drawing_callouts
+import no_fear_spatial as places
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,12 +31,15 @@ KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/williams/no-fear-dangerous-sports-1995
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/no-fear-dangerous-sports-1995.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/no-fear-dangerous-sports-1995.md"
 SPATIAL_SEED_PATH = ROOT / "tools/seeds/williams/no-fear-dangerous-sports-1995-spatial.json"
+CALLOUT_SEED_PATH = ROOT / "tools/seeds/williams/no-fear-dangerous-sports-1995-callouts.json"
 LEGACY_ALIAS_SEED_PATH = ROOT / "tools/seeds/williams/no-fear-dangerous-sports-1995-legacy-aliases.json"
 
 PINMAME_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
 CATALOG_SOURCE = f"pinmame.catalog.{PINMAME_REVISION[:12]}"
 CORE_SOURCE = f"pinmame.core.{PINMAME_REVISION[:12]}"
 CONTROLLER_SOURCE = "controller-profile.pinmame-wpc-security"
+REVISION_HISTORY_SOURCE = "manufacturer.williams.no-fear-rom-revisions"
+CALLOUT_SOURCE = "drawing-callouts.no-fear.2026-12-25"
 IDENTITY_SOURCE = "identity.williams.no-fear-dangerous-sports.1995"
 MANUAL_SOURCE = "manual.williams.no-fear-dangerous-sports.1995"
 EDGES_SOURCE = "runtime.no-fear.switch-edges"
@@ -99,7 +105,7 @@ DRIVER_COMPATIBILITY = {
 	"nf_11x": ("identical", "Game ROM 1.1X Export (nofe1_1x.rom)" + S11 + "." + SAME_MAP),
 	"nf_10f": ("identical", "Game ROM 1.0F, the French build (nofe1_0.rom)" + S10 + "; pinned nf.c notes that the revision history names the SL-1 sound ROM's checksum for game revision 1.0." + SAME_MAP),
 	"nf_101": ("identical", "Game ROM 1.01F (nofe1_01.rom), which pinned nf.c names the LED Ghost Fix of the French 1.0 build: it changes lamp-matrix timing against LED ghosting and no controller address or playfield device" + S10 + "." + SAME_MAP),
-	"nf_08x": ("unknown", "Game ROM 0.8X Export Prototype (nofe0_8x.rom)" + S10 + "; pinned nf.c notes that at least one 0.8x machine carried the SL-1 sound ROM." + SAME_MAP + " No retained source says what playfield or hardware this prototype ROM was built for, so its physical compatibility stays unknown."),
+	"nf_08x": ("compatible", "Game ROM 0.8X Export Prototype (nofe0_8x.rom)" + S10 + "; pinned nf.c notes that at least one 0.8x machine carried the SL-1 sound ROM." + SAME_MAP + " Williams' ROM revision history calls 0.8 (17 April 1995) the software for the production of sample games, sixteen days before the production release 1.0, and lists 1.0's changes from it: translations, display, sound and rule changes, broken-switch logic and bug fixes, and no device added, removed or readdressed. The ROM itself is not in the authorized corpus, so its test menus were not run."),
 }
 
 # --- Switch data (switch-matrix.md, switch-locations.md, opto-boards.md) ----------------------------------
@@ -303,7 +309,7 @@ def _spatial_seed() -> dict[str, Any]:
 PROJECTED_PLACEMENTS = frozenset({("switch", 31)})
 
 # Placements on a table light that is a light-map source with no bulb, set where the table throws the light rather than on a
-# modelled socket: the G.I. lights, the raised sign and skull-eye lamps and every flasher light. They are only candidates. An
+# modelled socket: the G.I. lights, the raised sign and skull-eye lamps and every flasher light. They start as candidates. An
 # insert lamp's light sits on its insert, over the socket, and stays observed.
 CANDIDATE_PLACEMENTS = frozenset(
 	{("gi", address) for address in (0, 1, 2)}
@@ -311,16 +317,16 @@ CANDIDATE_PLACEMENTS = frozenset(
 	| {("solenoid", address) for address in (17, 18, 19, 20, 21, 23, 24, 25, 28)}
 )
 LIGHT_MAP_NOTE = (
-	" The table's light is an invisible light-map source with no bulb: it marks where the table throws the light, not a modelled "
-	"socket, so the placement is only a candidate."
+	" The table's light is an invisible light-map source with no bulb: it marks where the table throws the light, not a modelled socket."
 )
 
 
 def located(category: str, address: int, identifier: str, role: str) -> dict[str, Any] | None:
 	"""Located spatial record for one device from the committed placement seed, or None.
 
-	Table-derived placements are ``observed``, citing the table for the coordinate and the script for the binding that
-	picks the object; a projection also cites the manual. No factory location drawing has been checked against them.
+	Table-derived placements start as ``observed``, citing the table for the coordinate and the script for the binding that
+	picks the object; a projection also cites the manual. ``no_fear_spatial`` then puts in the places measured on photographs, and
+	``drawing_callouts`` promotes the table placements that the factory drawing's own callout confirms.
 	A placement in ``CANDIDATE_PLACEMENTS`` sits on a light-map source with no bulb, not on the physical part, and is only a
 	``candidate``.
 	"""
@@ -1157,7 +1163,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				if spatial:
 					extra["spatial"] = spatial
 				if address in {37, 48}:
-					notes += " The list's '(2)' and the ROM's '(2)' make this circuit two bulbs; the table models one light, which is the only placement."
+					notes += " The list's '(2)' and the ROM's '(2)' make this circuit two bulbs; the table models one light for both."
 				if address in {38, 83, 84}:
 					notes += " Its socket is a B-12224 sign lamp assembly raised above the playfield."
 				if address in {82, 85}:
@@ -1224,8 +1230,7 @@ def gi_outputs() -> list[dict[str, Any]]:
 			spatial = located("gi", address, f"gi.string-{string}", "emitter")
 			notes += (
 				f" Retained script: GiCallBack2 UpdateGI switches the light collection {('GI_Top', 'GI_Right', 'GI_Left')[address]} from public GI "
-				f"{address}; its lights are invisible light-map sources with no bulb of their own, so they give only candidate placements, "
-				f"and their number is the table's, not a bulb count."
+				f"{address}; its lights are invisible light-map sources with no bulb of their own."
 			)
 			notes += _spatial_note("gi", address)
 			if spatial:
@@ -1527,6 +1532,26 @@ def source_records() -> list[dict[str, Any]]:
 			"license": "NOASSERTION", "attribution": "Internet Pinball Database contributors",
 			"excerpts": [_excerpt("ipdb-page", "IPDB machine 2852 page, title line to file list", credit="curator, from the retained HTML")],
 		},
+		{
+			"id": REVISION_HISTORY_SOURCE, "kind": "human_review", "uri": "https://www.planetarypinball.com/mm5/Williams/tech/roms/nofear.html",
+			"original_filename": "nofear.html", "sha256": "c50f3520fb97948e908f8e0604f29fa83a511d736eb43143770db1361f9a3f2b", "acquired_at": "2026-12-25T00:41:31Z",
+			"locator": (
+				"Williams' revision history of the No Fear game ROMs, versions 0.8 to 2.3 with their dates, U6 checksums and changes, retained as "
+				"external:pinmame-review-artifacts/no-fear-1995/rom-revision-history/nofear-rom-revisions.html."
+			),
+			"license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "Williams Electronics Games, Inc.; served by Planetary Pinball Supply",
+			"excerpts": [_excerpt("rom-revision-history", "entries of version 1.0, with its changes from revision 0.8, and version 0.8", credit="curator, from the retained HTML")],
+		},
+		{
+			"id": CALLOUT_SOURCE, "kind": "human_review", "uri": f"internal:{CALLOUT_SEED_PATH.relative_to(ROOT).as_posix()}", "sha256": _file_sha256(CALLOUT_SEED_PATH),
+			"locator": (
+				"Check of the placements against the factory location drawings, PDF 108, 110 and 112 (printed 2-35, 2-37 and 2-39): every callout "
+				"read independently on the retained 200 dpi crops, per-page control and callout fits; a table placement whose own callout lands within "
+				"0.07 normalized under both fits is validated (tools/drawing_callouts.py)."
+			),
+			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
+		},
+		*places.sources(),
 		pdf(
 			MANUAL_SOURCE, "manual", MANUAL_NAME,
 			"Williams No Fear: Dangerous Sports operations manual 16-50025-101 (April 1995): a 144-page scan without a text layer (Windows OCR "
@@ -1596,7 +1621,7 @@ def source_records() -> list[dict[str, Any]]:
 
 
 # --- Build ---------------------------------------------------------------------------------------------
-MISSING = ["variant_differences", "spatial_placement"]
+MISSING = ["spatial_placement"]
 
 
 def build() -> dict[str, Any]:
@@ -1623,7 +1648,7 @@ def build() -> dict[str, Any]:
 				"semantic_naming": "validated",
 				"physical_wiring": "validated",
 				"mechanisms": "observed",
-				"variant_coverage": "observed",
+				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
 				"spatial_placement": "observed",
 			},
@@ -1639,6 +1664,8 @@ def build() -> dict[str, Any]:
 		"knowledge": {"path": "knowledge/williams/no-fear-dangerous-sports-1995.md", "status": "complete"},
 		"conflicts": conflicts(),
 	}
+	places.apply_to_definition(definition)
+	drawing_callouts.apply_to_definition(definition, load_json(CALLOUT_SEED_PATH), CALLOUT_SOURCE)
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
@@ -1654,6 +1681,8 @@ def build() -> dict[str, Any]:
 # --- Spatial report ------------------------------------------------------------------------------------
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	devices = definition["inputs"] + definition["outputs"] + definition["displays"]
+	seed = load_json(CALLOUT_SEED_PATH)
+	check = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed["limit"])
 	statuses: dict[str, list[str]] = {"validated": [], "observed": [], "candidate": []}
 	without: list[str] = []
 	not_applicable_count = 0
@@ -1682,6 +1711,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"embedded_script_sha256": SCRIPT_SHA256,
 			"manual_sha256": MANUAL_SHA256,
 			"spatial_seed_sha256": _file_sha256(SPATIAL_SEED_PATH),
+			"callout_seed_sha256": _file_sha256(CALLOUT_SEED_PATH),
 		},
 		"extraction": {
 			"fail_closed": True,
@@ -1697,49 +1727,50 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"projection_classes": {
 			"switch": (
 				"The retained table's object for the switch (trigger, spinner, target, kicker or slingshot wall), chosen by what the script "
-				"binds. One projection: the trough-stack (jam) opto 31, which the table does not model, sits on the trough kicker sw32 at the "
-				"eject end, where the manual's trough boards put the jam position."
+				"binds, validated where the switch drawing's own callout agrees. One projection: the trough-stack (jam) opto 31, which the table does "
+				"not model, sits on the trough kicker sw32 at the eject end, where the manual's trough boards put the jam position."
 			),
 			"lamp": (
-				"The light the script maps through vpmMapLights AllLamps (TimerInterval = lamp number), at its own centre. An insert lamp's "
-				"light sits on its insert, over the socket; the raised sign lights 38, 83 and 84 and the skull's eye lights 82 and 85 are "
-				"invisible light-map sources with no bulb, so those placements are only candidates. 37 and 48 are two-bulb circuits with one "
-				"table light each. 58 is not fitted and the cabinet button lamps 86-88 are not applicable."
+				"The light the script maps through vpmMapLights AllLamps (TimerInterval = lamp number), at its own centre, validated where the "
+				"lamp drawing's callout agrees. An insert lamp's light sits on its insert, over the socket; the raised sign lights 38, 83 and 84 "
+				"and the skull's eye lights 82 and 85 are invisible light-map sources. The two bulbs of 37 and of 48 are placed at their sockets on "
+				"photographed undersides. 58 is not fitted and the cabinet button lamps 86-88 are not applicable."
 			),
 			"solenoid": (
 				"The object the solenoid callback moves or lights: the popper, eject and trough kickers, the impulse-plunger triggers of the "
-				"auto plunger and kickback, the magnet triggers, the drop target wall, the slingshot walls, the skull jaw primitive at its "
-				"stored position, the flippers, and the flasher lights. The flasher lights are invisible light-map sources with no bulb, so "
-				"their placements are only candidates, and the skull flasher 21's one light stands for its two playfield bulbs. The flasher "
-				"circuits 20, 21 and 23 carry insert-panel bulbs as well; only their playfield bulbs are placed. The backbox flashers 22, 26 "
-				"and 27 and the knocker are not applicable."
+				"auto plunger and kickback, the magnet triggers, the drop target wall, the slingshot walls and the skull jaw primitive at its "
+				"stored position, validated where the solenoid drawing's callout agrees. The flipper windings are placed at their shafts and the "
+				"flashers 17, 19, 20, 23, 25 and 28 at their sockets or bulbs on photographed undersides. The flasher lights 18, 21 and 24 are light-map "
+				"sources, and the skull flasher 21's one light stands for its two playfield bulbs. The flasher circuits 20, 21 and 23 carry "
+				"insert-panel bulbs as well; only their playfield bulbs are placed. The backbox flashers 22, 26 and 27 and the knocker are not applicable."
 			),
 			"gi": (
-				"The lights of the table's GI_Top, GI_Right and GI_Left collections, which UpdateGI switches from public GI 0, 1 and 2 and whose "
-				"split agrees with the ROM's PLAYFIELD TOP, RIGHT and LEFT names; they are invisible light-map sources with no bulb, so the "
-				"placements are only candidates, and their number is not a bulb count. The insert-panel strings 3 and 4 are not applicable."
+				"The sockets that photographed undersides show in the holes of the bare board. A socket is validated in its string where the table "
+				"lights it with that string and two independent readings find the string's feed wires at it; the others hang on yellow jumpers and "
+				"stay observed, or candidate where no link was traced. Three emitters keep the place of the table's light. The insert-panel strings 3 and 4 are not applicable."
 			),
 		},
+		"drawing_callout_check": drawing_callouts.summary(seed, check, CALLOUT_SEED_PATH.relative_to(ROOT).as_posix(), _file_sha256(CALLOUT_SEED_PATH)),
+		"photo_register": places.report(),
 		"unresolved_geometry": [
-			"No factory location drawing has been checked against the table: none of the placements is validated. The flasher, G.I. "
-			"and raised lamp placements are candidates and every other placement is observed. The manual's lamp (2-35), switch (2-37) "
-			"and solenoid/flashlamp (2-39) drawings carry numbered callouts that a drawing callout check could compare with these "
-			"placements.",
-			"The trough-stack opto 31 is projected onto the trough kicker sw32; the table models no jam position.",
-			"The playfield G.I. strings 0-2 carry only candidate placements: the table's light-map sources model no bulb, and no drawing "
-			"or other source locates or counts the playfield bulbs on each string.",
-			"The flasher lights and the raised lamps 38, 82, 83, 84 and 85 carry only candidate placements: the table's lights are "
-			"light-map sources with no bulb, set where the table throws the light, so they do not locate the sockets.",
-			"Lamps 37 and 48 and the skull flasher 21's playfield pair light two bulbs each and the table models one light for each, so "
-			"one bulb of each has no placement.",
-			"Flasher 19's bulb count: the Solenoid/Flashlamp Table, its two copies and the flashlamp wiring drawing print one #906, the "
-			"locations list prints two; the record follows the table and places the table's single light.",
+			"The raised sign lamps 38, 83 and 84 and the top-left flasher 24 on the back panel: the drawings' callouts end more than 0.07 from the table's "
+			"light-map lights, and the board has no hole for them. A photograph from above with the ramps in place, fitted with a camera over parts "
+			"of known height, would place them.",
+			"The skull flasher 21's playfield pair has one table light. A photograph into the opened skull would place both bulbs.",
+			"The trough optos 31-35: their balloons stand above the trough. The table's trough kickers place them roughly, and the jam opto 31 is projected "
+			"onto the eject-end kicker.",
+			"The two entrance optos of the underground trough, 37 and 38: the ends of the switch drawing's callouts lie on neither entrance. The trough hangs "
+			"below the board, so the photographed undersides do not place them either; the trough removed from the playfield would.",
+			"The auto plunger (2), kickback (4) and trough (14) coils and the switches 55 and 61: their callouts end 0.07 to 0.09 from the table's objects.",
+			"The playfield G.I.: sockets that hang on yellow jumpers have no feed wire of their own to name their string, emitter 4 of string 1 is hidden "
+			"by the underground trough, and sleeved wires show that some bulbs may stand above the board. Tracing the harness on a stripped machine "
+			"would settle all three.",
+			"Flasher 19's bulb count: the Solenoid/Flashlamp Table, its two copies and the flashlamp wiring drawing print one #906 and three photographed "
+			"undersides show one socket on its board; the locations list prints two.",
 		],
 		"promotion_decision": (
-			"partial: every fitted playfield device has an observed placement or a controlled not-applicable record except the flashers, "
-			"the raised lamps 38, 82, 83, 84 and 85 and the three playfield G.I. strings, which carry only candidate light-map positions; "
-			"no placement has been validated against the manual's location drawings, the jam opto is projected, and lamps 37 and 48 and "
-			"the skull flasher 21 lack a placement for their second playfield bulb."
+			"partial: the flippers, the flashers under the board and every device whose callout agrees are validated; the raised sign lamps, the top-left "
+			"flasher, the skull flasher's pair, the trough optos and most of the G.I. strings' membership are not."
 		),
 	}
 
@@ -1767,6 +1798,13 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 	]
 	lines += [f"- **{name}:** {text}" for name, text in report["projection_classes"].items()]
+	callouts = report["drawing_callout_check"]
+	lines += ["", "## Drawing callout check", "", callouts["rule"], "", f"{callouts['validated']} of {callouts['checked']} checked placements agree. The others:", ""]
+	lines += [
+		f"- `{identifier}`: callout {item['label']} on {item['page']}, " + (item["reason"] if "reason" in item else f"{max(item['control_offset'], item['callout_offset']):.3f} away") + "."
+		for identifier, item in callouts["not_validated"].items()
+	]
+	lines += places.render(report["photo_register"])
 	lines += ["", "## Unresolved physical geometry", ""]
 	lines += [f"- {item}" for item in report["unresolved_geometry"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
@@ -1787,6 +1825,7 @@ def generate(root: Path = ROOT) -> Path:
 
 
 def check(root: Path = ROOT) -> None:
+	places.verify_retained()
 	if AUTHOR_READY_PATH.exists():
 		raise RuntimeError(f"Stale No Fear author-ready artifact: {AUTHOR_READY_PATH}")
 	definition = build()

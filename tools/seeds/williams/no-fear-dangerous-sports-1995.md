@@ -1,9 +1,10 @@
 # No Fear: Dangerous Sports (Williams, 1995)
 
 Coverage: **partial - every I/O address, controller binding, polarity and wiring detail is
-source-reconciled from the manual, the ROM's own service tests and a retained known-working table;
-`variant_differences` is missing because no source says what hardware the 0.8X prototype ROM was built
-for, and `spatial_placement` because no placement has been checked against the manual's location drawings**
+source-reconciled from the manual, the ROM's own service tests and a retained known-working table, and most
+placements are validated by the factory drawings or by photographs of wired undersides;
+`spatial_placement` is missing because the raised sign lamps, the back-panel flasher, the skull flasher's
+bulbs, the trough optos and most of the G.I. wiring have no such check**
 
 ## Identity and evidence precedence
 
@@ -14,8 +15,11 @@ the nine `nf_*` drivers: `nf_23x` (game ROM 2.3X Export, the parent; the ROM ide
 PINBALL / 50025 REV. 2.3 X`), `nf_23`, `nf_23f` (French), `nf_22`, `nf_20` and `nf_11x` (all with the S1.1
 sound set), `nf_10f` (French 1.0 with the S1.0 sound set), `nf_101` (1.01F, which pinned `nf.c` names the
 LED Ghost Fix of the French build) and `nf_08x` (an export prototype). All share one `nfGameData` on
-`wpc_mSecurityS`. The prototype stays `unknown` for physical compatibility: nothing retained says what
-playfield it ran on.
+`wpc_mSecurityS`. Williams' own revision history dates 0.8 to 17 April 1995, "the release of software for
+production of sample games", sixteen days before the production release 1.0. The changes it lists for 1.0 are
+translations, display, sound and rule changes, broken-switch logic and bug fixes, with no device added, removed
+or readdressed, so `nf_08x` is `compatible`. That ROM is not in the authorized corpus, so its own test menus were
+not run.
 
 Evidence precedence: the retained known-working table `No Fear (Williams 1995) VPW v1.1.1.vpx` (VPW, after
 Ninuzzu's original; `cGameName = "nf_23x"`, `HandleMechanics = 0`) controls runtime binding and the coils'
@@ -162,8 +166,6 @@ that order. The retained table switches its `GI_Top`, `GI_Right` and `GI_Left` c
 - The magnets' real dynamics (pull strength, duty, how the breakers trip) are not in any retained source;
   the table's fixed-speed approximation is what a recreation consumes.
 - The skull jaw's travel and spring return are not dimensioned; T.19 proves only which outputs fire.
-- What the 0.8X prototype ROM expects. Its own test menu, or a description of a prototype playfield, would
-  settle whether it matches production hardware.
 
 ## Wiring notes
 
@@ -185,23 +187,36 @@ addresses and their fitment agree, so each record follows the reading named here
 
 ## Spatial status and why the record stays partial
 
-Fitted playfield switches, coils, flashers and lamps are placed from the
-retained table's objects (964 x 2162 units). The object for each device is the one the script binds: the
-trigger, spinner, target, kicker or slingshot wall for a switch; the light `lNN` that `vpmMapLights
-AllLamps` maps for a lamp; the kicker, impulse-plunger trigger, magnet trigger, drop target wall, skull jaw
-primitive, flipper or flasher light for an output. One projection is disclosed: the jam opto 31, which the
-table does not model, sits on the trough kicker `sw32` at the eject end, where the manual's trough boards
-put it.
+The coordinates are those of the retained table (964 x 2162 units). Three kinds of evidence place the parts:
 
-Switch, coil and insert lamp placements are `observed`: an insert lamp's light sits on its insert, over the
-socket. The flasher lights, the raised sign lights 38, 83 and 84, the skull's eye lights 82 and 85 and the
-lights of the table's `GI_Top`, `GI_Right` and `GI_Left` collections are invisible light-map sources with no
-bulb, set where the table throws the light, so those placements are only candidates; the G.I. lights neither
-locate nor count the strings' bulbs. No factory location drawing has been checked against any placement yet;
-the manual's lamp (2-35), switch (2-37) and solenoid/flashlamp (2-39) drawings carry numbered callouts that a
-callout check could compare. Lamps 37 and 48 have one table light each for two bulbs, and the skull flasher
-21 has one light for its two playfield bulbs. `reports/spatial/williams/no-fear-dangerous-sports-1995.md`
-lists the open items.
+- **The table's objects.** The object for each device is the one the script binds: the trigger, spinner, target,
+  kicker or slingshot wall for a switch; the light `lNN` that `vpmMapLights AllLamps` maps for a lamp; the
+  kicker, impulse-plunger trigger, magnet trigger, drop target wall or skull jaw primitive for an output.
+- **The factory location drawings** (2-35, 2-37 and 2-39). Their outlines fit the board to about 0.002, and a
+  table place is validated when its own callout ends within 0.07 of it. The callouts of the auto plunger (2),
+  the kickback (4), the trough coil (14), the top-left flasher (24), the sign lamps 38, 83 and 84 and the
+  switches 55 and 61 end farther away, so those stay as the table has them.
+- **Photographs of four wired undersides**, fitted to a flat scan of the bare board over its screw holes. They
+  place the flipper shafts, the flashers 17, 19, 20, 23, 25 and 28, both bulbs of the autofire lamps 37 and 48
+  and the G.I. sockets.
+
+Flasher 19 has its own small board just in front of lamp 21's socket; the table puts both lights on one spot.
+The two sockets of an autofire insert stand on bent brackets on either side of the flasher 25 bulb, so their
+places differ by up to 0.02 between machines.
+
+**G.I.** The undersides show eight sockets that the table does not light and an empty hole under one of its
+lights. The table also gives string 1 four sockets on the left side, at y .346, .330, .282 and .204, that
+belong to string 3 (PLAYFIELD LEFT): a jumper chain joins them, and on one machine the yellow and white-yellow
+wires of string 3 stand at both its ends. The feeds of string 1 (brown), string 2 (orange) and string 3 (yellow)
+each reach only a few sockets; the others hang on plain yellow jumpers. The pair at x .195, y .171 and x .153,
+y .181 has no traced link to either string. `evidence/excerpts/williams.no-fear-dangerous-sports.1995/gi-sockets-and-wires.md` lists
+every socket and its wires. Sleeved wires also run up to the top side, so bulbs above the board may be missing.
+
+**Open.** The jam opto 31 is projected onto the trough kicker `sw32`, and the drawing's balloons 31-35 stand above
+the trough instead of on the optos. The drawing's callouts for the underground trough's entrances (37 and 38) end
+on neither entrance, in an order that the ROM's T.18 test contradicts, so both keep the table's places. The skull
+flasher 21 has one light for its two playfield bulbs. `reports/spatial/williams/no-fear-dangerous-sports-1995.md`
+lists the open items and what would settle them.
 
 ## Author construction checklist
 
@@ -223,6 +238,10 @@ lists the open items.
 - Pinned PinMAME `46e1a01a` `src/wpc/sims/wpc/prelim/nf.c`, `src/wpc/wpc.c`, `src/wpc/core.c`.
 - ROM service tests T.1, T.4, T.5, T.6, T.8, T.12, T.16, T.18 and T.19 on `nf_23x`, summarized under
   `evidence/runtime/wpc-security/`.
+- Williams' ROM revision history for No Fear, served by Planetary Pinball, transcribed for versions 0.8 and 1.0.
+- Sale advertisements 169130, 171874, 188052 and 214331 on Pinside: the wired undersides of four machines, with a
+  flat scan of a bare board; the measurements are in
+  `tools/seeds/williams/no-fear-dangerous-sports-1995-photo-register.json`.
 - The retained table `No Fear (Williams 1995) VPW v1.1.1.vpx` (SHA-256 `3523285c...`) and its embedded
   script, with a 1,703-file extraction manifest; the placement seed
   `tools/seeds/williams/no-fear-dangerous-sports-1995-spatial.json`.

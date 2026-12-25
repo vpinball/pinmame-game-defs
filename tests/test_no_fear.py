@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -7,6 +8,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,7 +16,10 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import curate_no_fear as curator  # noqa: E402
+import drawing_callouts  # noqa: E402
 import no_fear_runtime_evidence as evidence_tool  # noqa: E402
+import no_fear_spatial as places  # noqa: E402
+import playfield_register  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "williams" / "no-fear-dangerous-sports-1995.json"
 AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "williams" / "no-fear-dangerous-sports-1995.json"
@@ -61,11 +66,14 @@ class NoFearTests(unittest.TestCase):
 		drivers = {driver["id"]: driver for driver in self.definition["drivers"]}
 		self.assertEqual(DRIVER_IDS, set(drivers))
 		self.assertEqual("nf_23x", self.definition["drivers"][0]["id"])
-		self.assertEqual({"nf_08x"}, {k for k, v in drivers.items() if v["physical_compatibility"] == "unknown"})
+		self.assertEqual({"nf_08x"}, {k for k, v in drivers.items() if v["physical_compatibility"] == "compatible"})
 		self.assertEqual(DRIVER_IDS - {"nf_08x"}, {k for k, v in drivers.items() if v["physical_compatibility"] == "identical"})
 		self.assertIn(evidence_tool.IDENTIFICATION.replace("NO FEAR PINBALL / ", ""), drivers["nf_23x"]["variant_notes"])
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["variant_differences", "spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
+		history = (EXCERPT_DIRECTORY / "rom-revision-history.md").read_text(encoding="utf-8")
+		for phrase in ("Changes from revision 0.8:", "Date: April 17, 1995", "This is the release of software for production of sample games."):
+			self.assertIn(phrase, history)
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("complete", self.definition["knowledge"]["status"])
 		self.assertFalse(AUTHOR_READY_PATH.exists())
@@ -221,7 +229,7 @@ class NoFearTests(unittest.TestCase):
 				cited.update(placement["provenance"]["source_refs"])
 		sources = {source["id"]: source for source in self.definition["sources"]}
 		self.assertLessEqual(cited, set(sources))
-		self.assertEqual(set(sources), cited | {curator.CATALOG_SOURCE, curator.VPX_EXTRACTION_SOURCE})
+		self.assertEqual(set(sources), cited | {curator.CATALOG_SOURCE, curator.VPX_EXTRACTION_SOURCE, curator.REVISION_HISTORY_SOURCE})
 		excerpts = set()
 		for source in sources.values():
 			self.assertIn("license", source)
@@ -241,41 +249,38 @@ class NoFearTests(unittest.TestCase):
 
 	def test_placements_are_in_range_unique_and_quantities_align(self) -> None:
 		ids = []
-		candidates = []
+		by_status: dict[str, set[str]] = {"validated": set(), "observed": set(), "candidate": set()}
 		for item in self.definition["inputs"] + self.definition["outputs"] + self.definition["displays"]:
 			spatial = item.get("spatial")
 			if not spatial or spatial["status"] == "not_applicable":
 				continue
-			group = item["binding"]["group"]
-			category = {curator.SWITCH_GROUP: "switch", curator.SOLENOID_GROUP: "solenoid", curator.LAMP_GROUP: "lamp", curator.GI_GROUP: "gi"}[group]
-			# Light-map sources with no bulb (G.I., flashers, raised lamps) are only candidates; every other placement is observed.
-			expected = "candidate" if (category, item["binding"]["device"]) in curator.CANDIDATE_PLACEMENTS else "observed"
-			self.assertEqual(expected, spatial["status"], item["id"])
-			if item["kind"] == "flasher" or category == "gi":
-				self.assertEqual("candidate", expected, item["id"])
-			if expected == "candidate":
-				candidates.append(item["id"])
+			statuses = [placement["provenance"]["status"] for placement in spatial["placements"]]
+			self.assertEqual(min(statuses, key=("candidate", "observed", "validated").index), spatial["status"], item["id"])
+			by_status[spatial["status"]].add(item["id"])
 			for placement in spatial["placements"]:
 				ids.append(placement["id"])
-				self.assertEqual(expected, placement["provenance"]["status"], placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
 				for value in (placement["x"], placement["y"]):
 					self.assertLessEqual(len(f"{value:.10f}".rstrip("0").split(".")[1]), 6, placement["id"])
-				refs = placement["provenance"]["source_refs"]
-				self.assertLessEqual({curator.VPX_TABLE_SOURCE, curator.VPX_SCRIPT_SOURCE}, set(refs), placement["id"])
-				self.assertEqual((category, item["binding"]["device"]) in curator.PROJECTED_PLACEMENTS, curator.MANUAL_SOURCE in refs, placement["id"])
+				refs = set(placement["provenance"]["source_refs"])
+				if placement["provenance"]["status"] == "validated":
+					self.assertTrue(refs & {places.REGISTER_SOURCE, curator.CALLOUT_SOURCE}, placement["id"])
+				if places.REGISTER_SOURCE not in refs:
+					self.assertLessEqual({curator.VPX_TABLE_SOURCE, curator.VPX_SCRIPT_SOURCE}, refs, placement["id"])
 			quantity = item.get("physical", {}).get("quantity")
 			if quantity is not None and item["kind"] in {"lamp", "flasher"}:
 				self.assertGreaterEqual(quantity, len(spatial["placements"]), item["id"])
 		self.assertEqual(len(ids), len(set(ids)))
 		report = load(SPATIAL_REPORT_PATH)
 		self.assertEqual([], report["without_placements"])
-		self.assertEqual([], report["placement_status"]["validated"])
+		for status, expected in by_status.items():
+			self.assertEqual(sorted(expected), report["placement_status"][status], status)
+		self.assertEqual({"device.skull-flasher", "device.top-left-flasher", "gi.string-1", "lamp.matrix-38", "lamp.matrix-83", "lamp.matrix-84"}, by_status["candidate"])
 		self.assertEqual(
-			{("gi", 0), ("gi", 1), ("gi", 2)} | {("lamp", a) for a in (38, 82, 83, 84, 85)} | {("solenoid", a) for a in (17, 18, 19, 20, 21, 23, 24, 25, 28)},
-			set(curator.CANDIDATE_PLACEMENTS),
+			{"device.auto-plunger", "device.kickback", "device.trough-eject", "gi.string-2", "gi.string-3", "lamp.matrix-48"}
+			| {f"switch.matrix-{address}" for address in (31, 32, 33, 34, 35, 37, 38, 55, 61)},
+			by_status["observed"],
 		)
-		self.assertEqual(sorted(candidates), report["placement_status"]["candidate"])
 		seed = load(curator.SPATIAL_SEED_PATH)
 		self.assertEqual("sw32", seed["switch"]["31"][0]["object"])
 		self.assertEqual({"3": "RightMagnet", "5": "CenterMagnet", "6": "LeftMagnet"}, {a: seed["solenoid"][a][0]["object"] for a in ("3", "5", "6")})
@@ -286,6 +291,72 @@ class NoFearTests(unittest.TestCase):
 		# Only fitted playfield devices are placed: no backbox flasher, unfitted driver or cabinet device.
 		for address in (7, 9, 13, 22, 26, 27):
 			self.assertNotIn(str(address), seed["solenoid"])
+
+	def test_the_factory_callouts_decide_every_table_placement(self) -> None:
+		seed = load(curator.CALLOUT_SEED_PATH)
+		placements = drawing_callouts.placements_of(self.definition)
+		self.assertEqual(set(placements), set(seed["checks"]) | set(seed["excluded_checks"]))
+		self.assertFalse(set(seed["checks"]) & set(seed["excluded_checks"]))
+		self.assertFalse(set(seed["checks"]) & places.placed_by_photograph())
+		decisions = drawing_callouts.evaluate(seed, placements, seed["limit"])
+		statuses = {placement["id"]: placement["provenance"]["status"] for item in self.definition["inputs"] + self.definition["outputs"] for placement in (item.get("spatial") or {}).get("placements", [])}
+		for identifier, decision in decisions["placements"].items():
+			self.assertEqual(decision["agrees"], statuses[identifier] == "validated", identifier)
+		for page in decisions["pages"].values():
+			self.assertEqual(10, page["controls"])
+			self.assertLess(page["control_loo_max"], 0.01)
+		# The drawing's underground-trough callouts end on neither entrance, so they decide nothing.
+		for address in (31, 32, 33, 34, 35, 37, 38):
+			self.assertIn(f"switch.matrix-{address}.sensor", seed["excluded_checks"])
+
+	def test_photographs_enclose_every_measured_place(self) -> None:
+		register = places.register()
+		self.assertLessEqual(max(page.get("leave_one_out_max", 0) for page in register["pages"].values()), 0.006)
+		extrapolated = {name for name, item in register["positions"].items() if not item["enclosed"]}
+		self.assertEqual({places.GI_HOLES[0][number] for number in (13, 14, 16, 17, 18)}, extrapolated)
+		for name in extrapolated:
+			self.assertEqual({"underside-171874", "underside-188052"}, set(register["positions"][name]["extrapolation"]["pages"]))
+		placements = {p["id"]: p for item in self.definition["outputs"] for p in (item.get("spatial") or {}).get("placements", [])}
+		for identifier, (name, status, _) in places.MEASURED.items():
+			self.assertEqual(places.measured(name), (placements[identifier]["x"], placements[identifier]["y"]), identifier)
+			self.assertEqual(status, placements[identifier]["provenance"]["status"], identifier)
+		# A read that wanders beyond the limit, or a place that no photograph encloses, is refused.
+		moved = copy.deepcopy(places._seed())
+		moved["pages"]["underside-169130"]["reads"]["flipper shaft end in the lower left flipper shaft hole"]["pixel"][0] += 120
+		with self.assertRaisesRegex(ValueError, "lower left flipper shaft hole"):
+			playfield_register.evaluate(moved, places.table_objects())
+		few = copy.deepcopy(places._seed())
+		del few["positions"]["hole at x.525 y.027"]["extrapolation"]
+		outside = playfield_register.evaluate(few, places.table_objects())
+		self.assertFalse(outside["positions"]["hole at x.525 y.027"]["enclosed"])
+		with mock.patch.object(places, "register", return_value=outside), self.assertRaisesRegex(RuntimeError, "No photograph encloses"):
+			places.measured("hole at x.525 y.027")
+		self.assertEqual(5, SPATIAL_REPORT_PATH.with_suffix(".md").read_text(encoding="utf-8").count("the photographs disagree by"))
+		self.assertEqual(5, self.gi[0]["physical"]["notes"].count("the photographs disagree by"))
+
+	def test_general_illumination_follows_the_sockets(self) -> None:
+		numbers = {address: [int(p["id"].rsplit(".", 1)[1]) for p in self.gi[address]["spatial"]["placements"]] for address in (0, 1, 2)}
+		self.assertEqual({0: [n for n in range(1, 22) if n not in {6, 7, 8, 10, 11}], 1: list(range(1, 9)), 2: list(range(1, 9))}, numbers)
+		validated = {(address, int(p["id"].rsplit(".", 1)[1])) for address in (0, 1, 2) for p in self.gi[address]["spatial"]["placements"] if p["provenance"]["status"] == "validated"}
+		self.assertEqual({(0, 15), (1, 4), (2, 4)}, validated)
+		self.assertEqual({f"gi.string-1.emitter.{number}" for number in (6, 7, 8, 10, 11)}, set(places.RETIRED_GI))
+		self.assertEqual("candidate", next(p for p in self.gi[0]["spatial"]["placements"] if p["id"].endswith(".21"))["provenance"]["status"])
+		sockets = (EXCERPT_DIRECTORY / "gi-sockets-and-wires.md").read_text(encoding="utf-8")
+		for address, emitters in numbers.items():
+			for number in emitters:
+				if (address, number) != (0, 4):
+					self.assertIn(f"| gi.string-{address + 1}.emitter.{number} |", sockets)
+		for number in (4, 5, 8):
+			self.assertIn("thick yellow and white-yellow", next(line for line in sockets.splitlines() if f"gi.string-3.emitter.{number} " in line))
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "review artifacts root is not configured")
+	def test_the_retained_pictures_and_drawings_match_their_digests(self) -> None:
+		places.verify_retained()
+		root = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
+		self.assertGreater(drawing_callouts.verify_retained(load(curator.CALLOUT_SEED_PATH), ROOT, None, root), 3)
+		history = root / "no-fear-1995" / "rom-revision-history" / "nofear-rom-revisions.html"
+		source = next(item for item in self.definition["sources"] if item["id"] == curator.REVISION_HISTORY_SOURCE)
+		self.assertEqual(source["sha256"], hashlib.sha256(history.read_bytes()).hexdigest())
 
 	@unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained VPX evidence root is not configured")
 	def test_the_retained_vpx_extraction_matches_its_pinned_identity(self) -> None:
@@ -336,15 +407,15 @@ class NoFearTests(unittest.TestCase):
 
 	def test_no_artifact_names_another_machines_driver_or_record(self) -> None:
 		catalog = load(ROOT / "catalog" / "pinmame.json")
-		# Catalog driver ids that are ordinary words in this record's prose, and the retained table's version "v1.1.1".
-		ordinary_words = {"pinball", "real", "rock", "v1"}
+		# Catalog driver ids that are ordinary words in this record's prose or name its NASCAR mode, and the retained table's version "v1.1.1".
+		ordinary_words = {"nascar", "pinball", "real", "rock", "v1"}
 		forbidden = ({driver["id"] for driver in catalog["drivers"]} - DRIVER_IDS - ordinary_words) | (
 			{machine["id"] for machine in catalog["machines"]} - {"williams.no-fear-dangerous-sports.1995"}
 		)
 		self.assertIn("corv_21", forbidden)
 		paths = [
 			DEFINITION_PATH, KNOWLEDGE_PATH, SPATIAL_REPORT_PATH, SPATIAL_REPORT_PATH.with_suffix(".md"),
-			ROOT / "tools" / "curate_no_fear.py", ROOT / "tools" / "no_fear_runtime_evidence.py",
+			ROOT / "tools" / "curate_no_fear.py", ROOT / "tools" / "no_fear_spatial.py", ROOT / "tools" / "no_fear_runtime_evidence.py",
 			*sorted((ROOT / "tools" / "seeds" / "williams").glob("no-fear-dangerous-sports-1995*")),
 			*[RUNTIME_DIRECTORY / filename for filename in evidence_tool.RUNS],
 			*sorted(SCENARIO_DIRECTORY.glob("nf-*.json")),
@@ -360,7 +431,7 @@ class NoFearTests(unittest.TestCase):
 		self.assertEqual(curator.KNOWLEDGE_SEED_PATH.read_bytes(), KNOWLEDGE_PATH.read_bytes())
 		self.assertNotIn(b"\r", KNOWLEDGE_PATH.read_bytes())
 		note = KNOWLEDGE_PATH.read_text(encoding="utf-8")
-		for phrase in ("ball accelerator", "underground trough", "skull", "spatial_placement", "112 and 116", "114 and 118", "0.8X"):
+		for phrase in ("ball accelerator", "underground trough", "skull", "spatial_placement", "112 and 116", "114 and 118", "nf_08x"):
 			self.assertIn(phrase.casefold(), note.casefold(), phrase)
 		with self.assertRaises(RuntimeError):
 			original = KNOWLEDGE_PATH.read_bytes()

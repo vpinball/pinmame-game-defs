@@ -150,7 +150,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 144 | 1995 | Dirty Harry | Williams | partial | 94% |
 | 145 | 1995 | Jack•Bot | Williams | partial | 88% |
 | 146 | 1995 | Johnny Mnemonic | Williams | author_ready | 100% |
-| 147 | 1995 | No Fear: Dangerous Sports | Williams | partial | 88% |
+| 147 | 1995 | No Fear: Dangerous Sports | Williams | partial | 94% |
 | 148 | 1994 | U.S.A. Football (Redemption, P08) | Alvin G | partial | 6% |
 | 149 | 1994 | Corvette | Bally | partial | 81% |
 | 150 | 1994 | Popeye Saves the Earth | Bally | partial | 19% |

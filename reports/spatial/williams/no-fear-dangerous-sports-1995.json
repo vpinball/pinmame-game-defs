@@ -10,6 +10,135 @@
     "x": "x/964; 0=left, 1=right",
     "y": "y/2162; 0=rear/backglass, 1=apron/player"
   },
+  "drawing_callout_check": {
+    "checked": 98,
+    "limit": 0.07,
+    "not_validated": {
+      "device.auto-plunger.effect": {
+        "callout_offset": 0.0939,
+        "control_offset": 0.0642,
+        "label": "2",
+        "page": "pdf-112"
+      },
+      "device.kickback.effect": {
+        "callout_offset": 0.0503,
+        "control_offset": 0.0756,
+        "label": "4",
+        "page": "pdf-112"
+      },
+      "device.top-left-flasher.emitter": {
+        "callout_offset": 0.0939,
+        "control_offset": 0.1139,
+        "label": "24",
+        "page": "pdf-112"
+      },
+      "device.trough-eject.effect": {
+        "callout_offset": 0.0627,
+        "control_offset": 0.078,
+        "label": "14",
+        "page": "pdf-112"
+      },
+      "lamp.matrix-38.emitter": {
+        "callout_offset": 0.1129,
+        "control_offset": 0.1123,
+        "label": "38",
+        "page": "pdf-108"
+      },
+      "lamp.matrix-83.emitter": {
+        "callout_offset": 0.0865,
+        "control_offset": 0.0929,
+        "label": "83",
+        "page": "pdf-108"
+      },
+      "lamp.matrix-84.emitter": {
+        "callout_offset": 0.0691,
+        "control_offset": 0.0719,
+        "label": "84",
+        "page": "pdf-108"
+      },
+      "switch.matrix-55.sensor": {
+        "callout_offset": 0.065,
+        "control_offset": 0.0732,
+        "label": "55",
+        "page": "pdf-110"
+      },
+      "switch.matrix-61.sensor": {
+        "callout_offset": 0.0892,
+        "control_offset": 0.0686,
+        "label": "61",
+        "page": "pdf-110"
+      }
+    },
+    "pages": {
+      "pdf-108": {
+        "callout_fit_pairs": 56,
+        "callout_loo_max": 0.0691,
+        "callout_pairs": 58,
+        "control_loo_max": 0.0072,
+        "control_rms": 0.0012,
+        "controls": 10,
+        "image": {
+          "path": "no-fear-1995/callout-check/lamps.png",
+          "pixels": [
+            760,
+            1470
+          ],
+          "root": "review_artifacts",
+          "sha256": "0bb260a0c5bd0bddc3d379a4963bd6809d066a5dad21d9cb1471f4221a3971f8"
+        },
+        "locator": "Williams_1995_No_Fear_Dangerous_Sports_English_Manual.pdf PDF 108, printed 2-35: Lamp Locations (the drawing, cropped at 800,150 from the 200 dpi render)"
+      },
+      "pdf-110": {
+        "callout_fit_pairs": 24,
+        "callout_loo_max": 0.065,
+        "callout_pairs": 25,
+        "control_loo_max": 0.004,
+        "control_rms": 0.001,
+        "controls": 10,
+        "image": {
+          "path": "no-fear-1995/callout-check/switches.png",
+          "pixels": [
+            960,
+            1270
+          ],
+          "root": "review_artifacts",
+          "sha256": "36268a4be7bb732736dbe4d8c95574180a3526542eadec8114d070219dee5afd"
+        },
+        "locator": "Williams_1995_No_Fear_Dangerous_Sports_English_Manual.pdf PDF 110, printed 2-37: Switch Locations (the drawing, cropped at 700,150 from the 200 dpi render)"
+      },
+      "pdf-112": {
+        "callout_fit_pairs": 13,
+        "callout_loo_max": 0.0627,
+        "callout_pairs": 15,
+        "control_loo_max": 0.0025,
+        "control_rms": 0.001,
+        "controls": 10,
+        "image": {
+          "path": "no-fear-1995/callout-check/solenoids.png",
+          "pixels": [
+            900,
+            1480
+          ],
+          "root": "review_artifacts",
+          "sha256": "fed2e6cc84cb6d2c69becf295194ce2c7ff916320ae78037f8e3f3b54ea80809"
+        },
+        "locator": "Williams_1995_No_Fear_Dangerous_Sports_English_Manual.pdf PDF 112, printed 2-39: Solenoid/Flashlamp Locations (the drawing, cropped at 800,180 from the 200 dpi render)"
+      }
+    },
+    "read_by": {
+      "date": "2026-12-25",
+      "transcription": "independent readers working only from the page renders, without table data",
+      "verification": "the curator overlaid every page and changed no read; the controls are the flipper pivots and, on a flat scan of the bare board, the slingshot posts and the drain bolt"
+    },
+    "retained_artifacts": {
+      "directory": "no-fear-1995/callout-check",
+      "manifest_sha256": "58667cd124dddb3058be120d39168a86943b49aa8ac3c88ec476b81590693bfd"
+    },
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "seed": "tools/seeds/williams/no-fear-dangerous-sports-1995-callouts.json",
+    "seed_sha256": "669b07d1509bdcf8cc8ac4bd1d18c4c5e502ccee0d3645380afffc2d64a6e8db",
+    "validated": 89
+  },
   "extraction": {
     "fail_closed": true,
     "file_count": 1703,
@@ -21,44 +150,1249 @@
   "format": "pinmame-spatial-blockers",
   "machine_id": "williams.no-fear-dangerous-sports.1995",
   "not_applicable_device_count": 85,
+  "photo_register": {
+    "gi_sockets": {
+      "gi.string-1.emitter.1": "hole at x.815 y.190",
+      "gi.string-1.emitter.12": "hole at x.049 y.073",
+      "gi.string-1.emitter.13": "hole at x.181 y.034",
+      "gi.string-1.emitter.14": "hole at x.525 y.027",
+      "gi.string-1.emitter.15": "hole at x.948 y.042",
+      "gi.string-1.emitter.16": "hole at x.902 y.019",
+      "gi.string-1.emitter.17": "hole at x.317 y.054",
+      "gi.string-1.emitter.18": "hole at x.089 y.055",
+      "gi.string-1.emitter.19": "hole at x.164 y.069",
+      "gi.string-1.emitter.2": "hole at x.785 y.096",
+      "gi.string-1.emitter.20": "hole at x.800 y.166",
+      "gi.string-1.emitter.21": "hole at x.153 y.181",
+      "gi.string-1.emitter.3": "hole at x.423 y.188",
+      "gi.string-1.emitter.5": "hole at x.244 y.124",
+      "gi.string-1.emitter.9": "hole at x.195 y.171",
+      "gi.string-2.emitter.3": "hole at x.947 y.387",
+      "gi.string-2.emitter.4": "hole at x.692 y.822",
+      "gi.string-2.emitter.5": "hole at x.690 y.763",
+      "gi.string-2.emitter.6": "hole at x.728 y.702",
+      "gi.string-2.emitter.7": "hole at x.891 y.408",
+      "gi.string-2.emitter.8": "hole at x.862 y.457",
+      "gi.string-3.emitter.1": "hole at x.214 y.823",
+      "gi.string-3.emitter.2": "hole at x.216 y.764",
+      "gi.string-3.emitter.3": "hole at x.178 y.703",
+      "gi.string-3.emitter.4": "hole at x.038 y.646",
+      "gi.string-3.emitter.5": "hole at x.041 y.346",
+      "gi.string-3.emitter.6": "hole at x.179 y.330",
+      "gi.string-3.emitter.7": "hole at x.154 y.282",
+      "gi.string-3.emitter.8": "hole at x.129 y.204"
+    },
+    "limit": 0.02,
+    "pages": {
+      "playfield-scan": {
+        "controls": 0
+      },
+      "underside-169130": {
+        "controls": 30,
+        "leave_one_out_max": 0.003,
+        "residual_max": 0.0023
+      },
+      "underside-171874": {
+        "controls": 25,
+        "leave_one_out_max": 0.0052,
+        "residual_max": 0.0042
+      },
+      "underside-188052": {
+        "controls": 27,
+        "leave_one_out_max": 0.006,
+        "residual_max": 0.005
+      },
+      "underside-214331": {
+        "controls": 29,
+        "leave_one_out_max": 0.006,
+        "residual_max": 0.0053
+      }
+    },
+    "placements": {
+      "device.autofire-flasher.emitter.1": "left autofire flasher bulb",
+      "device.autofire-flasher.emitter.2": "right autofire flasher bulb",
+      "device.flipper-return-flasher.emitter.1": "left return lane flasher hole",
+      "device.flipper-return-flasher.emitter.2": "right return lane flasher hole",
+      "device.left-ramp-flasher.emitter": "left ramp flasher hole",
+      "device.lower-left-flipper-hold.effect": "lower left flipper shaft hole",
+      "device.lower-left-flipper-power.effect": "lower left flipper shaft hole",
+      "device.lower-right-flipper-hold.effect": "lower right flipper shaft hole",
+      "device.lower-right-flipper-power.effect": "lower right flipper shaft hole",
+      "device.no-fear-flasher.emitter": "NO FEAR flasher socket",
+      "device.right-popper-flasher.emitter": "right popper flasher hole",
+      "device.right-ramp-flasher.emitter": "right ramp flasher hole",
+      "device.upper-right-flipper-hold.effect": "upper right flipper shaft hole",
+      "device.upper-right-flipper-power.effect": "upper right flipper shaft hole",
+      "lamp.matrix-37.emitter": "right autofire inner lamp socket",
+      "lamp.matrix-37.emitter.2": "right autofire outer lamp socket",
+      "lamp.matrix-48.emitter": "left autofire inner lamp socket",
+      "lamp.matrix-48.emitter.2": "left autofire outer lamp socket"
+    },
+    "positions": {
+      "NO FEAR flasher socket": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.009,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-169130",
+        "read": "NO FEAR flasher socket",
+        "x": 0.45,
+        "y": 0.753
+      },
+      "hole at x.038 y.646": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0073,
+            "page": "underside-169130"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0064,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0103,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.038 y.646",
+        "x": 0.038,
+        "y": 0.646
+      },
+      "hole at x.041 y.346": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.005,
+            "page": "underside-169130"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "underside-188052"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.041 y.346",
+        "x": 0.041,
+        "y": 0.346
+      },
+      "hole at x.049 y.073": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0071,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0069,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0068,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.049 y.073",
+        "x": 0.049,
+        "y": 0.073
+      },
+      "hole at x.089 y.055": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0064,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0057,
+            "page": "underside-171874"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0021,
+          "pages": {
+            "underside-171874": {
+              "beyond_hull": 0.0138,
+              "held_out": 2,
+              "hold_out_distance": 0.3589,
+              "worst_held_out_error": 0.0051
+            },
+            "underside-188052": {
+              "beyond_hull": 0.0134,
+              "held_out": 2,
+              "hold_out_distance": 0.0647,
+              "worst_held_out_error": 0.0021
+            }
+          }
+        },
+        "page": "playfield-scan",
+        "read": "hole at x.089 y.055",
+        "x": 0.089,
+        "y": 0.055
+      },
+      "hole at x.129 y.204": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0114,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.129 y.204",
+        "x": 0.129,
+        "y": 0.204
+      },
+      "hole at x.153 y.181": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0083,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0081,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.153 y.181",
+        "x": 0.153,
+        "y": 0.181
+      },
+      "hole at x.154 y.282": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.154 y.282",
+        "x": 0.153,
+        "y": 0.282
+      },
+      "hole at x.164 y.069": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside-188052"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.164 y.069",
+        "x": 0.164,
+        "y": 0.069
+      },
+      "hole at x.178 y.703": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "underside-169130"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.178 y.703",
+        "x": 0.177,
+        "y": 0.703
+      },
+      "hole at x.179 y.330": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.179 y.330",
+        "x": 0.179,
+        "y": 0.329
+      },
+      "hole at x.181 y.034": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0064,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0062,
+            "page": "underside-188052"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0076,
+          "pages": {
+            "underside-171874": {
+              "beyond_hull": 0.0276,
+              "held_out": 2,
+              "hold_out_distance": 0.3589,
+              "worst_held_out_error": 0.0051
+            },
+            "underside-188052": {
+              "beyond_hull": 0.0312,
+              "held_out": 2,
+              "hold_out_distance": 0.0647,
+              "worst_held_out_error": 0.0021
+            }
+          }
+        },
+        "page": "playfield-scan",
+        "read": "hole at x.181 y.034",
+        "x": 0.181,
+        "y": 0.034
+      },
+      "hole at x.195 y.171": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.195 y.171",
+        "x": 0.195,
+        "y": 0.171
+      },
+      "hole at x.214 y.823": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "underside-169130"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.214 y.823",
+        "x": 0.214,
+        "y": 0.823
+      },
+      "hole at x.216 y.764": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0064,
+            "page": "underside-169130"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.216 y.764",
+        "x": 0.215,
+        "y": 0.764
+      },
+      "hole at x.244 y.124": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0079,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0073,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0066,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.244 y.124",
+        "x": 0.244,
+        "y": 0.125
+      },
+      "hole at x.317 y.054": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0063,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0054,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0076,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0015,
+          "pages": {
+            "underside-171874": {
+              "beyond_hull": 0.0053,
+              "held_out": 2,
+              "hold_out_distance": 0.3589,
+              "worst_held_out_error": 0.0051
+            },
+            "underside-188052": {
+              "beyond_hull": 0.0043,
+              "held_out": 2,
+              "hold_out_distance": 0.0647,
+              "worst_held_out_error": 0.0021
+            }
+          }
+        },
+        "page": "playfield-scan",
+        "read": "hole at x.317 y.054",
+        "x": 0.317,
+        "y": 0.054
+      },
+      "hole at x.423 y.188": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0059,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.423 y.188",
+        "x": 0.423,
+        "y": 0.188
+      },
+      "hole at x.525 y.027": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0077,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0078,
+            "page": "underside-188052"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.003,
+          "pages": {
+            "underside-171874": {
+              "beyond_hull": 0.024,
+              "held_out": 2,
+              "hold_out_distance": 0.3589,
+              "worst_held_out_error": 0.0051
+            },
+            "underside-188052": {
+              "beyond_hull": 0.0224,
+              "held_out": 2,
+              "hold_out_distance": 0.0647,
+              "worst_held_out_error": 0.0021
+            }
+          }
+        },
+        "page": "playfield-scan",
+        "read": "hole at x.525 y.027",
+        "x": 0.525,
+        "y": 0.027
+      },
+      "hole at x.690 y.763": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.690 y.763",
+        "x": 0.69,
+        "y": 0.763
+      },
+      "hole at x.692 y.822": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "underside-169130"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0066,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0063,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.692 y.822",
+        "x": 0.692,
+        "y": 0.822
+      },
+      "hole at x.728 y.702": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0072,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.728 y.702",
+        "x": 0.728,
+        "y": 0.702
+      },
+      "hole at x.785 y.096": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0087,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0097,
+            "page": "underside-188052"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.785 y.096",
+        "x": 0.785,
+        "y": 0.096
+      },
+      "hole at x.800 y.166": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0097,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0091,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0059,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.800 y.166",
+        "x": 0.8,
+        "y": 0.166
+      },
+      "hole at x.815 y.190": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0064,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0082,
+            "page": "underside-188052"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.815 y.190",
+        "x": 0.815,
+        "y": 0.189
+      },
+      "hole at x.862 y.457": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0068,
+            "page": "underside-169130"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.862 y.457",
+        "x": 0.862,
+        "y": 0.457
+      },
+      "hole at x.891 y.408": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0084,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.891 y.408",
+        "x": 0.891,
+        "y": 0.408
+      },
+      "hole at x.902 y.019": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0132,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0119,
+            "page": "underside-188052"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0043,
+          "pages": {
+            "underside-171874": {
+              "beyond_hull": 0.0164,
+              "held_out": 2,
+              "hold_out_distance": 0.3589,
+              "worst_held_out_error": 0.0051
+            },
+            "underside-188052": {
+              "beyond_hull": 0.0123,
+              "held_out": 2,
+              "hold_out_distance": 0.0647,
+              "worst_held_out_error": 0.0021
+            }
+          }
+        },
+        "page": "playfield-scan",
+        "read": "hole at x.902 y.019",
+        "x": 0.902,
+        "y": 0.019
+      },
+      "hole at x.947 y.387": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "underside-169130"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0043,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0065,
+            "page": "underside-188052"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.947 y.387",
+        "x": 0.947,
+        "y": 0.387
+      },
+      "hole at x.948 y.042": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0085,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0095,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0073,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole at x.948 y.042",
+        "x": 0.948,
+        "y": 0.042
+      },
+      "left autofire flasher bulb": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0133,
+            "page": "underside-214331"
+          },
+          {
+            "object": "f125a",
+            "offset": 0.0064
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-188052",
+        "read": "left autofire flasher bulb",
+        "x": 0.262,
+        "y": 0.652
+      },
+      "left autofire inner lamp socket": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0114,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0106,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-169130",
+        "read": "left autofire inner lamp socket",
+        "x": 0.286,
+        "y": 0.632
+      },
+      "left autofire outer lamp socket": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0147,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-169130",
+        "read": "left autofire outer lamp socket",
+        "x": 0.208,
+        "y": 0.663
+      },
+      "left ramp flasher hole": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "underside-169130"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "underside-214331"
+          },
+          {
+            "object": "f123",
+            "offset": 0.0066
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "left ramp flasher hole",
+        "x": 0.211,
+        "y": 0.196
+      },
+      "left return lane flasher hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0075,
+            "page": "underside-214331"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "underside-171874"
+          },
+          {
+            "object": "f117a",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "left return lane flasher hole",
+        "x": 0.143,
+        "y": 0.801
+      },
+      "lower left flipper shaft hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0117,
+            "page": "underside-169130"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0119,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.012,
+            "page": "underside-214331"
+          },
+          {
+            "object": "LeftFlipper",
+            "offset": 0.0023
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "lower left flipper shaft hole",
+        "x": 0.282,
+        "y": 0.844
+      },
+      "lower right flipper shaft hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.009,
+            "page": "underside-169130"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0113,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0087,
+            "page": "underside-214331"
+          },
+          {
+            "object": "RightFlipper",
+            "offset": 0.0008
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "lower right flipper shaft hole",
+        "x": 0.623,
+        "y": 0.844
+      },
+      "right autofire flasher bulb": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0084,
+            "page": "underside-214331"
+          },
+          {
+            "object": "f125b",
+            "offset": 0.0061
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-188052",
+        "read": "right autofire flasher bulb",
+        "x": 0.647,
+        "y": 0.655
+      },
+      "right autofire inner lamp socket": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0131,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.007,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-169130",
+        "read": "right autofire inner lamp socket",
+        "x": 0.616,
+        "y": 0.632
+      },
+      "right autofire outer lamp socket": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0154,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.011,
+            "page": "underside-214331"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-169130",
+        "read": "right autofire outer lamp socket",
+        "x": 0.685,
+        "y": 0.662
+      },
+      "right popper flasher hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "underside-169130"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0109,
+            "page": "underside-171874"
+          },
+          {
+            "object": "f128",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "right popper flasher hole",
+        "x": 0.946,
+        "y": 0.552
+      },
+      "right ramp flasher hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "underside-169130"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside-171874"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "underside-188052"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside-214331"
+          },
+          {
+            "object": "f120",
+            "offset": 0.0041
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "right ramp flasher hole",
+        "x": 0.849,
+        "y": 0.171
+      },
+      "right return lane flasher hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0099,
+            "page": "underside-214331"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0051,
+            "page": "underside-188052"
+          },
+          {
+            "object": "f117b",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "right return lane flasher hole",
+        "x": 0.762,
+        "y": 0.8
+      },
+      "upper right flipper shaft hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0187,
+            "page": "underside-214331"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0188,
+            "page": "underside-171874"
+          },
+          {
+            "object": "RightUpFlipper",
+            "offset": 0.0003
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "upper right flipper shaft hole",
+        "x": 0.945,
+        "y": 0.327
+      }
+    },
+    "retained_artifacts": {
+      "directory": "no-fear-1995/bare-board-and-undersides",
+      "manifest_sha256": "4fe0aaa044180cd5373bc75cc7a40cb49222c4df1af34a66021a78a0a5dce817"
+    },
+    "retired_gi_emitters": {
+      "gi.string-1.emitter.10": "its socket hangs on string 3's jumper chain and is that string's emitter 6",
+      "gi.string-1.emitter.11": "the yellow and white-yellow wires of string 3 feed its socket, which is that string's emitter 5",
+      "gi.string-1.emitter.6": "its hole at x .294, y .223 is empty on all four photographed undersides",
+      "gi.string-1.emitter.7": "its socket hangs on string 3's jumper chain and is that string's emitter 8",
+      "gi.string-1.emitter.8": "its socket hangs on string 3's jumper chain and is that string's emitter 7"
+    },
+    "seed": "tools/seeds/williams/no-fear-dangerous-sports-1995-photo-register.json",
+    "seed_sha256": "ce15c1cfba289c39a3d904f2b085098626d5b6ff2410d00837106421c47cf18a"
+  },
   "placement_status": {
     "candidate": [
-      "device.autofire-flasher",
-      "device.flipper-return-flasher",
-      "device.left-ramp-flasher",
-      "device.no-fear-flasher",
-      "device.right-popper-flasher",
-      "device.right-ramp-flasher",
       "device.skull-flasher",
-      "device.spinner-flasher",
       "device.top-left-flasher",
       "gi.string-1",
-      "gi.string-2",
-      "gi.string-3",
       "lamp.matrix-38",
-      "lamp.matrix-82",
       "lamp.matrix-83",
-      "lamp.matrix-84",
-      "lamp.matrix-85"
+      "lamp.matrix-84"
     ],
     "observed": [
       "device.auto-plunger",
+      "device.kickback",
+      "device.trough-eject",
+      "gi.string-2",
+      "gi.string-3",
+      "lamp.matrix-48",
+      "switch.matrix-31",
+      "switch.matrix-32",
+      "switch.matrix-33",
+      "switch.matrix-34",
+      "switch.matrix-35",
+      "switch.matrix-37",
+      "switch.matrix-38",
+      "switch.matrix-55",
+      "switch.matrix-61"
+    ],
+    "validated": [
+      "device.autofire-flasher",
       "device.center-magnet",
       "device.drop-target-down",
       "device.drop-target-up",
       "device.eject-hole-kicker",
-      "device.kickback",
+      "device.flipper-return-flasher",
       "device.left-magnet",
+      "device.left-ramp-flasher",
       "device.left-slingshot",
       "device.lower-left-flipper-hold",
       "device.lower-left-flipper-power",
       "device.lower-right-flipper-hold",
       "device.lower-right-flipper-power",
+      "device.no-fear-flasher",
       "device.right-magnet",
       "device.right-popper",
+      "device.right-popper-flasher",
+      "device.right-ramp-flasher",
       "device.right-slingshot",
       "device.skull-mouth",
-      "device.trough-eject",
+      "device.spinner-flasher",
       "device.upper-right-flipper-hold",
       "device.upper-right-flipper-power",
       "lamp.matrix-11",
@@ -91,7 +1425,6 @@
       "lamp.matrix-45",
       "lamp.matrix-46",
       "lamp.matrix-47",
-      "lamp.matrix-48",
       "lamp.matrix-51",
       "lamp.matrix-52",
       "lamp.matrix-53",
@@ -116,6 +1449,8 @@
       "lamp.matrix-77",
       "lamp.matrix-78",
       "lamp.matrix-81",
+      "lamp.matrix-82",
+      "lamp.matrix-85",
       "switch.matrix-15",
       "switch.matrix-16",
       "switch.matrix-17",
@@ -124,13 +1459,6 @@
       "switch.matrix-26",
       "switch.matrix-27",
       "switch.matrix-28",
-      "switch.matrix-31",
-      "switch.matrix-32",
-      "switch.matrix-33",
-      "switch.matrix-34",
-      "switch.matrix-35",
-      "switch.matrix-37",
-      "switch.matrix-38",
       "switch.matrix-41",
       "switch.matrix-42",
       "switch.matrix-46",
@@ -138,39 +1466,38 @@
       "switch.matrix-48",
       "switch.matrix-51",
       "switch.matrix-54",
-      "switch.matrix-55",
       "switch.matrix-56",
       "switch.matrix-57",
       "switch.matrix-58",
-      "switch.matrix-61",
       "switch.matrix-62",
       "switch.matrix-63",
       "switch.matrix-64",
       "switch.matrix-66",
       "switch.matrix-67"
-    ],
-    "validated": []
+    ]
   },
   "projection_classes": {
-    "gi": "The lights of the table's GI_Top, GI_Right and GI_Left collections, which UpdateGI switches from public GI 0, 1 and 2 and whose split agrees with the ROM's PLAYFIELD TOP, RIGHT and LEFT names; they are invisible light-map sources with no bulb, so the placements are only candidates, and their number is not a bulb count. The insert-panel strings 3 and 4 are not applicable.",
-    "lamp": "The light the script maps through vpmMapLights AllLamps (TimerInterval = lamp number), at its own centre. An insert lamp's light sits on its insert, over the socket; the raised sign lights 38, 83 and 84 and the skull's eye lights 82 and 85 are invisible light-map sources with no bulb, so those placements are only candidates. 37 and 48 are two-bulb circuits with one table light each. 58 is not fitted and the cabinet button lamps 86-88 are not applicable.",
-    "solenoid": "The object the solenoid callback moves or lights: the popper, eject and trough kickers, the impulse-plunger triggers of the auto plunger and kickback, the magnet triggers, the drop target wall, the slingshot walls, the skull jaw primitive at its stored position, the flippers, and the flasher lights. The flasher lights are invisible light-map sources with no bulb, so their placements are only candidates, and the skull flasher 21's one light stands for its two playfield bulbs. The flasher circuits 20, 21 and 23 carry insert-panel bulbs as well; only their playfield bulbs are placed. The backbox flashers 22, 26 and 27 and the knocker are not applicable.",
-    "switch": "The retained table's object for the switch (trigger, spinner, target, kicker or slingshot wall), chosen by what the script binds. One projection: the trough-stack (jam) opto 31, which the table does not model, sits on the trough kicker sw32 at the eject end, where the manual's trough boards put the jam position."
+    "gi": "The sockets that photographed undersides show in the holes of the bare board. A socket is validated in its string where the table lights it with that string and two independent readings find the string's feed wires at it; the others hang on yellow jumpers and stay observed, or candidate where no link was traced. Three emitters keep the place of the table's light. The insert-panel strings 3 and 4 are not applicable.",
+    "lamp": "The light the script maps through vpmMapLights AllLamps (TimerInterval = lamp number), at its own centre, validated where the lamp drawing's callout agrees. An insert lamp's light sits on its insert, over the socket; the raised sign lights 38, 83 and 84 and the skull's eye lights 82 and 85 are invisible light-map sources. The two bulbs of 37 and of 48 are placed at their sockets on photographed undersides. 58 is not fitted and the cabinet button lamps 86-88 are not applicable.",
+    "solenoid": "The object the solenoid callback moves or lights: the popper, eject and trough kickers, the impulse-plunger triggers of the auto plunger and kickback, the magnet triggers, the drop target wall, the slingshot walls and the skull jaw primitive at its stored position, validated where the solenoid drawing's callout agrees. The flipper windings are placed at their shafts and the flashers 17, 19, 20, 23, 25 and 28 at their sockets or bulbs on photographed undersides. The flasher lights 18, 21 and 24 are light-map sources, and the skull flasher 21's one light stands for its two playfield bulbs. The flasher circuits 20, 21 and 23 carry insert-panel bulbs as well; only their playfield bulbs are placed. The backbox flashers 22, 26 and 27 and the knocker are not applicable.",
+    "switch": "The retained table's object for the switch (trigger, spinner, target, kicker or slingshot wall), chosen by what the script binds, validated where the switch drawing's own callout agrees. One projection: the trough-stack (jam) opto 31, which the table does not model, sits on the trough kicker sw32 at the eject end, where the manual's trough boards put the jam position."
   },
-  "promotion_decision": "partial: every fitted playfield device has an observed placement or a controlled not-applicable record except the flashers, the raised lamps 38, 82, 83, 84 and 85 and the three playfield G.I. strings, which carry only candidate light-map positions; no placement has been validated against the manual's location drawings, the jam opto is projected, and lamps 37 and 48 and the skull flasher 21 lack a placement for their second playfield bulb.",
+  "promotion_decision": "partial: the flippers, the flashers under the board and every device whose callout agrees are validated; the raised sign lamps, the top-left flasher, the skull flasher's pair, the trough optos and most of the G.I. strings' membership are not.",
   "source_hashes": {
+    "callout_seed_sha256": "669b07d1509bdcf8cc8ac4bd1d18c4c5e502ccee0d3645380afffc2d64a6e8db",
     "embedded_script_sha256": "580749d770efe2e887fd92f7d05b3afa7f848f64e9f2736204986353b00817c5",
     "manual_sha256": "176d5c887bf89ca35c0a6d558a757a1939da7145814f477ce099a16d50e2752b",
     "spatial_seed_sha256": "2b62b99d4b52f357cbd9a75e6ed498e523eb1dc8ad5c295bb4630f08a41d156d",
     "table_sha256": "3523285c6829c44068f8d81c5d886af8ab89156ed0e5aac18fbcfbf7a918d14f"
   },
   "unresolved_geometry": [
-    "No factory location drawing has been checked against the table: none of the placements is validated. The flasher, G.I. and raised lamp placements are candidates and every other placement is observed. The manual's lamp (2-35), switch (2-37) and solenoid/flashlamp (2-39) drawings carry numbered callouts that a drawing callout check could compare with these placements.",
-    "The trough-stack opto 31 is projected onto the trough kicker sw32; the table models no jam position.",
-    "The playfield G.I. strings 0-2 carry only candidate placements: the table's light-map sources model no bulb, and no drawing or other source locates or counts the playfield bulbs on each string.",
-    "The flasher lights and the raised lamps 38, 82, 83, 84 and 85 carry only candidate placements: the table's lights are light-map sources with no bulb, set where the table throws the light, so they do not locate the sockets.",
-    "Lamps 37 and 48 and the skull flasher 21's playfield pair light two bulbs each and the table models one light for each, so one bulb of each has no placement.",
-    "Flasher 19's bulb count: the Solenoid/Flashlamp Table, its two copies and the flashlamp wiring drawing print one #906, the locations list prints two; the record follows the table and places the table's single light."
+    "The raised sign lamps 38, 83 and 84 and the top-left flasher 24 on the back panel: the drawings' callouts end more than 0.07 from the table's light-map lights, and the board has no hole for them. A photograph from above with the ramps in place, fitted with a camera over parts of known height, would place them.",
+    "The skull flasher 21's playfield pair has one table light. A photograph into the opened skull would place both bulbs.",
+    "The trough optos 31-35: their balloons stand above the trough. The table's trough kickers place them roughly, and the jam opto 31 is projected onto the eject-end kicker.",
+    "The two entrance optos of the underground trough, 37 and 38: the ends of the switch drawing's callouts lie on neither entrance. The trough hangs below the board, so the photographed undersides do not place them either; the trough removed from the playfield would.",
+    "The auto plunger (2), kickback (4) and trough (14) coils and the switches 55 and 61: their callouts end 0.07 to 0.09 from the table's objects.",
+    "The playfield G.I.: sockets that hang on yellow jumpers have no feed wire of their own to name their string, emitter 4 of string 1 is hidden by the underground trough, and sleeved wires show that some bulbs may stand above the board. Tracing the harness on a stripped machine would settle all three.",
+    "Flasher 19's bulb count: the Solenoid/Flashlamp Table, its two copies and the flashlamp wiring drawing print one #906 and three photographed undersides show one socket on its board; the locations list prints two."
   ],
   "version": 1,
   "without_placements": []
