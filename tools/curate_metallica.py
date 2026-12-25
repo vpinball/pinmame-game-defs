@@ -668,7 +668,6 @@ def write_json(path: Path, value: dict[str, object]) -> None:
 def main() -> None:
 	for stale in (
 		ROOT / "machines/partial/stern/metallica-premium-2013.json",
-		ROOT / "machines/partial/stern/metallica-pro-2013.json",
 		ROOT / "knowledge/stern/metallica-premium-2013.md",
 	):
 		if stale.exists():

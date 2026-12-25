@@ -12,11 +12,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -11845,8 +11847,8 @@
       "kind": "gi",
       "label": "General illumination aggregate",
       "physical": {
-        "notes": "The exact table's 64 ordinary-GI render lights collapse to 33 distinct playfield anchors after paired glow layers are deduplicated. The official GI map additionally proves six back-panel sockets outside playfield space; quantity remains 39 without fabricated back-panel coordinates.",
-        "quantity": 39
+        "notes": "The official G.I. map draws 30 sockets under the playfield, two reflectors above it, one at each slingshot, and six sockets on the back panel, which have no playfield coordinate. The exact table's ordinary-GI lights stand at 33 playfield places after paired glow layers are deduplicated. 30 of them are the map's 30 sockets, each within 0.008 of its mark once the map is fitted to them. The other three stand at the apron, where the map draws no socket and a photograph with the G.I. lit shows the apron's panels dark: their placement IDs gi.general-illumination.emitter.vpx.gi060001, gi.general-illumination.emitter.vpx.gi062 and gi.general-illumination.emitter.vpx.gi063 are retired. Left slingshot reflector: held by a bracket on top of a post, so it can be turned. It stands differently on 2 machines, up to 0.031 apart; the limit is 0.025. The place (0.249, 0.709) is the middle of these machines, and they stand 0.015 (machine 223761), 0.015 (machine 226693) from it. Its place is therefore observed only. The screw on top of the post is at (0.241, 0.746), up to 0.002 apart on 2 machines. It was read once on each machine. Right slingshot reflector: held by a bracket on top of a post, so it can be turned. It stands differently on 2 machines, up to 0.036 apart by the second reader and 0.031 by the first; the limit is 0.025. The place (0.738, 0.71) is the middle of these machines, and they stand 0.015 (machine 223761), 0.016 (machine 226693) from it. Its place is therefore observed only. The screw on top of the post is at (0.744, 0.746), up to 0.003 apart on 2 machines. It was read once on each machine.",
+        "quantity": 38
       },
       "provenance": {
         "source_refs": [
@@ -12309,52 +12311,35 @@
             "y": 0.4798
           },
           {
-            "id": "gi.general-illumination.emitter.vpx.gi060001",
+            "id": "gi.general-illumination.emitter.reflector-left",
             "provenance": {
               "source_refs": [
                 "manual.metallica-pro-premium",
-                "vpx.metallica-pro-jps-6.0.0",
-                "vpx-table.metallica-pro-jps-6.0.0"
+                "photos.metallica-pro.2026-12-25"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.126114,
-            "y": 0.908417
+            "x": 0.249,
+            "y": 0.709
           },
           {
-            "id": "gi.general-illumination.emitter.vpx.gi062",
+            "id": "gi.general-illumination.emitter.reflector-right",
             "provenance": {
               "source_refs": [
                 "manual.metallica-pro-premium",
-                "vpx.metallica-pro-jps-6.0.0",
-                "vpx-table.metallica-pro-jps-6.0.0"
+                "photos.metallica-pro.2026-12-25"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.796817,
-            "y": 0.908287
-          },
-          {
-            "id": "gi.general-illumination.emitter.vpx.gi063",
-            "provenance": {
-              "source_refs": [
-                "manual.metallica-pro-premium",
-                "vpx.metallica-pro-jps-6.0.0",
-                "vpx-table.metallica-pro-jps-6.0.0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.477828,
-            "y": 0.931914
+            "x": 0.738,
+            "y": 0.71
           }
         ],
-        "status": "validated"
+        "status": "observed"
       }
     }
   ],
@@ -12504,6 +12489,15 @@
           "reviewed": true,
           "sha256": "7e2aa4c6a4f73c754accc798fa3f742a0170d18e8ccd583cd2312a7a53f6e268",
           "transcribed_by": "curator, read from the rendered source crop"
+        },
+        {
+          "id": "excerpt.metallica.pro-gi",
+          "locator": "MTLAB1-compressed.pdf PDF page 114; Pro general illumination lighting map.",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.metallica-pro-premium.2013/pro-gi.md",
+          "reviewed": true,
+          "sha256": "0f7571caa729cae64966fc65efda0e9501cce2127f3f42f8fa7b326fdaa6e024",
+          "transcribed_by": "curator, read from the rendered page"
         }
       ],
       "id": "manual.metallica-pro-premium",
@@ -12568,6 +12562,15 @@
       "revision": "4ec52ff0ac133ac251681518aed2249e19fe26eb",
       "sha256": "65fa45916ba42165b334bdcee7dea1bae25d0e0feee44cc887102b167c70d49e",
       "uri": "external:pinmame-game-code/mtl_170/harness/boot-start-pro.json"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "The sellers who posted the Pinside ads",
+      "id": "photos.metallica-pro.2026-12-25",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of three Pro machines (Pinside market ads 222142, 223761 and 226693; https://pinside.com/pinball/market/classifieds/ad/<number>), retained under review-artifacts/metallica-pro-2013/photographs-spotlights/; sources.json there gives the address of each and manifest.json its SHA-256.",
+      "uri": "https://pinside.com/pinball/machine/metallica-pro"
     }
   ]
 }

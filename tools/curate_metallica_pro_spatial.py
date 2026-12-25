@@ -13,11 +13,20 @@ for import_root in (ROOT / "src", TOOLS):
 
 from pinmame_game_defs.jsonio import write_json, write_text
 
+import aimed_lamps  # noqa: E402
 from curate_metallica import MANUAL_SOURCE, PRO_KNOWLEDGE, PRO_VPX_SOURCE, PRO_VPX_TABLE_SOURCE, build_pro
 
 
 PARTIAL_PATH = ROOT / "machines/partial/stern/metallica-pro-2013.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/stern/metallica-pro-2013.json"
+
+REFLECTORS = "tools/seeds/stern/metallica-pro-2013-aimed-lamps.json"
+GI_EXCERPT = {
+	"id": "excerpt.metallica.pro-gi", "locator": "MTLAB1-compressed.pdf PDF page 114; Pro general illumination lighting map.",
+	"path": "evidence/excerpts/stern.metallica-pro-premium.2013/pro-gi.md", "sha256": "0f7571caa729cae64966fc65efda0e9501cce2127f3f42f8fa7b326fdaa6e024",
+	"method": "manual", "transcribed_by": "curator, read from the rendered page", "reviewed": True,
+}
+RETIRED_GI = "gi.general-illumination.emitter.vpx.gi060001, gi.general-illumination.emitter.vpx.gi062 and gi.general-illumination.emitter.vpx.gi063"
 
 DIRECT_SOURCES = (MANUAL_SOURCE, PRO_VPX_SOURCE, PRO_VPX_TABLE_SOURCE)
 
@@ -120,8 +129,6 @@ GI_POSITIONS: list[tuple[str, float, float]] = [
 	("vpx.gi025", 0.662645, 0.087524), ("vpx.gi026", 0.577394, 0.073086),
 	("vpx.gi027", 0.350497, 0.136035), ("vpx.gi028", 0.313774, 0.064423),
 	("vpx.gi029", 0.113108, 0.419596), ("vpx.gi040", 0.856770, 0.479800),
-	("vpx.gi060001", 0.126114, 0.908417), ("vpx.gi062", 0.796817, 0.908287),
-	("vpx.gi063", 0.477828, 0.931914),
 ]
 
 CABINET_INPUT_ROLES = {
@@ -247,8 +254,14 @@ def apply_spatial(definition: dict[str, object]) -> None:
 				_append_note(device, LAMP_COLLAPSE_NOTES[address])
 		elif group == "pinmame.output.gi" and address == 0:
 			_located(device, "emitter", GI_POSITIONS, DIRECT_SOURCES)
-			device.setdefault("physical", {})["quantity"] = 39
-			_append_note(device, "The exact table's 64 ordinary-GI render lights collapse to 33 distinct playfield anchors after paired glow layers are deduplicated. The official GI map additionally proves six back-panel sockets outside playfield space; quantity remains 39 without fabricated back-panel coordinates.")
+			places = aimed_lamps.places(REFLECTORS)
+			device["spatial"]["status"] = "observed"
+			device["spatial"]["placements"] += [
+				{"id": identifier, "role": "emitter", "space": "playfield", "x": place["x"], "y": place["y"], "provenance": {"status": place["status"], "source_refs": [MANUAL_SOURCE, aimed_lamps.source(REFLECTORS)["id"]]}}
+				for identifier, place in places.items()
+			]
+			device.setdefault("physical", {})["quantity"] = 38
+			_append_note(device, "The official G.I. map draws 30 sockets under the playfield, two reflectors above it, one at each slingshot, and six sockets on the back panel, which have no playfield coordinate. The exact table's ordinary-GI lights stand at 33 playfield places after paired glow layers are deduplicated. 30 of them are the map's 30 sockets, each within 0.008 of its mark once the map is fitted to them. " + f"The other three stand at the apron, where the map draws no socket and a photograph with the G.I. lit shows the apron's panels dark: their placement IDs {RETIRED_GI} are retired. " + " ".join(place["text"] for place in places.values()))
 		else:
 			raise ValueError(f"Metallica Pro output {group} {address} ({kind}) has no reviewed spatial disposition")
 
@@ -262,12 +275,16 @@ def _replace_once(value: str, anchor: str, replacement: str) -> str:
 SPATIAL_KNOWLEDGE = _replace_once(
 	PRO_KNOWLEDGE,
 	"Coverage: **author-ready - complete physical I/O, mechanisms, variant split, wiring, and recreation behavior validated**",
-	"Coverage: **author-ready - complete physical I/O, mechanisms, variant split, wiring, recreation behavior, and spatial placements validated**",
+	"Coverage: **partial - complete physical I/O, mechanisms, variant split, wiring and recreation behavior validated; the places of the two G.I. reflectors above the slingshots are observed only**",
 )
 SPATIAL_KNOWLEDGE = _replace_once(
 	SPATIAL_KNOWLEDGE,
 	"## Sources\n",
-	"## Spatial coordinate model\n\nEvery physical playfield sensor, actuator, controlled lamp, flasher, and ordinary-GI anchor uses one normalized player-view frame from the exact 952 by 2162 JP table: x=0 left, x=1 right, y=0 rear/backglass end, and y=1 apron. The working script establishes controller causality and the official manual confirms physical inventory and multiplicity. Cabinet, service, rear-panel, virtual, DIP, and unused records never receive fake playfield points. Trough contacts, the shooter-path jam opto, slingshot contacts/coils, EOS contacts, and drop-bank reset are explicitly disclosed as assembly or regional projections.\n\nPhysical lighting multiplicity follows the Pro service maps rather than the count of VPX glow helpers. Only matrix outputs 4 and 27 drive two physical lamps. For outputs 9-12, 31, 32, 41, 48, 53, 60-62, 70, and 71, one of two VPX render objects is retained as the approximate physical socket anchor; every affected record discloses the discarded helper and residual uncertainty. Flashers 26, 27, 28, and 31 are pairs; every other playfield flasher is one bulb. The two VPX glow objects driven by snake flasher 20 occupy the slings and conflict with the official physical map, so the definition uses a disclosed snake-assembly projection. Captive-ball flasher 30 is one physical bulb represented by three overlapping/spread glow helpers, so only its central composite anchor is retained. Rear-panel outputs 21/22 each drive one off-playfield bulb. Ordinary GI has 33 deduplicated exact playfield anchors plus six manual-proven rear-panel sockets; all 39 are retained in physical quantity without invented rear-panel coordinates.\n\nOutput 24 is physically the optional coin meter on the Pro wiring chart. JP's callback plays a knocker sound as cabinet feedback, but that render/audio choice is not evidence for a physical knocker. The Pro mechanism topology otherwise stays intentionally simpler than Premium/LE: the grave marker and snake are static, the captive ball is passive, there is no coffin lock/magnet processor, and decorative VPX spinners remain non-scoring.\n\n## Sources\n",
+	"## Spatial coordinate model\n\nEvery physical playfield sensor, actuator, controlled lamp, flasher, and ordinary-GI anchor uses one normalized player-view frame from the exact 952 by 2162 JP table: x=0 left, x=1 right, y=0 rear/backglass end, and y=1 apron. The working script establishes controller causality and the official manual confirms physical inventory and multiplicity. Cabinet, service, rear-panel, virtual, DIP, and unused records never receive fake playfield points. Trough contacts, the shooter-path jam opto, slingshot contacts/coils, EOS contacts, and drop-bank reset are explicitly disclosed as assembly or regional projections.\n\nPhysical lighting multiplicity follows the Pro service maps rather than the count of VPX glow helpers. Only matrix outputs 4 and 27 drive two physical lamps. For outputs 9-12, 31, 32, 41, 48, 53, 60-62, 70, and 71, one of two VPX render objects is retained as the approximate physical socket anchor; every affected record discloses the discarded helper and residual uncertainty. Flashers 26, 27, 28, and 31 are pairs; every other playfield flasher is one bulb. The two VPX glow objects driven by snake flasher 20 occupy the slings and conflict with the official physical map, so the definition uses a disclosed snake-assembly projection. Captive-ball flasher 30 is one physical bulb represented by three overlapping/spread glow helpers, so only its central composite anchor is retained. Rear-panel outputs 21/22 each drive one off-playfield bulb. Ordinary GI has 30 sockets under the playfield, two reflectors above it and six rear-panel sockets on the official map, 38 together; the rear-panel sockets have no playfield coordinate.\n\n"
+	"The table's ordinary-GI lights stand at 33 places. 30 of them are the map's 30 sockets, each within 0.008 of its mark once the map is fitted to them. The other three stand at the apron, where the map draws no socket and a photograph with the G.I. lit shows the apron's panels dark (machine 223761), so the placement IDs `gi.general-illumination.emitter.vpx.gi060001`, `gi.general-illumination.emitter.vpx.gi062` and `gi.general-illumination.emitter.vpx.gi063` are retired.\n\n"
+	"The two reflectors stand on posts and can be turned, so they were measured on photographs of two machines (`tools/aimed_lamps.py`):\n\n"
+	+ "".join(f"- {place['text']}\n" for place in aimed_lamps.places(REFLECTORS).values())
+	+ "\nA Stern picture that shows how the factory turned the reflectors, or a rule that places a lamp that can be turned at its fixed mounting, would settle the two places.\n\nOutput 24 is physically the optional coin meter on the Pro wiring chart. JP's callback plays a knocker sound as cabinet feedback, but that render/audio choice is not evidence for a physical knocker. The Pro mechanism topology otherwise stays intentionally simpler than Premium/LE: the grave marker and snake are static, the captive ball is passive, there is no coffin lock/magnet processor, and decorative VPX spinners remain non-scoring.\n\n## Sources\n",
 )
 SPATIAL_KNOWLEDGE = _replace_once(
 	SPATIAL_KNOWLEDGE,
@@ -277,7 +294,7 @@ SPATIAL_KNOWLEDGE = _replace_once(
 SPATIAL_KNOWLEDGE = _replace_once(
 	SPATIAL_KNOWLEDGE,
 	"- `vpx-table.metallica-pro-jps-6.0.0`: VPForums table, SHA-256 `837ee8d05e0f61e51136d397737d85e4ec14d41859abfb6e789785b82a60a118`; downloaded archive SHA-256 `5fafb136ed9f76ad32dcc035bd72c4dadd856562778f9fae53d7e1bcc9396ff0`.",
-	"- `vpx-table.metallica-pro-jps-6.0.0`: exact known-working `JP's Metallica Pro (Stern 2013) v600.vpx`, SHA-256 `837ee8d05e0f61e51136d397737d85e4ec14d41859abfb6e789785b82a60a118`; downloaded archive SHA-256 `5fafb136ed9f76ad32dcc035bd72c4dadd856562778f9fae53d7e1bcc9396ff0`, retained externally under `pinmame-vpx-sources/stern/metallica-pro-2013/source`, and extracted read-only with vpxtool git:v0.33.3 for the sole normalized geometry frame.",
+	"- `vpx-table.metallica-pro-jps-6.0.0`: exact known-working `JP's Metallica Pro (Stern 2013) v600.vpx`, SHA-256 `837ee8d05e0f61e51136d397737d85e4ec14d41859abfb6e789785b82a60a118`; downloaded archive SHA-256 `5fafb136ed9f76ad32dcc035bd72c4dadd856562778f9fae53d7e1bcc9396ff0`, retained externally under `pinmame-vpx-sources/stern/metallica-pro-2013/source`, and extracted read-only with vpxtool git:v0.33.3 for the sole normalized geometry frame.\n- `" + aimed_lamps.source(REFLECTORS)["id"] + "`: " + aimed_lamps.source(REFLECTORS)["locator"],
 )
 
 
@@ -291,14 +308,15 @@ def promote() -> None:
 	manual_source["locator"] = "MTLAB1-compressed.pdf: ordinary-GI physical map on PDF page 114; Pro coil/flasher chart and location map on pages 119-120; Pro lamp matrix and physical location map on pages 122-123; related service sheets through page 129"
 	definition["schema_version"] = 2
 	definition["machine"]["kind"] = "physical_pinball"
-	definition["coverage"]["status"] = "author_ready"
-	definition["coverage"]["missing"] = []
-	definition["coverage"]["dimensions"]["spatial_placement"] = "validated"
+	manual_source["excerpts"] = [*manual_source["excerpts"], GI_EXCERPT]
+	definition["sources"].append(aimed_lamps.source(REFLECTORS))
+	definition["coverage"]["status"] = "partial"
+	definition["coverage"]["missing"] = ["spatial_placement"]
+	definition["coverage"]["dimensions"]["spatial_placement"] = "observed"
 	apply_spatial(definition)
-	write_json(AUTHOR_READY_PATH, definition)
+	write_json(PARTIAL_PATH, definition)
 	write_text(ROOT / "knowledge/stern/metallica-pro-2013.md", SPATIAL_KNOWLEDGE)
-	if PARTIAL_PATH.exists():
-		PARTIAL_PATH.unlink()
+	AUTHOR_READY_PATH.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
