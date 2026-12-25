@@ -348,23 +348,18 @@ class SpatialMigrationTests(unittest.TestCase):
 		definitions = [load_json(path) for path in sorted((ROOT / "machines" / "partial").rglob("*.json"))]
 		migrated = {definition["machine"]["id"]: definition for definition in definitions if definition["machine"]["id"] in SPATIAL_RETROFIT_PENDING_MACHINE_IDS}
 		self.assertEqual(set(SPATIAL_RETROFIT_PENDING_MACHINE_IDS), set(migrated))
-		self.assertEqual(3, len(migrated))
+		self.assertEqual(2, len(migrated))
 		for definition in migrated.values():
 			self.assertEqual(2, definition["schema_version"])
 			self.assertEqual("partial", definition["coverage"]["status"])
-			if definition["machine"]["id"] == "stern.twenty-four.2009":
-				self.assertEqual({"input_semantics", "output_semantics", "mechanism_behavior", "recreation_notes", "spatial_placement", "unresolved_conflicts"}, set(definition["coverage"]["missing"]))
-				self.assertEqual("observed", definition["coverage"]["dimensions"]["spatial_placement"])
-				self.assertEqual("conflicted", definition["coverage"]["dimensions"]["physical_wiring"])
-			else:
-				# A pending retrofit that also holds unresolved conflicts must
-				# list both; the downgrade used to append only spatial_placement.
-				expected = ["spatial_placement"]
-				if unresolved_conflicts(definition):
-					expected.append("unresolved_conflicts")
-				self.assertEqual(expected, definition["coverage"]["missing"])
-				self.assertEqual("unknown", definition["coverage"]["dimensions"]["spatial_placement"])
-				self.assertTrue(all(value == "validated" for key, value in definition["coverage"]["dimensions"].items() if key != "spatial_placement"))
+			# A pending retrofit that also holds unresolved conflicts must
+			# list both; the downgrade used to append only spatial_placement.
+			expected = ["spatial_placement"]
+			if unresolved_conflicts(definition):
+				expected.append("unresolved_conflicts")
+			self.assertEqual(expected, definition["coverage"]["missing"])
+			self.assertEqual("unknown", definition["coverage"]["dimensions"]["spatial_placement"])
+			self.assertTrue(all(value == "validated" for key, value in definition["coverage"]["dimensions"].items() if key != "spatial_placement"))
 		# Whirlwind's physical socket completion moves one more partial to author_ready.
 		# The Avengers Pro moved back from author_ready to partial.
 		# X-Men Limited Edition moved back from author_ready to partial.
@@ -813,7 +808,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Elvira and the Party Monsters' three settled conflicts remove one.
 		# Judge Dredd's settled G.I. order and left-ramp opto remove one.
 		# Pirates of the Caribbean's settled conflicts remove one.
-		self.assertEqual(31, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# 24 is no longer blocked by a conflict.
+		self.assertEqual(30, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.
@@ -889,13 +885,10 @@ class SpatialMigrationTests(unittest.TestCase):
 		self.assertEqual(720, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
-		self.assertEqual(3, len(note_paths))
+		self.assertEqual(2, len(note_paths))
 		for relative_path in note_paths:
 			note = (ROOT / relative_path).read_text(encoding="utf-8")
-			if relative_path == "knowledge/stern/twenty-four-2009.md":
-				self.assertTrue(note.splitlines()[2].startswith("Coverage: **partial -"))
-			else:
-				self.assertIn("Coverage: **partial — normalized spatial placements pending.**", note.splitlines())
+			self.assertIn("Coverage: **partial — normalized spatial placements pending.**", note.splitlines())
 			self.assertFalse(any(line.startswith("Coverage: **author-ready") for line in note.splitlines()))
 
 

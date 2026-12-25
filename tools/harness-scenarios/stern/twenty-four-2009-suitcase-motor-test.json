@@ -1,0 +1,171 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Stern 24, V1.5 ROM twenty4_150: four balls in the trough and the suitcase closed (switch 48), 30 s for the boot, then Select three times, Plus four times to the GAME-SPECIFIC TESTS, Select to the Suitcase Motor Test and Select again to start it. Plus opens the suitcase and Minus closes it; switch 48 is opened and closed by the host as the cam would. The test runs the stepper motor of outputs Q21, Q23, Q25 and Q30.",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "switch 18 = 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "switch 19 = 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "switch 20 = 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "switch 21 = 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "switch 48 = 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "Select 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "Select 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "Select 3"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "Plus 1"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "Plus 2"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "Plus 3"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "Plus 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "Select 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "Select 5"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "Plus: open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 3,
+      "label": "home opens after open"
+    },
+    {
+      "type": "pulse",
+      "switch": -2,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "Minus: close"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 6,
+      "label": "home closes during close"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 150,
+      "settle_s": 0.3,
+      "label": "Plus: open again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 4,
+      "label": "home opens during open"
+    },
+    {
+      "type": "pulse",
+      "switch": -2,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "Minus: close again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 6,
+      "label": "home closes during close again"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "end"
+    }
+  ]
+}

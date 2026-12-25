@@ -1,0 +1,574 @@
+{
+  "driver_ids": [
+    "twenty4_150"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.twenty-four.2009"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game twenty4_150 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/twenty-four-2009-suitcase-motor-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Public 0, -1 and -2 are the coin door's Select, Plus and Minus buttons, pressed as switches. Switch 48 is written by the host where the motor's cam would work it: it is held closed from power-up to the test, opened after the first Plus, and then closed and opened during the movements. The test calls the suitcase open at first, although 48 is held closed; the held switch did not follow the movement the ROM made at power-up, as the cam would have. A closing movement ends when 48 closes. The retained suitcase-latches.txt lists the time, the latch (0 drives Q17-Q24, 1 drives Q25-Q32) and the byte written. Read from it: the motor makes 4 movements; in each, two windings are on at a time in the order Q21+Q30, Q23+Q30, Q23+Q25, Q21+Q25 and round again, for opening and closing alike: 1.101 to 3.173 s, 208 steps of 2.0 to 10.02 ms, from Q21+Q30 to Q21+Q30; 50.887 to 51.934 s, 104 steps of 9.98 to 10.27 ms, from Q23+Q30 to Q23+Q30; 57.636 to 58.551 s, 91 steps of 9.98 to 10.27 ms, from Q23+Q25 to Q23+Q30; 61.948 to 63.015 s, 106 steps of 9.98 to 10.27 ms, from Q23+Q25 to Q21+Q30.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "9ca9409e7bfd08adbed4c342aeb767655e163bb1558faceb7389aa7d4bc28e79"
+    },
+    "game": "twenty4_150",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            21,
+            23,
+            25,
+            30
+          ],
+          "display_index": 0,
+          "interpreted_text": "24 / U.S.A. V1.5 / ENGLISH",
+          "label": "booted",
+          "nonzero_pixels": 234,
+          "pixel_sha256": "2a4eecdd532431793a69efa31513b0ce41160aedc09bfac0e1b37a880a438ac5"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "REPLAY AT / 20,000,000",
+          "label": "boot",
+          "nonzero_pixels": 782,
+          "pixel_sha256": "5c637b0885b24d67e400823818b92108c29e030cb68650a11e1547afa05fca6b"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "24 / V1.5 SYS. 1.56 HDW. 1 / SERVICE MENU / PRESS 'SELECT' TO CONTINUE",
+          "label": "Select 1",
+          "nonzero_pixels": 876,
+          "pixel_sha256": "1762bcc9928b307cb5246c168b1cdcd240f46b927c34f160dc0a46fcba80a6a8"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "GO TO DIAGNOSTICS MENU",
+          "label": "Select 2",
+          "nonzero_pixels": 2027,
+          "pixel_sha256": "7a8f591154c139fbd12ce9876f0740b6f638105389546cfdd0bcff30deafb169"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "GO TO SWITCH MENU",
+          "label": "Select 3",
+          "nonzero_pixels": 1857,
+          "pixel_sha256": "aae6597f7e59711746e9b67f52c868d2d7b6697974a8267681b6814cdaa81a86"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "GO TO COIL MENU",
+          "label": "Plus 1",
+          "nonzero_pixels": 1833,
+          "pixel_sha256": "aa133494ff5389751e9f8e546c858473e8792cf9711a18722a55a8b312d7ff1d"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "GO TO FLASH LAMPS MENU",
+          "label": "Plus 2",
+          "nonzero_pixels": 1902,
+          "pixel_sha256": "e8c874c85358ba942d21e1f67cb69025328347a55d71ac12d833cd9d1e07c5de"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "GO TO LAMP MENU",
+          "label": "Plus 3",
+          "nonzero_pixels": 1980,
+          "pixel_sha256": "219bf1e245c9a9f0da2532181edd3e413ff3e2d5d1950304f1e124afc24e7d29"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "GAME-SPECIFIC TESTS",
+          "label": "Plus 4",
+          "nonzero_pixels": 2027,
+          "pixel_sha256": "88ab553e4325b429bbcb26360af1f89f4c96ed04f4e496f4e5e4a17d3d4e454e"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "CASE DROP PREV QUIT HELP / SUITCASE MOTOR TEST",
+          "label": "Select 4",
+          "nonzero_pixels": 1659,
+          "pixel_sha256": "9209cfdcaebe23d11f4f56d4822b131b82ce6914b2458716deabdeb0b25a4813"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SUITCASE MOTOR TEST / DEVICE IS OPEN / #48 - SUITCASE HOME (lit) / USE -/+ OR 'SELECT' TO TEST",
+          "label": "Select 5",
+          "nonzero_pixels": 810,
+          "pixel_sha256": "e8725657f3647b8054080170d569b2d9361ca5c4327b248a3cc13567a84b62ed"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SUITCASE MOTOR TEST / DEVICE IS OPEN / #48 - SUITCASE HOME (lit) / USE -/+ OR 'SELECT' TO TEST",
+          "label": "Plus: open",
+          "nonzero_pixels": 810,
+          "pixel_sha256": "e8725657f3647b8054080170d569b2d9361ca5c4327b248a3cc13567a84b62ed"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SUITCASE MOTOR TEST / DEVICE IS OPEN / #48 - SUITCASE HOME (dim) / USE -/+ OR 'SELECT' TO TEST",
+          "label": "home opens after open",
+          "nonzero_pixels": 803,
+          "pixel_sha256": "363554c4b265a91d6fd43b99c7071fac6238339f7d778f6c4e720e6a51b6c832"
+        },
+        {
+          "active_solenoid_addresses": [
+            21,
+            23,
+            25,
+            30
+          ],
+          "display_index": 0,
+          "interpreted_text": "SUITCASE MOTOR TEST / DEVICE POSITION UNKNOWN / #48 - SUITCASE HOME (dim) / CLOSING SUITCASE",
+          "label": "Minus: close",
+          "nonzero_pixels": 859,
+          "pixel_sha256": "375fef149b2bfbc479a3f35f54257685e34bb159548e9fff80b01effae5446ed"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SUITCASE MOTOR TEST / DEVICE IS CLOSED / #48 - SUITCASE HOME (lit) / USE -/+ OR 'SELECT' TO TEST",
+          "label": "home closes during close",
+          "nonzero_pixels": 827,
+          "pixel_sha256": "422637d69fb2437fd46f74d095b76c93bef2d456011edd8b84f243989645a7c4"
+        },
+        {
+          "active_solenoid_addresses": [
+            21,
+            23,
+            25,
+            30
+          ],
+          "display_index": 0,
+          "interpreted_text": "SUITCASE MOTOR TEST / DEVICE POSITION UNKNOWN / #48 - SUITCASE HOME (lit) / OPENING SUITCASE",
+          "label": "Plus: open again",
+          "nonzero_pixels": 874,
+          "pixel_sha256": "b6656f639851837c75dad0d6be2406eb905b53485253053862c453b061300723"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SUITCASE MOTOR TEST / DEVICE IS OPEN / #48 - SUITCASE HOME (dim) / USE -/+ OR 'SELECT' TO TEST",
+          "label": "home opens during open",
+          "nonzero_pixels": 803,
+          "pixel_sha256": "363554c4b265a91d6fd43b99c7071fac6238339f7d778f6c4e720e6a51b6c832"
+        },
+        {
+          "active_solenoid_addresses": [
+            21,
+            23,
+            25,
+            30
+          ],
+          "display_index": 0,
+          "interpreted_text": "SUITCASE MOTOR TEST / DEVICE POSITION UNKNOWN / #48 - SUITCASE HOME (dim) / CLOSING SUITCASE",
+          "label": "Minus: close again",
+          "nonzero_pixels": 859,
+          "pixel_sha256": "375fef149b2bfbc479a3f35f54257685e34bb159548e9fff80b01effae5446ed"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SUITCASE MOTOR TEST / DEVICE IS CLOSED / #48 - SUITCASE HOME (lit) / USE -/+ OR 'SELECT' TO TEST",
+          "label": "home closes during close again",
+          "nonzero_pixels": 827,
+          "pixel_sha256": "422637d69fb2437fd46f74d095b76c93bef2d456011edd8b84f243989645a7c4"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SUITCASE MOTOR TEST / DEVICE IS CLOSED / #48 - SUITCASE HOME (lit) / USE -/+ OR 'SELECT' TO TEST",
+          "label": "end",
+          "nonzero_pixels": 827,
+          "pixel_sha256": "422637d69fb2437fd46f74d095b76c93bef2d456011edd8b84f243989645a7c4"
+        }
+      ],
+      "display_layouts_seen": [
+        {
+          "depth": 4,
+          "height": 32,
+          "type": 14,
+          "width": 128
+        }
+      ],
+      "gi_addresses_seen": [
+        0
+      ],
+      "lamp_addresses_seen": [
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "Select 1: no public solenoid changes; the display then reads 24 / V1.5 SYS. 1.56 HDW. 1 / SERVICE MENU / PRESS 'SELECT' TO CONTINUE",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "Select 2: no public solenoid changes; the display then reads GO TO DIAGNOSTICS MENU",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "Select 3: no public solenoid changes; the display then reads GO TO SWITCH MENU",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "Plus 1: no public solenoid changes; the display then reads GO TO COIL MENU",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "Plus 2: no public solenoid changes; the display then reads GO TO FLASH LAMPS MENU",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "Plus 3: no public solenoid changes; the display then reads GO TO LAMP MENU",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "Plus 4: no public solenoid changes; the display then reads GAME-SPECIFIC TESTS",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "Select 4: no public solenoid changes; the display then reads CASE DROP PREV QUIT HELP / SUITCASE MOTOR TEST",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            0
+          ],
+          "input_address": 0,
+          "input_kind": "switch",
+          "label": "Select 5: no public solenoid changes; the display then reads SUITCASE MOTOR TEST / DEVICE IS OPEN / #48 - SUITCASE HOME (lit) / USE -/+ OR 'SELECT' TO TEST",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "Plus: open: no public solenoid changes; the display then reads SUITCASE MOTOR TEST / DEVICE IS OPEN / #48 - SUITCASE HOME (lit) / USE -/+ OR 'SELECT' TO TEST",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            48
+          ],
+          "input_address": 48,
+          "input_kind": "switch",
+          "label": "home opens after open: no public solenoid changes; the display then reads SUITCASE MOTOR TEST / DEVICE IS OPEN / #48 - SUITCASE HOME (dim) / USE -/+ OR 'SELECT' TO TEST",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "Minus: close: the four motor windings turn on together; the display then reads SUITCASE MOTOR TEST / DEVICE POSITION UNKNOWN / #48 - SUITCASE HOME (dim) / CLOSING SUITCASE",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21,
+            23,
+            25,
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            48
+          ],
+          "input_address": 48,
+          "input_kind": "switch",
+          "label": "home closes during close: the four motor windings turn off together; the display then reads SUITCASE MOTOR TEST / DEVICE IS CLOSED / #48 - SUITCASE HOME (lit) / USE -/+ OR 'SELECT' TO TEST",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21,
+            23,
+            25,
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "Plus: open again: the four motor windings turn on together; the display then reads SUITCASE MOTOR TEST / DEVICE POSITION UNKNOWN / #48 - SUITCASE HOME (lit) / OPENING SUITCASE",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21,
+            23,
+            25,
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            48
+          ],
+          "input_address": 48,
+          "input_kind": "switch",
+          "label": "home opens during open: the four motor windings turn off together; the display then reads SUITCASE MOTOR TEST / DEVICE IS OPEN / #48 - SUITCASE HOME (dim) / USE -/+ OR 'SELECT' TO TEST",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21,
+            23,
+            25,
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -2
+          ],
+          "input_address": -2,
+          "input_kind": "switch",
+          "label": "Minus: close again: the four motor windings turn on together; the display then reads SUITCASE MOTOR TEST / DEVICE POSITION UNKNOWN / #48 - SUITCASE HOME (dim) / CLOSING SUITCASE",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21,
+            23,
+            25,
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            48
+          ],
+          "input_address": 48,
+          "input_kind": "switch",
+          "label": "home closes during close again: the four motor windings turn off together; the display then reads SUITCASE MOTOR TEST / DEVICE IS CLOSED / #48 - SUITCASE HOME (lit) / USE -/+ OR 'SELECT' TO TEST",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21,
+            23,
+            25,
+            30
+          ]
+        }
+      ],
+      "solenoid_addresses_seen": [
+        21,
+        23,
+        25,
+        30
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 24,
+        "initial_switches": [],
+        "name": "suitcase-motor-test-latch-log",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and the ROM reached attract mode without a factory-reset message to dismiss",
+        "retained_from": "external:pinmame-review-artifacts/stern/twenty-four-2009/harness-2026-12-25/suitcase-motor-test-latch-log/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/twenty-four-2009-suitcase-motor-test.json",
+        "scenario_sha256": "66ce2f4f4f878ee65412e24115b5827c7277f5d91c7b86416ac15345f2068108",
+        "self_test_pulses": 0,
+        "sha256": "a31f6dfbb8b2b1cfcb86a77e7d781bc3cc388e38449f79cffc89c2e3ae182f51",
+        "snapshot_count": 25,
+        "watch_switches": [
+          -2,
+          -1,
+          0,
+          18,
+          19,
+          20,
+          21,
+          48
+        ]
+      }
+    ],
+    "rom_archive_sha256": "f6ea60175911fe259f45d7d10bc792c2f3e6f2b06583b5311d62cccb76f5a1b4"
+  },
+  "source": {
+    "attribution": "Generated locally with a library built from the pinned PinMAME source plus the retained sam-latch-log.patch, which writes every change of the two output latches to a file and changes nothing else; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Every retained DMD frame cited here was read visually, and each diagnostic snapshot's interpreted_text is that reading of its pixel SHA-256. Exact external directory manifest suitcase-motor-test-latch-log/manifest.json SHA-256 2db32f1347f0afff33196b757a303ed6cd480b69a73558f2362c400a7b44e1d3 (built by tools/build_external_evidence_manifest.py); it lists the raw trace, the copied scenario, the DMD frames and the isolated state, with no ROM bytes. The raw trace records only the ROM library directory it booted twenty4_150 from; rom_archive_sha256 is the digest of twenty4_150.zip in that read-only library (24_V1-5_E.BIN, 30051920 bytes, CRC 9d7d87cc, SHA-1 df6b2f60b87226fdda33bdbbe03ea87d690fc563, the image pinned sam.c lists), hashed on 2026-12-25 after the run. The archive's file time (2016-03-12T06:28:38Z) predates the run.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/stern/twenty-four-2009/harness-2026-12-25/suitcase-motor-test-latch-log",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "a31f6dfbb8b2b1cfcb86a77e7d781bc3cc388e38449f79cffc89c2e3ae182f51"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

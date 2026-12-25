@@ -22,7 +22,6 @@ PLAYFIELD_SPACE_DESCRIPTION = "playfield is normalized VPX/player view: x=0 left
 SPATIAL_RETROFIT_PENDING_MACHINE_IDS = (
 	"stern.ali.1980",
 	"stern.ripley-s-believe-it-or-not.2004",
-	"stern.twenty-four.2009",
 )
 
 DIRECT_CENTER_TYPES = {

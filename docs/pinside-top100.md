@@ -250,7 +250,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 299 | Lost World | `bally.lost-world.1978` | 19% |
 | 300 | Space Invaders | `bally.space-invaders.1980` | 19% |
 | 301 | Hook | `data-east.hook.1992` | 19% |
-| 302 | 24 | `stern.twenty-four.2009` | 63% |
+| 302 | 24 | `stern.twenty-four.2009` | 94% |
 | 304 | Street Fighter II | `gottlieb.street-fighter-ii.1993` | 19% |
 | 306 | Rescue 911 | `gottlieb.rescue-911.1994` | 13% |
 | 307 | Checkpoint | `data-east.checkpoint.1991` | 19% |

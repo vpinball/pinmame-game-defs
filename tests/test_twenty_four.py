@@ -1,282 +1,181 @@
 from __future__ import annotations
 
-import ast
-import hashlib
-import importlib.util
+import copy
 import json
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
-
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "twenty-four-2009.json"
-EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "twenty-four-boot-start-and-diagnostics.json"
+sys.path.insert(0, str(ROOT / "tools"))
+
+import curate_twenty_four as curator  # noqa: E402
+import twenty_four_devices as dev  # noqa: E402
+import twenty_four_register as register  # noqa: E402
+import twenty_four_runtime as runtime  # noqa: E402
+from pinmame_game_defs.jsonio import canonical_bytes, load_json  # noqa: E402
+
+MACHINE_ID = "stern.twenty-four.2009"
+UNUSED_MATRIX = {12, 17, 35, 36, 37, 38, 42, 47, 49, 50, 51, 52, 53, 59, 63, 64}
 
 
-def load_json(path: Path) -> dict[str, object]:
-	with path.open("r", encoding="utf-8") as stream:
-		return json.load(stream)
+def summary(name: str) -> dict:
+	return load_json(ROOT / "evidence/runtime/sam" / name)["runtime"]
 
 
-def bindings(definition: dict[str, object], collection: str, group: str) -> dict[int, dict[str, object]]:
-	return {item["binding"]["device"]: item for item in definition[collection] if item["binding"]["group"] == group}
-
-
-class TwentyFourDefinitionTests(unittest.TestCase):
+class TwentyFourTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls) -> None:
-		cls.definition = load_json(DEFINITION_PATH)
-		cls.evidence = load_json(EVIDENCE_PATH)
+		cls.definition = load_json(curator.DEFINITION_PATH)
+		cls.measured = register.measure()
+		cls.switches = {item["binding"]["device"]: item for item in cls.definition["inputs"] if item["binding"]["group"] == "pinmame.input.switch"}
+		cls.outputs = {(item["binding"]["group"].rsplit(".", 1)[1], item["binding"]["device"]): item for item in cls.definition["outputs"]}
+		cls.mechanisms = {item["id"]: item for item in cls.definition["mechanisms"]}
 
-	def test_identity_and_coverage_remain_conspicuous_partial(self) -> None:
-		self.assertEqual({"id": "stern.twenty-four.2009", "ipdb_id": 5419, "kind": "physical_pinball", "manufacturer": "Stern", "name": "24", "opdb_id": "GrEkZ-ML13O", "year": 2009}, self.definition["machine"])
-		self.assertEqual(2, self.definition["schema_version"])
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual({"input_semantics", "output_semantics", "mechanism_behavior", "recreation_notes", "spatial_placement", "unresolved_conflicts"}, set(self.definition["coverage"]["missing"]))
-		self.assertEqual("observed", self.definition["coverage"]["dimensions"]["spatial_placement"])
-		self.assertEqual("partial", self.definition["knowledge"]["status"])
-		self.assertEqual({"conflict.suitcase-stepper-phase-order", "conflict.playfield-contact-construction", "conflict.hidden-trough-seats", "conflict.lamp-face-and-q27-naming"}, {conflict["id"] for conflict in self.definition["conflicts"]})
-		self.assertFalse((ROOT / "machines" / "author-ready" / "stern" / "twenty-four-2009.json").exists())
-		self.assertFalse((ROOT / "machines" / "stubs" / "twenty4_150.json").exists())
+	def test_artifacts_reproduce(self) -> None:
+		definition = curator.build(self.measured)
+		self.assertEqual(curator.DEFINITION_PATH.read_bytes(), canonical_bytes(definition))
+		self.assertEqual(curator.KNOWLEDGE_PATH.read_bytes(), curator.knowledge_text(self.measured).encode("utf-8"))
+		self.assertEqual(curator.AUDIT_PATH.read_bytes(), canonical_bytes(curator.audit(definition, self.measured)))
 
-	def test_partial_status_names_every_authoring_blocker_without_author_ready_claim(self) -> None:
-		knowledge = (ROOT / "knowledge" / "stern" / "twenty-four-2009.md").read_text(encoding="utf-8")
-		self.assertIn("Coverage: **partial -", knowledge)
-		self.assertNotIn("Coverage: **author-ready", knowledge)
-		for phrase in ("phase causality is incomplete", "Contact construction and normal-state coverage is incomplete", "ordered shared-assembly projection", "Lamp addresses 72-78"):
-			self.assertIn(phrase, knowledge)
-		for conflict in self.definition["conflicts"]:
-			self.assertGreaterEqual(len(conflict["source_refs"]), 2)
+	def test_identity_and_coverage(self) -> None:
+		self.assertEqual({"id": MACHINE_ID, "ipdb_id": 5419, "kind": "physical_pinball", "manufacturer": "Stern", "name": "24", "opdb_id": "GrEkZ-ML13O", "year": 2009}, self.definition["machine"])
+		coverage = self.definition["coverage"]
+		self.assertEqual(("partial", ["spatial_placement"]), (coverage["status"], coverage["missing"]))
+		self.assertEqual("observed", coverage["dimensions"].pop("spatial_placement"))
+		self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
+		self.assertEqual([], self.definition["conflicts"])
+		self.assertFalse((ROOT / "machines/author-ready/stern/twenty-four-2009.json").exists())
 
-	def test_driver_family_is_exhaustive_and_one_physical_product(self) -> None:
+	def test_all_four_revisions_are_one_machine(self) -> None:
 		drivers = {driver["id"]: driver for driver in self.definition["drivers"]}
 		self.assertEqual({"twenty4_130", "twenty4_140", "twenty4_144", "twenty4_150"}, set(drivers))
-		self.assertTrue(all(driver["physical_compatibility"] == "identical" for driver in drivers.values()))
-		self.assertTrue(all("February 2009 physical product" in driver["variant_notes"] for driver in drivers.values()))
-		catalog = load_json(ROOT / "catalog" / "pinmame.json")
+		self.assertEqual({"identical"}, {driver["physical_compatibility"] for driver in drivers.values()})
+		catalog = load_json(ROOT / "catalog/pinmame.json")
 		self.assertEqual(set(drivers), {driver["id"] for driver in catalog["drivers"] if driver["id"].startswith("twenty4_")})
+		self.assertEqual({MACHINE_ID}, {driver["machine_id"] for driver in catalog["drivers"] if driver["id"] in drivers})
 
-	def test_complete_matrix_dedicated_and_dip_spaces_are_explicit(self) -> None:
-		switches = bindings(self.definition, "inputs", "pinmame.input.switch")
-		expected = set(range(1, 73)) | set(range(81, 89)) | set(range(-7, 1))
-		self.assertEqual(expected, set(switches))
-		self.assertEqual(set(range(1, 9)), set(bindings(self.definition, "inputs", "pinmame.input.dip")))
-		for address in (12, 17, 35, 36, 37, 38, 42, 47, 49, 50, 51, 52, 53, 59, 63, 64):
-			self.assertEqual("unused", switches[address]["availability"])
-		self.assertEqual("Tournament Start", switches[15]["label"])
-		self.assertIn("never create a trough sensor", switches[15]["physical"]["notes"])
-		self.assertTrue(switches[83]["normally_closed"])
-		self.assertTrue(switches[81]["normally_closed"])
-		self.assertTrue(switches[-6]["normally_closed"])
-		for address in set(range(1, 65)) - {15, 16}:
-			self.assertEqual("unknown", switches[address]["physical"]["switch_type"])
-			if switches[address]["availability"] == "used":
-				self.assertIn("exact factory contact construction is not established", switches[address]["physical"]["notes"])
+	def test_every_address_is_enumerated(self) -> None:
+		self.assertEqual({*range(1, 73), *range(81, 89), *range(-7, 1)}, set(self.switches))
+		self.assertEqual(UNUSED_MATRIX, {n for n in range(1, 65) if self.switches[n]["availability"] == "unused"})
+		self.assertEqual({*range(1, 34), *range(51, 67)}, {n for group, n in self.outputs if group == "solenoid"})
+		self.assertEqual(set(range(1, 81)), {n for group, n in self.outputs if group == "lamp"})
+		self.assertEqual([9], [n for n in range(1, 81) if self.outputs["lamp", n]["availability"] == "unused"])
+		self.assertEqual("used", self.outputs["gi", 0]["availability"])
 
-	def test_switch_semantics_and_pulse_state_match_proven_script(self) -> None:
-		switches = bindings(self.definition, "inputs", "pinmame.input.switch")
-		expected_labels = {3: "Safe House eject", 10: "Left-loop spinner", 14: "Left control gate", 18: "Trough 4 left", 23: "Shooter lane", 43: "Suitcase lock bottom", 48: "Suitcase home", 54: "Right orbit", 58: "Right ramp entrance", 60: "Single drop target left", 61: "Single drop target right", 62: "Sniper target"}
-		for address, label in expected_labels.items():
-			self.assertEqual(label, switches[address]["label"])
-		for address in (1, 2, 4, 5, 6, 7, 8, 9, 10, 26, 27, 30, 31, 32, 33, 34, 39, 40, 41, 54, 58, 62):
-			self.assertTrue(switches[address]["pulse"], f"switch {address} is a proven pulse trigger")
-		for address in (3, 11, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 28, 29, 43, 44, 45, 46, 48, 55, 56, 57, 60, 61):
-			self.assertFalse(switches[address]["pulse"], f"switch {address} must retain sustained state")
+	def test_names_and_wires_are_the_ones_the_rom_prints(self) -> None:
+		shots = {shot["label"]: shot["interpreted_text"] for shot in summary("twenty-four-switch-test-sweep.json")["observations"]["diagnostic_snapshots"]}
+		for number in range(1, 65):
+			drive, back = dev.matrix_wires(number)
+			name = dev.SWITCHES[number][6] if number in dev.SWITCHES else dev.ROM_UNUSED_SWITCH_NAME.format(n=number)
+			text = shots[f"switch test while public {number} is held at 1"]
+			self.assertIn(name, text)
+			self.assertIn(drive, text)
+			self.assertIn(back, text)
+		readings = load_json(runtime.FRAME_READINGS_PATH)["runs"]["coil-sweep-twenty4_150"]
+		for index, address in enumerate(dev.COIL_SEQUENCE, start=1):
+			text = readings["Select 5: single coil test, coil 1 shown" if index == 1 else f"advance coil test {index}"]["reading"]
+			self.assertIn(dev.COILS[address][3], text)
+			self.assertIn(f"#{address}", text)
+		self.assertEqual(28, len(dev.COIL_SEQUENCE))
+		self.assertFalse(set(dev.STEPPERS) & set(dev.COIL_SEQUENCE))
 
-	def test_q_outputs_game_on_and_no_aux_capacity_are_complete(self) -> None:
-		outputs = bindings(self.definition, "outputs", "pinmame.output.solenoid")
-		self.assertEqual(set(range(1, 34)) | set(range(51, 67)), set(outputs))
-		self.assertEqual(("virtual", "used"), (outputs[33]["kind"], outputs[33]["availability"]))
-		for address in range(51, 67):
-			self.assertEqual(("virtual", "unused"), (outputs[address]["kind"], outputs[address]["availability"]))
-		self.assertEqual("optional", outputs[8]["availability"])
-		self.assertEqual((16, "ac"), (outputs[8]["wiring"]["nominal_voltage_v"], outputs[8]["wiring"]["voltage_type"]))
-		self.assertEqual("optional", outputs[24]["availability"])
-		for address in (21, 23, 25, 30):
-			self.assertEqual(f"Suitcase stepper drive Q{address}", outputs[address]["label"])
-			self.assertEqual((24, "dc"), (outputs[address]["wiring"]["nominal_voltage_v"], outputs[address]["wiring"]["voltage_type"]))
-			self.assertEqual("511-5072-00", outputs[address]["physical"]["part_number"])
-			self.assertNotIn("power_wire", outputs[address]["wiring"])
-			self.assertIn("without assigning A/B/C/D", outputs[address]["physical"]["notes"])
-		for address in (17, 18, 22, 29):
-			self.assertEqual(("BRN", "J7-P1"), (outputs[address]["wiring"]["power_wire"], outputs[address]["wiring"]["power_connection"]))
-		for address in (19, 20, 26, 27, 28, 31, 32):
-			self.assertEqual(("ORG", "J6-P10"), (outputs[address]["wiring"]["power_wire"], outputs[address]["wiring"]["power_connection"]))
+	def test_contacts_follow_the_parts_pages(self) -> None:
+		kinds = {n: self.switches[n]["physical"]["switch_type"] for n in self.switches}
+		self.assertEqual({11, 13, 21, 22, 60, 61}, {n for n, kind in kinds.items() if kind == "opto"})
+		self.assertEqual({18, 19, 20, 43, 44, 45, 48}, {n for n, item in self.switches.items() if item["physical"].get("part_number") == "180-5119-02"})
+		self.assertEqual({81, 83}, {n for n, item in self.switches.items() if item.get("normally_closed")})
+		self.assertEqual({18, 19, 20, 21, 48}, {n for n, item in self.switches.items() if item.get("initial_active")})
+		self.assertEqual("switch.14-left-control-gate", self.switches[14]["id"])
+		self.assertEqual("Left ramp made", self.switches[14]["label"])
+		self.assertNotIn(self.switches[14]["id"], self.mechanisms["mechanism.control-gates"]["sensors"])
 
-	def test_lamp_matrix_gi_and_display_are_exhaustive(self) -> None:
-		lamps = bindings(self.definition, "outputs", "pinmame.output.lamp")
-		self.assertEqual(set(range(1, 81)), set(lamps))
-		self.assertEqual({9}, {address for address, lamp in lamps.items() if lamp["availability"] == "unused"})
-		self.assertEqual("Not used", lamps[9]["label"])
-		self.assertNotIn("location", lamps[9]["physical"])
-		self.assertNotIn("incandescent", lamps[9]["physical"]["notes"])
-		self.assertEqual("J13-P9", lamps[1]["wiring"]["drive_connection"])
-		self.assertEqual("J12-P11", lamps[80]["wiring"]["return_connection"])
-		self.assertIn("without claiming an unverified face order", lamps[72]["physical"]["notes"])
-		self.assertIn("without claiming an unverified face order", lamps[76]["physical"]["notes"])
-		self.assertEqual({0}, set(bindings(self.definition, "outputs", "pinmame.output.gi")))
-		self.assertEqual([{"height": 32, "id": "display.dmd", "kind": "dmd", "label": "Dot-matrix display", "provenance": self.definition["displays"][0]["provenance"], "spatial": self.definition["displays"][0]["spatial"], "width": 128}], self.definition["displays"])
+	def test_the_motor_steps_in_one_order(self) -> None:
+		template = summary("twenty-four-suitcase-motor-latches.json")["command_template"]
+		self.assertIn("4 movements", template)
+		self.assertIn("Q21+Q30, Q23+Q30, Q23+Q25, Q21+Q25 and round again, for opening and closing alike", template)
+		suitcase = self.mechanisms["mechanism.suitcase"]
+		self.assertEqual({21, 23, 25, 28, 30}, {n for (group, n), item in self.outputs.items() if group == "solenoid" and item["id"] in suitcase["actuators"]})
+		self.assertIn("Q21+Q30, Q23+Q30, Q23+Q25, Q21+Q25", suitcase["behavior"])
+		for address, wire in ((21, "VIO-GRN"), (23, "VIO-BLK"), (25, "BLK-BRN"), (30, "BLK-BLU")):
+			self.assertEqual(wire, self.outputs["solenoid", address]["wiring"]["control_wire"])
+			self.assertEqual("motor", self.outputs["solenoid", address]["kind"])
 
-	def test_spatial_inventory_is_explicit_and_preserves_derived_geometry(self) -> None:
-		for device in self.definition["inputs"] + self.definition["outputs"]:
-			self.assertIn("spatial", device)
-			self.assertIn(device["spatial"]["status"], {"candidate", "observed", "validated", "not_applicable"})
-		inputs = bindings(self.definition, "inputs", "pinmame.input.switch")
-		self.assertEqual("observed", inputs[48]["spatial"]["status"])
-		self.assertIn("shared-assembly projection", inputs[48]["physical"]["notes"])
-		self.assertEqual(1, len(inputs[18]["spatial"]["placements"]))
-		self.assertEqual(5, len({inputs[address]["spatial"]["placements"][0]["x"] for address in range(18, 23)}))
-		self.assertIn("trough-region projection", inputs[22]["physical"]["notes"])
-		outputs = bindings(self.definition, "outputs", "pinmame.output.solenoid")
-		self.assertEqual(3, outputs[19]["physical"]["quantity"])
-		self.assertEqual(2, outputs[31]["physical"]["quantity"])
-		self.assertEqual(outputs[21]["spatial"]["placements"][0]["x"], outputs[30]["spatial"]["placements"][0]["x"])
-		self.assertEqual(22, bindings(self.definition, "outputs", "pinmame.output.gi")[0]["physical"]["quantity"])
-		lamps = bindings(self.definition, "outputs", "pinmame.output.lamp")
-		self.assertEqual("not_applicable", lamps[1]["spatial"]["status"])
-		self.assertEqual("not_applicable", lamps[9]["spatial"]["status"])
-		self.assertEqual("validated", lamps[80]["spatial"]["status"])
+	def test_gameplay_probe_supports_the_mechanisms(self) -> None:
+		observations = summary("twenty-four-gameplay-probe.json")["observations"]
+		fired: dict[int, list[set[int]]] = {}
+		for item in observations["named_action_observations"]:
+			fired.setdefault(item["input_address"], []).append(set(item["transitioned_solenoid_addresses"]))
+		for switch, coils in ((30, {9, 26}), (31, {10, 26}), (32, {11, 26}), (26, {17}), (27, {18}), (46, {7}), (54, {6}), (10, {32}), (1, {12, 19}), (2, {12, 19})):
+			self.assertEqual([coils] * len(fired[switch]), fired[switch], switch)
+		self.assertEqual([True, True], [{12, 19} <= coils for coils in fired[3]])
+		self.assertEqual([True, True], [{14, 29} <= coils for coils in fired[62]])
+		self.assertEqual({4, 5, 13}, set(range(1, 33)) - set(observations["solenoid_addresses_seen"]))
+		self.assertIn("did not fire Q13", self.mechanisms["mechanism.house-drop-bank"]["behavior"])
 
-	def test_custom_mechanisms_capture_physical_causality(self) -> None:
-		mechanisms = {mechanism["id"]: mechanism for mechanism in self.definition["mechanisms"]}
-		self.assertIn("physical Tournament Start switch 15", mechanisms["mechanism.trough"]["behavior"])
-		suitcase = mechanisms["mechanism.suitcase"]
-		self.assertEqual(["device.21-suitcase-stepper-drive-q21", "device.23-suitcase-stepper-drive-q23", "device.25-suitcase-stepper-drive-q25", "device.30-suitcase-stepper-drive-q30", "device.28-suitcase-lock-and-release-post"], suitcase["actuators"])
-		self.assertEqual(4, len(suitcase["sensors"]))
-		self.assertEqual("511-5092-00", suitcase["assembly_part_number"])
-		self.assertIn("bottom physical 43 to ROM 45", suitcase["behavior"])
-		self.assertIn("Q21 alone as the logical VPX animation trigger", suitcase["behavior"])
-		self.assertIn("A/B/C/D electrical order is not established", suitcase["behavior"])
-		self.assertIn("moving collision geometry", mechanisms["mechanism.safe-house"]["behavior"])
-		self.assertIn("waggles", mechanisms["mechanism.sniper-house"]["behavior"])
-		self.assertIn("latch down", mechanisms["mechanism.single-drop-targets"]["behavior"])
-		actuators = [actuator for mechanism in mechanisms.values() for actuator in mechanism["actuators"]]
-		self.assertEqual(len(actuators), len(set(actuators)))
+	def test_every_device_has_a_place_or_a_reason(self) -> None:
+		placed = {}
+		for item in [*self.definition["inputs"], *self.definition["outputs"], *self.definition["displays"]]:
+			spatial = item["spatial"]
+			if spatial["status"] == "not_applicable":
+				self.assertIn(spatial["reason"], {"cabinet_or_service", "dip_switch", "unused", "virtual"})
+				continue
+			for place in spatial["placements"]:
+				self.assertNotIn(place["id"], placed)
+				placed[place["id"]] = place
+				self.assertTrue(0 <= place["x"] <= 1 and 0 <= place["y"] <= 1)
+		self.assertEqual((201, 157), (len(placed), sum(place["provenance"]["status"] == "validated" for place in placed.values())))
+		report = load_json(curator.AUDIT_PATH)
+		self.assertEqual({key for key, place in placed.items() if place["provenance"]["status"] != "validated"}, {row["placement"] for row in report["unresolved_geometry"]})
+		self.assertEqual("pinmame-spatial-blockers", report["format"])
+		general = self.outputs["gi", 0]
+		self.assertEqual(general["physical"]["quantity"], len(general["spatial"]["placements"]))
 
-	def test_sources_pin_exact_manual_script_rom_and_runtime_evidence(self) -> None:
-		sources = {source["id"]: source for source in self.definition["sources"]}
-		self.assertEqual("c547202e54b3ffbe53ba955db9eed8d52a6fef4b4807416de2f31ccf18aaf71f", sources["manual.stern-24-parts.2009"]["sha256"])
-		self.assertIn("not a complete service I/O chart", sources["manual.stern-24-parts.2009"]["locator"])
-		self.assertEqual("20f04adaba96926b74aa91dba7f88024a70012eb601242d18dfb15ed3da1f990", sources["manual.stern-sam-io-reference.2014"]["sha256"])
-		self.assertIn("not evidence for any 24 game semantic", sources["manual.stern-sam-io-reference.2014"]["locator"])
-		self.assertEqual(3, len(sources["manual.stern-sam-io-reference.2014"]["excerpts"]))
-		for excerpt in sources["manual.stern-sam-io-reference.2014"]["excerpts"]:
-			path = ROOT / excerpt["path"]
-			self.assertTrue(path.is_file(), path)
-			self.assertEqual(excerpt["sha256"], hashlib.sha256(path.read_bytes()).hexdigest(), excerpt["id"])
-			self.assertTrue((ROOT / excerpt["image"]).is_file(), excerpt["id"])
-			self.assertTrue(excerpt["reviewed"])
-		self.assertEqual("7bf550806bd87c17417a974ed75b1700885da883e0dce5ce31d7dc7ba6cc094f", sources["vpx.stern-24-2.3.1"]["sha256"])
-		self.assertEqual("7e8bf294f3b3dd4bfe53e2727957d000568bc9d079caeed60038ceeb8d1b89f5", sources["vpx-table.stern-24-2009-local"]["sha256"])
-		self.assertEqual("be3a0e0e96df6d232fa1fa99110e63781abdca5484a1b97de75de0fd1760135a", sources["vpx.stern-24-embedded-2.0.1"]["sha256"])
-		self.assertNotIn("L:\\Visual Pinball\\Tables", sources["vpx-table.stern-24-2009-local"]["locator"])
-		self.assertEqual("f6ea60175911fe259f45d7d10bc792c2f3e6f2b06583b5311d62cccb76f5a1b4", sources["rom.stern-24.twenty4-150"]["sha256"])
-		self.assertIn("6678046c447b92a5965747a40035a13e312cc5f436ab13f0585267f65635ae17", sources["rom.stern-24.twenty4-150"]["locator"])
-		self.assertEqual("a1fca511fbebd25e045af4e22e08505820e633c9be493808572b7245c85886db", sources["runtime.stern-24.boot-start"]["sha256"])
-		self.assertEqual("d771050fab8d52590383899ca8f11ab8c59886730de25e1be07021ad76261b14", sources["runtime.stern-24-switch-diagnostic-1-17"]["sha256"])
-		self.assertEqual("7f51c62f83f6933de08379fc7c65ed8bd6193c8ae474a972bdaf588fb282ad0d", sources["runtime.stern-24-switch-diagnostic-22-64"]["sha256"])
-		self.assertEqual("b37e8977dd1fb91cc27cae31ce995ff3cd825a7dfb9ceca9a5589f93be3fdcf0", sources["runtime.stern-24-coil-diagnostic"]["sha256"])
-		self.assertIn("High-side feed color is machine-harness evidence", sources["runtime.stern-24-coil-diagnostic"]["locator"])
-		self.assertEqual("a3a6d5277e56c833445a3fc3a69d774f3b1d494f4df6aea99bc858670a25f286", sources["runtime.stern-24-lamp-diagnostic"]["sha256"])
-		self.assertEqual("6d48aa7e63bd39eb339732888669768b1dcf584a1d51821b6d7a346ca809ea9b", sources["runtime.stern-24-suitcase-motor-menu"]["sha256"])
-		self.assertIn("validates the separate test's existence only", sources["runtime.stern-24-suitcase-motor-menu"]["locator"])
-		self.assertIn("registers only SolCallback(21)", sources["vpx.stern-24-2.3.1"]["locator"])
+	def test_a_position_needs_a_second_source_inside_its_controls(self) -> None:
+		positions = self.measured["figures"]["positions"]
+		self.assertEqual(56, len(positions))
+		for name, item in positions.items():
+			with self.subTest(name=name):
+				self.assertTrue(item["enclosed"])
+				self.assertTrue(item["checks"])
+				self.assertTrue(all(check["offset"] <= 0.025 for check in item["checks"]))
+		for name, item in self.measured["figures"]["confirmed"].items():
+			with self.subTest(name=name):
+				self.assertTrue(any(check["offset"] <= 0.025 for check in item["checks"]))
 
-	def test_runtime_evidence_records_boot_diagnostics_and_held_capture(self) -> None:
-		self.assertEqual(["stern.twenty-four.2009"], self.evidence["machine_ids"])
-		self.assertEqual(["twenty4_150"], self.evidence["driver_ids"])
-		runtime = self.evidence["runtime"]
-		self.assertEqual("f6ea60175911fe259f45d7d10bc792c2f3e6f2b06583b5311d62cccb76f5a1b4", runtime["rom_archive_sha256"])
-		self.assertIn("--snapshot-while-held", runtime["command_template"])
-		self.assertEqual([21, 23, 25, 30], runtime["observations"]["public_solenoid_decoder_holes_not_seen"])
-		self.assertNotIn("named_output_addresses", runtime["observations"])
-		self.assertEqual(set(range(1, 81)), set(runtime["observations"]["lamp_addresses_seen"]))
-		self.assertEqual(6, runtime["command_template"].count("--pulse 65:300"))
-		self.assertEqual([{"depth": 4, "height": 32, "type": 14, "width": 128}], runtime["observations"]["display_layouts_seen"])
+	def test_a_moved_table_object_is_refused(self) -> None:
+		seed = load_json(ROOT / register.REGISTER_SEED)
+		spatial = copy.deepcopy(load_json(ROOT / register.SPATIAL_SEED))
+		name, item = next(iter(seed["confirmed"].items()))
+		spatial["objects"][item["object"]][0] += 0.05
+		original = register.load_json
+		with mock.patch.object(register, "load_json", lambda path: spatial if str(path).endswith("spatial.json") else original(path)):
+			with self.assertRaises(ValueError, msg=name):
+				register.measure()
 
-	def test_ids_and_bindings_are_unique(self) -> None:
-		for collection in (self.definition["inputs"], self.definition["outputs"]):
-			ids = [item["id"] for item in collection]
-			self.assertEqual(len(ids), len(set(ids)))
-			controller_bindings = [(item["binding"]["group"], item["binding"]["device"]) for item in collection]
-			self.assertEqual(len(controller_bindings), len(set(controller_bindings)))
+	def test_an_open_point_must_match_its_placement(self) -> None:
+		with mock.patch.dict(curator.OPEN_POINTS, {("switch", 1): ("reason", "needed")}):
+			with self.assertRaises(ValueError):
+				curator.unresolved(self.definition)
 
-	def test_curators_are_import_pure_and_base_preserves_reviewed_partial(self) -> None:
-		for filename in ("curate_twenty_four.py", "curate_twenty_four_spatial.py"):
-			tree = ast.parse((ROOT / "tools" / filename).read_text(encoding="utf-8"))
-			mutating_calls = []
-			for statement in tree.body:
-				if isinstance(statement, (ast.FunctionDef, ast.ClassDef, ast.Import, ast.ImportFrom, ast.Assign, ast.AnnAssign)):
-					continue
-				if isinstance(statement, ast.If) and isinstance(statement.test, ast.Compare) and isinstance(statement.test.left, ast.Name) and statement.test.left.id == "__name__":
-					continue
-				for node in ast.walk(statement):
-					if isinstance(node, ast.Call):
-						name = node.func.id if isinstance(node.func, ast.Name) else node.func.attr if isinstance(node.func, ast.Attribute) else ""
-						if name in {"write", "write_json", "write_text", "unlink"}:
-							mutating_calls.append(name)
-			self.assertEqual([], mutating_calls, filename)
-		spec = importlib.util.spec_from_file_location("curate_twenty_four_no_clobber_test", ROOT / "tools" / "curate_twenty_four.py")
-		self.assertIsNotNone(spec)
-		self.assertIsNotNone(spec.loader)
-		module = importlib.util.module_from_spec(spec)
-		spec.loader.exec_module(module)
-		sys.modules["curate_twenty_four"] = module
-		with tempfile.TemporaryDirectory() as temporary:
-			module.ROOT = Path(temporary)
-			definition_path = module.ROOT / "machines" / "partial" / "stern" / "twenty-four-2009.json"
-			definition_path.parent.mkdir(parents=True)
-			definition_path.write_text('{"reviewed": true}\n', encoding="utf-8")
-			module.main()
-			self.assertEqual('{"reviewed": true}\n', definition_path.read_text(encoding="utf-8"))
-			self.assertFalse((module.ROOT / "machines" / "author-ready" / "stern" / "twenty-four-2009.json").exists())
-			evidence_path = module.ROOT / "evidence" / "runtime" / "sam" / "twenty-four-boot-start-and-diagnostics.json"
-			first_evidence = evidence_path.read_bytes()
-			module.main()
-			self.assertEqual(first_evidence, evidence_path.read_bytes())
+	def test_retained_evidence(self) -> None:
+		if not os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"):
+			self.skipTest("PINMAME_REVIEW_ARTIFACTS_ROOT is not configured")
+		self.assertTrue(curator.verify_external())
+		for name, document in runtime.build_all(runtime.artifacts_root()).items():
+			self.assertEqual((runtime.RUNTIME_ROOT / name).read_bytes(), runtime.document_bytes(document))
 
-		spec = importlib.util.spec_from_file_location("curate_twenty_four_spatial_determinism_test", ROOT / "tools" / "curate_twenty_four_spatial.py")
-		self.assertIsNotNone(spec)
-		self.assertIsNotNone(spec.loader)
-		spatial_module = importlib.util.module_from_spec(spec)
-		spec.loader.exec_module(spatial_module)
-		with tempfile.TemporaryDirectory() as temporary:
-			spatial_module.ROOT = Path(temporary)
-			spatial_module.PARTIAL_PATH = spatial_module.ROOT / "machines" / "partial" / "stern" / "twenty-four-2009.json"
-			spatial_module.AUTHOR_READY_PATH = spatial_module.ROOT / "machines" / "author-ready" / "stern" / "twenty-four-2009.json"
-			spatial_module.KNOWLEDGE_PATH = spatial_module.ROOT / "knowledge" / "stern" / "twenty-four-2009.md"
-			spatial_module.demote()
-			first_definition = spatial_module.PARTIAL_PATH.read_bytes()
-			spatial_module.demote()
-			self.assertEqual(first_definition, spatial_module.PARTIAL_PATH.read_bytes())
-			self.assertFalse(spatial_module.AUTHOR_READY_PATH.exists())
-
-		with tempfile.TemporaryDirectory() as temporary:
-			spatial_module.ROOT = Path(temporary)
-			spatial_module.PARTIAL_PATH = spatial_module.ROOT / "machines" / "partial" / "stern" / "twenty-four-2009.json"
-			spatial_module.AUTHOR_READY_PATH = spatial_module.ROOT / "machines" / "author-ready" / "stern" / "twenty-four-2009.json"
-			spatial_module.KNOWLEDGE_PATH = spatial_module.ROOT / "knowledge" / "stern" / "twenty-four-2009.md"
-			spatial_module.PARTIAL_PATH.parent.mkdir(parents=True)
-			spatial_module.PARTIAL_PATH.write_bytes(b"reviewed partial\n")
-			with self.assertRaisesRegex(FileExistsError, "reviewed partial"):
-				spatial_module.demote()
-			self.assertEqual(b"reviewed partial\n", spatial_module.PARTIAL_PATH.read_bytes())
-			self.assertFalse(spatial_module.KNOWLEDGE_PATH.exists())
-
-		with tempfile.TemporaryDirectory() as temporary:
-			spatial_module.ROOT = Path(temporary)
-			spatial_module.PARTIAL_PATH = spatial_module.ROOT / "machines" / "partial" / "stern" / "twenty-four-2009.json"
-			spatial_module.AUTHOR_READY_PATH = spatial_module.ROOT / "machines" / "author-ready" / "stern" / "twenty-four-2009.json"
-			spatial_module.KNOWLEDGE_PATH = spatial_module.ROOT / "knowledge" / "stern" / "twenty-four-2009.md"
-			spatial_module.AUTHOR_READY_PATH.parent.mkdir(parents=True)
-			spatial_module.AUTHOR_READY_PATH.write_bytes(b"reviewed author-ready\n")
-			with self.assertRaisesRegex(FileExistsError, "author-ready"):
-				spatial_module.demote()
-			self.assertEqual(b"reviewed author-ready\n", spatial_module.AUTHOR_READY_PATH.read_bytes())
-			self.assertFalse(spatial_module.PARTIAL_PATH.exists())
-			self.assertFalse(spatial_module.KNOWLEDGE_PATH.exists())
+	def test_a_break_in_the_phase_order_is_refused(self) -> None:
+		with tempfile.TemporaryDirectory() as folder:
+			log = Path(folder) / "suitcase-latches.txt"
+			log.write_bytes(b"1.00 0 10\n1.00 1 20\n1.01 0 40\n1.02 1 01\n1.03 0 10\n")
+			self.assertEqual(3, runtime.latch_movements(Path(folder))[0]["steps"])
+			log.write_bytes(b"1.00 0 10\n1.00 1 20\n1.01 1 01\n")
+			with self.assertRaises(RuntimeError):
+				runtime.latch_movements(Path(folder))
 
 
 if __name__ == "__main__":

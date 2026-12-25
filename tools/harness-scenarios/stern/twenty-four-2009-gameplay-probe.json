@@ -1,0 +1,486 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Stern 24, V1.5 ROM twenty4_150: four balls in the trough and the suitcase closed (switch 48), 30 s for the boot, four coins, Start, one plunged ball, then the playfield switches in turn, the drop targets and ejects held as a ball or a fallen target would hold them, three balls in the suitcase lock and both flipper buttons. Shows which coils and flash lamps the ROM's rules answer each switch with.",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 18 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 19 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 20 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 21 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 48 closed (suitcase home)"
+    },
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "boot stabilization"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 500,
+      "settle_s": 6,
+      "label": "Start button"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "trough: the served ball leaves, the stack rolls down and switch 18 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball plunged out of the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "left top lane switch 55 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "middle top lane switch 56 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "right top lane switch 57 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "left pop bumper switch 30 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "right pop bumper switch 31 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "bottom pop bumper switch 32 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "left slingshot switch 26 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "right slingshot switch 27 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "left top lane switch 55 hit, second pass"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "middle top lane switch 56 hit, second pass"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "right top lane switch 57 hit, second pass"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "left pop bumper switch 30 hit, second pass"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "right pop bumper switch 31 hit, second pass"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "bottom pop bumper switch 32 hit, second pass"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "left slingshot switch 26 hit, second pass"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 40,
+      "settle_s": 2.5,
+      "label": "right slingshot switch 27 hit, second pass"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 2,
+      "label": "house drop target 11 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 6,
+      "label": "house drop target 13 down (both down)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "house drop target 11 reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 3,
+      "label": "house drop target 13 reset"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 40,
+      "settle_s": 3,
+      "label": "house stand-up 1 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 40,
+      "settle_s": 3,
+      "label": "house stand-up 2 hit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 6,
+      "label": "ball in the Safe House eject (switch 3 closed)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 4,
+      "label": "Safe House eject switch 3 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 6,
+      "label": "single drop target 60 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 3,
+      "label": "single drop target 60 reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 1,
+      "settle_s": 6,
+      "label": "single drop target 61 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 3,
+      "label": "single drop target 61 reset"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "cell phone target switch 4 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "CHLOE target switch 5 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "CHLOE target switch 6 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "CHLOE target switch 7 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "CHLOE target switch 8 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "CHLOE target switch 9 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "left spinner switch 10 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "left orbit switch 46 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "left ramp made switch 14 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "right orbit switch 54 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "right ramp gate switch 58 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "MOLE target switch 33 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "MOLE target switch 34 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "right bank target switch 39 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "right bank target switch 40 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "right bank target switch 41 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "sniper target switch 62 hit"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 60,
+      "settle_s": 3.5,
+      "label": "sniper target switch 62 hit again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 6,
+      "label": "first ball in the suitcase lock (switch 43 closed)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 4,
+      "label": "switch 44 closed as well"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 4,
+      "label": "switch 45 closed as well"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 2,
+      "label": "switch 45 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 2,
+      "label": "switch 44 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 2,
+      "label": "switch 43 open"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 800,
+      "settle_s": 2,
+      "label": "left flipper button held"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 800,
+      "settle_s": 2,
+      "label": "right flipper button held"
+    },
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "final observation window"
+    }
+  ]
+}

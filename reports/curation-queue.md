@@ -50,7 +50,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 44 | 2010 | Batman: The Dark Knight Standard/Home Edition | Stern | partial | 94% |
 | 45 | 2010 | Big Buck Hunter Pro | Stern | partial | 63% |
 | 46 | 2010 | Iron Man | Stern | author_ready | 100% |
-| 47 | 2009 | 24 | Stern | partial | 63% |
+| 47 | 2009 | 24 | Stern | partial | 94% |
 | 48 | 2009 | Lord of the Rings Limited Edition | Stern | partial | 94% |
 | 49 | 2009 | NBA | Stern | partial | 81% |
 | 50 | 2008 | Batman: The Dark Knight Pro | Stern | partial | 94% |

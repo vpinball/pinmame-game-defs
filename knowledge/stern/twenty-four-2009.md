@@ -1,70 +1,110 @@
 # 24 (Stern, 2009)
 
-Coverage: **partial - public I/O inventory and controller causality are documented, but authoring-critical physical construction remains unresolved**
+Coverage: **partial - every address, name, wire, mechanism and firmware revision is settled; the places of the parts above the playfield, on the back panel and in the trough are observed only**
 
-## Identity and evidence precedence
+## Identity and sources
 
-This definition covers Stern's February 2009 physical machine and every PinMAME driver `twenty4_130`, `twenty4_140`, `twenty4_144`, and `twenty4_150`. PinMAME dates final V1.5 to 2010, but that is a firmware release date, not a second hardware product. The known-working `24 (Stern 2009) v.2.3.1.vbs` is the semantic ground truth for controller callbacks and physical causality. ROM service diagnostics validate labels and wire colors. Stern's partial Pink/Blue book validates physical assemblies but is not a complete service I/O manual; the later official Iron Man Vault manual is used only for standard connector pins on the same SAM boards. IPDB and Stern validate the physical toy behaviors.
+This is Stern's S.A.M. machine of February 2009 (IPDB 5419, OPDB `GrEkZ-ML13O`) with a 128x32 dot-matrix display. The drivers `twenty4_130`, `twenty4_140`, `twenty4_144` and `twenty4_150` are firmware revisions of this one machine. PinMAME dates V1.5 2010, which is the date of the software.
 
-## Balls, trough, and shooter
+Stern offers only the parts pages of the service manual, 72 pages without the switch, lamp and coil charts. The gaps are filled this way:
 
-The machine has four balls resting on trough switches 18-21. Q1 feeds through jam switch 22 to shooter switch 23, where the player can plunge manually or Q2 can auto-launch. The proven VPX script pulses switch 15 during its release bookkeeping, but the ROM Switch Test proves 15 is the physical Tournament Start cabinet button. Never construct a fifth trough/release sensor at 15. Preserve individual occupancy and sustained trough/shooter state. Except for the two proven cabinet buttons, the partial manual does not establish factory contact construction; choose suitable physical sensors while preserving every validated semantic binding and pulse/sustained behavior.
+- The names and wire colours of all switches, coils and lamps come from the ROM's own tests, run on V1.5.
+- The coil chart is page 8 of the complete manual, from an owner's photograph.
+- The connector pins that every S.A.M. board shares come from the manual of a later machine with the same boards.
+- The known-working table script 2.3.1 shows what each output does in play.
 
-## Motorized suitcase and visible lock
+## Balls, trough and shooter
 
-The suitcase is a stepper-driven moving assembly and a three-ball visible lock, not a single solenoid animation. The proven VPX script registers Q21 alone as its logical animation callback, but the same line's hardware comment explicitly lists physical suitcase motor positions Q21/Q23/Q25/Q30. These four drives energize the 24 V stepper assembly 511-5072-00 through cable 036-5634-11-A7; their A/B/C/D electrical order and individual supply-wire colors are not established, so retain the Q identities and determine phase wiring for the chosen motor driver. Q28 separately raises/releases the lock post. Home switch 48 is active only at the closed/home endpoint, clears during travel, and returns near home. The ordinary ROM coil diagnostic skips all four drive positions and the auxiliary menu exposes a dedicated Suitcase Motor Test. The proven script animates roughly from 358 to 320 and back, but tune physical travel to the modeled geometry. Its corrected visible-lock order maps physical bottom switch 43 to ROM 45, middle 44 to 44, and top 45 to ROM 43. IPDB confirms balls can remain locked while the suitcase is open or closed. Recreate moving collision geometry, three physical ball seats, the release post, and actual containment.
+Four balls rest in the trough. Roller microswitches 18, 19 and 20 report the three to the left, and the dual opto at the up-kicker reports the fourth (21) and a ball lying on top of it (22). Q1 lifts the ball at 21 into the shooter lane, where it holds switch 23. The player plunges it, or Q2 fires the autoplunger.
 
-## Safe House, Sniper House, and drop targets
+Switch 15 is the Tournament Start button in the cabinet. The table's script pulses 15 whenever it releases a ball; that is a shortcut, and the trough has no fifth switch.
 
-The Safe House contains a saucer on switch 3 with eject Q3. Q12 flips the entire front down to expose the miniature army-men interior and its flashers; return it upright when disabled and move its collision surface with it. Q13 resets the two House drop targets on 11/13. The Sniper House uses Q14 to open and reveal target 62, Q29 to operate the neighboring up-post, and a figure that waggles while firing. Single drop targets 60/61 reset independently with Q4/Q5. Stern describes several single Sniper targets as obscuring or freeing shots, so every drop and facade position must alter ball collision and shot availability rather than merely render an animation.
+## Suitcase
 
-## Gates, posts, routes, and standard devices
+The suitcase opens and closes over a ball guide that holds up to three balls one behind the other. They press microswitches 43 (bottom, the first ball), 44 and 45 (top). Q28 pulls the lock post back and releases them. The table's trigger names run the other way round (its `sw43` is the top one), but since version 2.3.1 its script publishes 45 for `sw43` and 43 for `sw45`, so the ROM gets the right addresses.
 
-Q6/Q7 operate the left/right control gates and Q22 operates the unsensed left-ramp up-post. Left-loop spinner 10 pulses; left/right orbit contacts are 46/54; right-ramp entrance is 58; top lanes are 55-57; lower outlane/return pairs are 24/25 and 29/28. Flippers use Q15/Q16 with public button/EOS pairs 84/83 and 82/81; EOS contacts are normally closed. Pop pairs are Q9/SW30, Q10/SW31, and Q11/SW32; slings are Q17/SW26 and Q18/SW27. Fixed standups are House 1/2, Cell Phone 4, CHLOE 5-9, MOLE 33/34, and the right bank 39-41. Q8 is an optional shaker added in ROM v1.44; Q24 is an optional common-board 5 V device channel with no stock playfield device identified.
+A stepper motor (511-5072-00) turns a crank, and a linkage turns that into the suitcase's swing. Its windings are on four outputs:
 
-## Lamps, flashers, display, and emulator capacity
+| Output | Chart name | ROM name | Drive wire |
+| --- | --- | --- | --- |
+| Q21 | Stepper motor A | BLACK | VIO-GRN |
+| Q23 | Stepper motor B | RED | VIO-BLK |
+| Q25 | Stepper motor C | BLUE | BLK-BRN |
+| Q30 | Stepper motor D | GREEN | BLK-BLU |
 
-Lamp-matrix addresses 1-80 are populated except explicit unused address 9. The ROM service test reports addresses 72-75 only as CTU and 76-78 only as MOLE; numeric suffixes in JSON preserve unique bindings without inventing an unverified face order. The 2009 machine uses incandescent matrix lamps and aggregate GI 0. Q19/Q20/Q26/Q27/Q31/Q32 are feature flashers. Bind the native 128x32 four-bit DMD and synthetic SAM game-on 33. Because PinMAME declares `SAM_NO_AUX`, public 51-66 remain explicit unused emulator capacity, not physical outputs, and legacy game-on aliases 34-36 are not devices.
+The bytes that the ROM writes to its output latches give the order. Two windings are always on, one step lasts 10 ms, and the pairs follow each other as Q21+Q30, Q23+Q30, Q23+Q25, Q21+Q25 and round again. The order is the same for opening and closing, so the motor always turns one way. A cam on its shaft closes switch 48 while the suitcase is closed. A closing movement runs until 48 closes; the opening movement of the retained test took 91 steps, just under a second. At power-up the ROM runs the motor for two seconds.
 
-## Author construction checklist
+PinMAME smooths these outputs: a consumer sees all four on from the start of a movement to its end. A recreation can do what the table does, move the suitcase as long as public 21 is on and close 48 when it arrives home. If 48 never closes, the ROM reports the suitcase's position as unknown.
 
-- Build the typed four-ball trough, manual/auto shooter, motorized suitcase with four addressed stepper drives/home sensor/three ball seats/release post, Safe House facade and saucer, House two-bank, Sniper facade/figure/target/post, both single drops, control gates, ramp post, flippers, pops, slings, routes, spinner, and fixed targets.
-- Initialize trough switches 18-21 and suitcase home switch 48. Preserve ball occupancy, normally-closed EOS state, endpoints, moving collision geometry, drop latching/reset, gate direction, lock ordering, and physical release causality.
-- Bind every matrix/dedicated/DIP input, Q1-Q32, synthetic game-on 33, explicit unused auxiliary 51-66, lamp 1-80, GI 0, and the DMD. Do not create playfield hardware from aliases or emulator capacity.
-- Use the proven VPX script as the runtime tie-breaker, ROM diagnostics for exact semantics and wire labels, Stern's partial manual for 24 construction, and the later SAM schematic only for standardized board connector pins.
+The Suitcase Motor Test is under GAME-SPECIFIC TESTS in the ROM's service menu: from the game press Select three times, Plus four times and Select twice. Plus opens the suitcase and Minus closes it. The ordinary coil test skips the four outputs. The coil chart gives 12 V for the motor and the parts page calls it a 24 V motor.
 
-## Coverage blockers
+## Safe House and House drop targets
 
-This definition is intentionally partial. The following are recreation blockers, not coordinate-tolerance notes:
+A ball in the eject hole holds switch 3 closed, and Q3 kicks it out. Q12 throws the house open: a coil with plunger and link (511-5099-00) lets the front fall and shows the inside, and the house closes when Q12 is off. The ROM holds Q12 on while a ball sits in the hole. It also throws the house open for a moment when stand-ups 1 or 2 or drop targets 11 or 13 are hit. The three lamps of Q19 flash with it.
 
-- Suitcase phase causality is incomplete. The pinned v2.3.1 script establishes that Q21, Q23, Q25, and Q30 are four physical drive positions for the 24 V stepper and that Q21 is the logical animation callback. Its proven behavior does not identify the physical A/B/C/D phase order or individual supply/control wire colors. The official Stern page-43 assembly list identifies the motor and microswitch hardware but no phase map; the ordinary ROM coil test skips these decoder holes, and the suitcase menu run proves only that a separate test exists. A physical recreation therefore cannot yet be wired from this record without a continuity/diagnostic capture or authoritative schematic, nor can an equivalent driver abstraction be claimed to preserve factory causality.
-- Contact construction and normal-state coverage is incomplete. The manual identifies suitcase microswitch parts 180-5119-02 and 180-5119-00, but does not map those contacts or establish the factory construction, normal state, and seat for every used playfield switch. The JSON deliberately retains `switch_type: unknown` and the validated matrix semantics instead of telling an author to substitute a sensor while calling the result complete.
-- Trough geometry is only an ordered shared-assembly projection. The exact VPX exposes Drain and BallRelease, not SW18-SW22 contact objects; the five recorded points preserve the order and controller causality with about +/-0.03 normalized practical uncertainty, but do not establish the physical seat or contact/optic construction of each trough position.
-- Lamp addresses 72-78 are semantically grouped by the ROM diagnostic as CTU (72-75) and MOLE (76-78), but their individual face order is not established. Q27 also retains the exact script's tentative `under jet?` comment rather than an unsupported named physical target. Their controller bindings and direct/derived coordinates are preserved, but the unresolved physical naming must not be read as author-ready recreation semantics.
+The two drop targets 11 and 13 stand in a frame for three. Each interrupts an opto while it is down, and Q13 raises both. In the gameplay probe the ROM did not fire Q13 in the seconds after both had gone down.
 
-## Sources
+## Sniper House and single drop targets
 
-- `manual.stern-24-parts.2009`: official partial parts book SHA-256 `c547202e54b3ffbe53ba955db9eed8d52a6fef4b4807416de2f31ccf18aaf71f`, organized under the external manual cache with searchable text and rendered pages.
-- `vpx.stern-24-2.3.1`: pinned known-working script SHA-256 `7bf550806bd87c17417a974ed75b1700885da883e0dce5ce31d7dc7ba6cc094f`.
-- `rom.stern-24.twenty4-150`: exact external archive SHA-256 `f6ea60175911fe259f45d7d10bc792c2f3e6f2b06583b5311d62cccb76f5a1b4`; the ROM readme supplies revision-specific mechanism fixes.
-- `runtime.stern-24-switch-diagnostic-1-17`, `runtime.stern-24-switch-diagnostic-22-64`, `runtime.stern-24-coil-diagnostic`, `runtime.stern-24-lamp-diagnostic`, and `runtime.stern-24-suitcase-motor-menu`: separately hashed held-switch, coil, lamp, and menu traces with their evidence limits stated in JSON.
+Q14 opens the door of the Sniper House, and target 62 stands behind it. Q29 raises the up-post in front of it. The first hit of 62 switches Q14 on; the second switches Q14 off and starts Sniper Multiball. Both fire the post. The lamps of Q20 flash behind the house and in the back panel. IPDB says that the figure moves as it fires; it has no actuator of its own.
 
-## Normalized spatial retrofit
+The single drop targets 60 (left) and 61 (right) are separate assemblies with one opto each, raised by Q4 and Q5. The chart calls them the terrorist drops.
 
-Coordinates use the global playfield space: x=0 is left, x=1 is right, y=0 is rear/backglass, and y=1 is front/apron. The exact working VPX was found in the required search order at `L:\Visual Pinball\Tables\24 (Stern 2009).vpx`, copied to the established external VPX cache, and extracted with vpxtool `git:v0.33.3`. Its embedded `twenty4_150` script is retained as an object/callback artifact, while the pinned known-working v2.3.1 script remains the semantic and causality tie-breaker where the older embedded script differs.
+## Gates, ramps, lanes and targets
 
-Direct centers are used for the exact VPX playfield objects: targets, bumpers, gates, lanes, routes, flippers, slingshots, toy anchors, visible lock, lamps, and flasher helpers. The suitcase, Safe House, Sniper House, Q21/Q23/Q25/Q30 stepper drives, and switch 48 deliberately use shared-assembly anchors. EOS contacts are disclosed projections to exact flipper centers. Trough switches 18-22 are an ordered projection between the exact VPX Drain and BallRelease anchors because the working VPX has no trough-contact objects; the stated uncertainty is practical authoring tolerance, not coordinate precision. No coordinate is inferred from a perspective drawing.
+- Q6 and Q7 open the left and right control gates on the back panel. When a ball enters the orbit on one side, the ROM opens the gate on the other: Q7 after left orbit switch 46, Q6 after right orbit switch 54.
+- Q22 raises the post in front of the left ramp. No switch reports it.
+- Wire gates report the right orbit (54), the right ramp's entrance (58) and a ball that has climbed the left ramp (14). Switch 14 keeps the id `switch.14-left-control-gate` from an earlier misreading; it has nothing to do with Q6.
+- The left loop has the spinner 10. Top lanes 55 to 57, left orbit 46, outlanes 24 and 29 and return lanes 25 and 28 are microswitches with a wire through a slot. All three top lanes give a CTU award and raise the bonus multiplier.
+- The stand-up targets are the House pair 1 and 2, Cell Phone 4, C-H-L-O-E 5 to 9, the MOLE pair 33 and 34 and the right three-bank 39 to 41.
 
-The 40 exact VPX GI objects are not 40 physical sockets: each broad odd `GI_n` and its localized even helper are synchronized render layers for one physical GI position, and four lane-guide objects provide the remaining anchors. The definition therefore carries 22 physical GI anchors. Flasher quantities follow the semantic comments and physical inventory (`Q19` x3, `Q20` x2, `Q26` x3, `Q27` x1, `Q31` x2, `Q32` x3), while synchronized VPX helper objects are not multiplied into hardware.
+Pop bumpers pair Q9 with 30 (left), Q10 with 31 (right) and Q11 with 32 (bottom). The parts page calls them top, right and left; the ROM's names fit their places. Slingshots pair Q17 with 26 and Q18 with 27, and each has two blade switches on its one address. The flippers are Q15 and Q16 with buttons 84 and 82 and normally closed end-of-stroke contacts 83 and 81.
 
-The older embedded script's visible-lock ordering is superseded by the reviewed v2.3.1 mapping: physical bottom/middle/top contacts 43/44/45 bind to ROM switches 45/44/43. The official Stern parts book, IPDB, and manufacturer evidence remain authoritative for physical multiplicity and custom mechanisms; the SAM reference manual remains limited to shared board topology and connector pinouts. The unresolved suitcase stepper phase order, exact factory contact construction, and precise hidden trough contact seats remain concrete author tasks documented in the base knowledge and mechanism records.
+Q8 runs an optional shaker motor, which the ROM supports since V1.44, and Q24 an optional coin meter.
 
-## Spatial evidence
+## Lamps
 
-- `vpx-table.stern-24-2009-local`: exact VPX SHA-256 `7e8bf294f3b3dd4bfe53e2727957d000568bc9d079caeed60038ceeb8d1b89f5`, 61,915,136 bytes, retained under the external VPX source cache; extracted object packet and candidate map are retained under the external review-artifact cache.
-- `vpx.stern-24-embedded-2.0.1`: extracted script SHA-256 `be3a0e0e96df6d232fa1fa99110e63781abdca5484a1b97de75de0fd1760135a`; it is an older embedded artifact and does not override the pinned semantic v2.3.1 script.
-- The geometry source search stopped after the exact table was found in `L:\Visual Pinball\Tables`; the archive folder and public VPU/VPF fallback were not needed.
+Lamps 1 to 80 are fitted except 9. Lamps 1 and 2 light the cabinet buttons, 60 to 62 are LED modules in the bumper caps, and the others are inserts. The ROM's test names 72 to 74 (C)TU, C(T)U and CT(U), and 75 to 78 (M)OLE, M(O)LE, MO(L)E and MOL(E).
 
-## Status decision
+The flash lamps are #89 bulbs: Q19 (three, Safe House), Q20 (two), Q26 (three, bumpers), Q27 (one, under the red cover on the right lane's ball guide), Q31 (two, slingshots) and Q32 (three, left spinner and left ramp). Pinned PinMAME also types Q28 and Q29 as #89 bulbs. They are coils, so their public level fades where a coil would switch.
 
-This is a schema-v2 **partial**, not author-ready. The direct VPX coordinates, disclosed shared-assembly anchors, ordered trough projection, physical quantities, and controller-to-mechanism records are retained as evidence. The conflicts above remain open because an author still lacks the suitcase phase wiring, complete factory contact construction/normal states, precise hidden trough seats, and a few physical names needed for a full recreation.
+One relay switches the general illumination, public G.I. 0. Its record has 38 lamps: 24 sockets in the playfield, four under the slingshots' plastics, seven in the back panel and three reflector lamps.
+
+## Address notes
+
+- PinMAME publishes a synthetic game-on state as solenoid 33. It knows the address for it in V1.5 only.
+- Public 51 to 66 belong to auxiliary boards that this game does not have.
+- Held in the ROM's switch test, the flipper buttons 84 and 82 show the name of the end-of-stroke contact, because PinMAME copies the button into that bit.
+- The chart and the ROM differ in the drive wire of Q20 (VIO-WHT and VIO-YEL) and in the supply wires of Q3 and Q28. The chart also misprints some supply connectors and gives a #89 bulb for the coils of Q28 and Q29. Each device's note has the details.
+
+## Placements
+
+`tools/twenty_four_register.py` measures the places. The table's picture of the playfield is a photograph of a drilled bare board, and every other page is fitted to it:
+
+| Page | Controls | Worst residual | Worst leave-one-out |
+| --- | ---: | ---: | ---: |
+| a photograph of one machine's underside | 15 | 0.0123 | 0.0209 |
+| the manual's rubber parts drawing (PDF page 13) | 45 | 0.0065 | 0.0077 |
+| the manual's drawing of the top (PDF page 6) | 21 | 0.0055 | 0.0075 |
+| the manual's drawing of the underside (PDF page 7) | 32 | 0.0092 | 0.0098 |
+
+A place counts as validated when it is a hole, slot or shaft of the bare board that a drawing or a photograph shows again within .025, or the centre of a table object that a drawing puts at the same place. That holds for the lane switches, targets, drop targets, bumpers, slingshot coils and switches, flippers, both up-posts, all insert lamps, 24 G.I. sockets and four flash lamps.
+
+These places are observed only, because one weak source gives them:
+
+| Parts | Source | What would settle it |
+| --- | --- | --- |
+| Gates 14, 54 and 58, control gates Q6 and Q7 | the table | photographs from above |
+| Suitcase with 43 to 45, 48, Q28 and its motor; Safe House Q12 and Q19; Sniper House Q14 | the table | photographs from above |
+| Covered flash lamps Q27, Q31 and one of Q32 | the table | photographs from above |
+| Trough switches 18 to 22 and up-kicker Q1 | counted along the trough's slot, one ball diameter apart | an underside whose controls enclose the trough |
+| Two sockets of Q26 between the bumpers | the drawing, which shows three where four machines have two | reads on two undersides |
+| Four G.I. lamps under the slingshots' plastics | the table | reads on two undersides |
+| Seven G.I. lamps and one lamp of Q20 in the back panel | the panel's drawing | a photograph of the panel with controls on both sides |
+| Three reflector lamps | the drawing of the top | photographs from above |
+
+The parts list has four reflectors and the drawing shows three; the fourth has no place here. That the reflector lamps are general illumination follows from the ROM, which names no lamp for them.
+
+## Firmware
+
+Stern's list of changes says that V1.3 made the suitcase's stepper go to the correct position at power-up and in the test, that V1.44 added the shaker and that V1.5 changed how long the posts are held. The tables of names in the four images are the same except for switch 56, MIDDLE TOP LANE in V1.3 and V1.4 and CENTER TOP LANE after that. Only V1.5 was run.
