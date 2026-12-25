@@ -1,0 +1,747 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "notes": "Boot a Star Trek Pro S.A.M. ROM from an empty NVRAM with four balls on trough switches 18-21, insert four coins, press Start, choose the offered mission with the Fire button, and then hit every playfield switch twice, with ramps and orbits in ball order, a ball in the left eject, the center drop target going down with a ball on the lower lock opto, the three flipper buttons and a drain. Every switch write is a host stimulus; the observations are the public outputs that change after each step.",
+ "actions": [
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 18 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 19,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 19 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 20,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 20 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 21,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 21 closed"
+  },
+  {
+   "type": "wait",
+   "seconds": 30,
+   "label": "boot stabilization"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 1"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 2"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 3"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 4"
+  },
+  {
+   "type": "pulse",
+   "switch": 16,
+   "hold_ms": 500,
+   "settle_s": 6,
+   "label": "Start button"
+  },
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 0,
+   "settle_s": 0.05,
+   "label": "trough: the served ball leaves and switch 18 opens"
+  },
+  {
+   "type": "set_switch",
+   "switch": 23,
+   "state": 1,
+   "settle_s": 3,
+   "label": "ball in shooter lane"
+  },
+  {
+   "type": "pulse",
+   "switch": 71,
+   "hold_ms": 300,
+   "settle_s": 3,
+   "label": "Fire button: mission choice"
+  },
+  {
+   "type": "set_switch",
+   "switch": 23,
+   "state": 0,
+   "settle_s": 3,
+   "label": "ball plunged out of the shooter lane"
+  },
+  {
+   "type": "pulse",
+   "switch": 1,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: (BEAM) ME UP"
+  },
+  {
+   "type": "pulse",
+   "switch": 2,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: BEAM (ME) UP"
+  },
+  {
+   "type": "pulse",
+   "switch": 4,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: BEAM ME (UP)"
+  },
+  {
+   "type": "pulse",
+   "switch": 30,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: left bumper"
+  },
+  {
+   "type": "pulse",
+   "switch": 31,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: right bumper"
+  },
+  {
+   "type": "pulse",
+   "switch": 32,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: bottom bumper"
+  },
+  {
+   "type": "pulse",
+   "switch": 45,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: red target 1"
+  },
+  {
+   "type": "pulse",
+   "switch": 46,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: red target 2"
+  },
+  {
+   "type": "pulse",
+   "switch": 47,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: red target 3"
+  },
+  {
+   "type": "pulse",
+   "switch": 48,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: black hole target"
+  },
+  {
+   "type": "pulse",
+   "switch": 49,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: red target 5"
+  },
+  {
+   "type": "pulse",
+   "switch": 50,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: red target 6"
+  },
+  {
+   "type": "pulse",
+   "switch": 39,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: center 3 bank top"
+  },
+  {
+   "type": "pulse",
+   "switch": 40,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: center 3 bank center"
+  },
+  {
+   "type": "pulse",
+   "switch": 41,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: center 3 bank bottom"
+  },
+  {
+   "type": "pulse",
+   "switch": 42,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: left 2 bank top"
+  },
+  {
+   "type": "pulse",
+   "switch": 43,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: left 2 bank bottom"
+  },
+  {
+   "type": "pulse",
+   "switch": 7,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: right 3 bank top"
+  },
+  {
+   "type": "pulse",
+   "switch": 8,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: right 3 bank center"
+  },
+  {
+   "type": "pulse",
+   "switch": 9,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: right 3 bank bottom"
+  },
+  {
+   "type": "pulse",
+   "switch": 26,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: left slingshot"
+  },
+  {
+   "type": "pulse",
+   "switch": 27,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: right slingshot"
+  },
+  {
+   "type": "pulse",
+   "switch": 24,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: (T)REK"
+  },
+  {
+   "type": "pulse",
+   "switch": 25,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: T(R)EK"
+  },
+  {
+   "type": "pulse",
+   "switch": 28,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: TR(E)K"
+  },
+  {
+   "type": "pulse",
+   "switch": 29,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: TRE(K)"
+  },
+  {
+   "type": "pulse",
+   "switch": 44,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: upper flipper lane"
+  },
+  {
+   "type": "pulse",
+   "switch": 12,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 1: spinner"
+  },
+  {
+   "type": "pulse",
+   "switch": 13,
+   "hold_ms": 100,
+   "settle_s": 0.5,
+   "label": "pass 1: warp ramp, first switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 36,
+   "hold_ms": 100,
+   "settle_s": 1.5,
+   "label": "pass 1: warp ramp, second switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 14,
+   "hold_ms": 100,
+   "settle_s": 0.5,
+   "label": "pass 1: left ramp, first switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 35,
+   "hold_ms": 100,
+   "settle_s": 1.5,
+   "label": "pass 1: left ramp, second switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 37,
+   "hold_ms": 100,
+   "settle_s": 0.5,
+   "label": "pass 1: right ramp, first switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 38,
+   "hold_ms": 100,
+   "settle_s": 1.5,
+   "label": "pass 1: right ramp, second switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 51,
+   "hold_ms": 100,
+   "settle_s": 0.5,
+   "label": "pass 1: right orbit then left orbit, first switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 52,
+   "hold_ms": 100,
+   "settle_s": 1.5,
+   "label": "pass 1: right orbit then left orbit, second switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 52,
+   "hold_ms": 100,
+   "settle_s": 0.5,
+   "label": "pass 1: left orbit then right orbit, first switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 51,
+   "hold_ms": 100,
+   "settle_s": 1.5,
+   "label": "pass 1: left orbit then right orbit, second switch"
+  },
+  {
+   "type": "set_switch",
+   "switch": 10,
+   "state": 1,
+   "settle_s": 5,
+   "label": "pass 1: ball held in the left eject"
+  },
+  {
+   "type": "set_switch",
+   "switch": 10,
+   "state": 0,
+   "settle_s": 2,
+   "label": "pass 1: ball left the left eject"
+  },
+  {
+   "type": "set_switch",
+   "switch": 11,
+   "state": 1,
+   "settle_s": 2,
+   "label": "pass 1: center drop target down"
+  },
+  {
+   "type": "set_switch",
+   "switch": 33,
+   "state": 1,
+   "settle_s": 3,
+   "label": "pass 1: ball on the bottom center lock opto"
+  },
+  {
+   "type": "set_switch",
+   "switch": 33,
+   "state": 0,
+   "settle_s": 1,
+   "label": "pass 1: ball left the bottom center lock opto"
+  },
+  {
+   "type": "set_switch",
+   "switch": 11,
+   "state": 0,
+   "settle_s": 2,
+   "label": "pass 1: center drop target up"
+  },
+  {
+   "type": "pulse",
+   "switch": 1,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: (BEAM) ME UP"
+  },
+  {
+   "type": "pulse",
+   "switch": 2,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: BEAM (ME) UP"
+  },
+  {
+   "type": "pulse",
+   "switch": 4,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: BEAM ME (UP)"
+  },
+  {
+   "type": "pulse",
+   "switch": 30,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: left bumper"
+  },
+  {
+   "type": "pulse",
+   "switch": 31,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: right bumper"
+  },
+  {
+   "type": "pulse",
+   "switch": 32,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: bottom bumper"
+  },
+  {
+   "type": "pulse",
+   "switch": 45,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: red target 1"
+  },
+  {
+   "type": "pulse",
+   "switch": 46,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: red target 2"
+  },
+  {
+   "type": "pulse",
+   "switch": 47,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: red target 3"
+  },
+  {
+   "type": "pulse",
+   "switch": 48,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: black hole target"
+  },
+  {
+   "type": "pulse",
+   "switch": 49,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: red target 5"
+  },
+  {
+   "type": "pulse",
+   "switch": 50,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: red target 6"
+  },
+  {
+   "type": "pulse",
+   "switch": 39,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: center 3 bank top"
+  },
+  {
+   "type": "pulse",
+   "switch": 40,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: center 3 bank center"
+  },
+  {
+   "type": "pulse",
+   "switch": 41,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: center 3 bank bottom"
+  },
+  {
+   "type": "pulse",
+   "switch": 42,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: left 2 bank top"
+  },
+  {
+   "type": "pulse",
+   "switch": 43,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: left 2 bank bottom"
+  },
+  {
+   "type": "pulse",
+   "switch": 7,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: right 3 bank top"
+  },
+  {
+   "type": "pulse",
+   "switch": 8,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: right 3 bank center"
+  },
+  {
+   "type": "pulse",
+   "switch": 9,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: right 3 bank bottom"
+  },
+  {
+   "type": "pulse",
+   "switch": 26,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: left slingshot"
+  },
+  {
+   "type": "pulse",
+   "switch": 27,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: right slingshot"
+  },
+  {
+   "type": "pulse",
+   "switch": 24,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: (T)REK"
+  },
+  {
+   "type": "pulse",
+   "switch": 25,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: T(R)EK"
+  },
+  {
+   "type": "pulse",
+   "switch": 28,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: TR(E)K"
+  },
+  {
+   "type": "pulse",
+   "switch": 29,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: TRE(K)"
+  },
+  {
+   "type": "pulse",
+   "switch": 44,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: upper flipper lane"
+  },
+  {
+   "type": "pulse",
+   "switch": 12,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "pass 2: spinner"
+  },
+  {
+   "type": "pulse",
+   "switch": 13,
+   "hold_ms": 100,
+   "settle_s": 0.5,
+   "label": "pass 2: warp ramp, first switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 36,
+   "hold_ms": 100,
+   "settle_s": 1.5,
+   "label": "pass 2: warp ramp, second switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 14,
+   "hold_ms": 100,
+   "settle_s": 0.5,
+   "label": "pass 2: left ramp, first switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 35,
+   "hold_ms": 100,
+   "settle_s": 1.5,
+   "label": "pass 2: left ramp, second switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 37,
+   "hold_ms": 100,
+   "settle_s": 0.5,
+   "label": "pass 2: right ramp, first switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 38,
+   "hold_ms": 100,
+   "settle_s": 1.5,
+   "label": "pass 2: right ramp, second switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 51,
+   "hold_ms": 100,
+   "settle_s": 0.5,
+   "label": "pass 2: right orbit then left orbit, first switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 52,
+   "hold_ms": 100,
+   "settle_s": 1.5,
+   "label": "pass 2: right orbit then left orbit, second switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 52,
+   "hold_ms": 100,
+   "settle_s": 0.5,
+   "label": "pass 2: left orbit then right orbit, first switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 51,
+   "hold_ms": 100,
+   "settle_s": 1.5,
+   "label": "pass 2: left orbit then right orbit, second switch"
+  },
+  {
+   "type": "set_switch",
+   "switch": 10,
+   "state": 1,
+   "settle_s": 5,
+   "label": "pass 2: ball held in the left eject"
+  },
+  {
+   "type": "set_switch",
+   "switch": 10,
+   "state": 0,
+   "settle_s": 2,
+   "label": "pass 2: ball left the left eject"
+  },
+  {
+   "type": "set_switch",
+   "switch": 11,
+   "state": 1,
+   "settle_s": 2,
+   "label": "pass 2: center drop target down"
+  },
+  {
+   "type": "set_switch",
+   "switch": 33,
+   "state": 1,
+   "settle_s": 3,
+   "label": "pass 2: ball on the bottom center lock opto"
+  },
+  {
+   "type": "set_switch",
+   "switch": 33,
+   "state": 0,
+   "settle_s": 1,
+   "label": "pass 2: ball left the bottom center lock opto"
+  },
+  {
+   "type": "set_switch",
+   "switch": 11,
+   "state": 0,
+   "settle_s": 2,
+   "label": "pass 2: center drop target up"
+  },
+  {
+   "type": "pulse",
+   "switch": 84,
+   "hold_ms": 300,
+   "settle_s": 1,
+   "label": "left flipper button"
+  },
+  {
+   "type": "pulse",
+   "switch": 82,
+   "hold_ms": 300,
+   "settle_s": 1,
+   "label": "right flipper button"
+  },
+  {
+   "type": "pulse",
+   "switch": 86,
+   "hold_ms": 300,
+   "settle_s": 1,
+   "label": "upper right flipper button"
+  },
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 1,
+   "settle_s": 12,
+   "label": "ball drained: switch 18 closes"
+  }
+ ]
+}

@@ -17,7 +17,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 26 | Metallica | `stern.metallica-premium-limited-edition.2013` | 100% |
 | 26 | Metallica | `stern.metallica-pro.2013` | 100% |
 | 27 | Star Trek | `stern.star-trek-premium-limited-edition.2013` | 100% |
-| 27 | Star Trek | `stern.star-trek-pro.2013` | 100% |
+| 27 | Star Trek | `stern.star-trek-pro.2013` | 88% |
 | 32 | The Addams Family | `bally.the-addams-family.1992` | 100% |
 | 32 | The Addams Family | `bally.the-addams-family-gold.1994` | 100% |
 | 33 | Star Trek: The Next Generation | `williams.star-trek-the-next-generation.1993` | 100% |

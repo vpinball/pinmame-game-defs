@@ -111,14 +111,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Shrek did as well.
 		# TX-Sector moved from partial to author_ready.
 		# Silverball Mania moved from partial to author_ready.
+		# Star Trek Pro went back to partial.
 		self.assertEqual(
 			{
-				"author_ready_count": 101,
+				"author_ready_count": 100,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
-				"partial_count": 718,
+				"partial_count": 719,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

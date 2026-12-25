@@ -31,7 +31,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 25 | 2013 | Metallica Premium / Limited Edition | Stern | author_ready | 100% |
 | 26 | 2013 | Metallica Pro | Stern | author_ready | 100% |
 | 27 | 2013 | Star Trek Premium / Limited Edition | Stern | author_ready | 100% |
-| 28 | 2013 | Star Trek Pro | Stern | author_ready | 100% |
+| 28 | 2013 | Star Trek Pro | Stern | partial | 88% |
 | 29 | 2012 | AC/DC Premium / Limited Edition / LUCI Premium | Stern | author_ready | 100% |
 | 30 | 2012 | AC/DC Pro (original) | Stern | author_ready | 100% |
 | 31 | 2012 | The Avengers Limited Edition | Stern | partial | 94% |
