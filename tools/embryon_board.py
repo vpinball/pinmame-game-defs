@@ -221,5 +221,9 @@ def report_tables(board: Board, geometry: dict, bulbs: dict) -> dict[str, str]:
     table = ["| Table object | Position | Distance | Reason |", "|---|---|---:|---|"]
     table += [f"| {name} | {TABLE_OBJECTS[name]} | {value:.4f} | {TABLE_REASONS[name]} |" for name, value in sorted(far.items())]
     near = [value for name, value in distances.items() if name not in far]
+    outside = ["| Position | Photograph | Beyond its controls | Controls left out | Distance they prove | Their largest error | The two photographs apart |", "|---|---|---:|---:|---:|---:|---:|"]
+    for name, found in board.positions.items():
+        for page, value in found.get("extrapolation", {"pages": {}})["pages"].items():
+            outside.append(f"| {name} | {page} | {value['beyond_hull']:.4f} | {value['held_out']} | {value['hold_out_distance']:.4f} | {value['worst_held_out_error']:.4f} | {found['extrapolation']['disagreement']:.4f} |")
     return {"PAGES": "\n".join(pages), "POSITIONS": "\n".join(positions), "TABLE": "\n".join(table),
-            "NEAR": f"{len(near)} of {len(distances)}", "NEAR_LARGEST": f"{max(near):.4f}", "SCAN_ONLY": ", ".join(board.on_scan_only())}
+            "NEAR": f"{len(near)} of {len(distances)}", "NEAR_LARGEST": f"{max(near):.4f}", "SCAN_ONLY": ", ".join(board.on_scan_only()), "EXTRAPOLATED": "\n".join(outside)}

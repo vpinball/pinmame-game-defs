@@ -33,7 +33,7 @@ TEXT_SEEDS = {
     ROOT / "tools/seeds/bally/embryon-1981-knowledge.md":
         (ROOT / "knowledge/bally/embryon-1981.md", "0ecf886758d7d3fd0c199a06e7f77465c2136033fc099a06e02a33e81f1c4ebc"),
     ROOT / "tools/seeds/bally/embryon-1981-spatial.md":
-        (ROOT / "reports/spatial/bally/embryon-1981.md", "e2da95dd857e041931d231a16e699a0df4efcd19d3a9f3b68511706fe3e7c372"),
+        (ROOT / "reports/spatial/bally/embryon-1981.md", "541d8236429486fb1cc0c886145338a9fcdb9839c04ec02c2fa731c0918a25b8"),
 }
 MANUAL = "manual.embryon"
 CORE = "pinmame.embryon"

@@ -32,8 +32,14 @@ dark spot, so that the controls reach the edges of the board.
 
 A fit is safest inside its controls. For these openings no photograph has controls all around the point:
 {{SCAN_ONLY}}. They are clear openings on the scan itself, which is what gives their position; the photographs confirm
-only that the part is there, at the distances in the last table. Two more, `gi-22` and `outhole-switch`, lie a little
-outside the controls too, but there two photographs of different machines agree within 0.003 and 0.010.
+only that the part is there, at the distances in the last table.
+
+`gi-22` is a clear round opening on the scan as well and needs no fit. The controls do not surround it either, but its photographs
+pass the test below too. `outhole-switch` hangs under the wood and shows in no opening of its own, so its position does rest on fits outside
+their controls. The register accepts such a point only when photographs of two machines put it at the same place, and when each fit, made again
+without its outermost controls on that side, predicts them within 0.020 over at least twice the point's distance beyond the controls:
+
+{{EXTRAPOLATED}}
 
 ## Which point stands for which device
 

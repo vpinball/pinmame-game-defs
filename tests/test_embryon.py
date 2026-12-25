@@ -204,6 +204,20 @@ class EmbryonTests(unittest.TestCase):
             self.assertIn("the position rests on the scan", outputs[name]["physical"]["notes"])
         self.assertIn("placements 1 and 8", outputs["gi.general-illumination"]["physical"]["notes"])
 
+    def test_positions_outside_the_controls_pass_the_hold_out(self):
+        board = embryon_board.Board(ROOT)
+        outside = {name: found["extrapolation"] for name, found in board.positions.items() if "extrapolation" in found}
+        self.assertEqual({"gi-22", "outhole-switch"}, set(outside))
+        self.assertEqual("playfield-scan", board.positions["gi-22"]["page"])
+        report = (ROOT / "reports/spatial/bally/embryon-1981.md").read_text(encoding="utf-8")
+        for name, found in outside.items():
+            self.assertLessEqual(found["disagreement"], .02)
+            self.assertEqual(2, len(found["pages"]))
+            for page, value in found["pages"].items():
+                self.assertGreaterEqual(value["hold_out_distance"], 2 * value["beyond_hull"])
+                self.assertLessEqual(value["worst_held_out_error"], .02)
+                self.assertIn(f"| {name} | {page} | {value['beyond_hull']:.4f} | {value['held_out']} | {value['hold_out_distance']:.4f} | {value['worst_held_out_error']:.4f} |", report)
+
     def test_no_two_devices_of_a_kind_share_an_opening(self):
         places = [name for number, names in embryon_board.LAMP_PLACES.items() for name in names]
         self.assertEqual(len(places), len(set(places)))
