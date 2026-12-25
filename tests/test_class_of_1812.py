@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
+import class_of_1812_spatial as spatial  # noqa: E402
 import curate_class_of_1812  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
 
@@ -67,10 +68,10 @@ class ClassOf1812DefinitionTests(unittest.TestCase):
 	def test_curator_reproduces_every_artifact(self) -> None:
 		curate_class_of_1812.check(ROOT)
 
-	def test_definition_validates_and_keeps_outputs_mechanisms_and_spatial_open(self) -> None:
+	def test_definition_validates_and_keeps_only_the_placements_open(self) -> None:
 		self.assertEqual([], validate_machine(self.definition, ROOT))
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["output_semantics", "mechanism_behavior", "spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertEqual("partial", self.definition["knowledge"]["status"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual({"platform": "pinmame.gts3", "hardware_generation": "0x20000000000", "inversion_applied_by_emulator": True}, self.definition["controller"])
@@ -112,8 +113,9 @@ class ClassOf1812DefinitionTests(unittest.TestCase):
 		self.assertEqual(32, seen)
 		# The walk fired drivers 0-31 in order; no driver is NOT USED.
 		self.assertEqual(list(range(1, 33)), self.runs["solenoids"]["ordered_solenoid_on_sequence"])
-		# The coin meter is an optional accessory; the knocker is named but no source shows it fitted.
-		self.assertEqual({27: "optional", 30: "unknown"}, {a: o["availability"] for a, o in self.solenoids.items() if o["availability"] != "used"})
+		# The coin meter is an optional accessory; the factory's cabinet wiring shows the knocker's coil on SOL.29, public 30.
+		self.assertIn("KNOCKER ASSEMBLY, coil A-5195", (EXCERPTS / "factory-pages.md").read_text(encoding="utf-8"))
+		self.assertEqual({27: "optional"}, {a: o["availability"] for a, o in self.solenoids.items() if o["availability"] != "used"})
 
 	def test_lamp_names_follow_the_lamp_matrix_test(self) -> None:
 		pairs = note_pairs(self.runs["lamp-matrix"]["note"])
@@ -122,17 +124,16 @@ class ClassOf1812DefinitionTests(unittest.TestCase):
 			name = pairs[str(address)]
 			with self.subTest(address=address):
 				if name == "NOT USED":
-					self.assertIn(self.lamps[address]["availability"], ("unused", "unknown"))
+					self.assertIn(self.lamps[address]["availability"], ("unused",))
 				else:
 					self.assertEqual(curate_class_of_1812.ROM_LAMP_NAMES[address], name)
 					self.assertEqual("used", self.lamps[address]["availability"])
-		# Lamp 1 rose only inside the self-tests; 24 and 87 are NOT USED yet driven in play, so their fitment is unknown.
-		self.assertEqual({1}, {a for a, o in self.lamps.items() if o["availability"] == "unused"})
-		self.assertEqual({24, 87}, {a for a, o in self.lamps.items() if o["availability"] == "unknown"})
-		self.assertEqual({24: (25, 7, 3, 18), 87: (43, 8, 3, 19)}, curate_class_of_1812.UNEXPLAINED_LAMPS)
+		# Lamp 1 rose only inside the self-tests; 24 and 87 have no socket and rise only with the ROM's light sequences.
+		self.assertEqual({1, 24, 87}, {a for a, o in self.lamps.items() if o["availability"] == "unused"})
 		for address in (24, 87):
-			self.assertNotIn("spatial", self.lamps[address])
-			self.assertIn("No wiring source says whether a bulb is fitted", self.lamps[address]["physical"]["notes"])
+			self.assertEqual("not_applicable", self.lamps[address]["spatial"]["status"])
+			self.assertIn("No socket is fitted", self.lamps[address]["physical"]["notes"])
+			self.assertIn(curate_class_of_1812.LOCK_SOURCE, self.lamps[address]["provenance"]["source_refs"])
 		self.assertIn("never in the scripted game or the two tilt-trough runs", self.lamps[1]["physical"]["notes"])
 
 	def test_switch_names_follow_the_switch_matrix_test(self) -> None:
@@ -189,41 +190,100 @@ class ClassOf1812DefinitionTests(unittest.TestCase):
 		for address in curate_class_of_1812.LED_LAMPS:
 			self.assertIn("strobed LED", self.lamps[address]["physical"]["notes"])
 
-	def test_placements_are_observed_in_range_and_only_backbox_flashers_and_unexplained_lamps_are_omitted(self) -> None:
+	def test_the_factory_switch_matrix_agrees_with_the_rom(self) -> None:
+		text = (EXCERPTS / "factory-pages.md").read_text(encoding="utf-8")
+		rows = re.findall(r"\| (\d+) \| ([^|]+) \| ([^|]+) \|", text.split("Every contact is drawn open.", 1)[1].split("Notes on the drawing", 1)[0])
+		printed = {int(number): (name, wire.strip()) for number, name, wire in rows}
+		self.assertEqual({a for a in MATRIX if self.switches[a]["availability"] == "used"}, set(printed))
+		# Words both use for the part; 11, 53 and 55 are the three names that differ.
+		for address, (name, wire) in printed.items():
+			rom = curate_class_of_1812.ROM_SWITCH_NAMES.get(address)
+			if rom is None or address in (4, 5, 11, 53, 55):
+				continue
+			with self.subTest(address=address):
+				number = re.search(r"(\d)$", rom)
+				if number:
+					self.assertIn(f"#{number.group(1)}", name)
+				side = next((s for s in ("LEFT", "RIGHT", "CENTER") if rom.startswith((s, s[0] + " "))), None)
+				if side:
+					self.assertIn(side, name)
+		self.assertEqual("opto", self.switches[50]["physical"]["switch_type"])
+		self.assertNotIn("switch_type", self.switches[51]["physical"])
+		self.assertEqual({"drive_connection": "A3J3-13", "drive_wire": "444", "return_connection": "A1J5-4", "return_wire": "644"}, self.switches[44]["wiring"])
+		for a in (13, 14):
+			self.assertIn("two leaf switches", self.switches[a]["physical"]["notes"])
+
+	def test_placements_and_what_stays_observed(self) -> None:
 		placements = [
 			placement for collection in ("inputs", "outputs") for device in self.definition[collection]
 			for placement in (device.get("spatial") or {}).get("placements", [])
 		]
-		self.assertEqual(170, len(placements))
+		self.assertEqual(175, len(placements))
 		self.assertEqual(len(placements), len({placement["id"] for placement in placements}))
 		for placement in placements:
 			with self.subTest(placement=placement["id"]):
-				self.assertEqual("observed", placement["provenance"]["status"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1)
-		omitted = sorted(
-			(device["binding"]["group"], device["binding"]["device"])
-			for device in self.definition["inputs"] + self.definition["outputs"] if "spatial" not in device
-		)
 		self.assertEqual(
-			[("pinmame.output.lamp", 24), ("pinmame.output.lamp", 87)] + [("pinmame.output.solenoid", a) for a in range(13, 22)],
-			omitted,
+			{*(f"lamp.matrix-{a}.emitter" for a in (2, 10, 11, 12, 13, 14, 37, 46, 47, 67)), *(f"switch.matrix-{a}.sensor" for a in (44, 50, 51)),
+			 "device.heart.effect", "device.teeth.effect", "device.heart-flasher.emitter", "device.ramp-1-flasher.emitter.1", "device.ramp-1-flasher.emitter.2",
+			 "device.ramp-2-flasher.emitter.1", "device.ramp-2-flasher.emitter.2", "device.ramp-3-flasher.emitter"},
+			{p["id"] for p in placements if p["provenance"]["status"] == "observed"},
 		)
-		self.assertEqual("not_applicable", self.solenoids[26]["spatial"]["status"])
-		# Of the 23 GI collection members, the four that show no bulb mesh are render lights and are not placed.
+		self.assertEqual({"observed", "validated"}, {p["provenance"]["status"] for p in placements})
+		report = load(ROOT / curate_class_of_1812.SPATIAL_REPORT_PATH.relative_to(ROOT))
+		self.assertEqual({p["id"] for p in placements if p["provenance"]["status"] == "observed"}, {item["placement_id"] for item in report["unresolved"]})
+		self.assertTrue(all("Resolution path" in item["reason"] for item in report["unresolved"]))
+		self.assertEqual([], [d["id"] for d in self.definition["inputs"] + self.definition["outputs"] if "spatial" not in d])
+		for address in (*range(13, 22), 26):
+			self.assertEqual("not_applicable", self.solenoids[address]["spatial"]["status"])
+		# 18's hole is empty, so its number is not used again; 20 to 25 are sockets that the table misses or draws without a bulb.
+		prefix = "device.t-relay-general-illumination.emitter."
+		self.assertEqual({f"{prefix}{n}" for n in range(1, 26) if n != 18}, {p["id"] for p in self.solenoids[31]["spatial"]["placements"]})
+		empty = [(hole["x"], hole["y"]) for hole in report["open_holes"]]
+		self.assertEqual(2, len(empty))
+		for p in self.solenoids[31]["spatial"]["placements"]:
+			self.assertTrue(all(abs(p["x"] - x) + abs(p["y"] - y) > 0.02 for x, y in empty), p["id"])
 		self.assertEqual(23, len(curate_class_of_1812.GI_COLLECTION))
-		self.assertEqual(("light18", "light21", "light22", "light23"), curate_class_of_1812.GI_RENDER_ONLY)
-		self.assertEqual(19, len(self.solenoids[31]["spatial"]["placements"]))
-		self.assertNotIn("quantity", self.solenoids[31])
-		self.assertIn("light18, light21, light22 and light23 show none", self.solenoids[31]["physical"]["notes"])
+
+	def test_a_raised_part_is_validated_only_by_two_machines(self) -> None:
+		rows = {row["placement_id"]: row for row in spatial.raised_rows(self.definition, ROOT)}
+		self.assertEqual({"lamp.matrix-36.emitter", *(f"switch.matrix-{a}.sensor" for a in (10, 11, 12)), *(f"device.{n}-pop-bumper.effect" for n in ("left", "top", "bottom")),
+			*(f"device.t-relay-general-illumination.emitter.{n}" for n in (13, 14, 16))}, {key for key, row in rows.items() if row["status"] == "validated"})
+		# The blue dome keeps the limit on one machine; no second machine shows it.
+		self.assertEqual((0.02, None), (rows["device.ramp-3-flasher.emitter"]["worst"], rows["device.ramp-3-flasher.emitter"]["second_worst"]))
+		machines = {key: photo["machine"] for key, photo in spatial.camera_seed(ROOT)["photos"].items()}
+		seed = spatial.camera_seed(ROOT)
+		for name, part in {**seed["parts"], **seed["unsettled"]}.items():
+			for reads in part.get("ends") or [part["reads"]]:
+				self.assertEqual(1, len({machines[key] for key in reads}), name)
+		original = spatial.STABLE
+		spatial.STABLE = 0.019
+		try:
+			self.assertEqual("observed", {row["placement_id"]: row for row in spatial.raised_rows(self.definition, ROOT)}["switch.matrix-11.sensor"]["status"])
+		finally:
+			spatial.STABLE = original
+
+	def test_changed_spatial_seeds_are_refused(self) -> None:
+		for seed in spatial.SEEDS:
+			with self.subTest(seed=seed.name), tempfile.TemporaryDirectory() as temporary:
+				root = Path(temporary)
+				for path in spatial.SEEDS:
+					(root / path).parent.mkdir(parents=True, exist_ok=True)
+					(root / path).write_bytes((ROOT / path).read_bytes() + (b" " if path == seed else b""))
+				with self.assertRaisesRegex(RuntimeError, "absent or changed"):
+					spatial.located(root)
+				if seed != spatial.CAMERAS:
+					with self.assertRaisesRegex(RuntimeError, "absent or changed"):
+						spatial.trough_blade(root)
 
 	def test_placements_follow_the_bound_objects(self) -> None:
 		def xy(device):
 			(placement,) = device["spatial"]["placements"]
 			return (placement["x"], placement["y"])
 
-		# 44 closes only with both balls home, so it sits at Kicker Slot2 behind the release Slot1 that 28 kicks from.
-		self.assertEqual(curate_class_of_1812.norm(665.3572, 1727.1392), xy(self.switches[44]))
-		self.assertEqual(curate_class_of_1812.norm(724.0075, 1700.1406), xy(self.solenoids[28]))
+		# 44 is measured at its blade; the table's Slot1 and Slot2 lie further left.
+		self.assertEqual(spatial.trough_blade(ROOT), xy(self.switches[44]))
+		self.assertGreater(xy(self.switches[44])[0], curate_class_of_1812.norm(724.0075, 1700.1406)[0])
 		self.assertEqual(xy(self.switches[53]), xy(self.solenoids[7]))
 		self.assertEqual(xy(self.switches[52]), xy(self.solenoids[6]))
 		self.assertEqual(curate_class_of_1812.norm(*curate_class_of_1812.MESH_POINTS["bulb9"]), xy(self.lamps[10]))
@@ -231,10 +291,9 @@ class ClassOf1812DefinitionTests(unittest.TestCase):
 		for address, (bulb, _) in curate_class_of_1812.BULB_LAMPS.items():
 			self.assertEqual(curate_class_of_1812.norm(*curate_class_of_1812.MESH_POINTS[bulb]), xy(self.lamps[address]))
 		self.assertNotEqual(curate_class_of_1812.norm(260.67282, 673.9188), xy(self.lamps[36]))  # Light L36
-		# The bank reset sits on the mean of the bank's four targets.
-		left = [curate_class_of_1812.TABLE_POINTS[name] for name in ("sw16", "sw26", "sw36", "sw46")]
-		mean = (round(sum(p[1] for p in left) / 4, 6), round(sum(p[2] for p in left) / 4, 6))
-		self.assertEqual(curate_class_of_1812.norm(*mean), xy(self.solenoids[8]))
+		# The reset coils are projected onto the middle round target of their banks.
+		self.assertEqual(xy(self.switches[30]), xy(self.solenoids[8]))
+		self.assertEqual(xy(self.switches[32]), xy(self.solenoids[9]))
 		self.assertEqual("emitter", self.solenoids[22]["spatial"]["placements"][0]["role"])
 		self.assertEqual(2, len(self.solenoids[22]["spatial"]["placements"]))
 		self.assertEqual(2, len(self.solenoids[23]["spatial"]["placements"]))
@@ -262,11 +321,6 @@ class ClassOf1812DefinitionTests(unittest.TestCase):
 				self.assertIn(photo, item["provenance"]["source_refs"])
 				self.assertIn(f"raw centre ({x}, {y})", device["physical"]["notes"])
 
-	def test_switch_44_placement_cites_the_probes_and_the_later_binding(self) -> None:
-		refs = self.switches[44]["spatial"]["placements"][0]["provenance"]["source_refs"]
-		self.assertIn(curate_class_of_1812.RUNTIME_SOURCE, refs)
-		self.assertIn(curate_class_of_1812.LATER_SCRIPT_SOURCE, refs)
-
 	def test_trough_probes_settle_switch_44(self) -> None:
 		def steps(run: str) -> tuple[str, str]:
 			match = re.search(r"Ball release 28 rose on steps (\[[\d, ]*\]), outhole 29 on steps (\[[\d, ]*\])", self.runs[run]["note"])
@@ -281,19 +335,20 @@ class ClassOf1812DefinitionTests(unittest.TestCase):
 		self.assertIn("30 trough switch 44 closed again: solenoids rising [8, 32]", self.runs["tilt-trough-open"]["note"])
 		notes = self.switches[44]["physical"]["notes"]
 		self.assertIn("The ROM thus reads 44 at 1 as both balls home in the trough", notes)
-		self.assertIn("Kicker Slot2, the trough's second position", notes)
+		self.assertIn("the blade lies below the second ball, as the probes require", notes)
 		self.assertIn(curate_class_of_1812.LATER_SCRIPT_SOURCE, self.switches[44]["provenance"]["source_refs"])
 		(trough,) = [m for m in self.definition["mechanisms"] if m["id"] == "mechanism.trough"]
 		self.assertIn("The ROM reads TROUGH (44) at 1 as both balls home", trough["behavior"])
 
-	def test_insert_lamps_are_disclosed_projections(self) -> None:
-		report = load(ROOT / curate_class_of_1812.SPATIAL_REPORT_PATH.relative_to(ROOT))
-		projected = {entry["address"] for entry in report["projections"] if entry["reason"] == curate_class_of_1812.INSERT_PROJECTION}
-		self.assertEqual(set(curate_class_of_1812.INSERT_LAMPS), projected)
-		self.assertEqual(82, len(projected))
-		for address in projected:
+	def test_insert_lamps_are_measured_at_their_inserts(self) -> None:
+		self.assertEqual(82, len(spatial.INSERTS))
+		for address in spatial.INSERTS:
 			with self.subTest(address=address):
-				self.assertIn("not a measured socket", self.lamps[address]["physical"]["notes"])
+				self.assertEqual("validated", self.lamps[address]["spatial"]["status"])
+				self.assertIn("Position: the insert", self.lamps[address]["physical"]["notes"])
+				light = curate_class_of_1812.norm(*curate_class_of_1812.TABLE_POINTS[curate_class_of_1812.lamp_light(address)][1:])
+				(placement,) = self.lamps[address]["spatial"]["placements"]
+				self.assertLess(abs(light[0] - placement["x"]) + abs(light[1] - placement["y"]), 0.02)
 
 	def test_table_defects_are_recorded_on_devices_not_as_conflicts(self) -> None:
 		self.assertIn("TiltSwitch = 151", self.switches[-7]["physical"]["notes"])
@@ -322,7 +377,7 @@ class ClassOf1812DefinitionTests(unittest.TestCase):
 		paths = [
 			curate_class_of_1812.DEFINITION_PATH, curate_class_of_1812.SEED_PATH, curate_class_of_1812.SPATIAL_REPORT_PATH,
 			curate_class_of_1812.SPATIAL_REPORT_MARKDOWN_PATH, ROOT / curate_class_of_1812.KNOWLEDGE_PATH,
-			curate_class_of_1812.KNOWLEDGE_SEED_PATH,
+			curate_class_of_1812.KNOWLEDGE_SEED_PATH, *(ROOT / seed for seed in spatial.SEEDS),
 		]
 		for target, message in (
 			(curate_class_of_1812.SPATIAL_REPORT_MARKDOWN_PATH, "spatial review drifted"),
@@ -341,13 +396,13 @@ class ClassOf1812DefinitionTests(unittest.TestCase):
 				with self.assertRaisesRegex(RuntimeError, message):
 					curate_class_of_1812.check(root)
 
-	def test_unsettled_gate_lock_knocker_and_coin_doors_are_disclosed(self) -> None:
+	def test_the_lock_and_the_coin_doors_are_described(self) -> None:
 		mechanisms = {m["id"]: m for m in self.definition["mechanisms"]}
 		gate = mechanisms["mechanism.kickers-and-gate"]["behavior"]
-		self.assertIn("Unresolved", gate)
-		self.assertIn("which path the gate opens", gate)
+		self.assertIn("the top kicker holds the locked ball", gate)
+		self.assertIn("At rest the gate lets the ball drop to the top kicker", gate)
+		self.assertLessEqual({curate_class_of_1812.LOCK_SOURCE, curate_class_of_1812.MANUAL_SOURCE, curate_class_of_1812.PHOTO_SOURCE}, set(mechanisms["mechanism.kickers-and-gate"]["provenance"]["source_refs"]))
 		self.assertIn(curate_class_of_1812.CARDS_SOURCE, mechanisms["mechanism.kickers-and-gate"]["provenance"]["source_refs"])
-		self.assertIn("fitment stays unknown", self.solenoids[30]["physical"]["notes"])
 		for address in (0, 1, 2):
 			with self.subTest(coin=address):
 				refs = self.switches[address]["provenance"]["source_refs"]
@@ -358,7 +413,8 @@ class ClassOf1812DefinitionTests(unittest.TestCase):
 			with self.subTest(lamp=address):
 				self.assertIn(curate_class_of_1812.BAT_O_METER_PHOTO_SOURCE, self.lamps[address]["provenance"]["source_refs"])
 		knowledge = KNOWLEDGE_PATH.read_text(encoding="utf-8")
-		self.assertIn("**mechanism_behavior.**", knowledge)
+		self.assertIn("**The top kicker holds the locked ball.**", knowledge)
+		self.assertIn("**spatial_placement.**", knowledge)
 		self.assertNotIn("stack of inserts", knowledge)
 
 	def test_source_licences_and_ipdb_capture(self) -> None:
@@ -385,8 +441,8 @@ class ClassOf1812DefinitionTests(unittest.TestCase):
 				count += 1
 				path = ROOT / excerpt["path"]
 				self.assertEqual(excerpt["sha256"], hashlib.sha256(path.read_bytes()).hexdigest(), excerpt["path"])
-		self.assertEqual(11, count)
-		self.assertEqual(11, len(list(EXCERPTS.glob("*.md"))))
+		self.assertEqual(14, count)
+		self.assertEqual(14, len(list(EXCERPTS.glob("*.md"))))
 
 	def test_no_other_machine_identity_leaks_in(self) -> None:
 		catalog = load(ROOT / "catalog" / "pinmame.json")
@@ -411,30 +467,62 @@ class ClassOf1812RetainedEvidenceTests(unittest.TestCase):
 			self.skipTest("retained Class of 1812 runs are not present under this review-artifacts root")
 		self.assertEqual(canonical_bytes(class_of_1812_runtime_evidence.build(review_root)), curate_class_of_1812.RUNTIME_EVIDENCE_PATH.read_bytes())
 
-	def test_unexplained_lamp_rises_match_the_raw_runs(self) -> None:
+	def lock_runs(self):
+		"""The evidence module and the folder of the lock runs, or a skip."""
 		if not os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"):
 			self.skipTest("PINMAME_REVIEW_ARTIFACTS_ROOT not configured")
-		import class_of_1812_runtime_evidence
+		import class_of_1812_lock_evidence as evidence
 
-		runs = class_of_1812_runtime_evidence.working_root() / class_of_1812_runtime_evidence.RUNTIME_RELATIVE / "runs"
-		if not runs.is_dir():
-			self.skipTest("retained Class of 1812 runs are not present under this review-artifacts root")
+		root = evidence.service.working_root()
+		if not (root / evidence.RUNTIME_RELATIVE).is_dir():
+			self.skipTest("retained Class of 1812 lock runs are not present under this review-artifacts root")
+		return evidence, root
 
-		def rises(name: str, lamp: int) -> list[float]:
-			data = json.loads((runs / f"clas1812-{name}.json").read_text(encoding="utf-8"))
-			return [e["time_s"] for e in data["events"] if e["event"] == "lamp" and e["number"] == lamp and e["state"]]
+	def test_lock_evidence_matches_the_raw_runs(self) -> None:
+		from pinmame_game_defs.jsonio import canonical_bytes
 
-		gameplay = json.loads((runs / "clas1812-gameplay.json").read_text(encoding="utf-8"))
-		held = [e["time_s"] for e in gameplay["events"] if e["event"] == "switch" and e["number"] == 52]
-		for lamp, (game, closed, opened, upkicker) in curate_class_of_1812.UNEXPLAINED_LAMPS.items():
-			with self.subTest(lamp=lamp):
-				self.assertEqual(game, len(rises("gameplay", lamp)))
-				self.assertEqual(upkicker, sum(1 for t in rises("gameplay", lamp) if held[0] <= t <= held[-1]))
-				self.assertEqual(closed, len(rises("tilt-trough-closed", lamp)))
-				self.assertEqual(opened, len(rises("tilt-trough-open", lamp)))
+		evidence, root = self.lock_runs()
+		self.assertEqual(canonical_bytes(evidence.build(root)), evidence.EVIDENCE_PATH.read_bytes())
+		runs = [*(evidence.service.Run(root / evidence.service.RUNTIME_RELATIVE, name) for name in evidence.GAMES), *(evidence.service.Run(root / evidence.RUNTIME_RELATIVE, name) for name in evidence.RUNS)]
+		self.assertEqual({24: (57, 47), 87: (87, 12)}, evidence.light_steps(runs))
 		# Lamp 1 rises only inside the self-tests.
-		for name in ("gameplay", "tilt-trough-closed", "tilt-trough-open"):
-			self.assertEqual([], rises(name, 1))
+		self.assertTrue(all(not evidence.edges(run, "lamp", 1) for run in runs))
+
+	def test_lock_reader_refuses_runs_that_show_something_else(self) -> None:
+		evidence, root = self.lock_runs()
+		folder = root / evidence.RUNTIME_RELATIVE
+
+		def mutated(name: str, change) -> object:
+			run = evidence.service.Run(folder, name)
+			run.data["events"] = sorted(change(run.data["events"]), key=lambda event: event["time_s"])
+			return run
+
+		good = evidence.service.Run(folder, "lock")
+		held = evidence.lit_lock(good)["held"]
+		pulse = lambda number, at: {"event": "solenoid", "number": number, "state": 1, "time_s": at}
+		for number, message in ((10, "the gate stays off"), (7, "the top kicker holds")):
+			with self.subTest(number=number), self.assertRaisesRegex(RuntimeError, message):
+				evidence.lock(mutated("lock", lambda events: [*events, pulse(number, held + 1.0)]))
+		with self.assertRaisesRegex(RuntimeError, "the gate rises with the ramp switch"):
+			evidence.lock(mutated("lock", lambda events: [e for e in events if (e["event"], e.get("number")) != ("solenoid", 10) or e["time_s"] < held]))
+		with self.assertRaisesRegex(RuntimeError, "flashes before the ramp shot"):
+			evidence.lock(mutated("lock", lambda events: [e for e in events if (e["event"], e.get("number")) != ("lamp", 47)]))
+		with self.assertRaisesRegex(RuntimeError, "frees the locked ball"):
+			evidence.other_switch(mutated("lock-other-switch", lambda events: [{**e, "time_s": e["time_s"] + 5.0} if (e["event"], e.get("number")) == ("solenoid", 7) else e for e in events]))
+
+	def test_spatial_evidence_matches_the_retained_pictures(self) -> None:
+		if not any(os.environ.get(name) for name in ("PINMAME_REVIEW_ARTIFACTS_ROOT", "PINMAME_VPX_SOURCES_ROOT")):
+			self.skipTest("no evidence root configured")
+
+		def configured(name: str) -> Path | None:
+			value = os.environ.get(name)
+			return Path(value).expanduser().resolve() if value else None
+
+		if (review := configured("PINMAME_REVIEW_ARTIFACTS_ROOT")) is not None and not (review / spatial.PHOTO_FOLDER).is_dir():
+			self.skipTest("retained Class of 1812 photographs are not present under this review-artifacts root")
+		if (tables := configured("PINMAME_VPX_SOURCES_ROOT")) is not None and not (tables / curate_class_of_1812.TABLE_RELATIVE_PATH).is_file():
+			self.skipTest("retained Class of 1812 table is not present under this root")
+		spatial.verify_external(ROOT, configured)
 
 	def test_teeth_bursts_match_the_raw_gameplay_run(self) -> None:
 		if not os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"):
@@ -570,10 +658,6 @@ class ClassOf1812RetainedEvidenceTests(unittest.TestCase):
 			with self.subTest(run=name):
 				rises = sum(1 for e in events(name) if e["event"] == "solenoid" and e["number"] == 10 and e["state"])
 				self.assertEqual(1 if name == "solenoids" else 0, rises)
-		gate = next(m for m in load(DEFINITION_PATH)["mechanisms"] if m["id"] == "mechanism.kickers-and-gate")["behavior"]
-		self.assertIn("R BB LOCK (47) flashed twice at once, stayed dark until about 12 s later and then flashed through one", gate)
-		self.assertIn("which fired no gate and left 47 flashing", gate)
-		self.assertIn("10 rose only in the coil test", gate)
 
 	def test_retained_sources_match_their_recorded_hashes(self) -> None:
 		manuals, review = os.environ.get("PINMAME_MANUALS_ROOT"), os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")

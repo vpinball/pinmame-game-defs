@@ -225,7 +225,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 219 | 1991 | Amazon Hunt III | Gottlieb | partial | 13% |
 | 220 | 1991 | Cactus Jack's | Gottlieb | partial | 13% |
 | 221 | 1991 | Car Hop | Gottlieb | partial | 13% |
-| 222 | 1991 | Class of 1812 | Gottlieb | partial | 81% |
+| 222 | 1991 | Class of 1812 | Gottlieb | partial | 94% |
 | 223 | 1991 | Hoops | Gottlieb | partial | 13% |
 | 224 | 1991 | Surf 'n Safari | Gottlieb | partial | 75% |
 | 225 | 1991 | Atleta | Inder (Spain) | partial | 6% |

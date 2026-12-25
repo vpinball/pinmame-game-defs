@@ -1,0 +1,200 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Class of 1812 (clas1812) multiball lock: the right ramp and the top kicker with the lock not lit, the left bank and its countdown, the same two switches with the lock lit, and ball 2 over the top kicker rollover.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 8,
+      "label": "both balls home"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "ball 1 released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 2,
+      "label": "ball 1 in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball 1 plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 60,
+      "settle_s": 1,
+      "label": "right kicking rubber"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 150,
+      "settle_s": 5,
+      "label": "right ramp, lock not lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 1,
+      "settle_s": 2,
+      "label": "ball 1 at the top kicker, lock not lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball 1 kicked out"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left target 16 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left target 26 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left target 36 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left target 46 down"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "left bank complete"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "left target 16 up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "left target 26 up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "left target 36 up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "left target 46 up"
+    },
+    {
+      "type": "wait",
+      "seconds": 31,
+      "label": "countdown runs out"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "right ramp, lock lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 1,
+      "settle_s": 4,
+      "label": "ball 1 at the top kicker, lock lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 2,
+      "label": "ball 2 in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "ball 2 plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball 2 over the top kicker rollover"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball 1 kicked out of the top kicker"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 150,
+      "settle_s": 5,
+      "label": "right ramp in multiball"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "driver_ids": [
+    "clas1812"
+  ],
+  "extractor": {
+    "id": "class-of-1812-lock-runs",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "gottlieb.class-of-1812.1991"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game clas1812 --rom-path <vpinmame-roms> --work-dir <state-directory> --scenario tools/harness-scenarios/gts3/class-of-1812-<name>.json --output <external-run.json>. The state directory starts as a copy of the service-test runs' state-init-clas1812.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "clas1812",
+    "observations": {
+      "runs": {
+        "lock": {
+          "limitation": "The host answers the ROM with fixed, scripted switch changes; it never moves a ball or a mechanism, so a pulse the ROM fires proves only that the address changed under these conditions.",
+          "note": "With the lock not lit, the right ramp switch 50 raised the gate 10 after 0.03 s for 3.8 s, and the ball held at 53 was kicked by 7 after 0.9 s and again. The left bank began a COUNTDOWN. 33 s later, with R BB LOCK (47) flashing, 50 raised no gate, and the ball at 53 was not kicked: the ROM served ball 2 (28) after 2.3 s, and 7 stayed off for the 7.2 s until ball 2 passed the rollover 55. 7 then freed ball 1 after 0.15 s. In the multiball 50 raised 10 again for 3.7 s. Steps: 1 both balls home: solenoids rising [13, 14, 15, 16, 17, 18, 19, 20, 21]; display \"VALEDICTORIANS / (1) RAY-18,OOO,OOO\"; 2 coin 1: solenoids rising [13, 14, 15, 16, 17, 19, 20]; display \"INSERT ANOTHER COIN / OO,OOO,OOO  O OO,OOO,OOO\"; 3 coin 2: solenoids rising [13, 15, 16, 18, 19, 21]; display \"OO,OOO,OOO    OO,OOO,OOO / OO,OOO,OOO  1 OO,OOO,OOO\"; 4 start: solenoids rising [8, 9, 12, 28, 31, 32]; display \"OO  1 / O\"; 5 ball 1 released: solenoids rising [12]; display \"1 / O\"; 6 ball 1 in the shooter lane: solenoids rising [12]; display \"O  1 / O\"; 7 ball 1 plunged: solenoids rising [12]; display \"OO  1 / O\"; 8 right kicking rubber: solenoids rising [5, 15]; display \"3O  1 / O\"; 9 right ramp, lock not lit: solenoids rising [10, 16]; display \"1O,O3O  1 / O\"; 10 ball 1 at the top kicker, lock not lit: solenoids rising [7, 16]; display \"SO,O3O  1 / O\"; 11 ball 1 kicked out: solenoids rising [16]; display \"SO,O3O  1 / O\"; 12 left target 16 down: solenoids rising [17]; display \"SS,O3O  1 / O\"; 13 left target 26 down: solenoids rising [17]; display \"6O,O3O  1 / O\"; 14 left target 36 down: solenoids rising [16]; display \"6S,O3O  1 / O\"; 15 left target 46 down: solenoids rising [8, 15]; display \"9O,O3O  1 / **\"; 16 left bank complete: solenoids rising [17, 26, 31]; display \"9O,O3O  1 / *O**           **O**\"; 17 left target 16 up: solenoids rising [17, 26, 31]; display \"9O,O3O  1 / CO*       * *6,*O*O**\"; 18 left target 26 up: solenoids rising none; display \"9O,O3O  1 / C     *WN = *6,*OO,O**\"; 19 left target 36 up: solenoids rising [17, 26, 31]; display \"9O,O3O  1 / O**TDOWN = *6,*OO,OOO\"; 20 left target 46 up: solenoids rising none; display \"9O,O3O  1 / CO*NTDOWN =  6,OOO,OOO\"; 21 countdown runs out: solenoids rising [8, 17, 26, 31]; display \"9O,O3O  1 / O\"; 22 right ramp, lock lit: solenoids rising [21]; display \"1OO,O3O  1 / O\"; 23 ball 1 at the top kicker, lock lit: solenoids rising [11, 21, 25, 26, 28, 31]; display \"12O,O3O  1\"; 24 ball 2 in the shooter lane: solenoids rising [11, 25]; display \"12O,O3O  1 / SHOOT THE BALL\"; 25 ball 2 plunged: solenoids rising [11, 13, 25]; display \"12O,O3O  1 / BALL\"; 26 ball 2 over the top kicker rollover: solenoids rising [7, 13, 14, 17, 21, 26, 31]; display \"1,14O,O3O  1 / O\"; 27 ball 1 kicked out of the top kicker: solenoids rising [17]; display \"1,14O,O3O  1 / O\"; 28 right ramp in multiball: solenoids rising [10, 15]; display \"1,1SO,O3O  1 / O\". Light sequences, over these two games and the three of the service-test runs: lamp 24 rose 57 times, every time with at least 47 other lamps rising within 0.35 s of it; lamp 87 rose 87 times, every time with at least 12 other lamps rising within 0.35 s of it.",
+          "solenoid_addresses_seen": [
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            25,
+            26,
+            28,
+            31,
+            32
+          ]
+        },
+        "lock-other-switch": {
+          "limitation": "The host answers the ROM with fixed, scripted switch changes; it never moves a ball or a mechanism, so a pulse the ROM fires proves only that the address changed under these conditions.",
+          "note": "Ball 1 is locked at 53 as in the run lock, and ball 2 is served 2.3 s later. The right kicking rubber (14) closes instead of the rollover 55, and 7 frees ball 1 after 0.32 s. Steps: 1 both balls home: solenoids rising [13, 14, 15, 16, 17, 18, 19, 20, 21]; display \"VALEDICTORIANS / (1) RAY-18,OOO,OOO\"; 2 coin 1: solenoids rising [14, 15, 16, 17, 18, 19, 20, 21]; display \"INSERT ANOTHER COIN / OO,OOO,OOO  O OO,OOO,OOO\"; 3 coin 2: solenoids rising [13, 14, 15, 16, 17, 18, 19]; display \"OO,OOO,OOO    OO,OOO,OOO / OO,OOO,OOO  1 OO,OOO,OOO\"; 4 start: solenoids rising [8, 9, 12, 28, 31, 32]; display \"OO  1 / O\"; 5 ball 1 released: solenoids rising [12]; display \"1 / O\"; 6 ball 1 in the shooter lane: solenoids rising [12]; display \"OO  1 / O\"; 7 ball 1 plunged: solenoids rising [12]; display \"OO  1 / O\"; 8 right kicking rubber: solenoids rising [5, 15]; display \"3O  1 / O\"; 9 left target 16 down: solenoids rising [15]; display \"S,O3O  1 / O\"; 10 left target 26 down: solenoids rising [17]; display \"1O,O3O  1 / O\"; 11 left target 36 down: solenoids rising [16]; display \"1S,O3O  1 / O\"; 12 left target 46 down: solenoids rising [8, 16, 17, 26, 31]; display \"4O,O3O  1 / *\"; 13 left bank complete: solenoids rising [17, 26, 31]; display \"4O,O3O  1 / **O*\"; 14 left target 16 up: solenoids rising none; display \"4O,O3O  1 / *OUN*D             O\"; 15 left target 26 up: solenoids rising [17, 26, 31]; display \"4O,O3O  1 / COUNT         **O,OOO\"; 16 left target 36 up: solenoids rising none; display \"4O,O3O  1 / COU       =  *O*O,OOO\"; 17 left target 46 up: solenoids rising [17, 26, 31]; display \"4O,O3O  1 / C    DOWN =  6,OOO,OOO\"; 18 countdown runs out: solenoids rising [8, 17, 26, 31]; display \"1 / O\"; 19 right ramp, lock lit: solenoids rising [17]; display \"SO,O3O  1 / O\"; 20 ball 1 at the top kicker, lock lit: solenoids rising [11, 17, 25, 26, 28, 31]; display \"7O,O3O  1 / T THE B\"; 21 ball 2 in the shooter lane: solenoids rising [11, 25]; display \"7O,O3O  1\"; 22 ball 2 plunged: solenoids rising [11, 13, 25]; display \"7O,O3O  1 / SHOOT THE BALL\"; 23 ball 2 at the right kicking rubber: solenoids rising [7, 13, 15, 17, 21]; display \"19O,O6O  1 / O\".",
+          "solenoid_addresses_seen": [
+            5,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            25,
+            26,
+            28,
+            31,
+            32
+          ]
+        }
+      },
+      "service_language": "English"
+    },
+    "raw_runs": [
+      {
+        "action_count": 28,
+        "name": "lock",
+        "nvram_initialization": "Fresh state directory copied from state-init-clas1812 of the service-test runs (nvram/clas1812.nv SHA-256 2bac86f017c60e96a3223b3d0afae17b958342b047380fef9da60222aa2efb4e).",
+        "scenario_path": "tools/harness-scenarios/gts3/class-of-1812-lock.json",
+        "scenario_sha256": "c8916a2e4f16c7e106cccce5235848a693158fd776a183f5948f7296e26a63e5",
+        "self_test_pulses": 0,
+        "sha256": "3353d3b326b498dafddf18006e87a6da34a62c40f92914cee3719ace3eacea26",
+        "snapshot_count": 29,
+        "watch_switches": [
+          1,
+          3,
+          14,
+          16,
+          26,
+          36,
+          43,
+          44,
+          46,
+          50,
+          53,
+          55
+        ]
+      },
+      {
+        "action_count": 23,
+        "name": "lock-other-switch",
+        "nvram_initialization": "Fresh state directory copied from state-init-clas1812 of the service-test runs (nvram/clas1812.nv SHA-256 2bac86f017c60e96a3223b3d0afae17b958342b047380fef9da60222aa2efb4e).",
+        "scenario_path": "tools/harness-scenarios/gts3/class-of-1812-lock-other-switch.json",
+        "scenario_sha256": "ff7c441bdcb9c1f7934bad6ef6242eaf34dabacc3a0a6e5be248b314a8eb1a74",
+        "self_test_pulses": 0,
+        "sha256": "d739ba96be984188b30996e7c294a2c676f5deed55f691e9220a22e05f9c7ef6",
+        "snapshot_count": 24,
+        "watch_switches": [
+          1,
+          3,
+          14,
+          16,
+          26,
+          36,
+          43,
+          44,
+          46,
+          50,
+          53
+        ]
+      }
+    ],
+    "rom_archive_sha256": "a924f9a05395a0f3014948f2adfbf0ae3357224c0c2019bee61e5e2aac8b6360"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes and NVRAM remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is SHA-256 of manifest.json's exact bytes. manifest.json is compact canonical JSON with sorted keys, separators=(',', ':'), ensure_ascii=False, plus one LF, of {files: [{path, sha256, size}], format: 'pinmame-external-evidence-manifest', game, version: 1}; files lists every file under source.path recursively (the raw run JSON and log of every run, every saved display frame, and every state-directory file including the inherited and written NVRAM) except manifest.json and manifest.sha256, sorted by POSIX relative path. tools/build_external_evidence_manifest.py writes and re-checks it.",
+    "path": "external:pinmame-review-artifacts/gottlieb.class-of-1812.1991/runtime-lock-2026-12",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "bbc926e8bc32a6b736d48cda4e18d00698dfd71ad906c76fa425585cc0f5bf47"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

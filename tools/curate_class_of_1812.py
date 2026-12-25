@@ -9,15 +9,14 @@ physical driver, ``clas1812``, declared as ``INITGAME(clas1812, ALPHA, FLIP67, 3
 16-segment displays, the cabinet port on public 0-5 (three coin chutes, Start and the left and right advance buttons),
 cabinet-wired flippers copied into switches 6 (left) and 7 (right) from PinMAME's flipper column (public 143 and 141),
 and ``hw.lampCol = 4``, so no auxiliary driver board and no lamps 120-127. Its clone ``beav_butt`` is a VPX-only reskin
-excluded in ``scope.py``. No service manual is retained: IPDB lists one without hosting it. The ROM's own service tests
-name every switch, lamp and solenoid, and a harness run of each pairs the name with the public address it drives or reads
-(``evidence/runtime/gts3/class-of-1812-clas1812-service-tests.json``). Playfield positions come from the retained
+excluded in ``scope.py``. No complete service manual has been found: IPDB lists one without hosting it, and owners' photographs
+show single pages of it. The ROM's own service tests name every switch, lamp and solenoid, and a harness run of each pairs
+the name with the public address it drives or reads (``evidence/runtime/gts3/class-of-1812-clas1812-service-tests.json``);
+two scripted games show the ball lock (``class-of-1812-clas1812-lock.json``). ``class_of_1812_spatial`` places the parts
+from photographs of bare boards, an underside and assembled machines. The parts that no photograph shows keep the place of the
 NZ&TT 1.0 table by tom tower & ninuzzu, whose embedded script binds every playfield address to the same object as the
-pinned known-working script. Each placement is the object the script binds, except switch 44, which the ROM's trough
-probes and the table's own 3.0.21 update move to the trough's second position; with one table lineage and no factory
-drawing they stay ``observed``. The object
-coordinates are literals here, and ``verify_retained_table`` re-derives each one from the retained extraction and OBJ
-export.
+pinned known-working script, and stay ``observed``. The object coordinates are literals here, and ``verify_retained_table``
+re-derives each one from the retained extraction and OBJ export.
 """
 
 from __future__ import annotations
@@ -31,6 +30,8 @@ from typing import Any
 from urllib.parse import quote
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_bytes, write_json, write_text
+
+import class_of_1812_spatial as spatial
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +48,7 @@ KNOWLEDGE_PATH = "knowledge/gottlieb/class-of-1812-1991.md"
 KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/gottlieb/class-of-1812-1991-knowledge.md"
 EXCERPT_DIRECTORY = ROOT / "evidence/excerpts" / MACHINE_ID
 RUNTIME_EVIDENCE_PATH = ROOT / "evidence/runtime/gts3/class-of-1812-clas1812-service-tests.json"
+LOCK_EVIDENCE_PATH = ROOT / "evidence/runtime/gts3/class-of-1812-clas1812-lock.json"
 
 PINMAME_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
 CATALOG_SOURCE = f"pinmame.catalog.{PINMAME_REVISION[:12]}"
@@ -61,6 +63,9 @@ BAT_O_METER_PHOTO_SOURCE = "ipdb-photo.gottlieb.class-of-1812.1991.illuminated-w
 TWO_SLOT_DOOR_PHOTO_SOURCE = "ipdb-photo.gottlieb.class-of-1812.1991.cabinet-front-5"
 ONE_SLOT_DOOR_PHOTO_SOURCE = "ipdb-photo.gottlieb.class-of-1812.1991.cabinet-front-24"
 RUNTIME_SOURCE = "runtime.class-of-1812.clas1812-service-tests"
+LOCK_SOURCE = "runtime.class-of-1812.clas1812-lock"
+MANUAL_SOURCE = "manual.gottlieb.class-of-1812.1991.page-photographs"
+PHOTO_SOURCE = spatial.PHOTOS
 SCRIPT_SOURCE = "vpx-script.class-of-1812-nztt-1-0"
 LATER_SCRIPT_SOURCE = "vpx-script.class-of-1812-3-0-21"
 VPM_LIBRARY_SOURCE = "vpm-script-library.class1812-vbs"
@@ -427,8 +432,6 @@ MESH_POINTS: dict[str, tuple[float, float]] = {
 # Toys whose mesh centre lies behind the playfield's rear edge (y < 0): the IPDB photos show both mounted against the
 # back panel at the rear of the playfield, so each is clamped to y = 0 with its raw value disclosed.
 CLAMPED_TO_REAR = frozenset({"heart", "TopTeeth", "BottomTeeth"})
-# The centre of a drop-target bank: the mean of its targets' stored positions, rounded to six decimals.
-BANKS = {"left drop-target bank": ("sw16", "sw26", "sw36", "sw46"), "right drop-target bank": ("sw17", "sw27", "sw37", "sw47")}
 # The object the embedded script binds to each playfield switch.
 SWITCH_OBJECTS = {
 	10: "sw10", 11: "sw11", 12: "sw12", 13: "sw13", 14: "sw14", 15: "sw15", 16: "sw16", 26: "sw26", 36: "sw36", 46: "sw46",
@@ -436,39 +439,14 @@ SWITCH_OBJECTS = {
 	22: "sw22", 32: "sw32", 42: "sw42", 23: "sw23", 24: "sw24", 25: "sw25", 33: "sw33", 34: "sw34", 35: "sw35", 43: "sw43",
 	44: "Slot2", 45: "sw45", 50: "sw50", 51: "sw51", 52: "sw52", 53: "sw53k", 54: "Drain", 55: "sw55",
 }
-# Switches placed on another object than the one the known-working script binds: the trough switch sits at the trough's
-# second position, where the 3.0.21 update binds it and the trough probes put it.
-SWITCH_OBJECT_NOTES = {
-	44: (
-		"Kicker Slot2, the trough's second position behind the release Slot1. The known-working script binds 44 to Slot1, "
-		"the release, which the trough probes rule out (above); the 3.0.21 update of the same table binds it to Slot2 "
-		"(lines 789-790)"
-	),
+# Devices that no photograph found shows, and the table object whose place they keep.
+UNSEEN_SWITCHES = (50, 51)
+UNSEEN_SOLENOIDS = {
+	11: ("heart", "the heart toy it moves; the coil has no object of its own"),
+	12: ("BottomTeeth", "the lower jaw of the teeth toy it moves; the coil has no object of its own"),
+	25: ("heart", "the heart toy whose bulbs it lights; the table draws the bulbs only as a flasher sprite and the heart's texture"),
 }
-SOLENOID_OBJECTS = {
-	1: "sw10", 2: "sw11", 3: "sw12", 4: "SLING1", 5: "SLING2", 6: "sw52", 7: "sw53k", 8: "left drop-target bank",
-	9: "right drop-target bank", 10: "DiverterP", 11: "heart", 12: "BottomTeeth", 25: "heart", 28: "Slot1", 29: "Drain",
-}
-SOLENOID_PROJECTED = {
-	4: "the left slingshot's kicker arm it drives (Primitive SLING1, which the script moves on the hit); the coil has no object of its own",
-	5: "the right slingshot's kicker arm it drives (Primitive SLING2, which the script moves on the hit); the coil has no object of its own",
-	6: "the bottom upkicker the script kicks from; the coil has no object of its own",
-	7: "the top kicker the script kicks from; the coil has no object of its own",
-	8: "the centre of the left drop-target bank it resets; the coil sits below the bank and has no object of its own",
-	9: "the centre of the right drop-target bank it resets; the coil sits below the bank and has no object of its own",
-	10: "the gate the script turns, at the primitive's stored position, the point it rotates about; the coil has no object of its own",
-	11: "the heart toy it moves; the coil has no object of its own",
-	12: "the lower jaw of the teeth toy it moves; the coil has no object of its own",
-	25: "the heart toy whose bulbs it lights; the table draws the bulbs only as a flasher sprite and the heart's texture",
-	28: "the trough exit the script releases balls from; the coil has no object of its own",
-	29: "the outhole kicker the script receives drained balls on; the coil has no object of its own",
-}
-# Flashers placed on the Lights under the table's flasher domes.
-FLASHER_LIGHTS = {
-	22: (["F22", "F22a"], "Lights F22 under the yellow dome domeYB and F22a under the white dome domeW"),
-	23: (["F22x", "F23"], "Lights F22x under the yellow dome domeYT and F23 under the red dome domeR"),
-	24: (["F24a"], "Light F24a under the blue dome domeB"),
-}
+UNSEEN_LAMPS = (2, 67)
 # Lamps placed on another object than a Light l<n>: the teeth toy, the Bat-O-Meter bulbs and the four billboard bulbs and
 # the crypt-sign bulb, each a bulb primitive the script draws the lamp on and its L<n> light sits on.
 LAMP_OBJECTS = {
@@ -477,9 +455,11 @@ LAMP_OBJECTS = {
 }
 BULB_LAMPS = {36: ("bulb1", 541), 37: ("bulb2", 542), 46: ("bulb3", 543), 47: ("bulb4", 544), 67: ("bulb10", 545)}
 UPPERCASE_LAMP_LIGHTS = frozenset({36, 37, 46, 47, 67})
-# Lamps the ROM names NOT USED but publishes in play (rises outside the self-tests: scripted game, held-closed and open
-# trough probes, and the bottom-upkicker hold within the scripted game).
-UNEXPLAINED_LAMPS = {24: (25, 7, 3, 18), 87: (43, 8, 3, 19)}
+# Lamps the ROM names NOT USED but publishes in play: all of its light sequences include them (see LOCK_SOURCE).
+SWEPT_LAMPS = {24: "20-23 and 40-45, with lamp 0", 87: "80-86, 90-97, 100-107 and 110-117"}
+# The switch matrix's strobe and return wiring, factory drawing 28050: (connector pin, wire).
+SWITCH_STROBES = {0: (9, "400"), 1: (10, "411"), 2: (11, "422"), 3: (12, "433"), 4: (13, "444"), 5: (14, "455")}
+SWITCH_RETURNS = {0: (8, "600"), 1: (7, "611"), 2: (6, "622"), 3: (5, "633"), 4: (4, "644"), 5: (3, "655"), 6: (2, "666"), 7: (1, "677")}
 # Playfield G.I.: the members of the table's GI collection, which the script's TiltRelay switches with relay 31. Four of
 # them show no bulb mesh: render lights, not sockets, so they are not placed.
 GI_COLLECTION = tuple(["light%d" % index for index in range(1, 13)] + ["Light13", "Light14", "light15", "Light16"] + ["light%d" % index for index in range(17, 24)])
@@ -493,14 +473,6 @@ INSERT_IMAGE = "1812 PFhole"
 
 def lamp_light(address: int) -> str:
 	return f"{'L' if address in UPPERCASE_LAMP_LIGHTS else 'l'}{address}"
-
-
-# Matrix lamps the ROM names with no bulb primitive of their own: each is projected onto its insert overlay.
-INSERT_LAMPS = tuple(address for address in ROM_LAMP_NAMES if address not in LAMP_OBJECTS)
-INSERT_PROJECTION = (
-	"Projected onto the centre of the image-mode insert overlay Light l<n> that InitLamps binds to it; the table models no "
-	"bulb under the insert."
-)
 
 
 def _file_sha256(path: Path) -> str:
@@ -627,10 +599,6 @@ def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
 
 TABLE_REFS = (VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, SCRIPT_SOURCE)
 PHOTO_REFS = {"heart": (HEART_PHOTO_SOURCE,), "TopTeeth": (TEETH_PHOTO_SOURCE,), "BottomTeeth": (TEETH_PHOTO_SOURCE,)}
-# Objects whose choice rests on more than the original script: the trough probes and the 3.0.21 update put switch 44 at
-# Slot2, while the original script writes it from Slot1.
-PLACEMENT_REFS = {"Slot2": (RUNTIME_SOURCE, LATER_SCRIPT_SOURCE)}
-
 
 def norm(x: float, y: float) -> tuple[float, float]:
 	"""Normalize a retained-table coordinate (VPX units) into the canonical playfield space."""
@@ -638,9 +606,6 @@ def norm(x: float, y: float) -> tuple[float, float]:
 
 
 def object_point(name: str) -> tuple[float, float]:
-	if name in BANKS:
-		members = [TABLE_POINTS[member] for member in BANKS[name]]
-		return (round(sum(point[1] for point in members) / len(members), 6), round(sum(point[2] for point in members) / len(members), 6))
 	if name in MESH_POINTS:
 		return MESH_POINTS[name]
 	_, x, y = TABLE_POINTS[name]
@@ -654,9 +619,6 @@ def placed_point(name: str) -> tuple[float, float]:
 
 
 def object_label(name: str) -> str:
-	if name in BANKS:
-		members = BANKS[name]
-		return f"the centre of the {name}, the mean of HitTargets {', '.join(members[:-1])} and {members[-1]}"
 	if name in MESH_POINTS:
 		label = f"Primitive {name} (world mesh centre)"
 		if name in CLAMPED_TO_REAR:
@@ -669,7 +631,7 @@ def object_label(name: str) -> str:
 def object_refs(*names: str) -> tuple[str, ...]:
 	refs = TABLE_REFS + ((VPX_OBJ_SOURCE,) if any(name in MESH_POINTS for name in names) else ())
 	for name in names:
-		refs += tuple(ref for ref in PHOTO_REFS.get(name, ()) + PLACEMENT_REFS.get(name, ()) if ref not in refs)
+		refs += tuple(ref for ref in PHOTO_REFS.get(name, ()) if ref not in refs)
 	return refs
 
 
@@ -909,6 +871,33 @@ def source_records() -> list[dict[str, Any]]:
 			"license": "NOASSERTION", "attribution": "vpxtool export of the retained table",
 		},
 		{
+			"id": LOCK_SOURCE, "kind": "runtime_scenario", "uri": LOCK_EVIDENCE_PATH.relative_to(ROOT).as_posix(), "sha256": _file_sha256(LOCK_EVIDENCE_PATH), "revision": PINMAME_REVISION,
+			"locator": "Two scripted games of clas1812: the right ramp and the top kicker with the lock not lit and lit, the release of the locked ball by the rollover 55 and by another switch, and the light sequences that include lamps 24 and 87",
+			"license": "NOASSERTION", "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes and NVRAM remain external.",
+		},
+		{
+			"id": MANUAL_SOURCE, "kind": "manual", "uri": "https://pinside.com/pinball/forum/topic/class-of-1812-clubmembers-only", "sha256": spatial.PHOTO_MANIFEST, "acquired_at": "2026-12-25T02:39:01Z",
+			"locator": (
+				"Pages of Premier Technology's instruction manual for game #730 that owners photographed: the switch matrix schematic (pages 44 and 45, drawing 28050, 06-05-91), the left part of the lamp matrix schematic (page 47), "
+				"the coil chart (page 22), a detail of the cabinet wiring, and the addenda 28428 (7/25/91) and 28467 (8-1-91). Pages 44 and 45 are from the topic stuck-switch-on-class-of-1812. "
+				f"Retained under review-artifacts/{spatial.PHOTO_FOLDER.as_posix()}, whose manifest has this record's sha256"
+			),
+			"license": "NOASSERTION", "attribution": "Premier Technology; photographed by owners on Pinside", "rights": "The images are kept outside the repository",
+			"excerpts": [_excerpt("excerpt.class-of-1812.factory-pages", "Pages 22, 44, 45 and 47, the cabinet wiring detail and the addenda 28428 and 28467, all that is legible", "factory-pages.md", "manual", "curator, read from the photographs")],
+		},
+		{
+			"id": PHOTO_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/class-of-1812-clubmembers-only", "sha256": spatial.PHOTO_MANIFEST, "acquired_at": "2026-12-25T02:39:01Z",
+			"locator": (
+				"Owners' photographs of two boards from above, undersides, lamp boards, the backbox lamp panel and assembled playfields, from Pinside topics and advertisements. "
+				f"Retained under review-artifacts/{spatial.PHOTO_FOLDER.as_posix()}, whose manifest has this record's sha256; sources.json there lists every file"
+			),
+			"license": "NOASSERTION", "attribution": "The owners, on Pinside", "rights": "The photographers retain copyright; the images are kept outside the repository",
+			"excerpts": [
+				_excerpt("excerpt.class-of-1812.owner-photographs", "What the retained photographs show", "owner-photographs.md", "manual", "curator, described from the retained photographs"),
+				_excerpt("excerpt.class-of-1812.spatial-method", "What was measured for each device", "spatial-method.md", "manual", "curator, from the register and camera seeds"),
+			],
+		},
+		{
 			"id": VPM_LIBRARY_SOURCE, "kind": "vpx_script", "uri": VPM_LIBRARY_URI, "original_filename": "Class1812.vbs", "sha256": VPM_LIBRARY_SHA256,
 			"locator": (
 				"The VPinMAME script library the known-working script loads (LoadVPM \"02800000\", \"Class1812.VBS\", 3.50), "
@@ -1076,30 +1065,43 @@ def input_devices() -> list[dict[str, Any]]:
 				" The ROM calls it a kicking rubber, Gottlieb's name for a slingshot, and fires its own coil from it; the "
 				f"known-working script models it as the {'left' if address == 13 else 'right'} slingshot wall sw{address}."
 			)
+		if address in (13, 14):
+			notes += " The factory's switch matrix prints (2) beside its number: two leaf switches in parallel, one on each side of the kicker arm."
 		if address in (52, 53):
 			notes += f" The ROM's coil {6 if address == 52 else 7} kicks the ball out (run gameplay, above)."
 		if address == 53:
-			notes += " TOP KICKER RO (55) is a rollover beside it."
+			notes += (
+				" TOP KICKER RO (55) is the rollover beside it. The factory's switch matrix calls the two BALL SHOOTER and BALL SHOOTER ROLLOVER. With the lock lit the ROM keeps the ball here and serves the second one (run lock)."
+			)
+		if address == 55:
+			notes += " Closed with a ball locked at 53, it made the ROM fire 7 after 0.15 s (run lock); the factory's switch matrix calls it BALL SHOOTER ROLLOVER."
 		if address in (44, 54):
 			notes += (
 				" The machine holds two balls (IPDB: Multiball (2); the script's InitTrough creates two, lines 226-230); the "
 				"driver's INITGAME passes 3 with PinMAME's own '/*?*/' doubt."
 			)
 		if address in (50, 51):
-			notes += (
-				" The known-working script files both ramp switches under the comment 'Optos' (line 466); the ROM's name and "
-				"no manual here state the construction, so no switch type is recorded."
-			)
+			notes += " The known-working script files both ramp switches under the comment 'Optos' (line 466)."
+			if address == 50:
+				physical["switch_type"] = "opto"
+				notes += " The factory's switch matrix draws it on an opto board of its own, 1A25, between that board's pins 2 and 5; the board closes the matrix position when the ball breaks the beam, so public 1 is a ball passing."
+			else:
+				notes += " The factory's switch matrix draws this one as a plain contact with its own diode, so the comment fits only 50."
 		if address == 44:
 			refs += (LATER_SCRIPT_SOURCE,)
-		if address in SWITCH_OBJECTS:
+			notes += (
+				" Position: the middle of the switch's blade in the trough's slot. The arm of the ball release closes the trough at the slot's right end, about one ball further on, so the blade lies below the second ball, as the probes require. "
+				"The table's kickers Slot1 and Slot2 both lie further left."
+			)
+		if address in UNSEEN_SWITCHES:
 			name = SWITCH_OBJECTS[address]
-			if address in SWITCH_OBJECT_NOTES:
-				notes += f" Placed at the retained table's {SWITCH_OBJECT_NOTES[address]}."
-			else:
-				notes += f" Placed at the retained table's {object_label(name)}, which the script binds to this address."
+			notes += f" Placed at the retained table's {object_label(name)}, which the script binds to this address."
 			extra["spatial"] = located(identifier, "sensor", [name])
 			refs += tuple(ref for ref in object_refs(name) if ref not in refs)
+		if column in SWITCH_STROBES:
+			refs += (MANUAL_SOURCE,)
+			strobe, line = SWITCH_STROBES[column], SWITCH_RETURNS[row]
+			extra["wiring"] = {"drive_connection": f"A3J3-{strobe[0]}", "drive_wire": strobe[1], "return_connection": f"A1J5-{line[0]}", "return_wire": line[1]}
 		physical["notes"] = notes
 		if address in CABINET_SWITCH_ROLES:
 			extra["roles"] = [CABINET_SWITCH_ROLES[address]]
@@ -1229,32 +1231,28 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			)
 		if address in BACKBOX_SCRIPT_FLASHERS:
 			notes += (
-				" That the load is fitted rests on the ROM's own Relay+Solenoid Test, the game's driver table, which names it "
-				"with its bulb type and count. The known-working script leaves SolCallback("
-				f"{address}) commented out under its note '(**) Used in backbox (translite)' (lines 180 and {182 + address}), and "
-				"its later 3.0.21 version drives it only in its backglass section (lines 728-741). Both scripts agree, but they "
-				"are one lineage and no manual confirms the location, so the output is not placed."
+				" It lights the translite: on two machines the panel behind it carries 19 large sockets, each with its own wires and led to two resistor boards, and the ROM counts LIGHTNING (3) and eight characters of (2), 19 bulbs. "
+				f"The known-working script leaves SolCallback({address}) commented out under its note '(**) Used in backbox (translite)' (lines 180 and {182 + address}), and its later 3.0.21 version drives it only in its backglass "
+				"section (lines 728-741)."
 			)
-			refs += (SCRIPT_SOURCE, LATER_SCRIPT_SOURCE)
+			refs += (SCRIPT_SOURCE, LATER_SCRIPT_SOURCE, PHOTO_SOURCE)
 		if address == 22:
 			notes += (
 				" The script draws it on two domes, the yellow domeYB and the white domeW, and the 3.0.21 version's comment "
-				"reads 'Flasher:Ramps #1 (2) White dome and yellow dome bottom' (line 713), so the placements are the Lights F22 "
-				"and F22a under the two domes, without a quantity."
+				"reads 'Flasher:Ramps #1 (2) White dome and yellow dome bottom' (line 713)."
 			)
 			refs += (LATER_SCRIPT_SOURCE,)
 		if address == 23:
 			notes += (
 				" The script draws it on two domes, the yellow domeYT and the red domeR, and the 3.0.21 version's comment reads "
-				"'Flasher:Ramps #2 (2) Red dome and yellow dome top' (line 714), so the placements are the Lights F22x and F23 "
-				"under the two domes, without a quantity."
+				"'Flasher:Ramps #2 (2) Red dome and yellow dome top' (line 714)."
 			)
 			refs += (LATER_SCRIPT_SOURCE,)
 		if address == 24:
 			notes += (
 				" The script draws it on one dome, the blue domeB, and on a light under the ramp, and the 3.0.21 version's "
-				"comment reads 'Flasher:Ramps #3 (2) Blue dome and under ramp' (line 715). The placement is the Light F24a under "
-				"the dome. The light under the ramp is the render light F24 on the table's RuinsFlash surface, which no dome "
+				"comment reads 'Flasher:Ramps #3 (2) Blue dome and under ramp' (line 715). The placement is the "
+				"dome. The light under the ramp is the render light F24 on the table's RuinsFlash surface, which no dome "
 				"covers and which shows no bulb mesh: a table effect, so whether a second bulb is fitted under the ramp is "
 				"unknown, and it is not placed; no quantity is recorded. IPDB photo 11 shows a blue flasher dome to the upper left "
 				"of the sign at the right ramp, where the table puts domeB."
@@ -1262,15 +1260,20 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			refs += (LATER_SCRIPT_SOURCE, RIGHT_RAMP_PHOTO_SOURCE)
 		if address == 10:
 			notes += (
-				" The ROM calls it a gate; the known-working script models it as a diverter flap near the top kicker, at "
-				"Primitive DiverterP, without saying where it sends the ball."
+				" The gate stands at the end of the right ramp's path, beside the top kicker. The known-working script turns a flap at Primitive DiverterP with it and swaps two walls: while the output is off, DiverterOff lets the ball drop to the "
+				"top kicker 53; while it is on, DiverterOn turns the ball onto the wire ramp to the right return lane. The ROM agrees: with the lock not lit it raised 10 within 0.03 s of the right ramp switch 50 and held it for about 3.8 s, "
+				"with the lock lit it left 10 off and kept the ball at 53 (run lock). Owners' photographs show the gate's shaft in the board and the coil that turns it below."
 			)
+			refs += (LOCK_SOURCE, PHOTO_SOURCE)
 		if address in (11, 12, 25):
 			notes += (
 				" IPDB lists the toys as a beating heart and chattering teeth, and its photos 12 and 13 show both mounted against "
 				"the back panel at the rear of the playfield, the teeth left of the heart."
 			)
 			refs += (IDENTITY_SOURCE,)
+		if address == 25:
+			notes += " A factory detail of the cabinet wiring leads this driver, SOL.24 in the factory's count from 0, to the connector of a 5\" bell too; the ROM names only the heart's lamps."
+			refs += (MANUAL_SOURCE,)
 		if address == 26:
 			notes += (
 				" PinMAME's System 3 init types it as the 'A' relay: lightbox insert (backbox) illumination. The known-working "
@@ -1285,18 +1288,14 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			)
 		if address == 30:
 			notes += (
-				" The ROM's Relay+Solenoid Test names the driver KNOCKER but, unlike its flasher entries, gives no part, bulb "
-				"or count, and the known-working script only plays a sound from it. No retained source shows a knocker fitted, "
-				"so its fitment stays unknown."
+				" The factory's cabinet wiring leads SOL.29, which is this driver in the factory's count from 0, to the KNOCKER ASSEMBLY with a coil A-5195 at 48 V. The known-working script plays a sound from it."
 			)
+			refs += (MANUAL_SOURCE,)
 		if address == 31:
 			notes += (
 				" PinMAME's System 3 init types it as the 'T' relay, general illumination, and the 3.0.21 script drives the "
-				f"playfield G.I. from it (PFGI, line 722). The placements are the {len(GI_BULBS)} of the {len(GI_COLLECTION)} "
-				"members of the retained table's GI collection, which the script's TiltRelay switches with this relay, that show "
-				f"a bulb mesh; {', '.join(GI_RENDER_ONLY[:-1])} and {GI_RENDER_ONLY[-1]} show none and are render lights, so they "
-				"are not placed. Without a manual no G.I. bulb count or layout is known, and a table's "
-				"grouping is not the machine's wiring, so the placements stay observed without a quantity."
+				"playfield G.I. from it (PFGI, line 722). The placements are the playfield's sockets: 21 drilled holes that hold one on an underside and one in each of the three pop bumpers. "
+				"The script's own list, the table's GI collection, has 23 lights. Emitter 18 is retired: the hole below its light, light19, is empty on two undersides. Emitters 20 to 25 are sockets that the list misses or draws without a bulb."
 			)
 			refs += (LATER_SCRIPT_SOURCE, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE)
 		if address == 32:
@@ -1307,29 +1306,23 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			)
 			refs += (VPM_LIBRARY_SOURCE,)
 		kind = "flasher" if address in FLASHER_SOLENOIDS else SOLENOID_KIND.get(address, "coil")
-		availability = "optional" if address == 27 else ("unknown" if address == 30 else "used")
+		availability = "optional" if address == 27 else "used"
 		identifier = f"device.{slug(SOLENOID_LABELS[address])}"
 		physical: dict[str, Any] = {}
 		extra: dict[str, Any] = {}
 		if address in CABINET_SOLENOIDS:
 			physical["location"] = CABINET_SOLENOIDS[address]
 			extra["spatial"] = not_applicable("cabinet_or_service", CORE_SOURCE, RUNTIME_SOURCE)
-		elif address in FLASHER_LIGHTS:
-			names, description = FLASHER_LIGHTS[address]
-			notes += f" Placed at the retained table's {description}."
-			extra["spatial"] = located(identifier, "emitter", names)
-			refs += tuple(ref for ref in object_refs(*names) if ref not in refs)
-		elif address in SOLENOID_OBJECTS:
-			obj = SOLENOID_OBJECTS[address]
-			if address in SOLENOID_PROJECTED:
-				notes += f" Projected onto {SOLENOID_PROJECTED[address]} ({object_label(obj)})."
-			else:
-				notes += f" Placed at the retained table's {object_label(obj)}."
+		elif address in BACKBOX_SCRIPT_FLASHERS:
+			physical["location"] = "backbox, behind the translite"
+			extra["spatial"] = not_applicable("cabinet_or_service", RUNTIME_SOURCE, PHOTO_SOURCE)
+		elif address in UNSEEN_SOLENOIDS:
+			obj, projected = UNSEEN_SOLENOIDS[address]
+			notes += f" Projected onto {projected} ({object_label(obj)})."
 			extra["spatial"] = located(identifier, "emitter" if kind == "flasher" else "effect", [obj])
-			refs += tuple(ref for ref in object_refs(*(BANKS.get(obj) or (obj,))) if ref not in refs)
+			refs += tuple(ref for ref in object_refs(obj) if ref not in refs)
 		elif address == 31:
 			physical["location"] = "relay in the cabinet or backbox; the placements are the playfield G.I. it switches"
-			extra["spatial"] = located(identifier, "emitter", list(GI_BULBS))
 		physical["notes"] = notes
 		items.append(_device(
 			identifier, SOLENOID_LABELS[address], kind, "pinmame.output.solenoid", address,
@@ -1362,18 +1355,15 @@ def lamp_outputs() -> list[dict[str, Any]]:
 	for address in LAMP_ADDRESSES:
 		column, row = divmod(address, 10)
 		identifier = f"lamp.matrix-{address}"
-		if address in UNEXPLAINED_LAMPS:
-			gameplay, closed, opened, upkicker = UNEXPLAINED_LAMPS[address]
+		if address in SWEPT_LAMPS:
 			items.append(_device(
-				identifier, f"Not Used (Lamp {address})", "lamp", "pinmame.output.lamp", address, "unknown", core + (RUNTIME_SOURCE, SCRIPT_SOURCE),
+				identifier, f"Not Used (Lamp {address})", "lamp", "pinmame.output.lamp", address, "unused", core + (RUNTIME_SOURCE, LOCK_SOURCE, PHOTO_SOURCE, SCRIPT_SOURCE),
 				physical={"notes": (
-					f"Strobe {column}, row {row}. The Lamp Matrix Test steps through ={shown(address)} and names it NOT USED, and "
-					"the retained table has no light for it. The ROM still drives it in play: it rose "
-					f"{gameplay} times in the scripted game ({upkicker} of them while the bottom upkicker's switch was held), "
-					f"{closed} times in the tilt-trough-closed run and {opened} in the tilt-trough-open run. No wiring source "
-					"says whether a bulb is fitted there or what the state means, so its fitment stays unknown and it is not "
-					"placed."
+					f"Strobe {column}, row {row}. The Lamp Matrix Test steps through ={shown(address)} and names it NOT USED. No socket is fitted: owners' photographs of the undersides show that the board which carries this part of the matrix has "
+					f"sockets only for lamps {SWEPT_LAMPS[address]}, and every single socket has an insert of another lamp. The ROM still publishes a state in play because its light sequences run over the whole matrix: in five scripted games every "
+					"rise came with rises of at least a dozen other lamps within 0.35 s (run lock). The state means nothing by itself, and a recreation can ignore it."
 				)},
+				spatial=not_applicable("unused", RUNTIME_SOURCE, LOCK_SOURCE, PHOTO_SOURCE),
 			))
 			continue
 		if address not in ROM_LAMP_NAMES:
@@ -1422,17 +1412,15 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			bulb, line = BULB_LAMPS[address]
 			notes += (
 				f" The known-working script's InitLamps binds Light L{address} to it (Lights({address}), line 512) and draws "
-				f"the bulb primitive {bulb} on it (AddLamp {address}, line {line}); the light sits on that bulb. Placed at the "
-				f"retained table's {object_label(obj)}, the bulb itself."
+				f"the bulb primitive {bulb} on it (AddLamp {address}, line {line}); the light sits on that bulb. It is the "
+				f"retained table's {object_label(obj)}."
 			)
 		elif address in LAMP_OBJECTS:
-			notes += f" Placed at the retained table's {object_label(obj)}."
+			notes += f" In the retained table it is {object_label(obj)}."
 		else:
 			notes += (
 				f" The known-working script's InitLamps binds Light {obj} to it (Lights({address}), line 512), an image-mode "
-				"overlay of the insert drawn with the table's '1812 PFhole' image. Placed at that light's centre, the insert "
-				"the lamp lights, as a projection: the table models no bulb under the insert, so the point is the insert's "
-				"centre, not a measured socket."
+				"overlay of the insert drawn with the table's '1812 PFhole' image."
 			)
 		if address in (46, 47):
 			notes += (
@@ -1446,8 +1434,10 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				" The script's comment on that line, 'Right Ramp Million (Right)', is an annotation defect of the table: the "
 				"ROM and the photo both name the lock."
 			)
-		extra = {"spatial": located(identifier, "emitter", [obj])}
-		refs += tuple(ref for ref in object_refs(obj) if ref not in refs)
+		extra: dict[str, Any] = {}
+		if address in UNSEEN_LAMPS:
+			extra["spatial"] = located(identifier, "emitter", [obj])
+			refs += tuple(ref for ref in object_refs(obj) if ref not in refs)
 		physical["notes"] = notes
 		items.append(_device(identifier, LAMP_LABELS[address], "lamp", "pinmame.output.lamp", address, "used", refs, physical=physical, **extra))
 	return items
@@ -1497,10 +1487,9 @@ def mechanisms() -> list[dict[str, Any]]:
 			"host had opened 54 and closed 44 again it fired 29, reset both banks, energized 32 and 28 and began ball 2 (run "
 			"gameplay). The script models the trough as two kickers, Slot1 at the release and Slot2 behind it, and the "
 			"outhole as the Drain kicker (writing 54). It writes 44 from Slot1, a table defect that lets a tilt put a second "
-			"ball in play; its 3.0.21 update writes 44 from Slot2. The known-working script models no ball lock: it holds "
-			"balls only in the trough, the outhole and the two kickers (lines 112-147 and 226-274), and plays wire-ramp "
-			"sounds for both ramps' exits (lines 769-788).",
-			*m, IDENTITY_SOURCE, LATER_SCRIPT_SOURCE,
+			"ball in play; its 3.0.21 update writes 44 from Slot2. With a ball locked at the top kicker (53) "
+			"the ROM serves the second ball with 28 about 2.3 s after 53 closes (run lock).",
+			*m, IDENTITY_SOURCE, LATER_SCRIPT_SOURCE, LOCK_SOURCE,
 		),
 		mechanism(
 			"mechanism.left-drop-targets", "Left four-target drop bank", "drop_target_bank", [coil(8)],
@@ -1529,18 +1518,14 @@ def mechanisms() -> list[dict[str, Any]]:
 			"(switch 53, coil 7) at the upper left, with the TOP KICKER RO rollover (55) on the lane above it. Held at 1 for "
 			"8 s during a game, 52 drew six pulses of 6 and 53 eight pulses of 7 (run gameplay): the ROM kicks again while its "
 			"switch stays closed. The script models both as saucers and moves the scoop's sw52p primitive with 6. GATE (10) is "
-			"a diverter flap the script turns about Primitive DiverterP above the top kicker. Unresolved: the instruction "
-			"cards light the right ramp for a lock (complete the left drop targets when lit) and award an instant multiball "
-			"from the door prize. In the scripted game, completing the left bank while L DT LIGHT LOCK (65) was lit turned "
-			"65 off; R BB LOCK (47) flashed twice at once, stayed dark until about 12 s later and then flashed through one "
-			"pulse of the right ramp switch (50), which fired no gate and left 47 flashing. The host never closed the top "
-			"kicker (53) afterwards. 10 rose only in the coil test, "
-			"and the known-working script models no lock device. The ROM's full lock sequence, which path the gate opens, "
-			"whether the top kicker holds the locked ball, and how the lock releases for multiball are therefore not known. A gameplay run that lights the lock and then writes the "
-			"right ramp (50) and the top kicker (53) would show the ROM's sequence on 10, 7 and the ball release 28, but "
-			"there the host supplies the ball path; the gate's physical route and where the ball is held need the manual, a "
-			"factory drawing or an observation of a real machine.",
-			*m, CARDS_SOURCE,
+			"a diverter flap beside the top kicker, turned by a shaft through the board. The right ramp's switch (50) stands before it. At rest the gate lets the ball drop to the top kicker, the shot of the TO CRYPT sign; energized, it turns the "
+			"ball onto the wire ramp to the right return lane (the script's walls DiverterOff and DiverterOn, lines 323-344, and the ramps behind them). While the lock is not lit, the ROM raises 10 within 0.03 s of 50 and holds it for about "
+			"3.8 s, so the ball returns to the flippers, and it kicks a ball that reaches 53 out with 7 after 0.9 s. Completing the left drop targets when L DT LIGHT LOCK (65) is lit begins a countdown and lights the lock; R BB LOCK (47) flashes. "
+			"With the lock lit, 50 leaves 10 off, the ball drops to 53 and the ROM does not kick it: the top kicker holds the locked ball, which the factory's addendum 28428 calls the TOP LOCK. The ROM serves the second ball with 28 after "
+			"2.3 s. Two-ball play begins when that ball closes the rollover 55 (7 fires 0.15 s later) or another playfield switch (after 0.32 s in the run with the right kicking rubber 14), and 7 throws the locked ball out. During the multiball the ROM raises "
+			"10 at the right ramp again (runs lock and lock-other-switch). The addendum lets a top rollover light the top lock too, when all three are unlit and the MULTIBALL adjustment is EASY or, before the first multiball, MEDIUM. The cards also award an "
+			"instant multiball from the door prize, which no run exercised.",
+			*m, CARDS_SOURCE, LOCK_SOURCE, MANUAL_SOURCE, PHOTO_SOURCE,
 		),
 		mechanism(
 			"mechanism.heart-and-teeth", "Beating heart and chattering teeth", "toy",
@@ -1577,9 +1562,9 @@ def mechanisms() -> list[dict[str, Any]]:
 			"The 'A' relay (26) switches the backbox lightbox illumination and the 'T' relay (31) the playfield G.I., which "
 			"goes out while it is energized; PinMAME's System 3 init types them so, and the later 3.0.21 script drives the "
 			"backglass and playfield G.I. from them. In the scripted game the ROM raised both with the flashers as the left bank and five spot targets scored (run gameplay). The KNOCKER "
-			"(30) would be in the cabinet, but no retained source shows it fitted, and COIN MET/TIX COIL (27) drives an "
+			"(30) is in the cabinet, wired to an assembly with a coil A-5195 (factory cabinet wiring), and COIN MET/TIX COIL (27) drives an "
 			"optional coin meter or ticket dispenser.",
-			*m, LATER_SCRIPT_SOURCE,
+			*m, LATER_SCRIPT_SOURCE, MANUAL_SOURCE,
 		),
 	]
 
@@ -1611,10 +1596,10 @@ def drivers() -> list[dict[str, Any]]:
 	return items
 
 
-COVERAGE_MISSING = ["output_semantics", "mechanism_behavior", "spatial_placement"]
+COVERAGE_MISSING = ["spatial_placement"]
 
 
-def build() -> dict[str, Any]:
+def build(root: Path = ROOT) -> dict[str, Any]:
 	definition = {
 		"format": "pinmame-machine-definition",
 		"schema_version": 2,
@@ -1628,7 +1613,7 @@ def build() -> dict[str, Any]:
 			"missing": COVERAGE_MISSING,
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
-				"physical_wiring": "unknown", "mechanisms": "observed", "variant_coverage": "validated",
+				"physical_wiring": "observed", "mechanisms": "validated", "variant_coverage": "validated",
 				"recreation_knowledge": "validated", "display_inventory": "validated", "spatial_placement": "observed",
 			},
 		},
@@ -1643,6 +1628,10 @@ def build() -> dict[str, Any]:
 		"knowledge": {"path": KNOWLEDGE_PATH, "status": "partial"},
 		"conflicts": [],
 	}
+	for name, point in spatial.camera_seed(root)["table_points"].items():
+		if placed_point(name) != (point["x"], point["y"]):
+			raise RuntimeError(f"the camera seed has another place for the table's {name}")
+	spatial.apply(definition, root)
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
@@ -1652,187 +1641,6 @@ def build() -> dict[str, Any]:
 	if repeated:
 		raise RuntimeError(f"Class of 1812 lamp labels are not unique: {repeated}")
 	return definition
-
-
-SPATIAL_BLOCKERS = [
-	"No factory drawing is retained: IPDB lists the English manual without hosting it (the file is a 0-byte placeholder) "
-	"and no other attributable copy was found, so no placement can be checked against the machine's own switch, lamp or "
-	"coil location drawings.",
-	"Only one table lineage is retained: the NZ&TT 1.0 table by tom tower & ninuzzu, whose pinned known-working script is "
-	"the same table's, and the 3.0.21 script is a later update of it. No independently built geometry confirms a "
-	"placement, so every placement stays observed.",
-	"The heart (solenoids 11 and 25) and the teeth (solenoid 12 and lamp 2) are table meshes centred behind the "
-	"playfield's rear edge; IPDB photos 12 and 13 show both toys against the back panel, so each is clamped to y = 0 with "
-	"its raw value disclosed, without a drawing to measure from.",
-	f"Solenoid 31 (T relay, playfield G.I.): the {len(GI_BULBS)} placements are the members of the table's GI collection "
-	f"that show a bulb mesh; {', '.join(GI_RENDER_ONLY[:-1])} and {GI_RENDER_ONLY[-1]} show none and are not placed. A "
-	"table's grouping is not the machine's wiring and the bulb count is unknown, so they stay observed without a quantity.",
-	"Solenoids 13-21 are flashers that both scripts treat as backbox (translite) flashers, but no manual confirms it, so "
-	"none of the nine is placed or classified. Solenoids 22 and 23 are placed at the lights under the two domes the "
-	"script pairs with each, and 24 at the light under its blue dome. The scripts also draw 24 on a light under the "
-	"ramp, a bulb-less render light and so a table effect; whether a second bulb is fitted there is unknown, and it is "
-	"not placed. The ROM's coil test gives no bulb count for 22-24.",
-	f"The {len(INSERT_LAMPS)} matrix lamps drawn on the table's image-mode insert overlays ('{INSERT_IMAGE}') are "
-	"projected onto each overlay's centre: the table models no bulb under the inserts, so each point is the insert's "
-	"centre, not a measured socket.",
-	"The drop-bank resets 8 and 9 are projected onto the centre of their banks, and the Bat-O-Meter lamps 10-14 onto the "
-	"bulb primitives of the table's vertical stack. IPDB photo 19 shows the Bat-O-Meter as a five-row sign at the upper "
-	"left with its values in the same order, but a perspective photo gives no coordinates, so the points stay the "
-	"table's.",
-	f"Lamps {' and '.join(str(address) for address in UNEXPLAINED_LAMPS)}, which the ROM names NOT USED but drives in "
-	"play, have no table object and are not placed; whether a bulb is fitted there is unknown.",
-]
-
-
-def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
-	located_inputs, located_outputs, omitted_inputs, omitted_outputs = [], [], [], []
-	na_inputs: dict[str, list[int]] = {}
-	na_outputs: dict[str, list[dict[str, Any]]] = {}
-	statuses: dict[str, int] = {}
-	placement_count = 0
-	for collection, located_list, omitted in (("inputs", located_inputs, omitted_inputs), ("outputs", located_outputs, omitted_outputs)):
-		for device in definition[collection]:
-			binding: Any = device["binding"]["device"] if collection == "inputs" else {"group": device["binding"]["group"], "address": device["binding"]["device"]}
-			spatial = device.get("spatial")
-			if spatial is None:
-				omitted.append(binding)
-			elif spatial["status"] == "not_applicable":
-				(na_inputs if collection == "inputs" else na_outputs).setdefault(spatial["reason"], []).append(binding)
-			else:
-				located_list.append(binding)
-				for item in spatial["placements"]:
-					placement_count += 1
-					statuses[item["provenance"]["status"]] = statuses.get(item["provenance"]["status"], 0) + 1
-
-	def output_key(item: dict[str, Any]) -> tuple[str, int]:
-		return (item["group"], item["address"])
-
-	return {
-		"format": "pinmame-spatial-blockers",
-		"version": 1,
-		"machine_id": MACHINE_ID,
-		"status": "observed",
-		"blockers": SPATIAL_BLOCKERS,
-		"coordinate_convention": {
-			"space": "playfield",
-			"source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
-			"x": "x/952; 0=left, 1=right",
-			"y": "y/1974; 0=rear/backglass, 1=apron/player",
-		},
-		"extraction": {"fail_closed": True, "file_count": EXTRACTION_FILE_COUNT, "source_ref": VPX_EXTRACTION_SOURCE},
-		"source_hashes": {"embedded_script_sha256": EMBEDDED_SCRIPT_SHA256, "table_sha256": TABLE_SHA256, "obj_export_sha256": OBJ_SHA256},
-		"placement_count": placement_count,
-		"placement_status_counts": dict(sorted(statuses.items())),
-		"resolved_input_addresses": sorted(located_inputs),
-		"resolved_output_bindings": sorted(located_outputs, key=output_key),
-		"not_applicable_inputs": {reason: sorted(values) for reason, values in sorted(na_inputs.items())},
-		"not_applicable_outputs": {reason: sorted(values, key=output_key) for reason, values in sorted(na_outputs.items())},
-		"omitted_inputs": sorted(omitted_inputs),
-		"omitted_outputs": sorted(omitted_outputs, key=output_key),
-		"projections": [
-			{"group": "pinmame.output.solenoid", "address": address, "reason": f"Projected onto {reason}."}
-			for address, reason in sorted(SOLENOID_PROJECTED.items())
-		] + [
-			{"group": "pinmame.output.lamp", "address": 2, "reason": "Placed at the teeth toy (Primitive TopTeeth, world mesh centre), clamped onto the rear edge."},
-		] + [
-			{"group": "pinmame.output.lamp", "address": address, "reason": INSERT_PROJECTION}
-			for address in INSERT_LAMPS
-		],
-		"excluded_object_classes": [
-			"Lights L36, L37, L46, L47, L67 and L67a, which InitLamps binds to lamps 36, 37, 46, 47 and 67 and which show no bulb mesh: the bulb primitives bulb1-bulb4 and bulb10 the script draws those lamps on are the placements, and L67a is a second light on lamp 67 (no other lamp has an L<n>a double)",
-			f"G.I. Lights {', '.join(GI_RENDER_ONLY[:-1])} and {GI_RENDER_ONLY[-1]}, members of the GI collection that show no bulb mesh: render lights, not sockets",
-			"Light F24, which the script draws solenoid 24 on under the ramp: no dome covers it and it shows no bulb mesh",
-			"Flasher sprites Li2, Li10-Li14, F22r1-F22r4, F22r1x, F22r2x, F23r, F24r1, F24r2 and F25, which the script draws beside the lights, and pfsh, which nothing drives; a sprite is a render helper, not a socket",
-			"The flasher domes domeYB, domeW, domeYT, domeR and domeB, whose Lights F22, F22a, F22x, F23 and F24a are the placements",
-			"Trigger sw53, which no handler binds (the script's top kicker is Kicker sw53k), and Kicker CenterHole beside the scoop",
-			"The ramp sound triggers LREnter, LRExit, LRHelp1, LRail, rrenter, RRExit, RRHelp1-RRHelp3 and RRail, which write no switch",
-			"The 640 a<nn>, b<nn> and c<nn> Light objects the script's Digits arrays light as the alphanumeric display segments, and the cabinet and backbox objects",
-		],
-		"unresolved": [],
-	}
-
-
-def render_spatial_report(report: dict[str, Any]) -> str:
-	lines = [
-		"# Class of 1812 (Gottlieb, 1991) spatial review",
-		"",
-		f"Status: {report['status']}. The machine record stays `partial` at `machines/partial/gottlieb/class-of-1812-1991.json`; "
-		f"its spatial dimension stays open because of the {len(report['blockers'])} spatial blockers below.",
-		"",
-		f"The geometry source is the retained `{TABLE_FILENAME}` by tom tower & ninuzzu, SHA-256 `{TABLE_SHA256}`. Its "
-		f"embedded script (SHA-256 `{EMBEDDED_SCRIPT_SHA256}`) is the pinned known-working script before a 2018 patch that "
-		f"changed no playfield binding. Bounds are `{TABLE_BOUNDS}`; every coordinate is x/952 and y/1974, rounded to at most "
-		"six places. `evidence/excerpts/gottlieb.class-of-1812.1991/vpx-table-objects.md` lists each placed object, its "
-		"coordinate and the script lines that bind it, and the curator's `verify_retained_table` re-derives every coordinate "
-		"from the retained extraction and OBJ export.",
-		"",
-		"## Evidence decisions",
-		"",
-		"- A placement is the table object the script binds to the address: a trigger, target, spinner, kicker, bumper or "
-		"slingshot wall for a switch, the bulb primitive the script draws a lamp on, the light under each flasher dome, the "
-		"object a coil moves or kicks from, and each member of the GI collection `TiltRelay` switches that shows a bulb "
-		"mesh. A matrix lamp without a bulb primitive is projected onto the image-mode `l<n>` insert overlay `InitLamps` "
-		"binds to it.",
-		"- Switch 44 is placed at Kicker `Slot2`, the trough's second position, not at `Slot1` where the known-working "
-		"script binds it: the ROM's trough probes show 44 closes only while both balls are home, and the table's 3.0.21 "
-		"update binds it to `Slot2`.",
-		"- Render lights that show no bulb mesh and sit under no flasher dome (four G.I. lights and `F24`) make no socket "
-		"and are not placed.",
-		"- Primitives whose stored position is not the part's centre (the slingshot arms, the heart, the teeth, the "
-		"Bat-O-Meter bulbs and the billboard and crypt bulbs) are placed at the centre of their world-space mesh from "
-		"`vpxtool export obj --units vpu`.",
-		"- The heart and teeth meshes centre behind the rear edge; IPDB photos 12 and 13 show both toys against the back "
-		"panel, so their placements are clamped to y = 0 and the raw centre is disclosed in each device note.",
-		"- Coils with no table object of their own are documented projections onto their own mechanism's object; a bank "
-		"reset lands on the mean of its four targets.",
-		"- Backbox and cabinet devices take controlled `not_applicable` records: the A and Q relays, the knocker, the coin "
-		"meter, the cabinet and flipper-button switches, the test inputs and the two displays.",
-		"- No placement is validated: no factory drawing is retained to check it, and only one table lineage is.",
-		"",
-		"## Explicit projections",
-		"",
-	]
-	grouped: dict[tuple[str, str], list[int]] = {}
-	for entry in report["projections"]:
-		grouped.setdefault((entry["group"], entry["reason"]), []).append(entry["address"])
-	for (group, reason), addresses in grouped.items():
-		short = {"pinmame.input.switch": "Switch", "pinmame.output.solenoid": "Solenoid", "pinmame.output.lamp": "Lamp"}[group]
-		label = f"{short} {addresses[0]}" if len(addresses) == 1 else f"{short}s {', '.join(str(address) for address in addresses)}"
-		lines.append(f"- {label}: {reason}")
-	lines += [
-		"",
-		"## Counts",
-		"",
-		f"- Placements: {report['placement_count']} ({', '.join(f'{k} {v}' for k, v in report['placement_status_counts'].items())})",
-		f"- Located input addresses: {len(report['resolved_input_addresses'])}",
-		f"- Located output bindings: {len(report['resolved_output_bindings'])}",
-		f"- Inputs with an omitted spatial key: {len(report['omitted_inputs'])}",
-		f"- Outputs with an omitted spatial key: {len(report['omitted_outputs'])}",
-	]
-	for reason, values in report["not_applicable_inputs"].items():
-		lines.append(f"- Inputs with a controlled `{reason}` record: {len(values)}")
-	for reason, values in report["not_applicable_outputs"].items():
-		lines.append(f"- Outputs with a controlled `{reason}` record: {len(values)}")
-	lines += ["", "## Excluded table objects", ""] + [f"- {entry}" for entry in report["excluded_object_classes"]]
-	lines += ["", "## Blockers", ""] + [f"- {blocker}" for blocker in report["blockers"]]
-	lines += [
-		"",
-		"## Promotion decision",
-		"",
-		"Every controller address is enumerated with a semantic disposition taken from the ROM's own service tests, the "
-		"mechanisms are inventoried, and polarity is settled for every switch by the read path, the ROM's Switch Matrix Test "
-		"and the known-working script. Promotion to `author_ready` is refused, and `coverage.missing` is "
-		f"`{json.dumps(COVERAGE_MISSING)}`: lamps {' and '.join(str(address) for address in UNEXPLAINED_LAMPS)}, which the "
-		"ROM names NOT USED, publish state in play that no source explains, and no source shows the knocker (30) fitted; "
-		"the ball lock the instruction cards describe was lit in the scripted game but never made, so the gate's path and "
-		"the lock's hold and release are unknown; and every playfield placement rests on one community table lineage's geometry with nothing "
-		"independent to check it. The service manual's lamp chart and its switch, lamp and coil location drawings, or a "
-		"second table built independently from the machine, would settle the outputs, the placements and the backbox "
-		"flashers 13-21. A gameplay run through the lock would show the ROM's lock sequence; the gate's physical route and "
-		"the hold point need the manual, a factory drawing or an observation of a real machine.",
-		"",
-	]
-	return "\n".join(lines)
 
 
 def knowledge_bytes(root: Path = ROOT) -> bytes:
@@ -1850,12 +1658,12 @@ def generate(root: Path = ROOT) -> Path:
 		if STATUS != "author_ready":
 			raise RuntimeError(f"refusing to replace the author-ready Class of 1812 definition with a {STATUS} one: {stale}")
 		stale.unlink()
-	definition = build()
+	definition = build(root)
 	write_json(root / DEFINITION_PATH.relative_to(ROOT), definition)
 	write_json(root / SEED_PATH.relative_to(ROOT), definition)
-	report = build_spatial_report(definition)
+	report = spatial.report(definition, root)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
-	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
+	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), spatial.report_markdown(report))
 	write_bytes(root / KNOWLEDGE_PATH, knowledge_bytes(root))
 	return root / DEFINITION_PATH.relative_to(ROOT)
 
@@ -1865,18 +1673,18 @@ def check(root: Path = ROOT) -> None:
 	seed_path = root / SEED_PATH.relative_to(ROOT)
 	if (root / STALE_DEFINITION_PATH.relative_to(ROOT)).exists():
 		raise RuntimeError(f"Class of 1812 is recorded {STATUS} but a stale artifact exists at {STALE_DEFINITION_PATH}")
-	definition = build()
+	definition = build(root)
 	expected = canonical_bytes(definition)
 	if not definition_path.is_file() or definition_path.read_bytes() != expected:
 		raise RuntimeError(f"Class of 1812 definition drifted from its deterministic curator: {definition_path}")
 	if not seed_path.is_file() or seed_path.read_bytes() != expected:
 		raise RuntimeError(f"Class of 1812 seed is not byte-identical to the definition: {seed_path}")
-	report = build_spatial_report(definition)
+	report = spatial.report(definition, root)
 	report_path = root / SPATIAL_REPORT_PATH.relative_to(ROOT)
 	markdown_path = root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT)
 	if not report_path.is_file() or report_path.read_bytes() != canonical_bytes(report):
 		raise RuntimeError(f"Class of 1812 spatial report drifted from its deterministic curator: {report_path}")
-	if not markdown_path.is_file() or markdown_path.read_bytes() != render_spatial_report(report).encode("utf-8"):
+	if not markdown_path.is_file() or markdown_path.read_bytes() != spatial.report_markdown(report).encode("utf-8"):
 		raise RuntimeError(f"Class of 1812 spatial review drifted from its deterministic curator: {markdown_path}")
 	knowledge_path = root / KNOWLEDGE_PATH
 	if not knowledge_path.is_file() or knowledge_path.read_bytes() != knowledge_bytes(root):
