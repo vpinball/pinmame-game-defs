@@ -117,7 +117,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 166 | Medusa | `bally.medusa.1981` | 100% |
 | 167 | Big Game | `stern.big-game.1980` | 100% |
 | 168 | Safe Cracker | `bally.safe-cracker.1996` | 94% |
-| 169 | Jack*Bot | `williams.jackbot.1995` | 88% |
+| 169 | Jack*Bot | `williams.jackbot.1995` | 94% |
 | 170 | Black Rose | `bally.black-rose.1992` | 94% |
 | 171 | Barracora | `williams.barracora.1981` | 100% |
 | 171 | Mousin' Around! | `bally.mousin-around.1989` | 94% |

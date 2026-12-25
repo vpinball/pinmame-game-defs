@@ -61,4 +61,4 @@ The unused board differs from the board of the table's picture: it has a socket 
 
 ## Promotion decision
 
-partial: every fitted device has a placement or a controlled not-applicable record, but the placements listed under the unresolved geometry are only observed, and nothing settles how the 0.4A sample machine differs.
+partial: every fitted device has a placement or a controlled not-applicable record, but the placements listed under the unresolved geometry are only observed.

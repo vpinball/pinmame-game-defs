@@ -70,10 +70,13 @@ class JackBotTests(unittest.TestCase):
 		self.assertEqual("0x40", self.definition["controller"]["hardware_generation"])
 		self.assertEqual(DRIVER_IDS, {driver["id"] for driver in self.definition["drivers"]})
 		compatibility = {driver["id"]: driver["physical_compatibility"] for driver in self.definition["drivers"]}
-		self.assertEqual({"jb_10r": "identical", "jb_101r": "identical", "jb_10b": "identical", "jb_101b": "identical", "jb_04a": "unknown"}, compatibility)
+		self.assertEqual({"jb_10r": "identical", "jb_101r": "identical", "jb_10b": "identical", "jb_101b": "identical", "jb_04a": "compatible"}, compatibility)
+		history = (EXCERPT_DIRECTORY / "rom-revision-history.md").read_text(encoding="utf-8")
+		for phrase in ("Changes from revision 0.4:", "Date: May 30, 1995", "This is the first release of software for production of sample games."):
+			self.assertIn(phrase, history)
 		self.assertIn("WPC-S 5-Board", next(d for d in self.definition["drivers"] if d["id"] == "jb_04a")["variant_notes"])
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["variant_differences", "spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("complete", self.definition["knowledge"]["status"])
 		self.assertFalse(AUTHOR_READY_PATH.exists())
@@ -240,7 +243,7 @@ class JackBotTests(unittest.TestCase):
 				cited.update(placement["provenance"]["source_refs"])
 		sources = {source["id"]: source for source in self.definition["sources"]}
 		self.assertLessEqual(cited, set(sources))
-		uncited = {curator.CATALOG_SOURCE, curator.VPX_EXTRACTION_SOURCE, curator.IDENTITY_SOURCE, curator.BULLETIN_SOURCE}
+		uncited = {curator.CATALOG_SOURCE, curator.VPX_EXTRACTION_SOURCE, curator.IDENTITY_SOURCE, curator.BULLETIN_SOURCE, curator.REVISION_HISTORY_SOURCE}
 		self.assertEqual(set(sources), cited | uncited)
 		excerpts = set()
 		for source in sources.values():
@@ -438,6 +441,9 @@ class JackBotTests(unittest.TestCase):
 	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
 	def test_the_retained_callout_artifacts_match_the_seed(self) -> None:
 		seed = load(curator.CALLOUT_SEED_PATH)
+		history = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]) / "jackbot-1995" / "rom-revision-history" / "jackbot-rom-revisions.html"
+		source = next(item for item in self.definition["sources"] if item["id"] == curator.REVISION_HISTORY_SOURCE)
+		self.assertEqual(source["sha256"], hashlib.sha256(history.read_bytes()).hexdigest())
 		checked = drawing_callouts.verify_retained(seed, ROOT, None, Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]))
 		self.assertGreater(checked, 3)
 

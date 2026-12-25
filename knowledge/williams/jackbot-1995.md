@@ -2,8 +2,7 @@
 
 Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism and
 recreation note is source-reconciled; `spatial_placement` is missing because parts above the playfield, the
-trough optos and some general-illumination sockets are only observed, and `variant_differences` because no
-source describes the machine that ran the 0.4A sample ROM**
+trough optos and some general-illumination sockets are only observed**
 
 ## Identity and evidence precedence
 
@@ -12,11 +11,15 @@ This is the Williams Electronics Games physical machine of October 10, 1995, mod
 (1991). It covers the five `jb_*` drivers: `jb_10r` (game ROM 1.0R, the parent), `jb_101r` (1.01R, the
 "LED Ghost Fix"), `jb_10b` and `jb_101b` (the Belgian/Canadian releases of both) and `jb_04a` (the 0.4A
 sample/prototype ROM with its own speech ROM). All five share one `jbGameData` on `wpc_m95DCSS`, so the four
-production drivers are `identical`; shared game data proves only the routing, so the prototype's physical
-compatibility stays `unknown`. One machine sold as a sample shows the same sockets, contacts and coils under
-its playfield as two production machines, but its hand-labelled ROM (August 11, 1995) names no version. The
-0.4A program ROM would settle the question: compare its switch, coil and lamp names and its service tests with
-those of 1.0R. The authorized ROM library does not hold it.
+production drivers are `identical`. The sample ROM is `compatible`: Williams' ROM revision history calls 0.4 (May 30,
+1995) the first software for the production of sample games and lists the changes of 1.0 (August 7, 1995) from it,
+which are rules, awards, displays and translations and no device. Among other things 1.0 added the
+Super Jack•Bot, cheating in the Casino Run, the bonus and the match, and the manual tournament start, changed when the
+visor closes after a multiball, and asks for two completions of the chest from the third multiball instead of the
+fourth. The history lists 0.4 as an R and a B build and never prints "0.4A" or its speech ROM, so taking 0.4A for that
+release rests on the number alone. The 0.4A ROM was never run here, because the
+authorized library does not hold it. One machine sold as a sample shows the same sockets, contacts and coils under
+its playfield as two production machines; its hand-labelled ROM (August 11, 1995) names no version.
 
 IPDB describes two playfield versions. The board in the retained table's picture and an unused spare board
 differ in more than the colour of the arrow inserts. On the spare board a lamp socket stands beside the Hit Me
@@ -165,6 +168,7 @@ manual-shooter release pulse) is a virtual output with no placement.
 
 - Operations manual May 1995 PRELIMINARY, Service Bulletin 86 and the IPDB machine page (IPDB 3619, via the
   Wayback Machine).
+- Williams' ROM revision history for Jack•Bot, versions 0.4 and 1.0 (Planetary Pinball).
 - Pinned PinMAME `97aa922b` (`src/wpc/sims/wpc/prelim/jb.c`, `wpc.c`, `core.c`).
 - The retained table (bord, VPU 7953, version 1.1.2a) and its script.
 - Eight LibPinMAME service-test runs of `jb_10r` (T.1, T.4, T.5, T.6, T.8, T.12, T.16, T.17).

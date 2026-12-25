@@ -14,10 +14,9 @@
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
       "spatial_placement": "observed",
-      "variant_coverage": "candidate"
+      "variant_coverage": "validated"
     },
     "missing": [
-      "variant_differences",
       "spatial_placement"
     ],
     "status": "partial"
@@ -97,8 +96,8 @@
       "flags": 0,
       "id": "jb_04a",
       "manufacturer": "Williams",
-      "physical_compatibility": "unknown",
-      "variant_notes": "Sample/prototype game ROM 0.4A with its own speech ROM jbsnd_04a.u2 (the other four sound ROMs equal production's), the ROM IPDB hosts as 'Sample/Prototype ROM 0.4A'. Pinned jb.c comments it 'WPC-S 5-Board' and gives it the parent's jbGameData and wpc_m95DCSS driver, so the public controller contract is the same. No retained source documents the sample cabinet beyond Service Bulletin 86, which concerns sample games' CPU boards without naming their game code. Photographs of one machine sold as a sample, whose program ROM carries only a hand-written date of August 11, 1995, show the same lamp sockets, switch contacts and coils under the playfield as two production machines, but nothing ties that machine to 0.4A. Shared game data proves the routing, not the cabinet, so its physical compatibility stays unknown. The program ROM itself would settle it: its switch, coil and lamp names and its service tests can be compared with 1.0R's. The authorized ROM library does not hold it.",
+      "physical_compatibility": "compatible",
+      "variant_notes": "Sample/prototype game ROM 0.4A with its own speech ROM jbsnd_04a.u2 (the other four sound ROMs equal production's), the ROM IPDB hosts as 'Sample/Prototype ROM 0.4A'. Pinned jb.c comments it 'WPC-S 5-Board' and gives it the parent's jbGameData and wpc_m95DCSS driver, so the public controller contract is the same. Williams' ROM revision history calls 0.4 (May 30, 1995) the first release of software for production of sample games, and lists the changes of the production release 1.0 (August 7, 1995) from it: rules, awards, displays and translations, and no device added, removed or readdressed. Photographs of one machine sold as a sample show the same lamp sockets, switch contacts and coils under the playfield as two production machines; its program ROM carries only a hand-written date of August 11, 1995. The history lists 0.4 as an R and a B build and never prints '0.4A' or the speech ROM, so taking 0.4A for that 0.4 release rests on the number alone. The 0.4A ROM is not in the authorized library, so its test menus were not run.",
       "year": "1995"
     }
   ],
@@ -12610,6 +12609,29 @@
       "revision": "Wayback capture, 2024",
       "sha256": "86566b440d59ad72ba4d5a65e1117e769e21bdb0c19a32392034a19660f411f5",
       "uri": "https://www.ipdb.org/machine.cgi?id=3619"
+    },
+    {
+      "acquired_at": "2026-12-25T02:41:12Z",
+      "attribution": "Williams Electronics Games, Inc.; served by Planetary Pinball Supply",
+      "excerpts": [
+        {
+          "id": "excerpt.jackbot.rom-revision-history",
+          "locator": "entries of version 1.0, with its changes from revision 0.4, and version 0.4",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.jackbot.1995/rom-revision-history.md",
+          "reviewed": true,
+          "sha256": "29efa8b117f6930e4a94f0a6ea448bf5da46e7e6140c03653c3891c03e251397",
+          "transcribed_by": "curator, from the retained HTML"
+        }
+      ],
+      "id": "manufacturer.williams.jackbot-rom-revisions",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Williams' revision history of the Jack•Bot game ROMs, versions 0.4 and 1.0 with their dates, U6 checksums and changes, retained as external:pinmame-review-artifacts/jackbot-1995/rom-revision-history/jackbot-rom-revisions.html.",
+      "original_filename": "jackbot.html",
+      "rights": "NOASSERTION",
+      "sha256": "f487bd444e52076a9e635fa0989030028586c19e7c98dfccff17a57a89c72266",
+      "uri": "https://www.planetarypinball.com/mm5/Williams/tech/roms/jackbot.html"
     },
     {
       "acquired_at": "2026-10-09T19:56:00Z",

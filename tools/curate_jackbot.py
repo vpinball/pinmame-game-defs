@@ -37,6 +37,7 @@ PINMAME_REVISION = "97aa922bf8e4b6970126192ec1ac1fb0305a4f62"
 CATALOG_SOURCE = "pinmame.catalog.97aa922bf8e4"
 CORE_SOURCE = "pinmame.core.97aa922bf8e4"
 CONTROLLER_SOURCE = "controller-profile.pinmame-wpc-95"
+REVISION_HISTORY_SOURCE = "manufacturer.williams.jackbot-rom-revisions"
 IDENTITY_SOURCE = "identity.williams.jackbot.1995"
 MANUAL_SOURCE = "manual.williams.jackbot.1995"
 BULLETIN_SOURCE = "service-bulletin-86.williams.jackbot.1995"
@@ -61,6 +62,7 @@ MANUAL_NAME = "Williams_1995_Jack_Bot_English_Manual.pdf"
 MANUAL_SHA256 = "8295268601bbd4379917de2003b44ab56abc260b334f83c345d75ed50fe2ff94"
 BULLETIN_NAME = "Williams_1995_Jack_Bot_Service_Bulletin_86.pdf"
 BULLETIN_SHA256 = "9fe7a8314e8de55585893743b80087b351c4cc80e62aa8431676d517512381e0"
+REVISION_HISTORY_SHA256 = "f487bd444e52076a9e635fa0989030028586c19e7c98dfccff17a57a89c72266"
 IPDB_PAGE_SHA256 = "86566b440d59ad72ba4d5a65e1117e769e21bdb0c19a32392034a19660f411f5"
 MANUALS_DIRECTORY = "pinmame-manuals/by-machine/williams.jackbot.1995/ipdb"
 IPDB_URL = "https://www.ipdb.org/machine.cgi?id=3619"
@@ -120,15 +122,16 @@ DRIVER_COMPATIBILITY = {
 		"Game ROM 1.01B, the Belgian/Canadian LED Ghost Fix revision; the same sound ROMs, jbGameData and machine driver.",
 	),
 	"jb_04a": (
-		"unknown",
+		"compatible",
 		"Sample/prototype game ROM 0.4A with its own speech ROM jbsnd_04a.u2 (the other four sound ROMs equal production's), the "
 		"ROM IPDB hosts as 'Sample/Prototype ROM 0.4A'. Pinned jb.c comments it 'WPC-S 5-Board' and gives it the parent's "
-		"jbGameData and wpc_m95DCSS driver, so the public controller contract is the same. No retained source documents the "
-		"sample cabinet beyond Service Bulletin 86, which concerns sample games' CPU boards without naming their game code. Photographs of "
-		"one machine sold as a sample, whose program ROM carries only a hand-written date of August 11, 1995, show the same "
-		"lamp sockets, switch contacts and coils under the playfield as two production machines, but nothing ties that machine to 0.4A. Shared "
-		"game data proves the routing, not the cabinet, so its physical compatibility stays unknown. The program ROM itself would "
-		"settle it: its switch, coil and lamp names and its service tests can be compared with 1.0R's. The authorized ROM library does not hold it.",
+		"jbGameData and wpc_m95DCSS driver, so the public controller contract is the same. Williams' ROM revision history calls 0.4 "
+		"(May 30, 1995) the first release of software for production of sample games, and lists the changes of the production release 1.0 "
+		"(August 7, 1995) from it: rules, awards, displays and translations, and no device added, removed or readdressed. Photographs of one "
+		"machine sold as a sample show the same lamp sockets, switch contacts and coils under the playfield as two production machines; "
+		"its program ROM carries only a hand-written date of August 11, 1995. The history lists 0.4 as an R and a B build and never prints '0.4A' or the "
+		"speech ROM, so taking 0.4A for that 0.4 release rests on the number alone. The 0.4A ROM is not in the authorized library, so its test "
+		"menus were not run.",
 	),
 }
 
@@ -1514,6 +1517,16 @@ def source_records() -> list[dict[str, Any]]:
 			"license": "NOASSERTION", "attribution": "Internet Pinball Database contributors",
 			"excerpts": [_excerpt("ipdb-page", "IPDB machine 3619 page, title line to file and image lists", reviewed=False, credit="curator, from the retained HTML")],
 		},
+		{
+			"id": REVISION_HISTORY_SOURCE, "kind": "human_review", "uri": "https://www.planetarypinball.com/mm5/Williams/tech/roms/jackbot.html",
+			"original_filename": "jackbot.html", "sha256": REVISION_HISTORY_SHA256, "acquired_at": "2026-12-25T02:41:12Z",
+			"locator": (
+				"Williams' revision history of the Jack•Bot game ROMs, versions 0.4 and 1.0 with their dates, U6 checksums and changes, retained as "
+				"external:pinmame-review-artifacts/jackbot-1995/rom-revision-history/jackbot-rom-revisions.html."
+			),
+			"license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "Williams Electronics Games, Inc.; served by Planetary Pinball Supply",
+			"excerpts": [_excerpt("rom-revision-history", "entries of version 1.0, with its changes from revision 0.4, and version 0.4", credit="curator, from the retained HTML")],
+		},
 		pdf(
 			MANUAL_SOURCE, "manual", MANUAL_NAME,
 			"Williams Jack•Bot operations manual, May 1995 PRELIMINARY, document 16-50051-101: a 150-page image-only scan (300 dpi, "
@@ -1603,14 +1616,14 @@ def build() -> dict[str, Any]:
 		},
 		"coverage": {
 			"status": "partial",
-			"missing": ["variant_differences", "spatial_placement"],
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
 				"semantic_naming": "validated",
 				"physical_wiring": "validated",
 				"mechanisms": "observed",
-				"variant_coverage": "candidate",
+				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
 				"spatial_placement": "observed",
 			},
@@ -1710,7 +1723,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"without_placements": sorted(without),
 		"projection_classes": PROJECTION_CLASSES,
 		"unresolved_geometry": UNRESOLVED_GEOMETRY,
-		"promotion_decision": "partial: every fitted device has a placement or a controlled not-applicable record, but the placements listed under the unresolved geometry are only observed, and nothing settles how the 0.4A sample machine differs.",
+		"promotion_decision": "partial: every fitted device has a placement or a controlled not-applicable record, but the placements listed under the unresolved geometry are only observed.",
 	}
 
 

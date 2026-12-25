@@ -148,7 +148,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 142 | 1995 | Jolly Park | Spinball (Spain) | partial | 13% |
 | 143 | 1995 | Congo | Williams | author_ready | 100% |
 | 144 | 1995 | Dirty Harry | Williams | partial | 94% |
-| 145 | 1995 | Jack•Bot | Williams | partial | 88% |
+| 145 | 1995 | Jack•Bot | Williams | partial | 94% |
 | 146 | 1995 | Johnny Mnemonic | Williams | partial | 94% |
 | 147 | 1995 | No Fear: Dangerous Sports | Williams | partial | 94% |
 | 148 | 1994 | U.S.A. Football (Redemption, P08) | Alvin G | partial | 6% |
