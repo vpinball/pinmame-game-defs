@@ -1,6 +1,6 @@
 {
   "blockers": [
-    "Outhole switch 10 and trough switches 11 and 12: read on two wired machines that agree within .017, but the trough lies outside the controls of both photographs, and the photograph of machine nine shows only the front half of the board, so its fit cannot be proved that far out. Resolution path: a straight photograph of the whole underside of one more machine with its trough in place.",
+    "Trough switch 12: the harness hides the end of its wire on both wired undersides, and on the factory drawing of the trough it lies .005 beyond the corners of the mounting plate that both photographs show. Resolution path: a straight photograph of the underside of a machine whose harness is pulled away from the trough's mounting plate.",
     "Switches 15, 18, 19 and 37 sit on the raised ramps, and no picture shows them or switch 27 from a measurable side. Resolution path: a straight photograph of each detached ramp with its switches and screw holes, and one of the side of the board where switch 27 sits.",
     "Spinners 17 and 29: the undersides show the lever of each spinner switch over an opening, but the coordinate stands for the spinner's axle above the board. Resolution path: a straight photograph from above of a complete machine that shows both spinner brackets.",
     "Lock switches 39 and 40 lie under the bracket of the ball locker coil on every wired underside. Resolution path: a photograph of the lock with that bracket removed, or one of its lane from above with the ramp off.",
@@ -588,7 +588,76 @@
       ]
     ]
   },
+  "drawings": {
+    "trough drawing": {
+      "compared": {
+        "switch.trough-1-right-11.placement-1": {
+          "x": 0.891,
+          "y": 0.879
+        }
+      },
+      "landmarks": 4,
+      "leave_one_out_max": 0.0046,
+      "locator": "PDF 71 of the operator handbook, printed 2-17, \"Ball Trough Switches\", drawn from below the playfield",
+      "parts": {
+        "switch.trough-2-left-12.placement-1": {
+          "enclosed": false,
+          "read": "end of wire 12",
+          "x": 0.847,
+          "y": 0.885
+        }
+      },
+      "residual_max": 0.0012,
+      "sha256": "5052963c93d5b53ab1a5c72a251824de89ed7dca01f7b62e85ac3c1e984be053"
+    }
+  },
   "format": "pinmame-spatial-blockers",
+  "landmarks": {
+    "landmark.cable_hole": [
+      0.82,
+      0.965
+    ],
+    "landmark.left_bracket_front_bolt": [
+      0.085,
+      0.985
+    ],
+    "landmark.left_bracket_rear_bolt": [
+      0.086,
+      0.95
+    ],
+    "landmark.left_step": [
+      0.045,
+      0.931
+    ],
+    "landmark.plate_bend": [
+      0.867,
+      0.894
+    ],
+    "landmark.plate_front_corner": [
+      0.724,
+      0.949
+    ],
+    "landmark.plate_side_corner": [
+      0.883,
+      0.905
+    ],
+    "landmark.plate_slot_mouth": [
+      0.839,
+      0.889
+    ],
+    "landmark.right_bracket_front_bolt": [
+      0.9,
+      0.979
+    ],
+    "landmark.right_bracket_rear_bolt": [
+      0.899,
+      0.944
+    ],
+    "landmark.right_step": [
+      0.931,
+      0.913
+    ]
+  },
   "located": [
     {
       "device": 10,
@@ -602,12 +671,12 @@
               "photos.radical.boards",
               "manual.radical"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
           "x": 0.55,
-          "y": 0.962
+          "y": 0.963
         }
       ]
     },
@@ -623,12 +692,12 @@
               "photos.radical.boards",
               "manual.radical"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
-          "x": 0.908,
-          "y": 0.902
+          "x": 0.902,
+          "y": 0.879
         }
       ]
     },
@@ -641,15 +710,15 @@
           "id": "switch.trough-2-left-12.placement-1",
           "provenance": {
             "source_refs": [
-              "photos.radical.boards",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
             "status": "observed"
           },
           "role": "sensor",
           "space": "playfield",
-          "x": 0.765,
-          "y": 0.893
+          "x": 0.847,
+          "y": 0.885
         }
       ]
     },
@@ -4785,14 +4854,14 @@
     },
     "output.ball-locker-8.placement-1": {
       "enclosed": true,
-      "largest_offset": 0.0066,
+      "largest_offset": 0.0087,
       "opening": "pin",
       "page": "machine eight",
       "seen_on": [
         "machine ten"
       ],
       "status": "validated",
-      "table_offset": 0.0173,
+      "table_offset": 0.0177,
       "x": 0.063721,
       "y": 0.61392
     },
@@ -4915,7 +4984,7 @@
     },
     "output.left-kicker-sling-18.placement-1": {
       "enclosed": true,
-      "largest_offset": 0.0058,
+      "largest_offset": 0.0069,
       "opening": "h103",
       "page": "picture",
       "seen_on": [
@@ -4931,25 +5000,8 @@
       "y": 0.725298
     },
     "output.left-outlane-kicker-14.placement-1": {
-      "enclosed": false,
-      "extrapolation": {
-        "disagreement": 0.0008,
-        "pages": {
-          "machine eight": {
-            "beyond_hull": 0.0826,
-            "held_out": 10,
-            "hold_out_distance": 0.2295,
-            "worst_held_out_error": 0.0095
-          },
-          "machine nine": {
-            "beyond_hull": 0.0853,
-            "held_out": 4,
-            "hold_out_distance": 0.2263,
-            "worst_held_out_error": 0.0053
-          }
-        }
-      },
-      "largest_offset": 0.0031,
+      "enclosed": true,
+      "largest_offset": 0.0058,
       "opening": "h118",
       "page": "machine eight",
       "seen_on": [
@@ -4957,13 +5009,13 @@
         "picture"
       ],
       "status": "validated",
-      "table_offset": 0.0038,
+      "table_offset": 0.007,
       "x": 0.055812,
       "y": 0.806505
     },
     "output.lwr-dr-bank-lt-face-flasher-9.placement-1": {
       "enclosed": true,
-      "largest_offset": 0.0072,
+      "largest_offset": 0.007,
       "opening": "h59",
       "page": "picture",
       "seen_on": [
@@ -5791,7 +5843,7 @@
     },
     "switch.advance-bonus-43.placement-1": {
       "enclosed": true,
-      "largest_offset": 0.0038,
+      "largest_offset": 0.0042,
       "opening": "ta",
       "page": "machine eight",
       "seen_on": [
@@ -5799,7 +5851,7 @@
         "machine ten"
       ],
       "status": "validated",
-      "table_offset": 0.0134,
+      "table_offset": 0.0137,
       "x": 0.387807,
       "y": 0.49891
     },
@@ -5825,7 +5877,7 @@
     },
     "switch.bonus-increase-44.placement-1": {
       "enclosed": true,
-      "largest_offset": 0.0032,
+      "largest_offset": 0.0037,
       "opening": "tb",
       "page": "machine eight",
       "seen_on": [
@@ -5905,25 +5957,8 @@
       "y": 0.166166
     },
     "switch.left-outlane-51.placement-1": {
-      "enclosed": false,
-      "extrapolation": {
-        "disagreement": 0.0008,
-        "pages": {
-          "machine eight": {
-            "beyond_hull": 0.0826,
-            "held_out": 10,
-            "hold_out_distance": 0.2295,
-            "worst_held_out_error": 0.0095
-          },
-          "machine nine": {
-            "beyond_hull": 0.0853,
-            "held_out": 4,
-            "hold_out_distance": 0.2263,
-            "worst_held_out_error": 0.0053
-          }
-        }
-      },
-      "largest_offset": 0.0031,
+      "enclosed": true,
+      "largest_offset": 0.0058,
       "opening": "h118",
       "page": "machine eight",
       "seen_on": [
@@ -5931,7 +5966,7 @@
         "picture"
       ],
       "status": "validated",
-      "table_offset": 0.0038,
+      "table_offset": 0.007,
       "x": 0.055812,
       "y": 0.806505
     },
@@ -5972,7 +6007,7 @@
     },
     "switch.left-sling-55.placement-2": {
       "enclosed": true,
-      "largest_offset": 0.0061,
+      "largest_offset": 0.0074,
       "opening": "h109",
       "page": "picture",
       "seen_on": [
@@ -5995,7 +6030,7 @@
     },
     "switch.lock-lane-38.placement-1": {
       "enclosed": true,
-      "largest_offset": 0.0062,
+      "largest_offset": 0.0084,
       "opening": "h73",
       "page": "picture",
       "seen_on": [
@@ -6012,16 +6047,16 @@
       "y": 0.461537
     },
     "switch.outhole-10.placement-1": {
-      "enclosed": false,
-      "largest_offset": 0.0126,
+      "enclosed": true,
+      "largest_offset": 0.0113,
       "opening": "t10",
       "page": "machine eight",
       "seen_on": [
         "machine nine"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.55,
-      "y": 0.962
+      "y": 0.963
     },
     "switch.right-jet-53.placement-1": {
       "enclosed": true,
@@ -6053,7 +6088,7 @@
     },
     "switch.right-return-47.placement-1": {
       "enclosed": true,
-      "largest_offset": 0.0048,
+      "largest_offset": 0.0037,
       "opening": "h107",
       "page": "picture",
       "seen_on": [
@@ -6231,28 +6266,25 @@
       "y": 0.135781
     },
     "switch.trough-1-right-11.placement-1": {
-      "enclosed": false,
-      "largest_offset": 0.0071,
-      "opening": "t11",
+      "enclosed": true,
+      "largest_offset": 0.0079,
+      "opening": "wire_11",
       "page": "machine eight",
       "seen_on": [
         "machine nine"
       ],
-      "status": "observed",
-      "x": 0.908,
-      "y": 0.902
+      "status": "validated",
+      "x": 0.902,
+      "y": 0.879
     },
     "switch.trough-2-left-12.placement-1": {
       "enclosed": false,
-      "largest_offset": 0.0161,
-      "opening": "t12",
-      "page": "machine eight",
-      "seen_on": [
-        "machine nine"
-      ],
+      "opening": "end of wire 12",
+      "page": "trough drawing",
+      "seen_on": [],
       "status": "observed",
-      "x": 0.765,
-      "y": 0.893
+      "x": 0.847,
+      "y": 0.885
     }
   },
   "not_applicable": [
@@ -6783,18 +6815,18 @@
   "photographs": {
     "machine eight": {
       "board": "board eight",
-      "controls": 42,
-      "leave_one_out_max": 0.0124,
+      "controls": 49,
+      "leave_one_out_max": 0.0105,
       "locator": "Pinside post 7645618: the whole underside of a machine with every mechanism in place",
-      "residual_max": 0.0105,
+      "residual_max": 0.0092,
       "sha256": "e66373ecf8ef5be87694346b07cc34d8b2e30d96d92457c80364227c714e8b44"
     },
     "machine nine": {
       "board": "board nine",
-      "controls": 25,
-      "leave_one_out_max": 0.0062,
+      "controls": 32,
+      "leave_one_out_max": 0.0084,
       "locator": "Pinside post 2305376: front half of the underside of another machine with every mechanism in place",
-      "residual_max": 0.0055,
+      "residual_max": 0.0066,
       "sha256": "1761b1054a2fec4b3756ce26194156c1548a73f68edbd88d2aab92d1ed3b3f86"
     },
     "machine ten": {
@@ -6893,8 +6925,8 @@
   },
   "placement_count": 153,
   "placement_status_counts": {
-    "observed": 21,
-    "validated": 132
+    "observed": 19,
+    "validated": 134
   },
   "promotion_decision": "Remain partial: the places that the remaining evidence names are not measured.",
   "solenoid_drawing_reconciliation": {
@@ -7021,9 +7053,10 @@
     ]
   },
   "source_hashes": {
-    "photo_register": "b8e027b5988723ca339a1d2c11c25783e0975bd5cab66ba706f9a17f42296d7e",
+    "photo_register": "8503c167061a3d4c06d08da4bd20ec0e9ce52c83166bc9269f26ed1d2ff53f34",
     "retained_photos": "c54de30ccb9eca9ef01874c497a2d3e65d030f69172f76b2f250e9d571453543",
     "retained_placement_reads": "f699364e98ddd6be729603ddee539d89c77be9d0f0f0f28d3f88250359a67d5d",
+    "retained_trough": "1d032df7e4dd7bebbc42d6360cc691ae00d8ac4b5e8c79b3083a8261b35adbc3",
     "script": "7e4e81501c8713589ce21c0d1b3b136122357145056cf62c4ecf5212c1b5e584",
     "spatial_seed": "0e6b5f2c8e224e48740a6345d2883d67361b112aa37d6239ea8689a6f6f35acd",
     "table": "03767a7b25e53d6d104fa807a48819552825b7a8b57a09dba5a12ad99a1bc77e",

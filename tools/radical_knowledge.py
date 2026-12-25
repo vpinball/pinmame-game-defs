@@ -71,7 +71,7 @@ flasher 30 shines into the drop hole at (.516, .089), beside the target of switc
 Two of the ten boards have the round hole of the prototype's popper at the rear left. One of them is a
 complete machine with nothing in that hole and the production target in its drop hole.
 
-Still observed: outhole switch 10 and trough switches 11 and 12, the ramp switches 15, 18, 19 and 37,
+Still observed: trough switch 12, the ramp switches 15, 18, 19 and 37,
 switch 27, spinners 17 and 29, lock switches 39 and 40, the domes of flashers 25 to 29, 31 and 32, and
 general illumination placement 27. Switch 27 has a handler but no table object; its place is the
 midpoint of its own blade on PDF 82. The spatial report names the picture that would settle each."""
@@ -108,7 +108,7 @@ def render_knowledge(prototype: bool = False) -> str:
 		"Outhole/trough locations remain unmeasured rather than being copied from that helper. `BallRelease` is an observed feed-effect projection only."
 		if prototype else
 		"The trough slot runs from (.524, .973), where the drained ball lies and coil 1 acts, up to its round end at (.901, .874), where coil 2 feeds the shooter lane. "
-		"Both ends are measured on four bare boards. The three switches in the slot are read on two wired machines and stay observed."
+		"Both ends are measured on four bare boards. The roller of outhole switch 10 stands in the lower end of the slot at (.550, .963). Trough switches 11 and 12 work through wires that reach into the slot from below: 11 at (.902, .879), under the ball that coil 2 feeds, and 12 at (.847, .885), under the ball behind it. 10 and 11 are measured on two wired machines; 12 comes from the factory drawing of the trough alone and stays observed."
 	)
 	spatial = _PROTOTYPE_PLACES if prototype else _PRODUCTION_PLACES
 	return _paragraphs(f"""# {title}

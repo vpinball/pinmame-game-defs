@@ -1,6 +1,6 @@
 # bally.radical.1990 spatial evidence
 
-Coverage: **partial**. 132 of 153 placements are validated; the other 21 stay observed.
+Coverage: **partial**. 134 of 153 placements are validated; the other 19 stay observed.
 
 x=0 left, x=1 right; y=0 rear/backglass, y=1 apron/player.
 
@@ -10,8 +10,8 @@ The photo register (`tools/seeds/bally/radical-1990-photo-register.json`) measur
 
 | Photograph | What it shows | Board | Controls | Largest residual | Largest leave-one-out error |
 | --- | --- | --- | ---: | ---: | ---: |
-| machine eight | Pinside post 7645618: the whole underside of a machine with every mechanism in place | board eight | 42 | 0.0105 | 0.0124 |
-| machine nine | Pinside post 2305376: front half of the underside of another machine with every mechanism in place | board nine | 25 | 0.0055 | 0.0062 |
+| machine eight | Pinside post 7645618: the whole underside of a machine with every mechanism in place | board eight | 49 | 0.0092 | 0.0105 |
+| machine nine | Pinside post 2305376: front half of the underside of another machine with every mechanism in place | board nine | 32 | 0.0066 | 0.0084 |
 | machine ten | Pinside post 7189737: rear half of the underside of a third machine | board ten | 47 | 0.0094 | 0.0098 |
 | machine three | Pinside post 8522602: front left of the underside of the third machine, before it was stripped | board three | 30 | 0.0057 | 0.0064 |
 | top five | Pinside post 3578542: a fifth, stripped board from above | board five | 51 | 0.0083 | 0.0089 |
@@ -23,6 +23,22 @@ The photo register (`tools/seeds/bally/radical-1990-photo-register.json`) measur
 | top two | Pinside post 7192773: the second bare board from above | board two | 49 | 0.0092 | 0.0099 |
 | underside one | Pinside post 8779072: underside of a bare board | board one | 66 | 0.009 | 0.0115 |
 | underside two | Pinside post 7192773: underside of a second bare board | board two | 54 | 0.0092 | 0.0095 |
+
+The front end of the board lies beyond the openings that the picture draws. Seven landmarks there, the two steps of the outline, the four bolt holes of the hinge brackets and the cable hole, are measured on two bare undersides and one stripped board from above, each by the rule for placements outside the controls. As controls they enclose the trough on the photographs machine eight and machine nine. Four corners of the trough's mounting plate, measured on both, tie the factory drawing of the trough switches (PDF 71) to the board: the drawing is seen from below, so it is mirrored, and a similarity leaves at most 0.0012 (left out, 0.0046). It puts the end of the wire of switch 11 0.011 from the point where the photographs show that wire at the slot. The curator and a second reader, who knew neither those reads nor any coordinate, read these points separately; both sets give switches 10, 11 and 12 the same places within .002.
+
+| Landmark | x | y |
+| --- | ---: | ---: |
+| cable hole | 0.82 | 0.965 |
+| left bracket front bolt | 0.085 | 0.985 |
+| left bracket rear bolt | 0.086 | 0.95 |
+| left step | 0.045 | 0.931 |
+| right bracket front bolt | 0.9 | 0.979 |
+| right bracket rear bolt | 0.899 | 0.944 |
+| right step | 0.931 | 0.913 |
+| plate bend | 0.867 | 0.894 |
+| plate front corner | 0.724 | 0.949 |
+| plate side corner | 0.883 | 0.905 |
+| plate slot mouth | 0.839 | 0.889 |
 
 Boards five and eight have the large round hole of the prototype's ball popper at the rear left, as the handbook's drawings show it; the seven other boards whose rear is photographed are solid there. Machine eight has no popper in the hole, and its drop hole carries the production target. All openings that these two boards share with the others agree within the limit.
 
@@ -89,16 +105,16 @@ A table coordinate stays when it lies within .02 of the measurement; otherwise t
 | `lamp.word-l-23.placement-1` | 0.662 | 0.749 | validated | underside one | underside two, top one, top three, top four, top seven | 0.0087 | 0.0022 |
 | `lamp.word-r-17.placement-1` | 0.355 | 0.75 | validated | underside one | underside two, top one, top three, top four, top seven | 0.0088 | 0.001 |
 | `output.ball-diverter-7.placement-1` | 0.62 | 0.061 | validated | picture | underside one, top one, top two, top three, top four, top five, top six, top seven | 0.0101 | 0.0492 |
-| `output.ball-locker-8.placement-1` | 0.063721 | 0.61392 | validated | machine eight | machine ten | 0.0066 | 0.0173 |
+| `output.ball-locker-8.placement-1` | 0.063721 | 0.61392 | validated | machine eight | machine ten | 0.0087 | 0.0177 |
 | `output.ball-shooter-lane-feeder-2.placement-1` | 0.89252 | 0.864287 | validated | underside one | underside two, top three, top four | 0.0109 | 0.0129 |
 | `output.bottom-drop-target-bank-6.placement-1` | 0.703524 | 0.410741 | validated | picture | underside one | 0.0012 | 0.0037 |
 | `output.bottom-jet-bumper-21.placement-1` | 0.270026 | 0.259989 | validated | picture | underside one, underside two | 0.0095 | 0.001 |
 | `output.drop-hole-title-flasher-30.placement-1` | 0.516 | 0.089 | validated | picture | underside one, top one, top two, top three, top four, top five, top six, top seven | 0.0083 | 0.0671 |
 | `output.left-curl-ramp-16.placement-1` | 0.27 | 0.48 | validated | picture | underside one, underside two, top one, top two, top three, top four, top five, top six, top seven, machine eight, machine nine, machine ten | 0.0086 | 0.001 |
 | `output.left-jet-bumper-17.placement-1` | 0.244834 | 0.166166 | validated | picture | underside one, underside two | 0.0035 | 0.0012 |
-| `output.left-kicker-sling-18.placement-1` | 0.270532 | 0.725298 | validated | picture | underside one, underside two, machine eight, machine nine, machine ten | 0.0058 | 0.0136 |
-| `output.left-outlane-kicker-14.placement-1` | 0.055812 | 0.806505 | validated | machine eight | machine nine, picture | 0.0031 | 0.0038 |
-| `output.lwr-dr-bank-lt-face-flasher-9.placement-1` | 0.754562 | 0.354395 | validated | picture | underside one, top one, top two, top three, top four, top five, top six, top seven, machine eight, machine ten | 0.0072 | 0.003 |
+| `output.left-kicker-sling-18.placement-1` | 0.270532 | 0.725298 | validated | picture | underside one, underside two, machine eight, machine nine, machine ten | 0.0069 | 0.0136 |
+| `output.left-outlane-kicker-14.placement-1` | 0.055812 | 0.806505 | validated | machine eight | machine nine, picture | 0.0058 | 0.007 |
+| `output.lwr-dr-bank-lt-face-flasher-9.placement-1` | 0.754562 | 0.354395 | validated | picture | underside one, top one, top two, top three, top four, top five, top six, top seven, machine eight, machine ten | 0.007 | 0.003 |
 | `output.outhole-1.placement-1` | 0.524 | 0.973 | validated | underside one | underside two, top three, top four | 0.0058 |  |
 | `output.playfield-gnl-illum-relay-10.placement-1` | 0.051639 | 0.401235 | validated | picture | underside one, underside two, top one, top two, top three, top four, top five, top six, top seven, machine eight, machine ten | 0.0082 | 0.0007 |
 | `output.playfield-gnl-illum-relay-10.placement-10` | 0.181113 | 0.402035 | validated | picture | underside one, underside two, top one, top two, top three, top four, top five, top six, top seven, machine ten, machine three | 0.0098 | 0.001 |
@@ -137,23 +153,23 @@ A table coordinate stays when it lies within .02 of the measurement; otherwise t
 | `output.right-kicker-sling-20.placement-1` | 0.747329 | 0.722943 | validated | picture | underside one, underside two, machine nine, machine ten | 0.0055 | 0.0119 |
 | `output.top-drop-target-bank-4.placement-1` | 0.616824 | 0.170857 | validated | picture | underside one | 0.0032 | 0.0062 |
 | `output.top-jet-bumper-22.placement-1` | 0.447584 | 0.135781 | validated | picture | underside one, underside two | 0.0035 | 0.0005 |
-| `switch.advance-bonus-43.placement-1` | 0.387807 | 0.49891 | validated | machine eight | machine three, machine ten | 0.0038 | 0.0134 |
+| `switch.advance-bonus-43.placement-1` | 0.387807 | 0.49891 | validated | machine eight | machine three, machine ten | 0.0042 | 0.0137 |
 | `switch.ball-diverter-20.placement-1` | 0.62 | 0.061 | validated | picture | underside one, top one, top two, top three, top four, top five, top six, top seven | 0.0101 | 0.0492 |
-| `switch.bonus-increase-44.placement-1` | 0.370986 | 0.523871 | validated | machine eight | machine three, machine ten | 0.0032 | 0.0107 |
+| `switch.bonus-increase-44.placement-1` | 0.370986 | 0.523871 | validated | machine eight | machine three, machine ten | 0.0037 | 0.0107 |
 | `switch.bottom-drop-tgt-left-24.placement-1` | 0.649434 | 0.396082 | validated | picture | underside one | 0.0014 | 0.0033 |
 | `switch.bottom-drop-tgt-middle-23.placement-1` | 0.703524 | 0.410741 | validated | picture | underside one | 0.0012 | 0.0037 |
 | `switch.bottom-drop-tgt-right-22.placement-1` | 0.757136 | 0.424939 | validated | picture | underside one | 0.001 | 0.0041 |
 | `switch.bottom-jet-54.placement-1` | 0.270026 | 0.259989 | validated | picture | underside one, underside two | 0.0095 | 0.001 |
 | `switch.left-jet-52.placement-1` | 0.244834 | 0.166166 | validated | picture | underside one, underside two | 0.0035 | 0.0012 |
-| `switch.left-outlane-51.placement-1` | 0.055812 | 0.806505 | validated | machine eight | machine nine, picture | 0.0031 | 0.0038 |
+| `switch.left-outlane-51.placement-1` | 0.055812 | 0.806505 | validated | machine eight | machine nine, picture | 0.0058 | 0.007 |
 | `switch.left-return-46.placement-1` | 0.164943 | 0.713828 | validated | picture | underside one, underside two | 0.0045 | 0.0024 |
 | `switch.left-sling-55.placement-1` | 0.25 | 0.704 | validated | picture | underside one, underside two, top one, top two, top three, top four, top five, top six, top seven, machine three | 0.0099 |  |
-| `switch.left-sling-55.placement-2` | 0.284 | 0.746 | validated | picture | underside one, underside two, top one, top two, top three, top four, top five, top six, top seven, machine eight, machine nine, machine ten | 0.0061 |  |
-| `switch.lock-lane-38.placement-1` | 0.061094 | 0.461537 | validated | picture | underside one, underside two, machine eight, machine nine, machine ten, machine three | 0.0062 | 0.0027 |
-| `switch.outhole-10.placement-1` | 0.55 | 0.962 | observed | machine eight | machine nine | 0.0126 |  |
+| `switch.left-sling-55.placement-2` | 0.284 | 0.746 | validated | picture | underside one, underside two, top one, top two, top three, top four, top five, top six, top seven, machine eight, machine nine, machine ten | 0.0074 |  |
+| `switch.lock-lane-38.placement-1` | 0.061094 | 0.461537 | validated | picture | underside one, underside two, machine eight, machine nine, machine ten, machine three | 0.0084 | 0.0027 |
+| `switch.outhole-10.placement-1` | 0.55 | 0.963 | validated | machine eight | machine nine | 0.0113 |  |
 | `switch.right-jet-53.placement-1` | 0.480854 | 0.229214 | validated | picture | underside one | 0.0034 | 0.003 |
 | `switch.right-outlane-48.placement-1` | 0.893919 | 0.749729 | validated | picture | underside one, underside two, machine nine | 0.006 | 0.0023 |
-| `switch.right-return-47.placement-1` | 0.824359 | 0.753112 | validated | picture | underside one, underside two, machine eight, machine nine, machine three | 0.0048 | 0.002 |
+| `switch.right-return-47.placement-1` | 0.824359 | 0.753112 | validated | picture | underside one, underside two, machine eight, machine nine, machine three | 0.0037 | 0.002 |
 | `switch.right-sling-56.placement-1` | 0.769 | 0.703 | validated | picture | underside one, underside two, top one, top two, top three, top four, top five, top six, top seven, machine ten | 0.0039 |  |
 | `switch.right-sling-56.placement-2` | 0.733 | 0.745 | validated | picture | underside one, underside two, top one, top two, top three, top four, top five, top six, top seven, machine nine, machine ten | 0.0068 |  |
 | `switch.shooter-lane-14.placement-1` | 0.960564 | 0.898383 | validated | underside one | underside two, top three, top four | 0.0071 | 0.0113 |
@@ -163,8 +179,8 @@ A table coordinate stays when it lies within .02 of the measurement; otherwise t
 | `switch.top-drop-tgt-middle-31.placement-1` | 0.616824 | 0.170857 | validated | picture | underside one | 0.0032 | 0.0062 |
 | `switch.top-drop-tgt-right-30.placement-1` | 0.666287 | 0.189364 | validated | picture | underside one | 0.004 | 0.0049 |
 | `switch.top-jet-50.placement-1` | 0.447584 | 0.135781 | validated | picture | underside one, underside two | 0.0035 | 0.0005 |
-| `switch.trough-1-right-11.placement-1` | 0.908 | 0.902 | observed | machine eight | machine nine | 0.0071 |  |
-| `switch.trough-2-left-12.placement-1` | 0.765 | 0.893 | observed | machine eight | machine nine | 0.0161 |  |
+| `switch.trough-1-right-11.placement-1` | 0.902 | 0.879 | validated | machine eight | machine nine | 0.0079 |  |
+| `switch.trough-2-left-12.placement-1` | 0.847 | 0.885 | observed | trough drawing |  |  |  |
 
 ### Placements outside the controls
 
@@ -175,11 +191,9 @@ Each of these is accepted because photographs of two boards agree and because co
 - `lamp.right-extra-ball-40.placement-1`: 0.0334 outside the controls on the photograph underside one (controls held out as far as 0.0771 from the rest come out within 0.0078) and 0.0334 outside the controls on the photograph underside two (controls held out as far as 0.0963 from the rest come out within 0.0071), where photographs of two boards differ by 0.0044.
 - `lamp.shoot-again-1.placement-1`: 0.0187 outside the controls on the photograph underside one (controls held out as far as 0.0434 from the rest come out within 0.0054) and 0.0187 outside the controls on the photograph underside two (controls held out as far as 0.0434 from the rest come out within 0.0068), where photographs of two boards differ by 0.0017.
 - `output.ball-shooter-lane-feeder-2.placement-1`: 0.0865 outside the controls on the photograph top four (controls held out as far as 0.1742 from the rest come out within 0.0083) and 0.0854 outside the controls on the photograph underside two (controls held out as far as 0.2072 from the rest come out within 0.0082), where photographs of two boards differ by 0.0052.
-- `output.left-outlane-kicker-14.placement-1`: 0.0826 outside the controls on the photograph machine eight (controls held out as far as 0.2295 from the rest come out within 0.0095) and 0.0853 outside the controls on the photograph machine nine (controls held out as far as 0.2263 from the rest come out within 0.0053), where photographs of two boards differ by 0.0008.
 - `output.outhole-1.placement-1`: 0.1175 outside the controls on the photograph top four (controls held out as far as 0.2595 from the rest come out within 0.0107) and 0.1146 outside the controls on the photograph underside two (controls held out as far as 0.2295 from the rest come out within 0.0091), where photographs of two boards differ by 0.0063.
 - `output.playfield-gnl-illum-relay-10.placement-23`: 0.0062 outside the controls on the photograph underside one (controls held out as far as 0.1212 from the rest come out within 0.0123) and 0.0539 outside the controls on the photograph underside two (controls held out as far as 0.1612 from the rest come out within 0.0096), where photographs of two boards differ by 0.0005.
 - `output.playfield-gnl-illum-relay-10.placement-35`: 0.0647 outside the controls on the photograph underside one (controls held out as far as 0.143 from the rest come out within 0.0073) and 0.0875 outside the controls on the photograph underside two (controls held out as far as 0.1951 from the rest come out within 0.0063), where photographs of two boards differ by 0.0011.
-- `switch.left-outlane-51.placement-1`: 0.0826 outside the controls on the photograph machine eight (controls held out as far as 0.2295 from the rest come out within 0.0095) and 0.0853 outside the controls on the photograph machine nine (controls held out as far as 0.2263 from the rest come out within 0.0053), where photographs of two boards differ by 0.0008.
 - `switch.shooter-lane-14.placement-1`: 0.1328 outside the controls on the photograph top four (controls held out as far as 0.2799 from the rest come out within 0.0088) and 0.1328 outside the controls on the photograph underside two (controls held out as far as 0.2799 from the rest come out within 0.0098), where photographs of two boards differ by 0.0014.
 
 ## Decisions
@@ -190,6 +204,7 @@ Each of these is accepted because photographs of two boards agree and because co
 - **Flasher 30.** Its playfield bulb shines into the drop hole that names it; the table's dome is not used.
 - **General illumination.** 32 sockets are counted. Eight table bulbs without a socket are gone, and two sockets that the table does not have are new (placements 40 and 41).
 - **Slingshots.** The inventory lists two leaf switches under each number; both openings are recorded.
+- **Trough switches 11 and 12.** Each microswitch works through a wire that reaches into the trough slot. The recorded place is the wire at the slot, where the ball presses it, and not the switch body or its lever.
 - **Coil 1.** Its effect is recorded at the lower left end of the trough slot, where the drained ball lies.
 
 ## Observed placements
@@ -201,7 +216,7 @@ Each of these is accepted because photographs of two boards agree and because co
 
 ## Remaining evidence
 
-- Outhole switch 10 and trough switches 11 and 12: read on two wired machines that agree within .017, but the trough lies outside the controls of both photographs, and the photograph of machine nine shows only the front half of the board, so its fit cannot be proved that far out. Resolution path: a straight photograph of the whole underside of one more machine with its trough in place.
+- Trough switch 12: the harness hides the end of its wire on both wired undersides, and on the factory drawing of the trough it lies .005 beyond the corners of the mounting plate that both photographs show. Resolution path: a straight photograph of the underside of a machine whose harness is pulled away from the trough's mounting plate.
 - Switches 15, 18, 19 and 37 sit on the raised ramps, and no picture shows them or switch 27 from a measurable side. Resolution path: a straight photograph of each detached ramp with its switches and screw holes, and one of the side of the board where switch 27 sits.
 - Spinners 17 and 29: the undersides show the lever of each spinner switch over an opening, but the coordinate stands for the spinner's axle above the board. Resolution path: a straight photograph from above of a complete machine that shows both spinner brackets.
 - Lock switches 39 and 40 lie under the bracket of the ball locker coil on every wired underside. Resolution path: a photograph of the lock with that bracket removed, or one of its lane from above with the ramp off.

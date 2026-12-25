@@ -27,7 +27,7 @@ SEEDS = ROOT / "tools/seeds/bally"
 MANUAL = SEEDS / "radical-1990-manual.json"
 ALIASES = SEEDS / "radical-1990-legacy-aliases.json"
 EXCERPTS = {
-    "assemblies-and-displays.md": "f8f743ef3d46163da6880b232562c24d0d8c440465cb2577d9612dd24d77ba44",
+    "assemblies-and-displays.md": "819c0595e68be8d8fbfd216b7e4eea85c3cccd854f0f1e5caf96f4512c492bcf",
     "competition-author.md": "83a4018e5eee4bc5ab8b6ff53be259b9e08253625c27a644409d8a18e3094c2c",
     "handbook-tables.md": "31214d3cda62bf8bdc9effabe8b57a524adde3dad7693d02161884d6c4907249",
     "jpsalas-6-editions.md": "1500e38e34d2339069eff76b877ac8d12df20988da879538bd934a2b27bbf09a",

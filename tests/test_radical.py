@@ -272,7 +272,7 @@ class RadicalMeasuredPlaceTests(unittest.TestCase):
         for name, row in rows.items():
             place = self.places[name]
             self.assertEqual((row["x"], row["y"], row["status"]), (place["x"], place["y"], place["provenance"]["status"]), name)
-            self.assertLessEqual(row["largest_offset"], .02)
+            self.assertLessEqual(row.get("largest_offset", 0), .02)
             self.assertTrue(row["status"] == "observed" or row["enclosed"] or "extrapolation" in row, name)
         self.assertEqual(rows, read(ROOT / "reports/spatial/bally/radical-1990.json")["measurements"])
         self.assertEqual({name for name, place in self.places.items() if place["provenance"]["status"] == "validated"}, {name for name, row in rows.items() if row["status"] == "validated"})
@@ -288,9 +288,10 @@ class RadicalMeasuredPlaceTests(unittest.TestCase):
 
     def test_moved_and_open_places(self):
         for device, place in {"switch.ball-diverter-20": (.62, .061), "output.ball-diverter-7": (.62, .061), "output.right-ball-gate-13": (.954, .329),
-                              "output.drop-hole-title-flasher-30": (.516, .089), "output.outhole-1": (.524, .973)}.items():
+                              "output.drop-hole-title-flasher-30": (.516, .089), "output.outhole-1": (.524, .973),
+                              "switch.outhole-10": (.55, .963), "switch.trough-1-right-11": (.902, .879)}.items():
             self.assertEqual((*place, "validated"), self.at(device))
-        self.assertEqual({"switch.outhole-10", "switch.trough-1-right-11", "switch.trough-2-left-12", "switch.left-ramp-15", "switch.top-spinner-17",
+        self.assertEqual({"switch.trough-2-left-12", "switch.left-ramp-15", "switch.top-spinner-17",
                           "switch.x-ramp-left-18", "switch.x-ramp-right-19", "switch.middle-man-27", "switch.right-spin-29", "switch.left-loop-37",
                           "switch.left-lockup-top-39", "switch.left-lockup-40", "output.playfield-gnl-illum-relay-10", "output.ball-lock-flasher-25",
                           "output.left-ramp-flasher-26", "output.top-left-flipper-flasher-27", "output.top-left-left-girl-flashers-28",
@@ -298,6 +299,28 @@ class RadicalMeasuredPlaceTests(unittest.TestCase):
                          {name.rsplit(".", 1)[0] for name, place in self.places.items() if place["provenance"]["status"] == "observed"})
         for sling in ("switch.left-sling-55", "switch.right-sling-56"):
             self.assertLess(self.at(sling, 1)[1], self.at(sling, 2)[1])
+
+    def test_trough_switches_follow_the_slot(self):
+        seed = read(ROOT / radical_places.SEED)
+        points = radical_places.landmarks(seed)
+        self.assertEqual(11, len(points))
+        for page in ("machine eight", "machine nine"):
+            self.assertEqual(7, sum("object" in control for control in seed["pages"][page]["controls"]), page)
+        for device in ("switch.outhole-10", "switch.trough-1-right-11"):
+            row = radical_places.measurements(self.production, ROOT)[f"{device}.placement-1"]
+            self.assertTrue(row["enclosed"], device)
+            self.assertNotIn("extrapolation", row)
+        drained, second, first = self.at("switch.outhole-10"), self.at("switch.trough-2-left-12"), self.at("switch.trough-1-right-11")
+        self.assertLess(drained[0], second[0])
+        self.assertLess(second[0], first[0])
+        feed = self.at("output.ball-shooter-lane-feeder-2")
+        self.assertLess(math.dist(feed[:2], first[:2]), .02)
+        drawn = radical_places.drawings(seed, points, radical_places.WIDTH_RATIO)["trough drawing"]
+        self.assertFalse(drawn["parts"]["switch.trough-2-left-12.placement-1"]["enclosed"])
+        self.assertEqual("observed", second[2])
+        seed["drawings"]["trough drawing"]["controls"][1]["pixel"][0] += 60
+        with self.assertRaisesRegex(ValueError, "from where the others put it"):
+            radical_places.drawings(seed, points, radical_places.WIDTH_RATIO)
 
     def test_general_illumination_sockets(self):
         numbers = {int(name.rsplit("-", 1)[1]) for name in self.places if name.startswith(radical_places.GI)}
@@ -320,7 +343,7 @@ class RadicalMeasuredPlaceTests(unittest.TestCase):
         page = seed["positions"][name]["checks"][0]["page"]
         seed["pages"][page]["reads"][seed["positions"][name]["read"]]["pixel"][0] += 200
         with self.assertRaises(ValueError):
-            radical_places.register.evaluate(seed, {})
+            radical_places.register.evaluate(seed, radical_places.landmarks(seed))
         with mock.patch.object(radical_places, "SEED_SHA256", "f" * 64), self.assertRaisesRegex(RuntimeError, "absent or changed"):
             curator.build(False)
 

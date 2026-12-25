@@ -1,7 +1,9 @@
 """Measured positions of the production Radical! record.
 
 The pinned photo register measures drilled openings, slots and insert pockets on the table's flat picture of the playfield, or on
-photographs where the picture does not draw the part, and compares them with photographs of other boards. ``apply`` writes what the
+photographs where the picture does not draw the part, and compares them with photographs of other boards. Its landmarks (steps, bracket
+bolt holes and cable hole of the bare front end, corners of the trough's mounting plate) carry the fit of the wired undersides over the
+trough and tie the factory drawing of the trough switches to the board. ``apply`` writes what the
 register gives over the observed table and drawing positions of ``radical_spatial``. The prototype record keeps its observed positions,
 because no photograph shows a machine that is known to be a prototype.
 """
@@ -16,20 +18,23 @@ from typing import Any
 
 import playfield_register as register
 from build_external_evidence_manifest import check_manifest
+from dr_dude_spatial import drawings, landmarks
 import radical_spatial
 from pinmame_game_defs.jsonio import load_json
 
 MACHINE_ID = "bally.radical.1990"
 GAME = "radcl_l1"
 SEED = Path("tools/seeds/bally/radical-1990-photo-register.json")
-SEED_SHA256 = "b8e027b5988723ca339a1d2c11c25783e0975bd5cab66ba706f9a17f42296d7e"
+SEED_SHA256 = "8503c167061a3d4c06d08da4bd20ec0e9ce52c83166bc9269f26ed1d2ff53f34"
 # Retained folders under the review-artifacts root, with their manifest digests.
 FOLDERS = {
 	"photos": "c54de30ccb9eca9ef01874c497a2d3e65d030f69172f76b2f250e9d571453543",
 	"placement-reads": "f699364e98ddd6be729603ddee539d89c77be9d0f0f0f28d3f88250359a67d5d",
+	"trough": "1d032df7e4dd7bebbc42d6360cc691ae00d8ac4b5e8c79b3083a8261b35adbc3",
 }
 TABLE_AGREEMENT = 0.02
 PHOTOS = "photos.radical.boards"
+WIDTH_RATIO = 952 / 1974
 MANUAL = "manual.radical"
 PARTS = "parts.radical"
 GI = "output.playfield-gnl-illum-relay-10"
@@ -43,8 +48,8 @@ UNSURVEYED = "observed emitter/effect placements are recorded separately where a
 
 WHAT = {
 	"switch.outhole-10": "the roller on the lever of the outhole switch",
-	"switch.trough-1-right-11": "the free end of the long lever of the trough switch",
-	"switch.trough-2-left-12": "the block of the trough switch on its plate",
+	"switch.trough-1-right-11": "the point where the wire of the trough switch reaches the trough slot",
+	"switch.trough-2-left-12": "the free end of the wire of the trough switch",
 	"switch.shooter-lane-14": "the slit of the shooter lane switch",
 	"switch.snake-run-16": "the drop hole that its target hangs in",
 	"switch.ball-diverter-20": "the opening of the diverter shaft, whose cam works the switch",
@@ -80,8 +85,8 @@ for _name in ("top", "left", "right", "bottom"):
 
 EXTRA = {
 	"switch.outhole-10": "The switch drawing prints 10 at the lower left end of the trough slot.",
-	"switch.trough-1-right-11": "The switch drawing prints 11 at the upper right end of the trough slot.",
-	"switch.trough-2-left-12": "The switch drawing prints 12 between 10 and 11 in the trough slot.",
+	"switch.trough-1-right-11": "The switch drawing prints 11 at the upper right end of the trough slot. The microswitch itself hangs on a bracket beside the slot.",
+	"switch.trough-2-left-12": "The switch drawing prints 12 between 10 and 11 in the trough slot. On both wired undersides the harness hides the end of this wire.",
 	"switch.ball-diverter-20": "The leader of 20 on the switch drawing and that of 7A on the solenoid drawing end here. The table's wall stands for the flap of the diverter and not for its shaft.",
 	"output.ball-diverter-7": "The leader of 7A on the solenoid drawing ends here. The table's wall stands for the flap of the diverter and not for its shaft.",
 	"output.right-ball-gate-13": "The leader of 13 on the solenoid drawing ends at this shaft. The table's wall stands for the lane that the gate closes.",
@@ -126,7 +131,9 @@ def measurements(definition: dict[str, Any], root: Path) -> dict[str, dict[str, 
 	"""What the register gives for each placement, next to the table and drawing positions."""
 	before = _observed(definition, root)
 	rows = {}
-	for name, item in register.evaluate(read_seed(root), {})["positions"].items():
+	seed = read_seed(root)
+	points = landmarks(seed)
+	for name, item in register.evaluate(seed, points)["positions"].items():
 		row = {
 			"x": item["x"], "y": item["y"], "page": item["page"], "opening": item["read"],
 			"seen_on": [check["page"] for check in item["checks"]], "largest_offset": max(check["offset"] for check in item["checks"]),
@@ -143,6 +150,11 @@ def measurements(definition: dict[str, Any], root: Path) -> dict[str, dict[str, 
 			if not lamp and offset <= TABLE_AGREEMENT:
 				row.update(x=before[name][0], y=before[name][1])
 		rows[name] = row
+	for name, drawing in drawings(seed, points, WIDTH_RATIO).items():
+		for part, item in drawing["parts"].items():
+			if part in rows:
+				raise ValueError(f"{part}: measured twice")
+			rows[part] = {"x": item["x"], "y": item["y"], "page": name, "opening": item["read"], "seen_on": [], "enclosed": item["enclosed"], "status": "validated" if item["enclosed"] else "observed"}
 	return rows
 
 
@@ -169,11 +181,11 @@ def extrapolated(row: dict[str, Any]) -> str:
 
 
 def _sentence(row: dict[str, Any], what: str) -> str:
+	if not row["seen_on"]:
+		return f"{what}, placed by the {row['page']} alone, which its mounting plate ties to the board; it lies outside the plate's corners that both wired undersides show, so it stays observed"
 	text = f"{what}, measured on {_page(row['page'])} and seen within {row['largest_offset']} on {_seen(row['seen_on'])}"
 	if "extrapolation" in row:
 		text += f"; it lies {extrapolated(row)}"
-	elif row["status"] == "observed":
-		text += "; it lies outside the controls of both photographs, so it stays observed"
 	if "drawing_offset" in row:
 		text += f"; the insert on the lamp drawing lies {row['drawing_offset']} away"
 	if "table_offset" in row:
@@ -225,6 +237,8 @@ def apply(definition: dict[str, Any], root: Path) -> dict[str, dict[str, Any]]:
 				refs.append("manual.radical.lamp-location")
 			elif row.get("table_offset", 1) <= TABLE_AGREEMENT:
 				refs = [*old[name]["provenance"]["source_refs"], PHOTOS]
+			elif not row["seen_on"]:
+				refs = [MANUAL, PHOTOS]
 			elif identifier in WHAT:
 				refs.append(MANUAL)
 			placements.append({"id": name, "role": old[name]["role"] if name in old else role, "space": "playfield", "x": row["x"], "y": row["y"],
@@ -258,7 +272,8 @@ def verify_external(root: Path, vpx_sources: Path | None, review_artifacts: Path
 		for name, digest in FOLDERS.items():
 			if check_manifest(review_artifacts / MACHINE_ID / name, GAME) != digest:
 				raise RuntimeError(f"retained folder changed: {name}")
-	for page in read_seed(root)["pages"].values():
+	seed = read_seed(root)
+	for page in [*seed["pages"].values(), *seed["drawings"].values()]:
 		image = page["image"]
 		base = vpx_sources if image.get("root") == "vpx-sources" else review_artifacts
 		if base and sha(base / image["path"]) != image["sha256"]:
@@ -266,7 +281,7 @@ def verify_external(root: Path, vpx_sources: Path | None, review_artifacts: Path
 
 
 BLOCKERS = [
-	"Outhole switch 10 and trough switches 11 and 12: read on two wired machines that agree within .017, but the trough lies outside the controls of both photographs, and the photograph of machine nine shows only the front half of the board, so its fit cannot be proved that far out. Resolution path: a straight photograph of the whole underside of one more machine with its trough in place.",
+	"Trough switch 12: the harness hides the end of its wire on both wired undersides, and on the factory drawing of the trough it lies .005 beyond the corners of the mounting plate that both photographs show. Resolution path: a straight photograph of the underside of a machine whose harness is pulled away from the trough's mounting plate.",
 	"Switches 15, 18, 19 and 37 sit on the raised ramps, and no picture shows them or switch 27 from a measurable side. Resolution path: a straight photograph of each detached ramp with its switches and screw holes, and one of the side of the board where switch 27 sits.",
 	"Spinners 17 and 29: the undersides show the lever of each spinner switch over an opening, but the coordinate stands for the spinner's axle above the board. Resolution path: a straight photograph from above of a complete machine that shows both spinner brackets.",
 	"Lock switches 39 and 40 lie under the bracket of the ball locker coil on every wired underside. Resolution path: a photograph of the lock with that bracket removed, or one of its lane from above with the ramp off.",
@@ -279,11 +294,14 @@ def extend_report(report: dict[str, Any], definition: dict[str, Any], root: Path
 	"""Add the measurements to the production report and replace what they settle."""
 	seed = read_seed(root)
 	statuses = [p["provenance"]["status"] for entry in report["located"] for p in entry["placements"]]
-	fits = register.evaluate({**seed, "positions": {}}, {})["pages"]
+	points = landmarks(seed)
+	fits = register.evaluate({**seed, "positions": {}}, points)["pages"]
 	report.update(
 		placement_status_counts={status: statuses.count(status) for status in sorted(set(statuses))},
 		blockers=list(BLOCKERS), measurements=measurements(definition, root),
 		photographs={name: {"locator": page["locator"], **({"board": page["board"]} if "board" in page else {}), "sha256": page["image"]["sha256"], **fits[name]} for name, page in seed["pages"].items()},
+		landmarks={name: list(point) for name, point in points.items()},
+		drawings={name: {"locator": seed["drawings"][name]["locator"], "sha256": seed["drawings"][name]["image"]["sha256"], **result} for name, result in drawings(seed, points, WIDTH_RATIO).items()},
 		promotion_decision="Remain partial: the places that the remaining evidence names are not measured.")
 	report["source_hashes"].update(photo_register=SEED_SHA256, **{f"retained_{name.replace('-', '_')}": digest for name, digest in FOLDERS.items()})
 
@@ -296,10 +314,16 @@ def report_markdown(report: dict[str, Any]) -> str:
 		f"The photo register (`{SEED.as_posix()}`) measures {len(rows)} placements. The frame is the picture of the playfield that the table lies on. Drilled openings are measured on that picture; insert pockets, the trough, the lock pin and two targets, which it does not draw or draws only as art, are measured on photographs. Every place is compared with photographs of other boards, each fitted by a homography to the openings that the picture shows too. Controls within .02 of a measured part are left out of the fits that measure and check it. The limit is .02. An independent reader read the trough, the lane slot, the lock pin and the targets on enlargements without any coordinate; the retained folder `placement-reads` holds them.", "",
 		"| Photograph | What it shows | Board | Controls | Largest residual | Largest leave-one-out error |", "| --- | --- | --- | ---: | ---: | ---: |"]
 	lines += [f"| {name} | {page['locator']} | {page['board']} | {page['controls']} | {page['residual_max']} | {page['leave_one_out_max']} |" for name, page in report["photographs"].items() if page["controls"]]
+	drawn = report["drawings"]["trough drawing"]
+	wire = drawn["compared"]["switch.trough-1-right-11.placement-1"]
+	right = rows["switch.trough-1-right-11.placement-1"]
+	lines += ["", f"The front end of the board lies beyond the openings that the picture draws. Seven landmarks there, the two steps of the outline, the four bolt holes of the hinge brackets and the cable hole, are measured on two bare undersides and one stripped board from above, each by the rule for placements outside the controls. As controls they enclose the trough on the photographs machine eight and machine nine. Four corners of the trough's mounting plate, measured on both, tie the factory drawing of the trough switches (PDF 71) to the board: the drawing is seen from below, so it is mirrored, and a similarity leaves at most {drawn['residual_max']} (left out, {drawn['leave_one_out_max']}). It puts the end of the wire of switch 11 {round(math.dist((wire['x'], wire['y']), (right['x'], right['y'])), 3)} from the point where the photographs show that wire at the slot. The curator and a second reader, who knew neither those reads nor any coordinate, read these points separately; both sets give switches 10, 11 and 12 the same places within .002.", "",
+		"| Landmark | x | y |", "| --- | ---: | ---: |"]
+	lines += [f"| {name.removeprefix('landmark.').replace('_', ' ')} | {x} | {y} |" for name, (x, y) in report["landmarks"].items()]
 	lines += ["", "Boards five and eight have the large round hole of the prototype's ball popper at the rear left, as the handbook's drawings show it; the seven other boards whose rear is photographed are solid there. Machine eight has no popper in the hole, and its drop hole carries the production target. All openings that these two boards share with the others agree within the limit.", "",
 		"A table coordinate stays when it lies within .02 of the measurement; otherwise the measurement is recorded. For lamps the measured insert pocket is always recorded, and the last column gives its distance from the insert on the lamp drawing.", "",
 		"| Placement | x | y | Status | Measured on | Seen on | Largest offset | Distance from the table or drawing |", "| --- | ---: | ---: | --- | --- | --- | ---: | ---: |"]
-	lines += [f"| `{name}` | {row['x']} | {row['y']} | {row['status']} | {row['page']} | {', '.join(row['seen_on'])} | {row['largest_offset']} | {row.get('table_offset', row.get('drawing_offset', ''))} |" for name, row in rows.items()]
+	lines += [f"| `{name}` | {row['x']} | {row['y']} | {row['status']} | {row['page']} | {', '.join(row['seen_on'])} | {row.get('largest_offset', '')} | {row.get('table_offset', row.get('drawing_offset', ''))} |" for name, row in rows.items()]
 	lines += ["", "### Placements outside the controls", "", "Each of these is accepted because photographs of two boards agree and because controls held out over at least twice the distance come out within the limit.", ""]
 	lines += [f"- `{name}`: {extrapolated(row)}." for name, row in rows.items() if "extrapolation" in row]
 	lines += ["", "## Decisions", "",
@@ -309,6 +333,7 @@ def report_markdown(report: dict[str, Any]) -> str:
 		"- **Flasher 30.** Its playfield bulb shines into the drop hole that names it; the table's dome is not used.",
 		f"- **General illumination.** {len([n for n in rows if n.startswith(GI)])} sockets are counted. Eight table bulbs without a socket are gone, and two sockets that the table does not have are new (placements 40 and 41).",
 		"- **Slingshots.** The inventory lists two leaf switches under each number; both openings are recorded.",
+		"- **Trough switches 11 and 12.** Each microswitch works through a wire that reaches into the trough slot. The recorded place is the wire at the slot, where the ball presses it, and not the switch body or its lever.",
 		"- **Coil 1.** Its effect is recorded at the lower left end of the trough slot, where the drained ball lies.",
 		"", "## Observed placements", "",
 		"- Ramp switches 15, 18, 19 and 37, spinners 17 and 29 and the lock switches 39 and 40 keep their table objects; the lock objects are the ball kickers and not separate switch bodies.",

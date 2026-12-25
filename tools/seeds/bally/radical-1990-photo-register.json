@@ -1,5 +1,235 @@
 {
+  "drawings": {
+    "trough drawing": {
+      "compared": {
+        "switch.trough-1-right-11.placement-1": "end of wire 11"
+      },
+      "controls": [
+        {
+          "object": "landmark.plate_front_corner",
+          "pixel": [
+            332.5,
+            907
+          ]
+        },
+        {
+          "object": "landmark.plate_side_corner",
+          "pixel": [
+            614.5,
+            909
+          ]
+        },
+        {
+          "object": "landmark.plate_bend",
+          "pixel": [
+            614.5,
+            952.5
+          ]
+        },
+        {
+          "object": "landmark.plate_slot_mouth",
+          "pixel": [
+            582,
+            984
+          ]
+        }
+      ],
+      "image": {
+        "height": 1877,
+        "path": "bally.radical.1990/trough/manual-pdf-page-71-trough.png",
+        "sha256": "5052963c93d5b53ab1a5c72a251824de89ed7dca01f7b62e85ac3c1e984be053",
+        "width": 1311
+      },
+      "locator": "PDF 71 of the operator handbook, printed 2-17, \"Ball Trough Switches\", drawn from below the playfield",
+      "mirrored": true,
+      "parts": {
+        "switch.trough-2-left-12.placement-1": "end of wire 12"
+      },
+      "reads": {
+        "end of wire 11": {
+          "pixel": [
+            668,
+            973.5
+          ]
+        },
+        "end of wire 12": {
+          "pixel": [
+            599,
+            992
+          ]
+        }
+      }
+    }
+  },
   "format": "pinmame-playfield-register",
+  "landmarks": {
+    "landmark.cable_hole": {
+      "checks": [
+        {
+          "page": "underside one",
+          "read": "cable_hole"
+        },
+        {
+          "page": "top three",
+          "read": "cable_hole"
+        }
+      ],
+      "extrapolation": [
+        "underside two",
+        "top three"
+      ],
+      "page": "underside two",
+      "read": "cable_hole"
+    },
+    "landmark.left_bracket_front_bolt": {
+      "checks": [
+        {
+          "page": "underside one",
+          "read": "left_bracket_front_bolt"
+        },
+        {
+          "page": "top three",
+          "read": "left_bracket_front_bolt"
+        }
+      ],
+      "extrapolation": [
+        "underside two",
+        "top three"
+      ],
+      "page": "underside two",
+      "read": "left_bracket_front_bolt"
+    },
+    "landmark.left_bracket_rear_bolt": {
+      "checks": [
+        {
+          "page": "underside one",
+          "read": "left_bracket_rear_bolt"
+        },
+        {
+          "page": "top three",
+          "read": "left_bracket_rear_bolt"
+        }
+      ],
+      "extrapolation": [
+        "underside two",
+        "top three"
+      ],
+      "page": "underside two",
+      "read": "left_bracket_rear_bolt"
+    },
+    "landmark.left_step": {
+      "checks": [
+        {
+          "page": "underside one",
+          "read": "left_step"
+        },
+        {
+          "page": "top three",
+          "read": "left_step"
+        }
+      ],
+      "extrapolation": [
+        "underside two",
+        "top three"
+      ],
+      "page": "underside two",
+      "read": "left_step"
+    },
+    "landmark.plate_bend": {
+      "checks": [
+        {
+          "page": "machine eight",
+          "read": "plate_bend"
+        }
+      ],
+      "page": "machine nine",
+      "read": "plate_bend"
+    },
+    "landmark.plate_front_corner": {
+      "checks": [
+        {
+          "page": "machine eight",
+          "read": "plate_front_corner"
+        }
+      ],
+      "page": "machine nine",
+      "read": "plate_front_corner"
+    },
+    "landmark.plate_side_corner": {
+      "checks": [
+        {
+          "page": "machine eight",
+          "read": "plate_side_corner"
+        }
+      ],
+      "page": "machine nine",
+      "read": "plate_side_corner"
+    },
+    "landmark.plate_slot_mouth": {
+      "checks": [
+        {
+          "page": "machine eight",
+          "read": "plate_slot_mouth"
+        }
+      ],
+      "page": "machine nine",
+      "read": "plate_slot_mouth"
+    },
+    "landmark.right_bracket_front_bolt": {
+      "checks": [
+        {
+          "page": "underside one",
+          "read": "right_bracket_front_bolt"
+        },
+        {
+          "page": "top three",
+          "read": "right_bracket_front_bolt"
+        }
+      ],
+      "extrapolation": [
+        "underside two",
+        "top three"
+      ],
+      "page": "underside two",
+      "read": "right_bracket_front_bolt"
+    },
+    "landmark.right_bracket_rear_bolt": {
+      "checks": [
+        {
+          "page": "underside one",
+          "read": "right_bracket_rear_bolt"
+        },
+        {
+          "page": "top three",
+          "read": "right_bracket_rear_bolt"
+        }
+      ],
+      "extrapolation": [
+        "underside two",
+        "top three"
+      ],
+      "page": "underside two",
+      "read": "right_bracket_rear_bolt"
+    },
+    "landmark.right_step": {
+      "checks": [
+        {
+          "page": "underside one",
+          "read": "right_step"
+        },
+        {
+          "page": "top three",
+          "read": "right_step"
+        }
+      ],
+      "extrapolation": [
+        "underside two",
+        "top three"
+      ],
+      "page": "underside two",
+      "read": "right_step"
+    }
+  },
   "limit": 0.02,
   "machine_id": "bally.radical.1990",
   "pages": {
@@ -341,6 +571,55 @@
             267.0
           ],
           "read": "L1"
+        },
+        {
+          "object": "landmark.right_step",
+          "pixel": [
+            1038.2,
+            186.3
+          ]
+        },
+        {
+          "object": "landmark.left_step",
+          "pixel": [
+            494.3,
+            157.8
+          ]
+        },
+        {
+          "object": "landmark.cable_hole",
+          "pixel": [
+            975.6,
+            103.6
+          ]
+        },
+        {
+          "object": "landmark.right_bracket_rear_bolt",
+          "pixel": [
+            1022.5,
+            135.3
+          ]
+        },
+        {
+          "object": "landmark.right_bracket_front_bolt",
+          "pixel": [
+            1026.5,
+            81.9
+          ]
+        },
+        {
+          "object": "landmark.left_bracket_rear_bolt",
+          "pixel": [
+            518.9,
+            128.4
+          ]
+        },
+        {
+          "object": "landmark.left_bracket_front_bolt",
+          "pixel": [
+            516.1,
+            72.4
+          ]
         }
       ],
       "image": {
@@ -609,22 +888,34 @@
             593.0
           ]
         },
+        "plate_bend": {
+          "pixel": [
+            1002.2,
+            211.1
+          ]
+        },
+        "plate_front_corner": {
+          "pixel": [
+            909.1,
+            134.3
+          ]
+        },
+        "plate_side_corner": {
+          "pixel": [
+            1008.2,
+            199.1
+          ]
+        },
+        "plate_slot_mouth": {
+          "pixel": [
+            978.7,
+            220.7
+          ]
+        },
         "t10": {
           "pixel": [
             806.0,
             106.0
-          ]
-        },
-        "t11": {
-          "pixel": [
-            1024.0,
-            204.0
-          ]
-        },
-        "t12": {
-          "pixel": [
-            936.0,
-            218.0
           ]
         },
         "ta": {
@@ -637,6 +928,12 @@
           "pixel": [
             695.0,
             733.0
+          ]
+        },
+        "wire_11": {
+          "pixel": [
+            1018.0,
+            241.0
           ]
         }
       }
@@ -843,6 +1140,55 @@
             300.0
           ],
           "read": "L1"
+        },
+        {
+          "object": "landmark.right_step",
+          "pixel": [
+            1304.8,
+            181.5
+          ]
+        },
+        {
+          "object": "landmark.left_step",
+          "pixel": [
+            531.8,
+            178.0
+          ]
+        },
+        {
+          "object": "landmark.cable_hole",
+          "pixel": [
+            1208.2,
+            81.5
+          ]
+        },
+        {
+          "object": "landmark.right_bracket_rear_bolt",
+          "pixel": [
+            1277.5,
+            116.2
+          ]
+        },
+        {
+          "object": "landmark.right_bracket_front_bolt",
+          "pixel": [
+            1277.0,
+            48.5
+          ]
+        },
+        {
+          "object": "landmark.left_bracket_rear_bolt",
+          "pixel": [
+            563.4,
+            136.6
+          ]
+        },
+        {
+          "object": "landmark.left_bracket_front_bolt",
+          "pixel": [
+            563.4,
+            69.8
+          ]
         }
       ],
       "image": {
@@ -1009,22 +1355,40 @@
             772.0
           ]
         },
+        "plate_bend": {
+          "pixel": [
+            1250.5,
+            221.7
+          ]
+        },
+        "plate_front_corner": {
+          "pixel": [
+            1117.6,
+            114.1
+          ]
+        },
+        "plate_side_corner": {
+          "pixel": [
+            1264.6,
+            197.7
+          ]
+        },
+        "plate_slot_mouth": {
+          "pixel": [
+            1225.1,
+            231.6
+          ]
+        },
         "t10": {
           "pixel": [
             971.0,
             100.0
           ]
         },
-        "t11": {
+        "wire_11": {
           "pixel": [
-            1283.0,
-            188.0
-          ]
-        },
-        "t12": {
-          "pixel": [
-            1172.0,
-            232.0
+            1276.0,
+            251.0
           ]
         }
       }
@@ -8444,6 +8808,12 @@
             998.1
           ]
         },
+        "cable_hole": {
+          "pixel": [
+            1046.5,
+            1779.6
+          ]
+        },
         "h0": {
           "pixel": [
             444.9,
@@ -8754,6 +9124,42 @@
           "pixel": [
             963.6,
             1189.0
+          ]
+        },
+        "left_bracket_front_bolt": {
+          "pixel": [
+            331.6,
+            1807.0
+          ]
+        },
+        "left_bracket_rear_bolt": {
+          "pixel": [
+            340.0,
+            1722.4
+          ]
+        },
+        "left_step": {
+          "pixel": [
+            305.0,
+            1674.0
+          ]
+        },
+        "right_bracket_front_bolt": {
+          "pixel": [
+            1127.3,
+            1822.8
+          ]
+        },
+        "right_bracket_rear_bolt": {
+          "pixel": [
+            1120.3,
+            1734.4
+          ]
+        },
+        "right_step": {
+          "pixel": [
+            1143.3,
+            1660.5
           ]
         },
         "slit": {
@@ -10394,6 +10800,12 @@
             597.8
           ]
         },
+        "cable_hole": {
+          "pixel": [
+            524.9,
+            1839.0
+          ]
+        },
         "h0": {
           "pixel": [
             1135.7,
@@ -10794,6 +11206,42 @@
           "pixel": [
             564.0,
             1394.9
+          ]
+        },
+        "left_bracket_front_bolt": {
+          "pixel": [
+            1076.9,
+            1873.3
+          ]
+        },
+        "left_bracket_rear_bolt": {
+          "pixel": [
+            1076.9,
+            1816.9
+          ]
+        },
+        "left_step": {
+          "pixel": [
+            1109.7,
+            1787.6
+          ]
+        },
+        "right_bracket_front_bolt": {
+          "pixel": [
+            467.3,
+            1864.0
+          ]
+        },
+        "right_bracket_rear_bolt": {
+          "pixel": [
+            467.3,
+            1803.5
+          ]
+        },
+        "right_step": {
+          "pixel": [
+            443.0,
+            1751.5
           ]
         },
         "slit": {
@@ -11620,6 +12068,12 @@
             790.1
           ]
         },
+        "cable_hole": {
+          "pixel": [
+            578.5,
+            1900.5
+          ]
+        },
         "h100": {
           "pixel": [
             1009.2,
@@ -11912,6 +12366,42 @@
           "pixel": [
             585.9,
             1583.9
+          ]
+        },
+        "left_bracket_front_bolt": {
+          "pixel": [
+            1105.6,
+            1928.6
+          ]
+        },
+        "left_bracket_rear_bolt": {
+          "pixel": [
+            1109.4,
+            1890.9
+          ]
+        },
+        "left_step": {
+          "pixel": [
+            1142.3,
+            1870.5
+          ]
+        },
+        "right_bracket_front_bolt": {
+          "pixel": [
+            523.1,
+            1914.4
+          ]
+        },
+        "right_bracket_rear_bolt": {
+          "pixel": [
+            519.3,
+            1877.6
+          ]
+        },
+        "right_step": {
+          "pixel": [
+            490.8,
+            1842.8
           ]
         },
         "slit": {
@@ -13701,10 +14191,6 @@
           "read": "h118"
         }
       ],
-      "extrapolation": [
-        "machine eight",
-        "machine nine"
-      ],
       "page": "machine eight",
       "read": "h118"
     },
@@ -15337,10 +15823,6 @@
           "read": "h118"
         }
       ],
-      "extrapolation": [
-        "machine eight",
-        "machine nine"
-      ],
       "page": "machine eight",
       "read": "h118"
     },
@@ -15770,23 +16252,13 @@
       "checks": [
         {
           "page": "machine nine",
-          "read": "t11"
+          "read": "wire_11"
         }
       ],
       "page": "machine eight",
-      "read": "t11"
-    },
-    "switch.trough-2-left-12.placement-1": {
-      "checks": [
-        {
-          "page": "machine nine",
-          "read": "t12"
-        }
-      ],
-      "page": "machine eight",
-      "read": "t12"
+      "read": "wire_11"
     }
   },
-  "read_by": "Openings and inserts: centroids of outlines traced by program on each image. The trough slot, the lane slot, the switches of the trough, the lock pin and the two targets: an independent reader on gridded enlargements (placement-reads). Openings on machines eight, ten and three: outlines of a bare board matched by program. The controls of machine nine and lamp insert 1 on machines eight and nine: read by eye.",
+  "read_by": "Openings and inserts: centroids of outlines traced by program on each image. The trough slot, the lane slot, the switches of the trough, the lock pin and the two targets: an independent reader on gridded enlargements (placement-reads). Openings on machines eight, ten and three: outlines of a bare board matched by program. The controls of machine nine and lamp insert 1 on machines eight and nine: read by eye. The landmarks, the trough switches and the trough drawing were read by the curator and, without knowledge of those reads or of any coordinate, by a second reader on gridded tiles. Both sets are retained in trough/reads.json.",
   "version": 1
 }

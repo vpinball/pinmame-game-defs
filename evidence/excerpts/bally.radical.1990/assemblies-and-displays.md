@@ -88,6 +88,12 @@ The diagram labels the upper assembly 5647-12073-00 MICROSWITCH, whereas the lis
 right-switch row says 5647-12073-08. Both readings are preserved. The two trough contacts are
 distinct from the outhole contact; a ball stack's first InitSw argument is not another trough sensor.
 
+The diagram shows both contacts from below. The large B-13623 MOUNTING PLATE has a narrow slot of its own;
+the 5647-09957-00 MICROSWITCH stands on it, and the A-5844-44 SW WIRE & BRKT ends in that slot with a short
+piece along the slot. Apart from the plate, the 5647-12073-00 MICROSWITCH hangs on the 01-8652 BRACKET, and its
+long lever crosses the A-8645 SW WIRE & BRKT, whose wire runs over to the line of the slot and ends there. The
+diagram prints no switch numbers.
+
 ## PDF 73, printed 2-19: Diverter Assembly (Right Ball Gate), B-13496-1
 
 | Item | Part No. | Description |
