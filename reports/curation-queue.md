@@ -262,7 +262,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 256 | 1990 | Whirlwind | Williams | author_ready | 100% |
 | 257 | 1989 | Atlantis | Bally | partial | 94% |
 | 258 | 1989 | Elvira and the Party Monsters | Bally | partial | 69% |
-| 259 | 1989 | Mousin' Around! | Bally | partial | 88% |
+| 259 | 1989 | Mousin' Around! | Bally | partial | 94% |
 | 260 | 1989 | Transporter the Rescue | Bally | partial | 88% |
 | 261 | 1989 | Monday Night Football | Data East | partial | 19% |
 | 262 | 1989 | Playboy 35th Anniversary | Data East | partial | 69% |

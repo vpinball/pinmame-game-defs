@@ -19,6 +19,7 @@ lanes gate.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -28,6 +29,7 @@ from typing import Any
 from urllib.parse import quote
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
+import mousin_around_register as register
 from pinmame_flipper_column import (
 	VPM_CORE_SHA256,
 	VPM_LIBRARY_SOURCE,
@@ -76,6 +78,15 @@ VPX_SCRIPT_SOURCE = "vpx-script.mousin-around-herweh-1-0"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.mousin-around-herweh-1-0"
 VPX_CORPUS_SOURCE = "vpx-script.ffec259adb8149d5"
 VPX_STANDALONE_SOURCE = "vpx-script.c3b3d0bde70f1aa3"
+
+BOARD_PHOTOS = "photo.mousin-around.boards-and-machines"
+REGISTER_SOURCE = "measurement.mousin-around.photo-register"
+CAMERA_SOURCE = "measurement.mousin-around.back-panel-cameras"
+PATCH_SOURCE = "author.mousin-around.competition"
+PHOTO_DIRECTORY = "playfield-photographs-2026-12-25"
+# SHA-256 of the retained pictures' manifest.json.
+PHOTO_MANIFEST_SHA256 = "626d9a74182af0187e82dd55ea19f37e62d7607227b6e3de947656d741a71df3"
+TILT_TOPIC_SHA256 = "fac9ceef1b3f69dff1386a1ac7eb41fdc5bc8b6f66299e3dd9ff36c59a26a827"
 
 VPXTABLE_REVISION = "0c036bb61b4b4e8c778c37559f6795df8cd1521e"
 STANDALONE_REVISION = "15d112648a1b94b9f59eb8b3c335d57283653c50"
@@ -137,11 +148,13 @@ DRIVER_COMPATIBILITY = {
 		"evidence).",
 	),
 	"mousn_l4c": (
-		"unknown",
+		"identical",
 		"2019 community \"LA-4C Competition MOD\": patched LA-4 game ROMs (the pinned source loads the patch d87f set and keeps "
 		"the patch 0a45 and f51e sets as comments; a further Rev 5.0 of October 2021 is mentioned but not loaded). " + _SHARED +
-		" Shared game data proves PinMAME routes it like the production machine; its archive is not in the local ROM corpus, "
-		"so its service tests, which name every address the ROM drives, could not be compared.",
+		" The author's topic describes a patch of the LA-4 software alone: new center-ramp scoring and a choice for the motor bank "
+		"at adjustment 33, with no change to the machine, and an owner ran it on a machine at a tournament in January 2020 "
+		"(excerpt competition-author). The compatibility rests on that release and on the shared game data; the archive is "
+		"not in the local ROM corpus, so its service tests were not run.",
 	),
 }
 
@@ -240,19 +253,13 @@ CABINET_SWITCH_ROLES = {
 
 # --- Retained-table objects in VPX units (bounds 964 x 2162).
 DRAIN = (456.749, 2080.9575)
-BALL_RELEASE = (830.0902, 1876.4113)
 RIGHT_TRAP = (808.228, 884.1773)
 LEFT_TRAP = (168.4438, 352.1403)
 MOUSE_HOLE = (735.5594, 37.6466)
-KICKBACK_KICKER = (42.8752, 1750.6572)
-MOTOR_BANK_MIDDLE = (437.8127, 968.5033)
-DIVERTER_ARM = (382.9156, 124.2674)
-TOP_GATE = (613.1231, 229.3609)
 BUMPERS = {52: (369.7802, 565.9415), 53: (574.7341, 568.1612), 54: (471.887, 751.6578)}
 SLINGS = {55: (216.8619, 1562.7523), 56: (641.4618, 1564.7176)}
-FLASHER_28_DOME = (875.889, 83.2223)
 
-# Switch placements: the object the script binds to each address.
+# Table objects the script binds to each switch address. They identify the parts; the photo register measures them.
 SWITCH_OBJECTS = {
 	9: ("Kicker Drain", DRAIN),
 	14: ("Trigger sw14", (904.0748, 1909.05)), 15: ("Trigger sw15", (708.3034, 270.0019)),
@@ -277,33 +284,38 @@ SWITCH_OBJECTS = {
 	55: ("Wall LeftSlingshot (drag-point mean)", SLINGS[55]), 56: ("Wall RightSlingshot (drag-point mean)", SLINGS[56]),
 	59: ("Kicker MouseHole", MOUSE_HOLE), 60: ("Trigger sw60", (675.9501, 32.8719)), 61: ("Trigger sw61", (619.568, 32.8719)),
 }
-# Documented projections: a sensor with no table object of its own, placed on its own mechanism's object.
-SWITCH_PROJECTIONS = {
-	11: (BALL_RELEASE, (
-		"Projected onto the table's ball-release kicker (Kicker BallRelease, object centre): the retained script models the "
-		"trough as one three-ball cvpmBallStack (bsTrough.InitSw 0, 11, 12, 13 with InitKick BallRelease, script lines "
-		"191-196) and has no object per trough position. The switch drawing places 11 at the right end of the trough."
-	)),
-	12: (BALL_RELEASE, "Projected onto the table's ball-release kicker (Kicker BallRelease); see switch 11."),
-	13: (BALL_RELEASE, "Projected onto the table's ball-release kicker (Kicker BallRelease); see switch 11."),
-	33: (RIGHT_TRAP, (
-		"Projected onto the table's right trap kicker (Kicker rightTrap41), the ball eater whose up/down switch this is "
-		"(part of B-20-9629); the script writes it from its trap routines (lines 615-708) and has no object for it."
-	)),
-	34: (LEFT_TRAP, (
-		"Projected onto the table's left trap kicker (Kicker leftTrap42), the ball eater whose up/down switch this is (part "
-		"of B-20-9629); the script writes it from its trap routines (lines 615-708) and has no object for it."
-	)),
-	43: (MOTOR_BANK_MIDDLE, (
-		"Projected onto the middle target of the table's motorized bank (Primitive pTarget30, object position): the motor "
-		"limit switches sit on the motor under the playfield, and the script writes 43 and 50 from its motor-bank timer "
-		"(lines 751-821)."
-	)),
-	50: (MOTOR_BANK_MIDDLE, "Projected onto the middle target of the table's motorized bank (Primitive pTarget30); see switch 43."),
-	49: (DIVERTER_ARM, (
-		"Projected onto the table's diverter arm (Primitive pDiverterArm, object position), the moving part of the C-12902-1 "
-		"Ball Deflector whose A-12953 Mini Switch this is; the script toggles 49 on each diverter pulse (lines 709-745)."
-	)),
+# Switches that keep the table's coordinate: nothing else places them.
+TABLE_ONLY_SWITCHES = {
+	35: (
+		"The switch location drawing's leader 35 ends on a bar behind the target bank at (0.453, 0.439), 0.005 from the trigger, but "
+		"whether that bar is the switch is not certain, and no photograph found shows the switch."
+	),
+	46: (
+		"The switch hangs from the right ramp's return, which the location drawings do not draw, and no photograph found shows it "
+		"together with enough of the playfield to measure it."
+	),
+}
+# What a measured opening means for the switch, beyond the reading that the register names.
+SWITCH_PLACE_NOTES = {
+	9: "The drained ball rests in that notch until the outhole kicker (1) moves it.",
+	11: "That is where the lead ball waits; on the undersides the tip of this switch's wire reaches it.",
+	12: (
+		"The two switches of the plate under the trough (B-8925) share that projection. On two undersides the plate at the rear, whose "
+		"wire is the A-5844-44 of the Ball Trough Switches page, reaches the middle ball."
+	),
+	13: "It shares switch 12's projection: the plate at the front, with the A-5844-45 wire, reaches the third ball.",
+	15: "The switch works through that slot.", 16: "It has no slot: the holes hold the switch beside the lane.",
+	33: "The switch is part of the ball eater (B-20-9629) that stands in that window.",
+	34: "The switch is part of the ball eater (B-20-9629) that stands in that window.",
+	36: "The standup target stands in that opening.",
+	41: "The switch is part of the ball eater (B-20-9629) that stands in that window.",
+	42: "The switch is part of the ball eater (B-20-9629) that stands in that window.",
+	43: "The limit switches sit on the motor below the bank and are projected onto its window.",
+	49: "The diverter's shaft passes the board there; its Mini Switch sits on the same C-12902-1 assembly.",
+	50: "The limit switches sit on the motor below the bank and are projected onto its window.",
+	52: "The jet's skirt switch lies below its middle.", 53: "The jet's skirt switch lies below its middle.", 54: "The jet's skirt switch lies below its middle.",
+	55: "Both switches of the sling, kicker and score, reach the rubber through holes of their own; the drawing gives them one number.",
+	56: "Both switches of the sling, kicker and score, reach the rubber through holes of their own; the drawing gives them one number.",
 }
 SWITCH_OBJECT_NOTES = {
 	9: "The script's Drain_Hit pulses 9 (lines 347-353).",
@@ -311,11 +323,13 @@ SWITCH_OBJECT_NOTES = {
 	42: "The script's trap routine sets 42 while a ball rests in the left trap and clears it when the trap kicks it out (lines 615-708).",
 	59: (
 		"The script's MouseHole_Hit sets 59 (lines 589-592) and SolMouseHoleRelease clears it as the hole kicks (lines 593-600). "
-		"The manual puts the mouse hole on the back panel (\"Solenoid #16 is on the Back Panel\"); the table stands its kicker at "
-		"the top edge of the playfield."
+		"The manual puts the mouse hole on the back panel (\"Solenoid #16 is on the Back Panel\"). The ball rolls from Mouse Hole "
+		"Enter (32) at the left to the drop kick (16) at the right, and the ROM fires 16 on 59, so 59 is the switch beside the "
+		"kick. The switch location drawing's callouts run 59, 60, 61 from the left, the other way round; the author of the LA-4C "
+		"patch, who owns the game, calls that diagram's switch numbers incorrect."
 	),
-	60: "The second and third mouse-hole lock switches stand behind the first along the table's back-panel lane.",
-	61: "See switch 60.",
+	60: "The second lock switch, up the tray from the first.",
+	61: "The third lock switch, the farthest up the tray.",
 }
 
 # --- Solenoid Table (printed page 2-30) and Solenoid/Flashers list (printed page 2-31).
@@ -380,7 +394,7 @@ SOLENOID_WIRE = {
 CONTROLLED = {
 	9: ("1P12-1", "5J2-9: 5J6-9: 2J4-3", "Q17"), 10: ("1P12-2", "5J2-8: 5J6-8: 2J4-5", "Q9"),
 	11: ("1P12-4", "5J2-6: 5J6-7: 2J4-6", "Q16"), 12: ("1P12-5", "5J2-5", "Q8"),
-	13: ("1P12-6", "5J2-4: 5J6-5", "Q15"), 14: ("1P12-7", "5J2-4: 5J6-3", "Q7"),
+	13: ("1P12-6", "5J2-4: 5J6-5", "Q15"), 14: ("1P12-7", "5J2-3: 5J6-3", "Q7"),
 	15: ("1P12-8", "5J2-2: 5J6-2", "Q14"), 16: ("1P12-9", "5J2-1: 5J6-1", "Q6"),
 	17: ("1P19-7", "5J3-7: 5J7-7", "Q75"), 18: ("1P19-4", "5J3-6: 5J7-6", "Q71"), 19: ("1P19-3", "5J3-3: 5J7-3", "Q73"),
 	20: ("1P19-6", "5J3-4: 5J7-5", "Q69"), 21: ("1P19-8", "5J3-2:5J7-2", "Q77"), 22: ("1P19-9", "5J3-1: 5J7-1", "Q79"),
@@ -392,8 +406,8 @@ SOLENOID_PART = {
 	11: "5580-12145-01", 12: "5580-09555-01", 13: "AE-24-900", 14: "AE-23-800", 15: "#89 flashlamps", 16: "AE-26-1200",
 	17: "AE-23-800", 18: "AE-26-1500", 19: "AE-23-800", 20: "AE-26-1500", 21: "AE-23-800", 22: "SM2-35-4000",
 }
-# The Solenoid Table's quantity suffix (p = playfield, b = printed without a legend entry).
-FLASHLAMP_QUANTITY = {25: 2, 26: 2, 27: 1, 28: 1, 29: 1, 30: 1, 31: 1, 32: 2, 15: 1}
+# The Solenoid Table's quantity suffix (p = playfield, b = printed without a legend entry), where nothing contradicts it.
+FLASHLAMP_QUANTITY = {25: 2, 26: 2, 27: 1, 28: 1, 29: 1, 32: 2, 15: 1}
 SOLENOID_KIND = {
 	1: "coil", 2: "coil", 3: "coil", 4: "coil", 5: "coil", 6: "coil", 7: "coil", 8: "coil", 9: "gi", 10: "gi",
 	11: "relay", 12: "relay", 13: "coil", 14: "coil", 15: "flasher", 16: "coil", 17: "coil", 18: "coil", 19: "coil",
@@ -440,79 +454,64 @@ SOLENOID_CALLBACKS = {
 	),
 	32: "Flash 32 (line 329), fading fLight32 only (InitFlasher, line 911)",
 }
-# Placements: (object, coordinate in VPX units) per bulb or effect location.
-SOLENOID_OBJECTS = {
-	1: [("Kicker Drain", DRAIN)], 2: [("Kicker BallRelease", BALL_RELEASE)],
-	3: [("Kicker rightTrap41", RIGHT_TRAP)], 5: [("Kicker rightTrap41", RIGHT_TRAP)],
-	4: [("Kicker leftTrap42", LEFT_TRAP)], 8: [("Kicker leftTrap42", LEFT_TRAP)],
-	11: [("Primitive pTarget30, the bank's middle target (object position)", MOTOR_BANK_MIDDLE)],
-	13: [("Kicker Kickback", KICKBACK_KICKER)], 14: [("Primitive pDiverterArm (object position)", DIVERTER_ARM)],
-	16: [("Kicker MouseHole", MOUSE_HOLE)],
-	17: [("Bumper Bumper52", BUMPERS[52])], 19: [("Bumper Bumper53", BUMPERS[53])], 21: [("Bumper Bumper54", BUMPERS[54])],
-	18: [("Wall LeftSlingshot (drag-point mean)", SLINGS[55])], 20: [("Wall RightSlingshot (drag-point mean)", SLINGS[56])],
-	22: [("Gate GateTopRight", TOP_GATE)],
-	15: [("Primitive pBulb12 (hidden bulb under fBulb15)", (438.8021, 847.5373))],
-	25: [("Primitive pBulb5 (bulb under fBulb25)", (721.3393, 1728.1726))],
-	26: [("Primitive pBulb2 (bulb under fBulb26)", (138.0832, 1726.6729))],
-	28: [("Primitive pFlasher28 (dome, object position)", FLASHER_28_DOME)],
-	29: [("Primitive pBulb22 (bulb under fBulb29)", (863.2949, 163.3134))],
-}
-# Placements that are documented projections rather than the device's own table object.
-SOLENOID_PROJECTED = {
-	1: "the drain kicker the script's ball stack receives balls on; the B-8039-2 outhole kicker coil has no object of its own",
-	2: "the ball-release kicker the script kicks from; the C-9638-1 feeder coil has no object of its own",
-	3: "the right trap's kicker; the ball eater's AE-26-1400 up coil sits under the playfield and has no object of its own",
-	5: "the right trap's kicker; the ball eater's SM1-28-800 down coil sits under the playfield and has no object of its own",
-	4: "the left trap's kicker; the ball eater's AE-26-1400 up coil sits under the playfield and has no object of its own",
-	8: "the left trap's kicker; the ball eater's SM1-28-800 down coil sits under the playfield and has no object of its own",
-	11: "the motorized bank's middle target; the motor and its relay sit under the playfield and have no object of their own",
-	14: "the diverter arm; the C-12902-1 Ball Deflector's AE-23-800 coil has no object of its own",
+# What a measured opening means for the coil, beyond the reading that the register names.
+SOLENOID_PLACE_NOTES = {
+	1: "The B-8039-2 outhole kicker below the board moves the ball that rests in that notch.",
+	2: "The C-9638-1 feeder kicks the lead ball out of the trough at that end.",
+	3: "The coil sits below the board on the ball eater that stands in that window.",
+	4: "The coil sits below the board on the ball eater that stands in that window.",
+	5: "The coil sits below the board on the ball eater that stands in that window.",
+	8: "The coil sits below the board on the ball eater that stands in that window.",
+	11: "The motor and its relay sit below the board; the bank they move stands in that window.",
+	13: "The kickback lies in the recess, and its plunger enters the outlane there; the switch location drawing draws the plunger's tip 0.004 from it.",
+	14: "The diverter's shaft passes the board there; the coil sits on the same C-12902-1 assembly.",
+	17: "The jet stands over its middle.", 18: "The kicker's arm works through that slot.", 19: "The jet stands over its middle.",
+	20: "The kicker's arm works through that slot.", 21: "The jet stands over its middle.",
+	22: "The gate's wire is worked through that slot.",
 }
 FLASHER_NOTES = {
 	15: (
 		"The Solenoid Table prints \"#89 flashlamps\" with quantity 1p, and the function \"Center Flashers\" in the plural; the "
-		"quantity follows the 1p. The placement is the table's bulb primitive pBulb12 under fBulb15, which the table "
-		"hides (is_visible false); it is the only bulb the script lights for this address. Pinned PinMAME types 15 and 16 as "
-		"#89 bulbs (s11.c mousn_ block); 16 is the Mouse Hole Exit coil, so that typing is right for 15 only."
+		"quantity follows the 1p. The solenoid drawing's callout 15 leads to this circle, the middle and largest of three. Pinned "
+		"PinMAME types 15 and 16 as #89 bulbs (s11.c mousn_ block); 16 is the Mouse Hole Exit coil, so that typing is right for "
+		"15 only."
 	),
 	25: (
-		"The Solenoid Table prints 2p: two playfield bulbs. The solenoid drawing prints callout 01C twice, once at each edge, "
-		"while the retained table models one bulb (pBulb5 under fBulb25 beside the right flipper), which is the one placement; "
-		"the second bulb has no table object."
+		"The Solenoid Table prints 2p, two playfield bulbs, and the solenoid drawing prints callout 01C twice, one leader to each "
+		"hole. On two undersides each hole has a flash lamp socket with a dark and an orange wire, as the schematic's Blk-Brn and Orn; "
+		"the stripe of the dark wire cannot be read. The retained table models the right one alone (pBulb5 under fBulb25) and puts a G.I. bulb, GIBulb17, near the left one."
 	),
 	26: (
-		"The Solenoid Table prints 2p: two playfield bulbs. The retained table models one (pBulb2 under fBulb26 beside the "
-		"left flipper), which is the one placement; the second bulb has no table object."
+		"The Solenoid Table prints 2p, two playfield bulbs. The solenoid drawing's callout 02C leads to the first hole. The second "
+		"is a flasher hole that no callout claims. Three such holes are left over: the retained table lights the two at the rear, "
+		"beside the ramps, for 30 and 31, whose names are plural, and this one, beside the TRAP targets, for 30 as well. The "
+		"second bulb of 26 fits it by that count alone, so the placement stays observed; a picture in which the stripe of its "
+		"dark wire can be read (Blk-Red here, Blk-Blu for 30) would settle it."
+	),
+	27: (
+		"The Solenoid Table prints \"#89 flashlamps\" with quantity 1p, and the solenoid drawing's callout 03C leads to this hole. "
+		"The retained table lights a second bulb for it, pBulb10, at the left hole of 25."
 	),
 	28: (
 		"The Solenoid Table prints a #906 flashlamp with quantity 1b (the heading's legend names only d and p) and the "
-		"function \"Back Panel Flasher\". The retained table models it as a flasher dome at the top right of the playfield "
-		"(pFlasher28) whose position is the placement, the back-panel socket projected on the panel's plane."
+		"function \"Back Panel Flasher\"; it shines through the round amber insert (03-8149-16) at the right end of the back panel."
 	),
-	29: "The Solenoid Table prints 1p. The placement is the table's bulb pBulb22 under fBulb29 at the top right.",
-}
-UNPLACED_FLASHER_NOTES = {
-	27: (
-		"The Solenoid Table prints \"#89 flashlamps\" with quantity 1p, one playfield bulb, and the solenoid drawing one 03C "
-		"callout on the left edge, but the retained script lights two table bulbs for it, pBulb8 under fBulb27 at (44.1, 1264.4) and pBulb10 under fBulb27a at "
-		"(43.4, 904.2) VPX units, plus a bulbless light fLight27b. Which of the two is the machine's socket no source settles, "
-		"so the spatial key is omitted."
-	),
+	29: "The Solenoid Table prints 1p, the schematic \"Top Right Flashers\". The solenoid drawing's callout 05C leads to this hole.",
 	30: (
-		"The Solenoid Table prints 1p and the solenoid drawing one 06C callout on the right edge, between 05C and the right jet "
-		"bumper (19), but the retained script lights three table bulbs for it: pBulb11 under fBulb30 at (687.3, 372.7), pBulb21 "
-		"under fBulb30b at (786.0, 561.1) and pBulb23 under fBulb30a at (739.0, 936.2) VPX units. Which of them is the machine's "
-		"socket no source settles, so the spatial key is omitted."
+		"The solenoid drawing's callout 06C leads to the first hole. The Solenoid Table prints 1p, but the schematic calls the "
+		"load \"Right Ramp Flashers\" and the ROM \"RT. RAMP FLASHERS\", and the retained table also lights the second hole, a "
+		"flasher hole that no callout claims. No quantity is recorded and the second placement stays observed; a picture in which "
+		"its wires can be read as Blk-Blu would settle both."
 	),
 	31: (
-		"The Solenoid Table prints \"#89 flashlamp\" with quantity 1p under the plural function \"Left Ramp Flashers\", and the "
-		"Solenoid/Flashers list prints \"#89 Flashlamps\"; the retained script lights two table bulbs for it, pBulb28 under fBulb31 at (170.9, 468.0) "
-		"and pBulb13 under fBulb31a at (59.0, 297.8) VPX units. The count and the sockets stay unsettled, so the spatial key "
-		"is omitted."
+		"The solenoid drawing's callout 07C leads to the first hole. The Solenoid Table prints 1p under the plural function \"Left "
+		"Ramp Flashers\", which the schematic and the ROM share, and the retained table also lights the second hole, a flasher "
+		"hole that no callout claims. No quantity is recorded and the second placement stays observed; a picture in which its "
+		"wires can be read as Blk-Vio would settle both."
 	),
 	32: (
-		"The Solenoid Table prints 2p (the list says \"Timer Flashers\") and the solenoid drawing marks 08C on the right edge, "
-		"but the retained table lights only a bulbless light, fLight32, for it, so the spatial key is omitted."
+		"The Solenoid Table prints 2p, and the solenoid drawing's callout 08C leads to the large round insert that lamp 32 also "
+		"lights. One placement at the middle of the insert stands for both bulbs."
 	),
 }
 
@@ -617,29 +616,11 @@ LAMP_ROW_WIRING = {
 	4: ("RED-YEL", "1J6-5", "Q83"), 5: ("RED-GRN", "1J6-6", "Q84"), 6: ("RED-BLU", "1J6-7", "Q85"),
 	7: ("RED-VIO", "1J6-8", "Q86"), 8: ("RED-GRY", "1J6-9", "Q87"),
 }
-# Playfield G.I.: the bulb primitive under every GIBulbN light of the retained GIBulbs collection, plus the bulb-mesh
-# light in each jet bumper cap (GIBumperLights).
-GI_BULBS = (
-	("pBulb3 (GIBulb1)", (200.8505, 1770.3907)), ("pBulb24 (GIBulb2)", (51.3096, 1333.9236)),
-	("pBulb9 (GIBulb3)", (195.7371, 1638.8982)), ("pBulb1 (GIBulb4)", (162.1292, 1570.3989)),
-	("pBulb27 (GIBulb5)", (50.069, 1184.4529)), ("pBulb25 (GIBulb6)", (49.7146, 1085.7936)),
-	("pBulb4 (GIBulb7)", (658.2485, 1770.8356)), ("pBulb6 (GIBulb8)", (660.6439, 1643.4591)),
-	("pBulb7 (GIBulb9)", (690.2316, 1549.1819)), ("pBulb29 (GIBulb10)", (842.6863, 1288.7249)),
-	("pBulb16 (GIBulb11)", (842.9403, 1099.7227)), ("pBulb19 (GIBulb12)", (740.3066, 998.2328)),
-	("pBulb17 (GIBulb13)", (857.5576, 958.2907)), ("pBulb18 (GIBulb14)", (738.1997, 871.2863)),
-	("pBulb33 (GIBulb15)", (856.7675, 771.4264)), ("pBulb26 (GIBulb16)", (49.664, 986.7797)),
-	("pBulb30 (GIBulb17)", (35.9614, 855.1535)), ("pBulb31 (GIBulb18)", (383.1751, 851.9863)),
-	("pBulb32 (GIBulb19)", (493.4961, 852.0261)), ("pBulb43 (GIBulb20)", (268.1575, 370.9432)),
-	("pBulb44 (GIBulb21)", (367.7326, 371.2553)), ("pBulb42 (GIBulb22)", (468.6956, 371.2553)),
-	("pBulb41 (GIBulb23)", (570.1436, 368.4459)), ("pBulb14 (GIBulb24)", (622.5783, 388.7843)),
-	("pBulb15 (GIBulb25)", (621.5247, 449.8872)), ("pBulb20 (GIBulb27)", (833.5412, 559.1876)),
-	("pBulb40 (GIBulb28)", (54.8572, 217.215)), ("pBulb39 (GIBulb29)", (249.4523, 186.8789)),
-	("pBulb38 (GIBulb30)", (453.0534, 137.2012)), ("pBulb37 (GIBulb31)", (575.2201, 143.0149)),
-	("pBulb36 (GIBulb32)", (744.8333, 197.27)), ("pBulb35 (GIBulb33)", (855.9774, 268.3812)),
-	("pBulb34 (GIBulb34)", (901.8045, 383.2124)),
-	("l52b (left jet bumper cap)", (369.8499, 567.0652)), ("l53b (right jet bumper cap)", (573.324, 568.545)),
-	("l54b (lower jet bumper cap)", (471.9568, 752.0416)),
-)
+# Playfield G.I. sockets that keep the retained table's coordinate (placement suffix: bulb primitive, light, VPX position).
+GI_TABLE_ONLY = {
+	18: ("pBulb31 (GIBulb18)", (383.1751, 851.9863)),
+	19: ("pBulb32 (GIBulb19)", (493.4961, 852.0261)),
+}
 
 
 def _file_sha256(path: Path) -> str:
@@ -714,6 +695,82 @@ def located(identifier: str, role: str, points: list[tuple[float, float]], statu
 		for index, xy in enumerate(points, start=1)
 	]
 	return {"status": status, "placements": placements}
+
+
+@functools.lru_cache(maxsize=1)
+def register_result() -> dict[str, Any]:
+	return register.measure(register.load(), register.load(register.CAMERAS))
+
+
+@functools.lru_cache(maxsize=1)
+def register_places() -> dict[str, dict[str, Any]]:
+	return register.places(register_result())
+
+
+NUMBER_WORDS = {2: "two", 3: "three", 4: "four"}
+
+
+def place_method(name: str) -> tuple[str, tuple[str, ...]]:
+	"""How the register places one position, in words, and the sources of that position."""
+	seed, result, item = register.load(), register_result(), register_places()[name]
+	if name in result["positions"]:
+		entry = seed["positions"][name]
+		feature = seed["pages"][entry["page"]]["reads"][entry["read"]]["feature"]
+		text = f"measured on {NUMBER_WORDS[1 + len(entry['checks'])]} bare boards: {feature}"
+		if "extrapolation" in item:
+			text += ", outside the controls and accepted by the extrapolation rule"
+		return text, (BOARD_PHOTOS, REGISTER_SOURCE, MANUAL_SOURCE)
+	if name in result["drawn"]:
+		return (
+			f"measured on the switch location drawing alone, which draws the part inside the page's controls; no photograph found measures it, "
+			f"and the retained table's {item['object']} lies {item['offset']} away"
+		), (MANUAL_SOURCE, REGISTER_SOURCE, VPX_TABLE_SOURCE)
+	if item["status"] == "validated":
+		return (
+			f"on the back panel, x from two photographs of one machine; the Back Panel Assembly drawing puts its socket at x {item['drawing_x']}, "
+			f"{item['apart']} away"
+		), (BOARD_PHOTOS, CAMERA_SOURCE, REGISTER_SOURCE, MANUAL_SOURCE)
+	return "on the back panel, x from the Back Panel Assembly drawing alone", (MANUAL_SOURCE, REGISTER_SOURCE)
+
+
+def extrapolation_note(numbers: dict[int, str]) -> str:
+	"""The extrapolation figures of a device's placements, from the less favourable of the two boards."""
+	parts = []
+	for number, name in sorted(numbers.items()):
+		data = register_places()[name].get("extrapolation")
+		if data:
+			pages = list(data["pages"].values())
+			held = [page for page in pages if "held_out" in page]
+			parts.append((number, (
+				f"{max(page['beyond_hull'] for page in pages)} beyond the controls, held out over {min(page['hold_out_distance'] for page in held)}, "
+				f"worst error {max(page.get('worst_held_out_error', page.get('leave_one_out_max')) for page in pages)}, boards {data['disagreement']} apart"
+			)))
+	if not parts:
+		return ""
+	return " Extrapolation: " + "; ".join(f"{number}: {text}" if len(numbers) > 1 else text for number, text in parts) + "."
+
+
+def measured(identifier: str, role: str, table_only: dict[int, tuple[float, float]] | None = None) -> tuple[dict[str, Any], str]:
+	"""The spatial record of a device from the register, and the sentence that says how each position was found."""
+	stem = f"{identifier}.{role}"
+	numbers = {1: stem} if stem in register_places() else {}
+	numbers.update({int(name.rsplit(".", 1)[1]): name for name in register_places() if name.startswith(stem + ".")})
+	placements, methods = {}, {}
+	for number, name in numbers.items():
+		item, (text, refs) = register_places()[name], place_method(name)
+		placements[number] = {"id": name, "role": role, "space": "playfield", "x": item["x"], "y": item["y"], "provenance": provenance(*refs, status=item["status"])}
+		methods.setdefault(text, []).append(number)
+	for number, xy in (table_only or {}).items():
+		placements[number] = placement(f"{stem}.{number}", role, xy, "observed", VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, VPX_SCRIPT_SOURCE)
+	if not placements:
+		raise RuntimeError(f"the photo register does not place {stem}")
+	ordered = [placements[number] for number in sorted(placements)]
+	status = "validated" if all(item["provenance"]["status"] == "validated" for item in ordered) else "observed"
+	if len(methods) == 1:
+		sentence = f" Position{'s' if len(numbers) > 1 else ''} {next(iter(methods))}."
+	else:
+		sentence = " Positions: " + "; ".join(f"{', '.join(map(str, sorted(which)))} {text}" for text, which in methods.items()) + "."
+	return {"status": status, "placements": ordered}, sentence + extrapolation_note(numbers)
 
 
 def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
@@ -802,7 +859,8 @@ def source_records() -> list[dict[str, Any]]:
 				"renders. PDF 4 game rules; PDF 8 connector identification (System 11B); PDF 40-47 Test/Diagnostic Procedures; PDF "
 				"68-71 slingshot, feeder, outhole, shooter, trough, knocker, ball eater, drop kick and diverter assemblies; PDF 80-85 "
 				"the Lamp Matrix, Playfield Lamp Locations, Switch Matrix, Switches list, Solenoid Table and Solenoid/Flashers list "
-				"with their numbered location drawings."
+				"with their numbered location drawings; PDF 78 and 91 the Transfer Tray and Back Panel assemblies; PDF 113 the "
+				"solenoid schematic."
 			),
 			"license": "NOASSERTION", "attribution": "Bally Midway Mfg. Co.; hosted by the Internet Pinball Machine Database",
 			"rights": "NOASSERTION",
@@ -813,6 +871,8 @@ def source_records() -> list[dict[str, Any]]:
 				_excerpt("excerpt.mousin-around.switch-locations", "PDF page 83 (printed Switches 2-29), Switches parts list, note and drawing callouts", "switch-locations.md"),
 				_excerpt("excerpt.mousin-around.lamp-locations", "PDF page 81 (printed Lamp 2-27), Playfield Lamp Locations list, note and drawing callouts", "lamp-locations.md"),
 				_excerpt("excerpt.mousin-around.solenoid-flasher-locations", "PDF page 85 (printed Solenoids 2-31), Solenoid/Flashers list, note and drawing callouts", "solenoid-flasher-locations.md"),
+				_excerpt("excerpt.mousin-around.solenoid-schematic", "PDF page 113 (printed 3-19), Controlled, Special & Switched Solenoids schematic", "solenoid-schematic.md"),
+				_excerpt("excerpt.mousin-around.back-panel-assembly", "PDF pages 91 and 78 (printed 2-37 and 2-24), Back Panel Assembly and Transfer Tray", "back-panel-assembly.md"),
 				_excerpt("excerpt.mousin-around.mechanism-assemblies", "PDF pages 68-71 (printed 2-14 to 2-17), mechanism assembly parts lists", "mechanism-assemblies.md"),
 				_excerpt("excerpt.mousin-around.diagnostics-and-operation", "PDF pages 4, 8, 40 and 47, game rules, System 11B identification and Test/Diagnostic Procedures", "diagnostics-and-operation.md"),
 			],
@@ -845,14 +905,45 @@ def source_records() -> list[dict[str, Any]]:
 		for game in VARIANT_GAMES
 	] + [
 		{
+			"id": BOARD_PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/do-you-want-to-mouse-around-mousin-around-owners-club-all-welcome",
+			"sha256": PHOTO_MANIFEST_SHA256, "acquired_at": "2026-12-25T00:00:00Z",
+			"locator": (
+				"Bare boards of four owners, wired undersides of two machines, one finished machine's back panel from two directions and "
+				"two back panels from behind, from that topic and https://pinside.com/pinball/forum/topic/my-second-ground-up-restoration-mousin-around; "
+				"the hash is that of manifest.json beside the retained copies in "
+				f"external:pinmame-review-artifacts/mousin-around-1989/{PHOTO_DIRECTORY}, whose README.md names the post of each file"
+			),
+			"license": "NOASSERTION", "attribution": "Pinside members",
+			"excerpts": [_excerpt("excerpt.mousin-around.playfield-photographs", "What the retained photographs show", "playfield-photographs.md", transcribed_by="curator, read on enlargements of the photographs")],
+		},
+		{
+			"id": REGISTER_SOURCE, "kind": "human_review", "uri": f"internal:{register.SEED.relative_to(ROOT).as_posix()}",
+			"sha256": _file_sha256(register.SEED), "acquired_at": "2026-12-25T00:00:00Z",
+			"locator": "Pixel readings of the bare boards, the switch location drawing and the Back Panel Assembly with their controls, checked by tools/mousin_around_register.py; the raw readings are retained beside the pictures",
+			"license": "MIT", "attribution": "This repository",
+		},
+		{
+			"id": CAMERA_SOURCE, "kind": "human_review", "uri": f"internal:{register.CAMERAS.relative_to(ROOT).as_posix()}",
+			"sha256": _file_sha256(register.CAMERAS), "acquired_at": "2026-12-25T00:00:00Z",
+			"locator": "Pixel readings of two photographs of one machine and the controls that fit their cameras, evaluated by tools/photo_cameras.py and tools/photo_camera_stability.py",
+			"license": "MIT", "attribution": "This repository",
+		},
+		{
+			"id": PATCH_SOURCE, "kind": "human_review", "uri": "https://tiltforums.com/t/new-mousin-around-software-mod/4616",
+			"original_filename": "tilt-forums-4616.html", "sha256": TILT_TOPIC_SHA256, "acquired_at": "2026-12-25T00:00:00Z",
+			"locator": f"Posts 1-36, in which the author of the LA-4C patch releases it and answers its users; retained in external:pinmame-review-artifacts/mousin-around-1989/{PHOTO_DIRECTORY}",
+			"license": "NOASSERTION", "attribution": "soren and the members who posted in the topic",
+			"excerpts": [_excerpt("excerpt.mousin-around.competition-author", "Posts on releases, changes, use and the mouse hole switches, paraphrased", "competition-author.md", transcribed_by="curator, paraphrased from the retained page")],
+		},
+		{
 			"id": VPX_TABLE_SOURCE, "kind": "vpx_table",
 			"uri": "external:pinmame-vpx-sources/bally/mousin-around-1989/source/" + quote("Mousin_ Around! (Bally 1989).vpx"),
 			"original_filename": "Mousin_ Around! (Bally 1989).vpx", "sha256": TABLE_SHA256, "acquired_at": "2026-10-31T08:30:17Z",
 			"locator": (
 				"Retained known-working VPX recreation of the physical machine by Herweh (\"Development by Herweh 2019 for Visual "
 				"Pinball 10\", \"Version 1.0\", per the script header), copied from the contributor's table collection. Exact "
-				f"playfield bounds are {TABLE_BOUNDS}; normalized coordinates are x/964 and y/2162. Geometry authority for "
-				"script-bound table objects, read against the manual's numbered location drawings."
+				f"playfield bounds are {TABLE_BOUNDS}; normalized coordinates are x/964 and y/2162. Its insert lights are the frame to "
+				"which the photographs of the boards are fitted; its script-bound objects identify parts."
 			),
 			"license": "NOASSERTION", "attribution": "Herweh and the contributors credited in the script", "rights": "NOASSERTION",
 		},
@@ -1143,16 +1234,19 @@ def input_devices() -> list[dict[str, Any]]:
 			availability = "used"
 			extra["normally_closed"] = False
 			refs = (MANUAL_SOURCE, RUNTIME_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
-			if address in SWITCH_PROJECTIONS:
-				xy, reason = SWITCH_PROJECTIONS[address]
-				extra["spatial"] = located(identifier, "sensor", [xy], "observed", VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE)
-				notes += " " + reason
+			obj, xy = SWITCH_OBJECTS.get(address, (None, None))
+			if address in TABLE_ONLY_SWITCHES:
+				extra["spatial"] = located(identifier, "sensor", [xy], "observed", VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, VPX_SCRIPT_SOURCE)
+				notes += f" Placed at the retained table's {obj}, which the script binds to this address. {TABLE_ONLY_SWITCHES[address]}"
 			else:
-				obj, xy = SWITCH_OBJECTS[address]
-				extra["spatial"] = located(identifier, "sensor", [xy], "observed", VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE)
-				notes += f" Placed at the retained table's {obj}, which the script binds to this address."
-				if address in SWITCH_OBJECT_NOTES:
-					notes += " " + SWITCH_OBJECT_NOTES[address]
+				extra["spatial"], method = measured(identifier, "sensor")
+				notes += method
+				if address in SWITCH_PLACE_NOTES:
+					notes += " " + SWITCH_PLACE_NOTES[address]
+				if obj:
+					notes += f" The retained script binds the table's {obj} to this address."
+			if address in SWITCH_OBJECT_NOTES:
+				notes += " " + SWITCH_OBJECT_NOTES[address]
 		physical["notes"] = notes
 		extra["physical"] = physical
 		items.append(_device(identifier, label, "switch", "pinmame.input.switch", address, availability, refs, **extra))
@@ -1331,13 +1425,16 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			notes += (
 				" The playfield G.I. relay (5580-09555-01 on Relay Board C-11998-1, the table's note 4a). Energized means G.I. off: "
 				"pinned PinMAME types it as a reverse-acting #44 \"Playfield GI output\" and the retained script's SolGI(IsOff) "
-				"turns its G.I. off while it is on. This record cites no G.I. bulb list or layout from the manual; the placements are "
-				"the bulb under each light of the retained table's GIBulbs collection and the bulb-mesh light in each jet bumper "
-				"cap (GIBumperLights). A table's G.I. grouping is not the machine's wiring, so these placements stay observed and no "
-				"quantity is asserted."
+				"turns its G.I. off while it is on. The manual prints no G.I. bulb list. A placement is a hole that has a wired G.I. socket "
+				"below it on two undersides, or the cap of a jet bumper (34-36). The retained table has a bulb at 33 of these holes and "
+				"none at 37-39. Its GIBulb6 and GIBulb17 stand at holes through which the harness passes or which belong to a flasher, "
+				"so numbers 6 and 17 are not used. 18 and 19 keep the table's coordinates: the motor of the target bank hides them on "
+				"the undersides, and the drawn circles beside the center flasher lie 0.019 and 0.021 away. A picture of the underside "
+				"with that motor removed would settle them. No quantity is asserted."
 			)
 			extra_roles = ["gi.playfield"]
-			spatial = located(identifier, "emitter", [xy for _, xy in GI_BULBS], "observed", VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, VPX_SCRIPT_SOURCE, MANUAL_SOURCE)
+			spatial, method = measured(identifier, "emitter", {number: xy for number, (_, xy) in GI_TABLE_ONLY.items()})
+			notes += method
 			refs = (MANUAL_SOURCE, RUNTIME_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
 		elif address == 11:
 			notes += (
@@ -1356,10 +1453,13 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			extra_roles = ["internal.ac-select-relay"]
 			spatial = not_applicable("internal_nonvisual", MANUAL_SOURCE, CORE_SOURCE)
 		elif address == 13:
-			notes += " Rows 13 and 14 both print 5J2-4 as their first power connection; the render was checked and the digit is the same in each."
+			notes += " Rows 13 and 14 of the Solenoid Table both print 5J2-4 as their first power connection; the schematic (printed 3-19) agrees for 13."
 			handled = False
 		elif address == 14:
-			notes += " Rows 13 and 14 both print 5J2-4 as their first power connection; the render was checked and the digit is the same in each."
+			notes += (
+				" Rows 13 and 14 of the Solenoid Table both print 5J2-4 as their first power connection; the schematic (printed 3-19) "
+				"prints 5J2-3 for 14, the pin the table leaves out, and the wiring follows it."
+			)
 			handled = False
 		elif address == 16:
 			notes += (
@@ -1374,23 +1474,20 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				"associated parts (printed 2-14) print AE-26-1500; the part number follows the two agreeing pages."
 			)
 			handled = False
-		elif address in UNPLACED_FLASHER_NOTES:
-			notes += " " + UNPLACED_FLASHER_NOTES[address]
-			spatial = None
 		else:
 			handled = False
 		if not handled:
-			if address not in SOLENOID_OBJECTS:
-				raise RuntimeError(f"no spatial disposition for solenoid {address}")
-			objects = SOLENOID_OBJECTS[address]
-			role = "emitter" if kind in ("flasher", "gi", "lamp") else "effect"
-			spatial = located(identifier, role, [xy for _, xy in objects], "observed", VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE)
-			if address in SOLENOID_PROJECTED:
-				notes += f" Placed at the retained table's {objects[0][0]}, a documented projection onto {SOLENOID_PROJECTED[address]}."
-			elif kind == "flasher":
+			spatial, method = measured(identifier, "emitter" if kind == "flasher" else "effect")
+			notes += method
+			if address in SOLENOID_PLACE_NOTES:
+				notes += " " + SOLENOID_PLACE_NOTES[address]
+			if address in FLASHER_NOTES:
 				notes += " " + FLASHER_NOTES[address]
-			else:
-				notes += f" Placed at the retained table's {objects[0][0]}."
+			if address == 16:
+				notes += (
+					" That is the end of the drawn coil's plunger, where it meets the tray. A second photograph of a back panel from "
+					"behind, with its own points to fit it, would settle it."
+				)
 		if address == 7:
 			extra_roles = ["cabinet.knocker"]
 		physical["notes"] = notes
@@ -1421,6 +1518,13 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 	return items
 
 
+PANEL_LAMP_NOTE = (
+	" The drawing's socket stands left of the row's letters, outside the points that fit the drawing, and the insert {name} on the "
+	"panel is much wider than its bulb, so the photographs do not confirm the socket. A photograph of a back panel from behind with "
+	"points of its own to fit it would settle it."
+)
+
+
 def lamp_outputs() -> list[dict[str, Any]]:
 	items: list[dict[str, Any]] = []
 	for address in range(1, 65):
@@ -1448,11 +1552,19 @@ def lamp_outputs() -> list[dict[str, Any]]:
 		if address in LAMP_LIST_WORDING and LAMP_LIST_WORDING[address] != label:
 			notes += f" The Playfield Lamp Locations list prints \"{LAMP_LIST_WORDING[address]}\"."
 		if address in (41, 44, 48):
-			notes += " The Lamp Matrix prints a pair of bullets under the name and no legend for them."
+			notes += (
+				" The Lamp Matrix prints a pair of bullets under the names of 41, 44 and 48 and no legend for them. On two undersides the "
+				"insert of 44 and the opening of 48 have two sockets each, so the bullets mean two bulbs; one placement in the middle "
+				"stands for both."
+			)
 		if address == 41 or address == 44:
 			notes += f" The ROM calls it \"{ROM_LAMP_NAMES[address]}\"."
 		if address == 48:
-			notes += " The ROM calls it \"RIGHT RAMP\", so the label carries both names."
+			notes += (
+				" The ROM calls it \"RIGHT RAMP\", so the label carries both names. The lamp drawing's leader 48 ends on the round hole "
+				"above this opening, to which the solenoid drawing's 06C also leads and which has a single flasher socket. The opening is "
+				"the one with two sockets, and the retained table draws light l48 0.004 from it, so that leader is taken as misdrawn."
+			)
 		refs = (MANUAL_SOURCE, RUNTIME_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
 		extra: dict[str, Any] = {}
 		availability = "used"
@@ -1474,23 +1586,25 @@ def lamp_outputs() -> list[dict[str, Any]]:
 		elif 49 <= address <= 56:
 			notes += (
 				" The lamp page's note says \"#49-#56, Are on the Back Panel\": the MILLION letters, printed in reverse order "
-				"(N-O-I-L-L-I-M), and Build Jackpot stand on the back panel above the playfield. The retained table shows a "
-				f"backboard Flasher decal l{address} for it (LampTimer and BackboardLampTimer, lines 843-889), not a bulb, so it marks no socket and the "
-				"spatial key is omitted."
+				"(N-O-I-L-L-I-M), and Build Jackpot stand on the back panel above the playfield."
 			)
+			extra["spatial"], method = measured(identifier, "emitter")
+			notes += method
+			if address == 56:
+				notes += PANEL_LAMP_NOTE.format(name="BUILD JACKPOT")
 		elif address == 8:
 			notes += (
-				" The lamp page lists it among the playfield lamps 1-48, but no callout on its drawing carries the number 8, and the "
-				"retained table shows it as a backboard Flasher decal l8 together with the back-panel lamps 49-56 (LampTimer, lines "
-				"843-889). Whether it is a playfield insert or a back-panel lamp no source settles; either way the table draws no "
-				"bulb for it, so the spatial key is omitted."
+				" The lamp page lists it among the playfield lamps 1-48, but no callout on its drawing carries the number 8. It is on the "
+				"back panel: photographs show an insert JACKPOT at the left end of the MILLION row, and the Back Panel Assembly draws a "
+				"ninth socket behind it on the lamp board."
 			)
+			extra["spatial"], method = measured(identifier, "emitter")
+			notes += method + PANEL_LAMP_NOTE.format(name="JACKPOT")
 		else:
-			notes += (
-				" The retained table draws this insert with Light objects of its InsertLights collection (TimerInterval "
-				f"{address}) that show no bulb and sit on no bulb primitive, so under the bulb-picking rule they mark no socket and "
-				"the spatial key is omitted."
-			)
+			extra["spatial"], method = measured(identifier, "emitter")
+			notes += method + " The bulb below the insert is projected onto its middle."
+			if address != 48:
+				notes += " The lamp location drawing leads this number to the same insert."
 		physical: dict[str, Any] = {"notes": notes}
 		items.append(_device(
 			identifier, label, "lamp", "pinmame.output.lamp", address, availability, refs,
@@ -1674,7 +1788,7 @@ def drivers() -> list[dict[str, Any]]:
 	return items
 
 
-COVERAGE_MISSING = ["variant_differences", "spatial_placement"]
+COVERAGE_MISSING = ["spatial_placement"]
 
 
 def build() -> dict[str, Any]:
@@ -1691,7 +1805,7 @@ def build() -> dict[str, Any]:
 			"missing": COVERAGE_MISSING,
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
-				"physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "candidate",
+				"physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated",
 				"recreation_knowledge": "validated", "display_inventory": "validated", "spatial_placement": "observed",
 			},
 		},
@@ -1714,26 +1828,34 @@ def build() -> dict[str, Any]:
 
 
 SPATIAL_BLOCKERS = [
-	"Lamps 1-7 and 9-48: the retained table draws every playfield insert with Light objects that show no bulb and sit on no "
-	"bulb primitive, so under the bulb-picking rule no insert has a socket and their spatial keys are omitted. A table that "
-	"models the insert bulbs (the pinned corpus script of the later version 2.1 edit mentions 3D inserts, but that table is "
-	"not retained), or a measured lamp drawing, would place them.",
-	"Lamp 8 (Jackpot): the lamp page lists it among the playfield lamps but its drawing has no callout for it, and the table "
-	"shows it as a backboard decal with the back-panel lamps; its spatial key is omitted.",
-	"Lamps 49-56 (MILLION letters and Build Jackpot) stand on the back panel; the table shows them as backboard decals, not "
-	"bulbs, so their spatial keys are omitted.",
-	"Solenoids 27, 30 and 31 (Left Side, Right Ramp and Left Ramp flashers): the Solenoid Table prints one playfield bulb each, "
-	"but the table lights two, three and two bulbs for them, and no source says which is the machine's socket, so their spatial "
-	"keys are omitted.",
-	"Solenoid 32 (Timer Flasher): the Solenoid Table prints two playfield bulbs and the drawing marks 08C, but the table lights "
-	"only a bulbless light for it, so its spatial key is omitted.",
-	"Solenoids 25 and 26 (flipper flashers): the Solenoid Table prints two playfield bulbs each and the table models one, so "
-	"each keeps one observed placement and the second bulb has none.",
-	"Solenoid 10 (Playfield G.I. Relay): the 36 placements are the bulbs of the retained table's G.I. collections; this record "
-	"cites no G.I. layout from the manual and a table's grouping is not the machine's wiring, so they stay observed without a "
-	"quantity.",
-	"No placement was checked against the manual's numbered location drawings, whose callouts were read only for their order "
-	"along each edge; every located placement keeps the table's observed status.",
+	"Lamps 8 and 56 (Jackpot, Build Jackpot): the Back Panel Assembly drawing alone shows their sockets, left of the letters that fit "
+	"it, and the inserts in front of them are much wider than a bulb. A photograph of a back panel from behind, with points of its "
+	"own to fit it, would settle them.",
+	"Switches 32, 59, 60 and 61 and solenoid 16 (mouse hole): they hang behind the back panel, where the same drawing alone shows "
+	"them. Such a photograph from behind would settle them too.",
+	"Switches 35 and 46 (Center Ramp, Right Ramp Exit) keep the table's coordinates: the location drawing does not name the part drawn "
+	"at 35 with certainty and draws none for 46. A plan view of a machine with its ramps, in which both switches show, would settle them.",
+	"General illumination 18 and 19: the target bank's motor hides these sockets on both undersides, and the drawn circles lie 0.019 "
+	"and 0.021 from the table's bulbs. An underside with the motor removed would settle them.",
+	"The second placements of solenoids 26, 30 and 31: the flasher holes are measured, but their circuits rest on a count of holes and "
+	"on the table. A sharper picture of the undersides, in which the stripes of the dark wires can be read (Blk-Red, Blk-Blu, Blk-Vio), "
+	"would settle them and the number of bulbs of 30 and 31.",
+]
+
+
+# Largest movement along the back panel that tools/photo_camera_stability.py finds; the tests recompute it.
+CAMERA_STABILITY = {"letters": 0.011, "dome": 0.019}
+PROJECTIONS = [
+	("middle of the insert or opening above the bulb", ["lamps 1-7 and 9-48", "solenoid 32"]),
+	("one placement for two bulbs", ["lamps 41, 44 and 48", "solenoid 32"]),
+	("middle of the ball eater's window: its coils and switches sit on the mechanism below it", ["solenoids 3, 4, 5 and 8", "switches 33, 34, 41 and 42"]),
+	("middle of the target bank's window: its motor and limit switches sit below it", ["solenoid 11", "switches 43 and 50"]),
+	("middle of the trough opening: two switches on one plate below it", ["switches 12 and 13"]),
+	("the opening at which the coil below the board moves the ball", ["solenoids 1 and 2"]),
+	("the slot or hole through which the part works", ["solenoids 14, 18, 20 and 22", "switch 49"]),
+	("rear edge of the kickback's recess, where the plunger enters the outlane", ["solenoid 13"]),
+	("middle of the jet: coil, skirt switch and cap lamp", ["solenoids 17, 19 and 21", "switches 52-54", "general illumination 34-36"]),
+	("the rear edge of the board, for parts on or behind the back panel", ["lamps 8 and 49-56", "solenoids 16 and 28", "switches 32 and 59-61"]),
 ]
 
 
@@ -1790,90 +1912,81 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"not_applicable_inputs": {reason: sorted(values) for reason, values in sorted(na_inputs.items())},
 		"not_applicable_outputs": {reason: sorted(values, key=lambda item: (item["group"], item["address"])) for reason, values in sorted(na_outputs.items())},
 		"omitted_outputs": sorted(omitted, key=lambda item: (item["group"], item["address"])),
-		"projections": (
-			[{"group": "pinmame.input.switch", "address": address, "reason": reason} for address, (_, reason) in sorted(SWITCH_PROJECTIONS.items())]
-			+ [{"group": "pinmame.output.solenoid", "address": address, "reason": f"Projected onto {reason}."} for address, reason in sorted(SOLENOID_PROJECTED.items())]
-		),
+		"photo_register": {
+			"seed": register.SEED.relative_to(ROOT).as_posix(), "seed_sha256": _file_sha256(register.SEED),
+			"cameras": register.CAMERAS.relative_to(ROOT).as_posix(), "cameras_sha256": _file_sha256(register.CAMERAS),
+			**register.report(register.load(), register_result()),
+		},
+		"projections": [{"class": text, "devices": devices} for text, devices in PROJECTIONS],
 		"excluded_object_classes": [
-			"Light objects of the InsertLights collection (lN and lNa): insert lights that show no bulb and sit on no bulb primitive",
 			"Flasher objects l8 and l49-l56: backboard decals the script fades for the back-panel lamps",
-			"GIBulbN Light objects: glow lights over the G.I. bulb primitives, which are the placements",
-			"fLightN, fLightNa/b, fPlasticsLightN and fBulbN: flasher glow objects over and beside the bulb primitives, and the bulbless fLight27b and fLight32",
-			"l52a, l53a and l54a: bumper glow companions of the bulb-mesh lights l52b, l53b and l54b",
-			"Primitives pLeftTrap and pRightTrap: trap meshes baked at a local origin; the trap kickers are the placements",
+			"GIBulb6 and GIBulb17 with pBulb25 and pBulb30: their holes carry no G.I. socket",
+			"pBulb10, which the table lights for solenoid 27: the solenoid drawing gives that hole to 25",
+			"fLight27b, l52a, l53a and l54a: glow lights without a bulb",
 		],
 		"unresolved": [],
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
+	boards, panel = report["photo_register"], report["photo_register"]["back_panel"]
+	counts = report["placement_status_counts"]
+	pages = ", ".join(f"{key} ({page['controls']} controls, leave-one-out error at most {page['leave_one_out_max']})" for key, page in boards["pages"].items() if key.startswith("board"))
 	lines = [
-		"# Mousin' Around! (Bally, 1989) spatial review",
-		"",
-		"Status: the machine record stays `partial` at `machines/partial/bally/mousin-around-1989.json`; its spatial dimension "
-		f"stays open because of the {len(report['blockers'])} spatial blockers below.",
-		"",
-		f"The geometry source is the retained known-working `Mousin_ Around! (Bally 1989).vpx` by Herweh (version 1.0), SHA-256 "
-		f"`{TABLE_SHA256}`, whose embedded script (SHA-256 `{SCRIPT_SHA256}`) is the binding authority. Bounds are "
-		f"`{TABLE_BOUNDS}`; every coordinate is x/964 and y/2162, rounded to at most six places.",
-		"",
-		"## Evidence decisions",
-		"",
-		"- A switch placement is the centre of the table object the script binds to the address: a trigger, target, kicker, "
-		"bumper or slingshot wall.",
-		"- A flasher or G.I. placement is the bulb primitive the script lights (`pBulbN`), or the bulb-mesh light in a bumper cap, "
-		"or the back-panel flasher's dome; a light that sits on no bulb marks no socket.",
-		"- Sensors and coils with no table object of their own (the trough, trap up/down, motor-limit and diverter switches, and "
-		"the outhole, feeder, trap, motor and diverter drives) are documented projections onto their own mechanism's object.",
-		"- Where the table lights more bulbs for a flasher than the Solenoid Table prints, the spatial key is omitted rather than "
-		"guessing which one is the socket.",
-		"- Backbox and cabinet devices take controlled `not_applicable` records: the insert-board jackpot lamps 57-63, the insert "
-		"G.I. relay (9), the knocker, the A/C relay and its switch, the cabinet, flipper and diagnostic switches, the Country "
-		"jumper and both displays.",
-		"",
-		"## Explicit projections",
-		"",
+		"# Mousin' Around! (Bally, 1989) spatial review", "",
+		"Status: the machine record stays `partial` at `machines/partial/bally/mousin-around-1989.json`; `spatial_placement` is open "
+		f"because of the {len(report['blockers'])} blockers below.", "",
+		f"Placements: {', '.join(f'{value} {key}' for key, value in counts.items())}. Every used output has one.", "",
+		"## Boards", "",
+		f"`{boards['seed']}` holds pixel readings of the bare boards of four owners, made by independent readers from crops that name no part. "
+		"The outlines of the inserts fit each board to the lights that the retained table draws on them "
+		f"(`Mousin_ Around! (Bally 1989).vpx` by Herweh, SHA-256 `{TABLE_SHA256}`, bounds `{TABLE_BOUNDS}`): {pages}. "
+		f"`tools/mousin_around_register.py` checks every position on at least two boards with a limit of {boards['limit']}; no two boards differ by more "
+		f"than {boards['worst_disagreement_of_two_boards']}. {boards['measured_on_boards']} positions are measured this way, and each published coordinate is the "
+		"measurement, not the table's.", "",
+		"The manual's location drawings, the wired undersides and the script say which device a hole belongs to.", "",
+		f"{len(boards['extrapolated'])} of these positions lie outside the controls of a board and are accepted by the extrapolation rule of `docs/SPATIAL.md`:", "",
 	]
-	for entry in report["projections"]:
-		short = "Switch" if entry["group"] == "pinmame.input.switch" else "Solenoid"
-		lines.append(f"- {short} {entry['address']}: {entry['reason']}")
+	lines += [f"- `{name}`: {text}." for name, text in boards["extrapolated"].items()]
+	lines += ["", "Points of the board measured by the same rule, for the back panel and the cameras:", ""]
+	lines += [f"- `{name}` {text}." for name, text in boards["landmarks"].items()]
 	lines += [
-		"",
-		"## Counts",
-		"",
-		f"- Placements: {report['placement_count']} ({', '.join(f'{k} {v}' for k, v in report['placement_status_counts'].items())})",
-		f"- Located input addresses: {len(report['resolved_input_addresses'])}",
-		f"- Located output bindings: {len(report['resolved_output_bindings'])}",
-		f"- Outputs with an omitted spatial key: {len(report['omitted_outputs'])}",
+		"", "## One drawing alone", "",
+		"The switch location drawing (manual PDF page 83) is fitted by "
+		f"{boards['pages']['switch-drawing']['controls']} measured parts, the largest residual {boards['pages']['switch-drawing']['residual_max']}. These parts are validated on that "
+		"drawing alone: it draws the part itself inside its controls, no photograph found measures it, and the table's object agrees.", "",
+		"| Placement | x | y | Table object | Offset |", "| --- | ---: | ---: | --- | ---: |",
 	]
-	for reason, values in report["not_applicable_inputs"].items():
-		lines.append(f"- Inputs with a controlled `{reason}` record: {len(values)}")
-	for reason, values in report["not_applicable_outputs"].items():
-		lines.append(f"- Outputs with a controlled `{reason}` record: {len(values)}")
+	lines += [f"| `{name}` | {item['x']} | {item['y']} | {item['object']} | {item['offset']} |" for name, item in boards["drawn"].items()]
+	lines += ["", "Read on the same drawing and compared only:", ""]
+	lines += [f"- `{name}`: drawn at ({item['x']}, {item['y']}), {item['offset']} from {item['object']}{'' if item['enclosed'] else ', outside the controls'}." for name, item in boards["compared_with_the_drawing"].items()]
+	photos = ", ".join(f"{key} ({photo['controls']} controls, rms {photo['rms_pixels']} px, largest {photo['largest_pixels']} px)" for key, photo in panel["photographs"].items())
+	lines += [
+		"", "## Back panel", "",
+		f"Two photographs of one machine, {photos}, place the letters and the dome along the panel. The Back Panel Assembly drawing (manual PDF page 91), an "
+		"elevation from behind, is fitted to them, each part being left out of the fit that checks it. "
+		f"y is the rear edge of the board, {panel['rear_edge']}.", "",
+		"| Placement | Photographs x | Drawing x | Apart | y found by the cameras |", "| --- | ---: | ---: | ---: | ---: |",
+	]
+	lines += [f"| `{name}` | {item['x']} | {item['drawing_x']} | {item['apart']} | {item['located_y']} |" for name, item in panel["places"].items() if item["status"] == "validated"]
+	lines += ["", "On the drawing alone, and so observed: " + ", ".join(f"`{name}` at x {item['x']}" for name, item in panel["places"].items() if item["status"] == "observed") + ".", ""]
+	lines += [f"With other lenses and reads the letters and the dome move along the panel by at most {CAMERA_STABILITY['letters']} and {CAMERA_STABILITY['dome']} (`tools/photo_camera_stability.py`).", ""]
+	lines += ["## Projections", ""] + [f"- {item['class']}: {', '.join(item['devices'])}" for item in report["projections"]]
+	lines += ["", "## Counts", "", f"- Located input addresses: {len(report['resolved_input_addresses'])}", f"- Located output bindings: {len(report['resolved_output_bindings'])}"]
+	lines += [f"- Inputs with a controlled `{reason}` record: {len(values)}" for reason, values in report["not_applicable_inputs"].items()]
+	lines += [f"- Outputs with a controlled `{reason}` record: {len(values)}" for reason, values in report["not_applicable_outputs"].items()]
 	lines += ["", "## Blockers", ""] + [f"- {blocker}" for blocker in report["blockers"]]
-	lines += [
-		"",
-		"## Promotion decision",
-		"",
-		"Every controller address is enumerated with a semantic disposition, every printed wiring detail is recorded, the "
-		"mechanisms are covered, and polarity is settled by the ROM's Switch Levels test. Promotion to `author_ready` is "
-		"refused: the playfield inserts and several flashers have no socket in the retained table, the G.I. placements come "
-		"only from the table's grouping, no placement was checked against the manual's drawings, and the LA-4C competition "
-		"driver's ROM is not available, so `coverage.missing` is `[\"variant_differences\", \"spatial_placement\"]`. A table "
-		"that models the insert bulbs, measured lamp and flasher drawings, and the LA-4C ROM (whose service tests name every "
-		"address it drives) would close them.",
-		"",
-	]
+	lines += ["", "## Open placements", "", ", ".join(f"`{name}`" for name in report["unvalidated_placements"]) + ".", "", "## Promotion decision", "",
+		"Not promotable: the placements above are observed. Every other dimension is complete, so `coverage.missing` is `[\"spatial_placement\"]`.", ""]
 	return "\n".join(lines)
 
 
 KNOWLEDGE_TEXT = r'''# Bally Mousin' Around! (1989)
 
 Coverage: **partial**. Every controller address has a sourced disposition, wiring and polarity, and the
-mechanisms are documented; the record stays partial for `variant_differences` (the LA-4C competition
-driver's ROM is not available) and `spatial_placement` (no playfield insert has a socket in the retained
-table, several flashers are unplaced, and nothing was checked against the manual's drawings). This note
-is generated by `tools/curate_mousin_around.py`.
+mechanisms are documented. Almost every part is measured on bare boards; the record stays partial for
+`spatial_placement`, because fourteen placements rest on one source (see the spatial report). This note is
+generated by `tools/curate_mousin_around.py`.
 
 ## Identity
 
@@ -1886,7 +1999,8 @@ is generated by `tools/curate_mousin_around.py`.
 - Drivers: `mousn_l4` (LA-4, the parent and the driver the runs and the retained table use), `mousn_l1`
   (LA-1), `mousn_lu` (LU-1 Europe) and `mousn_l4c` (a 2019 community "LA-4C Competition MOD" of the LA-4
   game ROMs). LA-1 and LU-1 name every address exactly as LA-4 does except switch 37, which they call
-  "RAMP DRAIN" where LA-4 says "MADE LEFT RAMP". LA-4C's archive is not in the local ROM corpus.
+  "RAMP DRAIN" where LA-4 says "MADE LEFT RAMP". LA-4C changes rules and display text only and runs on an
+  unmodified machine, as its author's topic shows; its archive is not in the local ROM corpus.
 
 ## Platform facts a recreation needs
 
@@ -1940,10 +2054,14 @@ behind the bank. The retained script moves the bank over about 2 s each way.
 
 ### Mouse hole
 
-On the back panel: Mouse Hole Enter (32), three lock switches (59-61, C-13061) and the Mouse Hole Exit
-drop kick (16, B-13081, AE-26-1200). The ROM fires 16 about 0.93 s after 59 closes and retries about
-every 1.8 s while 59 stays closed. C-H-E-E-S-E opens the hole to build the Jackpot; MILLION opens it for
-a million.
+Behind the back panel. The ball enters the Transfer Tray (C-12923) at its left end, past Mouse Hole Enter
+(32), and rolls right to the Mouse Hole Exit drop kick (16, B-13081, AE-26-1200), which lifts it out of the
+arched door at the panel's right end. Three lock switches sit under the tray (C-13061): 59 beside the kick,
+then 60 and 61 up the tray. The switch location drawing's callouts run the other way round; the ROM fires 16
+on 59, and the author of the LA-4C patch, who owns the game, calls that diagram's numbers incorrect. He also
+reports that the jackpot is not awarded unless 32 closes first, with the factory software too. The
+ROM fires 16 about 0.93 s after 59 closes and retries about every 1.8 s while 59 stays closed. C-H-E-E-S-E
+opens the hole to build the Jackpot; MILLION opens it for a million.
 
 ### Diverter, kickback and top lanes gate
 
@@ -1954,18 +2072,27 @@ from 2.8 s after the first ball was served until the next ball's serve.
 
 ## Lamps and flashers
 
-- Lamps 1-48 are playfield inserts; lamp 8 (Jackpot) is listed with them but has no callout, and the
-  retained table puts it on the backboard with 49-56. Lamps 49-56 (N-O-I-L-L-I-M, Build Jackpot) are on
-  the back panel, 57-63 (Jackpot 1 to 5 Million) on the insert board, and 64 is not used.
-- Flasher quantities follow the Solenoid Table: 25 and 26 two playfield bulbs each, 27, 29, 30 and 31
-  one each, 32 two, 15 one, and 28 one #906 on the back panel. The retained table models one bulb for
-  25 and 26, two for 27, three for 30, two for 31 and none for 32.
+- Lamps 1-7 and 9-48 are on the playfield. 41, 44 and 48 have two bulbs each: the Lamp Matrix marks them
+  with a pair of bullets, and two sockets show under 44 and 48. 48 lights the oval opening behind the right jet;
+  the lamp drawing's leader ends on the flasher hole above it.
+- The back panel shows, left to right, JACKPOT (8), BUILD JACKPOT (56), the letters M-I-L-L-I-O-N (55 down
+  to 49) and the round amber insert of the Back Panel Flasher (28, one #906).
+- 57-63 (Jackpot 1 to 5 Million) are on the insert board, and 64 is not used.
+- Flashers on the playfield: 25 has a bulb beside the right flipper and one at the left edge; 26 one beside
+  the left flipper and, by elimination, one beside the TRAP targets; 27 one at the left edge; 29 one at the
+  top right; 30 and 31 one each beside their ramps, and probably a second; 32 two under the timer insert;
+  15 one in the arch behind the target bank. The Solenoid Table prints one bulb for 30 and 31, whose names
+  are plural in the schematic and the ROM.
+- General illumination: 37 places are numbered 1-39 without 6 and 17, where the retained table has a
+  bulb and the machine none.
 
 ## Source disagreements, none of them conflicts
 
 - Solenoid 18: the Solenoid/Flashers list prints AE-23-1500; the Solenoid Table and the slingshot
   assembly print AE-26-1500, which the record follows.
-- Solenoids 13 and 14 both print power connection 5J2-4 in the Solenoid Table.
+- Solenoids 13 and 14 both print power connection 5J2-4 in the Solenoid Table; the schematic gives 14 the pin
+  5J2-3, which the record follows.
+- The retained table lights a second bulb for 27 at the left hole of 25 and one for 30 at the second hole of 26.
 - Switch 11: the parts list prints 5647-12073-00, the trough assembly 5647-12073-08.
 - Switch 48: the manual prints "Not Used", every ROM names it "MADE LEFT RAMP"; the record follows the
   manual.
@@ -1984,7 +2111,11 @@ from 2.8 s after the first ball was served until the next ball's serve.
   `evidence/excerpts/bally.mousin-around.1989/`.
 - Retained table: Herweh's version 1.0, SHA-256
   `6c914b95a3062036b285f751b606b1468f86d93a12f86943fc29405ed2be4c9d`, with its vpxtool extraction and
-  manifest. Two pinned corpus scripts of the later version 2.1 edit carry the same bindings.
+  manifest. Its insert lights fit the photographs of the boards. Two pinned corpus scripts of the later
+  version 2.1 edit carry the same bindings.
+- Photographs: four bare boards, two undersides, two views of one back panel from the front and two from behind,
+  described in `evidence/excerpts/bally.mousin-around.1989/playfield-photographs.md`; pixel reads in
+  `tools/seeds/bally/mousin-around-1989-photo-register.json` and `-cameras.json`.
 - Runtime: `evidence/runtime/system-11/mousin-around-l4-service-and-mechanisms.json` and the LA-1/LU-1
   service-test comparisons, with display readings pinned in
   `tools/seeds/bally/mousin-around-1989-frame-readings.json` and scenarios under

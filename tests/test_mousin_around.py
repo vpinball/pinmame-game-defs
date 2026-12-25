@@ -3,7 +3,7 @@
 Each test pins one fact against the evidence that decided it: the ROM's own Coil, Single Lamps,
 Switch Levels, C-Side and Motor Bank tests for names, addresses and the relay's behaviour, pinned
 PinMAME's mousnGameData for the A/C bank at 12, the switch-2 copy and the flipper copy, the manual
-for wiring, parts and fitment, and the retained table for the placements it observes. A regression
+for wiring, parts and fitment, and the photographs of the boards for the placements. A regression
 names the fact that broke.
 """
 
@@ -24,6 +24,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import curate_mousin_around as curator  # noqa: E402
+import mousin_around_register as register  # noqa: E402
+from build_external_evidence_manifest import check_manifest  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "mousin-around-1989.json"
@@ -33,13 +35,18 @@ RUNTIME_PATH = ROOT / "evidence" / "runtime" / "system-11" / "mousin-around-l4-s
 EXCERPTS = ROOT / "evidence" / "excerpts" / "bally.mousin-around.1989"
 SCENARIOS = ROOT / "tools" / "harness-scenarios" / "system-11"
 
-DRIVERS = {"mousn_l4": "identical", "mousn_l1": "compatible", "mousn_lu": "compatible", "mousn_l4c": "unknown"}
+DRIVERS = {"mousn_l4": "identical", "mousn_l1": "compatible", "mousn_lu": "compatible", "mousn_l4c": "identical"}
 UNUSED_SWITCHES = {10, 45, 48, 62, 63, 64}
 UNUSED_FLIPPER_COLUMN = {81, 83, 85, 86, 87, 88}
 UNUSED_SOLENOIDS = {6, 24, *range(33, 45), 49, 50}
-# Outputs whose spatial key is omitted, each named by a spatial blocker.
-UNPLACED_LAMPS = set(range(1, 57))
-UNPLACED_SOLENOIDS = {27, 30, 31, 32}
+# Placements that rest on one source or on an elimination, each named by a spatial blocker.
+OPEN_PLACEMENTS = {
+	"device.left-flipper-flasher.emitter.2", "device.right-ramp-flasher.emitter.2", "device.left-ramp-flashers.emitter.2",
+	"device.mouse-hole-exit-drop-kick.effect", "device.playfield-g-i-relay.emitter.18", "device.playfield-g-i-relay.emitter.19",
+	"lamp.matrix-8.emitter", "lamp.matrix-56.emitter",
+	*(f"switch.matrix-{address}.sensor" for address in (32, 35, 46, 59, 60, 61)),
+}
+DRAWN_ALONE = {"device.center-flashers.emitter", "switch.matrix-37.sensor", "switch.matrix-44.sensor", "switch.matrix-47.sensor"}
 ROM_ARCHIVES = {
 	"mousn_l4": "028dbe18f0183a213a88558cbd9e542283acdcbe0c14958ce50a947784923a74",
 	"mousn_l1": "141200ceef7cc2ce7ea664bf0ae07ddc786a71448350e746b86f32241dc22e44",
@@ -86,15 +93,15 @@ class MousinAroundDefinitionTests(unittest.TestCase):
 	def test_curator_reproduces_every_artifact(self) -> None:
 		curator.check(ROOT)
 
-	def test_definition_validates_and_keeps_its_two_open_requirements(self) -> None:
+	def test_definition_validates_and_keeps_its_open_requirement(self) -> None:
 		self.assertEqual([], validate_machine(self.definition, ROOT))
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["variant_differences", "spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("0x100", self.definition["controller"]["hardware_generation"])
 		catalog = load(ROOT / "catalog" / "pinmame.json")
 		entry = next(m for m in catalog["machines"] if m["id"] == curator.MACHINE_ID)
-		self.assertEqual(88, entry["completion_score"])
+		self.assertEqual(94, entry["completion_score"])
 		self.assertEqual("machines/partial/bally/mousin-around-1989.json", entry["definition"])
 		self.assertEqual(hashlib.sha256(DEFINITION_PATH.read_bytes()).hexdigest(), entry["definition_sha256"])
 		self.assertFalse(curator.AUTHOR_READY_PATH.exists())
@@ -110,6 +117,8 @@ class MousinAroundDefinitionTests(unittest.TestCase):
 		self.assertIn("RAMP DRAIN", notes["mousn_l1"])
 		self.assertIn("RAMP DRAIN", notes["mousn_lu"])
 		self.assertIn("not in the local ROM corpus", notes["mousn_l4c"])
+		self.assertIn("no change to the machine", notes["mousn_l4c"])
+		self.assertEqual(curator.TILT_TOPIC_SHA256, self.sources[curator.PATCH_SOURCE]["sha256"])
 
 	def test_variant_service_tests_differ_only_at_switch_37(self) -> None:
 		reference = shown_switch_names(self.runs["switch-levels"]["note"])
@@ -233,19 +242,86 @@ class MousinAroundDefinitionTests(unittest.TestCase):
 		self.assertEqual("virtual", self.solenoids[23]["kind"])
 		self.assertEqual("used", self.solenoids[23]["availability"])
 
-	def test_unplaced_outputs_are_omitted_and_named_by_a_blocker(self) -> None:
-		self.assertEqual(UNPLACED_LAMPS, {a for a, d in self.lamps.items() if "spatial" not in d})
-		self.assertEqual(UNPLACED_SOLENOIDS, {a for a, d in self.solenoids.items() if "spatial" not in d})
+	def placements(self) -> dict[str, dict]:
+		return {p["id"]: p for d in self.definition["inputs"] + self.definition["outputs"] for p in d.get("spatial", {}).get("placements", [])}
+
+	def test_every_used_device_is_placed_and_the_open_ones_are_listed(self) -> None:
+		self.assertFalse([d["id"] for d in self.definition["inputs"] + self.definition["outputs"] if "spatial" not in d])
+		placed = self.placements()
+		self.assertEqual(OPEN_PLACEMENTS, {name for name, p in placed.items() if p["provenance"]["status"] != "validated"})
 		report = load(SPATIAL_PATH)
-		omitted = {(o["group"], o["address"]) for o in report["omitted_outputs"]}
-		expected = {("pinmame.output.lamp", a) for a in UNPLACED_LAMPS} | {("pinmame.output.solenoid", a) for a in UNPLACED_SOLENOIDS}
-		self.assertEqual(expected, omitted)
+		self.assertEqual([], report["omitted_outputs"])
+		self.assertEqual(OPEN_PLACEMENTS, set(report["unvalidated_placements"]))
+		self.assertEqual({"observed": len(OPEN_PLACEMENTS), "validated": len(placed) - len(OPEN_PLACEMENTS)}, report["placement_status_counts"])
 		blockers = " ".join(report["blockers"])
-		for phrase in ("Lamps 1-7 and 9-48", "Lamp 8 (Jackpot)", "Lamps 49-56", "Solenoids 27, 30 and 31", "Solenoid 32"):
+		for phrase in ("Lamps 8 and 56", "Switches 32, 59, 60 and 61 and solenoid 16", "Switches 35 and 46", "General illumination 18 and 19", "solenoids 26, 30 and 31"):
 			self.assertIn(phrase, blockers)
-		self.assertEqual({"observed": report["placement_count"]}, report["placement_status_counts"])
-		self.assertEqual(36, len(self.solenoids[10]["spatial"]["placements"]))
+
+	def test_the_register_places_every_part_but_four(self) -> None:
+		placed = self.placements()
+		measured = curator.register_places()
+		self.assertEqual({"device.playfield-g-i-relay.emitter.18", "device.playfield-g-i-relay.emitter.19", "switch.matrix-35.sensor", "switch.matrix-46.sensor"}, set(placed) - set(measured))
+		for name, item in measured.items():
+			self.assertEqual((item["x"], item["y"], item["status"]), (placed[name]["x"], placed[name]["y"], placed[name]["provenance"]["status"]), name)
+			self.assertIn(curator.REGISTER_SOURCE, placed[name]["provenance"]["source_refs"], name)
+
+	def test_parts_on_one_drawing_alone_say_so(self) -> None:
+		result = curator.register_result()
+		self.assertEqual(DRAWN_ALONE, set(result["drawn"]))
+		self.assertTrue(all(item["offset"] <= 0.01 for item in result["drawn"].values()))
+		devices = {d["id"]: d for d in self.definition["inputs"] + self.definition["outputs"]}
+		for name in DRAWN_ALONE:
+			notes = devices[name.rsplit(".", 1)[0]]["physical"]["notes"]
+			self.assertIn("measured on the switch location drawing alone", notes, name)
+			self.assertIn(name, SPATIAL_PATH.with_suffix(".md").read_text(encoding="utf-8"))
+
+	def test_extrapolated_parts_state_their_figures(self) -> None:
+		devices = {d["id"]: d for d in self.definition["inputs"] + self.definition["outputs"]}
+		extrapolated = {name: item["extrapolation"] for name, item in curator.register_result()["positions"].items() if "extrapolation" in item}
+		self.assertEqual(60, len(extrapolated))
+		for name, data in extrapolated.items():
+			device = next(d for key, d in devices.items() if name.startswith((key + ".emitter", key + ".sensor", key + ".effect")))
+			notes = device["physical"]["notes"].split(" Extrapolation: ", 1)[1]
+			self.assertIn(f"{max(page['beyond_hull'] for page in data['pages'].values())} beyond the controls", notes, name)
+			self.assertIn(f"boards {data['disagreement']} apart", notes, name)
+
+	def test_the_register_refuses_unsupported_claims(self) -> None:
+		photos = register.load(register.CAMERAS)
+		moved = register.load()
+		moved["objects"]["Trigger.sw44"]["x"] += 0.04
+		with self.assertRaisesRegex(ValueError, "switch.matrix-44.sensor: the drawing's controls"):
+			register.measure(moved, photos)
+		moved = register.load()
+		moved["panel"]["reads"][moved["panel"]["validated"]["lamp.matrix-52.emitter"]]["pixel"][0] += 150
+		with self.assertRaisesRegex(ValueError, "lamp.matrix-5.*the photographs put it"):
+			register.measure(moved, photos)
+		moved = register.load()
+		entry = moved["positions"]["lamp.matrix-12.emitter"]
+		moved["pages"][entry["page"]]["reads"][entry["read"]]["pixel"][0] += 150
+		with self.assertRaises(ValueError):
+			register.measure(moved, photos)
+
+	def test_the_back_panel_rests_on_photographs_and_drawing(self) -> None:
+		seed, photos, result = register.load(), register.load(register.CAMERAS), curator.register_result()
+		moved = register.stability(seed, photos, result)
+		self.assertLessEqual(max(moved.values()), 0.02)
+		names = result["panel"]["places"]
+		dome = names["device.back-panel-flasher.emitter"]["part"]
+		self.assertEqual(curator.CAMERA_STABILITY, {"letters": max(value for name, value in moved.items() if name != dome), "dome": moved[dome]})
+		letters = [names[f"lamp.matrix-{address}.emitter"]["x"] for address in range(55, 48, -1)]
+		self.assertEqual(sorted(letters), letters)
+		self.assertTrue(all(item["y"] == result["panel"]["rear_edge"] for item in names.values()))
+
+	def test_flashers_and_general_illumination(self) -> None:
+		counts = {address: len(self.solenoids[address]["spatial"]["placements"]) for address in (15, 25, 26, 27, 28, 29, 30, 31, 32)}
+		self.assertEqual({15: 1, 25: 2, 26: 2, 27: 1, 28: 1, 29: 1, 30: 2, 31: 2, 32: 1}, counts)
+		quantities = {address: self.solenoids[address]["physical"].get("quantity") for address in counts}
+		self.assertEqual({15: 1, 25: 2, 26: 2, 27: 1, 28: 1, 29: 1, 30: None, 31: None, 32: 2}, quantities)
+		numbers = {int(p["id"].rsplit(".", 1)[1]) for p in self.solenoids[10]["spatial"]["placements"]}
+		self.assertEqual(set(range(1, 40)) - {6, 17}, numbers)
 		self.assertNotIn("quantity", self.solenoids[10]["physical"])
+		self.assertIn("5J2-3", (EXCERPTS / "solenoid-schematic.md").read_text(encoding="utf-8"))
+		self.assertIn("5J2-3", json.dumps(self.solenoids[14]["wiring"]))
 
 	def test_regeneration_refuses_to_replace_an_author_ready_artifact(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary:
@@ -421,6 +497,32 @@ class MousinAroundRetainedEvidenceTests(unittest.TestCase):
 		curator.verify_extraction_manifest(root)
 		script = root / curator.EXTRACTION_RELATIVE_PATH / "script.vbs"
 		self.assertEqual(curator.SCRIPT_SHA256, hashlib.sha256(script.read_bytes()).hexdigest())
+
+	def test_register_objects_match_the_extracted_table(self) -> None:
+		root = curator.configured_vpx_sources_root(required=False)
+		if root is None:
+			self.skipTest("PINMAME_VPX_SOURCES_ROOT not configured")
+		if not (root / curator.EXTRACTION_RELATIVE_PATH).is_dir():
+			self.skipTest("retained Mousin' Around extraction is not present under this root")
+		seed = register.load()
+		self.assertEqual(len(seed["objects"]), register.verify_objects(seed, root / curator.EXTRACTION_RELATIVE_PATH))
+		seed["objects"]["Trigger.sw44"]["x"] += 0.001
+		with self.assertRaisesRegex(ValueError, "Trigger.sw44"):
+			register.verify_objects(seed, root / curator.EXTRACTION_RELATIVE_PATH)
+
+	def test_retained_photographs_match_their_hashes(self) -> None:
+		value = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not value:
+			self.skipTest("PINMAME_REVIEW_ARTIFACTS_ROOT not configured")
+		folder = Path(value) / "mousin-around-1989" / curator.PHOTO_DIRECTORY
+		if not folder.is_dir():
+			self.skipTest("retained Mousin' Around photographs are not present under this root")
+		self.assertEqual(curator.PHOTO_MANIFEST_SHA256, check_manifest(folder, "mousin-around"))
+		self.assertEqual(curator.TILT_TOPIC_SHA256, hashlib.sha256((folder / "tilt-forums-4616.html").read_bytes()).hexdigest())
+		seed, photos = register.load(), register.load(register.CAMERAS)
+		roots = {"review-artifacts": Path(value)}
+		register.verify_images(seed, roots)
+		register.verify_images({"pages": {**photos["photos"], "panel": seed["panel"]}}, roots)
 
 	def test_retained_manual_and_ipdb_page_match_their_hashes(self) -> None:
 		value = os.environ.get("PINMAME_MANUALS_ROOT")
