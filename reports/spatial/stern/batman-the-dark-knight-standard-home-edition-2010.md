@@ -1,6 +1,6 @@
 # Batman: The Dark Knight Standard/Home Edition (Stern, 2010) spatial audit
 
-No table or manual of this edition exists, so photographs of it are laid over the scan of the Pro's bare playfield. 52 devices have a validated position, 44 an observed one, 54 none; 85 have a `not_applicable` record.
+No table or manual of this edition exists, so photographs of it are laid over the scan of the Pro's bare playfield. 51 devices have a validated position, 45 an observed one, 54 none; 85 have a `not_applicable` record.
 
 ## Photographs
 
@@ -157,7 +157,7 @@ The five inserts of `under03` leave little to check that fit with; its slots and
 
 ## Raised parts of the production machine
 
-The same pass gave the pixels of the named parts on four photographs of the playfield under glass. Each camera is fitted to shared artwork. A part counts as validated when two photographs enclose it with that artwork and it lies within 0.02 board widths of the Pro's position.
+The same pass gave the pixels of the named parts on four photographs of the playfield under glass. Each camera is fitted to shared artwork. A part counts as validated when two photographs enclose it with that artwork and it lies within 0.02 board widths of the Pro's position, also over every lens that the artwork allows and between two readings.
 
 | Part | Published x, y | Measured x, y | Height | Photographs | Enclosed on | Largest error in pixels | Offset from the Pro | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -168,10 +168,17 @@ The same pass gave the pixels of the named parts on four photographs of the play
 | crane-front-end | 0.841, 0.538 | 0.839, 0.518 | 217.0 | H4, H5, N3 |  | 3.3 | 0.044 | observed |
 | left-flipper-pivot | 0.287, 0.844 | 0.286, 0.86 | 103.0 | N3, N4 |  | 0.8 | 0.036 | observed |
 | left-pop-bumper-cap | 0.623, 0.176 | 0.622, 0.17 | 58.0 | H4, N3 |  | 0.3 | 0.013 | observed |
-| left-slingshot-dome | 0.212, 0.749 | 0.204, 0.75 | 138.0 | N3, N4 | N3, N4 | 0.3 | 0.008 | validated |
+| left-slingshot-dome | 0.212, 0.749 | 0.204, 0.75 | 138.0 | N3, N4 | N3, N4 | 0.3 | 0.008 | observed |
 | left-standup-target | 0.319, 0.364 | 0.316, 0.364 | 36.0 | H4, H5, N3 | H4, H5 | 0.9 | 0.003 | validated |
 | right-flipper-pivot | 0.622, 0.844 | 0.614, 0.859 | 90.0 | N3, N4 |  | 1.1 | 0.034 | observed |
 | right-slingshot-dome | 0.7, 0.746 | 0.699, 0.754 | 127.0 | N3, N4 |  | 0.4 | 0.018 | observed |
+
+The parts that could be validated were read again by a second reader without marks or coordinates. The last two columns say how far a part can lie from its recorded place, which is the table's or the drawing's where the camera seed names one. Both try every lens. The first moves all reads the worst way at once, by the largest difference between two readers, or by one pixel where the part was read once; the second takes the readers' own points in every mixture, so a part that was read once only feels the lenses. The focal lengths tried, in lengths of each photograph's long side: `H4` 0.78 to 0.908; `H5` 0.875 to 0.961; `N3` 0.994 to 1.137; `N4` 1.055 to 1.253. A range ends where the residual of the controls has grown by 10 %.
+
+| Part | Read error in pixels | Farthest from its place | With the readers' own points |
+| --- | ---: | ---: | ---: |
+| left-slingshot-dome | 2.7 | 0.058 | 0.036 |
+| left-standup-target | 1.9 | 0.015 | 0.007 |
 
 ## Projections
 

@@ -12,9 +12,9 @@
   },
   "devices_by_status": {
     "not_applicable": 85,
-    "observed": 44,
+    "observed": 45,
     "unplaced": 54,
-    "validated": 52
+    "validated": 51
   },
   "format": "pinmame-spatial-blockers",
   "inserts": [
@@ -1326,13 +1326,16 @@
         0.204,
         0.75
       ],
+      "mixed": 0.036,
       "offset": 0.008,
       "photos": [
         "N3",
         "N4"
       ],
       "pro": "device.27-left-slingshot-flasher.emitter",
-      "result": "validated",
+      "read_error_pixels": 2.7,
+      "result": "raised-lenses",
+      "worst": 0.058,
       "x": 0.212,
       "y": 0.749
     },
@@ -1347,6 +1350,7 @@
         0.316,
         0.364
       ],
+      "mixed": 0.007,
       "offset": 0.003,
       "photos": [
         "H4",
@@ -1354,7 +1358,9 @@
         "N3"
       ],
       "pro": "switch.49-left-standup-target.sensor",
+      "read_error_pixels": 1.9,
       "result": "validated",
+      "worst": 0.015,
       "x": 0.319,
       "y": 0.364
     },
@@ -1395,6 +1401,54 @@
       "y": 0.746
     }
   },
+  "raised_spreads": {
+    "lenses": {
+      "H4": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 0.908,
+        "shortest": 0.78
+      },
+      "H5": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 0.961,
+        "shortest": 0.875
+      },
+      "N3": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 1.137,
+        "shortest": 0.994
+      },
+      "N4": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 1.253,
+        "shortest": 1.055
+      }
+    },
+    "parts": {
+      "left-slingshot-dome": {
+        "mixed": 0.036,
+        "read_error_pixels": 2.7,
+        "worst": 0.058
+      },
+      "left-standup-target": {
+        "mixed": 0.007,
+        "read_error_pixels": 1.9,
+        "worst": 0.015
+      }
+    }
+  },
   "read_by": {
     "insert_matches": "Computed: the shape of each insert on the board scan is searched for within 0.025 of its place on each photograph, mapped with shared artwork that lies more than 0.03 from the insert. A row gives the best correlation, the second best elsewhere, and the offset in x and y. The two bulbs of lamp 48 were searched at 0.421, 0.693 and 0.483, 0.625; their offsets are restated from the Pro's present positions, 0.001 further right.",
     "raised": "The same pass gave the pixels of the named parts on four photographs of the playfield under glass.",
@@ -1405,6 +1459,7 @@
     "review-artifacts/stern.batman-the-dark-knight-standard-home-edition.2010/reads": "d2888a29e2432bcc423ec085d9b5476a69c39d3f64509c2672fb053c44b91882"
   },
   "source_hashes": {
+    "camera_seed_sha256": "9ea0cf597c4f4d1b6df9d2632e0a01c48b503f171dfe74abaaedabe76fb54179",
     "photo_seed_sha256": "5d9b8c4f13473ee7ae9ec49834e0fe31b3e9b039181fbb8a37761f13e9b3b8c5"
   },
   "underside": {

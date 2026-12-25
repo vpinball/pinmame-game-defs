@@ -4,7 +4,8 @@ No table and no manual of this edition exist. Its playfield carries the artwork 
 the scan of the Pro's bare board:
 
 - production machines, photographed from above: every insert is searched for where the Pro has it. Two photographs that
-  find it validate the position. Raised parts are located from two or more photographs.
+  find it validate the position. Raised parts are located from two or more photographs; one that could be validated is read a
+  second time and tested over every lens that the artwork allows (``-cameras.json``).
 - the factory prototype, photographed from below: the inserts fit each photograph to the board, and the coils, switches and
   sockets that a separate reading pass listed are compared with the Pro's. These positions stay observed, since it is not a production machine.
 
@@ -26,6 +27,7 @@ for import_root in (ROOT / "src", TOOLS):
 	if str(import_root) not in sys.path:
 		sys.path.insert(0, str(import_root))
 
+import photo_camera_stability  # noqa: E402
 import photo_cameras  # noqa: E402
 from curate_bdk import CORE_SOURCE, HOME_COIL_SOURCE, HOME_KNOWLEDGE, HOME_LAMP_SOURCE, HOME_MACHINE_ID as MACHINE_ID, HOME_SWITCH_SOURCE, build  # noqa: E402
 from curate_transformers_pro_spatial import _load, _locate, _not_applicable, _note, _replace_once  # noqa: E402
@@ -34,6 +36,7 @@ from playfield_register import inside  # noqa: E402
 
 SLUG = "batman-the-dark-knight-standard-home-edition-2010"
 SEED_PATH = ROOT / f"tools/seeds/stern/{SLUG}-photos.json"
+CAMERA_SEED_PATH = ROOT / f"tools/seeds/stern/{SLUG}-cameras.json"
 DEFINITION_PATH = ROOT / f"machines/partial/stern/{SLUG}.json"
 KNOWLEDGE_PATH = ROOT / f"knowledge/stern/{SLUG}.md"
 REPORT_PATH = ROOT / f"reports/spatial/stern/{SLUG}.json"
@@ -85,6 +88,7 @@ NOTES = {
 	"bulbs": "Only bulbs that the photographs identify have a position; the flasher may have more.",
 	"raised": "The position is measured on photographs of a production machine, but lies outside the artwork that fits them, so it stays observed.",
 	"raised-pro": "The position is the Pro's. Photographs of a production machine show the part there, but outside the artwork that fits them, so it stays observed.",
+	"raised-lenses": "The position is the Pro's. Two photographs of a production machine show the dome there, but over all lenses that their artwork allows and two readings of the dome it can lie {worst} of the board's width away, and {mixed} with the readers' own points; {limit} is the limit. A photograph from clearly to the side of the left slingshot, showing at least twelve inserts around it, would settle it.",
 	"window": "The position is a projection: the centre of the round bat window on the back panel, measured on two photographs of a production machine. The bulb behind it is not visible. On the Pro the window stands further left, at x 0.696.",
 	"gi": "Not a complete list. The positions are sockets that photographs of the factory prototype's underside show with a general-illumination wire pair; no photograph shows a production machine's sockets.",
 }
@@ -110,6 +114,8 @@ class Evidence:
 	def __init__(self) -> None:
 		self.seed = _load(SEED_PATH)
 		self.pro = pro_placements()
+		self.cameras = _load(CAMERA_SEED_PATH)
+		self.spread = self._spread()
 		self.inserts = [self._insert(entry) for entry in self.seed["inserts"]]
 		self.pages = {name: self._page(page) for name, page in self.seed["underside"]["pages"].items()}
 		self.underside = [self._underside(read) for read in self.seed["underside"]["reads"]]
@@ -117,6 +123,12 @@ class Evidence:
 
 	def _machine(self, photo: str) -> str:
 		return self.seed["photos"][photo]["machine"]
+
+	def _spread(self) -> dict[str, Any]:
+		"""How far the raised parts that were read twice can lie from the Pro's places over every lens that the artwork allows."""
+		objects = {name: tuple(point) for name, point in self.cameras["points"].items()}
+		objects.update({part["object"]: self.pro[part["object"]] for part in self.cameras["parts"].values()})
+		return photo_camera_stability.spreads(self.cameras, objects)
 
 	def _insert(self, entry: dict[str, Any]) -> dict[str, Any]:
 		if self.pro[entry["pro"]] != (entry["x"], entry["y"]):
@@ -170,7 +182,14 @@ class Evidence:
 			if offset > RAISED_DRIFT:
 				raise ValueError(f"{name} is measured {offset} from the Pro's")
 			if offset <= RAISED_LIMIT and len(enclosing) > 1:
-				result["result"] = "validated"
+				reads = {photo: self.cameras["photos"][photo]["reads"][name] for photo in self.cameras["parts"][name]["reads"]}
+				if reads != part["reads"] or self.cameras["parts"][name]["object"] != part["pro"]:
+					raise ValueError(f"{name}: the camera seed holds other reads or another place")
+				spread = self.spread["parts"][name]
+				if not spread["read_twice"]:
+					raise ValueError(f"{name}: read only once")
+				result.update(worst=spread["worst"], mixed=spread["mixed"], read_error_pixels=spread["read_error_pixels"])
+				result["result"] = "validated" if max(spread["worst"], spread["mixed"]) <= RAISED_LIMIT else "raised-lenses"
 		return result
 
 
@@ -217,7 +236,7 @@ def source_records(seed: dict[str, Any]) -> list[dict[str, Any]]:
 		},
 		{
 			"id": READ_SOURCE, "kind": "human_review", "uri": f"internal:{SEED_PATH.relative_to(ROOT).as_posix()}", "sha256": file_sha256(SEED_PATH),
-			"locator": f"Search for every insert on the photographs, reads of the parts on the prototype's underside and of raised parts on the production machine, and their comparison with the Pro's positions. The method and the full list of parts are retained under review-artifacts/{MACHINE_ID}/reads, manifest SHA-256 {RETAINED_MANIFESTS['reads']}.",
+			"locator": f"Search for every insert on the photographs, reads of the parts on the prototype's underside and of raised parts on the production machine, and their comparison with the Pro's positions. The method and the full list of parts are retained under review-artifacts/{MACHINE_ID}/reads, manifest SHA-256 {RETAINED_MANIFESTS['reads']}. The second reads of two raised parts and the artwork that fits the photographs are in {CAMERA_SEED_PATH.relative_to(ROOT).as_posix()}, SHA-256 {file_sha256(CAMERA_SEED_PATH)}.",
 			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
 		},
 	]
@@ -248,6 +267,8 @@ def positions(evidence: Evidence) -> dict[tuple[str, int], dict[str, Any]]:
 		part = evidence.raised[name]
 		for kind, address, role in parts:
 			found[kind, address] = {"role": role, "placements": [("", part["x"], part["y"])], "result": part["result"], "refs": (READ_SOURCE, PHOTO_SOURCE)}
+			if part["result"] == "raised-lenses":
+				found[kind, address]["note"] = NOTES["raised-lenses"].format(worst=part["worst"], mixed=part["mixed"], limit=RAISED_LIMIT)
 	for read in evidence.underside:
 		key = (read["kind"], read["device"])
 		if found.get(key, {}).get("result", "").startswith(("validated", "insert")):
@@ -288,7 +309,7 @@ def build_definition(evidence: Evidence | None = None) -> dict[str, Any]:
 				entry = found.pop((kind, address))
 				_locate(device, entry["role"], entry["placements"], entry["refs"], "validated" if entry["result"] == "validated" else "observed")
 				if entry["result"] != "validated":
-					_note(device, NOTES[entry["result"]])
+					_note(device, entry.get("note", NOTES[entry["result"]]))
 				if (kind, address) in MULTIPLE_BULBS:
 					_note(device, NOTES["bulbs"])
 	if found:
@@ -307,8 +328,8 @@ SPATIAL_KNOWLEDGE = """## Positions, and what still blocks completion
 
 No table and no manual of this edition was found: neither table folder, VPUniverse, VPForums, Stern's manual index, the Internet Pinball Database nor the Internet Archive has one (`external:pinmame-review-artifacts/stern/batman-the-dark-knight-standard-home-edition-2010/source-gap-report.md`). Photographs replace them. The production machine, the factory prototype and the Pro share one playfield: the same artwork, and every insert that a photograph shows lies where the Pro has it.
 
-- Validated: {validated} devices. Two or more photographs of a production machine show the part inside the artwork that fits them, at the Pro's position. They are most of the inserts, the left slingshot dome and the left standup target.
-- Observed: {observed} devices. Most of them were seen only on the factory prototype, whose underside is photographed; the rest lie outside the artwork that fits the production photographs.
+- Validated: {validated} devices. Two or more photographs of a production machine show the part inside the artwork that fits them, at the Pro's position. They are most of the inserts and the left standup target.
+- Observed: {observed} devices. Most of them were seen only on the factory prototype, whose underside is photographed; the rest lie outside the artwork that fits the production photographs, or, like the left slingshot dome, move too far with the lenses that this artwork allows.
 - Not placed: {unplaced} devices, listed in `reports/spatial/stern/batman-the-dark-knight-standard-home-edition-2010.md`. The Pro's record is the best guide to them, except for the trough, which holds three balls here instead of four.
 
 Three things differ from the Pro where a photograph shows them. The production machine's back panel shows a skyline whose round bat window, flasher 21, stands at x 0.815 instead of 0.696. Four billboards along the left ramp carry lamps 69 to 72. The prototype's playfield leaves two of the Pro's drilled socket holes empty and has two sockets that the Pro lacks, at 0.387, 0.049 and 0.458, 0.149, around the place of the Pro's rotating Joker. The Pro's list of general-illumination sockets therefore does not hold here.
@@ -347,12 +368,12 @@ def build_report(definition: dict[str, Any], evidence: Evidence) -> dict[str, An
 	return {
 		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
 		"coordinate_convention": {"space": "playfield", "source_bounds": {"left": 0.0, "top": 0.0, "right": BOUNDS[0], "bottom": BOUNDS[1]}, "x": "0=left, 1=right", "y": "0=rear, 1=apron/player"},
-		"source_hashes": {"photo_seed_sha256": file_sha256(SEED_PATH)},
+		"source_hashes": {"photo_seed_sha256": file_sha256(SEED_PATH), "camera_seed_sha256": file_sha256(CAMERA_SEED_PATH)},
 		"retained_manifests": {f"review-artifacts/{MACHINE_ID}/{name}": digest for name, digest in RETAINED_MANIFESTS.items()},
 		"devices_by_status": by_status, "placement_count": sum(len(device.get("spatial", {}).get("placements", [])) for device in devices),
 		"limits": {"insert_score": INSERT_SCORE, "insert_margin": INSERT_MARGIN, "insert_offset": INSERT_LIMIT, "underside_offset": UNDERSIDE_LIMIT, "raised_offset": RAISED_LIMIT, "raised_drift": RAISED_DRIFT, "raised_pixels": RAISED_PIXELS},
 		"photographs": evidence.seed["photos"], "read_by": evidence.seed["read_by"],
-		"inserts": evidence.inserts, "underside": {"pages": evidence.pages, "reads": evidence.underside}, "raised": evidence.raised,
+		"inserts": evidence.inserts, "underside": {"pages": evidence.pages, "reads": evidence.underside}, "raised": evidence.raised, "raised_spreads": {"lenses": evidence.spread["lenses"], "parts": {name: {key: part[key] for key in ("worst", "mixed", "read_error_pixels")} for name, part in evidence.spread["parts"].items()}},
 		"projections": {device["id"]: device["physical"]["notes"] for device in devices if "projection" in device.get("physical", {}).get("notes", "")},
 		"unresolved_geometry": [device["id"] for device in unplaced(definition)],
 		"promotion_decision": "partial: a production machine's underside and back panel are not photographed, so its general-illumination sockets cannot be listed and the parts under the playfield have no check of their own edition.",
@@ -379,9 +400,12 @@ def render_report(report: dict[str, Any]) -> str:
 		"| Device | Part as listed | Photograph and item | Read at | The Pro's part | Offset |", "| --- | --- | --- | --- | --- | --- |",
 		*[f"| {read['kind']} {read['device']} {read['suffix']} | {read['seen']} | {read['photo']} {read['item']} | {read['read'][0]}, {read['read'][1]} | {'none' if read['pro'] is None else '`' + read['pro'] + '`'} | {read.get('offset', '')} |" for read in report["underside"]["reads"]], "",
 		"## Raised parts of the production machine", "",
-		f"{report['read_by']['raised']} Each camera is fitted to shared artwork. A part counts as validated when two photographs enclose it with that artwork and it lies within {limits['raised_offset']} board widths of the Pro's position.", "",
+		f"{report['read_by']['raised']} Each camera is fitted to shared artwork. A part counts as validated when two photographs enclose it with that artwork and it lies within {limits['raised_offset']} board widths of the Pro's position, also over every lens that the artwork allows and between two readings.", "",
 		"| Part | Published x, y | Measured x, y | Height | Photographs | Enclosed on | Largest error in pixels | Offset from the Pro | Result |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
 		*[f"| {name} | {part['x']}, {part['y']} | {', '.join(str(value) for value in part.get('measured', [part['x'], part['y']]))} | {part['height']} | {', '.join(part['photos'])} | {', '.join(part['enclosed_on'])} | {part['largest_pixels']} | {part.get('offset', '')} | {'validated' if part['result'] == 'validated' else 'observed'} |" for name, part in report["raised"].items()], "",
+		f"The parts that could be validated were read again by a second reader without marks or coordinates. {photo_camera_stability.describe_spreads()} {photo_camera_stability.describe_ranges(report['raised_spreads']['lenses'])}", "",
+		f"| Part | Read error in pixels | {photo_camera_stability.SPREAD_COLUMNS} |", "| --- | ---: | ---: | ---: |",
+		*[f"| {name} | {part['read_error_pixels']} | {part['worst']} | {part['mixed']} |" for name, part in report["raised_spreads"]["parts"].items()], "",
 		"## Projections", "", *[f"- `{identifier}`: {text}" for identifier, text in report["projections"].items()], "",
 		"## Devices without a position", "", *[f"- `{identifier}`" for identifier in report["unresolved_geometry"]], "",
 		"## Promotion decision", "", report["promotion_decision"], "",

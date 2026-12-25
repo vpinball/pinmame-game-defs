@@ -406,7 +406,7 @@ class BatmanDarkKnightHomeSpatialTests(unittest.TestCase):
 				self.assertEqual(status, placement["provenance"]["status"])
 				if status == "validated":
 					self.assertNotIn(home_spatial.PROTOTYPE_SOURCE, placement["provenance"]["source_refs"])
-		self.assertEqual({"validated": 52, "observed": 44, "unplaced": 54, "not_applicable": 85}, statuses)
+		self.assertEqual({"validated": 51, "observed": 45, "unplaced": 54, "not_applicable": 85}, statuses)
 		for entry in home_spatial.Evidence().inserts:
 			self.assertEqual(entry["result"] == "validated", len(entry["production"]) > 1)
 
@@ -446,6 +446,24 @@ class BatmanDarkKnightHomeSpatialTests(unittest.TestCase):
 			next(iter(seed["raised"]["left-standup-target"]["reads"].values()))[0] += 30
 		with self.assertRaisesRegex(ValueError, "misses its reads"):
 			self.evidence(change)
+
+	def test_a_dome_that_moves_with_the_lenses_stays_observed(self) -> None:
+		evidence = home_spatial.Evidence()
+		dome, target = evidence.raised["left-slingshot-dome"], evidence.raised["left-standup-target"]
+		self.assertEqual("raised-lenses", dome["result"])
+		self.assertGreater(min(dome["worst"], dome["mixed"]), home_spatial.RAISED_LIMIT)
+		self.assertEqual("validated", target["result"])
+		self.assertLessEqual(max(target["worst"], target["mixed"]), home_spatial.RAISED_LIMIT)
+		self.assertEqual("observed", self.devices["device.27-left-slingshot-flasher"]["spatial"]["status"])
+		self.assertEqual("validated", self.devices["switch.45-left-standup-target"]["spatial"]["status"])
+
+	def test_a_raised_part_needs_a_second_reader(self) -> None:
+		cameras = load_json(home_spatial.CAMERA_SEED_PATH)
+		del cameras["photos"]["H5"]["second_reads"]["left-standup-target"]
+		load = home_spatial._load
+		with mock.patch.object(home_spatial, "_load", side_effect=lambda path: cameras if path == home_spatial.CAMERA_SEED_PATH else load(path)):
+			with self.assertRaisesRegex(ValueError, "read only once"):
+				home_spatial.Evidence()
 
 	def test_a_changed_seed_is_refused(self) -> None:
 		evidence = home_spatial.Evidence()
