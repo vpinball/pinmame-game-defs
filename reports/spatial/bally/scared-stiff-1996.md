@@ -1,6 +1,6 @@
 # Scared Stiff (Bally, 1996) spatial review
 
-Status: validated. Every spatial dimension audited here is complete. The sixteen driver-declared auxiliary lamp addresses (91-98, 101-108) and their clock and data lines (37/38) take a controlled `unused` record: they belong to the prototype-only 16-LED Skull Driver PCB, which production machines do not carry (see the promotion decision below).
+Status: partial. Every placement but that of the Coffin Spotlight (lamp 54) is validated. The sixteen driver-declared auxiliary lamp addresses (91-98, 101-108) and their clock and data lines (37/38) take a controlled `unused` record: they belong to the prototype-only 16-LED Skull Driver PCB, which production machines do not carry (see the promotion decision below).
 
 The matching source is the retained known-working `Scared Stiff (Bally 1996) VPW v1.0.vpx` at SHA-256 `bede6f6c5b7592c4610af444a196c42432949468f708e79b4b112a73692cdc1e`. The retained `vpxtool git:v0.33.3` extraction produced the embedded script at SHA-256 `4c9a63e77e10ea65d1146e33f81197bb41b719d70027d8fa0c2d258f823211b4`; that embedded stream is the runtime and causality authority. Exact playfield bounds are `left=0 top=0 right=952.941 bottom=2164.706`, and every canonical coordinate is x/952.941 and y/2164.706 rounded to at most six fractional places.
 
@@ -40,9 +40,13 @@ The matching source is the retained known-working `Scared Stiff (Bally 1996) VPW
 - Outputs with a controlled `unused` record: 18
 - Outputs with a controlled `virtual` record: 10
 
+## Open
+
+- `lamp.matrix-54.emitter`: Coffin Spotlight: the reflector sits on a sleeve that bends, so it can be turned. It was measured on 3 machines, up to 0.017 apart by the second reader and 0.009 by the first; the limit is 0.025. The place (0.072, 0.59) is the middle of these machines, and they stand 0.004 (machine 25), 0.001 (machine 39), 0.004 (machine 51) from it. The place that the record had before is 0.042 from it. The place depends on the height of the mouth. With 145 VPX units it is (0.072, 0.59), with 120 it would be (0.061, 0.573). The height comes from one machine, and one of its two photographs has its controls in the middle of the playfield only, away from this lamp. A second machine photographed from two sides near the coffin would settle the height. The foot of the sleeve isn't measured. If a lamp may be placed at its fixed mounting, it is this foot that has to be measured, not the reflector. Its place is therefore observed only. The mouth, seen from two sides, is at (0.071, 0.586) on the one machine that shows it. That gives the height of 145 VPX units. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting.
+
 ## Promotion decision
 
-Promoted to `author_ready`. No authoring-critical placement, quantity, or semantic question remains unresolved, and the deterministic curator reproduces the canonical artifact and its pinned seed byte-for-byte. The one question that held the record partial, whether a production machine carries the board behind auxiliary lamp addresses 91-98 and 101-108, is settled by Midway's own development notes: the skull LEDs were removed for cost before production, so those addresses and their clock and data lines 37/38 are recorded `unused`. The D.01R prototype ROMs (`ss_01`, `ss_01b`), which still drive that board, moved to `bally.scared-stiff-d01r-prototype.1996`.
+Partial: the reflector of the Coffin Spotlight sits on a sleeve that bends, and the height of its mouth rests on one machine, so its place is observed only. Every other used address has a validated placement or a controlled disposition. The deterministic curator reproduces the canonical artifact and its pinned seed byte-for-byte. An earlier question, whether a production machine carries the board behind auxiliary lamp addresses 91-98 and 101-108, is settled by Midway's own development notes: the skull LEDs were removed for cost before production, so those addresses and their clock and data lines 37/38 are recorded `unused`. The D.01R prototype ROMs (`ss_01`, `ss_01b`), which still drive that board, moved to `bally.scared-stiff-d01r-prototype.1996`.
 
 ## Retained evidence
 

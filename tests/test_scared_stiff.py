@@ -5,13 +5,16 @@ import os
 import sys
 import unittest
 from pathlib import Path
-
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-DEFINITION_PATH = ROOT / "machines" / "author-ready" / "bally" / "scared-stiff-1996.json"
-PARTIAL_PATH = ROOT / "machines" / "partial" / "bally" / "scared-stiff-1996.json"
+import aimed_lamps  # noqa: E402
+
+DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "scared-stiff-1996.json"
+STALE_PATH = ROOT / "machines" / "author-ready" / "bally" / "scared-stiff-1996.json"
+SPOTLIGHT = "tools/seeds/bally/scared-stiff-1996-aimed-lamps.json"
 PROTOTYPE_PATH = ROOT / "machines" / "partial" / "bally" / "scared-stiff-d01r-prototype-1996.json"
 PROTOTYPE_KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "scared-stiff-d01r-prototype-1996.md"
 CATALOG_PATH = ROOT / "catalog" / "pinmame.json"
@@ -63,14 +66,14 @@ class ScaredStiffDefinitionTests(unittest.TestCase):
 		cls.lamps = bindings(cls.definition, "outputs", "pinmame.output.lamp")
 		cls.gi = bindings(cls.definition, "outputs", "pinmame.output.gi")
 
-	def test_author_ready_identity_and_coverage(self) -> None:
+	def test_identity_and_coverage(self) -> None:
 		self.assertEqual(2, self.definition["schema_version"])
-		self.assertEqual("author_ready", self.definition["coverage"]["status"])
-		self.assertEqual([], self.definition["coverage"]["missing"])
+		self.assertEqual("partial", self.definition["coverage"]["status"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertEqual([], self.definition["conflicts"])
 		for dimension, state in self.definition["coverage"]["dimensions"].items():
-			self.assertIn(state, {"validated", "not_applicable"}, dimension)
-		self.assertFalse(PARTIAL_PATH.exists())
+			self.assertIn(state, {"observed"} if dimension == "spatial_placement" else {"validated", "not_applicable"}, dimension)
+		self.assertFalse(STALE_PATH.exists())
 		self.assertEqual("bally.scared-stiff.1996", self.definition["machine"]["id"])
 		self.assertEqual("physical_pinball", self.definition["machine"]["kind"])
 		self.assertEqual(1996, self.definition["machine"]["year"])
@@ -280,14 +283,15 @@ class ScaredStiffDefinitionTests(unittest.TestCase):
 			self.assertEqual("not_applicable", self.lamps[address]["spatial"]["status"], address)
 			self.assertEqual("cabinet_or_service", self.lamps[address]["spatial"]["reason"], address)
 
-	def test_every_spatial_placement_is_validated_unique_and_in_range(self) -> None:
+	def test_every_placement_but_the_spotlight_is_validated_and_all_are_unique_and_in_range(self) -> None:
 		seen: set[str] = set()
 		located = 0
 		for device in list(self.definition["inputs"]) + list(self.definition["outputs"]):
 			spatial = device.get("spatial")
 			if spatial is None or spatial["status"] == "not_applicable":
 				continue
-			self.assertEqual("validated", spatial["status"], device["id"])
+			status = "observed" if device["id"] == "lamp.matrix-54" else "validated"
+			self.assertEqual(status, spatial["status"], device["id"])
 			for placement in spatial["placements"]:
 				located += 1
 				self.assertNotIn(placement["id"], seen)
@@ -297,14 +301,25 @@ class ScaredStiffDefinitionTests(unittest.TestCase):
 					self.assertGreaterEqual(placement[axis], 0.0)
 					self.assertLessEqual(placement[axis], 1.0)
 					self.assertLessEqual(len(str(placement[axis]).partition(".")[2]), 6)
-				self.assertEqual("validated", placement["provenance"]["status"])
+				self.assertEqual(status, placement["provenance"]["status"])
 		report = load_json(SPATIAL_REPORT_PATH)
-		self.assertEqual("pinmame-spatial-audit", report["format"])
-		self.assertEqual("validated", report["status"])
+		self.assertEqual("pinmame-spatial-blockers", report["format"])
+		self.assertEqual("partial", report["status"])
 		self.assertEqual(located, report["placement_count"])
-		self.assertEqual([], report["unresolved"])
+		self.assertEqual(["lamp.matrix-54.emitter"], [item["id"] for item in report["unresolved_geometry"]])
 		unused_lamps = {item["address"] for item in report["not_applicable_outputs"]["unused"] if item["group"] == "pinmame.output.lamp"}
 		self.assertEqual(AUX_LAMP_ADDRESSES, unused_lamps)
+
+	def test_the_spotlight_stands_where_its_height_puts_it(self) -> None:
+		seed = load_json(ROOT / SPOTLIGHT)
+		measured = aimed_lamps.measure(SPOTLIGHT)
+		lamp = measured["lamps"]["coffin"]
+		self.assertEqual((0.009, 0.017), (lamp["apart"], lamp["second_reader"]["apart"]))
+		self.assertEqual(seed["lamps"]["coffin"]["height"], measured["mounts"]["mouth-25"]["machines"]["25"]["height"])
+		seed["lamps"]["coffin"].update({"height": 120, "from": "record"})
+		seed["differ"] = ["coffin"]  # at that height the place would be too far off
+		with mock.patch.object(aimed_lamps, "load_json", return_value=seed):
+			self.assertEqual([0.061, 0.573], aimed_lamps.measure(SPOTLIGHT)["lamps"]["coffin"]["middle"])
 
 	def test_trough_and_flippers_land_near_the_front_and_top_lanes_near_the_rear(self) -> None:
 		# Sanity check demanded by the task brief: trough/flipper y near 1.0, top lanes near 0.0.
@@ -518,15 +533,15 @@ class ScaredStiffCuratorTests(unittest.TestCase):
 			DEFINITION_PATH.write_bytes(original)
 		curator.check(ROOT)
 
-	def test_curator_check_mode_refuses_a_stale_partial(self) -> None:
+	def test_curator_check_mode_refuses_a_stale_author_ready_file(self) -> None:
 		import curate_scared_stiff as curator
 
-		PARTIAL_PATH.write_bytes(DEFINITION_PATH.read_bytes())
+		STALE_PATH.write_bytes(DEFINITION_PATH.read_bytes())
 		try:
 			with self.assertRaises(RuntimeError):
 				curator.check(ROOT)
 		finally:
-			PARTIAL_PATH.unlink()
+			STALE_PATH.unlink()
 		curator.check(ROOT)
 
 	def test_spatial_report_is_regenerated_from_the_definition(self) -> None:

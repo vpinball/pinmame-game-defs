@@ -26,7 +26,7 @@
     "total_bytes": 937624764,
     "vpxtool_version": "vpxtool git:v0.33.3"
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "machine_id": "bally.scared-stiff.1996",
   "not_applicable_inputs": {
     "cabinet_or_service": [
@@ -330,6 +330,7 @@
       "reason": "Projected onto the diverter proxy primitive BM_CoffinDiverter; see solenoid 33."
     }
   ],
+  "promotion_decision": "partial: the reflector of the Coffin Spotlight sits on a sleeve that bends, and the height of its mouth rests on one machine, so its place is observed only. Every other used address has a validated placement or a controlled disposition.",
   "resolved_input_addresses": [
     16,
     17,
@@ -718,8 +719,13 @@
     "manual_sha256": "f96109c68c7e0cc008f72e9be9f18405a216d5c40165aed130f1e87b65c44b09",
     "table_sha256": "bede6f6c5b7592c4610af444a196c42432949468f708e79b4b112a73692cdc1e"
   },
-  "status": "validated",
-  "unresolved": [],
+  "status": "partial",
+  "unresolved_geometry": [
+    {
+      "id": "lamp.matrix-54.emitter",
+      "reason": "Coffin Spotlight: the reflector sits on a sleeve that bends, so it can be turned. It was measured on 3 machines, up to 0.017 apart by the second reader and 0.009 by the first; the limit is 0.025. The place (0.072, 0.59) is the middle of these machines, and they stand 0.004 (machine 25), 0.001 (machine 39), 0.004 (machine 51) from it. The place that the record had before is 0.042 from it. The place depends on the height of the mouth. With 145 VPX units it is (0.072, 0.59), with 120 it would be (0.061, 0.573). The height comes from one machine, and one of its two photographs has its controls in the middle of the playfield only, away from this lamp. A second machine photographed from two sides near the coffin would settle the height. The foot of the sleeve isn't measured. If a lamp may be placed at its fixed mounting, it is this foot that has to be measured, not the reflector. Its place is therefore observed only. The mouth, seen from two sides, is at (0.071, 0.586) on the one machine that shows it. That gives the height of 145 VPX units. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting."
+    }
+  ],
   "version": 1,
   "visual_review_cache": {
     "root": "external:pinmame-manuals/rendered/bally.scared-stiff.1996/",

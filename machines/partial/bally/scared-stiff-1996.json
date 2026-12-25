@@ -13,11 +13,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -9755,7 +9757,7 @@
       "kind": "lamp",
       "label": "Coffin Spotlight",
       "physical": {
-        "notes": "Printed lamp-matrix drive column 5, return row 4. Printed bulb type #555.",
+        "notes": "Printed lamp-matrix drive column 5, return row 4. Printed bulb type #555. Coffin Spotlight: the reflector sits on a sleeve that bends, so it can be turned. It was measured on 3 machines, up to 0.017 apart by the second reader and 0.009 by the first; the limit is 0.025. The place (0.072, 0.59) is the middle of these machines, and they stand 0.004 (machine 25), 0.001 (machine 39), 0.004 (machine 51) from it. The place that the record had before is 0.042 from it. The place depends on the height of the mouth. With 145 VPX units it is (0.072, 0.59), with 120 it would be (0.061, 0.573). The height comes from one machine, and one of its two photographs has its controls in the middle of the playfield only, away from this lamp. A second machine photographed from two sides near the coffin would settle the height. The foot of the sleeve isn't measured. If a lamp may be placed at its fixed mounting, it is this foot that has to be measured, not the reflector. Its place is therefore observed only. The mouth, seen from two sides, is at (0.071, 0.586) on the one machine that shows it. That gives the height of 145 VPX units.",
         "quantity": 1
       },
       "provenance": {
@@ -9772,17 +9774,17 @@
             "id": "lamp.matrix-54.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ss-vpw-1-0"
+                "photos.scared-stiff-spotlight.2026-12-25"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.053936,
-            "y": 0.552051
+            "x": 0.072,
+            "y": 0.59
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -13039,6 +13041,15 @@
       "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
       "sha256": "38f3fe6a7bfa5eb1dbf2c207497e82536e3f344519524bfacaca58f971c91cca",
       "uri": "external:pinmame-runtime-evidence/scared-stiff-1996/ss_15-flipper-button-polarity/run.json"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "The owners and sellers who posted the photographs on Pinside",
+      "id": "photos.scared-stiff-spotlight.2026-12-25",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of three machines (pictures 25, 39 and 51 of the Pinside gallery of Scared Stiff; picture 22 shows the machine of 25 once more), retained under review-artifacts/scared-stiff-1996/photographs-spotlight/; sources.json there gives the address of each and manifest.json its SHA-256.",
+      "uri": "https://pinside.com/pinball/machine/scared-stiff/gallery"
     }
   ]
 }

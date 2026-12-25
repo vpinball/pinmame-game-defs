@@ -120,14 +120,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Star Wars Trilogy did too, for its three spotlights.
 		# Starship Troopers did too, for its two light reflectors.
 		# FunHouse did too, for Rudy's spotlight.
+		# Scared Stiff did too, for its Coffin Spotlight.
 		self.assertEqual(
 			{
-				"author_ready_count": 93,
+				"author_ready_count": 92,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
-				"partial_count": 726,
+				"partial_count": 727,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

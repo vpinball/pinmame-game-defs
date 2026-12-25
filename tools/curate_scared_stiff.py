@@ -18,17 +18,19 @@ import re
 from pathlib import Path
 from typing import Any
 
+import aimed_lamps
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 
 ROOT = Path(__file__).resolve().parents[1]
-# Promoted 2026-10-30: the sixteen driver-declared auxiliary lamp addresses (91-98, 101-108)
+# The sixteen driver-declared auxiliary lamp addresses (91-98, 101-108)
 # belong to the prototype-only 16-LED Skull Driver PCB, which Midway's own development notes say
 # was removed for cost, so production machines leave them unused. The D.01R prototype ROMs that
 # still drive that board moved to their own record.
 PARTIAL_PATH = ROOT / "machines/partial/bally/scared-stiff-1996.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/bally/scared-stiff-1996.json"
-DEFINITION_PATH = AUTHOR_READY_PATH
+DEFINITION_PATH = PARTIAL_PATH
+SPOTLIGHT = "tools/seeds/bally/scared-stiff-1996-aimed-lamps.json"
 SEED_PATH = ROOT / "tools/seeds/bally/scared-stiff-1996.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/bally/scared-stiff-1996.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/bally/scared-stiff-1996.md"
@@ -1420,7 +1422,7 @@ LAMP_POSITIONS = {
 	44: [(0.22169, 0.218715)], 45: [(0.85776, 0.696275)], 46: [(0.404043, 0.256386)],
 	47: [(0.541064, 0.249144)], 48: [(0.63108, 0.201004)],
 	51: [(0.633882, 0.690414)], 52: [(0.456041, 0.730745)], 53: [(0.279799, 0.690468)],
-	54: [(0.053936, 0.552051)], 55: [(0.455704, 0.868073)], 56: [(0.121994, 0.4057)],
+	54: [(0.072, 0.59)], 55: [(0.455704, 0.868073)], 56: [(0.121994, 0.4057)],
 	57: [(0.095982, 0.355367)], 58: [(0.081111, 0.319973)],
 	61: [(0.598592, 0.626943)], 62: [(0.454701, 0.602088)], 63: [(0.31412, 0.626975)],
 	84: [(0.294449, 0.049957)], 85: [(0.385752, 0.041861)], 86: [(0.478887, 0.050092)],
@@ -1712,6 +1714,8 @@ def drivers(driver_ids: tuple[str, ...] = DRIVER_IDS, compatibility_table: dict[
 
 
 def build() -> dict[str, Any]:
+	lamps = lamp_outputs()
+	aimed_lamps.apply(next(device for device in lamps if device["id"] == "lamp.matrix-54"), SPOTLIGHT)
 	definition = {
 		"format": "pinmame-machine-definition",
 		"schema_version": 2,
@@ -1726,8 +1730,8 @@ def build() -> dict[str, Any]:
 			"opdb_id": "G4xbP-Mp45Y",
 		},
 		"coverage": {
-			"status": "author_ready",
-			"missing": [],
+			"status": "partial",
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
@@ -1736,7 +1740,7 @@ def build() -> dict[str, Any]:
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "validated",
+				"spatial_placement": "observed",
 			},
 		},
 		"controller": {
@@ -1746,11 +1750,11 @@ def build() -> dict[str, Any]:
 		},
 		"drivers": drivers(),
 		"inputs": input_devices(),
-		"outputs": solenoid_outputs() + lamp_outputs() + gi_outputs(),
+		"outputs": solenoid_outputs() + lamps + gi_outputs(),
 		"displays": displays(),
 		"mechanisms": mechanisms(),
 		"relationships": relationships(),
-		"sources": source_records(),
+		"sources": [*source_records(), aimed_lamps.source(SPOTLIGHT)],
 		"knowledge": {"path": "knowledge/bally/scared-stiff-1996.md", "status": "complete"},
 		"conflicts": [],
 	}
@@ -1850,10 +1854,10 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		if spatial is not None and spatial["status"] != "not_applicable":
 			placement_count += len(spatial["placements"])
 	return {
-		"format": "pinmame-spatial-audit",
+		"format": "pinmame-spatial-blockers",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
-		"status": "validated",
+		"status": "partial",
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
@@ -1911,7 +1915,11 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"handlers to carry no Controller.Switch binding (wire-ramp detection and flipper live-catch timing "
 			"helpers only).",
 		],
-		"unresolved": [],
+		"unresolved_geometry": aimed_lamps.unresolved(SPOTLIGHT),
+		"promotion_decision": (
+			"partial: the reflector of the Coffin Spotlight sits on a sleeve that bends, and the height of its mouth rests on one "
+			"machine, so its place is observed only. Every other used address has a validated placement or a controlled disposition."
+		),
 	}
 
 
@@ -1919,7 +1927,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines = [
 		"# Scared Stiff (Bally, 1996) spatial review",
 		"",
-		f"Status: {report['status']}. Every spatial dimension audited here is complete. The sixteen "
+		f"Status: {report['status']}. Every placement but that of the Coffin Spotlight (lamp 54) is validated. The sixteen "
 		"driver-declared auxiliary lamp addresses (91-98, 101-108) and their clock and data lines (37/38) take a "
 		"controlled `unused` record: they belong to the prototype-only 16-LED Skull Driver PCB, which production "
 		"machines do not carry (see the promotion decision below).",
@@ -1994,11 +2002,15 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		lines.append(f"- Outputs with a controlled `{reason}` record: {len(bindings)}")
 	lines += [
 		"",
+		"## Open",
+		"",
+		*(f"- `{item['id']}`: {item['reason']}" for item in report["unresolved_geometry"]),
+		"",
 		"## Promotion decision",
 		"",
-		"Promoted to `author_ready`. No authoring-critical placement, quantity, or semantic question remains "
-		"unresolved, and the deterministic curator reproduces the canonical artifact and its pinned seed "
-		"byte-for-byte. The one question that held the record partial, whether a production machine carries the "
+		f"{report['promotion_decision'][0].upper()}{report['promotion_decision'][1:]} "
+		"The deterministic curator reproduces the canonical artifact and its pinned seed "
+		"byte-for-byte. An earlier question, whether a production machine carries the "
 		"board behind auxiliary lamp addresses 91-98 and 101-108, is settled by Midway's own development notes: "
 		"the skull LEDs were removed for cost before production, so those addresses and their clock and data lines "
 		"37/38 are recorded `unused`. The D.01R prototype ROMs (`ss_01`, `ss_01b`), which still drive that board, "
@@ -2028,9 +2040,9 @@ def generate(root: Path = ROOT) -> Path:
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
 	write_json(root / PROTOTYPE_PATH.relative_to(ROOT), build_prototype())
-	stale_partial = root / PARTIAL_PATH.relative_to(ROOT)
-	if stale_partial.exists():
-		stale_partial.unlink()
+	stale_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
+	if stale_path.exists():
+		stale_path.unlink()
 	return root / DEFINITION_PATH.relative_to(ROOT)
 
 
@@ -2041,9 +2053,9 @@ def check(root: Path = ROOT) -> None:
 		raise RuntimeError(f"Scared Stiff definition is missing: {definition_path}")
 	if not seed_path.is_file():
 		raise RuntimeError(f"Scared Stiff seed is missing: {seed_path}")
-	stale_partial_path = root / PARTIAL_PATH.relative_to(ROOT)
-	if stale_partial_path.exists():
-		raise RuntimeError(f"Stale Scared Stiff partial definition is still present: {stale_partial_path}")
+	stale_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
+	if stale_path.exists():
+		raise RuntimeError(f"Stale author-ready Scared Stiff definition is still present: {stale_path}")
 	prototype_path = root / PROTOTYPE_PATH.relative_to(ROOT)
 	if not prototype_path.is_file() or prototype_path.read_bytes() != canonical_bytes(build_prototype()):
 		raise RuntimeError(f"Scared Stiff D.01R prototype definition drifted from its deterministic curator: {prototype_path}")
@@ -2052,7 +2064,7 @@ def check(root: Path = ROOT) -> None:
 	if definition_path.read_bytes() != expected:
 		raise RuntimeError(f"Scared Stiff definition drifted from its deterministic curator: {definition_path}")
 	if seed_path.read_bytes() != expected:
-		raise RuntimeError(f"Scared Stiff seed is not byte-identical to the promoted definition: {seed_path}")
+		raise RuntimeError(f"Scared Stiff seed is not byte-identical to the definition: {seed_path}")
 	report = build_spatial_report(definition)
 	report_path = root / SPATIAL_REPORT_PATH.relative_to(ROOT)
 	markdown_path = root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT)
