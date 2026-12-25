@@ -115,9 +115,9 @@ SOLENOIDS: dict[int, list[Row]] = {
 	30: [("", "Flipper", "DivLeft", None)],
 	31: [("", "Flipper", "DivRight", None)],
 	32: [("", "Wall", "UpDnPost", None)],
-	33: [("", "the slot of the left outlane's ball deflector")],
-	34: [("", "the area marked UK ONLY between the lower flippers")],
-	35: [("", "the slot of the right outlane's ball deflector")],
+	33: [("", "the UK assembly drawn beside the left outlane's entrance")],
+	34: [("", "the UK assembly drawn between the lower flippers")],
+	35: [("", "the UK assembly drawn beside the right outlane's entrance")],
 	46: [("", "Flipper", "RightFlipper", FLIPPER_COIL)],
 	48: [("", "Flipper", "LeftFlipper", FLIPPER_COIL)],
 }

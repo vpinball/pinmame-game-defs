@@ -11,10 +11,26 @@
     "y": "y/2115; 0=rear/backglass, 1=apron/player"
   },
   "drawing_callout_check": {
-    "checked": 185,
+    "checked": 183,
     "limit": 0.07,
     "not_validated": {},
     "pages": {
+      "pdf-105": {
+        "callout_pairs": 0,
+        "control_loo_max": 0.0071,
+        "control_rms": 0.0025,
+        "controls": 14,
+        "image": {
+          "path": "by-machine/stern.monopoly.2001/native/p-105.png",
+          "pixels": [
+            2550,
+            3300
+          ],
+          "root": "manuals",
+          "sha256": "0f117288e10e65d85916ea3820cb4fe56f91b402095e9c61ffd8e4cff71e1124"
+        },
+        "locator": "manual.pdf PDF page 105, printed page 88: small outline of the board with the white shapes of the three UK assemblies (top view); its controls are the corners of the outline"
+      },
       "pdf-110": {
         "callout_pairs": 0,
         "control_loo_max": 0.0094,
@@ -139,10 +155,26 @@
         },
         "locator": "manual.pdf PDF page 82, printed page 65: right drawing, assemblies mounted below the playfield (front edge at the top); it has no number boxes, so its parts are read by name"
       },
+      "pdf-82-uk": {
+        "callout_pairs": 0,
+        "control_loo_max": 0.0073,
+        "control_rms": 0.0028,
+        "controls": 20,
+        "image": {
+          "path": "by-machine/stern.monopoly.2001/native/p-082.png",
+          "pixels": [
+            2550,
+            3300
+          ],
+          "root": "manuals",
+          "sha256": "96038c4ae1a57e0fcd30a51bf6e345fe7cbda64f2960a32c9db2be93c78cf95e"
+        },
+        "locator": "manual.pdf PDF page 82, printed page 65: right drawing again, for the three grey assemblies marked UK ONLY; its controls are the lane switches and the corners of the board, which enclose them"
+      },
       "playfield-scan": {
-        "callout_fit_pairs": 10,
-        "callout_loo_max": 0.0078,
-        "callout_pairs": 10,
+        "callout_fit_pairs": 8,
+        "callout_loo_max": 0.0097,
+        "callout_pairs": 8,
         "control_loo_max": 0.0056,
         "control_rms": 0.0021,
         "controls": 10,
@@ -169,8 +201,8 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/stern/monopoly-2001-callouts.json",
-    "seed_sha256": "0db9c34692736eebb17399174e7c08b90a1527a2f3e5f28cd6bec0df649c2057",
-    "validated": 185
+    "seed_sha256": "ed5232e5e44fc54638ccb17bc7ee8e66d40e679ddce24f523e40a25cc25a523e",
+    "validated": 183
   },
   "extraction": {
     "fail_closed": true,
@@ -1048,28 +1080,28 @@
       "page": "manual.pdf PDF page 36"
     },
     "solenoid.33.effect": {
-      "checked_on": "photos/playfield-scan-75dpi.png",
+      "checked_on": null,
       "normalized": [
-        0.113,
-        0.655
+        0.081,
+        0.67
       ],
-      "page": "manual.pdf PDF page 110"
+      "page": "manual.pdf PDF page 82"
     },
     "solenoid.34.effect": {
       "checked_on": null,
       "normalized": [
-        0.502,
-        0.862
+        0.507,
+        0.863
       ],
       "page": "manual.pdf PDF page 82"
     },
     "solenoid.35.effect": {
-      "checked_on": "photos/playfield-scan-75dpi.png",
+      "checked_on": null,
       "normalized": [
-        0.884,
-        0.659
+        0.853,
+        0.664
       ],
-      "page": "manual.pdf PDF page 110"
+      "page": "manual.pdf PDF page 82"
     },
     "switch.11.sensor": {
       "checked_on": "manual.pdf PDF page 71",
@@ -1213,11 +1245,11 @@
   "placement_count": 192,
   "promotion_decision": "author_ready: every used or optional playfield device and the playfield display have a placement confirmed on a factory drawing or projected onto a confirmed part, and every other device has a controlled not-applicable record.",
   "source_hashes": {
-    "callout_seed_sha256": "0db9c34692736eebb17399174e7c08b90a1527a2f3e5f28cd6bec0df649c2057",
+    "callout_seed_sha256": "ed5232e5e44fc54638ccb17bc7ee8e66d40e679ddce24f523e40a25cc25a523e",
     "embedded_script_sha256": "07ab03e016d4448313f21820c741b383321fdb8e0c2626bb87a855203c1931c4",
     "manual_sha256": "cfe48605625a5dc2e16bda6d1dec9b138fa1d78ec891e59c1bdfce64b1079456",
     "readable_copy_sha256": "b88b37d6a2ac3f490197bc8867921550599d4ac53cfd34aa8099d69184e1a613",
-    "spatial_seed_sha256": "055e73a3e398331b849f3c830b81c53d8e140a8d8922342dc90d29c6b06d09ec",
+    "spatial_seed_sha256": "0d7457130a2e7ab98bbb50301c6c98aae7779f3b1b1538d6af1fd2996d682a20",
     "table_sha256": "f3daad3b47aa22edb8b91c06c56ad889b7e6d6e3cb0aa29a658f5c0343265505"
   },
   "table_projections": {
@@ -1242,7 +1274,9 @@
   },
   "unchecked_placements": {
     "lamp.49.sign.emitter": "measured on the lamp drawing inside its controls; the coil drawing covers this half of the sign with box 12 and shows the other half's bulb, which checks lamp 47",
-    "solenoid.34.effect": "PDF page 82 alone draws the place of this UK option, midway between the lower flippers. The page's controls end about 0.1 above it, so the fit is extrapolated there; the two flipper shafts, which are no controls either, come out beside it within 0.006 of the table's pivots. No hole is drilled there in the scanned playfield",
+    "solenoid.33.effect": "PDF pages 82 and 105 draw this UK assembly, and no page numbers it. The place is measured on page 82 between controls that enclose it; the outline of page 105 puts it within 0.006. Both are drawings of one manual, and the scanned board, which was not cut for the kit, has no opening there",
+    "solenoid.34.effect": "PDF pages 82 and 105 draw this UK assembly, and no page numbers it. The place is measured on page 82 between controls that enclose it; the outline of page 105 puts it within 0.006. Both are drawings of one manual, and the scanned board, which was not cut for the kit, has no opening there",
+    "solenoid.35.effect": "PDF pages 82 and 105 draw this UK assembly, and no page numbers it. The place is measured on page 82 between controls that enclose it; the outline of page 105 puts it within 0.006. Both are drawings of one manual, and the scanned board, which was not cut for the kit, has no opening there",
     "switch.15.sensor": "the box 14:15 names both beams of the dual opto boards and marks no part of its own; the trough assembly drawing (PDF page 84) shows both beams on one board at the up-kicker, and the box is checked for switch 14",
     "switch.33.sensor": "one stacked box names all four beams and marks no single one; the table's four triggers lie side by side in front of the bank, within the clear strip the playfield scan shows there and in front of the receiver board R of PDF page 71",
     "switch.34.sensor": "one stacked box names all four beams and marks no single one; the table's four triggers lie side by side in front of the bank, within the clear strip the playfield scan shows there and in front of the receiver board R of PDF page 71",

@@ -67,6 +67,8 @@ UNDERSIDE_PHOTO_SOURCE = "photo.monopoly.underside"
 BANK_SIGN_PHOTO_SOURCE = "photo.monopoly.roll-and-collect-sign"
 SCOOP_SIGN_PHOTO_SOURCE = "photo.monopoly.chance-sign"
 RAILROAD_SIGN_PHOTO_SOURCE = "photo.monopoly.railroad-sign"
+OUTLANE_PHOTO_SOURCE = "photo.monopoly.outlane-posts"
+OUTLANE_PHOTO = ("image-16.jpg", "7d6c0ebcc3acf8b92ec02619147f1ca2518453b82d26aa06d6c6188d423b0e3c")
 CALLOUT_SOURCE = "drawing-callouts.monopoly.2026-12-24"
 
 RUNTIME_LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
@@ -450,7 +452,7 @@ def located(category: str, address: int, role: str) -> tuple[dict[str, Any], str
 			x, y = entry["x"], entry["y"]
 			parts.append(f"table {entry['type']} {entry['object']}" + (f" ({entry['projection']})" if entry.get("projection") else ""))
 			refs = (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE) + ((MANUAL_SOURCE, CALLOUT_SOURCE) if excluded else ())
-		if check_page == "playfield-scan" or category == "switch" and address in range(33, 37):
+		if check_page == "playfield-scan" or category in {"switch", "solenoid"} and address in range(33, 37):
 			refs += (SCAN_SOURCE,)
 		if category == "lamp" and address in LAMP_PHOTO and not entry["id"].endswith(".board.emitter"):
 			refs += (LAMP_PHOTO[address],)
@@ -644,9 +646,9 @@ def _q_output(number: int) -> dict[str, Any]:
 
 
 AUX_NOTES = {
-	33: "Raises a post in the slot of the left outlane while energized. By the cabinet wiring page the left UK button (1) operates it.",
+	33: "Raises a post at the entrance of the left outlane while energized. It is not the adjustable outlane post, a fixed post with a rubber in the short slot nearby. By the cabinet wiring page the left UK button (1) operates it.",
 	34: "Raises a post between the lower flippers while energized. By the cabinet wiring page both UK buttons together operate it. The small drawing on page 88 swaps the names Aux 2 and Aux 3; the coil chart, the expander page and the ROM's coil test agree on this one.",
-	35: "Raises a post in the slot of the right outlane while energized. By the cabinet wiring page the right UK button (8) operates it. The small drawing on page 88 swaps the names Aux 2 and Aux 3; the coil chart, the expander page and the ROM's coil test agree on this one.",
+	35: "Raises a post at the entrance of the right outlane while energized. It is not the adjustable outlane post, a fixed post with a rubber in the short slot nearby. By the cabinet wiring page the right UK button (8) operates it. The small drawing on page 88 swaps the names Aux 2 and Aux 3; the coil chart, the expander page and the ROM's coil test agree on this one.",
 }
 
 
@@ -655,10 +657,10 @@ def _aux_output(address: int) -> dict[str, Any]:
 	spatial, placement = located("solenoid", address, "effect")
 	routing = "" if address == 34 else " by the expander page's schematic, while the coil chart prints the pins of the two outer posts the other way round"
 	return _device(
-		aux_id(address), label, "coil", SOLENOID_GROUP, address, "optional", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, RUNTIME_SOURCE, VPX_SCRIPT_SOURCE),
+		aux_id(address), label, "coil", SOLENOID_GROUP, address, "optional", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, RUNTIME_SOURCE, VPX_SCRIPT_SOURCE) + (() if address == 34 else (OUTLANE_PHOTO_SOURCE,)),
 		f'Coil chart row "{printed}", {part}, under the heading "Auxilliary (UK ONLY)". Fitted on UK games only, with solenoid expander board 520-5192-00 at I/O board output {expander_input}{routing}. '
 		f"se.c latches the expander's three outputs into public 33-35 for every driver, and step {address} of the Single Coil Test fires public {address}. {AUX_NOTES[address]} "
-		f"Table script: the callback is commented out (line {235 + address}).{placement}",
+		f"Table script: the callback is commented out (line {235 + address}).{placement} The place rests on the manual's drawing alone.",
 		aliases=(("pinmame.solenoid", str(address)), ("manual.address", f"AUX {address - 32}")), physical={"part_number": part.split(" / ")[-1]},
 		wiring={
 			"board": "Solenoid Expander board 520-5192-00", "driver_transistor": f"Q{address - 32}", "control_wire": control_wire, "control_connection": control_connection,
@@ -1030,7 +1032,7 @@ def source_records() -> list[dict[str, Any]]:
 			"id": SCAN_SOURCE, "kind": "human_review", "uri": f"{manuals_uri}photos/playfield-scan-75dpi.png", "original_filename": "Monopoly_600dpi.tif", "sha256": SCAN_SHA256,
 			"locator": (
 				"Scan of a bare Monopoly playfield from above, 1577x3475 pixels, reduced from the contributor's 12619x27800 pixel, 600 dpi TIFF (SHA-256 "
-				f"{SCAN_ORIGINAL_SHA256}). It shows the drilled holes and slots of the playfield, among them the slots of the two UK outlane deflectors, and no hole between the lower flippers."
+				f"{SCAN_ORIGINAL_SHA256}). It shows the drilled holes and slots of the playfield, among them the short slots of the two adjustable outlane posts, and no opening for the three UK assemblies."
 			),
 			"license": "NOASSERTION", "rights": "NOASSERTION; retained locally, not redistributed", "attribution": "Scan from the contributor's pinball resource collection",
 		},
@@ -1039,6 +1041,11 @@ def source_records() -> list[dict[str, Any]]:
 			"locator": f"Pinside machine gallery, {subject}; retained as {manuals_uri}photos/{name}, its address in photos/pinside-urls.txt.",
 			"license": "NOASSERTION", "rights": "NOASSERTION; retained locally, not redistributed", "attribution": "Pinside member; hosted by Pinside",
 		} for identifier, (name, digest, subject) in PHOTOS.items()),
+		{
+			"id": OUTLANE_PHOTO_SOURCE, "kind": "human_review", "uri": "https://www.ipdb.org/images/4505/image-16.jpg", "original_filename": OUTLANE_PHOTO[0], "sha256": OUTLANE_PHOTO[1],
+			"locator": f"Photograph of a machine for the American market from the front. A post with a white rubber stands in the short slot of the left outlane. Retained as {manuals_uri}photos/{OUTLANE_PHOTO[0]}.",
+			"license": "NOASSERTION", "rights": "NOASSERTION; retained locally, not redistributed", "attribution": "Hosted by the Internet Pinball Database",
+		},
 		{
 			"id": VPX_TABLE_SOURCE, "kind": "vpx_table", "known_working": True, "uri": table_uri + quote(TABLE_NAME), "original_filename": TABLE_NAME, "sha256": TABLE_SHA256,
 			"locator": (
@@ -1097,7 +1104,7 @@ def source_records() -> list[dict[str, Any]]:
 		{
 			"id": CALLOUT_SOURCE, "kind": "human_review", "uri": f"internal:tools/seeds/stern/{SLUG}-callouts.json", "sha256": _file_sha256(CALLOUT_SEED_PATH),
 			"locator": (
-				"Factory drawing check of PDF pages 34, 36, 40, 71, 82 and 110 and the playfield scan: a placement is validated when its own callout lands within 0.07 normalized of it under "
+				"Factory drawing check of PDF pages 34, 36, 40, 71, 82, 105 and 110 and the playfield scan: a placement is validated when its own callout lands within 0.07 normalized of it under "
 				"both fits (tools/drawing_callouts.py). A placement measured on one drawing is checked on another. The lamp sockets are measured on the two bottom views, PDF pages 71 and 110, whose controls are mechanical parts only, and checked "
 				"on the lamp drawing of page 40; 61 of them are drawn on both and agree within 0.011. The trough switches and the end-of-stroke contacts are carried over from the assembly drawings of PDF pages 84 to 86 over shared mounting features "
 				f"(tools/monopoly_2001_registrations.py). Reads, overlays and the generator are retained under review-artifacts/{seed['retained_artifacts']['directory']}."

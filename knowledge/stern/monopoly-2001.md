@@ -45,7 +45,8 @@ crash.
 - **General illumination** is one relay at public 0, 9 for on and 0 for off. It switches 22 playfield sockets, ten bulbs of the
   cabinet light board and two in the coin door.
 - **UK options.** The two outlane posts (33 and 35), the centre post (34) and the two extra cabinet buttons (1 and 8) were fitted on UK games
-  only. PinMAME publishes 33-35 for every driver. A table of any other version leaves them out.
+  only. PinMAME publishes 33-35 for every driver. A table of any other version leaves them out. The posts of 33 and 35 are not the
+  adjustable outlane posts: those are fixed posts with a rubber, which stand in the short slot at each outlane.
 - The start button has no lamp of its own.
 
 ## The Electric Company sign
@@ -137,9 +138,9 @@ Switches in lanes, ejects, gates, bumpers and most coils are at the table object
 the factory drawings. That includes the lamp sockets: the table's lights sit on the insert artwork, while the drawings of the underside show the bulbs. The eight board
 lamps 11, 15, 19, 23, 27, 31, 35 and 39 stand in the openings of their light cover brackets. All 22 general illumination sockets come from the wiring drawing.
 
-185 of the 192 positions agree with a second reading on another factory drawing or on a scan of the bare playfield within 0.07 of the playfield's extent. The other seven
-have no mark of their own: the stacking opto 15 beside 14, the four bank optos, which share one number box, one bulb of the sign over the Chance scoop, and the UK centre post. The spatial report
-gives the reason for each.
+183 of the 192 positions agree with a second reading on another factory drawing or on a scan of the bare playfield within 0.07 of the playfield's extent. The other nine
+have no mark of their own: the stacking opto 15 beside 14, the four bank optos, which share one number box, one bulb of the sign over the Chance scoop, and the three UK posts, whose
+places rest on the manual's drawing of the assemblies alone. The spatial report gives the reason for each.
 
 Coils are placed where they act, not at their bodies: flipper coils at the bats' pivots, both bank coils at the door, the auto launch at the shooter lane switch, the Water Works motor
 at the bat's shaft. Each bumper's blade switch stands at the end of its bracket, off the bumper's shaft; the ball closes it anywhere on the skirt.

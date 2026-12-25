@@ -520,14 +520,6 @@
       "label": "POST",
       "page": "playfield-scan"
     },
-    "solenoid.33.effect": {
-      "label": "SLOT-LEFT",
-      "page": "playfield-scan"
-    },
-    "solenoid.35.effect": {
-      "label": "SLOT-RIGHT",
-      "page": "playfield-scan"
-    },
     "solenoid.4.effect": {
       "label": "4",
       "page": "pdf-36-coils"
@@ -743,7 +735,9 @@
   },
   "excluded_checks": {
     "lamp.49.sign.emitter": "measured on the lamp drawing inside its controls; the coil drawing covers this half of the sign with box 12 and shows the other half's bulb, which checks lamp 47",
-    "solenoid.34.effect": "PDF page 82 alone draws the place of this UK option, midway between the lower flippers. The page's controls end about 0.1 above it, so the fit is extrapolated there; the two flipper shafts, which are no controls either, come out beside it within 0.006 of the table's pivots. No hole is drilled there in the scanned playfield",
+    "solenoid.33.effect": "PDF pages 82 and 105 draw this UK assembly, and no page numbers it. The place is measured on page 82 between controls that enclose it; the outline of page 105 puts it within 0.006. Both are drawings of one manual, and the scanned board, which was not cut for the kit, has no opening there",
+    "solenoid.34.effect": "PDF pages 82 and 105 draw this UK assembly, and no page numbers it. The place is measured on page 82 between controls that enclose it; the outline of page 105 puts it within 0.006. Both are drawings of one manual, and the scanned board, which was not cut for the kit, has no opening there",
+    "solenoid.35.effect": "PDF pages 82 and 105 draw this UK assembly, and no page numbers it. The place is measured on page 82 between controls that enclose it; the outline of page 105 puts it within 0.006. Both are drawings of one manual, and the scanned board, which was not cut for the kit, has no opening there",
     "switch.15.sensor": "the box 14:15 names both beams of the dual opto boards and marks no part of its own; the trough assembly drawing (PDF page 84) shows both beams on one board at the up-kicker, and the box is checked for switch 14",
     "switch.33.sensor": "one stacked box names all four beams and marks no single one; the table's four triggers lie side by side in front of the bank, within the clear strip the playfield scan shows there and in front of the receiver board R of PDF page 71",
     "switch.34.sensor": "one stacked box names all four beams and marks no single one; the table's four triggers lie side by side in front of the bank, within the clear strip the playfield scan shows there and in front of the receiver board R of PDF page 71",
@@ -2378,14 +2372,14 @@
       "device": 33,
       "label": "",
       "normalized": [
-        0.113,
-        0.655
+        0.081,
+        0.67
       ],
-      "note": "centre of the deflector's slot",
-      "page": "pdf-110",
+      "note": "middle between the two mounting ears of the grey bracket",
+      "page": "pdf-82-uk",
       "pixel": [
-        393.0,
-        1848.0
+        1442.5,
+        1405.0
       ],
       "point": "symbol_centre"
     },
@@ -2393,11 +2387,11 @@
       "device": 34,
       "label": "",
       "normalized": [
-        0.502,
-        0.862
+        0.507,
+        0.863
       ],
       "note": "middle of the grey area marked UK ONLY",
-      "page": "pdf-82",
+      "page": "pdf-82-uk",
       "pixel": [
         1892.0,
         962.0
@@ -2408,14 +2402,14 @@
       "device": 35,
       "label": "",
       "normalized": [
-        0.884,
-        0.659
+        0.853,
+        0.664
       ],
-      "note": "centre of the deflector's slot",
-      "page": "pdf-110",
+      "note": "middle between the two mounting ears of the grey bracket",
+      "page": "pdf-82-uk",
       "pixel": [
-        1020.0,
-        1838.0
+        2256.5,
+        1417.0
       ],
       "point": "symbol_centre"
     },
@@ -2676,6 +2670,262 @@
     }
   },
   "pages": {
+    "pdf-105": {
+      "controls": [
+        {
+          "feature": "left front corner of the board",
+          "pixel": [
+            159.0,
+            1490.7
+          ],
+          "scan_pixel": [
+            30.0,
+            3186.0
+          ],
+          "xy": [
+            0.005205,
+            0.94409
+          ]
+        },
+        {
+          "feature": "left end of the front edge, at the notch",
+          "pixel": [
+            175.0,
+            1491.3
+          ],
+          "scan_pixel": [
+            124.0,
+            3186.0
+          ],
+          "xy": [
+            0.066648,
+            0.944054
+          ]
+        },
+        {
+          "feature": "inner corner of the left notch",
+          "pixel": [
+            175.0,
+            1506.7
+          ],
+          "scan_pixel": [
+            124.0,
+            3283.0
+          ],
+          "xy": [
+            0.066774,
+            0.97307
+          ]
+        },
+        {
+          "feature": "left corner of the left tongue",
+          "pixel": [
+            198.3,
+            1526.0
+          ],
+          "scan_pixel": [
+            262.0,
+            3401.0
+          ],
+          "xy": [
+            0.157133,
+            1.008315
+          ]
+        },
+        {
+          "feature": "right corner of the left tongue",
+          "pixel": [
+            224.0,
+            1526.0
+          ],
+          "scan_pixel": [
+            417.0,
+            3401.0
+          ],
+          "xy": [
+            0.258449,
+            1.008256
+          ]
+        },
+        {
+          "feature": "left corner of the cut-out in the front edge",
+          "pixel": [
+            224.0,
+            1490.7
+          ],
+          "scan_pixel": [
+            417.0,
+            3186.0
+          ],
+          "xy": [
+            0.258169,
+            0.943941
+          ]
+        },
+        {
+          "feature": "right corner of the cut-out in the front edge",
+          "pixel": [
+            270.0,
+            1490.7
+          ],
+          "scan_pixel": [
+            692.0,
+            3186.0
+          ],
+          "xy": [
+            0.437925,
+            0.943835
+          ]
+        },
+        {
+          "feature": "left corner of the right tongue",
+          "pixel": [
+            299.3,
+            1526.0
+          ],
+          "scan_pixel": [
+            875.0,
+            3401.0
+          ],
+          "xy": [
+            0.557824,
+            1.008079
+          ]
+        },
+        {
+          "feature": "right corner of the right tongue",
+          "pixel": [
+            386.7,
+            1526.0
+          ],
+          "scan_pixel": [
+            1409.0,
+            3401.0
+          ],
+          "xy": [
+            0.906876,
+            1.007873
+          ]
+        },
+        {
+          "feature": "corner beside the shooter lane",
+          "pixel": [
+            387.3,
+            1473.3
+          ],
+          "scan_pixel": [
+            1409.0,
+            3073.0
+          ],
+          "xy": [
+            0.906449,
+            0.909756
+          ]
+        },
+        {
+          "feature": "left front corner of the shooter lane",
+          "pixel": [
+            401.0,
+            1489.0
+          ],
+          "scan_pixel": [
+            1503.0,
+            3169.0
+          ],
+          "xy": [
+            0.968018,
+            0.938437
+          ]
+        },
+        {
+          "feature": "right front corner of the board",
+          "pixel": [
+            410.0,
+            1489.0
+          ],
+          "scan_pixel": [
+            1549.0,
+            3169.0
+          ],
+          "xy": [
+            0.998086,
+            0.938419
+          ]
+        },
+        {
+          "feature": "left rear corner of the board",
+          "pixel": [
+            159.0,
+            971.7
+          ],
+          "scan_pixel": [
+            30.0,
+            20.0
+          ],
+          "xy": [
+            0.001085,
+            -0.002984
+          ]
+        },
+        {
+          "feature": "right rear corner of the board",
+          "pixel": [
+            410.0,
+            971.7
+          ],
+          "scan_pixel": [
+            1549.0,
+            20.0
+          ],
+          "xy": [
+            0.993989,
+            -0.003569
+          ]
+        }
+      ],
+      "image": {
+        "path": "by-machine/stern.monopoly.2001/native/p-105.png",
+        "pixels": [
+          2550,
+          3300
+        ],
+        "root": "manuals",
+        "sha256": "0f117288e10e65d85916ea3820cb4fe56f91b402095e9c61ffd8e4cff71e1124"
+      },
+      "locator": "manual.pdf PDF page 105, printed page 88: small outline of the board with the white shapes of the three UK assemblies (top view); its controls are the corners of the outline",
+      "reads": [
+        {
+          "confidence": "high",
+          "label": "AUX-1",
+          "pixel": [
+            180.0,
+            1341.0
+          ],
+          "point": "symbol_centre",
+          "region": "playfield"
+        },
+        {
+          "confidence": "high",
+          "label": "AUX-2",
+          "pixel": [
+            286.0,
+            1447.3
+          ],
+          "point": "symbol_centre",
+          "region": "playfield"
+        },
+        {
+          "confidence": "high",
+          "label": "AUX-3",
+          "pixel": [
+            374.0,
+            1338.3
+          ],
+          "point": "symbol_centre",
+          "region": "playfield"
+        }
+      ]
+    },
     "pdf-110": {
       "controls": [
         {
@@ -6775,6 +7025,328 @@
           "pixel": [
             1969.0,
             1888.0
+          ],
+          "point": "symbol_centre",
+          "region": "playfield"
+        }
+      ]
+    },
+    "pdf-82-uk": {
+      "controls": [
+        {
+          "feature": "wire actuator of rollover 57",
+          "pixel": [
+            1490.0,
+            1228.0
+          ],
+          "table_object": "sw57",
+          "xy": [
+            0.118992,
+            0.748492
+          ]
+        },
+        {
+          "feature": "wire actuator of rollover 58",
+          "pixel": [
+            1576.0,
+            1272.0
+          ],
+          "table_object": "sw58",
+          "xy": [
+            0.204307,
+            0.725059
+          ]
+        },
+        {
+          "feature": "wire actuator of rollover 61",
+          "pixel": [
+            2209.0,
+            1256.0
+          ],
+          "table_object": "sw61",
+          "xy": [
+            0.806197,
+            0.73357
+          ]
+        },
+        {
+          "feature": "wire actuator of rollover 60",
+          "pixel": [
+            2282.0,
+            1204.0
+          ],
+          "table_object": "sw60",
+          "xy": [
+            0.875,
+            0.760785
+          ]
+        },
+        {
+          "feature": "wire actuator of rollover 28",
+          "pixel": [
+            1418.0,
+            2758.0
+          ],
+          "table_object": "sw28",
+          "xy": [
+            0.060662,
+            0.082033
+          ]
+        },
+        {
+          "feature": "wire actuator of rollover 17",
+          "pixel": [
+            1515.0,
+            2778.0
+          ],
+          "table_object": "sw17",
+          "xy": [
+            0.153099,
+            0.072813
+          ]
+        },
+        {
+          "feature": "wire actuator of rollover 18",
+          "pixel": [
+            1606.0,
+            2774.0
+          ],
+          "table_object": "sw18",
+          "xy": [
+            0.237658,
+            0.074704
+          ]
+        },
+        {
+          "feature": "wire actuator of rollover 19",
+          "pixel": [
+            1697.0,
+            2774.0
+          ],
+          "table_object": "sw19",
+          "xy": [
+            0.323792,
+            0.072813
+          ]
+        },
+        {
+          "feature": "left front corner of the board",
+          "pixel": [
+            1360,
+            777
+          ],
+          "scan_pixel": [
+            30.0,
+            3186.0
+          ],
+          "xy": [
+            0.005205,
+            0.94409
+          ]
+        },
+        {
+          "feature": "left end of the front edge, at the notch",
+          "pixel": [
+            1427,
+            777
+          ],
+          "scan_pixel": [
+            124.0,
+            3186.0
+          ],
+          "xy": [
+            0.066648,
+            0.944054
+          ]
+        },
+        {
+          "feature": "inner corner of the left notch",
+          "pixel": [
+            1427,
+            712
+          ],
+          "scan_pixel": [
+            124.0,
+            3283.0
+          ],
+          "xy": [
+            0.066774,
+            0.97307
+          ]
+        },
+        {
+          "feature": "left corner of the left tongue",
+          "pixel": [
+            1525,
+            630
+          ],
+          "scan_pixel": [
+            262.0,
+            3401.0
+          ],
+          "xy": [
+            0.157133,
+            1.008315
+          ]
+        },
+        {
+          "feature": "right corner of the left tongue",
+          "pixel": [
+            1632,
+            630
+          ],
+          "scan_pixel": [
+            417.0,
+            3401.0
+          ],
+          "xy": [
+            0.258449,
+            1.008256
+          ]
+        },
+        {
+          "feature": "left corner of the cut-out in the front edge",
+          "pixel": [
+            1632,
+            777
+          ],
+          "scan_pixel": [
+            417.0,
+            3186.0
+          ],
+          "xy": [
+            0.258169,
+            0.943941
+          ]
+        },
+        {
+          "feature": "right corner of the cut-out in the front edge",
+          "pixel": [
+            1821,
+            777
+          ],
+          "scan_pixel": [
+            692.0,
+            3186.0
+          ],
+          "xy": [
+            0.437925,
+            0.943835
+          ]
+        },
+        {
+          "feature": "left corner of the right tongue",
+          "pixel": [
+            1943,
+            630
+          ],
+          "scan_pixel": [
+            875.0,
+            3401.0
+          ],
+          "xy": [
+            0.557824,
+            1.008079
+          ]
+        },
+        {
+          "feature": "right corner of the right tongue",
+          "pixel": [
+            2311,
+            630
+          ],
+          "scan_pixel": [
+            1409.0,
+            3401.0
+          ],
+          "xy": [
+            0.906876,
+            1.007873
+          ]
+        },
+        {
+          "feature": "corner beside the shooter lane",
+          "pixel": [
+            2311,
+            852
+          ],
+          "scan_pixel": [
+            1409.0,
+            3073.0
+          ],
+          "xy": [
+            0.906449,
+            0.909756
+          ]
+        },
+        {
+          "feature": "left rear corner of the board",
+          "pixel": [
+            1356,
+            2942.5
+          ],
+          "scan_pixel": [
+            30.0,
+            20.0
+          ],
+          "xy": [
+            0.001085,
+            -0.002984
+          ]
+        },
+        {
+          "feature": "right rear corner of the board",
+          "pixel": [
+            2405,
+            2944
+          ],
+          "scan_pixel": [
+            1549.0,
+            20.0
+          ],
+          "xy": [
+            0.993989,
+            -0.003569
+          ]
+        }
+      ],
+      "image": {
+        "path": "by-machine/stern.monopoly.2001/native/p-082.png",
+        "pixels": [
+          2550,
+          3300
+        ],
+        "root": "manuals",
+        "sha256": "96038c4ae1a57e0fcd30a51bf6e345fe7cbda64f2960a32c9db2be93c78cf95e"
+      },
+      "locator": "manual.pdf PDF page 82, printed page 65: right drawing again, for the three grey assemblies marked UK ONLY; its controls are the lane switches and the corners of the board, which enclose them",
+      "reads": [
+        {
+          "confidence": "high",
+          "label": "AUX-1",
+          "pixel": [
+            1442.5,
+            1405.0
+          ],
+          "point": "symbol_centre",
+          "region": "playfield"
+        },
+        {
+          "confidence": "high",
+          "label": "AUX-2",
+          "pixel": [
+            1892.0,
+            962.0
+          ],
+          "point": "symbol_centre",
+          "region": "playfield"
+        },
+        {
+          "confidence": "high",
+          "label": "AUX-3",
+          "pixel": [
+            2256.5,
+            1417.0
           ],
           "point": "symbol_centre",
           "region": "playfield"

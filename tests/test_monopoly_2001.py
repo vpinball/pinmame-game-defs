@@ -186,7 +186,7 @@ class MonopolyTests(unittest.TestCase):
 		self.assertEqual(192, len(placements))
 		self.assertEqual({"validated"}, {placement["provenance"]["status"] for placement in placements.values()})
 		self.assertEqual(set(placements), set(self.callouts["checks"]) | set(self.callouts["excluded_checks"]))
-		self.assertEqual({"lamp.49.sign.emitter", "solenoid.34.effect", *(f"switch.{number}.sensor" for number in (15, 33, 34, 35, 36))}, set(self.callouts["excluded_checks"]))
+		self.assertEqual({"lamp.49.sign.emitter", *(f"solenoid.{number}.effect" for number in (33, 34, 35)), *(f"switch.{number}.sensor" for number in (15, 33, 34, 35, 36))}, set(self.callouts["excluded_checks"]))
 		decisions = drawing_callouts.evaluate(self.callouts, {name: (item["x"], item["y"]) for name, item in placements.items()}, self.callouts["limit"])
 		self.assertEqual([], [name for name, decision in decisions["placements"].items() if not decision["agrees"]])
 		for name, item in self.callouts["measurements"].items():
@@ -196,22 +196,45 @@ class MonopolyTests(unittest.TestCase):
 
 	def test_measurements_without_a_second_drawing_are_supported_by_their_page(self) -> None:
 		unchecked = set(self.callouts["measurements"]) - set(self.callouts["checks"])
-		self.assertEqual({"lamp.49.sign.emitter", "solenoid.34.effect"}, unchecked)
+		self.assertEqual({"lamp.49.sign.emitter", *(f"solenoid.{number}.effect" for number in (33, 34, 35))}, unchecked)
 		def page(name: str) -> tuple[list[float], list[dict]]:
 			measurement = self.callouts["measurements"][name]
 			return measurement["pixel"], self.callouts["pages"][measurement["page"]]["controls"]
 		pixel, controls = page("lamp.49.sign.emitter")
 		self.assertTrue(self.inside_hull(pixel, [control["pixel"] for control in controls]))
-		# The UK post lies below every control of its page; the flipper shafts beside it show that the fit still holds there.
 		pixel, controls = page("solenoid.34.effect")
-		self.assertFalse(self.inside_hull(pixel, [control["pixel"] for control in controls]))
+		self.assertTrue(self.inside_hull(pixel, [control["pixel"] for control in controls]))
+		# The flipper shafts are no controls of this fit; they come out near the table's pivots.
 		fit = drawing_callouts.fit([(tuple(control["pixel"]), tuple(control["xy"])) for control in controls])
 		pivots = [self.device("output.solenoid", coil)["spatial"]["placements"][0] for coil in (48, 46)]
 		for side, pivot in zip(("left", "right"), pivots):
-			self.assertLess(drawing_callouts.distance(drawing_callouts.apply(fit, registrations.carried(f"{side}-flipper")["shaft"]), (pivot["x"], pivot["y"])), 0.006, side)
+			self.assertLess(drawing_callouts.distance(drawing_callouts.apply(fit, registrations.carried(f"{side}-flipper")["shaft"]), (pivot["x"], pivot["y"])), 0.01, side)
 		post = self.device("output.solenoid", 34)["spatial"]["placements"][0]
 		self.assertAlmostEqual((pivots[0]["x"] + pivots[1]["x"]) / 2, post["x"], delta=0.005)
 		self.assertLess(post["y"] - pivots[0]["y"], 0.03)
+
+	def test_two_drawings_put_the_uk_assemblies_at_the_same_places(self) -> None:
+		"""PDF pages 82 and 105 draw all three; neither place is the slot of an adjustable outlane post."""
+		pages, scan = self.callouts["pages"], self.callouts["pages"]["playfield-scan"]
+		line = lambda controls: drawing_callouts.fit([(tuple(control["pixel"]), tuple(control["xy"])) for control in controls])
+		board = line(scan["controls"])
+		for key in ("pdf-82-uk", "pdf-105"):
+			controls = pages[key]["controls"]
+			corners = [control for control in controls if "scan_pixel" in control]
+			self.assertGreaterEqual(len(corners), 10, key)
+			for control in corners:
+				self.assertLess(drawing_callouts.distance(drawing_callouts.apply(board, control["scan_pixel"]), control["xy"]), 1e-5, control["feature"])
+			self.assertLess(max(drawing_callouts.leave_one_out([(tuple(control["pixel"]), tuple(control["xy"])) for control in controls])), 0.008, key)
+			for read in pages[key]["reads"]:
+				self.assertTrue(self.inside_hull(read["pixel"], [control["pixel"] for control in controls]), (key, read["label"]))
+		slots = {read["label"]: drawing_callouts.apply(board, read["pixel"]) for read in scan["reads"] if read["label"].startswith("SLOT")}
+		for number, label, slot in ((33, "AUX-1", "SLOT-LEFT"), (34, "AUX-2", None), (35, "AUX-3", "SLOT-RIGHT")):
+			place = self.callouts["measurements"][f"solenoid.{number}.effect"]
+			self.assertEqual("pdf-82-uk", place["page"])
+			outline = next(read["pixel"] for read in pages["pdf-105"]["reads"] if read["label"] == label)
+			self.assertLess(drawing_callouts.distance(drawing_callouts.apply(line(pages["pdf-105"]["controls"]), outline), place["normalized"]), 0.006, label)
+			if slot:
+				self.assertGreater(drawing_callouts.distance(slots[slot], place["normalized"]), 0.025, label)
 
 	def test_every_lamp_socket_is_the_one_both_underside_drawings_show(self) -> None:
 		sockets = self.callouts["sockets"]
@@ -408,7 +431,7 @@ class MonopolyTests(unittest.TestCase):
 		root = Path(os.environ["PINMAME_MANUALS_ROOT"])
 		directory = f"by-machine/{curator.MACHINE_ID}"
 		pins = {"manual.pdf": curator.MANUAL_SHA256, "ipdb-4505.html": curator.IPDB_CAPTURE_SHA256, "photos/playfield-scan-75dpi.png": curator.SCAN_SHA256}
-		pins |= {name: digest for name, digest, *_ in curator.BULLETINS.values()} | {f"photos/{name}": digest for name, digest, _ in curator.PHOTOS.values()}
+		pins |= {name: digest for name, digest, *_ in curator.BULLETINS.values()} | {f"photos/{name}": digest for name, digest, *_ in (*curator.PHOTOS.values(), curator.OUTLANE_PHOTO)}
 		for name, digest in pins.items():
 			self.assertEqual(digest, sha256(root / directory / name), name)
 		records = {item["relative_path"]: item for item in load(root / "manifest.json")["documents"] if item.get("machine_id") == curator.MACHINE_ID}

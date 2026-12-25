@@ -8,7 +8,7 @@ Bounds: `left=0 top=0 right=952 bottom=2115`. Table coordinates are x/952 and y/
 
 ## Drawing callout check
 
-A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it. It validates 185 of the 185 placements it checks ([seed](../../../tools/seeds/stern/monopoly-2001-callouts.json)).
+A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it. It validates 183 of the 183 placements it checks ([seed](../../../tools/seeds/stern/monopoly-2001-callouts.json)).
 
 ## Placements projected from another table object
 
@@ -145,9 +145,9 @@ The table has no object for these parts, or none at the part's own position.
 | `solenoid.23.emitter` | manual.pdf PDF page 36 | 0.054, 0.737 | manual.pdf PDF page 36 |
 | `solenoid.27.effect` | manual.pdf PDF page 71 | 0.577, 0.463 | manual.pdf PDF page 82 |
 | `solenoid.29.emitter` | manual.pdf PDF page 36 | 0.942, 0.732 | manual.pdf PDF page 36 |
-| `solenoid.33.effect` | manual.pdf PDF page 110 | 0.113, 0.655 | photos/playfield-scan-75dpi.png |
-| `solenoid.34.effect` | manual.pdf PDF page 82 | 0.502, 0.862 | no second callout, see below |
-| `solenoid.35.effect` | manual.pdf PDF page 110 | 0.884, 0.659 | photos/playfield-scan-75dpi.png |
+| `solenoid.33.effect` | manual.pdf PDF page 82 | 0.081, 0.67 | no second callout, see below |
+| `solenoid.34.effect` | manual.pdf PDF page 82 | 0.507, 0.863 | no second callout, see below |
+| `solenoid.35.effect` | manual.pdf PDF page 82 | 0.853, 0.664 | no second callout, see below |
 | `switch.11.sensor` | manual.pdf PDF page 82 | 0.725, 0.915 | manual.pdf PDF page 71 |
 | `switch.12.sensor` | manual.pdf PDF page 82 | 0.769, 0.906 | manual.pdf PDF page 71 |
 | `switch.13.sensor` | manual.pdf PDF page 82 | 0.813, 0.896 | manual.pdf PDF page 71 |
@@ -169,7 +169,9 @@ The table has no object for these parts, or none at the part's own position.
 Placements the callout check leaves out:
 
 - `lamp.49.sign.emitter`: measured on the lamp drawing inside its controls; the coil drawing covers this half of the sign with box 12 and shows the other half's bulb, which checks lamp 47.
-- `solenoid.34.effect`: PDF page 82 alone draws the place of this UK option, midway between the lower flippers. The page's controls end about 0.1 above it, so the fit is extrapolated there; the two flipper shafts, which are no controls either, come out beside it within 0.006 of the table's pivots. No hole is drilled there in the scanned playfield.
+- `solenoid.33.effect`: PDF pages 82 and 105 draw this UK assembly, and no page numbers it. The place is measured on page 82 between controls that enclose it; the outline of page 105 puts it within 0.006. Both are drawings of one manual, and the scanned board, which was not cut for the kit, has no opening there.
+- `solenoid.34.effect`: PDF pages 82 and 105 draw this UK assembly, and no page numbers it. The place is measured on page 82 between controls that enclose it; the outline of page 105 puts it within 0.006. Both are drawings of one manual, and the scanned board, which was not cut for the kit, has no opening there.
+- `solenoid.35.effect`: PDF pages 82 and 105 draw this UK assembly, and no page numbers it. The place is measured on page 82 between controls that enclose it; the outline of page 105 puts it within 0.006. Both are drawings of one manual, and the scanned board, which was not cut for the kit, has no opening there.
 - `switch.15.sensor`: the box 14:15 names both beams of the dual opto boards and marks no part of its own; the trough assembly drawing (PDF page 84) shows both beams on one board at the up-kicker, and the box is checked for switch 14.
 - `switch.33.sensor`: one stacked box names all four beams and marks no single one; the table's four triggers lie side by side in front of the bank, within the clear strip the playfield scan shows there and in front of the receiver board R of PDF page 71.
 - `switch.34.sensor`: one stacked box names all four beams and marks no single one; the table's four triggers lie side by side in front of the bank, within the clear strip the playfield scan shows there and in front of the receiver board R of PDF page 71.
