@@ -5901,7 +5901,7 @@
       "kind": "coil",
       "label": "Auto launch",
       "physical": {
-        "notes": "The launcher at the lower end of the shooter lane, on the drawing of the playfield bottom. The coil drawing prints the number 0.035 from it, on the same launcher. This place rests on one factory drawing alone."
+        "notes": "The launcher at the lower end of the shooter lane, on the drawing of the playfield bottom. The coil drawing prints the number 0.035 from it, on the same launcher. Photographs of a Pro's underside, which is the same there, show the foot plate beside it within 0.02 of its drawn place."
       },
       "provenance": {
         "source_refs": [
@@ -5918,7 +5918,9 @@
             "provenance": {
               "source_refs": [
                 "manual.transformers-pro-le.2011",
-                "evidence.transformers-le-lamp-sockets"
+                "evidence.transformers-le-lamp-sockets",
+                "photo.transformers-pro.pinside-sale-207562",
+                "evidence.transformers-pro-underside"
               ],
               "status": "validated"
             },
@@ -6568,7 +6570,7 @@
       "kind": "coil",
       "label": "Left slingshot",
       "physical": {
-        "notes": "The body of the coil under the playfield, on the drawing of the playfield bottom. The coil drawing prints the number on it. This place rests on one factory drawing alone."
+        "notes": "The body of the coil under the playfield, on the drawing of the playfield bottom. The coil drawing prints the number on it. Photographs of a Pro's underside, which is the same there, show the bracket over the coil within 0.01 of its drawn place."
       },
       "provenance": {
         "source_refs": [
@@ -6585,7 +6587,9 @@
             "provenance": {
               "source_refs": [
                 "manual.transformers-pro-le.2011",
-                "evidence.transformers-le-lamp-sockets"
+                "evidence.transformers-le-lamp-sockets",
+                "photo.transformers-pro.pinside-sale-207562",
+                "evidence.transformers-pro-underside"
               ],
               "status": "validated"
             },
@@ -6628,7 +6632,7 @@
       "kind": "coil",
       "label": "Right slingshot",
       "physical": {
-        "notes": "The body of the coil under the playfield, on the drawing of the playfield bottom. The coil drawing prints the number on it. This place rests on one factory drawing alone."
+        "notes": "The body of the coil under the playfield, on the drawing of the playfield bottom. The coil drawing prints the number on it. Photographs of a Pro's underside, which is the same there, show the bracket over the coil within 0.01 of its drawn place."
       },
       "provenance": {
         "source_refs": [
@@ -6645,7 +6649,9 @@
             "provenance": {
               "source_refs": [
                 "manual.transformers-pro-le.2011",
-                "evidence.transformers-le-lamp-sockets"
+                "evidence.transformers-le-lamp-sockets",
+                "photo.transformers-pro.pinside-sale-207562",
+                "evidence.transformers-pro-underside"
               ],
               "status": "validated"
             },
@@ -8347,7 +8353,7 @@
       "kind": "coil",
       "label": "Optimus Prime bash solenoid",
       "physical": {
-        "notes": "The solenoid stands under the figure and rocks it. The position is the label A4 of the coil drawing, which stands on the figure's mounting plate: a projection, with an uncertainty of about 0.04. A printed label shows no part, so the position stays observed."
+        "notes": "The coil sits under the board on the side of the figure's right foot, which is the left one as the player sees it. Item 13 on the drawing of the playfield bottom shows it, a 30 degree eject assembly for Optimus in the parts list (PDF page 47). The position is the middle of its winding, measured on two photographs of the underside of a Pro, which has the same assembly; the two screws of its flange lie there within 0.025 of their places on this edition's drawing. The label A4 of the coil drawing stands 0.03 from it."
       },
       "provenance": {
         "source_refs": [
@@ -8364,18 +8370,20 @@
             "id": "device.optimus-prime-bash-solenoid.effect",
             "provenance": {
               "source_refs": [
-                "manual.transformers-pro-le.2011",
-                "evidence.transformers-le-drawing-callouts"
+                "photo.transformers-pro.pinside-sale-207562",
+                "evidence.transformers-pro-underside",
+                "scan.transformers-playfield",
+                "manual.transformers-pro-le.2011"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.483,
-            "y": 0.127
+            "x": 0.454,
+            "y": 0.14
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "520-5325-01 12-transistor auxiliary driver board",
@@ -13003,6 +13011,24 @@
       "uri": "https://pinside.com/pinball/machine/transformers/gallery/archive"
     },
     {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "Pinside contributors",
+      "id": "photo.transformers-pro.pinside-sale-207562",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "The underside of a Transformers Pro, for the slingshot coils, the launcher and the coil under Optimus Prime, which both editions share. Three photographs of the raised playfield's underside in a sale advertisement for a Transformers Pro, 2250 by 3000 pixels: the whole board, its rear half and its front half. Retained under manuals/by-machine/stern.transformers-pro.2011-sale-photographs, manifest SHA-256 8cc464c93c1affb7384f744606bdc51e4c32e359dceae1ad9505b30af3904ae2.",
+      "uri": "https://pinside.com/pinball/market/classifieds/ad/207562"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "evidence.transformers-pro-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Reads by two readers of the drilled holes and of nine parts under the board on the three photographs of the underside, and of the same parts on the drawing of the playfield bottom, PDF page 48 (tools/transformers_pro_underside.py). Reads are retained under review-artifacts/stern.transformers-pro.2011-second-reads, manifest SHA-256 48ef76eef12e156751bcf3adc5df4c746b5250f96d4e6988f7441bae012d9fae.",
+      "sha256": "a7f41a77b773f6f556f6ea08be33714c45c4df04321c1c7ce1a7d0ceacafcc4b",
+      "uri": "internal:tools/seeds/stern/transformers-pro-2011-underside.json"
+    },
+    {
       "acquired_at": "2026-12-24T12:54:20Z",
       "attribution": "Pinside contributors",
       "id": "photo.transformers-le.pinside-club",
@@ -13035,7 +13061,7 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "Reads of every callout on the Limited Edition location drawings, PDF pages 61, 64 and 66, and the check of the placements against them (tools/drawing_callouts.py); parts read on the assembly drawing, PDF page 46, and on the back panel, PDF page 39; and the openings of the mini-playfield. Renders and reads are retained under review-artifacts/stern.transformers-limited-edition.2011/callout-check and review-artifacts/stern.transformers-pro.2011/callout-check.",
-      "sha256": "efb44203ad9be0831a6a4c1876fb9e55d5a0607922d10c32333b5e5d68994c13",
+      "sha256": "f7e5970fab7356dc8187cb3eb1520893a43f012f9e5c6b67d69128756ac1f5d2",
       "uri": "internal:tools/seeds/stern/transformers-limited-edition-2011-callouts.json"
     },
     {

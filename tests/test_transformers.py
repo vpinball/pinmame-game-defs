@@ -634,7 +634,7 @@ class TransformersLimitedEditionSpatialTests(unittest.TestCase):
 
 	def test_every_device_has_a_position_or_a_reason(self) -> None:
 		opened = {placement["id"] for placement in self.places.values() if placement["provenance"]["status"] != "validated"}
-		self.assertEqual({"gi.master.emitter.g1", "gi.master.emitter.g2", "gi.master.emitter.g6", "device.backpanel-right-flasher.emitter", "device.optimus-prime-bash-solenoid.effect"}, opened)
+		self.assertEqual({"gi.master.emitter.g1", "gi.master.emitter.g2", "gi.master.emitter.g6", "device.backpanel-right-flasher.emitter"}, opened)
 		self.assertEqual(opened, set(le_spatial.UNRESOLVED))
 		for device in self.le["inputs"] + self.le["outputs"] + self.le["displays"]:
 			spatial = device["spatial"]
@@ -698,6 +698,19 @@ class TransformersLimitedEditionSpatialTests(unittest.TestCase):
 		for name, cap in caps.items():
 			self.assertGreaterEqual(cap["photographs"], 3, name)
 			self.assertLess(cap["worst_offset"]["lenses_and_read_error"], 0.01, name)
+
+	def test_the_underside_holds_the_coils(self) -> None:
+		self.assertEqual((0.454, 0.14), self.at("device.optimus-prime-bash-solenoid.effect"))
+		held = {identifier for identifier, (kind, _) in le_spatial.OTHER_CHECKS.items() if kind == "underside"}
+		self.assertEqual({f"device.{name}.effect" for name in ("auto-launch", "left-slingshot", "right-slingshot", "optimus-prime-bash-solenoid")}, held)
+		for identifier in held:
+			self.assertLessEqual(set(le_spatial.COIL_SOURCES), set(self.places[identifier]["provenance"]["source_refs"]), identifier)
+		seed = load_json(ROOT / pro_underside.SEED)
+		for reads in seed["parts"]["bash-coil-screw-front"]["reads"].values():
+			for pixel in reads:
+				pixel[0] += 80
+		with mock.patch.object(pro_underside, "load_json", return_value=seed), self.assertRaisesRegex(ValueError, "optimus-prime-bash-solenoid.*underside do not hold it"):
+			le_spatial.build_definition()
 
 	def test_places_of_one_drawing_say_so(self) -> None:
 		devices = {f"{device['id']}.effect": device for device in self.le["outputs"]}

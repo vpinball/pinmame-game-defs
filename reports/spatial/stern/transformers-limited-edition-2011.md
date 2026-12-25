@@ -52,9 +52,10 @@ A label in a box, or one that stands clear of any part, confirms nothing by itse
 | `lamp.top-lane-red-bottom-72.emitter` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p66 label 72 | 0.003 |
 | `switch.right-two-bank-bottom-target.sensor` | The place was read on a drawing or on the scan; a second source checks it. | place | table sw37 | 0.009 |
 | `switch.right-two-bank-top-target.sensor` | The place was read on a drawing or on the scan; a second source checks it. | place | table sw50 | 0.012 |
-| `device.auto-launch.effect` | The place was read on a drawing or on the scan; a second source checks it. | place | measured device.auto-launch.effect | 0.035 |
-| `device.left-slingshot.effect` | The place was read on a drawing or on the scan; a second source checks it. | place | measured device.left-slingshot.effect | 0.004 |
-| `device.right-slingshot.effect` | The place was read on a drawing or on the scan; a second source checks it. | place | measured device.right-slingshot.effect | 0.004 |
+| `device.auto-launch.effect` | Its label shows the assembly only. The drawing of the playfield bottom and photographs of a Pro's underside show the part. | underside | the drawing of the playfield bottom, 2 photographs | 0.019 |
+| `device.left-slingshot.effect` | Its label shows the assembly only. The drawing of the playfield bottom and photographs of a Pro's underside show the part. | underside | the drawing of the playfield bottom, 2 photographs | 0.006 |
+| `device.right-slingshot.effect` | Its label shows the assembly only. The drawing of the playfield bottom and photographs of a Pro's underside show the part. | underside | the drawing of the playfield bottom, 2 photographs | 0.005 |
+| `device.optimus-prime-bash-solenoid.effect` | Its label shows the assembly only. The drawing of the playfield bottom and photographs of a Pro's underside show the part. | underside | the drawing of the playfield bottom, 2 photographs | 0.023 |
 | `device.optimus-prime-flasher.emitter.rear` | The place was read on a drawing or on the scan; a second source checks it. | place | board opening-optimus-rear | 0.031 |
 | `device.optimus-prime-flasher.emitter.front` | The place was read on a drawing or on the scan; a second source checks it. | place | board opening-optimus-front | 0.016 |
 | `switch.left-slingshot.sensor.upper` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p61 label 26 | 0.035 |
@@ -95,7 +96,6 @@ A label in a box, or one that stands clear of any part, confirms nothing by itse
 | `device.megatron-figure-motor-relay.effect` | No source gives the exact place of the part; the note of its device discloses the projection. | projection |  |  |
 | `device.optimus-prime-ramp-motor-relay.effect` | No source gives the exact place of the part; the note of its device discloses the projection. | projection |  |  |
 | `device.megatron-cannon-recoil.effect` | No source gives the exact place of the part; the note of its device discloses the projection. | projection |  |  |
-| `device.optimus-prime-bash-solenoid.effect` | No source gives the exact place of the part; the note of its device discloses the projection. | projection |  |  |
 | `device.ironhide-mini-playfield-left.effect` | No source gives the exact place of the part; the note of its device discloses the projection. | projection |  |  |
 | `device.ironhide-mini-playfield-right.effect` | No source gives the exact place of the part; the note of its device discloses the projection. | projection |  |  |
 | `lamp.megatron-top-48.emitter` | No source gives the exact place of the part; the note of its device discloses the projection. | projection |  |  |
@@ -210,6 +210,20 @@ The middle of each cap's flat top on photographs of three machines, against its 
 | `device.slingshot-flasher.emitter.right` | 3 | 0.734, 0.724 | 0.732, 0.725 | 0.003 | 0.004 |
 
 Two readers read the bulbs, the dome and the flasher caps on enlarged crops, each without the other's reads, the drawings or the definition. A bulb is the middle of its glass at the lower edge, the dome the middle of its base ring, a cap the point of its flat top where the rays meet. The controls of the cameras are features that a matching program found on the photograph and on the scan of the bare board, one for each field of an even grid over the board, picked without regard to how well they fit; those of photograph F are the artwork points of the camera seed.
+
+## Coils under the playfield
+
+Three photographs of the underside of a Pro, fitted to the holes of the Limited Edition's own board, against the drawing of the playfield bottom (PDF page 48). The Transformers Pro report describes the method. The last column gives the largest distance from the drawing with every lens and with the readers' largest disagreement; the limit is 0.03. The winding is not drawn by itself, so it is compared with its own middle place.
+
+| Part | x, y | Drawn | Farthest offset |
+| --- | --- | --- | --- |
+| Rivet on the bracket over the coil of the left slingshot | 0.299, 0.715 | 0.303, 0.716 | 0.006 |
+| Rivet on the bracket over the coil of the right slingshot | 0.609, 0.719 | 0.609, 0.72 | 0.005 |
+| Rear left screw of the foot plate of the auto launcher's coil | 0.926, 0.82 | 0.919, 0.822 | 0.01 |
+| Rear right screw of the same foot plate | 0.997, 0.822 | 0.985, 0.822 | 0.019 |
+| Front screw of the flange that holds the coil under the Optimus Prime figure | 0.398, 0.12 | 0.402, 0.13 | 0.022 |
+| Rear screw of the same flange | 0.399, 0.107 | 0.402, 0.116 | 0.021 |
+| Middle of the winding of that coil, which the drawing does not show by itself | 0.454, 0.14 | not by itself | 0.023 |
 
 ## General-illumination sockets
 
@@ -346,7 +360,7 @@ The limit is 0.03. The holes of the board place the sockets, and the drawing of 
 | `device.starscream-platform-motor.effect` | point drawn.starscream-motor |
 | `device.starscream-motor-direction-relay.effect` | point drawn.starscream-direction-relay |
 | `device.megatron-cannon-recoil.effect` | photo cannon-muzzle |
-| `device.optimus-prime-bash-solenoid.effect` | measured device.optimus-prime-bash-solenoid.effect |
+| `device.optimus-prime-bash-solenoid.effect` | underside bash-coil-winding |
 | `device.ironhide-mini-playfield-left.effect` | mini posts |
 | `device.ironhide-mini-playfield-right.effect` | mini posts |
 | `lamp.ratchet-17.emitter` | board ratchet |
@@ -445,7 +459,6 @@ The published position of each of these devices stands for something else than t
 - `device.megatron-figure-motor-relay`: The drawing of the playfield bottom shows two identical relays, at 0.383, 0.164 and 0.817, 0.150, and does not say which one this is. The position is a projection onto the motor under the Megatron figure that the relay switches, on the drawing of the playfield bottom.
 - `device.optimus-prime-ramp-motor-relay`: The drawing of the playfield bottom shows two identical relays, at 0.383, 0.164 and 0.817, 0.150, and does not say which one this is. The position is a projection onto the ramp motor that the relay switches.
 - `device.megatron-cannon-recoil`: The coil sits behind the barrel of the cannon beside the figure (PDF page 10, cannon recoil) and pulls the barrel back. The position is a projection onto the muzzle, placed from four photographs; the coil lies up to about 0.09 to the rear of it.
-- `device.optimus-prime-bash-solenoid`: The solenoid stands under the figure and rocks it. The position is the label A4 of the coil drawing, which stands on the figure's mounting plate: a projection, with an uncertainty of about 0.04. A printed label shows no part, so the position stays observed.
 - `device.ironhide-mini-playfield-left`: Neither the location drawing, which prints a box beside the row of openings, nor a photograph shows the solenoid. The position is a projection onto the middle of the mini-playfield, between its six posts, with an uncertainty of about 0.06.
 - `device.ironhide-mini-playfield-right`: Neither the location drawing, which prints a box beside the row of openings, nor a photograph shows the solenoid. The position is a projection onto the middle of the mini-playfield, between its six posts, with an uncertainty of about 0.06.
 - `lamp.megatron-top-48`: Limited Edition feature/insert lighting is distributed through the documented LED boards and SAM lamp channels. The bulb in the wedge socket at the top of the plate behind the Megatron figure (PDF page 26, Megatron body assembly). One photograph shows it, behind the figure's left shoulder as the player sees it. Its height is taken from the figure's head, which two photographs measure, and it moves with the figure, so the position is a projection with an uncertainty of about 0.04. Figures that owners have fitted in place of the original can hide it. The lamp drawing prints its box in free space.
@@ -457,11 +470,8 @@ The published position of each of these devices stands for something else than t
 
 Nothing but the manual shows these parts, and its pages are one drawing. Each part is drawn itself and stands inside the controls of its page:
 
-- `device.auto-launch.effect`
 - `device.left-orbit-gate.effect`
-- `device.left-slingshot.effect`
 - `device.right-orbit-gate.effect`
-- `device.right-slingshot.effect`
 - `device.starscream-motor-direction-relay.effect`
 - `device.starscream-platform-motor.effect`
 
@@ -471,8 +481,7 @@ Nothing but the manual shows these parts, and its pages are one drawing. Each pa
 - `gi.master.emitter.g2`: Two photographs of machine 1 hold it within the limit along the panel, and the drawing and two more machines agree. With the read error its depth reaches just beyond the panel's. Needed: Photographs of one machine from clearly different heights that show the whole row of bulbs, the dome and the inserts of the playfield, with the Starscream platform turned away or taken off, or the bare panel photographed with a ruler.
 - `gi.master.emitter.g6`: Machine 1 shows it on one photograph only. The two photographs of machine 2 do not hold it within the limit along the panel, nor on the panel's depth. Needed: Photographs of one machine from clearly different heights that show the whole row of bulbs, the dome and the inserts of the playfield, with the Starscream platform turned away or taken off, or the bare panel photographed with a ruler.
 - `device.backpanel-right-flasher.emitter`: The two photographs of machine 2 do not hold it within the limit along the panel, nor on the panel's depth; those of machine 1 cut it off or show it once. Needed: Photographs of one machine from clearly different heights that show the whole row of bulbs, the dome and the inserts of the playfield, with the Starscream platform turned away or taken off, or the bare panel photographed with a ruler.
-- `device.optimus-prime-bash-solenoid.effect`: Nothing shows the solenoid. Its place is the printed label A4 of the coil drawing. Needed: A photograph of the Optimus Prime assembly without the figure, or of the underside of the board there.
 
 ## Promotion decision
 
-partial: 5 positions stay observed (see unresolved_geometry). Every other used or optional playfield device has a position measured on the Limited Edition's own board, drawings or photographs, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.
+partial: 4 positions stay observed (see unresolved_geometry). Every other used or optional playfield device has a position measured on the Limited Edition's own board, drawings or photographs, or on a coil that a Pro's underside shows where this edition's drawing has it, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.
