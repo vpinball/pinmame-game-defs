@@ -113,7 +113,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 160 | TX-Sector | `gottlieb.tx-sector.1988` | 75% |
 | 162 | Black Knight | `williams.black-knight.1980` | 100% |
 | 163 | Space Station | `williams.space-station.1987` | 94% |
-| 165 | Stars | `stern.stars.1978` | 75% |
+| 165 | Stars | `stern.stars.1978` | 100% |
 | 166 | Medusa | `bally.medusa.1981` | 100% |
 | 167 | Big Game | `stern.big-game.1980` | 100% |
 | 168 | Safe Cracker | `bally.safe-cracker.1996` | 88% |

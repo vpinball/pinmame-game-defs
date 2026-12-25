@@ -42,8 +42,8 @@
     },
     {
       "id": "physical.output.gi", "direction": "controlled_device", "kind": "gi",
-      "label": "Transformer-fed general illumination", "address_rules": [{"values": [1]}], "transports": {},
-      "notes": "Physical identity 1 denotes uncontrolled G.I. when established by the machine's wiring. It has no PinMAME callback. The machine supplies its circuits, regions and socket evidence."
+      "label": "Uncontrolled physical general illumination", "address_rules": [{"minimum": 1, "maximum": 4}], "transports": {},
+      "notes": "Profile-local physical identities for the transformer-fed general illumination strings a machine documents: 1 is the playfield, 2 and 3 are the back box strings and 4 is the coin door. They are not PinMAME output addresses and have no controller transport. The machine definition supplies their wiring and socket evidence."
     }
   ],
   "sources": [{"uri": "https://github.com/vpinball/pinmame", "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450", "locator": "src/wpc/by35.c pia0b_r, pia1b_w, by35_lampStrobe, SWITCH_UPDATE(by35), MACHINE_INIT(by35), by35_vblank; src/wpc/by35.h; src/wpc/core.c core_updateSw; src/wpc/core.h FLIP_SW, CORE_SWLRFLIPBUTBIT/CORE_SWLLFLIPBUTBIT, sLRFlip/sLLFlip; src/libpinmame/libpinmame.cpp SetupMsgApi"}]

@@ -1,11 +1,9 @@
 # Stars (Stern 1978)
 
-Coverage is **partial**. The controller, complete public address disposition,
-factory switch and named output inventory, six display windows, ordinary
-mechanisms, and original-ROM causal checks are curated. Blank lamp loads,
-complete physical emitter inventory and placement, and community-firmware
-differences still prevent author readiness. The exact blockers are in
-`reports/spatial/stern/stars-1978.json` and `coverage.missing`.
+Coverage is **author-ready**. The addresses, wiring, displays and mechanisms
+come from the factory manual and runs of the original ROM. Photographs of the
+bare and the wired playfield, and the manual's location drawing, give the
+positions. The spatial report is `reports/spatial/stern/stars-1978.md`.
 
 ## Identity and variants
 
@@ -26,14 +24,14 @@ The extra 128x32 display callback in the retained harness is PinMAME's
 synthetic segment-to-DMD rendering, not another physical display.
 
 The original and Free Play ROM archive members were checked against the
-pinned SHA-1s. Community MOD ROMs are absent from the authorized library;
-shared init is evidence of emulator routing, not proof of every rules or
-physical-installation difference. Keep those differences open. No later
-firmware year changes the machine's 1978 release year. Factory Bulletin 7
-requires paired P3/P4 or paired P3A/P4A ROMs, replacing both together. Its
-file/discovery label says July 7; the rendered bulletin actually prints
-JUNE 7, 1978. The A pair and tournament modification mentioned in source
-are not separate supported drivers at this pin.
+pinned SHA-1s. The two community sets are absent from the authorized library.
+Their game data in PinMAME is that of the factory set, `starsb7` apart from
+the displays, so the inventory of this record holds for them; their rule
+changes are not described here. Factory Bulletin 7 requires paired P3/P4 or
+paired P3A/P4A ROMs, replacing both together. Its file/discovery label says
+July 7; the rendered bulletin actually prints JUNE 7, 1978. The A pair and
+tournament modification mentioned in source are not separate supported
+drivers at this pin.
 
 A retained vendor-hosted readme for related STARS#103 seven-digit alpha
 firmware describes DIP25 becoming Free Play, four replacement score
@@ -75,10 +73,18 @@ adjustment instructions use S33 to clear selected bookkeeping/high-game
 values; that does not promise an unconditional bookkeeping-clear API.
 Sound diagnostic -5 has no selected sound board on this chime game.
 
-Seven ten-point rebound contacts share 25; two bonus rollovers share 15.
-Three slam contacts share 16 (door, tilt board and underside of playfield).
-Do not collapse a shared input to one switch or exempt the whole slam
-aggregate from playfield placement merely because two contacts are cabinet.
+Several contacts share an address:
+
+- Switch 25 has seven 10-point leaf contacts behind the rubbers.
+- Switch 15 has the two star rollover buttons.
+- Switches 36 and 37, the slingshots, each have a contact behind either end
+  of the rubber, with the kicker arm between them.
+- Switch 16 has three slam contacts: coin door, tilt board, and a weighted
+  leaf switch on the underside of the playfield, left of the left flipper.
+
+The spinners work long leaf switches below the board. The leaf reaches the
+spinner's wire through a hole beside it, and this hole is the position of
+switches 1 and 17.
 
 ## Outputs and recreation behavior
 
@@ -102,7 +108,7 @@ Additional N/U connector branches on Q2, Q1, Q3 and Q16 have no fitted
 loads. Q18 reaches three N/U pins, A3J5-3/A3J2-15/A3J3-9. Q15's collector
 drives the on-board relay's terminal8; A3J3-5 supplies terminal7 with +43V.
 Source-pixel collector overlays and hashes are retained externally in
-review-artifacts/stern.stars.1978/retrace-r2; the spatial report pins them.
+review-artifacts/stern.stars.1978/retrace-r2; the evidence seed pins them.
 
 The one ball rests on outhole switch 8. Start with credits fires coil 7;
 the host moves the ball into the shooter lane and releases 8. Drain returns
@@ -137,17 +143,53 @@ Over 45 circuits. The physical identities follow the factory wiring.
 
 The lamp board has sixty discrete SCR outputs. Public address is
 `16*(decoder-1)+selector+1`, selectors 0-14; addresses 16,32,48,64 are holes.
-The complete decoder/resistor/SCR/connector transcription keeps all blank
-labels and eight split connector branches. It must not be replaced by a
-sibling game's SCR ordering. 13 lamp-driver outputs have no named load; 21 connector endpoints have blank load labels in total, including 8 additional blank branches on 8 partially named split outputs. Runtime activity does not establish fitment, location or quantity of those branches.
-Every partially named split explicitly leaves its unnamed branch's load,
-location and quantity unknown. Match27 has named MATCH at A5J2-8 and a
-blank A5J1-4 branch; the aggregate has no cabinet-only spatial exemption.
+The complete decoder/resistor/SCR/connector transcription must not be
+replaced by a sibling game's SCR ordering. 13 of the 60 outputs drive nothing, and 8 others have a second connector pin that carries nothing. These are the 21 pins without a name.
+The harness sheet prints seven of them N.U.; the other fourteen are empty on
+the photographed connectors, and no insert is left for them.
 
-General illumination is transformer-fed and has no ROM GI callback. Stars'
-own harness separates the G.I. bus from the controlled feature-lamp bus.
-The reusable power-transformer drawing is still labelled Stingray; only
-board-internal facts may be reused from it, not another game's fitment.
+### Lamp names
+
+The manual's lamp sheet and harness sheets give ten star lamps the wrong
+colour. The manual contains a correction sheet for it, `READS` / `SHOULD
+READ`, which itself exchanges the names of two lamps: the machine has the
+white star on 22 (J1-10, black-white wire) and the special with the white
+star on 49 (J3-1, green-red). Runs of the ROM and the coloured inserts settle
+all ten:
+
+| Star target | Switch | Star lamp | Special lamp | Colour |
+| ---: | ---: | ---: | ---: | --- |
+| 1 | 24 | 6 | 1 | purple |
+| 2 | 23 | 38 | 17 | green |
+| 3 | 22 | 7 | 33 | yellow |
+| 4 | 21 | 22 | 49 | white |
+| 5 | 20 | 54 | 2 | amber |
+
+The device IDs of these lamps still carry the old colours; use the labels.
+bord 1.0.2 binds the five special lamps to lights at the wrong targets, each
+one off: its lamp 1 lights the insert of lamp 17, 17 that of 33, 33 that of
+49, 49 that of 2 and 2 that of 1.
+
+Eight outputs light two bulbs each: every star lamp lights the star beside
+its target and the star of the same colour in the row at the right spinner,
+24 and 25 light both outlanes and both return lanes, and 8 lights one bulb
+in each rollover button.
+
+### Moving special
+
+A star target lights its star. With all five lit, the special comes on at
+target 1 and moves to the next target with every 500-point score: 1, 2, 3, 4,
+5 and back to 1. A hit on the target whose special is lit pays it.
+
+### General illumination
+
+Four strings hang on the transformer without any switching, so they are lit
+whenever the game has power: 19 bulbs on the playfield (18 in drilled holes,
+one in the bumper cap), two strings of eleven on the light panel of the back
+box and two bulbs in the coin door. The light panel also carries 15 bulbs for
+the 13 back-box lamps: GAME OVER and BALL IN PLAY have two each.
+The power-transformer drawing in the manual is still labelled Stingray; only
+board-internal facts may be reused from it.
 
 Apply the manual's corrections: starting bonus is 1,000 (not 10,000), star
 targets also advance bonus, bumper value depends on three/five-ball option,
@@ -155,48 +197,24 @@ S16 controls the hinge-side coin chute, and S15 disables high-game-to-date.
 Full identification tables, option summary, corrections, ROM-pair table and
 coil-array table are retained as excerpts with the exact source hashes.
 
-## Spatial evidence and remaining work
+## Spatial evidence
 
-Two 32assassin local table revisions, 0.9.0.4 and 0.9.0.2, were discovered,
-retained and extracted with vpxtool git:v0.33.3. They use the same geometry
-and script lineage; agreement is not independent corroboration. Their
-952 by 1974 bounds give x=X/952, y=Y/1974 (left-to-right, rear-to-front).
-Each extraction is pinned by a reproducible all-file manifest, including
-file count and total bytes. Pinned newer script corpora are separately
-hashed and use a different lamp-update idiom; their geometry was not
-silently substituted for these older tables. The user then supplied bord
-1.0.2 / Uncle_Paulie VR, retained separately with complete extraction
-manifest. Its actual bounds are 952.9412 by 1976.4706; its metadata's 1977
-title is a typo against the physical 1978 identity. None of the three
-tables was launched in this session; no known-working claim is invented.
+The geometry source is bord 1.0.2 (with a virtual-reality room by
+Uncle_Paulie), 952.941 by 1976.471 units. The photographs of an unused
+playfield, a stripped one and two wired ones agree with its objects within
+0.01. Where the table has one object for several contacts, or none, the
+position was measured on the picture of the board. Its metadata title says
+1977; the machine is of 1978. Its light objects show no bulbs.
 
-Switch/coil coordinates are observed, with explicit mechanism projections
-for rubber contacts, hidden coils/EOS, bank resets and the Drain proxy.
-Nineteen GI objects show bulb meshes; their nineteen neighboring broad
-lights are helpers and are excluded. Complete GI string membership, hidden
-sockets and cabinet/backbox quantity still need reconciliation. Controlled
-lamp Light objects show no bulb mesh, and may be insert/glow proxies; their
-42 bound centers are report candidates, not physical socket placements.
-The bord script drives 44 objects at 34 addresses, including co-located
-L8/L8b and L8a/L8c helper pairs. None of its Light objects shows a bulb
-mesh; its 16-member GI group is also a render grouping. Its lightmap layers
-do not turn insert glow centers into socket coordinates. Both candidate
-sets are retained separately rather than mixing their object names.
+Two older 32assassin tables, 0.9.0.4 and 0.9.0.2, are retained for their
+scripts. They share one geometry, which the photographs do not check, and
+two of their illumination bulbs stand where no board has a hole. None of the
+three tables was launched.
 
-Independent parent reads of factory PDF19/21 were visually corrected on
-source-pixel grids before consulting table coordinates. Four controls
-(bumper center, two inlane slots and left spinner axle) span over half the
-playfield height. The shared affine checker reproduces control RMS about
-0.006 and leave-one-out maximum about 0.034. PDF19 corroborates 29 of 30
-switch anchors at the 0.07 limit. The upper bonus-rollover callout fails at
-0.1063 control / 0.0938 callout offset; its coordinate stays observed and
-unchanged. Coil projections mostly fail. Full reads, source/render hashes,
-corrections, per-page fits and all outcomes are retained in the callout
-seed and spatial report. Projections and multi-table geometry remain
-observed; a fit is corroboration, not a license to move an anchor or claim
-an exact hidden contact. The underside slam contact remains unlocated.
+The six drop targets rest on the table and the manual's switch drawing; the
+photographs show the slot of each bank, which holds the three targets. The
+drawings are schematic: they do not confirm the rear rollover button, the
+right spinner, the outhole and several coils, which the photographs place.
 
-Original PDFs, native renders, Windows.Media.Ocr search output, photographs,
-VPX tables, extractions, ROM indexes and raw traces stay under the fixed
-external working root. Their bytes are not redistributed in Git. The exact
-locations, hashes and model/command logs are in the game's review artifacts.
+Original PDFs, native renders, photographs, VPX tables, extractions and raw
+traces stay under the external working root and are not redistributed.

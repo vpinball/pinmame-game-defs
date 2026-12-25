@@ -2,7 +2,7 @@
 
 Source: *Stern 1978 Stars Manual*, native-rendered PDF pages 35–36, schematic **B-431-S-103**. Page 35 supplies decoder-output-to-resistor wiring; page 36 supplies SCR-to-connector wiring, printed labels, and wire codes. Connector names below use the requested A5 prefix.
 
-**Public** is derived, not printed in the schematic: `16 × (U − 1) + selector + 1`, following PinMAME `by35_lampStrobe`. Selector 15 is excluded. `[blank]` means no label or wire code is printed at that connector entry; it does not establish that a physical load is unused. Multiple entries in one cell are separate connector branches from the same SCR.
+**Public** is derived, not printed in the schematic: `16 × (U − 1) + selector + 1`, following PinMAME `by35_lampStrobe`. Selector 15 is excluded. `[blank]` means no label or wire code is printed at that connector entry; the [lamp harness](lamp-harness.md) settles which of them are unused. Multiple entries in one cell are separate connector branches from the same SCR.
 
 | Decoder selector | Public, derived | Resistor | SCR | Connector pin → literal printed label → wire |
 |---|---:|---|---|---|
@@ -69,7 +69,7 @@ Source: *Stern 1978 Stars Manual*, native-rendered PDF pages 35–36, schematic 
 
 The native images were checked for the bends and junction dots. The table contains Q1–Q60 exactly once, all 60 legal derived addresses—1–15, 17–31, 33–47 and 49–63—and all 68 connector endpoints drawn for those SCRs, including eight split outputs. Pins absent from the drawing are not added.
 
-**Transcription uncertainty:** A5J1-28 appears to read “2 ADVANE BONUS”; the apparent missing **C** is preserved rather than silently corrected. The schematic is split across the two rendered pages, so resistor-to-SCR continuity is read across the adjoining page edges. Primary curator checked the decoder order and connector branches against the native renders; the ROM independently confirms Tilt at public 61. Blank labels remain unresolved fitment, never presumed unused.
+**Transcription uncertainty:** A5J1-28 appears to read “2 ADVANE BONUS”; the apparent missing **C** is preserved rather than silently corrected. The schematic is split across the two rendered pages, so resistor-to-SCR continuity is read across the adjoining page edges. The decoder order and connector branches were checked against the native renders; the ROM independently confirms Tilt at public 61. Ten star names and two wire colours of this sheet are wrong; the factory's own [correction sheet](lamp-corrections.md) replaces them.
 
 Printed SCR asterisks are recorded separately rather than appended to the
 SCR identifiers in the normalized table: Q1, Q2, Q3, Q8, Q9, Q10, Q15,

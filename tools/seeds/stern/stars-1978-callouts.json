@@ -4,12 +4,20 @@
       "label": "10",
       "page": "pdf-21"
     },
+    "output.left-flipper.effect.1": {
+      "label": "16",
+      "page": "pdf-21"
+    },
     "output.left-slingshot.effect.1": {
       "label": "14",
       "page": "pdf-21"
     },
     "output.outhole-kicker.effect.1": {
       "label": "8",
+      "page": "pdf-21"
+    },
+    "output.right-flipper.effect.1": {
+      "label": "16",
       "page": "pdf-21"
     },
     "output.right-slingshot.effect.1": {
@@ -68,6 +76,10 @@
       "label": "37",
       "page": "pdf-19"
     },
+    "switch.left-slingshot.sensor.2": {
+      "label": "37",
+      "page": "pdf-19"
+    },
     "switch.left-spinner.sensor.1": {
       "label": "1",
       "page": "pdf-19"
@@ -85,6 +97,10 @@
       "page": "pdf-19"
     },
     "switch.right-slingshot.sensor.1": {
+      "label": "36",
+      "page": "pdf-19"
+    },
+    "switch.right-slingshot.sensor.2": {
       "label": "36",
       "page": "pdf-19"
     },
@@ -148,44 +164,44 @@
   "format": "pinmame-drawing-callouts",
   "limit": 0.07,
   "machine_id": "stern.stars.1978",
-  "notes": "Parent-checked successor to unverified Luna reads. Diagnostic coil labels remain printed labels. Projections are not automatically promoted by this check.",
+  "notes": "A coil label is the printed diagnostic number, not the public address. Drawing PDF 21 prints 16 at both flippers.",
   "pages": {
     "pdf-19": {
       "controls": [
         {
           "feature": "physical symbol center",
-          "object": "Bumper1",
+          "object": "opening.bumper",
           "pixel": [
             1398,
             662
           ],
           "xy": [
-            0.555753,
-            0.170573
+            0.555,
+            0.17
           ]
         },
         {
           "feature": "physical symbol center",
-          "object": "sw5",
+          "object": "lane.5",
           "pixel": [
             885,
             1990
           ],
           "xy": [
-            0.123281,
-            0.722386
+            0.133,
+            0.724
           ]
         },
         {
           "feature": "physical symbol center",
-          "object": "sw13",
+          "object": "lane.13",
           "pixel": [
             1683,
             1994
           ],
           "xy": [
-            0.77642,
-            0.718972
+            0.788,
+            0.723
           ]
         },
         {
@@ -196,8 +212,8 @@
             714
           ],
           "xy": [
-            0.15566,
-            0.193136
+            0.174473,
+            0.199469
           ]
         }
       ],
@@ -486,38 +502,38 @@
       "controls": [
         {
           "feature": "physical symbol center",
-          "object": "Bumper1",
+          "object": "opening.bumper",
           "pixel": [
             1352,
             665
           ],
           "xy": [
-            0.555753,
-            0.170573
+            0.555,
+            0.17
           ]
         },
         {
           "feature": "physical symbol center",
-          "object": "sw5",
+          "object": "lane.5",
           "pixel": [
             855,
             1992
           ],
           "xy": [
-            0.123281,
-            0.722386
+            0.133,
+            0.724
           ]
         },
         {
           "feature": "physical symbol center",
-          "object": "sw13",
+          "object": "lane.13",
           "pixel": [
             1648,
             1992
           ],
           "xy": [
-            0.77642,
-            0.718972
+            0.788,
+            0.723
           ]
         },
         {
@@ -528,8 +544,8 @@
             721
           ],
           "xy": [
-            0.15566,
-            0.193136
+            0.174473,
+            0.199469
           ]
         }
       ],
@@ -617,7 +633,7 @@
       ]
     }
   },
-  "read_by": "Independent Luna reader at xhigh, followed by parent visual corrections on source-pixel grids before consulting VPX coordinates. The parent app runtime model was not captured. The curator retains the verified successor rather than treating raw Luna output as reviewed.",
+  "read_by": "Read on enlarged, gridded renders of the two drawings without any table data; crossed leaders and the six drop-target tips were read a second time before the table was consulted.",
   "retained_artifacts": {
     "directory": "stern.stars.1978/manual-callouts-v1",
     "manifest_sha256": "5efc36e2082d3e20e083068beadbba6ebf18ac50d5e2c69e0312f871a733f63f"
@@ -629,8 +645,8 @@
       "Right spinner 17 and the lower bonus rollover15 were corrected by following each full leader.",
       "Bumper center, both inlane slot centers and the left spinner axle midpoint were independently reread as controls."
     ],
-    "placement_policy": "Report agreement as corroboration. Keep mechanism/ball/rubber projections and unreconciled multi-table geometry observed; never move a table point to pass the fit.",
-    "raw_read_status": "Unverified; preserve only as reading history.",
+    "placement_policy": "No placement is moved to fit the drawing. A placement the drawing does not confirm keeps the status the photographs give it.",
+    "raw_read_status": "The first reading is retained as history only.",
     "successor_sha256": "3b0573be357ccd075913d67edd84cc495a95f4513583cd17a5adf325f67cab93"
   },
   "version": 1

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Deterministic, partial Stars curation; no external reads during generation.
+"""Deterministic Stars curation; no external reads during generation.
 
---verify-evidence separately checks retained bytes and recomputes the traces.
-Neither generation nor checking blesses a changed evidence hash. Lamp Light
-objects without physical bulb evidence remain report candidates, not sockets.
+--verify-evidence separately checks retained bytes, photographs included, and
+recomputes the traces. Neither generation nor checking blesses a changed
+evidence hash.
 """
 from __future__ import annotations
 
@@ -22,18 +22,20 @@ from pinmame_game_defs.conflicts import unresolved_conflicts
 from pinmame_game_defs.spatial import _item_point, _round_point
 from build_external_evidence_manifest import build_manifest, check_manifest
 from summarize_stars_runtime import build as runtime_build, COIL_TEST
-from drawing_callouts import evaluate as evaluate_callouts, placements_of, verify_retained
+import drawing_callouts
+import playfield_register
 
 ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = "stern.stars.1978"
 REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
-DEFINITION = Path("machines/partial/stern/stars-1978.json")
-AUTHOR_READY = Path("machines/author-ready/stern/stars-1978.json")
+DEFINITION = Path("machines/author-ready/stern/stars-1978.json")
+PARTIAL = Path("machines/partial/stern/stars-1978.json")
 SEED = Path("tools/seeds/stern/stars-1978.json")
 EVIDENCE = Path("tools/seeds/stern/stars-1978-evidence.json")
 LAMPS = Path("tools/seeds/stern/stars-1978-lamps.json")
 COIL_DECODER = Path("tools/seeds/stern/stars-1978-coil-decoder.json")
 CALLOUTS = Path("tools/seeds/stern/stars-1978-callouts.json")
+PHOTO_REGISTER = Path("tools/seeds/stern/stars-1978-photo-register.json")
 PROVENANCE = Path("tools/seeds/stern/stars-1978-provenance.json")
 KNOWLEDGE_SEED = Path("tools/seeds/stern/stars-1978-knowledge.md")
 KNOWLEDGE = Path("knowledge/stern/stars-1978.md")
@@ -43,9 +45,21 @@ RUNTIME = Path("evidence/runtime/stern/stars-diagnostics-and-gameplay.json")
 CORE = "pinmame.stars.46e1a01a"
 MANUAL = "manual.stars.103"
 SCRIPT = "vpx-script.stars.primary"
-TABLE = "vpx-table.stars.primary"
+TABLE = "vpx-table.stars.bord-1.0.2"
+DRAWING_CALLOUTS = "review.stars.drawing-callouts"
+CONTROLLER = "controller-profile.pinmame-stern-mpu100"
+AWARD_RUNS = "runtime.stars.special-award"
 TRACE = "runtime.stars.original"
 IDENTITY = "ipdb.stars.2366"
+# photo-register page -> source record; the board picture is the table's own playfield picture
+PAGE_SOURCES = {"board-picture": TABLE, "nos-top": "photo.stars.nos-top", "nos-underside": "photo.stars.nos-underside", "grey-underside": "photo.stars.grey-underside",
+                "wired-underside": "photo.stars.wired-underside", "second-wired-underside": "photo.stars.second-wired-underside"}
+WIRED = ("photo.stars.wired-underside", "photo.stars.second-wired-underside")
+LIT = ("photo.stars.lit-machine", "photo.stars.lit-machine-second")
+PANELS = ("photo.stars.light-panel-lit", "photo.stars.light-panel-front", "photo.stars.light-panel-rear", "photo.stars.restored-light-panel-front",
+          "photo.stars.restored-light-panel-rear", "photo.stars.restored-light-panel-rear-earlier")
+STAR_INSERTS = ("photo.stars.nos-top", "photo.stars.inserts-rear", "photo.stars.inserts-front-right", "photo.stars.inserts-front-left")
+CONNECTORS = ("photo.stars.lamp-connector-j1", "photo.stars.lamp-connector-j3")
 SWITCHES = {
     1: "Left spinner", 4: "Left outlane", 5: "Left return lane", 6: "Credit button",
     7: "Tilt", 8: "Outhole", 9: "Coin 3 right", 10: "Coin 2 center", 11: "Coin 1 left",
@@ -79,6 +93,59 @@ COILS = {
 UNFITTED_COILS = {5, 8, 11, 12, 17, 20}
 CABINET = {6, 7, 9, 10, 11}
 DROP_SWITCHES = {27, 28, 29, 30, 31, 32}
+BANKS = {"left": (32, 28, 31), "right": (30, 27, 29)}
+# Switch -> (register position, table object the register checks there or None for its own measurement), one per contact.
+SWITCH_PLACES = {
+    1: [("contact.spinner-left", None)], 17: [("contact.spinner-right", None)], 8: [("opening.out-hole", None)],
+    4: [("lane.4", "sw4")], 5: [("lane.5", "sw5")], 12: [("lane.12", "sw12")], 13: [("lane.13", "sw13")],
+    15: [("button.rollover-rear", "sw15a"), ("button.rollover-front", "sw15b")], 16: [("mount.slam", None)],
+    **{n: [(f"slot.target-{n}", None)] for n in range(20, 25)}, 25: [(f"contact.rebound-{n}", None) for n in range(1, 8)],
+    36: [("contact.sling-right-rear", None), ("contact.sling-right-front", None)],
+    37: [("contact.sling-left-rear", None), ("contact.sling-left-front", None)], 38: [("opening.bumper", "bumper1")]}
+SWITCH_NOTES = {
+    1: "Placed at the hole beside the spinner through which its long leaf switch reaches the spinner's wire from below. The target itself turns in the lane.",
+    17: "Placed at the hole beside the spinner through which its long leaf switch reaches the spinner's wire from below. The target itself turns in the lane.",
+    8: "One ball begins on the outhole switch. Placed at the centre of the opening under the apron in which the drained ball rests; the wire of the switch reaches into it from the side.",
+    15: "Two star rollover buttons share the address, the rear one first. Each has its own leaf switch below the board and its own bulb (lamp 8).",
+    16: "Three contacts share the address: coin door, tilt board and underside of the playfield. Only the last has a place on the playfield. It is a weighted leaf switch left of the left flipper, placed at its bracket.",
+    25: "Seven leaf contacts behind the rubbers share the address. Each is placed at the hole through which its leaves reach the rubber.",
+    36: "Two leaf contacts, one behind each end of the rubber, share the address. Placed at their two holes, the rear one first. Both older retained tables swap the two slingshot switch numbers. The factory map and the isolated ROM responses settle right = 36 with coil 14; bord 1.0.2 agrees.",
+    37: "Two leaf contacts, one behind each end of the rubber, share the address. Placed at their two holes, the rear one first. Both older retained tables swap the two slingshot switch numbers. The factory map and the isolated ROM responses settle left = 37 with coil 15; bord 1.0.2 agrees.",
+    38: "Placed at the centre of the bumper; the skirt closes the contact below the board."}
+COIL_PLACES = {
+    7: ("opening.out-hole", None, "Placed at the centre of the opening through which the kicker's arm strikes the ball."),
+    9: ("bank.left", None, "Placed at the centre of the bank's slot, where the reset bar lifts targets 1, 2 and 3."),
+    10: ("bank.right", None, "Placed at the centre of the bank's slot, where the reset bar lifts targets 4, 5 and 6."),
+    13: ("opening.bumper", "bumper1", "Placed at the bumper's centre; the coil hangs below the board."),
+    14: ("arm.sling-right", None, "Placed at the slot of the kicker arm, between the two leaf contacts."),
+    15: ("arm.sling-left", None, "Placed at the slot of the kicker arm, between the two leaf contacts.")}
+COIL_PARTS = {**dict.fromkeys((1, 2, 3, 4), "N-31-2000"), 6: "N-26-1200", 7: "J-26-1200", 9: "B-27-2300", 10: "B-27-2300", 13: "J-26-1200",
+              14: "J-26-1500", 15: "J-26-1500", 18: "C-36-5500"}
+# Lamps with two bulbs: the register positions and the table objects, in placement order.
+TWO_BULBS = {6: "star", 7: "star", 22: "star", 38: "star", 54: "star", 8: "button", 24: "lane", 25: "lane"}
+# bord 1.0.2 gives these five lights another special lamp's number: lamp -> object at its insert
+SPECIAL_OBJECTS = {1: "L2", 2: "L49", 17: "L1", 33: "L17", 49: "L33"}
+# star target switch -> (star lamp, special lamp), from the original ROM
+STAR_TARGETS = {24: (6, 1), 23: (38, 17), 22: (7, 33), 21: (22, 49), 20: (54, 2)}
+LAMP_LABELS = {8: "2) Advance Bonus"}
+BACKBOX_BULBS = {13: 2, 45: 2}
+ROLES = {"switch.self-test": ["service.test"], "switch.mpu-diagnostic-s33": ["service.test"], "switch.tilt": ["cabinet.tilt"], "switch.credit-button": ["cabinet.start"],
+         "switch.coin-3-right": ["cabinet.coin-3"], "switch.coin-2-center": ["cabinet.coin-2"], "switch.coin-1-left": ["cabinet.coin-1"], "switch.slam-contacts": ["cabinet.slam-tilt"],
+         "switch.right-flipper-button": ["flipper.lower.right.button"], "switch.left-flipper-button": ["flipper.lower.left.button"],
+         **{f"output.{name}-chime": ["cabinet.chime"] for name in ("ten-point", "hundred-point", "thousand-point", "ten-thousand-point")},
+         "output.knocker": ["cabinet.knocker"], "output.coin-lockout": ["cabinet.coin-lockout"], "output.flipper-enable-relay": ["game.on", "flipper.enable"]}
+GI_ALWAYS_ON = "No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power."
+GI_SOCKETS = {1: "Light013", 2: "Light012", 3: "Light011", 4: "Light010", 5: "Light001", 6: "Light014", 7: None, 8: None, 9: "Light008", 10: "Light015",
+              11: "Light005", 12: "Light009", 13: "Light004", 14: "Light019", 15: None, 16: "Light002", 19: "Light017", 20: "Light016"}
+# physical address, id, label, role, location, bus and return (pin, wire), volts, bulbs, notes, sources
+GI_STRINGS = [
+    (2, "gi.back-box-j3-11", "Back-box general illumination, feed J3-11", "cabinet.backglass", "Back-box light panel", ("A2J3-11", "R"), ("A2J3-2", "W"), 5.9, 11,
+     "One of the two strings of the light panel: eleven bulbs on the red and white wires.", PANELS),
+    (3, "gi.back-box-j3-10", "Back-box general illumination, feed J3-10", "cabinet.backglass", "Back-box light panel", ("A2J3-10", "O"), ("A2J3-1", "G"), 5.9, 11,
+     "The other string of the light panel: eleven bulbs on the orange and green wires, on the hinge side. The wiring diagram prints 13 beside its lamp symbol, which neither photographed panel has, and its return as `A3J3-1`; both connector lists put the return on A2J3-1.", PANELS),
+    (4, "gi.coin-door", "Coin-door general illumination", "cabinet.coin-door", "Coin door", ("A2J2-1", "Y-B"), ("A2J2-5", "G-R"), 7.3, 2,
+     "Two bulbs behind the coin entries. The cabinet sheet draws one lamp symbol without a name. The transformer sheet feeds the bus from its 7.3 VAC winding.", ("photo.stars.coin-door", *LIT)),
+]
 DIP_LABELS = {
     **{i: "Center coin chute pricing" for i in range(1, 6)}, 6: "High score award", 7: "Balls per game",
     8: "Chime melody", **{i: "Right coin chute pricing" for i in range(9, 14)},
@@ -119,29 +186,202 @@ def device(channel: str, address: int, label: str, kind: str, refs: tuple[str, .
             "availability": availability, "provenance": prov(*refs, status=status)}
 
 
-def located(identifier: str, role: str, names: list[str], evidence: dict) -> dict:
-    table = evidence["tables"]["primary"]
+def register_objects(evidence: dict) -> dict[str, tuple[float, float]]:
+    """Normalized centres of the bord table's objects, and the mean of each bank's targets."""
+    table = evidence["tables"]["bord-1.0.2"]
     bounds = table["bounds"]
-    placements = []
-    for i, name in enumerate(names, 1):
-        point = table["objects"][name]
-        x = _round_point((point["x"] - bounds["left"]) / (bounds["right"] - bounds["left"]))
-        y = _round_point((point["y"] - bounds["top"]) / (bounds["bottom"] - bounds["top"]))
-        if not 0 <= x <= 1 or not 0 <= y <= 1:
-            raise RuntimeError(f"Stars object is outside its retained bounds: {name}")
-        placements.append({"id": f"{identifier}.{role}.{i}", "role": role, "space": "playfield", "x": x, "y": y,
-                           "provenance": prov(TABLE, SCRIPT, MANUAL, status="observed")})
-    return {"status": "observed", "placements": placements}
+    points = {name: ((o["x"] - bounds["left"]) / (bounds["right"] - bounds["left"]), (o["y"] - bounds["top"]) / (bounds["bottom"] - bounds["top"]))
+              for name, o in table["objects"].items()}
+    for bank, addresses in BANKS.items():
+        points[f"bank.{bank}"] = tuple(sum(points[f"sw{n}"][i] for n in addresses) / 3 for i in (0, 1))
+    return points
+
+
+class Places:
+    """The photo register, evaluated against the bord table's objects."""
+
+    def __init__(self, root: Path) -> None:
+        self.seed = load_json(root / PHOTO_REGISTER)
+        self.objects = register_objects(load_json(root / EVIDENCE))
+        self.register = playfield_register.evaluate(self.seed, self.objects)
+        weak = [key for key, item in self.register["positions"].items() if not (item["enclosed"] or "extrapolation" in item)]
+        if weak:
+            raise RuntimeError(f"no controls enclose these Stars positions: {weak}")
+
+    def placed(self, identifier: str, role: str, places: list[tuple[str, str | None]], *refs: str) -> dict:
+        """Validated placements: the table object the photographs check, or the register's own measurement."""
+        placements = []
+        for i, (key, obj) in enumerate(places, 1):
+            item, checks = self.register["positions"][key], self.seed["positions"][key]["checks"]
+            if obj is not None and {"object": obj} not in checks:
+                raise RuntimeError(f"the photo register does not check {obj} at {key}")
+            x, y = (_round_point(value) for value in self.objects[obj]) if obj else (item["x"], item["y"])
+            sources = [TABLE, *(PAGE_SOURCES[check["page"]] for check in checks if "page" in check), *refs]
+            placements.append({"id": f"{identifier}.{role}.{i}", "role": role, "space": "playfield", "x": x, "y": y, "provenance": prov(*sources)})
+        return {"status": "validated", "placements": placements}
+
+    def drawn(self, identifier: str, role: str, obj: str) -> dict:
+        """A placement on its table object, observed until the factory's location drawing confirms it."""
+        x, y = (_round_point(value) for value in self.objects[obj])
+        return {"status": "observed", "placements": [{"id": f"{identifier}.{role}.1", "role": role, "space": "playfield", "x": x, "y": y,
+                                                      "provenance": prov(TABLE, MANUAL, status="observed")}]}
+
+
+def _round3(value: float) -> float:
+    return round(value, 3)
+
+
+def star_colour(target: int) -> str:
+    return {24: "purple", 23: "green", 22: "yellow", 21: "white", 20: "amber"}[target]
+
+
+def lamp_places(address: int) -> list[tuple[str, str]]:
+    if address in SPECIAL_OBJECTS:
+        return [(f"insert.lamp-{address:02}", SPECIAL_OBJECTS[address])]
+    kind = TWO_BULBS.get(address)
+    if kind == "star":
+        return [(f"insert.lamp-{address:02}-target", f"L{address}"), (f"insert.lamp-{address:02}-row", f"L{address}a")]
+    if kind == "lane":
+        return [(f"insert.lamp-{address:02}-left", f"L{address}a"), (f"insert.lamp-{address:02}-right", f"L{address}")]
+    if kind == "button":
+        return [("button.rollover-rear", "sw15a"), ("button.rollover-front", "sw15b")]
+    return [(f"insert.lamp-{address:02}", f"L{address}")]
+
+
+def lamp(row: dict, places: Places) -> dict:
+    address = row["public"]
+    named = [e for e in row["endpoints"] if e["label"] != "[blank]"]
+    blank = [e for e in row["endpoints"] if e["label"] == "[blank]"]
+    circuit = f"Decoder U{row['decoder']} selector {row['selector']} drives {row['scr']} through {row['resistor']}."
+    wiring = {"board": "Lamp driver A5", "driver_transistor": row["scr"], "drive_connection": " / ".join(e["pin"] for e in row["endpoints"])}
+    if not named:
+        pin = blank[0]["pin"]
+        item = device("lamp", address, f"Unused lamp driver {row['scr']}", "lamp", (MANUAL, CORE, *CONNECTORS), "unused")
+        item["id"] = f"lamp.unidentified-lamp-driver-{address}"
+        item.update(wiring=wiring, spatial=na("unused", MANUAL))
+        item["physical"] = {"notes": f"{circuit} Its only pin, {pin}, has no name on the lamp driver sheet or on the harness sheet, the playfield's lamp list does not mention it, and it is empty on the photographed connector. No insert is left for it. The ROM's lamp test still drives the output."}
+        return item
+    endpoint, = named
+    printed = endpoint.get("printed", endpoint)
+    backbox = endpoint["pin"].startswith("A5J2-")
+    item = device("lamp", address, LAMP_LABELS.get(address, endpoint["label"].title()), "lamp", (MANUAL, CORE))
+    item["id"] = "lamp." + slug(printed["label"].title())
+    item["wiring"] = {**wiring, "drive_wire": endpoint["wire"], "power_connection": "A2J3-6" if backbox else "A2J1-7", "power_wire": "BLU"}
+    notes = [circuit]
+    for e in blank:
+        notes.append(f"The output's second pin, {e['pin']}, " + ("is printed N.U. on the harness sheet." if e["pin"].startswith("A5J2-") else "has no name on the lamp driver sheet or the harness sheet and is empty on the photographed connector.") + " It carries nothing.")
+    target = next((n for n, lamps in STAR_TARGETS.items() if address in lamps), None)
+    if target:
+        star, special = STAR_TARGETS[target]
+        what = (f"lights with the first hit on star target {25-target} (switch {target})" if address == star and address != 6 else
+                "is lit when a game starts; the other four targets light the other four stars, which leaves this one to star target 1 (switch 24)" if address == star else
+                f"is lit when a hit on star target {25-target} (switch {target}) pays the special")
+        notes.append(f"The lamp driver sheet and the harness sheets print {printed['label']} for this pin. In the original ROM the lamp {what}, and the star insert beside that target is {star_colour(target)} on photographs. "
+                     f"The factory's correction sheet prints {endpoint['should_read']['label']}" + (" here" if endpoint["should_read"]["label"] == endpoint["label"] else ": it exchanges the names of lamps 22 and 49, and the ROM and the inserts decide against it") + ".")
+        if endpoint["wire"] != printed["wire"]:
+            notes.append(f"The wire is {endpoint['wire']}, as on the correction sheet and the photographed connector; the other sheets print {printed['wire']}.")
+        notes.append("The device ID keeps the colour of the uncorrected sheets, under which the lamp was first published.")
+        item["provenance"]["source_refs"] += [AWARD_RUNS, *STAR_INSERTS]
+        if address in (22, 49):
+            item["provenance"]["source_refs"].append(CONNECTORS[0 if address == 22 else 1])
+        if address == star:
+            notes.append(f"Two bulbs: the star beside the target first, then the star of the same colour in the row at the right spinner.")
+        else:
+            wrong = {1: 17, 2: 1, 17: 33, 33: 49, 49: 2}[address]
+            notes.append(f"Placed at {SPECIAL_OBJECTS[address]}, the bord 1.0.2 light at this insert. That table binds the lamp to its object L{address}, which stands at the insert of lamp {wrong}.")
+    if address == 8:
+        notes.append("Two bulbs, one below each star rollover button, the rear one first. The row's 2) counts them. bord 1.0.2 has two lights at each button.")
+        item["provenance"]["source_refs"] += [*WIRED, *LIT]
+    if address in (24, 25):
+        notes.append("Two bulbs, the left lane first.")
+    if address in (27, 45, 60):
+        notes.append("The virtual-reality back glass of bord 1.0.2 takes lamp 45 for Match and lamp 60 for Game Over; the factory wires Match to 27 and Game Over to 45.")
+    if backbox:
+        quantity = BACKBOX_BULBS.get(address, 1)
+        notes.append(f"{'Two bulbs' if quantity == 2 else 'One bulb'} behind its legend on the light panel.")
+        item.update(roles=["cabinet.backglass"], spatial=na("cabinet_or_service", MANUAL))
+        item["provenance"]["source_refs"] += PANELS
+        location = "Back-box light panel"
+    else:
+        item["spatial"] = places.placed(item["id"], "emitter", lamp_places(address))
+        quantity, location = len(item["spatial"]["placements"]), "Playfield"
+    item["physical"] = {"quantity": quantity, "location": location, "notes": " ".join(notes)}
+    return item
+
+
+def general_illumination(places: Places) -> list[dict]:
+    if {f"gi.socket-{n:02}" for n in GI_SOCKETS} != {key for key in places.register["positions"] if key.startswith("gi.")}:
+        raise RuntimeError("the Stars playfield illumination census changed")
+
+    def string(address: int, identifier: str, label: str, bus: tuple, back: tuple, volts: float, physical: dict, *refs: str) -> dict:
+        return {"id": identifier, "label": label, "kind": "gi", "availability": "used", "binding": {"group": "physical.output.gi", "device": address},
+                "aliases": [{"namespace": "manual.address", "value": bus[0]}], "physical": physical,
+                "wiring": {"board": "Transformer and rectifier board A2", "power_connection": bus[0], "power_wire": bus[1], "return_connection": back[0], "return_wire": back[1], "voltage_type": "ac", "nominal_voltage_v": volts},
+                "provenance": prov(MANUAL, *refs, CONTROLLER)}
+
+    playfield = string(1, "gi.general-illumination", "Playfield general illumination", ("A2J1-8", "W"), ("A2J1-1", "R"), 6, {
+        "location": "Playfield", "quantity": len(GI_SOCKETS) + 1,
+        "notes": f"{len(GI_SOCKETS)} bulbs stand in drilled holes under the plastics and behind the drop-target banks, and one is in the cap of the thumper bumper. Photographs from below show the socket at every hole but two; the drop-target mechanisms cover those, and bulbs glow there on the lit machine. "
+                 f"The older retained tables have bulbs at two more places, GI_33 and GI_35, where no board has a hole. The playfield sheet prints 6 VAC and the transformer sheet a 7.3 VAC winding. {GI_ALWAYS_ON}"}, *WIRED, *LIT, TABLE)
+    playfield["spatial"] = places.placed(playfield["id"], "emitter", [(f"gi.socket-{n:02}", obj) for n, obj in GI_SOCKETS.items()] + [("opening.bumper", "bumper1")])
+    # The numbers follow the sockets; 17 and 18 belonged to the two bulbs that no board has.
+    for number, item in zip([*GI_SOCKETS, 21], playfield["spatial"]["placements"], strict=True):
+        item["id"] = f"{playfield['id']}.emitter.{number}"
+    result = [playfield]
+    for address, identifier, label, role, location, bus, back, volts, bulbs, notes, refs in GI_STRINGS:
+        item = string(address, identifier, label, bus, back, volts, {"location": location, "quantity": bulbs, "notes": f"{notes} {GI_ALWAYS_ON}"}, *refs)
+        item.update(roles=[role], spatial=na("cabinet_or_service", MANUAL))
+        result.append(item)
+    return result
+
+
+def photo_records(metadata: dict) -> list[dict]:
+    pages = set(PAGE_SOURCES.values())
+    records = []
+    for row in metadata["photographs"]:
+        name, locator = ("photo-register", "Positions of the openings, slots and sockets") if row["id"] in pages else ("playfield-photographs", "What the photographs show of lamps, illumination and switches")
+        path = f"evidence/excerpts/{MACHINE_ID}/{name}.md"
+        records.append({"id": row["id"], "kind": "human_review", "uri": row["page"], "sha256": row["sha256"], "original_filename": Path(row["path"]).name, "acquired_at": row["acquired_at"],
+                        "license": "NOASSERTION", "rights": "Rights not asserted; retained locally for curation and not redistributed", "attribution": row["attribution"],
+                        "locator": f"Pinside picture {row['picture']}: {row['shows']}. Retained as {row['path']}.",
+                        "excerpts": [{"id": f"excerpt.stars.{name}", "path": path, "sha256": metadata["portable_sha256"][path], "locator": locator, "method": "mixed",
+                                      "transcribed_by": "Curator reading of the retained photographs", "reviewed": True}]})
+    return records
+
+
+def placed_items(definition: dict) -> list[dict]:
+    return [item for device_ in [*definition["inputs"], *definition["outputs"]] for item in device_.get("spatial", {}).get("placements", [])]
+
+
+def unvalidated_placements(definition: dict) -> list[dict]:
+    return [{"id": item["id"], "status": item["provenance"]["status"]} for item in placed_items(definition) if item["provenance"]["status"] != "validated"]
+
+
+def name_the_photographs(definition: dict, decisions: dict) -> None:
+    """Say what validates a placement whose callout lands beyond the limit."""
+    photographs = set(PAGE_SOURCES.values()) - {TABLE}
+    for item in [*definition["inputs"], *definition["outputs"]]:
+        placements = item.get("spatial", {}).get("placements", [])
+        for place in placements:
+            if decisions["placements"].get(place["id"], {"agrees": True})["agrees"]:
+                continue
+            target = "this placement" if len(placements) == 1 else f"placement {place['id']}"
+            old = f", so {target} stays validated."
+            if old not in item["physical"]["notes"] or not photographs & set(place["provenance"]["source_refs"]):
+                raise RuntimeError(f"nothing says what validates {place['id']}")
+            item["physical"]["notes"] = item["physical"]["notes"].replace(old, f"; the drawing therefore does not confirm {target}, which the photographs validate.")
 
 
 def build_definition(root: Path = ROOT) -> dict:
-    evidence = load_json(root / EVIDENCE)
-    sources = load_json(root / PROVENANCE)["sources"]
+    metadata = load_json(root / PROVENANCE)
+    sources = metadata["sources"] + photo_records(metadata)
+    places = Places(root)
+    bounds = load_json(root / EVIDENCE)["tables"]["bord-1.0.2"]["bounds"]
     inputs, outputs, mechanisms, relationships = [], [], [], []
     for n, label, kind, availability in ((-7, "Self test", "switch", "used"), (-6, "MPU diagnostic S33", "switch", "used"),
                                          (-5, "Unfitted sound diagnostic", "virtual", "unused")):
         item = device("switch", n, label, kind, (CORE, MANUAL), availability)
-        item["spatial"] = na("unused" if n == -5 else "cabinet_or_service", CORE, MANUAL)
+        item["spatial"] = na("virtual" if n == -5 else "cabinet_or_service", CORE, MANUAL)
         item["physical"] = {"notes": "SNDBRD_NONE has no sound diagnostic handler or fitted electronic sound board." if n == -5 else
                             "Separate normally-open service pushbutton; not a matrix position."}
         if n != -5:
@@ -169,28 +409,19 @@ def build_definition(root: Path = ROOT) -> dict:
                 item["physical"]["location"] = "Cabinet / coin door"
                 item["spatial"] = na("cabinet_or_service", MANUAL)
             else:
-                names = {8: ["Drain"], 15: ["sw15a", "sw15b"], 25: [f"sw25{v}" for v in "abcdefg"],
-                         36: ["RightSlingShot"], 37: ["LeftSlingShot"], 38: ["Bumper1"]}.get(address, [f"sw{address}"])
-                if address != 16:
-                    item["spatial"] = located(item["id"], "sensor", names, evidence)
+                if address in DROP_SWITCHES:
+                    item["spatial"] = places.drawn(item["id"], "sensor", f"sw{address}")
+                    item["physical"]["notes"] += " Placed at the target of the retained table. The mean of the bank's three targets lies on the bank's slot in the bare boards."
+                else:
+                    item["spatial"] = places.placed(item["id"], "sensor", SWITCH_PLACES[address], MANUAL)
+                    item["provenance"]["source_refs"] += [ref for ref in WIRED if address in {1, 8, 15, 16, 17, 25, 36, 37}]
                 item["physical"]["location"] = "Playfield and cabinet" if address == 16 else "Playfield"
-                if address in {8, 25, 36, 37, 38}:
-                    item["physical"]["notes"] += " Placement is an observed projection onto the table's ball/assembly/rubber object, not a measurement of the hidden leaf contacts."
-                if address in {36, 37}:
-                    item["physical"]["notes"] += " Both older 32assassin retained tables swap LeftSlingshot/RightSlingshot switch writes. The factory map and isolated ROM responses settle left=37/coil15 and right=36/coil14; the physical-side object is used here. Bord1.0.2 corrects those bindings."
-                if address == 15:
-                    item["physical"]["notes"] += " The independently read factory upper-rollover callout fails the 0.07 drawing fit (0.1063 control / 0.0938 callout offset); the table coordinate is retained as observed, never moved to fit. The lower rollover agrees."
+                if address in SWITCH_NOTES:
+                    item["physical"]["notes"] += " " + SWITCH_NOTES[address]
                 if address == 8:
                     item["initial_active"] = True
-                    item["physical"]["notes"] += " One ball begins on the outhole switch. Drain is a ball-collection proxy; BallRelease is in the shooter lane and is not the outhole's physical location."
-                if address == 16:
-                    item["physical"]["notes"] += " Factory quantity three: coin door, tilt board, and underside of playfield. The playfield contact has no retained measured location, so this aggregate deliberately has no not_applicable record."
-            if address in (7, 15, 16, 25):
-                item["physical"]["quantity"] = {7: 2, 15: 2, 16: 3, 25: 7}[address]
-            if address == 6:
-                item["roles"] = ["cabinet.start"]
-            if address in (9, 10, 11):
-                item["roles"] = [f"cabinet.coin-{12-address}"]
+            if address in (7, 15, 16, 25, 36, 37):
+                item["physical"]["quantity"] = {15: 2, 16: 3, 25: 7}.get(address, 2)
             if address not in CABINET and address != 16:
                 strobe, row = divmod(address - 1, 8)
                 item["wiring"] = {"board": "MPU A4", "control_connection": f"A4J2-{strobe+1}",
@@ -220,8 +451,8 @@ def build_definition(root: Path = ROOT) -> dict:
         item = device("switch", address, side + " flipper EOS", "switch", (MANUAL,), group="physical.input.direct")
         item.update(normally_closed=True, pulse=False)
         item["physical"] = {"switch_type": "leaf", "quantity": 1, "location": "Playfield flipper assembly",
-                            "notes": "Normally-closed bypass across the power winding, opening near end of stroke. No public switch callback. Observed projection onto the flipper pivot; actual leaf position is not measured."}
-        item["spatial"] = located(item["id"], "sensor", [side + "Flipper"], evidence)
+                            "notes": "Normally-closed bypass across the power winding, opening near end of stroke. No public switch callback. Placed at the hole of the flipper shaft."}
+        item["spatial"] = places.placed(item["id"], "sensor", [(f"shaft.flipper-{side.lower()}", side + "Flipper")], MANUAL)
         inputs.append(item)
     for address, (label, transistor, connector, wire) in COILS.items():
         unused = address in UNFITTED_COILS
@@ -245,54 +476,35 @@ def build_definition(root: Path = ROOT) -> dict:
             item["physical"]["notes"] += " Q15 collector drives on-board relay terminal8. Terminal7 receives +43V through A3J3-5; that connector is the relay supply, not an off-board collector output."
         if address == 20:
             item["physical"]["notes"] += " Q18 collector branches to A3J5-3, A3J2-15 and A3J3-9, all printed N/U."
-        if unused or address in {1, 2, 3, 4, 6, 18, 19}:
-            item["spatial"] = na("unused" if unused else "cabinet_or_service", MANUAL, CORE)
+        if address in COIL_PARTS:
+            item["physical"]["part_number"] = COIL_PARTS[address]
+        if address == 13:
+            item["physical"]["notes"] += " The machine has one bumper. The connector list of the wiring diagram names J5-9 LEFT BUMPER and J5-13 RIGHT BUMPER; the game's own solenoid sheet has N/U and TOP BUMPER there."
+        if address in COIL_PLACES:
+            key, obj, note = COIL_PLACES[address]
+            item["spatial"] = places.placed(item["id"], "effect", [(key, obj)], MANUAL)
+            item["physical"].update(quantity=1, location="Playfield", notes=item["physical"]["notes"] + " " + note)
+        else:
+            item["spatial"] = na("virtual" if unused else "internal_nonvisual" if address == 19 else "cabinet_or_service", MANUAL, CORE)
             if not unused:
                 item["physical"].update(quantity=1, location="Cabinet" if address != 19 else "Backbox solenoid driver board")
-        else:
-            anchor = {7: "Drain", 9: "sw28", 10: "sw27", 13: "Bumper1", 14: "RightSlingShot", 15: "LeftSlingShot"}[address]
-            item["spatial"] = located(item["id"], "effect", [anchor], evidence)
-            item["physical"].update(quantity=1, location="Playfield",
-                                    notes=item["physical"]["notes"] + " Observed projection onto its mechanism (bank middle target, bumper center, sling centroid, or Drain proxy); not a measured under-playfield coil center.")
+            if address in (1, 2, 3, 4):
+                item["provenance"]["source_refs"].append("photo.stars.cabinet")
         outputs.append(item)
     for address, side in ((45, "Right"), (46, "Right"), (47, "Left"), (48, "Left")):
         duplicate = address in (45, 47)
         item = device("solenoid", address, side + (" flipper duplicate state" if duplicate else " flipper"),
-                      "control_signal" if duplicate else "coil", (CORE, SCRIPT, TRACE, MANUAL))
+                      "virtual" if duplicate else "coil", (CORE, SCRIPT, TRACE, MANUAL))
         item["physical"] = {"notes": "Synthetic pair rises together for the enabled button closure. This is not measured power/hold winding or EOS timing; only one physical flipper exists per side."}
         if duplicate:
             item["spatial"] = na("virtual", CORE)
         else:
             item["physical"].update(quantity=1, location="Playfield")
-            item["spatial"] = located(item["id"], "effect", [side + "Flipper"], evidence)
+            item["physical"]["part_number"] = "J-25-500/34-5050"
+            item["physical"]["notes"] += " Placed at the hole of the flipper shaft."
+            item["spatial"] = places.placed(item["id"], "effect", [(f"shaft.flipper-{side.lower()}", side + "Flipper")], MANUAL)
         outputs.append(item)
-    for row in load_json(root / LAMPS):
-        named = [e for e in row["endpoints"] if e["label"] != "[blank]"]
-        blank = [e for e in row["endpoints"] if e["label"] == "[blank]"]
-        label = named[0]["label"].title() if named else f"Unidentified lamp driver {row['public']}"
-        item = device("lamp", row["public"], label, "lamp", (MANUAL, CORE),
-                      "used" if named else "unknown", status="validated" if named else "candidate")
-        item["wiring"] = {"board": "Lamp driver A5", "driver_transistor": row["scr"],
-                          "drive_connection": " / ".join(e["pin"] for e in row["endpoints"])}
-        if named:
-            item["wiring"].update(drive_wire=named[0]["wire"], power_connection="A2J1-7", power_wire="BLU")
-        item["physical"] = {"notes": f"Schematic B-431-S-103 decoder U{row['decoder']} selector {row['selector']} through {row['resistor']} to {row['scr']}. Blank connector labels are retained in the excerpt; they are not proof of absent load. Local table insert/glow Light objects do not establish physical bulb centers or quantity."}
-        if row["public"] in {27, 45, 60}:
-            item["physical"]["notes"] += " Bord1.0.2's VR backglass callback labels45 as Match and60 as Game Over; the factory identifies Match at27 and Game Over at45. This table mapping defect does not override the circuit or identify blank parallel branches."
-        if named and blank:
-            named_regions = sorted({"Backbox insert panel" if e["pin"].startswith("A5J2-") else "Playfield" for e in named})
-            item["physical"]["notes"] += " Named branch region: " + " / ".join(named_regions) + "."
-            item["physical"]["notes"] += " Unnamed parallel branch " + " / ".join(e["pin"] for e in blank) + ": load identity, physical location and quantity are unknown. The named branch does not establish the aggregate's complete location or socket quantity; no cabinet-only spatial exemption is justified."
-        if named and not blank and all(e["pin"].startswith("A5J2-") for e in row["endpoints"]):
-            item["physical"]["location"] = "Backbox insert panel"
-            item["spatial"] = na("cabinet_or_service", MANUAL)
-        elif named and not blank and all(not e["pin"].startswith("A5J2-") for e in row["endpoints"]):
-            item["physical"]["location"] = "Playfield"
-        outputs.append(item)
-    gi = device("gi", 1, "General illumination", "gi", (MANUAL, TABLE, SCRIPT), group="physical.output.gi", status="observed")
-    gi["physical"] = {"notes": "Transformer-fed uncontrolled lighting, not a PinMAME callback. Nineteen older mesh-on GI candidates are retained; their neighboring broad helpers are excluded. Bord1.0.2 groups sixteen render lights with no bulb meshes, not a physical wiring or quantity cross-check. Backbox/cabinet and hidden sockets and complete string quantity remain unverified; the VPX grouping does not establish wiring."}
-    gi["spatial"] = located(gi["id"], "emitter", [f"GI_{i}" for i in range(2, 39, 2)], evidence)
-    outputs.append(gi)
+    outputs += [lamp(row, places) for row in load_json(root / LAMPS)] + general_illumination(places)
     ins = {i["binding"]["device"]: i["id"] for i in inputs if i["binding"]["group"] == "pinmame.input.switch"}
     outs = {i["binding"]["device"]: i["id"] for i in outputs if i["binding"]["group"] == "pinmame.output.solenoid"}
     for name, coil, switches in (("Left drop bank", 9, [32, 28, 31]), ("Upper right drop bank", 10, [30, 27, 29])):
@@ -303,10 +515,10 @@ def build_definition(root: Path = ROOT) -> dict:
         for n in switches:
             relationships.append({"id": f"relationship.reset-{coil}-opens-{n}", "kind": "inverted", "source": outs[coil], "destination": ins[n], "provenance": prov(MANUAL, SCRIPT, TRACE)})
     for label, kind, actuators, sensors, behavior in [
-        ("Outhole and shooter feed", "kicker", [outs[7]], [ins[8]], "One ball drains onto the outhole contact, bonus is counted and the kicker feeds the manual shooter lane. The host releases 8 when the ball leaves. BallRelease is a shooter proxy; this is not a multiball trough."),
+        ("Outhole and shooter feed", "kicker", [outs[7]], [ins[8]], "One ball drains onto the outhole contact, bonus is counted and the kicker feeds the manual shooter lane. Release 8 when the ball leaves the opening. One ball is in play at a time; there is no trough."),
         ("Thumper bumper", "kicker", [outs[13]], [ins[38]], "Ball closes switch 38; ROM fires coil 13. Physical ring/skirt mechanism returns mechanically."),
-        ("Left slingshot", "kicker", [outs[15]], [ins[37]], "Rubber hit closes 37; ROM fires coil 15. Local tables' opposite switch write is a defect."),
-        ("Right slingshot", "kicker", [outs[14]], [ins[36]], "Rubber hit closes 36; ROM fires coil 14. Local tables' opposite switch write is a defect."),
+        ("Left slingshot", "kicker", [outs[15]], [ins[37]], "The rubber closes 37 at either end; the ROM fires coil 15, whose arm kicks through the slot between the two contacts."),
+        ("Right slingshot", "kicker", [outs[14]], [ins[36]], "The rubber closes 36 at either end; the ROM fires coil 14, whose arm kicks through the slot between the two contacts."),
         ("Left spinner", "rotary", [], [ins[1]], "Passive spinning target, one closure per contact actuation. No motor or home sensor."),
         ("Right spinner", "rotary", [], [ins[17]], "Passive spinning target, one closure per contact actuation. No motor or home sensor."),
         ("Manual plunger", "other", [], [], "Player-powered shooter serves one ball. No launch coil or shooter-lane switch is listed; strength is table-owned."),
@@ -316,6 +528,10 @@ def build_definition(root: Path = ROOT) -> dict:
     ]:
         mechanisms.append({"id": "mechanism." + slug(label), "label": label, "kind": kind,
                            "actuators": actuators, "sensors": sensors, "behavior": behavior, "provenance": prov(MANUAL, SCRIPT, TRACE)})
+    mechanisms.append({"id": "mechanism.star-targets", "label": "Star targets and moving special", "kind": "other", "actuators": [], "sensors": [ins[n] for n in STAR_TARGETS],
+                       "behavior": "Five passive stand-up targets. " + " ".join(f"Target {25-n} (switch {n}) lights the {star_colour(n)} stars, lamp {star}, beside it and in the row at the right spinner; its special is lamp {special}." for n, (star, special) in STAR_TARGETS.items())
+                                   + " In every run the game started with the purple star lit. When all five are lit, the special comes on at target 1 and moves to the next target with every 500-point score, in the order 1, 2, 3, 4, 5. A hit on the target whose special is lit pays it. Options S30 to S32 set the award and whether the special goes out after it.",
+                       "provenance": prov(MANUAL, AWARD_RUNS, *STAR_INSERTS)})
     for n in (45, 46, 47, 48):
         relationships.append({"id": f"relationship.enable-{n}", "kind": "relay_gated", "source": outs[19], "destination": outs[n], "provenance": prov(CORE, MANUAL, TRACE)})
     displays = [{"id": f"display.player-{i+1}", "label": f"Player {i+1}", "kind": "segment", "controller_index": i,
@@ -325,21 +541,28 @@ def build_definition(root: Path = ROOT) -> dict:
         displays.append({"id": "display." + slug(label), "label": label, "kind": "segment", "controller_index": index,
                          "segment_start": start, "width": 2, "height": 1, "physical_location": "cabinet_or_service",
                          "spatial": na("cabinet_or_service", MANUAL, CORE), "provenance": prov(MANUAL, CORE)})
-    drivers = load_json(root / PROVENANCE)["drivers"]
+    drivers = metadata["drivers"]
     result = {"format": "pinmame-machine-definition", "schema_version": 2,
               "machine": {"id": MACHINE_ID, "name": "Stars", "manufacturer": "Stern", "year": 1978, "kind": "physical_pinball",
                           "model_number": "103", "ipdb_id": 2366, "opdb_id": "GrXEW-MDEwr",
-                          "playfield": {"width": 952, "height": 1974, "units": "vpx", "provenance": prov(TABLE, status="observed")}},
+                          "playfield": {"width": _round3(bounds["right"]), "height": _round3(bounds["bottom"]), "units": "vpx", "provenance": prov(TABLE)}},
               "controller": {"platform": "pinmame.stern-mpu100", "hardware_generation": "0x800000", "inversion_applied_by_emulator": True},
               "drivers": drivers, "inputs": inputs, "outputs": outputs, "displays": displays, "mechanisms": mechanisms,
               "relationships": relationships, "sources": sources, "conflicts": [],
-              "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "partial"},
-              "coverage": {"status": "partial", "missing": ["output_semantics", "variant_differences", "provenance", "spatial_placement"],
-                           "dimensions": {"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "candidate",
-                                          "physical_wiring": "observed", "mechanisms": "validated", "variant_coverage": "candidate",
+              "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"},
+              "coverage": {"status": "author_ready", "missing": [],
+                           "dimensions": {"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
+                                          "physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated",
                                           "recreation_knowledge": "validated", "emulator_normalization": "validated",
-                                          "diagnostic_enumeration": "validated", "runtime_observation": "validated",
-                                          "spatial_placement": "observed"}}}
+                                          "diagnostic_enumeration": "validated", "runtime_observation": "observed", "causal_exercise": "observed",
+                                          "spatial_placement": "validated"}}}
+    devices = {item["id"]: item for item in inputs + outputs}
+    for identifier, roles in ROLES.items():
+        devices[identifier]["roles"] = list(roles)
+    seed = load_json(root / CALLOUTS)
+    name_the_photographs(result, drawing_callouts.apply_to_definition(result, seed, DRAWING_CALLOUTS))
+    if unvalidated_placements(result):
+        raise RuntimeError(f"nothing validates these Stars placements: {unvalidated_placements(result)}")
     if unresolved_conflicts(result):
         raise RuntimeError("Stars unexpected unresolved conflict")
     return result
@@ -356,56 +579,94 @@ def lamp_inventory(rows: list[dict]) -> dict:
 
 
 def lamp_inventory_summary(inventory: dict) -> str:
-    return (f"{len(inventory['unnamed_outputs'])} lamp-driver outputs have no named load; "
-            f"{inventory['blank_endpoint_count']} connector endpoints have blank load labels in total, "
-            f"including {inventory['blank_split_endpoint_count']} additional blank branches on "
-            f"{len(inventory['partially_named_outputs'])} partially named split outputs. "
-            "Runtime activity does not establish fitment, location or quantity of those branches.")
+    return (f"{len(inventory['unnamed_outputs'])} of the {inventory['output_count']} outputs drive nothing, and {inventory['blank_split_endpoint_count']} others have a second connector pin "
+            f"that carries nothing. These are the {inventory['blank_endpoint_count']} pins without a name.")
 
 
 def build_report(definition: dict, root: Path = ROOT) -> dict:
-    evidence = load_json(root / EVIDENCE)
+    evidence, places = load_json(root / EVIDENCE), Places(root)
+    metadata = load_json(root / PROVENANCE)
+    seed = load_json(root / CALLOUTS)
+    decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed["limit"])
+    statuses, excluded = {}, {}
+    for item in placed_items(definition):
+        statuses[item["provenance"]["status"]] = statuses.get(item["provenance"]["status"], 0) + 1
     devices = definition["inputs"] + definition["outputs"]
-    callouts = load_json(root / CALLOUTS)
-    drawing = evaluate_callouts(callouts, placements_of(definition), callouts["limit"])
-    lamps = lamp_inventory(load_json(root / LAMPS))
-    return {"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID, "promotion": "blocked",
-            "coordinate_convention": "x=0 left, x=1 right; y=0 rear, y=1 front",
-            "transformation": "x=(X-left)/(right-left); y=(Y-top)/(bottom-top); round once to six decimals",
-            "evidence": evidence, "runtime": RUNTIME.as_posix(),
-            "lamp_inventory": lamps,
-            "coil_decoder_routing": {"seed": COIL_DECODER.as_posix(), "sha256": sha256(root / COIL_DECODER),
-                                        "readings": load_json(root / COIL_DECODER)},
-            "coil_collector_retrace": evidence["collector_retrace"],
-            "projection_classes": {"sling": "wall drag-point centroid onto rubber assembly", "rebound": "each rubber wall centroid onto its contact assembly",
-                                   "bumper": "bumper center onto hidden switch/coil", "bank": "middle target onto common reset mechanism",
-                                   "flipper": "pivot onto coil/EOS assembly", "outhole": "Drain collection proxy, not shooter BallRelease"},
-            "unplaced_devices": [d["id"] for d in devices if "spatial" not in d],
-            "unknown_fitment": [d["id"] for d in devices if d.get("availability") == "unknown"],
-            "placement_count": sum(len(d.get("spatial", {}).get("placements", [])) for d in devices),
-            "lamp_candidates": {n: obj for n, obj in evidence["tables"]["primary"]["objects"].items() if obj["type"] == "Light" and n.startswith("L")},
-            "bord_lamp_candidates": {address: {name: evidence["tables"]["bord-1.0.2"]["objects"][name] for name in names}
-                                     for address, names in evidence["tables"]["bord-1.0.2"]["lamp_bindings"].items()},
-            "manual_callouts": {"seed": CALLOUTS.as_posix(), "sha256": sha256(root / CALLOUTS), **drawing,
-                                "status_policy": "Agreement corroborates identity, count, side and order; no table point is moved. Mechanism/ball/rubber projections and the unreconciled multi-table geometry remain observed. Upper bonus rollover fails. All per-page controls, full reads, affine fits and leave-one-out offsets are retained."},
-            "blockers": [lamp_inventory_summary(lamps),
-                         "Controlled playfield lamp socket coordinates/quantities need physical bulb or factory-drawing evidence; the older 42 and bord44 Light bindings do not establish sockets. Bord has no mesh-on Light bulbs.",
-                         "Underside playfield slam contact, complete GI socket inventory, and hidden mechanism contact/coil positions remain unmeasured.",
-                         "Factory drawing controls now corroborate most switch anchors, but the upper bonus rollover fails; projected coils and multi-table geometry remain observed. The two older tables share ancestry.",
-                         "Community rev.103 firmware differences and the related seven-digit readme's exact pinned-ROM lineage remain unverified; no MOD ROM archive is present."]}
+    for item in devices:
+        if item["spatial"]["status"] == "not_applicable":
+            excluded[item["spatial"]["reason"]] = excluded.get(item["spatial"]["reason"], 0) + 1
+    drawn = sorted(p["id"] for p in placed_items(definition) if not (set(PAGE_SOURCES.values()) - {TABLE}) & set(p["provenance"]["source_refs"]))
+    register, bord = places.register, evidence["tables"]["bord-1.0.2"]
+    return {"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
+            "coverage": {"status": definition["coverage"]["status"], "missing": definition["coverage"]["missing"]},
+            "promotion_decision": "Promoted: photographs of the board or the factory's location drawing validate every placement, no used playfield device is unplaced and no conflict is open.",
+            "coordinate_convention": {"space": "playfield", "source_bounds": bord["bounds"], "x": "(x-left)/(right-left); 0=left, 1=right", "y": "(y-top)/(bottom-top); 0=rear/backglass, 1=apron/player"},
+            "definition_sha256": hashlib.sha256(canonical_bytes(definition)).hexdigest(),
+            "geometry_source": {"table": TABLE, "table_sha256": bord["table_sha256"], "manifest_sha256": bord["manifest_sha256"], "files": bord["files"], "bytes": bord["bytes"]},
+            "evidence": evidence, "runtime": RUNTIME.as_posix(), "placement_evidence": metadata["placement_evidence"],
+            "lamp_inventory": lamp_inventory(load_json(root / LAMPS)),
+            "coil_decoder_routing": {"seed": COIL_DECODER.as_posix(), "sha256": sha256(root / COIL_DECODER), "readings": load_json(root / COIL_DECODER)},
+            "placement_count": sum(statuses.values()), "placement_statuses": statuses, "not_applicable_counts": dict(sorted(excluded.items())),
+            "unplaced_physical_devices": [item["id"] for item in devices if "spatial" not in item], "unvalidated_placements": unvalidated_placements(definition), "open_conflicts": [],
+            "photo_register": {"seed": PHOTO_REGISTER.as_posix(), "seed_sha256": sha256(root / PHOTO_REGISTER), "limit": places.seed["limit"], "read_by": places.seed["read_by"],
+                               "reads_left_out": places.seed["reads_left_out"], "retained_artifacts": places.seed["retained_artifacts"],
+                               "rule": "The table's playfield picture is a flat picture of the whole board, so its pixels are table coordinates. Each photograph is fitted to it with a homography. "
+                                       f"No check may miss by more than {places.seed['limit']}, and a fit leaves out every control within {playfield_register.HOLD_OUT} of the position it checks. "
+                                       "Controls must surround a position in one photograph that checks it, or photographs of two different boards must agree on it outside their controls.",
+                               "sources": PAGE_SOURCES, "pages": register["pages"], "positions": register["positions"], "open_holes": register["open_holes"],
+                               "largest_offset": max(check["offset"] for item in register["positions"].values() for check in item["checks"])},
+            "callout_check": drawing_callouts.summary(seed, decisions, CALLOUTS.as_posix(), sha256(root / CALLOUTS)),
+            "drawing_only": {key: {name: decisions["placements"][key][name] for name in ("control_offset", "callout_offset")} for key in drawn},
+            "projections": [
+                {"devices": ["switch.left-spinner", "switch.right-spinner"], "reason": "The hole beside the spinner through which the leaf switch below the board reaches its wire."},
+                {"devices": ["switch.ten-point-rebounds", "switch.left-slingshot", "switch.right-slingshot"], "reason": "The holes of the leaf contacts."},
+                {"devices": ["switch.slam-contacts"], "reason": "The bracket of the weighted switch below the board."},
+                {"devices": ["output.left-slingshot", "output.right-slingshot"], "reason": "The slot of the kicker arm."},
+                {"devices": ["switch.outhole", "output.outhole-kicker"], "reason": "The centre of the opening under the apron in which the drained ball rests and through which the kicker's arm strikes."},
+                {"devices": ["output.left-drop-bank-reset", "output.upper-right-drop-bank-reset"], "reason": "The centre of the bank's slot, where the reset bar lifts the targets."},
+                {"devices": ["switch.thumper-bumper", "output.thumper-bumper"], "reason": "The centre of the bumper."},
+                {"devices": ["output.left-flipper", "output.right-flipper", "switch.left-flipper-eos", "switch.right-flipper-eos"], "reason": "The holes of the flipper shafts."},
+                {"devices": ["gi.general-illumination"], "reason": "The bulb in the bumper cap is placed at the bumper's centre."}],
+            "excluded_object_classes": [
+                "sw1 and sw17: the turning targets, not the leaf switches below the board",
+                "sw25: one wall for seven contacts",
+                "leftslingshot, rightslingshot: one wall per slingshot, where the machine has two contacts and a kicker arm",
+                "DRAIN: the table's ball-collection kicker beside the out-hole opening",
+                "tsw20 to tsw24: the faces of the star targets; the placements are their slots",
+                "L8, L8a, L8b, L8c: glows around the two rollover buttons; the placements are the buttons",
+                "all objects of the two older tables, whose geometry the photographs do not check, among them GI_33 and GI_35, bulbs where no board has a hole"]}
 
 
 def render_report(report: dict) -> str:
-    return ("# Stars (Stern 1978) spatial blockers\n\nCoverage remains **partial**. "
-            "Two older local VPX revisions and user-supplied bord1.0.2 were retained.\n\n"
-            + report["coordinate_convention"] + ". " + report["transformation"] + ".\n\n"
-            + "\n".join("- " + b for b in report["blockers"]) + "\n\n"
-            + "The JSON report lists every candidate, exact source/extraction hashes, raw table coordinates, "
-              "projection classes, unplaced records and unknown fitment. Nineteen mesh-on GI candidates "
-              "are observed; their nineteen broad-light partners are excluded. Proven cabinet/backbox-only devices "
-              "carry controlled not_applicable records; partially named split lamp outputs remain unplaced, including Match27's blank A5J1-4 branch. Controlled-lamp glow centers are retained only "
-              "as candidates in this report, never as physical socket placements. Independent factory "
-              "drawing reads and reproducible fits are included; no coordinate is shifted to pass them.\n")
+    register, check_, table = report["photo_register"], report["callout_check"], report["geometry_source"]
+    positions = register["positions"]
+    reached = {key: item["extrapolation"] for key, item in positions.items() if "extrapolation" in item}
+    return "\n".join([
+        "# Stars (Stern, 1978) spatial audit", "",
+        f"Coverage: **{report['coverage']['status']}**.", "",
+        f"Placements: {', '.join(f'{count} {status}' for status, count in report['placement_statuses'].items())}. Cabinet, back-box, option-switch and unused devices carry controlled `not_applicable` records "
+        f"({', '.join(f'{count} {reason}' for reason, count in report['not_applicable_counts'].items())}).", "",
+        f"The geometry source is the retained bord 1.0.2 table, SHA-256 `{table['table_sha256']}`. Its extraction (vpxtool git:v0.33.3, {table['files']} files, {table['bytes']} bytes) has manifest `{table['manifest_sha256']}`. "
+        "A table object is rounded to six places; a position measured on the board picture to three.", "",
+        "## Photographs", "",
+        f"{register['rule']} [Method and reads](../../../evidence/excerpts/stern.stars.1978/photo-register.md)", "",
+        "| Page | Source | Controls | Largest residual | Largest leave-one-out |", "| --- | --- | ---: | ---: | ---: |",
+        *(f"| `{key}` | `{register['sources'][key]}` | {page['controls'] or 'the frame itself'} | {page.get('residual_max', '-')} | {page.get('leave_one_out_max', '-')} |" for key, page in register["pages"].items()), "",
+        f"The largest offset of any check is {register['largest_offset']}.", "",
+        "These positions lie outside the controls of their photographs. The unused playfield and the stripped one agree on each:", "",
+        *(f"- `{key}`: the two photographs differ by {claim['disagreement']} ({playfield_register.extrapolation_figures(claim)})." for key, claim in sorted(reached.items())), "",
+        "## Factory drawings", "",
+        f"{check_['validated']} of {check_['checked']} checked placements lie within {check_['limit']} of their own number on the manual's switch and solenoid drawings."
+        + (" The drawings do not confirm " + ", ".join(f"`{key}`" for key in sorted(check_["not_validated"])) + "; the photographs decide these." if check_["not_validated"] else ""), "",
+        "These placements rest on their table objects and the switch drawing alone. The photographs carry the targets only as groups: the mean of a bank's targets lies on the bank's slot in the board.", "",
+        "| Placement | Offset under the control fit | Offset under the callout fit |", "| --- | ---: | ---: |",
+        *(f"| `{key}` | {item['control_offset']} | {item['callout_offset']} |" for key, item in report["drawing_only"].items()), "",
+        "## Holes of the board", "",
+        "Every hole of lamp-socket size and every slot on the board has its position or is explained:", "",
+        *(f"- ({hole['x']}, {hole['y']}): {'`' + hole['position'] + '`' if 'position' in hole else hole['part']}." for hole in register["open_holes"]), "",
+        "## Projections", "", *(f"- {', '.join(f'`{item}`' for item in row['devices'])}: {row['reason']}" for row in report["projections"]), "",
+        "## Table objects left out", "", *(f"- {item}." for item in report["excluded_object_classes"]), "",
+    ])
 
 
 def verify_portable(root: Path = ROOT) -> None:
@@ -434,19 +695,39 @@ def products(root: Path = ROOT) -> dict[Path, bytes]:
 
 
 def check(root: Path = ROOT) -> None:
-    if (root / AUTHOR_READY).exists():
-        raise RuntimeError("Stars still has authoring-critical gaps; refusing an author-ready artifact")
+    if (root / PARTIAL).exists():
+        raise RuntimeError("a partial Stars definition is present beside the author-ready one")
     for path, payload in products(root).items():
         if not (root / path).is_file() or (root / path).read_bytes() != payload:
             raise RuntimeError(f"Stars deterministic artifact missing or drifted: {path}")
 
 
 def generate(root: Path = ROOT) -> None:
-    if (root / AUTHOR_READY).exists():
-        raise RuntimeError("Refusing to overwrite an author-ready Stars artifact")
     for path, payload in products(root).items():
         (root / path).parent.mkdir(parents=True, exist_ok=True)
         (root / path).write_bytes(payload)
+    (root / PARTIAL).unlink(missing_ok=True)
+
+
+def special_awards(run: dict) -> tuple[dict[int, int], dict[int, list[int]]]:
+    """Read one special-award run: the star lamp each target lights, and the special lamps lit when a hit pays."""
+    specials, lit, stars, paid = {special for _, special in STAR_TARGETS.values()}, set(), {}, {}
+    steps = {step["step"]: step for step in run["steps"]}
+    current, seen = None, set()
+    for event in run["events"]:
+        number = event.get("number")
+        if event["event"] == "switch" and "step" in event:
+            current = event["step"]  # an output belongs to the last switch written before it
+        step = steps.get(current, {"label": ""})
+        label, target = step["label"], step.get("switch")
+        if event["event"] == "solenoid" and number == 4 and event["state"] and label.startswith("target ") and current not in seen:
+            seen.add(current)
+            paid.setdefault(target, []).append(sorted(lit & specials))
+        if event["event"] == "lamp":
+            (lit.add if event["state"] else lit.discard)(number)
+            if event["state"] and label.startswith("light star of target ") and number in {star for star, _ in STAR_TARGETS.values()}:
+                stars[target] = number
+    return stars, paid
 
 
 def verify_evidence(root: Path = ROOT) -> None:
@@ -487,7 +768,28 @@ def verify_evidence(root: Path = ROOT) -> None:
     for manual in evidence["manuals"]:
         if sha256(manuals / manual["path"]) != manual["sha256"]:
             raise RuntimeError(f"Stars manual changed: {manual['path']}")
-    verify_retained(load_json(root / CALLOUTS), root, manuals, review)
+    drawing_callouts.verify_retained(load_json(root / CALLOUTS), root, manuals, review)
+    metadata, register = load_json(root / PROVENANCE), load_json(root / PHOTO_REGISTER)
+    placement = metadata["placement_evidence"]
+    directory = review.joinpath(*Path(placement["path"]).parts[1:]).parent
+    manifest = build_manifest(directory, "stars")
+    if (check_manifest(directory, "stars"), len(manifest["files"]), sum(f["size"] for f in manifest["files"])) != (placement["sha256"], placement["file_count"], placement["total_bytes"]):
+        raise RuntimeError("Stars placement evidence manifest changed")
+    if register["retained_artifacts"]["manifest_sha256"] != placement["sha256"]:
+        raise RuntimeError("the Stars photo register names another evidence manifest")
+    for page in register["pages"].values():
+        if sha256(review / page["path"].split(":", 1)[1]) != page["image"]["sha256"]:
+            raise RuntimeError(f"Stars photo register image changed: {page['path']}")
+    for row in metadata["photographs"]:
+        if sha256(review.joinpath(*Path(row["path"]).parts[1:])) != row["sha256"]:
+            raise RuntimeError(f"Stars photograph changed: {row['id']}")
+    for target, (_, special) in STAR_TARGETS.items():
+        run = load_json(directory / f"special-award/special-{target}.json")
+        if run["failure"] is not None or run["library_sha256"] != sha256(library) or run["scenario"]["sha256"] != sha256(root / f"tools/harness-scenarios/stern/stars-special-{target}.json"):
+            raise RuntimeError(f"wrong Stars special-award run: {target}")
+        stars, paid = special_awards(run)
+        if stars != {n: star for n, (star, _) in STAR_TARGETS.items() if n != 24} or set(paid) != {target} or any(lit != [special] for lit in paid[target]):
+            raise RuntimeError(f"Stars special-award result changed: {target}: {stars} {paid}")
     for source in evidence["retained_review_sources"]:
         if sha256(review / source["path"]) != source["sha256"]:
             raise RuntimeError(f"Stars retained source changed: {source['path']}")
@@ -516,7 +818,7 @@ def main() -> None:
     mode.add_argument("--verify-evidence", action="store_true")
     args = parser.parse_args()
     (check if args.check else verify_evidence if args.verify_evidence else generate)()
-    print("Stars deterministic curation verified" if args.check or args.verify_evidence else "Stars partial definition regenerated")
+    print("Stars deterministic curation verified" if args.check or args.verify_evidence else "Stars definition regenerated")
 
 
 if __name__ == "__main__":

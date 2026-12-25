@@ -1,0 +1,143 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "stars",
+  "notes": "Fresh state, direct public writes. All five stars are lit, then stationary target 24 is hit seven times while the special lamp moves with every 500-point score.",
+  "initial_switches": [
+    {
+      "switch": 8,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "boot stabilization"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "left coin chute"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "center coin chute"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "right coin chute"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 6,
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "max_pulses": 3,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "start and observe outhole kick"
+    },
+    {
+      "type": "set_switch",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "light star of target 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "light star of target 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "light star of target 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "light star of target 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "light star of target 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "target 24, hit 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "target 24, hit 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "target 24, hit 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "target 24, hit 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "target 24, hit 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "target 24, hit 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "target 24, hit 7"
+    }
+  ]
+}

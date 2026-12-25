@@ -147,3 +147,29 @@ header is literally `Collect Pin No.`; omitted line separators normalized.
 
 The generic bulletin explains the switching circuit; game-specific load and
 connector assignments still come from Stars' own wiring sheets.
+
+# Parts list, PDF 24 (printed 19), XI. PARTS LIST, GAME #103 STARS
+
+Full page; dot leaders are omitted.
+
+| Section | Part | PART NUMBER |
+| --- | --- | --- |
+| MISCELLANEOUS | Transformer (Domestic or Export) | 16B-3 |
+| MISCELLANEOUS | Transformer & Rectifier Board | C-464 |
+| MISCELLANEOUS | Bulbs, #44 | 8A-101 |
+| ASSEMBLY COILS | Chimes (4) | N-31-2000 |
+| ASSEMBLY COILS | Coin Lockout | C-36-5500 |
+| ASSEMBLY COILS | Flipper Left & Right (2) | J-25-500/34-5050 |
+| ASSEMBLY COILS | Knocker | N-26-1200 |
+| ASSEMBLY COILS | Outhole Kicker | J-26-1200 |
+| ASSEMBLY COILS | Thumper-Bumper | J-26-1200 |
+| ASSEMBLY COILS | Sling-Shot (2) | J-26-1500 |
+| ASSEMBLY COILS | Drop Target Reset (2) | B-27-2300 |
+| MODULES | Lamp Driver | B-431 |
+| MODULES | Display Driver (4 Used) | A-434 |
+| MODULES | Match/Ball-in-Play, credit display | A-472 |
+| MODULES | Solenoid Driver/Voltage Regulator | B-432 |
+| MODULES | MPU | C-433-103 |
+| MODULES | Rectifier Board | A-430 |
+
+`PLAYFIELD PARTS` refers to the `PLAYFIELD DIAGRAM`.

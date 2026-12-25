@@ -17,6 +17,7 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json
 from pinmame_game_defs.validation import validate_machine
 from summarize_stars_runtime import COIL_TEST, build as runtime_build
 from drawing_callouts import evaluate, placements_of
+import playfield_register
 
 
 class StarsTests(unittest.TestCase):
@@ -38,7 +39,7 @@ class StarsTests(unittest.TestCase):
         self.assertEqual((1978, "103", 2366, "GrXEW-MDEwr"), tuple(self.definition["machine"][k] for k in ("year", "model_number", "ipdb_id", "opdb_id")))
         drivers = {d["id"]: d for d in self.definition["drivers"]}
         self.assertEqual({"stars", "starsfp", "starsb", "starsb7"}, set(drivers))
-        self.assertEqual("unknown", drivers["starsb"]["physical_compatibility"])
+        self.assertEqual("identical", drivers["starsb"]["physical_compatibility"])
         self.assertEqual("compatible", drivers["starsb7"]["physical_compatibility"])
         self.assertEqual([1, 9, 17, 25], [d["segment_start"] for d in drivers["starsb7"]["display_overrides"]])
         self.assertEqual([7]*4, [d["width"] for d in drivers["starsb7"]["display_overrides"]])
@@ -50,6 +51,7 @@ class StarsTests(unittest.TestCase):
         self.assertEqual(4, record["driver_count"])
         self.assertEqual(set(drivers), {d["id"] for d in catalog["drivers"] if d["machine_id"] == curator.MACHINE_ID})
         self.assertFalse(any(p.name == "stars.json" for p in (ROOT / "machines/stubs").rglob("*.json")))
+        self.assertFalse((ROOT / curator.PARTIAL).exists())
 
     def test_complete_address_disposition_and_shared_contacts(self):
         switches = self.group("inputs", "pinmame.input.switch")
@@ -61,7 +63,7 @@ class StarsTests(unittest.TestCase):
         self.assertIn({"namespace": "manual.mpu", "value": "S33"}, switches[-6]["aliases"])
         self.assertEqual(1, switches[-6]["physical"]["quantity"])
         self.assertEqual((2, 2, 3, 7), tuple(switches[n]["physical"]["quantity"] for n in (7, 15, 16, 25)))
-        self.assertNotIn("spatial", switches[16])
+        self.assertEqual({"switch.slam-contacts.sensor.1": (0.115, 0.811)}, {p["id"]: (p["x"], p["y"]) for p in switches[16]["spatial"]["placements"]})
         self.assertTrue(switches[8]["initial_active"])
         self.assertEqual(set(range(1, 33)), set(self.group("inputs", "pinmame.input.dip")))
         eos = self.group("inputs", "physical.input.direct")
@@ -70,8 +72,8 @@ class StarsTests(unittest.TestCase):
         self.assertTrue(all(not switches[n]["normally_closed"] for n in curator.SWITCHES))
         lamps = self.group("outputs", "pinmame.output.lamp")
         self.assertEqual({16*d+s+1 for d in range(4) for s in range(15)}, set(lamps))
-        self.assertEqual({9, 18, 23, 34, 37, 39, 40, 41, 50, 53, 55, 56, 57}, {n for n, d in lamps.items() if d["availability"] == "unknown"})
-        self.assertFalse(any(d["availability"] == "unused" for d in lamps.values()))
+        self.assertEqual({9, 18, 23, 34, 37, 39, 40, 41, 50, 53, 55, 56, 57}, {n for n, d in lamps.items() if d["availability"] == "unused"})
+        self.assertEqual({"used", "unused"}, {d["availability"] for d in lamps.values()})
         self.assertEqual("Tilt", lamps[61]["label"])
 
     def test_factory_decoder_and_coil_numbers_are_not_public_ordinals(self):
@@ -90,7 +92,7 @@ class StarsTests(unittest.TestCase):
         for n in (45, 47):
             self.assertEqual("used", coils[n]["availability"])
             self.assertEqual("virtual", coils[n]["spatial"]["reason"])
-        self.assertEqual({1}, set(self.group("outputs", "physical.output.gi")))
+        self.assertEqual({1, 2, 3, 4}, set(self.group("outputs", "physical.output.gi")))
 
     def test_rom_observations_and_bank_topology(self):
         observations = self.runtime["runtime"]["observations"]
@@ -112,7 +114,7 @@ class StarsTests(unittest.TestCase):
         self.assertIn(19, steps["tilt ends flipper enable"]["transitioned_solenoid_addresses"])
         self.assertNotIn(19, on("tilt ends flipper enable"))
         mechanisms = {m["id"]: m for m in self.definition["mechanisms"]}
-        self.assertEqual(12, len(mechanisms))
+        self.assertEqual(13, len(mechanisms))
         self.assertEqual(["switch.drop-target-1", "switch.drop-target-2", "switch.drop-target-3"], mechanisms["mechanism.left-drop-bank"]["sensors"])
         self.assertEqual(["switch.drop-target-4", "switch.drop-target-5", "switch.drop-target-6"], mechanisms["mechanism.upper-right-drop-bank"]["sensors"])
         self.assertEqual(6, sum(r["kind"] == "inverted" for r in self.definition["relationships"]))
@@ -205,68 +207,118 @@ class StarsTests(unittest.TestCase):
         coils = self.group("outputs", "pinmame.output.solenoid")
         self.assertTrue(all("bulletin.stars.9" in coils[n]["provenance"]["source_refs"] for n in range(1, 16)))
 
-    def test_lamp_split_branches_keep_unknown_location_and_computed_counts(self):
+    def test_unnamed_lamp_pins_are_unused(self):
         rows = load_json(ROOT / curator.LAMPS)
         lamps = self.group("outputs", "pinmame.output.lamp")
-        partial = {r["public"]: r for r in rows if any(e["label"] == "[blank]" for e in r["endpoints"])
-                   and any(e["label"] != "[blank]" for e in r["endpoints"])}
-        self.assertEqual({11, 12, 27, 28, 43, 44, 59, 60}, set(partial))
-        def guard(records):
-            for n in partial:
-                self.assertNotIn("spatial", records[n], f"Partially named split {n} cannot be exempted as cabinet-only")
-                self.assertNotIn("quantity", records[n]["physical"])
-                self.assertNotIn("location", records[n]["physical"])
-        guard(lamps)
-        historical = copy.deepcopy(lamps)
-        historical[27]["spatial"] = {"status": "not_applicable", "reason": "cabinet_or_service"}
-        with self.assertRaises(AssertionError):
-            guard(historical)
-        for n, row in partial.items():
-            self.assertIn("physical location and quantity are unknown", lamps[n]["physical"]["notes"])
-            for e in row["endpoints"]:
-                if e["label"] == "[blank]":
-                    self.assertIn(e["pin"], lamps[n]["physical"]["notes"])
-        match = partial[27]["endpoints"]
-        self.assertEqual({("A5J2-8", "MATCH"), ("A5J1-4", "[blank]")}, {(e["pin"], e["label"]) for e in match})
-        self.assertIn(lamps[27]["id"], load_json(ROOT / curator.REPORT)["unplaced_devices"])
+        blank = {e["pin"] for r in rows for e in r["endpoints"] if e["label"] == "[blank]"}
+        harness = (ROOT / "evidence/excerpts/stern.stars.1978/lamp-harness.md").read_text(encoding="utf-8")
+        cells = {}
+        for line in harness.split("## Playfield lamps")[0].splitlines():
+            row = [c.strip() for c in line.strip("| ").split("|")]
+            if row[0].isdigit():
+                cells |= {f"A5J{j}-{row[0]}": text for j, text in enumerate(row[1:], 1) if text}
+        self.assertEqual({"N.U."}, {cells[pin] for pin in blank if pin.startswith("A5J2-")})
+        self.assertEqual({"[blank]"}, {cells[pin] for pin in blank if not pin.startswith("A5J2-")})
+        named = {e["pin"] for r in rows for e in r["endpoints"]} - blank
+        self.assertFalse({pin for pin in named if cells[pin] in ("N.U.", "[blank]")})
+        self.assertEqual(47, len(named))
+        for r in rows:
+            item = lamps[r["public"]]
+            if all(e["pin"] in blank for e in r["endpoints"]):
+                self.assertEqual(("unused", "unused"), (item["availability"], item["spatial"]["reason"]))
+                self.assertEqual(f"lamp.unidentified-lamp-driver-{r['public']}", item["id"])
+            for e in r["endpoints"]:
+                if e["pin"] in blank:
+                    self.assertIn(e["pin"], item["physical"]["notes"])
         stats = curator.lamp_inventory(rows)
         self.assertEqual((60, 68, 13, 21, 8), (stats["output_count"], stats["endpoint_count"], len(stats["unnamed_outputs"]),
                                            stats["blank_endpoint_count"], stats["blank_split_endpoint_count"]))
+        self.assertEqual({"11", "12", "27", "28", "43", "44", "59", "60"}, set(stats["partially_named_outputs"]))
         self.assertEqual(stats, load_json(ROOT / curator.REPORT)["lamp_inventory"])
-        changed = copy.deepcopy(rows)
-        next(e for r in changed if r["public"] == 27 for e in r["endpoints"] if e["label"] == "[blank]")["label"] = "test named branch"
-        changed_stats = curator.lamp_inventory(changed)
-        self.assertEqual((20, 7), (changed_stats["blank_endpoint_count"], changed_stats["blank_split_endpoint_count"]))
-        self.assertIn("20 connector endpoints", curator.lamp_inventory_summary(changed_stats))
-        self.assertIn("7 additional blank branches", curator.lamp_inventory_summary(changed_stats))
         self.assertIn(curator.lamp_inventory_summary(stats), (ROOT / curator.KNOWLEDGE).read_text(encoding="utf-8"))
 
-    def test_spatial_proxies_and_partial_gate(self):
+    def test_star_lamps_follow_the_rom_and_keep_their_ids(self):
+        lamps = self.group("outputs", "pinmame.output.lamp")
+        expected = {1: ("lamp.special-with-yellow-star", "Special With Purple Star"), 2: ("lamp.special-with-white-star", "Special With Amber Star"),
+                    6: ("lamp.star-yellow", "Star-Purple"), 7: ("lamp.star-amber", "Star-Yellow"), 17: ("lamp.special-with-purple-star", "Special With Green Star"),
+                    22: ("lamp.special-with-green-star", "Star-White"), 33: ("lamp.special-with-amber-star", "Special With Yellow Star"),
+                    38: ("lamp.star-purple", "Star-Green"), 49: ("lamp.star-green", "Special With White Star"), 54: ("lamp.star-white", "Star-Amber")}
+        self.assertEqual(expected, {n: (lamps[n]["id"], lamps[n]["label"]) for n in expected})
+        self.assertEqual(("B-W", "G-R"), (lamps[22]["wiring"]["drive_wire"], lamps[49]["wiring"]["drive_wire"]))
+        self.assertTrue(all("The device ID keeps the colour" in lamps[n]["physical"]["notes"] for n in expected))
+        self.assertEqual(10, sum("The device ID keeps the colour" in d["physical"]["notes"] for d in lamps.values()))
+        # each special stands beside the star target whose hit pays it, and each star's first bulb too
+        switches = self.group("inputs", "pinmame.input.switch")
+        point = lambda d, i=0: tuple(d["spatial"]["placements"][i][k] for k in "xy")
+        def nearest(lamp):
+            return min(curator.STAR_TARGETS, key=lambda n: playfield_register.distance(point(lamp), point(switches[n])))
+        for target, (star, special) in curator.STAR_TARGETS.items():
+            self.assertEqual((target, target), (nearest(lamps[star]), nearest(lamps[special])))
+            self.assertEqual((2, 1), (lamps[star]["physical"]["quantity"], lamps[special]["physical"]["quantity"]))
+        sheet = (ROOT / "evidence/excerpts/stern.stars.1978/lamp-corrections.md").read_text(encoding="utf-8")
+        rows = [r for r in load_json(ROOT / curator.LAMPS) if "printed" in r["endpoints"][0]]
+        self.assertEqual(set(expected), {r["public"] for r in rows})
+        for r in rows:
+            e = r["endpoints"][0]
+            self.assertIn(f"| {e['pin'].removeprefix('A5')} | {e['printed']['label']} | {e['printed']['wire']} | {e['should_read']['label']} | {e['should_read']['wire']} |", sheet)
+        self.assertEqual({22, 49}, {r["public"] for r in rows if r["endpoints"][0]["label"] != r["endpoints"][0]["should_read"]["label"]})
+
+    def test_special_award_reader_needs_the_paid_lamp(self):
+        steps = [{"step": 1, "label": "light star of target 23", "switch": 23}, {"step": 2, "label": "target 23, hit 1", "switch": 23}]
+        events = [{"event": "switch", "step": 1, "number": 23, "state": 1}, {"event": "lamp", "number": 38, "state": 1}, {"event": "lamp", "number": 1, "state": 1},
+                  {"event": "switch", "step": 2, "number": 23, "state": 1}, {"event": "lamp", "number": 1, "state": 0}, {"event": "lamp", "number": 17, "state": 1},
+                  {"event": "solenoid", "number": 4, "state": 1}, {"event": "solenoid", "number": 4, "state": 1}]
+        self.assertEqual(({23: 38}, {23: [[17]]}), curator.special_awards({"steps": steps, "events": events}))
+        self.assertEqual(({23: 38}, {}), curator.special_awards({"steps": steps, "events": events[:-2]}))
+
+    def test_placements_and_author_ready_gate(self):
         self.assertEqual([], validate_machine(self.definition, ROOT))
-        self.assertEqual("partial", self.definition["coverage"]["status"])
-        self.assertEqual({"output_semantics", "variant_differences", "provenance", "spatial_placement"}, set(self.definition["coverage"]["missing"]))
+        self.assertEqual(("author_ready", []), (self.definition["coverage"]["status"], self.definition["coverage"]["missing"]))
         self.assertEqual([], self.definition["conflicts"])
         profile = load_json(ROOT / "controllers/pinmame/stern-mpu100.json")
         self.assertEqual(curator.REVISION, profile["sources"][0]["revision"])
         self.assertEqual(self.definition["controller"]["platform"], profile["id"])
+        gi_rule = next(g for g in profile["groups"] if g["id"] == "physical.output.gi")["address_rules"]
+        self.assertEqual([{"minimum": 1, "maximum": 4}], gi_rule)
+        self.assertEqual([], curator.unvalidated_placements(self.definition))
+        self.assertTrue(all("spatial" in d for d in self.definition["inputs"] + self.definition["outputs"]))
         switches = self.group("inputs", "pinmame.input.switch")
         self.assertGreater(switches[36]["spatial"]["placements"][0]["x"], .5)
         self.assertLess(switches[37]["spatial"]["placements"][0]["x"], .5)
+        for n in (15, 36, 37):
+            rear, front = switches[n]["spatial"]["placements"]
+            self.assertLess(rear["y"], front["y"])
         lamps = self.group("outputs", "pinmame.output.lamp")
-        self.assertTrue(all("placements" not in d.get("spatial", {}) for d in lamps.values()))
-        gi = self.group("outputs", "physical.output.gi")[1]
-        self.assertEqual(19, len(gi["spatial"]["placements"]))
-        self.assertNotIn("quantity", gi["physical"])
-        table = self.evidence["tables"]["primary"]
-        for i, placement in zip(range(2, 39, 2), gi["spatial"]["placements"], strict=True):
-            obj = table["objects"][f"GI_{i}"]
-            self.assertTrue(obj["show_bulb_mesh"])
-            self.assertEqual(round(obj["x"]/952, 6), placement["x"])
-            self.assertEqual(round(obj["y"]/1974, 6), placement["y"])
-        promoted = copy.deepcopy(self.definition)
-        promoted["coverage"]["status"] = "author_ready"
-        promoted["coverage"]["missing"] = []
-        self.assertTrue(validate_machine(promoted, ROOT), "Unresolved physical evidence must block promotion")
+        placed = {n: len(d["spatial"]["placements"]) for n, d in lamps.items() if "placements" in d["spatial"]}
+        self.assertEqual((34, 42), (len(placed), sum(placed.values())))
+        self.assertEqual({n: d["physical"]["quantity"] for n, d in lamps.items() if n in placed}, placed)
+        self.assertEqual(15, sum(d["physical"]["quantity"] for d in lamps.values() if d.get("roles") == ["cabinet.backglass"]))
+        gi = self.group("outputs", "physical.output.gi")
+        self.assertEqual([19, 11, 11, 2], [gi[n]["physical"]["quantity"] for n in (1, 2, 3, 4)])
+        self.assertEqual([*range(1, 17), 19, 20, 21], [int(p["id"].rsplit(".", 1)[1]) for p in gi[1]["spatial"]["placements"]])
+        moved = copy.deepcopy(self.definition)
+        next(d for d in moved["inputs"] if d["id"] == "switch.outhole")["spatial"]["placements"][0]["provenance"]["status"] = "observed"
+        self.assertTrue(validate_machine(moved, ROOT), "An observed placement must block author readiness")
+
+    def test_photo_register_is_enclosed_and_checked(self):
+        places = curator.Places(ROOT)
+        positions = places.register["positions"]
+        self.assertEqual(91, len(positions))
+        self.assertEqual({"gi.socket-10", "gi.socket-11", "gi.socket-16", "gi.socket-19"}, {k for k, p in positions.items() if "extrapolation" in p and not p["enclosed"]})
+        for key in ("gi.socket-10", "gi.socket-11", "gi.socket-16", "gi.socket-19"):
+            pages = [c["page"] for c in places.seed["positions"][key]["checks"] if "page" in c]
+            self.assertGreaterEqual(len({places.seed["pages"][p].get("board") for p in pages}), 2)
+        # every register position carries a placement of the definition, or the photographs hold something the record lost
+        points = {(p["x"], p["y"]) for p in curator.placed_items(self.definition)}
+        for key, item in positions.items():
+            if key.startswith(("bank.", "slot.", "contact.", "arm.", "mount.")):
+                self.assertIn((item["x"], item["y"]), points, key)
+            else:
+                self.assertTrue(any(playfield_register.distance((item["x"], item["y"]), p) <= places.seed["limit"] for p in points), key)
+        mistraced = copy.deepcopy(places.seed)
+        mistraced["pages"]["grey-underside"]["reads"]["contact.spinner-left"]["pixel"][0] += 60
+        with self.assertRaises(ValueError):
+            playfield_register.evaluate(mistraced, places.objects)
 
     def test_reproducible_products_and_mutation_guards(self):
         curator.check(ROOT)
@@ -287,24 +339,24 @@ class StarsTests(unittest.TestCase):
                 curator.verify_portable(root)
         with self.scratch() as temporary:
             root = Path(temporary)
-            path = root / curator.AUTHOR_READY
+            path = root / curator.PARTIAL
             path.parent.mkdir(parents=True)
             path.write_text("{}", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, "author-ready"):
+            with self.assertRaisesRegex(RuntimeError, "partial Stars definition"):
                 curator.check(root)
-            with self.assertRaisesRegex(RuntimeError, "author-ready"):
-                curator.generate(root)
 
     def test_source_roles_exact_hashes_and_retained_evidence(self):
         curator.verify_portable(ROOT)
         source = {s["id"]: s for s in self.definition["sources"]}
         self.assertEqual(curator.REVISION, source[curator.CORE]["revision"])
         self.assertFalse(source[curator.TABLE]["known_working"])
+        self.assertEqual(20, sum(name.startswith("photo.stars.") for name in source))
+        self.assertTrue(set(curator.PAGE_SOURCES.values()) <= set(source))
         self.assertEqual("87a44c8d8cdffb275482afa2e43de2fe923944ae175786034730e3c5706f28ed", source[curator.SCRIPT]["sha256"])
         for s in self.definition["sources"]:
             for excerpt in s.get("excerpts", []):
                 self.assertEqual(curator.sha256(ROOT / excerpt["path"]), excerpt["sha256"])
-        self.assertEqual("pinmame-spatial-blockers", load_json(ROOT / curator.REPORT)["format"])
+        self.assertEqual("pinmame-spatial-audit", load_json(ROOT / curator.REPORT)["format"])
         names = ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")
         if not any(os.environ.get(n) for n in names):
             self.skipTest("Optional retained Stars roots not configured; portable checks above still ran")
@@ -312,10 +364,12 @@ class StarsTests(unittest.TestCase):
         curator.verify_evidence(ROOT)
         actual_sha256 = curator.sha256
         def changed_native(path):
-            return "0"*64 if path.name == "Stern_1978_Stars_Manual-p25.png" else actual_sha256(path)
-        with patch.object(curator, "sha256", side_effect=changed_native):
-            with self.assertRaisesRegex(RuntimeError, "collector retrace native render changed"):
-                curator.verify_evidence(ROOT)
+            return "0"*64 if path.name == changed else actual_sha256(path)
+        for changed, message in (("Stern_1978_Stars_Manual-p25.png", "collector retrace native render changed"),
+                                 ("board.png", "photo register image changed"), ("pinside-2657762.jpg", "photograph changed")):
+            with patch.object(curator, "sha256", side_effect=changed_native):
+                with self.assertRaisesRegex(RuntimeError, message):
+                    curator.verify_evidence(ROOT)
         review = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
         self.assertEqual(canonical_bytes(runtime_build(review / curator.MACHINE_ID / "harness")), (ROOT / curator.RUNTIME).read_bytes())
         with self.scratch() as temporary, patch.dict(os.environ, {n: temporary for n in names}):
@@ -333,16 +387,23 @@ class StarsTests(unittest.TestCase):
         self.assertIn(curator.CALLOUTS.as_posix(), load_json(ROOT / curator.PROVENANCE)["portable_sha256"])
         decisions = evaluate(seed, placements_of(self.definition), seed["limit"])
         report = load_json(ROOT / curator.REPORT)
-        self.assertEqual(decisions["pages"], report["manual_callouts"]["pages"])
-        self.assertEqual(decisions["placements"], report["manual_callouts"]["placements"])
-        switches = {p: d for p, d in decisions["placements"].items() if p.startswith("switch.")}
-        self.assertEqual(30, len(switches))
-        self.assertEqual(["switch.bonus-rollovers.sensor.1"], [p for p, d in switches.items() if not d["agrees"]])
-        self.assertEqual(0.1063, switches["switch.bonus-rollovers.sensor.1"]["control_offset"])
+        self.assertEqual((30, 40), (report["callout_check"]["validated"], report["callout_check"]["checked"]))
+        failed = {p for p, d in decisions["placements"].items() if not d["agrees"]}
+        self.assertEqual(failed, set(report["callout_check"]["not_validated"]))
+        devices = {p["id"]: d for d in self.definition["inputs"] + self.definition["outputs"] for p in d["spatial"].get("placements", [])}
+        self.assertTrue(all("which the photographs validate" in devices[p]["physical"]["notes"] for p in failed))
+        # the six drop targets rest on their table objects and the drawing
+        self.assertEqual({f"switch.drop-target-{n}.sensor.1" for n in range(1, 7)}, set(report["drawing_only"]))
+        self.assertFalse(failed & set(report["drawing_only"]))
         changed = copy.deepcopy(seed)
         changed["pages"]["pdf-19"]["reads"][15]["pixel"] = [0, 0]
         self.assertFalse(evaluate(changed, placements_of(self.definition))["placements"]["switch.left-outlane.sensor.1"]["agrees"])
-        self.assertEqual("observed", self.group("inputs", "pinmame.input.switch")[15]["spatial"]["status"])
+        targets = copy.deepcopy(seed)
+        read = next(r for r in targets["pages"]["pdf-19"]["reads"] if r["label"] == "32")
+        read["pixel"] = [0, 0]
+        with patch.object(curator, "load_json", side_effect=lambda path: targets if Path(path).name == curator.CALLOUTS.name else load_json(path)):
+            with self.assertRaisesRegex(RuntimeError, "nothing says what validates switch.drop-target-1"):
+                curator.build_definition(ROOT)
         with self.scratch() as temporary:
             self.assertTrue(Path(temporary).resolve().is_relative_to(Path(tempfile.gettempdir()).resolve()))
 

@@ -742,7 +742,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 736 | 1978 | Lectronamo | Stern | partial | 13% |
 | 737 | 1978 | Memory Lane | Stern | partial | 13% |
 | 738 | 1978 | Nugent | Stern | partial | 13% |
-| 739 | 1978 | Stars | Stern | partial | 75% |
+| 739 | 1978 | Stars | Stern | author_ready | 100% |
 | 740 | 1978 | Wild Fyre | Stern | partial | 13% |
 | 741 | 1978 | Spectra IV | Valley | partial | 13% |
 | 742 | 1978 | Contact | Williams | partial | 13% |
