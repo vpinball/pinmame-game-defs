@@ -9,6 +9,7 @@ import os
 import re
 from pathlib import Path
 
+import aimed_lamps
 import avatar_spatial
 from pinmame_game_defs.jsonio import canonical_bytes, write_bytes
 
@@ -37,6 +38,7 @@ TRANSPORTER_DOWN_SOURCE = "diagnostic.avatar-le.transporter-up-to-down"
 TRANSPORTER_UP_SOURCE = "diagnostic.avatar-le.transporter-down-to-up"
 AMP_SUIT_SOURCE = "diagnostic.avatar-le.amp-suit-motor"
 AMP_BANK_SOURCE = "diagnostic.avatar-le.three-bank-motor"
+SPOT_LAMP = ROOT / "evidence/excerpts/stern.avatar-pro-limited-edition.2010/left-spot-lamp.md"
 IPDB_NOTES = ROOT / "evidence/excerpts/stern.avatar-limited-edition.2010/ipdb-notes.md"
 
 
@@ -448,6 +450,9 @@ def placement_sources(limited_edition: bool) -> list[dict[str, object]]:
 		{"id": avatar_spatial.PRO_PHOTO, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/post/5795461", "sha256": "637b45e52da961041c1df8787d2c91feb415dccde3d9b8657ef4b68dda692f3d", "acquired_at": "2026-12-24T11:57:29Z", "locator": f"Third photograph of the post: a Pro playfield with plastics, ramps and AMP suit removed; retained as {folder}pinside-5795461-3.jpg", "license": "NOASSERTION", "attribution": "Pinside contributor"},
 		{"id": avatar_spatial.LE_OWNER_PHOTO, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/post/4155259", "sha256": "ed556d3f4aef0fed697ce1bea82b8a9ff6ba541100756bb6d793a03b3790164b", "acquired_at": "2026-12-24T11:52:32Z", "locator": f"An owner's Limited Edition from above the front; retained as {folder}pinside-4155259.jpg", "license": "NOASSERTION", "attribution": "Pinside contributor"},
 		{"id": avatar_spatial.LE_IPDB_PHOTOS, "kind": "human_review", "uri": "https://www.ipdb.org/machine.cgi?id=5653", "acquired_at": "2026-12-24T11:54:30Z", "locator": f"Images of IPDB 5653, retained under {folder}: from above, image-A21 (SHA-256 e83774565969121b0cf843748f3f5e0d8be055ed76eee215ad9a4e0952cb03bc) and image-A20 with every insert lit (b7fa824fce7297ebb91ec2853ff1f11f344cee0ebd9532e969b40521547d7e37); the underside, image-B11 (88486d680b220d7ea6ccae8ee04dc3daea07573b8f52b510330bf342a44945d7) and image-A11 around the transporter motor (586714b24e5b7826f9fc23dea31d79787ff757a9a8def96bd6baf2bcbf472ff6); the shooter lane with both metal rails, image-17 (36643a41b91cba47775d06c6480c6879dddf8b0c3e46758c6eb5090f8daedb44)", "license": "NOASSERTION", "attribution": "Photographers credited on the IPDB page"},
+		aimed_lamps.source(avatar_spatial.AIMED_LAMPS, ROOT),
+		{"id": avatar_spatial.SPOT_PHOTOS, "kind": "human_review", "uri": f"external:pinmame-review-artifacts/{avatar_spatial.SPOT_PICTURES.as_posix()}/manifest.json", "sha256": avatar_spatial.SPOT_PICTURES_SHA, "acquired_at": "2026-12-25T01:43:31+01:00", "locator": "Eight photographs from Pinside posts 5772335, 5973542, 7516821, 8231877, 8350076 and 8776279, with the reads of the left spot lamp on them and on three photographs of the register; reads.json gives each address", "license": "NOASSERTION", "attribution": "Pinside contributors",
+			"excerpts": [{"id": "excerpt.avatar.left-spot-lamp", "locator": "How the left spot lamp is turned on eleven photographs", "path": SPOT_LAMP.relative_to(ROOT).as_posix(), "sha256": hashlib.sha256(SPOT_LAMP.read_bytes()).hexdigest(), "method": "manual", "transcribed_by": "curator, read from the photographs", "reviewed": True}]},
 		{"id": avatar_spatial.LE_SHOP_PHOTO, "kind": "human_review", "uri": f"{folder}avatar-le-spielfeld99.jpg", "sha256": "cf8c494c797d9ad744e4f2cd7730a61153bcc3ee43e718729852f5507581dab8", "acquired_at": "2026-08-04T09:36:58Z", "locator": "Dealer photograph of a Limited Edition from above", "license": "NOASSERTION", "attribution": "Pinball Universe product photography"},
 	]
 
@@ -540,7 +545,7 @@ def build(limited_edition: bool) -> dict[str, object]:
 
 PRO_KNOWLEDGE = """# Avatar Pro (Stern, 2010)
 
-Coverage: **partial - whether lamps 20 and 44-46 are fitted is open, and the parts on the ramps and one spot lamp have only observed positions; everything else is validated**
+Coverage: **partial - whether lamps 20 and 44-46 are fitted is open, and the parts on the ramps have only observed positions; everything else is validated**
 
 ## Unresolved placements
 
@@ -581,6 +586,7 @@ The retained table models the Pro with a few shortcuts, so build these parts fro
 - The Link lock's two coils and its switch share one assembly at the lock. The suit's gear motor hangs under the board at the rear right, with switches 57 and 58 beside its crank.
 - Q20, Q22, Q23, Q25, Q26, Q29 and Q32 have one bulb each. Q28 has two, Q30 two on the left side and Q31 two on the right. Q21 is a pair of blue domes near the two ends of the panel behind the playfield.
 - The board carries 29 general illumination bulbs, among them four over the lane guides, four over the slingshots and two spot lamps that swivel on posts behind the slingshots. Four more sit near the top edge of the panel behind it.
+- @SPOT@
 
 ## Author construction checklist
 
@@ -601,7 +607,7 @@ The retained table models the Pro with a few shortcuts, so build these parts fro
 
 LE_KNOWLEDGE = """# Avatar Limited Edition (Stern, 2010)
 
-Coverage: **partial - the bulbs of the bottom arch's two flashers (output 27) have not been seen, whether lamps 20 and 44-46 are fitted is open, and the parts on the ramps, the shooter lane's metal strips and one spot lamp have only observed positions; everything else is validated**
+Coverage: **partial - the bulbs of the bottom arch's two flashers (output 27) have not been seen, whether lamps 20 and 44-46 are fitted is open, and the parts on the ramps and the shooter lane's metal strips have only observed positions; everything else is validated**
 
 ## Unresolved placements
 
@@ -642,6 +648,7 @@ The retained table models the Pro with a few shortcuts, so build these parts fro
 - The Link lock's two coils and its switch share one assembly at the lock. The suit's gear motor hangs under the board at the rear right, with switches 57 and 58 beside its crank.
 - Q20, Q22, Q23, Q25, Q26, Q29 and Q32 have one bulb each. Q28 has two, Q30 two on the left side and Q31 two on the right. Q21 is a pair of blue domes near the two ends of the panel behind the playfield.
 - The board carries 29 general illumination bulbs, among them four over the lane guides, four over the slingshots and two spot lamps that swivel on posts behind the slingshots. Four more sit near the top edge of the panel behind it.
+- @SPOT@
 
 ## Author construction checklist
 
@@ -696,7 +703,7 @@ def artifacts() -> dict[Path, bytes]:
 	out[ROOT / "evidence/runtime/sam/avatar-limited-edition-amp-suit-motor.json"] = canonical_bytes(service_diagnostic_evidence("amp-suit-motor", "amp-suit-motor-test", "0dc74feaa609f588691138a9907d5261615fccbb334ed8d77a724a240c126881", 12, [13, 14, 19], common_command + menu_command + " --pulse -1:150:0.25 --pulse -1:150:0.25 --pulse 0:150:1.5 --pulse 0:300:1.0 --observe 1 --dmd-dir <external-dmd-dir> --output <external-json>", {"label": "after pulse 12: switch 0", "display_index": 0, "pixel_sha256": "0fa290638c0cdd0939e698629612c9579ff1c4ce83653606114066a5ba363363", "nonzero_pixels": 725, "interpreted_text": "AMP SUIT MOTOR TEST; #58; #57; MOVING TO SWITCH #57. Starting at active endpoint 58/up, the test finishes with direction relay 13 and motor 19 active.", "active_solenoid_addresses": [13, 19]}))
 	out[ROOT / "evidence/runtime/sam/avatar-limited-edition-three-bank-motor.json"] = canonical_bytes(service_diagnostic_evidence("three-bank-motor", "three-bank-motor-test", "b5e62835a39af924b757d9f2cac6f73312c149c668699f5882ca1ea932cf901a", 11, [5, 14], common_command + menu_command + " --pulse -1:150:0.25 --pulse 0:150:1.5 --pulse 0:300:1.0 --observe 1 --dmd-dir <external-dmd-dir> --output <external-json>", {"label": "after pulse 11: switch 0", "display_index": 0, "pixel_sha256": "50244361cd9a54cb473f02e3ad5a504c515f234d97a90967fb12363c0988f1ad", "nonzero_pixels": 950, "interpreted_text": "AMP SUIT 3-BANK MOTOR TEST; #46 - 3-BANK MOTOR (UP); #45 - 3-BANK MOTOR (DN); MOVING TO SWITCH #45. Starting at active endpoint 46/up, the test finishes with output 5 active.", "active_solenoid_addresses": [5]}))
 	for limited_edition, stem, knowledge in ((False, "avatar-pro-2010", PRO_KNOWLEDGE), (True, "avatar-limited-edition-2010", LE_KNOWLEDGE)):
-		knowledge = knowledge.replace("@OPEN@", "\n".join(f"- {text}" for text in avatar_spatial.open_points(limited_edition)))
+		knowledge = knowledge.replace("@OPEN@", "\n".join(f"- {text}" for text in avatar_spatial.open_points(limited_edition))).replace("@SPOT@", avatar_spatial.spot_text(ROOT))
 		definition = build(limited_edition)
 		report = avatar_spatial.report(definition, ROOT, limited_edition)
 		out[ROOT / f"machines/partial/stern/{stem}.json"] = canonical_bytes(definition)

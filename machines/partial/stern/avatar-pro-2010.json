@@ -12555,7 +12555,7 @@
       "kind": "gi",
       "label": "General illumination master",
       "physical": {
-        "notes": "One relay switches all four fused circuits, which PinMAME reports as channel 0. The playfield has 29 bulbs and the panel behind it four, all placed. The quantity is the documented US configuration, with the two bulbs of its coin door; a European door has three, and the manual warns that G.I. bulb quantities may change during production. The manual's wiring chart prints 'Backpanel X10', but the panel's own assembly drawing lists four bulbs and a photograph of a stripped Pro shows those four. The four back panel bulbs are on the upright panel at the rear edge of the playfield, about seven and a half inches above the board; their placements are the points of the edge below them. The two spot lamps swivel on their posts over the slingshots; their placements are the points of the board below their collars, where the bulb sits in its reflector.",
+        "notes": "One relay switches all four fused circuits, which PinMAME reports as channel 0. The playfield has 29 bulbs and the panel behind it four, all placed. The quantity is the documented US configuration, with the two bulbs of its coin door; a European door has three, and the manual warns that G.I. bulb quantities may change during production. The manual's wiring chart prints 'Backpanel X10', but the panel's own assembly drawing lists four bulbs and a photograph of a stripped Pro shows those four. The four back panel bulbs are on the upright panel at the rear edge of the playfield, about seven and a half inches above the board; their placements are the points of the edge below them. The two spot lamps swivel on their posts over the slingshots. The right one's placement is the point of the board below its collar, where the bulb sits in its reflector; the left one's is the point below the screw that holds it on its post. Left slingshot spot lamp: held by a bracket on top of the slingshot's rear post, so it can be turned. It stands differently on 3 machines, up to 0.057 apart by the second reader and 0.056 by the first; the limit is 0.035. The machines stand 0.056 (machine IPDB 5653), 0.024 (machine Pinside 4155259), 0.039 (machine dealer) from the place (0.249, 0.658). That place is the collar on the factory's top view. The limit is the one of the game's photo register, set before this comparison was made. The placement is therefore not the bulb but the lamp's fixed mounting, a projection of the emitter: the screw that holds its bracket on top of the slingshot's rear post, at (0.227, 0.678), which doesn't move when the lamp is turned. Two readers put it up to 0.017 apart on 3 machines. Over every lens that the photographs' controls allow it lies up to 0.013 from the placement with the two readers' own points, which decides, and up to 0.014 with all reads moved the worst way at once. At any height from 50 to 150 VPX units the machines are at most 0.028 apart and 0.029 from the placement, which is taken at 75. The bulb lies 0.038 (machine IPDB 5653), 0.046 (machine Pinside 4155259), 0.029 (machine dealer) from the placement. The hole of that post in the scan of the bare board is at (0.235, 0.678), 0.008 from it.",
         "quantity": 35
       },
       "provenance": {
@@ -12974,17 +12974,19 @@
             "id": "gi.master.emitter.spot-left",
             "provenance": {
               "source_refs": [
-                "manual.avatar-pro-le.2010",
                 "photos.avatar-le.ipdb-5653",
+                "photo.avatar-le.pinside-4155259",
                 "photo.avatar-le.playfield-vendor",
-                "vpx-table.avatar-pro.archive-080116a-geometry"
+                "vpx-table.avatar-pro.archive-080116a-geometry",
+                "photos.avatar.left-spot-lamp",
+                "evidence.avatar.left-spot-mounting"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.249,
-            "y": 0.658
+            "x": 0.227,
+            "y": 0.678
           },
           {
             "id": "gi.master.emitter.spot-right",
@@ -13059,7 +13061,7 @@
             "y": 0.0
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     }
   ],
@@ -13392,6 +13394,37 @@
       "license": "NOASSERTION",
       "locator": "Images of IPDB 5653, retained under external:pinmame-review-artifacts/stern/avatar-limited-edition-2010/register/: from above, image-A21 (SHA-256 e83774565969121b0cf843748f3f5e0d8be055ed76eee215ad9a4e0952cb03bc) and image-A20 with every insert lit (b7fa824fce7297ebb91ec2853ff1f11f344cee0ebd9532e969b40521547d7e37); the underside, image-B11 (88486d680b220d7ea6ccae8ee04dc3daea07573b8f52b510330bf342a44945d7) and image-A11 around the transporter motor (586714b24e5b7826f9fc23dea31d79787ff757a9a8def96bd6baf2bcbf472ff6); the shooter lane with both metal rails, image-17 (36643a41b91cba47775d06c6480c6879dddf8b0c3e46758c6eb5090f8daedb44)",
       "uri": "https://www.ipdb.org/machine.cgi?id=5653"
+    },
+    {
+      "acquired_at": "2026-12-29T15:30:00+01:00",
+      "attribution": "The photographers named with each picture of the photo register",
+      "id": "evidence.avatar.left-spot-mounting",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pixel reads by two separate readers of the lamp's collar and of the screw that holds its bracket, on four photographs of three Limited Editions; the pictures are the register's le-top, le-lit, le-owner and le-shop",
+      "sha256": "82d7f13cd5195f5668c2d92b89e77d8cfb7b72ea0bff37b224f9c11a85d8b5a9",
+      "uri": "external:pinmame-review-artifacts/stern/avatar-2010/left-spot-mounting-20261229/manifest.json"
+    },
+    {
+      "acquired_at": "2026-12-25T01:43:31+01:00",
+      "attribution": "Pinside contributors",
+      "excerpts": [
+        {
+          "id": "excerpt.avatar.left-spot-lamp",
+          "locator": "How the left spot lamp is turned on eleven photographs",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.avatar-pro-limited-edition.2010/left-spot-lamp.md",
+          "reviewed": true,
+          "sha256": "37b84c80b8060f3541dd14d6f0df3056d45021a23f0736e43090419247b2b473",
+          "transcribed_by": "curator, read from the photographs"
+        }
+      ],
+      "id": "photos.avatar.left-spot-lamp",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Eight photographs from Pinside posts 5772335, 5973542, 7516821, 8231877, 8350076 and 8776279, with the reads of the left spot lamp on them and on three photographs of the register; reads.json gives each address",
+      "sha256": "3c50fec2909fa88e9c751a7a7e6adb521ea8ba46586d2f86f87a1f42e504c242",
+      "uri": "external:pinmame-review-artifacts/stern/avatar-2010/left-spot-lamp-20261225/manifest.json"
     },
     {
       "acquired_at": "2026-08-04T09:36:58Z",

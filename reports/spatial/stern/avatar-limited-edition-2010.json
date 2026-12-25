@@ -7,7 +7,7 @@
       "solenoid": 30,
       "switch": 49
     },
-    "observed": 8,
+    "observed": 7,
     "placements": 176
   },
   "decision": "partial",
@@ -117,8 +117,9 @@
     "The table's plunger stands at (0.951, 0.977), below the apron. The factory's bottom view draws the arms of the launch assembly at the end of the shooter lane instead.",
     "The retained photographs show Limited Editions. The placements they alone give on the Pro are switch 52 and the two blue domes of Q31. The manual, whose drawings and coil chart are the Pro's, lists the same ramp with the same gate and domes.",
     "Every validated position lies inside what fixes the pictures that measure and confirm it. A triangulated part whose photographs show it beyond their controls is observed, and `beyond_controls_inch` says how far. The two factory plans are also fitted through the corners of the board, and the three photographs from above through marks beside the right rail. Without them each fit foretold them, by the offsets given as held_out under register. The transporter's and the suit's motors lie outside the controls of the underside photographs, but inside the board's edges on one and four screws at the left edge on the other. These fall on the factory plan's.",
-    "The spot lamps over the slingshots swivel on their posts. The placements are the ones the factory draws. The right lamp stands there on both machines photographed. The left lamp's collar is as far from its post as in the drawing, but turned further left, by 1.1 in on one machine and 0.7 in on the other, so its placement is only the nominal one.",
+    "The spot lamps over the slingshots swivel on their posts. The right lamp's placement is the one the factory draws, and it stands there on both machines photographed. The left lamp's collar is as far from its post as in the drawing, but turned further left, by 1.1 in on one machine and 0.7 in on the other, and seven more posts show it turned to the right or nearly straight. Its placement is therefore the screw that holds it on its post, not the bulb.",
     "The trough's side view shows the receiver board of switches 21 and 22 from behind, with three slotted screws and no sensor. The transmitter board is drawn beside it with the same three holes and its two light sources, which give the beams.",
+    "Left slingshot spot lamp: held by a bracket on top of the slingshot's rear post, so it can be turned. It stands differently on 3 machines, up to 0.057 apart by the second reader and 0.056 by the first; the limit is 0.035. The machines stand 0.056 (machine IPDB 5653), 0.024 (machine Pinside 4155259), 0.039 (machine dealer) from the place (0.249, 0.658). That place is the collar on the factory's top view. The limit is the one of the game's photo register, set before this comparison was made. The placement is therefore not the bulb but the lamp's fixed mounting, a projection of the emitter: the screw that holds its bracket on top of the slingshot's rear post, at (0.227, 0.678), which doesn't move when the lamp is turned. Two readers put it up to 0.017 apart on 3 machines. Over every lens that the photographs' controls allow it lies up to 0.013 from the placement with the two readers' own points, which decides, and up to 0.014 with all reads moved the worst way at once. At any height from 50 to 150 VPX units the machines are at most 0.028 apart and 0.029 from the placement, which is taken at 75. The bulb lies 0.038 (machine IPDB 5653), 0.046 (machine Pinside 4155259), 0.029 (machine dealer) from the placement. The hole of that post in the scan of the bare board is at (0.235, 0.678), 0.008 from it.",
     "The bottom arch's window corners are triangulated from sight lines that miss each other by up to 0.60 in. The limit for sight lines, 0.71 in, is the register's .035 across the board. The table's own apron picture draws the same two windows within .026."
   ],
   "placements": [
@@ -580,21 +581,23 @@
     },
     {
       "address": 0,
-      "basis": "the lamp's collar on the factory's top view; two machines show it as far from the lamp's post",
+      "basis": "the screw that holds the lamp's bracket on its post, a projection of the bulb, which turns about it",
       "device_id": "gi.master",
       "group": "gi",
       "placement_id": "gi.master.emitter.spot-left",
       "position": "spot-left",
       "role": "emitter",
       "source_refs": [
-        "manual.avatar-pro-le.2010",
         "photos.avatar-le.ipdb-5653",
+        "photo.avatar-le.pinside-4155259",
         "photo.avatar-le.playfield-vendor",
-        "vpx-table.avatar-pro.local-archive-2020"
+        "vpx-table.avatar-pro.local-archive-2020",
+        "photos.avatar.left-spot-lamp",
+        "evidence.avatar.left-spot-mounting"
       ],
-      "status": "observed",
-      "x": 0.249,
-      "y": 0.658
+      "status": "validated",
+      "x": 0.227,
+      "y": 0.678
     },
     {
       "address": 0,
@@ -7624,32 +7627,165 @@
       "y": 0.693
     },
     "spot-left": {
-      "basis": "the lamp's collar on the factory's top view; two machines show it as far from the lamp's post",
+      "basis": "the screw that holds the lamp's bracket on its post, a projection of the bulb, which turns about it",
       "checks": [
         {
-          "collar_from_plan_inch": 1.13,
-          "offset_inch": 0.17,
-          "page": "le-top",
-          "part": "distance between the lamp's collar and its post"
+          "machines": {
+            "apart": 0.016,
+            "farthest_apart": 0.017,
+            "machines": {
+              "IPDB 5653": {
+                "height": 75,
+                "photos": 2,
+                "x": 0.225,
+                "y": 0.683
+              },
+              "Pinside 4155259": {
+                "height": 75,
+                "photos": 1,
+                "x": 0.229,
+                "y": 0.667
+              },
+              "dealer": {
+                "height": 75,
+                "photos": 1,
+                "x": 0.226,
+                "y": 0.683
+              }
+            },
+            "measure_height": [],
+            "middle": [
+              0.227,
+              0.678
+            ],
+            "over_heights": {
+              "apart": 0.028,
+              "from_place": 0.029
+            },
+            "play": {
+              "apart": 0.022,
+              "mixed": 0.013,
+              "worst": 0.014
+            },
+            "second_reader": {
+              "apart": 0.017,
+              "machines": {
+                "IPDB 5653": {
+                  "height": 75,
+                  "photos": 2,
+                  "x": 0.224,
+                  "y": 0.684
+                },
+                "Pinside 4155259": {
+                  "height": 75,
+                  "photos": 1,
+                  "x": 0.228,
+                  "y": 0.667
+                },
+                "dealer": {
+                  "height": 75,
+                  "photos": 1,
+                  "x": 0.226,
+                  "y": 0.682
+                }
+              }
+            }
+          }
         },
         {
-          "collar_from_plan_inch": 0.72,
-          "offset_inch": 0.18,
-          "page": "le-shop",
-          "part": "distance between the lamp's collar and its post"
+          "bulb": {
+            "apart": 0.056,
+            "farthest_apart": 0.057,
+            "from_place": 0.058,
+            "machines": {
+              "IPDB 5653": {
+                "height": 75,
+                "photos": 2,
+                "x": 0.193,
+                "y": 0.662
+              },
+              "Pinside 4155259": {
+                "height": 75,
+                "photos": 1,
+                "x": 0.242,
+                "y": 0.635
+              },
+              "dealer": {
+                "height": 75,
+                "photos": 1,
+                "x": 0.21,
+                "y": 0.655
+              }
+            },
+            "middle": [
+              0.215,
+              0.651
+            ],
+            "place": [
+              0.249,
+              0.658
+            ],
+            "play": {
+              "apart": 0.06,
+              "mixed": 0.058,
+              "worst": 0.06
+            },
+            "second_reader": {
+              "apart": 0.057,
+              "machines": {
+                "IPDB 5653": {
+                  "height": 75,
+                  "photos": 2,
+                  "x": 0.191,
+                  "y": 0.661
+                },
+                "Pinside 4155259": {
+                  "height": 75,
+                  "photos": 1,
+                  "x": 0.241,
+                  "y": 0.633
+                },
+                "dealer": {
+                  "height": 75,
+                  "photos": 1,
+                  "x": 0.214,
+                  "y": 0.656
+                }
+              }
+            }
+          }
+        },
+        {
+          "checks": [
+            {
+              "collar_from_plan_inch": 1.13,
+              "offset_inch": 0.17,
+              "page": "le-top",
+              "part": "distance between the lamp's collar and its post"
+            },
+            {
+              "collar_from_plan_inch": 0.72,
+              "offset_inch": 0.18,
+              "page": "le-shop",
+              "part": "distance between the lamp's collar and its post"
+            }
+          ],
+          "collar_on_plan": [
+            0.249,
+            0.658
+          ]
         }
       ],
-      "height_inch": 1.6,
       "pages": [
-        "top-plan",
         "le-top",
+        "le-lit",
+        "le-owner",
         "le-shop",
         "scan"
       ],
-      "post_distance_inch": 0.97,
-      "settled": false,
-      "x": 0.249,
-      "y": 0.658
+      "settled": true,
+      "x": 0.227,
+      "y": 0.678
     },
     "spot-right": {
       "basis": "the lamp's collar on the factory's top view; two machines show it as far from the lamp's post",
@@ -8881,7 +9017,7 @@
     }
   },
   "projections": {
-    "gi 0": "The four back panel bulbs are on the upright panel at the rear edge of the playfield, about seven and a half inches above the board; their placements are the points of the edge below them. The two spot lamps swivel on their posts over the slingshots; their placements are the points of the board below their collars, where the bulb sits in its reflector.",
+    "gi 0": "The four back panel bulbs are on the upright panel at the rear edge of the playfield, about seven and a half inches above the board; their placements are the points of the edge below them. The two spot lamps swivel on their posts over the slingshots. The right one's placement is the point of the board below its collar, where the bulb sits in its reflector; the left one's is the point below the screw that holds it on its post.",
     "solenoid 1": "Placed at the ball it lifts at the exit end of the trough; the coil stands below it.",
     "solenoid 12": "Placed at the foot of the leg it moves.",
     "solenoid 13": "Placed at the gear motor whose direction the relay sets.",
@@ -9051,6 +9187,7 @@
     "manifest_sha256": "2092f14e7498a13411bbac1510065ff023eaf9c165998978c848e15cb9503e1f"
   },
   "seeds": {
+    "tools/seeds/stern/avatar-2010-aimed-lamps.json": "3783b223a04b2e9792eebc442110c34a1fc7ace4abae36e3893d557d3de8d6e9",
     "tools/seeds/stern/avatar-2010-photo-register.json": "8870e13f197bda39efe4111f8c2134db21e435a8d78bcbfc69426e71583ecef7",
     "tools/seeds/stern/avatar-2010-spatial.json": "5b8a4cde486599b176567d5caac33834578ca91947e2d0b328c89d7d73e1e0ef"
   },
@@ -9074,8 +9211,7 @@
     "Output 27, the pair of flashers in the metal bottom arch. Their placements are the middles of the two blue windows, measured on photographs beyond their controls, and no picture shows the bulbs behind them: not the service manual, whose charts and drawings are the Pro's, not the archived pictures of IPDB 5653, not the owner and dealer photographs found. Resolution path: a photograph of the underside of the Limited Edition's bottom arch, or of the arch taken off, that shows its two sockets.",
     "Lamps 20 and 44-46 (1X, 2X, 4X, 8X). The ROM drives them and names them, and the bare Pro board has no insert for them, but nobody has traced their wires on this edition. A photograph of its underside shows no socket that could be theirs, and none lights in one with every insert lit. A real machine's single lamp test names them with their wire pairs, and IPDB prints 'All previously unused lamps are not fully-functioning', which can be read either way. Resolution path: a Limited Edition in the single lamp test at lamps 20, 44, 45 and 46, noting what lights, or its lamp harness traced from J13 pins 4, 5 and 6 with J12 pin 6, and J13 pin 6 with J12 pin 3.",
     "The parts on the ramps. The two blue domes of Q31 and the exit gate, switch 52, are triangulated from photographs that show them 1.0 to 11.7 in beyond the parts of the board that fix the pictures. The sight lines meet within 0.44 in, and the ramp's assembly drawing (manual page 19) names the same parts at the same places without dimensions, but the factory's plans of the board do not draw the ramps. Resolution path: a photograph from above that shows these parts and, further out, parts whose places are known, such as the corners of the board; or the bare ramp measured against its mounting holes.",
-    "Two parts of this edition alone. Switch 41, the gate at the entry of the ramp, and the metal detector's strips along the shooter lane (public switch 72) are triangulated from photographs that show them 2.8 to 8.8 in beyond the parts that fix the pictures. Resolution path: a photograph from above whose controls reach past them, such as the corners of the board.",
-    "The left spot lamp of the general illumination. It swivels on its post. The placement is the one the factory draws, and two machines show the lamp as far from its post but turned 0.7 and 1.1 in further left. Resolution path: another photograph from above of a machine whose left lamp nobody has turned, or the bracket's own drawing."
+    "Two parts of this edition alone. Switch 41, the gate at the entry of the ramp, and the metal detector's strips along the shooter lane (public switch 72) are triangulated from photographs that show them 2.8 to 8.8 in beyond the parts that fix the pictures. Resolution path: a photograph from above whose controls reach past them, such as the corners of the board."
   ],
   "version": 1
 }

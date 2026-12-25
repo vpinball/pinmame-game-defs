@@ -52,7 +52,7 @@ class AvatarDefinitionTests(unittest.TestCase):
 		cls.le_diagnostics = {name: load_json(path) for name, path in LE_DIAGNOSTIC_PATHS.items()}
 
 	def test_every_fitted_device_is_placed_and_the_unsettled_ones_keep_both_editions_partial(self) -> None:
-		common = {"switch.52-left-ramp-exit", "device.31-right-blue-flasher", "gi.master"}
+		common = {"switch.52-left-ramp-exit", "device.31-right-blue-flasher"}
 		own = {"device.27-bottom-arch-flashers-x2", "switch.41-left-ramp-entrance", "switch.d8-alternate-shooter-lane-metal-detector"}
 		for definition, stem, unsettled in ((self.pro, "avatar-pro-2010", common), (self.le, "avatar-limited-edition-2010", common | own)):
 			self.assertEqual(2, definition["schema_version"])
@@ -69,10 +69,12 @@ class AvatarDefinitionTests(unittest.TestCase):
 				if device.get("availability") == "unused" and device["kind"] not in {"virtual", "dip_switch"}:
 					self.assertEqual("unused", device["spatial"]["reason"], device["id"])
 			lighting = next(device["spatial"] for device in devices if device["id"] == "gi.master")
-			self.assertEqual({"gi.master.emitter.spot-left"}, {p["id"] for p in lighting["placements"] if p["provenance"]["status"] != "validated"})
+			self.assertEqual(set(), {p["id"] for p in lighting["placements"] if p["provenance"]["status"] != "validated"})
+			# Machines show this lamp turned every way, so only the photographs of it carry that source.
+			self.assertEqual({"gi.master.emitter.spot-left"}, {p["id"] for p in lighting["placements"] if avatar_spatial.SPOT_PHOTOS in p["provenance"]["source_refs"]})
 			report = load_json(ROOT / "reports" / "spatial" / "stern" / f"{stem}.json")
 			self.assertEqual("partial", report["decision"])
-			self.assertEqual(len(unsettled - common) and 5 or 3, len(report["unresolved"]))
+			self.assertEqual(len(unsettled - common) and 4 or 2, len(report["unresolved"]))
 			self.assertTrue(all("Resolution path:" in text for text in report["unresolved"]))
 			note = (ROOT / "knowledge" / "stern" / f"{stem}.md").read_text(encoding="utf-8")
 			for text in report["unresolved"]:
@@ -91,12 +93,35 @@ class AvatarDefinitionTests(unittest.TestCase):
 			self.assertGreaterEqual(sum("beyond_controls_inch" in view for view in item["views"]), len(item["views"]) - 1, part)
 		published = avatar_spatial.positions(ROOT)["positions"]
 		unsettled = {name for name, item in published.items() if not item.get("settled", True)}
-		self.assertLessEqual({"spot-left", "dome-right-rear", "dome-right-front", "gate-exit", "gate-bracket", "detector"}, unsettled)
-		self.assertNotIn("spot-right", unsettled)
+		self.assertLessEqual({"dome-right-rear", "dome-right-front", "gate-exit", "gate-bracket", "detector"}, unsettled)
+		self.assertTrue({"spot-left", "spot-right"}.isdisjoint(unsettled))
 		page = "le-top"
 		inside = seed["pages"][page]["controls"][0]["pixel"]
 		self.assertEqual(0.0, avatar_spatial.beyond_controls(seed, page, tuple(sum(c["pixel"][axis] for c in seed["pages"][page]["controls"]) / len(seed["pages"][page]["controls"]) for axis in (0, 1))))
 		self.assertGreater(avatar_spatial.beyond_controls(seed, page, (inside[0] + 5000.0, inside[1])), 1)
+
+	def test_the_left_spot_lamp_stands_at_its_mounting_and_says_so(self) -> None:
+		seed, register = load_json(ROOT / avatar_spatial.AIMED_LAMPS), avatar_spatial.read_seeds(ROOT)[1]
+		self.assertEqual(register["limit"], seed["limit"])
+		place, hole = avatar_spatial.positions(ROOT)["positions"]["spot-left"], avatar_spatial.register._on_scan(register["pages"]["scan"], "spot-left")
+		apart = avatar_spatial.register.distance((place["x"], place["y"]), hole)
+		self.assertLess(apart, 0.01)
+		self.assertIn(f"is at ({hole[0]:.3f}, {hole[1]:.3f}), {apart:.3f} from it.", seed["mounts"]["left-post"]["says"])
+		for page, photo in seed["photos"].items():
+			self.assertEqual(register["pages"][page]["image"]["sha256"], photo["image"]["sha256"])
+			known = [[*(round(value, 5) for value in (*pixel, *point)), 0] for pixel, point in avatar_spatial.register._pairs(register, page, {})]
+			# Two inserts beside the lamp are read on the owner's photograph for this comparison alone.
+			if page == "le-owner":
+				known += [[*pixel, *(round(value, 5) for value in avatar_spatial.register._on_scan(register["pages"]["scan"], read)), 0] for read, pixel in (("navi-n", (759.5, 1776.0)), ("navi-a", (772.8, 1740.3)))]
+			self.assertEqual(known, [[round(value, 5) for value in control] for control in photo["controls"]], page)
+		for definition in (self.pro, self.le):
+			lighting = next(device for device in definition["outputs"] if device["id"] == "gi.master")
+			self.assertIn("The placement is therefore not the bulb but the lamp's fixed mounting", lighting["physical"]["notes"])
+		for change in (lambda s: s["mounts"]["left-post"]["second_reads"]["le-owner"].__setitem__(0, 850.0), lambda s: s["mounts"]["left-post"]["second_reads"].pop("le-shop")):
+			moved = copy.deepcopy(seed)
+			change(moved)
+			with patch.object(avatar_spatial.aimed_lamps, "load_json", return_value=moved), self.assertRaisesRegex(ValueError, "settled by its left-post"):
+				avatar_spatial.positions(ROOT)
 
 	def test_writing_refuses_to_put_a_partial_beside_an_author_ready_definition(self) -> None:
 		for stem in ("avatar-pro-2010", "avatar-limited-edition-2010"):
@@ -172,10 +197,10 @@ class AvatarDefinitionTests(unittest.TestCase):
 			# The beams of 21 and 22 are at the light sources, not at the boards' mounting screws.
 			self.assertEqual([0.715, 0.761, 0.808, 0.87, 0.877], across)
 
-	def test_spot_lamps_stand_at_their_heads_and_no_position_is_extrapolated(self) -> None:
+	def test_one_spot_lamp_stands_at_its_head_and_one_at_its_mounting_and_no_position_is_extrapolated(self) -> None:
 		for definition in (self.pro, self.le):
 			points = placements(definition)
-			self.assertEqual([(0.249, 0.658), (0.737, 0.658)], [points[f"gi.master.emitter.{name}"] for name in avatar_spatial.SPOTLIGHTS])
+			self.assertEqual([(0.227, 0.678), (0.737, 0.658)], [points[f"gi.master.emitter.{name}"] for name in avatar_spatial.SPOTLIGHTS])
 		seed = avatar_spatial.read_seeds(ROOT)[1]
 		for name in ("sw10", "sw24", "sw29", "sw35", "l3", "gi-rear-left", "gi-rear-right", "gi-guide-right-rear"):
 			item = avatar_spatial.positions(ROOT)["register"]["positions"][name]

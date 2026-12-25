@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from build_external_evidence_manifest import build_manifest, canonical_bytes, check_manifest
+import aimed_lamps
 import playfield_register as register
 from pinmame_game_defs.jsonio import load_json
 from pinmame_game_defs.spatial import _item_point
@@ -40,6 +41,13 @@ PRO_TABLE = "vpx-table.avatar-pro.archive-080116a-geometry"
 LE_TABLE = "vpx-table.avatar-pro.local-archive-2020"
 PRO_PHOTO = "photo.avatar-pro.pinside-5795461"
 LE_OWNER_PHOTO = "photo.avatar-le.pinside-4155259"
+SPOT_PHOTOS = "photos.avatar.left-spot-lamp"
+SPOT_PICTURES = Path("stern/avatar-2010/left-spot-lamp-20261225")
+SPOT_PICTURES_SHA = "3c50fec2909fa88e9c751a7a7e6adb521ea8ba46586d2f86f87a1f42e504c242"
+AIMED_LAMPS = "tools/seeds/stern/avatar-2010-aimed-lamps.json"
+SPOT_LEFT = "gi.master.emitter.spot-left"
+SPOT_MOUNTING = "evidence.avatar.left-spot-mounting"
+SPOT_MOUNTING_READS = Path("stern/avatar-2010/left-spot-mounting-20261229")
 LE_IPDB_PHOTOS = "photos.avatar-le.ipdb-5653"
 LE_SHOP_PHOTO = "photo.avatar-le.playfield-vendor"
 PAGE_SOURCES = {
@@ -104,7 +112,7 @@ PROJECTED = {
 	("solenoid", 4): "Placed at the foot of the leg it moves.", ("solenoid", 12): "Placed at the foot of the leg it moves.",
 	("solenoid", 17): "Placed at the kicker's opening in the board; the coil hangs below it.", ("solenoid", 18): "Placed at the kicker's opening in the board; the coil hangs below it.",
 	("solenoid", 21): "Both lamps are on the upright panel at the rear edge of the playfield, about six inches above the board; the placements are the points of the edge below them.",
-	("gi", 0): "The four back panel bulbs are on the upright panel at the rear edge of the playfield, about seven and a half inches above the board; their placements are the points of the edge below them. The two spot lamps swivel on their posts over the slingshots; their placements are the points of the board below their collars, where the bulb sits in its reflector.",
+	("gi", 0): "The four back panel bulbs are on the upright panel at the rear edge of the playfield, about seven and a half inches above the board; their placements are the points of the edge below them. The two spot lamps swivel on their posts over the slingshots. The right one's placement is the point of the board below its collar, where the bulb sits in its reflector; the left one's is the point below the screw that holds it on its post.",
 	("solenoid", 27): "Each placement is the middle of a lit window of the bottom arch, the visible end of the light; the bulb behind the window is not seen in any picture. The flash lamp test of a real machine names the output 'BOTTOM ARCH (X2)'.",
 	("solenoid", 31): "The domes stand about three inches above the board on the ramp; the placements are the points of the board below them.",
 	("switch", 41): "The switch is on the ramp's entry gate, about two inches above the board; the placement is the point of the board below it.",
@@ -277,7 +285,7 @@ def spotlights(seed: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 	The point is the one on the factory's top view. The lamps swivel on their posts, so on a machine the same
 	collar may be turned about the post, but it stays as far from it: two machines check that distance.
-	A lamp is settled only when both machines also show its collar where the plan draws it.
+	A lamp is settled only when both machines also show its collar where the plan draws it. ``mounted`` places the left one, which they don't.
 	"""
 	spots, limit = seed["spotlights"], seed["limit"]
 	plan_page, near, far = spots["plan"], spots["near"], spots["far"]
@@ -318,6 +326,16 @@ def spotlights(seed: dict[str, Any]) -> dict[str, dict[str, Any]]:
 		out[f"spot-{side}"] = {"x": round(here[0], 3), "y": round(here[1], 3), "basis": "the lamp's collar on the factory's top view; two machines show it as far from the lamp's post", "height_inch": height, "post_distance_inch": round(length, 2), "settled": max(check["collar_from_plan_inch"] for check in checks) <= MISS_LIMIT_INCH,
 			"checks": checks, "pages": [plan_page, near, far, "scan"]}
 	return out
+
+
+def mounted(root: Path, lamp: dict[str, Any]) -> dict[str, Any]:
+	"""The left spot lamp at the screw that holds it on its post, because its bulb stands differently on every machine."""
+	seed, place = load_json(root / AIMED_LAMPS), aimed_lamps.places(AIMED_LAMPS, root)[SPOT_LEFT]
+	measured = aimed_lamps.measure(AIMED_LAMPS, root)
+	if seed["limit"] != load_json(root / REGISTER)["limit"] or seed["lamps"]["left"]["place"] != [lamp["x"], lamp["y"]]:
+		raise ValueError("the comparison of the left spot lamp has another limit or another place on the factory's plan than the register")
+	return {"x": place["x"], "y": place["y"], "basis": "the screw that holds the lamp's bracket on its post, a projection of the bulb, which turns about it", "settled": place["status"] == "validated",
+		"checks": [{"machines": measured["mounts"]["left-post"]}, {"bulb": measured["lamps"]["left"]}, {"collar_on_plan": [lamp["x"], lamp["y"]], "checks": lamp["checks"]}], "pages": [*seed["lamps"]["left"]["reads"], "scan"]}
 
 
 def back_panel(seed: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -555,6 +573,7 @@ def positions(root: Path) -> dict[str, Any]:
 	out["trough-lift"] = {"x": round(lift[0], 3), "y": round(lift[1], 3), "basis": "the axis of the kicker's coil at the last ball on the trough drawing's side view, laid along the trough's opening in the scan", "checks": [{"page": "trough-drawing", "part": "the beam across the last ball, switch 21", "offset": round(register.distance(lift, drawn[21]), 4)}, {"object": "BallRelease", "offset": offset}], "pages": ["trough-drawing", "scan", "table"]}
 	out["trough-21"]["checks"].append({"page": "trough-drawing", "part": "axis of the kicker's coil at the last ball", "offset": round(register.distance(lift, drawn[21]), 4)})
 	out.update(spotlights(seed))
+	out["spot-left"] = mounted(root, out["spot-left"])
 	out.update(back_panel(seed))
 	out["suit-stack"] = suit_switches(seed)
 	for name in ("dome-right-rear", "dome-right-front", "gate-bracket"):
@@ -603,9 +622,15 @@ def rows(definition: dict[str, Any], root: Path, limited_edition: bool) -> list[
 		for suffix, name in items:
 			position = known[name]
 			refs = [{"table": table, "script": SCRIPT}.get(source, source) for source in (PAGE_SOURCES.get(page, page) for page in position["pages"])]
+			if name == "spot-left":
+				refs += [SPOT_PHOTOS, SPOT_MOUNTING]
 			out.append({"group": group, "address": address, "device_id": device["id"], "placement_id": f"{device['id']}.{role}" + (f".{suffix}" if suffix else ""), "position": name, "role": shown,
 				"x": position["x"], "y": position["y"], "basis": position["basis"], "status": "validated" if position.get("settled", True) and (group, address) != WINDOWS else "observed", "source_refs": list(dict.fromkeys(refs))})
 	return out
+
+
+def spot_text(root: Path) -> str:
+	return aimed_lamps.places(AIMED_LAMPS, root)[SPOT_LEFT]["text"]
 
 
 def apply(definition: dict[str, Any], root: Path, limited_edition: bool) -> None:
@@ -627,6 +652,8 @@ def apply(definition: dict[str, Any], root: Path, limited_edition: bool) -> None
 			physical["quantity"] = len(items)
 		if key in PROJECTED:
 			physical["notes"] = f"{physical.get('notes', '')} {PROJECTED[key]}".strip()
+		if key == ("gi", 0):
+			physical["notes"] += f" {spot_text(root)}"
 	table = LE_TABLE if limited_edition else PRO_TABLE
 	definition["machine"]["playfield"] = {"width": WIDTH, "height": HEIGHT, "units": "vpx", "provenance": {"status": "validated", "source_refs": [table]}}
 
@@ -647,7 +674,7 @@ NOTES = [
 	"The table's plunger stands at (0.951, 0.977), below the apron. The factory's bottom view draws the arms of the launch assembly at the end of the shooter lane instead.",
 	"The retained photographs show Limited Editions. The placements they alone give on the Pro are switch 52 and the two blue domes of Q31. The manual, whose drawings and coil chart are the Pro's, lists the same ramp with the same gate and domes.",
 	"Every validated position lies inside what fixes the pictures that measure and confirm it. A triangulated part whose photographs show it beyond their controls is observed, and `beyond_controls_inch` says how far. The two factory plans are also fitted through the corners of the board, and the three photographs from above through marks beside the right rail. Without them each fit foretold them, by the offsets given as held_out under register. The transporter's and the suit's motors lie outside the controls of the underside photographs, but inside the board's edges on one and four screws at the left edge on the other. These fall on the factory plan's.",
-	"The spot lamps over the slingshots swivel on their posts. The placements are the ones the factory draws. The right lamp stands there on both machines photographed. The left lamp's collar is as far from its post as in the drawing, but turned further left, by 1.1 in on one machine and 0.7 in on the other, so its placement is only the nominal one.",
+	"The spot lamps over the slingshots swivel on their posts. The right lamp's placement is the one the factory draws, and it stands there on both machines photographed. The left lamp's collar is as far from its post as in the drawing, but turned further left, by 1.1 in on one machine and 0.7 in on the other, and seven more posts show it turned to the right or nearly straight. Its placement is therefore the screw that holds it on its post, not the bulb.",
 	"The trough's side view shows the receiver board of switches 21 and 22 from behind, with three slotted screws and no sensor. The transmitter board is drawn beside it with the same three holes and its two light sources, which give the beams.",
 ]
 
@@ -655,16 +682,15 @@ NOTES = [
 SCORING_OPEN = "Lamps 20 and 44-46 (1X, 2X, 4X, 8X). The ROM drives them and names them, and the bare Pro board has no insert for them, but nobody has traced their wires"
 ARCH_OPEN = "Output 27, the pair of flashers in the metal bottom arch. Their placements are the middles of the two blue windows, measured on photographs beyond their controls, and no picture shows the bulbs behind them: not the service manual, whose charts and drawings are the Pro's, not the archived pictures of IPDB 5653, not the owner and dealer photographs found. Resolution path: a photograph of the underside of the Limited Edition's bottom arch, or of the arch taken off, that shows its two sockets."
 RAMP_OPEN = "The parts on the ramps. The two blue domes of Q31 and the exit gate, switch 52, are triangulated from photographs that show them 1.0 to 11.7 in beyond the parts of the board that fix the pictures. The sight lines meet within 0.44 in, and the ramp's assembly drawing (manual page 19) names the same parts at the same places without dimensions, but the factory's plans of the board do not draw the ramps. Resolution path: a photograph from above that shows these parts and, further out, parts whose places are known, such as the corners of the board; or the bare ramp measured against its mounting holes."
-SPOT_OPEN = "The left spot lamp of the general illumination. It swivels on its post. The placement is the one the factory draws, and two machines show the lamp as far from its post but turned 0.7 and 1.1 in further left. Resolution path: another photograph from above of a machine whose left lamp nobody has turned, or the bracket's own drawing."
 
 
 def open_points(limited_edition: bool) -> list[str]:
 	"""What keeps an edition partial, each with its resolution path."""
 	if not limited_edition:
-		return [f"{SCORING_OPEN} on this edition. Resolution path: a Pro in the single lamp test at lamps 20, 44, 45 and 46, noting what lights, or its lamp harness traced from J13 pins 4, 5 and 6 with J12 pin 6, and J13 pin 6 with J12 pin 3.", RAMP_OPEN, SPOT_OPEN]
+		return [f"{SCORING_OPEN} on this edition. Resolution path: a Pro in the single lamp test at lamps 20, 44, 45 and 46, noting what lights, or its lamp harness traced from J13 pins 4, 5 and 6 with J12 pin 6, and J13 pin 6 with J12 pin 3.", RAMP_OPEN]
 	return [ARCH_OPEN,
 		f"{SCORING_OPEN} on this edition. A photograph of its underside shows no socket that could be theirs, and none lights in one with every insert lit. A real machine's single lamp test names them with their wire pairs, and IPDB prints 'All previously unused lamps are not fully-functioning', which can be read either way. Resolution path: a Limited Edition in the single lamp test at lamps 20, 44, 45 and 46, noting what lights, or its lamp harness traced from J13 pins 4, 5 and 6 with J12 pin 6, and J13 pin 6 with J12 pin 3.",
-		RAMP_OPEN, "Two parts of this edition alone. Switch 41, the gate at the entry of the ramp, and the metal detector's strips along the shooter lane (public switch 72) are triangulated from photographs that show them 2.8 to 8.8 in beyond the parts that fix the pictures. Resolution path: a photograph from above whose controls reach past them, such as the corners of the board.", SPOT_OPEN]
+		RAMP_OPEN, "Two parts of this edition alone. Switch 41, the gate at the entry of the ramp, and the metal detector's strips along the shooter lane (public switch 72) are triangulated from photographs that show them 2.8 to 8.8 in beyond the parts that fix the pictures. Resolution path: a photograph from above whose controls reach past them, such as the corners of the board."]
 
 
 LE_NOTES = [
@@ -680,14 +706,14 @@ def report(definition: dict[str, Any], root: Path, limited_edition: bool) -> dic
 		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": definition["machine"]["id"], "decision": "partial", "unresolved": open_points(limited_edition),
 		"coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; the table's own bounds; table objects carry six decimals, measurements three",
 		"table_geometry": {"path": TABLE_PATH.as_posix(), "sha256": geometry["table_sha256"], "script_sha256": geometry["script_sha256"], "bounds": geometry["bounds"], "extraction": geometry["extraction"], "transformation": geometry["transformation"]},
-		"seeds": {GEOMETRY.as_posix(): GEOMETRY_SHA, REGISTER.as_posix(): REGISTER_SHA},
+		"seeds": {GEOMETRY.as_posix(): GEOMETRY_SHA, REGISTER.as_posix(): REGISTER_SHA, AIMED_LAMPS: sha(root / AIMED_LAMPS)},
 		"read_by": seed["read_by"], "retained_reads": seed["retained_artifacts"],
 		"register": {"limit": seed["limit"], "sight_line_limit_inch": round(MISS_LIMIT_INCH, 2), "board_edges": known["board_edges"], "edge_marks": known["edge_marks"], "held_out": known["held_out"],
 			"pages": {key: {"image": page["image"]["path"], "sha256": page["image"]["sha256"], "shows": page["locator"], **known["register"]["pages"][key]} for key, page in seed["pages"].items()}},
 		"positions": {name: item for name, item in sorted(known["positions"].items()) if name in used},
 		"counts": {"devices": dict(sorted(Counter(group for group, _ in plan(limited_edition)).items())), "placements": len(placed), "observed": sum(r["status"] == "observed" for r in placed)},
 		"placements": placed, "projections": {f"{group} {address}": text for (group, address), text in PROJECTED.items() if limited_edition or (group, address) not in LE_ONLY},
-		"excluded_table_objects": EXCLUDED, "notes": [*NOTES, *(LE_NOTES if limited_edition else [])],
+		"excluded_table_objects": EXCLUDED, "notes": [*NOTES, spot_text(root), *(LE_NOTES if limited_edition else [])],
 		"not_applicable": {d["id"]: d["spatial"]["reason"] for kind in ("inputs", "outputs", "displays") for d in definition[kind] if d.get("spatial", {}).get("status") == "not_applicable"},
 	}
 
@@ -723,6 +749,14 @@ def verify_external(root: Path, configured_root: Callable[[str], Path | None]) -
 				raise RuntimeError(f"register picture changed: {image['path']}")
 		if check_manifest(review / seed["retained_artifacts"]["directory"], RETAINED_GAME) != seed["retained_artifacts"]["manifest_sha256"]:
 			raise RuntimeError("retained photo reads changed")
+		if check_manifest(review / SPOT_PICTURES, RETAINED_GAME) != SPOT_PICTURES_SHA:
+			raise RuntimeError("the photographs of the left spot lamp changed")
+		if check_manifest(review / SPOT_MOUNTING_READS, RETAINED_GAME) != load_json(root / AIMED_LAMPS)["source"]["sha256"]:
+			raise RuntimeError("the reads of the left spot lamp's mounting changed")
+		reads, lamps = load_json(review / SPOT_MOUNTING_READS / "reads.json"), load_json(root / AIMED_LAMPS)
+		for title, part in (("screw at the end of the lamp's bracket", lamps["mounts"]["left-post"]), ("collar of the lamp", lamps["lamps"]["left"])):
+			if reads[title] != {"first": part["reads"], "second": part["second_reads"]}:
+				raise RuntimeError(f"the seed has other reads of the {title}")
 		folder = review / EXTRACTION
 		extraction = build_manifest(folder, RETAINED_GAME)
 		if {"files": len(extraction["files"]), "manifest_sha256": hashlib.sha256(canonical_bytes(extraction) + b"\n").hexdigest()} != geometry["extraction"]:
