@@ -1,24 +1,16 @@
 {
   "conflicts": [
     {
-      "description": "The selected exact 1.0.3 VPX is explicitly a UK model with All-Skill extra posts. The canonical record covers the shared 2004 physical product plus optional UK hardware, so common named playfield objects are promoted while Q33-Q35 and any UK-only geometry remain unresolved; no standard-machine coordinates are projected from the UK table. Resolution path: a UK-market source that locates the three optional posts rather than only wiring them -- a playfield location drawing or post-kit installation sheet for the 520-5068-01 auxiliary board naming where the 090-5044-00T and 090-5030-00T posts mount, a photograph of a UK-configured playfield showing all three, or a second retained known-working VPX recreation of a UK machine that binds public 33-35 to named actuator objects -- because the retained manual's own UK 3X auxiliary-board pages (PDF 162-166) give wiring only; Ripley's was mass-produced, so a UK operator or owner can supply the photograph and a curator can search the community table archives for the second recreation. Unresolved.",
-      "id": "conflict.ripleys.uk-table-scope",
-      "path": "outputs[pinmame.output.solenoid:33|34|35]",
-      "source_refs": [
-        "vpx-table.ripleys-jpsalas-1.0.3-uk",
-        "manual.stern-ripleys.2004",
-        "pinmame.core.4ec52ff0ac13"
-      ]
-    },
-    {
-      "description": "The exact archived table's Q24 callback invokes a sound-only vpmsolsound routine, while the retained VPW v1.3 script comments out its Q24 SolKnocker callback. The Stern manual calls Q24 an optional unassigned 5 V output. The physical disposition is therefore no stock Q24 device, but the two table scripts are not behavior-identical for an optional external installation. Resolution path: a Stern accessory or parts listing, or a service bulletin, naming what the optional 5 V output at J7-P10 is sold to drive, or a photograph of an unmodified 2004 machine's Whitestar I/O Power Driver board showing whether anything is connected at that pin, either of which an operator or owner of this mass-produced machine can supply; the retained gameplay trace already observed public 24 carrying state, so what is open is physical fitment rather than whether the ROM drives the address. Unresolved.",
+      "description": "The exact archived table's Q24 callback plays a knocker sound through vpmsolsound, while the retained VPW v1.3 script comments out its Q24 SolKnocker callback. The Stern manual calls Q24 an optional unassigned 5 V output.",
       "id": "conflict.ripleys-q24-script-revision",
       "path": "outputs[pinmame.output.solenoid:24]",
+      "rationale": "The two table scripts differ, not two claims about the machine: the manual's coil chart leaves the output unassigned, so a stock machine has no device on it and a recreation needs none. Public 24 stays optional.",
       "source_refs": [
         "vpx-table.ripleys-jpsalas-1.0.3-uk",
         "vpx.ripleys-vpwmod-1.3",
         "manual.stern-ripleys.2004"
-      ]
+      ],
+      "status": "ignored"
     }
   ],
   "coordinate_convention": {
@@ -26,7 +18,7 @@
     "y": "rear_to_apron"
   },
   "coordinate_space": "playfield",
-  "evidence_policy": "Exact named VPX objects only; no standard-machine projection from the selected UK model; render helpers and collapsed multiplicity are withheld.",
+  "evidence_policy": "A place is measured on a bare board or on a factory drawing and compared with the exact table's object. Graphical Flasher sprites of the table are never evidence of a socket. What only photographs show stays observed.",
   "format": "pinmame-spatial-blockers",
   "machine_id": "stern.ripley-s-believe-it-or-not.2004",
   "object_audit": [
@@ -1870,517 +1862,15 @@
       "raw_x": 748.7579,
       "raw_y": 36.242176,
       "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi1.json",
-      "kind": "Light",
-      "name": "gi1",
-      "normalized_x": 0.132212,
-      "normalized_y": 0.791272,
-      "placement_suffix": "gi.01",
-      "property": "center",
-      "raw_x": 125.86603,
-      "raw_y": 1673.54,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi2.json",
-      "kind": "Light",
-      "name": "gi2",
-      "normalized_x": 0.734023,
-      "normalized_y": 0.791641,
-      "placement_suffix": "gi.02",
-      "property": "center",
-      "raw_x": 698.7903,
-      "raw_y": 1674.3202,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi3.json",
-      "kind": "Light",
-      "name": "gi3",
-      "normalized_x": 0.306279,
-      "normalized_y": 0.372217,
-      "placement_suffix": "gi.03",
-      "property": "center",
-      "raw_x": 291.57727,
-      "raw_y": 787.23895,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi4.json",
-      "kind": "Light",
-      "name": "gi4",
-      "normalized_x": 0.771098,
-      "normalized_y": 0.290176,
-      "placement_suffix": "gi.04",
-      "property": "center",
-      "raw_x": 734.08527,
-      "raw_y": 613.72284,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi5.json",
-      "kind": "Light",
-      "name": "gi5",
-      "normalized_x": 0.689879,
-      "normalized_y": 0.804958,
-      "placement_suffix": "gi.05",
-      "property": "center",
-      "raw_x": 656.7652,
-      "raw_y": 1702.4858,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi6.json",
-      "kind": "Light",
-      "name": "gi6",
-      "normalized_x": 0.175557,
-      "normalized_y": 0.804958,
-      "placement_suffix": "gi.06",
-      "property": "center",
-      "raw_x": 167.13069,
-      "raw_y": 1702.4856,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi7.json",
-      "kind": "Light",
-      "name": "gi7",
-      "normalized_x": 0.837495,
-      "normalized_y": 0.532589,
-      "placement_suffix": "gi.07",
-      "property": "center",
-      "raw_x": 797.29517,
-      "raw_y": 1126.425,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi8.json",
-      "kind": "Light",
-      "name": "gi8",
-      "normalized_x": 0.880284,
-      "normalized_y": 0.559819,
-      "placement_suffix": "gi.08",
-      "property": "center",
-      "raw_x": 838.0304,
-      "raw_y": 1184.0162,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi9.json",
-      "kind": "Light",
-      "name": "gi9",
-      "normalized_x": 0.20201,
-      "normalized_y": 0.327355,
-      "placement_suffix": "gi.09",
-      "property": "center",
-      "raw_x": 192.31305,
-      "raw_y": 692.35596,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi10.json",
-      "kind": "Light",
-      "name": "gi10",
-      "normalized_x": 0.306933,
-      "normalized_y": 0.371189,
-      "placement_suffix": "gi.10",
-      "property": "center",
-      "raw_x": 292.2002,
-      "raw_y": 785.0637,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi11.json",
-      "kind": "Light",
-      "name": "gi11",
-      "normalized_x": 0.830117,
-      "normalized_y": 0.245015,
-      "placement_suffix": "gi.11",
-      "property": "center",
-      "raw_x": 790.2718,
-      "raw_y": 518.20575,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi12.json",
-      "kind": "Light",
-      "name": "gi12",
-      "normalized_x": 0.282712,
-      "normalized_y": 0.181921,
-      "placement_suffix": "gi.12",
-      "property": "center",
-      "raw_x": 269.14166,
-      "raw_y": 384.76276,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi13.json",
-      "kind": "Light",
-      "name": "gi13",
-      "normalized_x": 0.515839,
-      "normalized_y": 0.115507,
-      "placement_suffix": "gi.13",
-      "property": "center",
-      "raw_x": 491.07855,
-      "raw_y": 244.29645,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi14.json",
-      "kind": "Light",
-      "name": "gi14",
-      "normalized_x": 0.192707,
-      "normalized_y": 0.749099,
-      "placement_suffix": "gi.14",
-      "property": "center",
-      "raw_x": 183.45721,
-      "raw_y": 1584.3452,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi15.json",
-      "kind": "Light",
-      "name": "gi15",
-      "normalized_x": 0.054625,
-      "normalized_y": 0.0524,
-      "placement_suffix": "gi.15",
-      "property": "center",
-      "raw_x": 52.002712,
-      "raw_y": 110.82504,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi16.json",
-      "kind": "Light",
-      "name": "gi16",
-      "normalized_x": 0.152007,
-      "normalized_y": 0.019857,
-      "placement_suffix": "gi.16",
-      "property": "center",
-      "raw_x": 144.71048,
-      "raw_y": 41.996544,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi17.json",
-      "kind": "Light",
-      "name": "gi17",
-      "normalized_x": 0.938442,
-      "normalized_y": 0.013215,
-      "placement_suffix": "gi.17",
-      "property": "center",
-      "raw_x": 893.3966,
-      "raw_y": 27.949883,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi18.json",
-      "kind": "Light",
-      "name": "gi18",
-      "normalized_x": 0.513502,
-      "normalized_y": 0.053728,
-      "placement_suffix": "gi.18",
-      "property": "center",
-      "raw_x": 488.85345,
-      "raw_y": 113.634445,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi19.json",
-      "kind": "Light",
-      "name": "gi19",
-      "normalized_x": 0.667444,
-      "normalized_y": 0.065018,
-      "placement_suffix": "gi.19",
-      "property": "center",
-      "raw_x": 635.40643,
-      "raw_y": 137.5137,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi20.json",
-      "kind": "Light",
-      "name": "gi20",
-      "normalized_x": 0.577931,
-      "normalized_y": 0.061476,
-      "placement_suffix": "gi.20",
-      "property": "center",
-      "raw_x": 550.19,
-      "raw_y": 130.02213,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi21.json",
-      "kind": "Light",
-      "name": "gi21",
-      "normalized_x": 0.667444,
-      "normalized_y": 0.065018,
-      "placement_suffix": "gi.21",
-      "property": "center",
-      "raw_x": 635.40643,
-      "raw_y": 137.5137,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi22.json",
-      "kind": "Light",
-      "name": "gi22",
-      "normalized_x": 0.577931,
-      "normalized_y": 0.061476,
-      "placement_suffix": "gi.22",
-      "property": "center",
-      "raw_x": 550.19,
-      "raw_y": 130.02213,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi23.json",
-      "kind": "Light",
-      "name": "gi23",
-      "normalized_x": 0.75499,
-      "normalized_y": 0.062362,
-      "placement_suffix": "gi.23",
-      "property": "center",
-      "raw_x": 718.7501,
-      "raw_y": 131.89502,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi24.json",
-      "kind": "Light",
-      "name": "gi24",
-      "normalized_x": 0.75499,
-      "normalized_y": 0.062362,
-      "placement_suffix": "gi.24",
-      "property": "center",
-      "raw_x": 718.7501,
-      "raw_y": 131.89502,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi25.json",
-      "kind": "Light",
-      "name": "gi25",
-      "normalized_x": 0.844503,
-      "normalized_y": 0.061033,
-      "placement_suffix": "gi.25",
-      "property": "center",
-      "raw_x": 803.9664,
-      "raw_y": 129.0857,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi26.json",
-      "kind": "Light",
-      "name": "gi26",
-      "normalized_x": 0.844503,
-      "normalized_y": 0.061033,
-      "placement_suffix": "gi.26",
-      "property": "center",
-      "raw_x": 803.9664,
-      "raw_y": 129.0857,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi27.json",
-      "kind": "Light",
-      "name": "gi27",
-      "normalized_x": 0.961927,
-      "normalized_y": 0.27158,
-      "placement_suffix": "gi.27",
-      "property": "center",
-      "raw_x": 915.7547,
-      "raw_y": 574.3917,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi28.json",
-      "kind": "Light",
-      "name": "gi28",
-      "normalized_x": 0.027574,
-      "normalized_y": 0.324699,
-      "placement_suffix": "gi.28",
-      "property": "center",
-      "raw_x": 26.2505,
-      "raw_y": 686.73737,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi29.json",
-      "kind": "Light",
-      "name": "gi29",
-      "normalized_x": 0.1916,
-      "normalized_y": 0.753085,
-      "placement_suffix": "gi.29",
-      "property": "center",
-      "raw_x": 182.40366,
-      "raw_y": 1592.775,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi30.json",
-      "kind": "Light",
-      "name": "gi30",
-      "normalized_x": 0.670232,
-      "normalized_y": 0.754173,
-      "placement_suffix": "gi.30",
-      "property": "center",
-      "raw_x": 638.0611,
-      "raw_y": 1595.0768,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi31.json",
-      "kind": "Light",
-      "name": "gi31",
-      "normalized_x": 0.176108,
-      "normalized_y": 0.807877,
-      "placement_suffix": "gi.31",
-      "property": "center",
-      "raw_x": 167.65479,
-      "raw_y": 1708.6592,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi32.json",
-      "kind": "Light",
-      "name": "gi32",
-      "normalized_x": 0.134057,
-      "normalized_y": 0.79642,
-      "placement_suffix": "gi.32",
-      "property": "center",
-      "raw_x": 127.621826,
-      "raw_y": 1684.4293,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi33.json",
-      "kind": "Light",
-      "name": "gi33",
-      "normalized_x": 0.737162,
-      "normalized_y": 0.797417,
-      "placement_suffix": "gi.33",
-      "property": "center",
-      "raw_x": 701.7784,
-      "raw_y": 1686.5359,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi34.json",
-      "kind": "Light",
-      "name": "gi34",
-      "normalized_x": 0.690042,
-      "normalized_y": 0.806248,
-      "placement_suffix": "gi.34",
-      "property": "center",
-      "raw_x": 656.9204,
-      "raw_y": 1705.2146,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi35.json",
-      "kind": "Light",
-      "name": "gi35",
-      "normalized_x": 0.673024,
-      "normalized_y": 0.749799,
-      "placement_suffix": "gi.35",
-      "property": "center",
-      "raw_x": 640.71857,
-      "raw_y": 1585.825,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi36.json",
-      "kind": "Light",
-      "name": "gi36",
-      "normalized_x": 0.837142,
-      "normalized_y": 0.536498,
-      "placement_suffix": "gi.36",
-      "property": "center",
-      "raw_x": 796.95917,
-      "raw_y": 1134.6923,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi37.json",
-      "kind": "Light",
-      "name": "gi37",
-      "normalized_x": 0.201355,
-      "normalized_y": 0.327646,
-      "placement_suffix": "gi.37",
-      "property": "center",
-      "raw_x": 191.69,
-      "raw_y": 692.9706,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi38.json",
-      "kind": "Light",
-      "name": "gi38",
-      "normalized_x": 0.037412,
-      "normalized_y": 0.340338,
-      "placement_suffix": "gi.38",
-      "property": "center",
-      "raw_x": 35.61625,
-      "raw_y": 719.8151,
-      "status": "validated"
-    },
-    {
-      "device_id": "gi.master",
-      "filename": "Light.gi39.json",
-      "kind": "Light",
-      "name": "gi39",
-      "normalized_x": 0.437765,
-      "normalized_y": 0.694904,
-      "placement_suffix": "gi.39",
-      "property": "center",
-      "raw_x": 416.75198,
-      "raw_y": 1469.7216,
-      "status": "validated"
     }
   ],
   "promoted": {
     "inputs": [
+      "switch.11-four-ball-trough-1-left",
+      "switch.12-four-ball-trough-2",
+      "switch.13-four-ball-trough-3",
+      "switch.14-four-ball-trough-4-vuk-opto",
+      "switch.15-four-ball-stacking-opto",
       "switch.16-shooter-lane",
       "switch.17-tombstone-1",
       "switch.18-super-jackpot-opto",
@@ -2408,6 +1898,9 @@
       "switch.41-vari-target-opto-1",
       "switch.42-vari-target-opto-2",
       "switch.43-vari-target-opto-3",
+      "switch.44-lock-1-top",
+      "switch.45-lock-1-middle",
+      "switch.46-lock-1-bottom",
       "switch.47-left-jackpot-loop",
       "switch.48-left-orbit",
       "switch.49-upper-left-pop-bumper",
@@ -2426,6 +1919,9 @@
       "switch.9-head-stand-up"
     ],
     "outputs": [
+      "device.aux1-optional-uk-left-up-down-post",
+      "device.aux2-optional-uk-center-up-down-post",
+      "device.aux3-optional-uk-right-up-down-post",
       "device.q1-trough-up-kicker",
       "device.q10-upper-right-pop-bumper",
       "device.q11-upper-bottom-pop-bumper",
@@ -2439,12 +1935,18 @@
       "device.q19-idol-magnet",
       "device.q2-auto-launch",
       "device.q20-shrunken-head-magnet",
+      "device.q21-vari-target-reset",
       "device.q22-idol-opto-led",
       "device.q23-top-post",
       "device.q25-lower-pops-lower-left-flashers",
+      "device.q26-left-spinner-flasher",
+      "device.q27-upper-left-flasher",
       "device.q28-shrunken-head-flasher",
+      "device.q29-vari-target-flasher",
       "device.q3-vari-target-vuk",
       "device.q30-upper-pops-right-ramp-flashers",
+      "device.q31-right-spinner-flasher",
+      "device.q32-right-ramp-lower-flasher",
       "device.q4-left-ramp-diverter",
       "device.q5-right-ramp-diverter",
       "device.q6-lower-left-pop-bumper",
@@ -2524,9 +2026,1436 @@
       "lamp.73-bonus-x-inlane-left",
       "lamp.74-bonus-x-inlane-center",
       "lamp.75-bonus-x-inlane-right",
+      "lamp.76-back-panel-a",
+      "lamp.77-back-panel-b",
+      "lamp.78-back-panel-c",
       "lamp.8-right-special",
       "lamp.9-left-special"
     ]
+  },
+  "register": {
+    "along": {
+      "trough": {
+        "image": {
+          "height": 1430,
+          "path": "ripleys-2004-positions-2026-12-25/trough-pdf96-130dpi.png",
+          "root": "review-artifacts",
+          "sha256": "bd3e1d7f62dfdedec99f8244b28c044c89e431c9edd3703bd51e1c67a1c98c30",
+          "width": 1105
+        },
+        "locator": "Service manual, PDF page 96, the trough from the side, rendered at 130 dpi.",
+        "page": "switch-map",
+        "places": {
+          "trough-1": {
+            "share": 0.555,
+            "x": 0.72,
+            "y": 0.906
+          },
+          "trough-2": {
+            "share": 0.674,
+            "x": 0.765,
+            "y": 0.895
+          },
+          "trough-3": {
+            "share": 0.795,
+            "x": 0.81,
+            "y": 0.883
+          },
+          "trough-up-kicker": {
+            "share": 0.914,
+            "x": 0.855,
+            "y": 0.872
+          }
+        },
+        "slot": {
+          "trough-left": 0.0033,
+          "trough-right": 0.0062
+        }
+      },
+      "vari-target": {
+        "image": {
+          "height": 1430,
+          "path": "ripleys-2004-positions-2026-12-25/vari-target-pdf105-130dpi.png",
+          "root": "review-artifacts",
+          "sha256": "8e3b945d7986e6c2e0eb3d3da88b640d64077487b0d0489ad0435ca7f0abaca4",
+          "width": 1105
+        },
+        "locator": "Service manual, PDF page 105, the vari-target assembly from its left side, rendered at 130 dpi.",
+        "page": "bottom-view",
+        "places": {
+          "vari-target-optos": {
+            "share": 0.818,
+            "x": 0.603,
+            "y": 0.314
+          }
+        },
+        "slot": {}
+      }
+    },
+    "confirmed": {
+      "bumper-25": {
+        "checks": [
+          {
+            "offset": 0.0059,
+            "page": "underside",
+            "read": "bumper-25"
+          }
+        ],
+        "object": "Bumper4",
+        "x": 0.080275,
+        "y": 0.412991
+      },
+      "bumper-26": {
+        "checks": [
+          {
+            "offset": 0.0069,
+            "page": "underside",
+            "read": "bumper-26"
+          }
+        ],
+        "object": "Bumper5",
+        "x": 0.27211,
+        "y": 0.406435
+      },
+      "bumper-27": {
+        "checks": [
+          {
+            "offset": 0.0058,
+            "page": "underside",
+            "read": "bumper-27"
+          }
+        ],
+        "object": "Bumper6",
+        "x": 0.146563,
+        "y": 0.495044
+      },
+      "bumper-49": {
+        "checks": [
+          {
+            "offset": 0.0031,
+            "page": "underside",
+            "read": "bumper-49"
+          }
+        ],
+        "object": "Bumper1",
+        "x": 0.655061,
+        "y": 0.146793
+      },
+      "bumper-50": {
+        "checks": [
+          {
+            "offset": 0.0051,
+            "page": "underside",
+            "read": "bumper-50"
+          }
+        ],
+        "object": "Bumper2",
+        "x": 0.844994,
+        "y": 0.120569
+      },
+      "bumper-51": {
+        "checks": [
+          {
+            "offset": 0.0033,
+            "page": "underside",
+            "read": "bumper-51"
+          }
+        ],
+        "object": "Bumper3",
+        "x": 0.809825,
+        "y": 0.210591
+      },
+      "dome-25": {
+        "checks": [
+          {
+            "offset": 0.0012,
+            "page": "coil-map",
+            "read": "Q25-dome"
+          }
+        ],
+        "object": "FlasherT1",
+        "x": 0.037595,
+        "y": 0.628778
+      },
+      "dome-29": {
+        "checks": [
+          {
+            "offset": 0.013,
+            "page": "coil-map",
+            "read": "Q29"
+          }
+        ],
+        "object": "FlasherT3",
+        "x": 0.587593,
+        "y": 0.280335
+      },
+      "dome-32": {
+        "checks": [
+          {
+            "offset": 0.0055,
+            "page": "coil-map",
+            "read": "Q32"
+          }
+        ],
+        "object": "FlasherT2",
+        "x": 0.950023,
+        "y": 0.713098
+      },
+      "head-magnet": {
+        "checks": [
+          {
+            "offset": 0.0138,
+            "page": "underside",
+            "read": "head-magnet"
+          }
+        ],
+        "object": "SMagnet",
+        "x": 0.371736,
+        "y": 0.156804
+      },
+      "idol-magnet": {
+        "checks": [
+          {
+            "offset": 0.0084,
+            "page": "underside",
+            "read": "idol-magnet"
+          }
+        ],
+        "object": "IMagnet",
+        "x": 0.107415,
+        "y": 0.581115
+      },
+      "insert-25": {
+        "checks": [
+          {
+            "offset": 0.004,
+            "page": "underside",
+            "read": "insert-25"
+          }
+        ],
+        "object": "f25",
+        "x": 0.193871,
+        "y": 0.443975
+      },
+      "insert-30": {
+        "checks": [
+          {
+            "offset": 0.0021,
+            "page": "underside",
+            "read": "insert-30"
+          }
+        ],
+        "object": "f30",
+        "x": 0.765534,
+        "y": 0.164089
+      },
+      "insert-52": {
+        "checks": [
+          {
+            "offset": 0.0012,
+            "page": "underside",
+            "read": "insert-52"
+          }
+        ],
+        "object": "l52",
+        "x": 0.823777,
+        "y": 0.353613
+      },
+      "insert-65": {
+        "checks": [
+          {
+            "offset": 0.0013,
+            "page": "underside",
+            "read": "insert-65"
+          }
+        ],
+        "object": "l65",
+        "x": 0.294653,
+        "y": 0.321484
+      },
+      "left-flipper": {
+        "checks": [
+          {
+            "offset": 0.0042,
+            "page": "underside",
+            "read": "left-flipper"
+          }
+        ],
+        "object": "LeftFlipper",
+        "x": 0.27365,
+        "y": 0.835934
+      },
+      "left-ramp-switch": {
+        "checks": [
+          {
+            "offset": 0.0191,
+            "page": "switch-map",
+            "read": "31"
+          }
+        ],
+        "object": "sw31",
+        "x": 0.301081,
+        "y": 0.025208
+      },
+      "left-slingshot": {
+        "checks": [
+          {
+            "offset": 0.0056,
+            "page": "underside",
+            "read": "left-sling-middle"
+          }
+        ],
+        "object": "Leftslingshot",
+        "x": 0.200825,
+        "y": 0.719714
+      },
+      "left-spinner": {
+        "checks": [
+          {
+            "offset": 0.0108,
+            "page": "switch-map",
+            "read": "20"
+          }
+        ],
+        "object": "sw20",
+        "x": 0.252353,
+        "y": 0.30269
+      },
+      "lock-kicker": {
+        "checks": [
+          {
+            "offset": 0.0047,
+            "page": "coil-map",
+            "read": "Q13"
+          }
+        ],
+        "object": "Lock",
+        "x": 0.878983,
+        "y": 0.750087
+      },
+      "mini-left": {
+        "checks": [
+          {
+            "offset": 0.0135,
+            "page": "coil-map",
+            "read": "38"
+          }
+        ],
+        "object": "sw38",
+        "x": 0.049452,
+        "y": 0.226834
+      },
+      "mini-middle": {
+        "checks": [
+          {
+            "offset": 0.0175,
+            "page": "coil-map",
+            "read": "39"
+          }
+        ],
+        "object": "sw39",
+        "x": 0.138505,
+        "y": 0.226834
+      },
+      "mini-right": {
+        "checks": [
+          {
+            "offset": 0.0202,
+            "page": "coil-map",
+            "read": "40"
+          }
+        ],
+        "object": "sw40",
+        "x": 0.224074,
+        "y": 0.226834
+      },
+      "right-flipper": {
+        "checks": [
+          {
+            "offset": 0.0056,
+            "page": "underside",
+            "read": "right-flipper"
+          }
+        ],
+        "object": "RightFlipper",
+        "x": 0.592778,
+        "y": 0.835934
+      },
+      "right-ramp-diverter": {
+        "checks": [
+          {
+            "offset": 0.0192,
+            "page": "coil-map",
+            "read": "Q5"
+          }
+        ],
+        "object": "LockDiverter",
+        "x": 0.921954,
+        "y": 0.55297
+      },
+      "right-slingshot": {
+        "checks": [
+          {
+            "offset": 0.007,
+            "page": "underside",
+            "read": "right-sling-middle"
+          }
+        ],
+        "object": "Rightslingshot",
+        "x": 0.665007,
+        "y": 0.719714
+      },
+      "right-spinner": {
+        "checks": [
+          {
+            "offset": 0.0115,
+            "page": "switch-map",
+            "read": "21"
+          }
+        ],
+        "object": "sw21",
+        "x": 0.836794,
+        "y": 0.355135
+      },
+      "scoop": {
+        "checks": [
+          {
+            "offset": 0.0028,
+            "page": "bottom-view",
+            "read": "29"
+          }
+        ],
+        "object": "sw29",
+        "x": 0.333661,
+        "y": 0.493734
+      },
+      "shooter-ball": {
+        "checks": [
+          {
+            "offset": 0.0176,
+            "page": "bottom-view",
+            "read": "16"
+          }
+        ],
+        "object": "swPlunger",
+        "x": 0.948693,
+        "y": 0.894464
+      },
+      "slot-30": {
+        "checks": [
+          {
+            "offset": 0.002,
+            "page": "underside",
+            "read": "slot-30"
+          }
+        ],
+        "object": "sw30",
+        "x": 0.501584,
+        "y": 0.084721
+      },
+      "slot-33": {
+        "checks": [
+          {
+            "offset": 0.0021,
+            "page": "underside",
+            "read": "slot-33"
+          }
+        ],
+        "object": "sw33",
+        "x": 0.623837,
+        "y": 0.060879
+      },
+      "slot-34": {
+        "checks": [
+          {
+            "offset": 0.0042,
+            "page": "underside",
+            "read": "slot-34"
+          }
+        ],
+        "object": "sw34",
+        "x": 0.709047,
+        "y": 0.05814
+      },
+      "slot-35": {
+        "checks": [
+          {
+            "offset": 0.0055,
+            "page": "underside",
+            "read": "slot-35"
+          }
+        ],
+        "object": "sw35",
+        "x": 0.79481,
+        "y": 0.053158
+      },
+      "slot-36": {
+        "checks": [
+          {
+            "offset": 0.0081,
+            "page": "underside",
+            "read": "slot-36"
+          }
+        ],
+        "object": "sw36",
+        "x": 0.937563,
+        "y": 0.075822
+      },
+      "slot-47": {
+        "checks": [
+          {
+            "offset": 0.0064,
+            "page": "underside",
+            "read": "slot-47"
+          }
+        ],
+        "object": "sw47",
+        "x": 0.0992,
+        "y": 0.16103
+      },
+      "slot-48": {
+        "checks": [
+          {
+            "offset": 0.0093,
+            "page": "underside",
+            "read": "slot-48"
+          }
+        ],
+        "object": "sw48",
+        "x": 0.139645,
+        "y": 0.056291
+      },
+      "slot-57": {
+        "checks": [
+          {
+            "offset": 0.0031,
+            "page": "underside",
+            "read": "slot-57"
+          }
+        ],
+        "object": "sw57",
+        "x": 0.050057,
+        "y": 0.755973
+      },
+      "slot-58": {
+        "checks": [
+          {
+            "offset": 0.0028,
+            "page": "underside",
+            "read": "slot-58"
+          }
+        ],
+        "object": "sw58",
+        "x": 0.116454,
+        "y": 0.715253
+      },
+      "slot-60": {
+        "checks": [
+          {
+            "offset": 0.0051,
+            "page": "underside",
+            "read": "slot-60"
+          }
+        ],
+        "object": "sw60",
+        "x": 0.813068,
+        "y": 0.767445
+      },
+      "slot-61": {
+        "checks": [
+          {
+            "offset": 0.0046,
+            "page": "underside",
+            "read": "slot-61"
+          }
+        ],
+        "object": "sw61",
+        "x": 0.748331,
+        "y": 0.722366
+      },
+      "target-17": {
+        "checks": [
+          {
+            "offset": 0.0036,
+            "page": "underside",
+            "read": "target-17"
+          }
+        ],
+        "object": "sw17",
+        "x": 0.188811,
+        "y": 0.536191
+      },
+      "target-19": {
+        "checks": [
+          {
+            "offset": 0.0049,
+            "page": "underside",
+            "read": "target-19"
+          }
+        ],
+        "object": "sw19",
+        "x": 0.82053,
+        "y": 0.543103
+      },
+      "target-22": {
+        "checks": [
+          {
+            "offset": 0.001,
+            "page": "underside",
+            "read": "target-22"
+          }
+        ],
+        "object": "sw22",
+        "x": 0.444765,
+        "y": 0.186064
+      },
+      "target-32-front": {
+        "checks": [
+          {
+            "offset": 0.0022,
+            "page": "bottom-view",
+            "read": "32-front"
+          }
+        ],
+        "object": "sw32",
+        "x": 0.360405,
+        "y": 0.412921
+      },
+      "target-32-rear": {
+        "checks": [
+          {
+            "offset": 0.0042,
+            "page": "bottom-view",
+            "read": "32-rear"
+          }
+        ],
+        "object": "sw32a",
+        "x": 0.354271,
+        "y": 0.390526
+      },
+      "target-9": {
+        "checks": [
+          {
+            "offset": 0.0091,
+            "page": "underside",
+            "read": "target-9"
+          }
+        ],
+        "object": "sw9",
+        "x": 0.302486,
+        "y": 0.205636
+      },
+      "top-post": {
+        "checks": [
+          {
+            "offset": 0.003,
+            "page": "underside",
+            "read": "top-post"
+          }
+        ],
+        "object": "TopPost",
+        "x": 0.853639,
+        "y": 0.023479
+      },
+      "upper-flipper": {
+        "checks": [
+          {
+            "offset": 0.0058,
+            "page": "underside",
+            "read": "upper-flipper"
+          }
+        ],
+        "object": "RightFlipper1",
+        "x": 0.884987,
+        "y": 0.40262
+      },
+      "vari-kicker": {
+        "checks": [
+          {
+            "offset": 0.0124,
+            "page": "underside",
+            "read": "vari-kicker"
+          }
+        ],
+        "object": "sw52",
+        "x": 0.710784,
+        "y": 0.238377
+      }
+    },
+    "drawn": {
+      "left-flipper-contact": {
+        "page": "bottom-view",
+        "read": "left-flipper-contact",
+        "x": 0.253,
+        "y": 0.864
+      },
+      "left-ramp-diverter": {
+        "page": "coil-map",
+        "read": "Q4",
+        "x": 0.063,
+        "y": 0.144
+      },
+      "lock-bottom": {
+        "page": "bottom-view",
+        "read": "46",
+        "x": 0.878,
+        "y": 0.717
+      },
+      "lock-middle": {
+        "page": "bottom-view",
+        "read": "45",
+        "x": 0.878,
+        "y": 0.693
+      },
+      "lock-top": {
+        "page": "bottom-view",
+        "read": "44",
+        "x": 0.878,
+        "y": 0.673
+      },
+      "right-flipper-contact": {
+        "page": "bottom-view",
+        "read": "right-flipper-contact",
+        "x": 0.645,
+        "y": 0.841
+      },
+      "right-ramp-dome": {
+        "page": "coil-map",
+        "read": "Q30-ramp",
+        "x": 0.926,
+        "y": 0.191
+      },
+      "right-ramp-switch": {
+        "page": "switch-map",
+        "read": "53",
+        "x": 0.946,
+        "y": 0.311
+      },
+      "side-scoop-switch": {
+        "page": "bottom-view",
+        "read": "28",
+        "x": 0.397,
+        "y": 0.478
+      },
+      "super-jackpot-opto": {
+        "page": "switch-map",
+        "read": "18",
+        "x": 0.196,
+        "y": 0.111
+      },
+      "vari-target-coil": {
+        "page": "bottom-view",
+        "read": "Q21",
+        "x": 0.666,
+        "y": 0.235
+      }
+    },
+    "head": {
+      "image": {
+        "height": 1320,
+        "path": "ripleys-2004-positions-2026-12-25/head-pdf114-120dpi.png",
+        "root": "review-artifacts",
+        "sha256": "4d58ed1b0561e773cf8d40ee3549fb7251d3a91d463f10d35ce9d1be1f762419",
+        "width": 1020
+      },
+      "locator": "Service manual, PDF page 114, the Shrunken Head from above, rendered at 120 dpi.",
+      "x": 0.364,
+      "y": 0.112
+    },
+    "limit": 0.025,
+    "pages": {
+      "bottom-view": {
+        "controls": 36,
+        "image": {
+          "height": 3300,
+          "path": "ripleys-2004-positions-2026-12-25/bottom-view-pdf122-300dpi.png",
+          "root": "review-artifacts",
+          "sha256": "4854356bf05885c1d0bbdd7a9b454e67455b2a67733cf2bbc75eb1fee5827bc9",
+          "width": 2550
+        },
+        "leave_one_out_max": 0.0065,
+        "locator": "Service manual, PDF page 122, 'Playfield Terminal Strips, Fuses & Misc.', the board and its assemblies seen from below, rendered at 300 dpi.",
+        "residual_max": 0.0058
+      },
+      "coil-map": {
+        "controls": 72,
+        "image": {
+          "height": 1161,
+          "path": "ripleys-2004-positions-2026-12-25/coil-map-pdf35.png",
+          "root": "review-artifacts",
+          "sha256": "6f5329d582ba2c619accabee11382fc50b06f49ca65e646db9ba842cb9992a88",
+          "width": 516
+        },
+        "leave_one_out_max": 0.0075,
+        "locator": "Service manual, PDF page 35, coil and flasher locations seen from above; the drawing's own image.",
+        "residual_max": 0.0072
+      },
+      "switch-map": {
+        "controls": 71,
+        "image": {
+          "height": 1161,
+          "path": "ripleys-2004-positions-2026-12-25/switch-map-pdf33.png",
+          "root": "review-artifacts",
+          "sha256": "3e1cba60e1e638df611e188bcd22e1e1619fbe894e7ba3f92b3b98d40a33ae36",
+          "width": 516
+        },
+        "leave_one_out_max": 0.0075,
+        "locator": "Service manual, PDF page 33, switch locations seen from above; the drawing's own image.",
+        "residual_max": 0.0072
+      },
+      "table": {
+        "controls": 0,
+        "image": {
+          "height": 4096,
+          "path": "stern/ripley-s-believe-it-or-not-2004/extracted-vpxtool/images/pf.jpg",
+          "root": "vpx-sources",
+          "sha256": "d9c709fa9f902ce39e2f82630dba2c526dd8f473a52b01f672728e631292e3d4",
+          "width": 1844
+        },
+        "locator": "The retained table's playfield picture, which fills the table's frame."
+      },
+      "underside": {
+        "controls": 57,
+        "image": {
+          "height": 3000,
+          "path": "ripleys-2004-positions-2026-12-25/pinside_market_213027_2_d7e1356bfa0b.jpg",
+          "root": "review-artifacts",
+          "sha256": "41def11a7af16e992d5dfc16627af3da008f7c11a4769b2c92548de97c83db9d",
+          "width": 2250
+        },
+        "leave_one_out_max": 0.0078,
+        "locator": "Photograph of the underside of a bare new playfield, Pinside market ad 213027 (forum topic nos-rbion-playfield, post 9119274).",
+        "residual_max": 0.0067
+      },
+      "wiring": {
+        "controls": 36,
+        "image": {
+          "height": 792,
+          "path": "by-machine/stern.ripley-s-believe-it-or-not.2004/official-stern/Ripleys_Manual.pdf",
+          "root": "manuals",
+          "sha256": "94a94aef7437fa5f78cadddd66801e96224cfe6a5b8ff643c4c6b09d979fad9e",
+          "width": 612
+        },
+        "leave_one_out_max": 0.0066,
+        "locator": "Service manual, PDF page 120, the general illumination wiring, the board seen from below.",
+        "residual_max": 0.0059,
+        "view": "from below, front edge at the top"
+      }
+    },
+    "panel": {
+      "limit": 0.02,
+      "photographs": {
+        "front": {
+          "image": {
+            "height": 3000,
+            "path": "ripleys-2004-positions-2026-12-25/pinside_market_65974_9bcd683e26fa.jpg",
+            "root": "review-artifacts",
+            "sha256": "a670c6698443f0a48b694f56c7f5cf8ee1677ea0a9621b8cdd3fd3a985b2d0c8",
+            "width": 2250
+          },
+          "largest_strip_error": 0.0036,
+          "left_edge": 0.037,
+          "locator": "Photograph of the front of a removed back panel, Pinside market ad 65974 (post 4471568).",
+          "right_edge": 0.96
+        },
+        "rear": {
+          "image": {
+            "height": 3000,
+            "path": "ripleys-2004-positions-2026-12-25/pinside_market_65974_d695551b936f.jpg",
+            "root": "review-artifacts",
+            "sha256": "3c4bfe0f2fc2f41493d88dbb5759b1a1c89775f082d07dcf4f11fc39867e121a",
+            "width": 2250
+          },
+          "largest_strip_error": 0.0017,
+          "left_edge": 0.035,
+          "locator": "Photograph of the rear of the same panel.",
+          "right_edge": 0.956
+        }
+      },
+      "places": {
+        "lamp-76": {
+          "photographs": {
+            "front": 0.658,
+            "rear": 0.656
+          },
+          "x": 0.657,
+          "y": 0.0
+        },
+        "lamp-77": {
+          "photographs": {
+            "front": 0.658,
+            "rear": 0.657
+          },
+          "x": 0.657,
+          "y": 0.0
+        },
+        "lamp-78": {
+          "photographs": {
+            "front": 0.658,
+            "rear": 0.656
+          },
+          "x": 0.657,
+          "y": 0.0
+        },
+        "sign-1": {
+          "photographs": {
+            "rear": 0.748
+          },
+          "x": 0.748,
+          "y": 0.0
+        },
+        "sign-2": {
+          "photographs": {
+            "rear": 0.761
+          },
+          "x": 0.761,
+          "y": 0.0
+        },
+        "sign-3": {
+          "photographs": {
+            "rear": 0.85
+          },
+          "x": 0.85,
+          "y": 0.0
+        },
+        "sign-4": {
+          "photographs": {
+            "rear": 0.854
+          },
+          "x": 0.854,
+          "y": 0.0
+        }
+      },
+      "strip": {
+        "bulb-1": {
+          "x": 0.095,
+          "y": 0.0
+        },
+        "bulb-10": {
+          "x": 0.909,
+          "y": 0.0
+        },
+        "bulb-2": {
+          "x": 0.185,
+          "y": 0.0
+        },
+        "bulb-3": {
+          "x": 0.276,
+          "y": 0.0
+        },
+        "bulb-4": {
+          "x": 0.366,
+          "y": 0.0
+        },
+        "bulb-5": {
+          "x": 0.456,
+          "y": 0.0
+        },
+        "bulb-6": {
+          "x": 0.546,
+          "y": 0.0
+        },
+        "bulb-7": {
+          "x": 0.637,
+          "y": 0.0
+        },
+        "bulb-8": {
+          "x": 0.728,
+          "y": 0.0
+        },
+        "bulb-9": {
+          "x": 0.818,
+          "y": 0.0
+        }
+      }
+    },
+    "positions": {
+      "aux-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "aux-1",
+        "x": 0.067,
+        "y": 0.675
+      },
+      "aux-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "aux-2",
+        "x": 0.434,
+        "y": 0.878
+      },
+      "aux-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "aux-3",
+        "x": 0.798,
+        "y": 0.675
+      },
+      "dome-27": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0084,
+            "page": "switch-map"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "dome-27",
+        "x": 0.082,
+        "y": 0.028
+      },
+      "gi-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-1",
+        "x": 0.134,
+        "y": 0.795
+      },
+      "gi-10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-10",
+        "x": 0.799,
+        "y": 0.281
+      },
+      "gi-11": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-11",
+        "x": 0.956,
+        "y": 0.279
+      },
+      "gi-12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-12",
+        "x": 0.945,
+        "y": 0.303
+      },
+      "gi-13": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-13",
+        "x": 0.849,
+        "y": 0.535
+      },
+      "gi-14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-14",
+        "x": 0.892,
+        "y": 0.565
+      },
+      "gi-15": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-15",
+        "x": 0.531,
+        "y": 0.061
+      },
+      "gi-16": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-16",
+        "x": 0.575,
+        "y": 0.063
+      },
+      "gi-17": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-17",
+        "x": 0.67,
+        "y": 0.067
+      },
+      "gi-18": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-18",
+        "x": 0.757,
+        "y": 0.063
+      },
+      "gi-19": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-19",
+        "x": 0.846,
+        "y": 0.061
+      },
+      "gi-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-2",
+        "x": 0.178,
+        "y": 0.809
+      },
+      "gi-20": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-20",
+        "x": 0.934,
+        "y": 0.007
+      },
+      "gi-21": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-21",
+        "x": 0.198,
+        "y": 0.011
+      },
+      "gi-22": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0145,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-22",
+        "x": 0.055,
+        "y": 0.052
+      },
+      "gi-23": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-23",
+        "x": 0.246,
+        "y": 0.181
+      },
+      "gi-24": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-24",
+        "x": 0.543,
+        "y": 0.131
+      },
+      "gi-25": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-25",
+        "x": 0.581,
+        "y": 0.123
+      },
+      "gi-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-3",
+        "x": 0.19,
+        "y": 0.756
+      },
+      "gi-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-4",
+        "x": 0.675,
+        "y": 0.755
+      },
+      "gi-5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-5",
+        "x": 0.731,
+        "y": 0.794
+      },
+      "gi-6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-6",
+        "x": 0.688,
+        "y": 0.808
+      },
+      "gi-7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-7",
+        "x": 0.047,
+        "y": 0.341
+      },
+      "gi-8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-8",
+        "x": 0.317,
+        "y": 0.372
+      },
+      "gi-9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gi-9",
+        "x": 0.825,
+        "y": 0.258
+      },
+      "left-sling-lower": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "bottom-view"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "left-sling-lower",
+        "x": 0.212,
+        "y": 0.743
+      },
+      "left-sling-upper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "bottom-view"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "left-sling-upper",
+        "x": 0.18,
+        "y": 0.702
+      },
+      "right-sling-lower": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "bottom-view"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "right-sling-lower",
+        "x": 0.657,
+        "y": 0.743
+      },
+      "right-sling-upper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "bottom-view"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "right-sling-upper",
+        "x": 0.686,
+        "y": 0.701
+      }
+    },
+    "read_by": {
+      "date": "2026-12-25",
+      "method": "The socket and post circles of the G.I. drawing are computed from the paths of the PDF page (tools/wiring_drawing.py). On the photograph of the bare underside, the openings of the inserts, slots and holes were found as closed dark outlines and each was looked at on an enlargement. The parts of the other drawings were read on gridded enlargements.",
+      "verification": "The outlines of PDF page 122 were laid over the photograph, and every read was compared with its hole or part there. The number labels of the drawings were never read as a part."
+    },
+    "reflectors": {
+      "left-reflector": {
+        "x": 0.296,
+        "y": 0.276
+      },
+      "right-reflector": {
+        "x": 0.582,
+        "y": 0.208
+      }
+    },
+    "retained_artifacts": {
+      "directory": "ripleys-2004-positions-2026-12-25",
+      "manifest_sha256": "6adbfb663ccae8848830f69613ec7c42d6b0587436e2d7cb28f76cacb5f2befa"
+    },
+    "seed": "tools/seeds/stern/ripleys-2004-register.json",
+    "seed_sha256": "68688f9d00a0d4ce226a3c1d191493eabbb278b6be8dc4d417da376c579a0f02",
+    "table_objects": "tools/seeds/stern/ripleys-2004-spatial.json",
+    "table_objects_sha256": "61eb36ebb8f8461893da1b5fc5795de8066f0c7b85911707bd207bc7b2d26ce6"
   },
   "rejected_candidates": [
     {
@@ -2576,216 +3505,44 @@
   },
   "unresolved_blockers": [
     {
-      "blocker": "The exact table's shared cvpmBallStack does not expose individual normalized seats for trough/stacking switches 11-15.",
-      "devices": {
-        "inputs": [
-          11,
-          12,
-          13,
-          14,
-          15
-        ]
-      }
+      "blocker": "The top view of the head (PDF 114) gives the bulb's place on its bracket. It was laid on two pilot holes of the bare board that are as far apart as the bracket's holes; that they are the bracket's holes is an assumption. A photograph with the head removed shows the bracket and the bulb behind the magnet. Resolution path: a photograph of the bracket on the board from straight above.",
+      "placements": [
+        "device.q28-shrunken-head-flasher.emitter.a"
+      ]
     },
     {
-      "blocker": "The visible lock path has Kicker.Lock and generic triggers but no exact per-seat public sensor mapping for contacts 44-46.",
-      "devices": {
-        "inputs": [
-          44,
-          45,
-          46
-        ]
-      }
+      "blocker": "Photographs of the front and the rear of one removed panel put the column at the same place, but both were read once and no drawing gives it. Resolution path: a second, separate reading of both photographs, or a photograph of another panel.",
+      "placements": [
+        "lamp.76-back-panel-a.emitter",
+        "lamp.77-back-panel-b.emitter",
+        "lamp.78-back-panel-c.emitter"
+      ]
     },
     {
-      "blocker": "Q21's exact table exposes the vari-target assembly but no named reset-coil actuator center.",
-      "devices": {
-        "outputs": [
-          "device.q21-vari-target-reset"
-        ]
-      }
+      "blocker": "The coil location drawing shows the left reflector's neck here, but the reflector swivels on its bracket, and the photograph of a complete machine shows it turned another way. Resolution path: a Stern drawing or bulletin that gives its aim, or matching photographs of two unaltered machines.",
+      "placements": [
+        "gi.master.emitter.gi.46"
+      ]
     },
     {
-      "blocker": "UK-only Q33-Q35 are physical optional posts, but the selected table supplies no named actuator geometry and standard-machine projection is prohibited.",
-      "devices": {
-        "outputs": [
-          "device.aux1-optional-uk-left-up-down-post",
-          "device.aux2-optional-uk-center-up-down-post",
-          "device.aux3-optional-uk-right-up-down-post"
-        ]
-      }
+      "blocker": "The coil location drawing shows the right reflector's neck here, but the reflector swivels on its bracket too. Resolution path: as for the left one.",
+      "placements": [
+        "gi.master.emitter.gi.47"
+      ]
     },
     {
-      "blocker": "The exact table collapses lamps 76-78 to one shared back-panel render anchor, so their three physical multiplicity positions are withheld.",
-      "devices": {
-        "outputs": [
-          "lamp.76-back-panel-a",
-          "lamp.77-back-panel-b",
-          "lamp.78-back-panel-c"
-        ]
-      }
+      "blocker": "The two signs of the back panel have two sockets each. A photograph of the rear of one removed panel shows them; the coil location drawing shows only the signs from above. Resolution path: a second, separate reading of that photograph, or a photograph of another panel's rear.",
+      "placements": [
+        "gi.master.emitter.gi.58",
+        "gi.master.emitter.gi.59",
+        "gi.master.emitter.gi.60",
+        "gi.master.emitter.gi.61"
+      ]
     },
     {
-      "blocker": "The exact callback object Flasher.f25b uses pos_x/pos_y at (949.2284, 733.2511): The selected Flasher is a graphical render helper; its in-bounds pos_x/pos_y and polygon do not establish physical socket evidence, so placement is withheld pending physical/manual corroboration.",
-      "devices": {
-        "outputs": [
-          "device.q25-lower-pops-lower-left-flashers"
-        ]
-      },
-      "source_object": {
-        "filename": "Flasher.f25b.json",
-        "kind": "Flasher",
-        "name": "f25b",
-        "normalized_x": 0.997089,
-        "normalized_y": 0.346691,
-        "property": "pos_x/pos_y",
-        "raw_x": 949.2284,
-        "raw_y": 733.2511
-      }
-    },
-    {
-      "blocker": "The exact callback object Flasher.f26 uses pos_x/pos_y at (319.3331, 479.77786): The selected Flasher is a graphical render helper; its in-bounds pos_x/pos_y and polygon do not establish physical socket evidence, so placement is withheld pending physical/manual corroboration.",
-      "devices": {
-        "outputs": [
-          "device.q26-left-spinner-flasher"
-        ]
-      },
-      "source_object": {
-        "filename": "Flasher.f26.json",
-        "kind": "Flasher",
-        "name": "f26",
-        "normalized_x": 0.335434,
-        "normalized_y": 0.226845,
-        "property": "pos_x/pos_y",
-        "raw_x": 319.3331,
-        "raw_y": 479.77786
-      }
-    },
-    {
-      "blocker": "The exact callback object Flasher.f27 uses pos_x/pos_y at (1052.9128, -514.864): The selected Flasher is a graphical render helper and its point is outside the retained playfield bounds; no polygon centroid, nearby object, or proxy may replace it, and no physical socket is asserted.",
-      "devices": {
-        "outputs": [
-          "device.q27-upper-left-flasher"
-        ]
-      },
-      "source_object": {
-        "filename": "Flasher.f27.json",
-        "kind": "Flasher",
-        "name": "f27",
-        "normalized_x": 1.106001,
-        "normalized_y": -0.243435,
-        "property": "pos_x/pos_y",
-        "raw_x": 1052.9128,
-        "raw_y": -514.864
-      }
-    },
-    {
-      "blocker": "The exact callback object Flasher.f28 uses pos_x/pos_y at (356.0, 409.72217): The selected Flasher is a graphical render helper; its in-bounds pos_x/pos_y and polygon do not establish physical socket evidence, so placement is withheld pending physical/manual corroboration.",
-      "devices": {
-        "outputs": [
-          "device.q28-shrunken-head-flasher"
-        ]
-      },
-      "source_object": {
-        "filename": "Flasher.f28.json",
-        "kind": "Flasher",
-        "name": "f28",
-        "normalized_x": 0.37395,
-        "normalized_y": 0.193722,
-        "property": "pos_x/pos_y",
-        "raw_x": 356.0,
-        "raw_y": 409.72217
-      }
-    },
-    {
-      "blocker": "The exact callback object Flasher.f29 uses pos_x/pos_y at (1463.895, -12.082145): The selected Flasher is a graphical render helper and its point is outside the retained playfield bounds; no polygon centroid, nearby object, or proxy may replace it, and no physical socket is asserted.",
-      "devices": {
-        "outputs": [
-          "device.q29-vari-target-flasher"
-        ]
-      },
-      "source_object": {
-        "filename": "Flasher.f29.json",
-        "kind": "Flasher",
-        "name": "f29",
-        "normalized_x": 1.537705,
-        "normalized_y": -0.005713,
-        "property": "pos_x/pos_y",
-        "raw_x": 1463.895,
-        "raw_y": -12.082145
-      }
-    },
-    {
-      "blocker": "The exact callback object Flasher.f30b uses pos_x/pos_y at (1789.7766, -232.14598): The selected Flasher is a graphical render helper and its point is outside the retained playfield bounds; no polygon centroid, nearby object, or proxy may replace it, and no physical socket is asserted.",
-      "devices": {
-        "outputs": [
-          "device.q30-upper-pops-right-ramp-flashers"
-        ]
-      },
-      "source_object": {
-        "filename": "Flasher.f30b.json",
-        "kind": "Flasher",
-        "name": "f30b",
-        "normalized_x": 1.880017,
-        "normalized_y": -0.109762,
-        "property": "pos_x/pos_y",
-        "raw_x": 1789.7766,
-        "raw_y": -232.14598
-      }
-    },
-    {
-      "blocker": "The exact callback object Flasher.f31 uses pos_x/pos_y at (412.66653, 460.83322): The selected Flasher is a graphical render helper; its in-bounds pos_x/pos_y and polygon do not establish physical socket evidence, so placement is withheld pending physical/manual corroboration.",
-      "devices": {
-        "outputs": [
-          "device.q31-right-spinner-flasher"
-        ]
-      },
-      "source_object": {
-        "filename": "Flasher.f31.json",
-        "kind": "Flasher",
-        "name": "f31",
-        "normalized_x": 0.433473,
-        "normalized_y": 0.217888,
-        "property": "pos_x/pos_y",
-        "raw_x": 412.66653,
-        "raw_y": 460.83322
-      }
-    },
-    {
-      "blocker": "The exact callback object Flasher.f32 uses pos_x/pos_y at (1805.2284, 905.2511): The selected Flasher is a graphical render helper and its point is outside the retained playfield bounds; no polygon centroid, nearby object, or proxy may replace it, and no physical socket is asserted.",
-      "devices": {
-        "outputs": [
-          "device.q32-right-ramp-lower-flasher"
-        ]
-      },
-      "source_object": {
-        "filename": "Flasher.f32.json",
-        "kind": "Flasher",
-        "name": "f32",
-        "normalized_x": 1.896248,
-        "normalized_y": 0.428015,
-        "property": "pos_x/pos_y",
-        "raw_x": 1805.2284,
-        "raw_y": 905.2511
-      }
-    },
-    {
-      "blocker": "The exact callback object Flasher.l16 uses pos_x/pos_y at (207.56042, 972.5755): The selected Flasher is a graphical render helper; its in-bounds pos_x/pos_y and polygon do not establish physical socket evidence, so placement is withheld pending physical/manual corroboration.",
-      "devices": {
-        "outputs": [
-          "lamp.16-scoop-arrow"
-        ]
-      },
-      "source_object": {
-        "filename": "Flasher.l16.json",
-        "kind": "Flasher",
-        "name": "l16",
-        "normalized_x": 0.218026,
-        "normalized_y": 0.459847,
-        "property": "pos_x/pos_y",
-        "raw_x": 207.56042,
-        "raw_y": 972.5755
-      }
+      "blocker": "No placement is given. The table has only a flat flasher sprite for it, which is no evidence of a socket. The photograph of a complete machine shows the arrow-shaped sign with its one bulb above the lower bumpers, but no drawing shows the bulb. Resolution path: photographs of the sign from two sides that also show the inserts around it.",
+      "device": "lamp.16-scoop-arrow",
+      "placements": []
     }
   ],
   "version": 1

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import importlib.util
 import json
 import os
@@ -94,8 +95,9 @@ class RipleysDefinitionTests(unittest.TestCase):
 		self.assertEqual("partial", self.definition["coverage"]["status"])
 		self.assertIn("spatial_placement", self.definition["coverage"]["missing"])
 		self.assertEqual("unknown", self.definition["coverage"]["dimensions"]["spatial_placement"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertEqual("complete", self.definition["knowledge"]["status"])
-		self.assertEqual({"conflict.ripleys.uk-table-scope", "conflict.ripleys-q24-script-revision"}, {conflict["id"] for conflict in self.definition["conflicts"]})
+		self.assertEqual([("conflict.ripleys-q24-script-revision", "ignored")], [(conflict["id"], conflict["status"]) for conflict in self.definition["conflicts"]])
 		expected = {f"rip{version}{language}" for version in ("300", "301", "302", "310") for language in ("", "f", "g", "i", "l")} | {f"ripleys{language}" for language in ("", "f", "g", "i", "l")}
 		self.assertEqual(expected, {driver["id"] for driver in self.definition["drivers"]})
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
@@ -155,55 +157,81 @@ class RipleysDefinitionTests(unittest.TestCase):
 		self.assertEqual("optional", outputs[24]["availability"])
 		self.assertIn("deliberately comments out", outputs[24]["physical"]["notes"])
 
-	def test_exact_uk_table_spatial_overlay_is_partial_and_multiplicity_safe(self) -> None:
+	def test_every_device_but_one_has_a_place_and_ten_stay_observed(self) -> None:
 		switches = bindings(self.definition, "inputs", "pinmame.input.switch")
 		outputs = bindings(self.definition, "outputs", "pinmame.output.solenoid")
 		lamps = bindings(self.definition, "outputs", "pinmame.output.lamp")
 		gi = bindings(self.definition, "outputs", "pinmame.output.gi")
 		self.assertEqual("vpx-table.ripleys-jpsalas-1.0.3-uk", self.definition["sources"][2]["id"])
 		self.assertEqual("6c66b8cc355039ae9a4d615608802a92cd087782b16429569c87123894aadc48", self.definition["sources"][2]["sha256"])
-		self.assertEqual(2, len(switches[32]["spatial"]["placements"]))
-		self.assertEqual([(0.622044, 0.247893), (0.622044, 0.248008), (0.622044, 0.247893)], [(switches[address]["spatial"]["placements"][0]["x"], switches[address]["spatial"]["placements"][0]["y"]) for address in (41, 42, 43)])
-		self.assertEqual(1, len(outputs[25]["spatial"]["placements"]))
-		self.assertEqual(1, len(outputs[28]["spatial"]["placements"]))
-		self.assertEqual(1, len(outputs[30]["spatial"]["placements"]))
-		self.assertEqual(39, len(gi[0]["spatial"]["placements"]))
-		self.assertNotIn("spatial", switches[11])
-		self.assertNotIn("spatial", switches[44])
-		self.assertNotIn("spatial", outputs[21])
-		self.assertNotIn("spatial", outputs[33])
-		self.assertNotIn("spatial", lamps[76])
+		devices = [*self.definition["inputs"], *self.definition["outputs"]]
+		self.assertEqual(["lamp.16-scoop-arrow"], [device["id"] for device in devices if "spatial" not in device])
+		self.assertIn("No placement is given.", lamps[16]["physical"]["notes"])
+		self.assertIn("Resolution path:", lamps[16]["physical"]["notes"])
+		devices = [device for device in devices if "spatial" in device]
 		self.assertEqual("no_physical_device", outputs[24]["spatial"]["reason"])
 		self.assertEqual("cabinet_or_service", lamps[80]["spatial"]["reason"])
+		observed = {placement["id"] for device in devices for placement in device["spatial"].get("placements", []) if placement["provenance"]["status"] == "observed"}
+		self.assertEqual(
+			{f"gi.master.emitter.gi.{number}" for number in (46, 47, 58, 59, 60, 61)} | {"device.q28-shrunken-head-flasher.emitter.a", "lamp.76-back-panel-a.emitter", "lamp.77-back-panel-b.emitter", "lamp.78-back-panel-c.emitter"},
+			observed,
+		)
+		for device in devices:
+			if any(placement["id"] in observed for placement in device["spatial"].get("placements", [])):
+				self.assertEqual("observed", device["spatial"]["status"])
+				self.assertIn("Resolution path:", device["physical"]["notes"])
+		self.assertEqual((2, 2, 2), tuple(len(switches[address]["spatial"]["placements"]) for address in (32, 59, 62)))
+		self.assertEqual((2, 1, 2), tuple(len(outputs[address]["spatial"]["placements"]) for address in (25, 28, 30)))
+		self.assertEqual(41, len(gi[0]["spatial"]["placements"]))
+		self.assertEqual([1, 2, 3, 5, 6, 7, 8, 11, 14, 15, 17, 18, 19, 20, 23, 25, 27, 30, 38, *range(40, 62)], [int(placement["id"].rsplit(".", 1)[1]) for placement in gi[0]["spatial"]["placements"]])
 		report = load_json(SPATIAL_REPORT_PATH)
 		self.assertEqual("UK model / All-Skill extra-post configuration", report["selected_source"]["edition"])
-		self.assertGreaterEqual(len(report["unresolved_blockers"]), 7)
+		self.assertEqual(observed, {name for blocker in report["unresolved_blockers"] for name in blocker["placements"]})
 		self.assertEqual(self.definition["conflicts"], report["conflicts"])
 
-	def test_spatial_placements_emit_exact_canonical_coordinates_without_generator_metadata(self) -> None:
+	def test_places_are_the_parts_own(self) -> None:
 		outputs = bindings(self.definition, "outputs", "pinmame.output.solenoid")
 		switches = bindings(self.definition, "inputs", "pinmame.input.switch")
-		lamps = bindings(self.definition, "outputs", "pinmame.output.lamp")
 		for device in [*self.definition["inputs"], *self.definition["outputs"]]:
 			for placement in device.get("spatial", {}).get("placements", []):
 				self.assertNotIn("source_object", placement)
-		self.assertEqual((0.371736, 0.156804), (switches[23]["spatial"]["placements"][0]["x"], switches[23]["spatial"]["placements"][0]["y"]))
-		self.assertEqual((0.107415, 0.581115), (switches[24]["spatial"]["placements"][0]["x"], switches[24]["spatial"]["placements"][0]["y"]))
-		self.assertEqual((0.193871, 0.443975), (outputs[25]["spatial"]["placements"][0]["x"], outputs[25]["spatial"]["placements"][0]["y"]))
-		self.assertEqual((0.371927, 0.160119), (outputs[28]["spatial"]["placements"][0]["x"], outputs[28]["spatial"]["placements"][0]["y"]))
-		self.assertEqual((0.765534, 0.164089), (outputs[30]["spatial"]["placements"][0]["x"], outputs[30]["spatial"]["placements"][0]["y"]))
+
+		def places(device: dict[str, object]) -> list[tuple[float, float]]:
+			return [(placement["x"], placement["y"]) for placement in device["spatial"]["placements"]]
+
+		for device, expected in (
+			(switches[23], [(0.371736, 0.156804)]), (switches[24], [(0.107415, 0.581115)]), (switches[18], [(0.196, 0.111)]), (switches[28], [(0.397, 0.478)]), (switches[53], [(0.945, 0.312)]),
+			(switches[11], [(0.72, 0.906)]), (switches[14], [(0.855, 0.872)]), (switches[42], [(0.603, 0.314)]),
+			(switches[44], [(0.878, 0.673)]), (switches[45], [(0.878, 0.693)]), (switches[46], [(0.878, 0.717)]),
+			(outputs[4], [(0.063, 0.144)]), (outputs[21], [(0.666, 0.235)]), (outputs[25], [(0.193871, 0.443975), (0.037595, 0.628778)]), (outputs[28], [(0.364, 0.112)]),
+			(outputs[30], [(0.765534, 0.164089), (0.926, 0.191)]), (outputs[33], [(0.067, 0.675)]), (outputs[34], [(0.434, 0.878)]), (outputs[35], [(0.798, 0.675)]),
+		):
+			for place, wanted in zip(places(device), expected, strict=True):
+				self.assertAlmostEqual(wanted[0], place[0], delta=0.0015, msg=device["id"])
+				self.assertAlmostEqual(wanted[1], place[1], delta=0.0015, msg=device["id"])
+		self.assertEqual(places(outputs[1]), places(switches[14]))
+		self.assertEqual(places(outputs[2]), places(switches[16]))
+		self.assertEqual(places(outputs[19]), places(switches[24]))
+		self.assertEqual(places(outputs[3]), places(switches[52]))
+
+	def test_uk_deflectors_and_adjustable_outlane_posts_are_told_apart(self) -> None:
+		outputs = bindings(self.definition, "outputs", "pinmame.output.solenoid")
+		for address in (33, 34, 35):
+			self.assertEqual("optional", outputs[address]["availability"])
+			self.assertIn("is on a photograph", outputs[address]["physical"]["notes"])
+		for address in (33, 35):
+			self.assertIn("UK ball deflector", outputs[address]["physical"]["notes"])
+			self.assertIn("not the adjustable outlane post", outputs[address]["physical"]["notes"])
+		self.assertIn("UK ball deflectors and adjustable outlane posts are two different parts", self.knowledge)
+
+	def test_table_audit_keeps_flasher_sprites_out_of_the_evidence(self) -> None:
 		report = load_json(SPATIAL_REPORT_PATH)
 		self.assertEqual(SPATIAL_GENERATOR.EXTRACTION_MANIFEST_SHA256, report["selected_source"]["extraction_manifest_sha256"])
-		audit = {(record.get("device_id"), record["name"]): record for record in report["object_audit"]}
-		self.assertEqual("validated", audit[(switches[23]["id"], "SMagnet")]["status"])
-		self.assertEqual("validated", audit[(switches[24]["id"], "IMagnet")]["status"])
-		self.assertEqual("Light", audit[(outputs[28]["id"], "f28a")]["kind"])
-		self.assertIn("graphical render helper", audit[(outputs[26]["id"], "f26")]["reason"])
-		self.assertIn("graphical render helper", audit[(lamps[16]["id"], "l16")]["reason"])
+		audit = {record["name"]: record for record in report["object_audit"]}
+		self.assertEqual("validated", audit["SMagnet"]["status"])
+		self.assertEqual("Light", audit["f28a"]["kind"])
+		self.assertIn("graphical render helper", audit["f26"]["reason"])
 		self.assertEqual({"f25b", "f26", "f27", "f28", "f29", "f30b", "f31", "f32", "l16"}, {record["name"] for record in report["object_audit"] if record["status"] == "unresolved" and record["kind"] == "Flasher"})
-		for address in (26, 27, 29, 31, 32):
-			self.assertNotIn("spatial", outputs[address])
-		self.assertNotIn("spatial", lamps[16])
 
 	def test_lamps_flashers_gi_and_native_displays_are_complete(self) -> None:
 		lamps = bindings(self.definition, "outputs", "pinmame.output.lamp")
@@ -366,6 +394,80 @@ class RipleysDefinitionTests(unittest.TestCase):
 			gamedata.write_bytes(original_gamedata.replace(b'"right": 952.0', b'"right": 953.0', 1))
 			with self.assertRaisesRegex(ValueError, "manifest mismatch"):
 				SPATIAL_GENERATOR._VPXExtraction(copy)
+
+
+class RipleysRegisterTests(unittest.TestCase):
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.register = SPATIAL_GENERATOR.ripleys_register
+		cls.seed = load_json(ROOT / cls.register.REGISTER_SEED)
+
+	def measure(self, change) -> dict[str, object]:
+		"""Measure with a changed copy of the register seed."""
+		seed = copy.deepcopy(self.seed)
+		change(seed)
+		with tempfile.TemporaryDirectory() as directory:
+			root = Path(directory)
+			for name, value in ((self.register.REGISTER_SEED, seed), (self.register.SPATIAL_SEED, load_json(ROOT / self.register.SPATIAL_SEED))):
+				(root / name).parent.mkdir(parents=True, exist_ok=True)
+				(root / name).write_text(json.dumps(value), encoding="utf-8")
+			return self.register.measure(root)
+
+	def test_record_and_report_hold_the_measured_places(self) -> None:
+		measured = self.register.measure()
+		report = load_json(SPATIAL_REPORT_PATH)
+		self.assertEqual(json.loads(json.dumps(self.register.report(measured))), report["register"])
+		definition = load_json(DEFINITION_PATH)
+		placed = {placement["id"]: placement for device in [*definition["inputs"], *definition["outputs"]] for placement in device.get("spatial", {}).get("placements", [])}
+		fresh = copy.deepcopy(definition)
+		for device in [*fresh["inputs"], *fresh["outputs"]]:
+			device.setdefault("physical", {}).setdefault("notes", "")
+		self.register.apply(fresh, measured)
+		self.assertEqual(placed, {placement["id"]: placement for device in [*fresh["inputs"], *fresh["outputs"]] for placement in device.get("spatial", {}).get("placements", [])})
+		sources = {source["id"]: source for source in definition["sources"]}
+		for source in self.register.sources():
+			self.assertEqual(source, sources[source["id"]])
+
+	def test_fits_stay_close(self) -> None:
+		pages = self.register.measure()["figures"]["pages"]
+		for key in ("underside", "wiring", "bottom-view", "switch-map", "coil-map"):
+			self.assertGreaterEqual(pages[key]["controls"], 36)
+			self.assertLess(pages[key]["leave_one_out_max"], 0.01, key)
+
+	def test_changed_reads_are_refused(self) -> None:
+		def move(page: str, read: str, dx: float) -> object:
+			def change(seed: dict[str, object]) -> None:
+				seed["pages"][page]["reads"][read]["pixel"][0] += dx
+			return change
+
+		for change, message in (
+			(move("underside", "gi-1", 90), "gi-1"),
+			(move("underside", "aux-1", 90), "aux-1"),
+			(move("underside", "slot-57", 90), "slot-57"),
+			(move("bottom-view", "28", 2000), "side-scoop-switch"),
+			(move("underside", "trough-left", 90), "trough-left"),
+			(move("coil-map", "bulb-4", 20), "strip lies"),
+			(move("coil-map", "bulb-1", 100), "out of order"),
+			(lambda seed: seed["panel"]["photographs"]["rear"]["reads"].update({"lamp-76": [900, 1000]}), "disagree"),
+		):
+			with self.subTest(message), self.assertRaisesRegex(ValueError, message):
+				self.measure(change)
+
+	def test_retained_pictures_and_table_objects_are_unchanged(self) -> None:
+		if not any(os.environ.get(name) for name in ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")):
+			self.skipTest("no evidence root is configured")
+		self.register.verify_external()
+		extraction = external_extraction_path()
+		for name, item in load_json(ROOT / self.register.SPATIAL_SEED)["objects"].items():
+			document = json.loads((extraction / "gameitems" / f"{item['type']}.{name}.json").read_bytes().decode("utf-8-sig"))
+			value = next(iter(document.values()))
+			if item["type"] == "Wall":
+				points = value["drag_points"]
+				x, y = (sum(point[axis] for point in points) / len(points) for axis in ("x", "y"))
+			else:
+				point = value.get("center") or value.get("position") or {"x": value.get("pos_x"), "y": value.get("pos_y")}
+				x, y = point["x"], point["y"]
+			self.assertEqual((item["x"], item["y"]), (round(x / 952, 6), round(y / 2115, 6)), name)
 
 
 class RipleysPopBumperGeometryTests(unittest.TestCase):

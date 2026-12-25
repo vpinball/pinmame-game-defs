@@ -1,4 +1,7 @@
-"""Apply reviewed spatial evidence to the fail-closed Ripley's partial."""
+"""Apply reviewed spatial evidence to the fail-closed Ripley's partial.
+
+The retained table places the matrix lamps. ``ripleys_register.py`` places everything else on a bare board and the manual's drawings.
+"""
 
 from __future__ import annotations
 
@@ -18,6 +21,7 @@ for import_root in (ROOT / "src", TOOLS):
 	if str(import_root) not in sys.path:
 		sys.path.insert(0, str(import_root))
 
+import ripleys_register
 from curate_ripleys import KNOWLEDGE, TABLE_SOURCE, build
 from pinmame_game_defs.jsonio import write_json, write_text
 from pinmame_game_defs.spatial import fail_closed_spatial_knowledge, fail_closed_spatial_partial
@@ -179,13 +183,11 @@ class _VPXExtraction:
 		return record
 
 
-def _located_from_objects(device: dict[str, object], role: str, specs: list[_ObjectSpec], extraction: _VPXExtraction, source_refs: tuple[str, ...]) -> list[dict[str, object]]:
+def _located_from_objects(device: dict[str, object], role: str, specs: list[_ObjectSpec], extraction: _VPXExtraction, source_refs: tuple[str, ...]) -> None:
 	placements = []
-	unresolved = []
 	for index, spec in enumerate(specs, start=1):
 		record = extraction.resolve(spec, str(device["id"]))
 		if record is None:
-			unresolved.append(extraction.audit[-1])
 			continue
 		x, y = float(record["normalized_x"]), float(record["normalized_y"])
 		placement_suffix = f".{spec.suffix}" if spec.suffix else (f".{index:02d}" if len(specs) > 1 else "")
@@ -199,16 +201,6 @@ def _located_from_objects(device: dict[str, object], role: str, specs: list[_Obj
 		})
 	if placements:
 		device["spatial"] = {"status": "validated", "placements": placements}
-	return [
-		{
-			"filename": record["filename"],
-			"kind": record["kind"],
-			"name": record["name"],
-			"property": record["property"],
-			"reason": record["reason"],
-		}
-		for record in unresolved
-	]
 
 
 def not_applicable(device: dict[str, object], reason: str, *source_refs: str) -> None:
@@ -296,11 +288,8 @@ LAMP_OBJECTS.update({
 	for address in POP_BUMPER_BODIES["lamp"]
 })
 
-# 76/77/78 (Back Panel A/B/C) stay unresolved. Unlike the six above they have no Light object at
-# all: the table models them only as three Flasher sprites sharing one (x, y) = 0.567396/0.492008,
-# differing solely in stacked height (220/175/130 with rot_x = -90). That is a single vertical
-# panel rather than three distinct bulb positions, the same shape The Simpsons Pinball Party's
-# Mini-DMD sign panel took, so no coordinate is asserted.
+# The table models 76/77/78 (Back Panel A/B/C) only as three Flasher sprites at one place, so their column comes from
+# ripleys_register.py.
 UNRESOLVED_LAMPS = {76, 77, 78}
 
 
@@ -345,25 +334,15 @@ def apply_spatial(definition: dict[str, object], extraction: _VPXExtraction) -> 
 		elif address in CABINET_INPUTS:
 			not_applicable(device, "cabinet_or_service", MANUAL_SOURCE)
 		elif address in UNRESOLVED_INPUTS:
-			device.setdefault("physical", {})["location"] = "Under-playfield or lock assembly; the exact retained table does not expose a named per-address sensor center."
-			device.setdefault("physical", {})["notes"] = "Spatial placement is intentionally withheld until the manual drawing and the exact table's shared ball-stack/lock objects can be reconciled per switch address."
+			device.setdefault("physical", {})["location"] = "Lock lane" if address >= 44 else "Ball trough"
 		elif address in INPUT_OBJECTS:
-			unresolved = _located_from_objects(device, "sensor", INPUT_OBJECTS[address], extraction, (TABLE_SOURCE,))
-			if unresolved:
-				device.setdefault("physical", {})["notes"] = (
-					"The selected exact callback object has no in-bounds point under its retained extraction property "
-					f"({', '.join(item['kind'] + '.' + item['name'] + ':' + item['property'] for item in unresolved)}); placement is withheld."
-				)
+			_located_from_objects(device, "sensor", INPUT_OBJECTS[address], extraction, (TABLE_SOURCE,))
 		else:
 			raise ValueError(f"Ripley's input {group} {address} has no reviewed spatial disposition")
 
-	if switches[32]["physical"].get("quantity") != 2:
-		switches[32]["physical"]["quantity"] = 2
-		switches[32]["physical"]["notes"] = "Two named VPX hit targets share controller switch 32; retain both physical target assemblies and one public input."
-	for address in (41, 42, 43):
-		switches[address].setdefault("physical", {})["notes"] = "The three exact table trigger objects intentionally overlap on the shared vari-target opto board; do not fan them out into guessed positions."
+	switches[32]["physical"]["quantity"] = 2
 	for address in (59, 62):
-		switches[address].setdefault("physical", {})["notes"] = "The exact table exposes one named slingshot collision assembly for the controller address; the manual specifies two parallel physical contacts."
+		switches[address]["physical"]["notes"] = "Two parallel contacts share the address."
 
 	outputs = _by_binding(definition, "outputs", "pinmame.output.solenoid")
 	q_outputs = {
@@ -385,45 +364,26 @@ def apply_spatial(definition: dict[str, object], extraction: _VPXExtraction) -> 
 			device["roles"] = ["cabinet.tournament"] if address == 79 else ["cabinet.start"]
 			not_applicable(device, "cabinet_or_service", MANUAL_SOURCE)
 		elif group == "pinmame.output.lamp" and address in LAMP_OBJECTS:
-			unresolved = _located_from_objects(device, "emitter", LAMP_OBJECTS[address], extraction, (TABLE_SOURCE,))
+			_located_from_objects(device, "emitter", LAMP_OBJECTS[address], extraction, (TABLE_SOURCE,))
 			device.setdefault("physical", {})["quantity"] = 1
 		elif group == "pinmame.output.lamp" and address in UNRESOLVED_LAMPS:
 			device.setdefault("physical", {})["quantity"] = 1
-			device.setdefault("physical", {})["notes"] = "The exact retained table models the three back-panel lamps only as Flasher sprites sharing one position, differing solely in stacked height on a vertical panel, so no per-bulb playfield coordinate is asserted."
 		elif group == "pinmame.output.gi" and address == 0:
-			_located_from_objects(device, "emitter", GI_OBJECTS, extraction, (TABLE_SOURCE,))
-			device.setdefault("physical", {})["notes"] = "The exact table's 39 named GI Light objects are retained as rendered emitter positions. They map to the manual's four separately fused physical strings; duplicate centers are preserved as separate named emitters, not collapsed or reinterpreted as extra controller channels."
+			device.setdefault("physical", {})["notes"] = "One relay switches the manual's four separately fused physical strings; the quantity counts the strings."
 		elif group == "pinmame.output.solenoid" and address == 24:
 			not_applicable(device, "no_physical_device", MANUAL_SOURCE, TABLE_SOURCE)
 			device.setdefault("physical", {})["notes"] = "The official manual identifies Q24 as optional unassigned 5 V. The exact archived table's Q24 routine is sound-only; the retained VPW v1.3 script deliberately comments out its callback. Neither establishes a stock physical knocker."
 		elif group == "pinmame.output.solenoid" and address in {33, 34, 35}:
-			device.setdefault("physical", {})["notes"] = "Optional UK 520-5068 three-post output. The selected exact table is a UK model, but it exposes no named Q33-Q35 actuator geometry; standard-machine projection is forbidden, so spatial placement remains unresolved."
+			device.setdefault("physical", {})["notes"] = "Optional UK hardware on the three-output board 520-5068."
 		elif group == "pinmame.output.solenoid" and q_number in UNRESOLVED_SOLENOIDS:
-			device.setdefault("physical", {})["notes"] = "The exact table exposes the visible vari-target assembly and Q21 callback semantics, but no named reset-coil actuator center. The visible target point is not promoted as a coil location."
+			continue
 		elif group == "pinmame.output.solenoid" and q_number in SOLENOID_OBJECTS:
 			role = "emitter" if kind == "flasher" else "effect"
-			unresolved = _located_from_objects(device, role, SOLENOID_OBJECTS[q_number], extraction, (TABLE_SOURCE,))
-			if unresolved:
-				physical = device.setdefault("physical", {})
-				existing_notes = str(physical.get("notes", "")).strip()
-				blocker_note = (
-					" The selected exact callback object has no meaningful in-playfield point under its retained extraction property "
-					f"({', '.join(item['kind'] + '.' + item['name'] + ':' + item['property'] for item in unresolved)}); its placement is intentionally withheld."
-				)
-				physical["notes"] = f"{existing_notes}{blocker_note}".strip()
-			if kind == "flasher":
-				physical = device.setdefault("physical", {})
-				existing_notes = str(physical.get("notes", "")).strip()
-				spatial_notes = "Each retained position is a direct named Light object used by the exact table's callback; graphical Flasher/Flashm/flare objects are render helpers and are not counted as physical sockets without physical/manual corroboration."
-				physical["notes"] = f"{existing_notes} {spatial_notes}".strip()
+			_located_from_objects(device, role, SOLENOID_OBJECTS[q_number], extraction, (TABLE_SOURCE,))
 		elif group == "pinmame.output.solenoid" and address in q_outputs:
 			raise ValueError(f"Unexpected duplicate physical Q mapping at public address {address}")
 		else:
 			raise ValueError(f"Ripley's output {group} {address} ({kind}) has no reviewed spatial disposition")
-
-	# Q22 is a switched opto emitter, not a decorative lamp, but it is still an
-	# exact physical emitter in the playfield spatial model.
-	q_outputs[22].setdefault("physical", {})["notes"] += " Exact Light.f22 is the switched-ground opto emitter position."
 
 	# The DMD and the three Mini-DMD sign panels are backbox/cabinet devices. The schema restricts
 	# a display's spatial record to `not_applicable` (see $defs/displaySpatial), which is a
@@ -442,77 +402,64 @@ def _assert_contract(definition: dict[str, object]) -> None:
 	for address in (32, 41, 42, 43, 59, 62):
 		if "spatial" not in inputs[address]:
 			raise ValueError(f"Expected exact switch spatial record for {address}")
-	for address, minimum in ((25, 1), (28, 1), (30, 1)):
-		placements = outputs[address].get("spatial", {}).get("placements", [])
-		if len(placements) < minimum:
-			raise ValueError(f"Q{address} requires at least {minimum} exact emitter positions")
-	if len(_by_binding(definition, "outputs", "pinmame.output.gi")[0]["spatial"]["placements"]) != 39:
-		raise ValueError("GI 0 requires all 39 exact table GI Light objects")
-	for collection in (definition["inputs"], definition["outputs"]):
-		for device in collection:
-			for placement in device.get("spatial", {}).get("placements", []):
-				if placement["provenance"]["source_refs"] != [TABLE_SOURCE]:
-					raise ValueError(f"{placement['id']} must use only the exact VPX table as coordinate provenance")
-				if not (0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1):
-					raise ValueError(f"{placement['id']} must retain normalized canonical coordinates")
+	for address, count in ((25, 2), (28, 1), (30, 2)):
+		if len(outputs[address].get("spatial", {}).get("placements", [])) != count:
+			raise ValueError(f"Q{address} requires {count} emitter positions")
+	emitters = _by_binding(definition, "outputs", "pinmame.output.gi")[0]["spatial"]["placements"]
+	if len(emitters) != len(ripleys_register.GI):
+		raise ValueError("GI 0 requires every measured socket")
+	source_ids = {source["id"] for source in definition["sources"]}
+	for device in [*definition["inputs"], *definition["outputs"]]:
+		withheld = (device["binding"]["group"], device["binding"]["device"]) in {(ripleys_register.GROUPS[category], address) for category, address in ripleys_register.WITHHELD}
+		if withheld == ("spatial" in device):
+			raise ValueError(f"{device['id']} has a wrong spatial record")
+		for placement in device.get("spatial", {}).get("placements", []):
+			if not set(placement["provenance"]["source_refs"]) <= source_ids:
+				raise ValueError(f"{placement['id']} cites an unknown source")
+			if not (0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1):
+				raise ValueError(f"{placement['id']} must retain normalized canonical coordinates")
 
 
 CONFLICTS = [
 	{
-		"id": "conflict.ripleys.uk-table-scope",
-		"description": "The selected exact 1.0.3 VPX is explicitly a UK model with All-Skill extra posts. The canonical record covers the shared 2004 physical product plus optional UK hardware, so common named playfield objects are promoted while Q33-Q35 and any UK-only geometry remain unresolved; no standard-machine coordinates are projected from the UK table. Resolution path: a UK-market source that locates the three optional posts rather than only wiring them -- a playfield location drawing or post-kit installation sheet for the 520-5068-01 auxiliary board naming where the 090-5044-00T and 090-5030-00T posts mount, a photograph of a UK-configured playfield showing all three, or a second retained known-working VPX recreation of a UK machine that binds public 33-35 to named actuator objects -- because the retained manual's own UK 3X auxiliary-board pages (PDF 162-166) give wiring only; Ripley's was mass-produced, so a UK operator or owner can supply the photograph and a curator can search the community table archives for the second recreation. Unresolved.",
-		"path": "outputs[pinmame.output.solenoid:33|34|35]",
-		"source_refs": [TABLE_SOURCE, MANUAL_SOURCE, CORE_SOURCE],
-	},
-	{
 		"id": "conflict.ripleys-q24-script-revision",
-		"description": "The exact archived table's Q24 callback invokes a sound-only vpmsolsound routine, while the retained VPW v1.3 script comments out its Q24 SolKnocker callback. The Stern manual calls Q24 an optional unassigned 5 V output. The physical disposition is therefore no stock Q24 device, but the two table scripts are not behavior-identical for an optional external installation. Resolution path: a Stern accessory or parts listing, or a service bulletin, naming what the optional 5 V output at J7-P10 is sold to drive, or a photograph of an unmodified 2004 machine's Whitestar I/O Power Driver board showing whether anything is connected at that pin, either of which an operator or owner of this mass-produced machine can supply; the retained gameplay trace already observed public 24 carrying state, so what is open is physical fitment rather than whether the ROM drives the address. Unresolved.",
+		"status": "ignored",
+		"description": "The exact archived table's Q24 callback plays a knocker sound through vpmsolsound, while the retained VPW v1.3 script comments out its Q24 SolKnocker callback. The Stern manual calls Q24 an optional unassigned 5 V output.",
+		"rationale": "The two table scripts differ, not two claims about the machine: the manual's coil chart leaves the output unassigned, so a stock machine has no device on it and a recreation needs none. Public 24 stays optional.",
 		"path": "outputs[pinmame.output.solenoid:24]",
 		"source_refs": [TABLE_SOURCE, VPX_SOURCE, MANUAL_SOURCE],
 	},
 ]
 
 
-SPATIAL_KNOWLEDGE_APPENDIX = """## Exact-table spatial evidence and fail-closed blockers
+SPATIAL_KNOWLEDGE_APPENDIX = """## Where the parts stand
 
-The exact byte-preserved source for this pass is `Ripley_s Believe It or Not (Stern 2004)1.0.3.vpx`, SHA-256 `6c66b8cc355039ae9a4d615608802a92cd087782b16429569c87123894aadc48`, extracted with vpxtool git:v0.33.3. The retained 1,152-file extraction snapshot has deterministic manifest SHA-256 `79cdb19cd01d46d795b32b7638a0f75c19bf824256de89a879d9d5328ce6b61d`. Its playfield bounds are 952 x 2115; normalized coordinates use x=0 at the left, x=1 at the right, y=0 at the rear/backglass end, and y=1 at the apron. The table identifies itself as the UK model and includes the All-Skill extra-post configuration. It is authoritative for each named common playfield object and for its direct script semantics, but it is not evidence for a standard-machine-only installation.
+The exact byte-preserved table is `Ripley_s Believe It or Not (Stern 2004)1.0.3.vpx`, SHA-256 `6c66b8cc355039ae9a4d615608802a92cd087782b16429569c87123894aadc48`, extracted with vpxtool git:v0.33.3. The retained 1,152-file extraction has the deterministic manifest SHA-256 `79cdb19cd01d46d795b32b7638a0f75c19bf824256de89a879d9d5328ce6b61d`. Its playfield bounds are 952 x 2115; x=0 is the left, y=0 the rear. It places the matrix lamps. Every switch, coil, flasher and G.I. socket was compared with a photograph of a bare board's underside or with the manual's drawings, and the [register seed](../../tools/seeds/stern/ripleys-2004-register.json) holds each point.
 
-The spatial overlay promotes named direct objects for the head/tombstones, spinners, ramps, mini-playfield, magnet optos, scoop/VUK, vari-target optos, shooter, EOS/flipper assemblies, slingshot collision assemblies, six pop bumpers, Q1-Q20/Q22-Q23, direct Q25-Q32 callback objects only where a retained Light or other physical object provides socket evidence, the directly exposed matrix-lamp objects that pass the same rule, and all 39 named GI Light objects. Coordinates are derived from the selected object's exact property: `center` for direct center-bearing objects, `position` for hit targets, and `drag_points.centroid` only for the named slingshot/TopPost collision assemblies. Q25 retains only physical `Light.f25`; its graphical `Flasher.f25b` point is withheld. Q28 uses physical `Light.f28a`, not graphical `Flasher.f28`; Q30 retains its in-bounds `Light.f30` while `Flasher.f30b` is an explicit blocker. Q26, Q31, and lamp 16 remain unlocated pending physical/manual corroboration. All selected `Flasher` objects, including the out-of-bounds f27/f29/f30b/f32 callbacks, are render helpers and are not counted as sockets. Switch 32 retains two named physical target positions under one controller address; switches 41-43 intentionally share the exact overlapping vari-target opto-board anchor; switch 59 and 62 each retain one exact slingshot assembly anchor while their manual quantity remains two parallel contacts.
+- **The table is not the measure everywhere.** Its triggers and kickers for switches 18, 28 and 53, the vari-target optos 41-43, the shaft of diverter Q4 and the light of flasher Q28 stand 0.05 to 0.08 from the real parts, because they mark where its script catches the ball or lights the board. The record has the parts' own places.
+- **Side scoop.** Switch 28 is a lever in the floor of the scoop's channel below the board. The ball passes it on its way to the chamber with switch 29, from which Q12 kicks it up.
+- **Lock.** The levers of switches 44, 45 and 46 reach through one long slot under the lock lane. Q13 pushes the balls out from its front end.
+- **Vari-target.** One small board at the far end of the frame below the playfield holds all three optos. Coil Q21 sits at the frame's rear end and pulls the arm back.
+- **Flashers in inserts.** Q26 shares the round insert at the left spinner with lamp 65, and Q31 the one at the right spinner with lamp 52: two bulbs below each insert. Q27, Q29, Q32, the second bulb of Q25 and the second bulb of Q30 are domes. Q28 is a red #906 wedge bulb inside the Shrunken Head; the head slips over its bracket.
+- **G.I.** The bare board has 25 drilled sockets. Two more bulbs stand in reflectors on brackets, ten along the bottom strip of the back panel and two behind each of the panel's two signs.
+- **UK ball deflectors and adjustable outlane posts are two different parts.** Public 33 and 35 raise a ball deflector through the board before the left and right outlane, and public 34 the center post between the flippers; the manual lists them for machines sold in the United Kingdom. The adjustable outlane post is a fixed post with a rubber, stands in the slot beside the deflector's place and is on every machine. The bare board carries the four pilot holes of each deflector's bracket and the pilot hole of the center post. No fitted deflector is on a photograph.
 
-The definition remains schema-v2 partial. Individual trough/stacking contacts 11-15 have no per-seat geometry in the exact table's shared `cvpmBallStack`; lock contacts 44-46 have no reconciled per-seat sensor objects; Q21 exposes no named reset-coil actuator; graphical Flasher callbacks f25b, f26, f27, f28, f29, f30b, f31, and f32 are withheld as render-helper blockers even when their points are in bounds, while the out-of-bounds points are also withheld rather than replaced by polygon centroids; lamp 16's graphical Flasher.l16 is withheld pending physical/manual corroboration; optional UK Q33-Q35 have no named actuator geometry; and lamps 76-78 are modelled only as three Flasher sprites sharing one position on a vertical back panel, differing solely in stacked height, so they are withheld rather than falsely triplicated. The six pop-bumper lamps 33-35 and 60-62 are now placed on their own bumper bodies, and the four displays now carry controlled not_applicable/cabinet_or_service records rather than no record at all. These are actionable authoring blockers, not plausibility gaps.
+Ten placements are observed, not settled: the two reflectors, which swivel, the four bulbs behind the back panel's signs, back-panel lamps 76-78 and the bulb inside the Shrunken Head. The bulb of the arrow-shaped sign (lamp 16) has no placement. Each device's note says why and what would settle it, and they keep the definition partial.
 
-The exact table's Q24 routine is sound-only, whereas the retained VPW v1.3 script comments out its Q24 callback. The official manual calls Q24 optional unassigned 5 V. The canonical definition therefore marks Q24 `no_physical_device` and records the script conflict without inventing a stock knocker. The exact table's GI callback style also differs from the VPW modulated callback wrapper, but both drive the same public GI 0; the manual's four fused GI strings remain the physical authority.
+The exact table's Q24 routine is sound-only, whereas the retained VPW v1.3 script comments out its Q24 callback. The official manual calls Q24 optional unassigned 5 V, so the definition marks it `no_physical_device` and invents no knocker. The exact table's GI callback style also differs from the VPW modulated callback wrapper, but both drive the same public GI 0; the manual's four fused GI strings remain the physical authority.
 """
 
 
-def _geometry_blockers(audit: list[dict[str, object]]) -> list[dict[str, object]]:
-	blockers = []
-	for record in audit:
-		if record.get("status") != "unresolved":
-			continue
-		device_id = str(record["device_id"])
-		collection = "inputs" if device_id.startswith("switch.") else "outputs"
-		blockers.append({
-			"blocker": (
-				f"The exact callback object {record['kind']}.{record['name']} uses {record['property']} at "
-				f"({record['raw_x']}, {record['raw_y']}): {record['reason']}"
-			),
-			"devices": {collection: [device_id]},
-			"source_object": {key: record[key] for key in ("filename", "kind", "name", "property", "raw_x", "raw_y", "normalized_x", "normalized_y")},
-		})
-	return blockers
-
-
-def _report(definition: dict[str, object], extraction: _VPXExtraction) -> dict[str, object]:
-	located_inputs = [device["id"] for device in definition["inputs"] if device.get("spatial", {}).get("status") == "validated"]
-	located_outputs = [device["id"] for device in definition["outputs"] if device.get("spatial", {}).get("status") == "validated"]
+def _report(definition: dict[str, object], extraction: _VPXExtraction, measured: dict[str, Any], root: Path) -> dict[str, object]:
+	located_inputs = [device["id"] for device in definition["inputs"] if device.get("spatial", {}).get("placements")]
+	located_outputs = [device["id"] for device in definition["outputs"] if device.get("spatial", {}).get("placements")]
 	return {
 		"format": "pinmame-spatial-blockers",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
 		"coordinate_space": "playfield",
 		"coordinate_convention": {"x": "left_to_right", "y": "rear_to_apron"},
-		"evidence_policy": "Exact named VPX objects only; no standard-machine projection from the selected UK model; render helpers and collapsed multiplicity are withheld.",
+		"evidence_policy": "A place is measured on a bare board or on a factory drawing and compared with the exact table's object. Graphical Flasher sprites of the table are never evidence of a socket. What only photographs show stays observed.",
 		"selected_source": {
 			"source_id": TABLE_SOURCE,
 			"original_filename": "Ripley_s Believe It or Not (Stern 2004)1.0.3.vpx",
@@ -535,13 +482,8 @@ def _report(definition: dict[str, object], extraction: _VPXExtraction) -> dict[s
 			{"filename": "Ripley_s Believe It or Not (2004).directb2s", "disposition": "rejected_non_vpx_geometry", "reason": "Backglass media is not a VPX table and cannot provide controller or playfield object geometry."},
 			{"filename": "Ripley_s Believe It or Not (Stern 2004)1.0.3.directb2s", "disposition": "rejected_non_vpx_geometry", "reason": "Backglass media paired with the selected VPX; it is not a source of physical playfield object coordinates."},
 		],
-		"unresolved_blockers": [
-			{"blocker": "The exact table's shared cvpmBallStack does not expose individual normalized seats for trough/stacking switches 11-15.", "devices": {"inputs": [11, 12, 13, 14, 15]}},
-			{"blocker": "The visible lock path has Kicker.Lock and generic triggers but no exact per-seat public sensor mapping for contacts 44-46.", "devices": {"inputs": [44, 45, 46]}},
-			{"blocker": "Q21's exact table exposes the vari-target assembly but no named reset-coil actuator center.", "devices": {"outputs": ["device.q21-vari-target-reset"]}},
-			{"blocker": "UK-only Q33-Q35 are physical optional posts, but the selected table supplies no named actuator geometry and standard-machine projection is prohibited.", "devices": {"outputs": ["device.aux1-optional-uk-left-up-down-post", "device.aux2-optional-uk-center-up-down-post", "device.aux3-optional-uk-right-up-down-post"]}},
-			{"blocker": "The exact table collapses lamps 76-78 to one shared back-panel render anchor, so their three physical multiplicity positions are withheld.", "devices": {"outputs": ["lamp.76-back-panel-a", "lamp.77-back-panel-b", "lamp.78-back-panel-c"]}},
-		] + _geometry_blockers(extraction.audit),
+		"unresolved_blockers": ripleys_register.blockers(definition, measured),
+		"register": ripleys_register.report(measured, root),
 		"object_audit": extraction.audit,
 		"conflicts": CONFLICTS,
 	}
@@ -894,11 +836,15 @@ def generate(root: Path = ROOT) -> None:
 	refuse_if_canonical_definition_exists(author_ready_path)
 	definition = build()
 	definition["conflicts"] = CONFLICTS
+	definition["sources"].extend(ripleys_register.sources(root))
 	apply_spatial(definition, extraction)
+	ripleys_register.verify_external(root)
+	measured = ripleys_register.measure(root)
+	ripleys_register.apply(definition, measured)
 	_assert_contract(definition)
 	definition = fail_closed_spatial_partial(definition)
 	write_json(partial_path, definition)
-	write_json(root / "reports/spatial/stern/ripley-s-believe-it-or-not-2004.json", _report(definition, extraction))
+	write_json(root / "reports/spatial/stern/ripley-s-believe-it-or-not-2004.json", _report(definition, extraction, measured, root))
 	write_json(root / "evidence/vpx/ripleys-exact-table-1.0.3.json", _vpx_script_evidence(definition, resolved_script_path, extraction))
 	knowledge = fail_closed_spatial_knowledge(definition["machine"]["id"], KNOWLEDGE)
 	write_text(root / "knowledge/stern/ripley-s-believe-it-or-not-2004.md", knowledge.rstrip() + "\n\n" + SPATIAL_KNOWLEDGE_APPENDIX.rstrip() + "\n")

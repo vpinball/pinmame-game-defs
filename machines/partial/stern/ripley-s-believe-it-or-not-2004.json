@@ -1,24 +1,16 @@
 {
   "conflicts": [
     {
-      "description": "The selected exact 1.0.3 VPX is explicitly a UK model with All-Skill extra posts. The canonical record covers the shared 2004 physical product plus optional UK hardware, so common named playfield objects are promoted while Q33-Q35 and any UK-only geometry remain unresolved; no standard-machine coordinates are projected from the UK table. Resolution path: a UK-market source that locates the three optional posts rather than only wiring them -- a playfield location drawing or post-kit installation sheet for the 520-5068-01 auxiliary board naming where the 090-5044-00T and 090-5030-00T posts mount, a photograph of a UK-configured playfield showing all three, or a second retained known-working VPX recreation of a UK machine that binds public 33-35 to named actuator objects -- because the retained manual's own UK 3X auxiliary-board pages (PDF 162-166) give wiring only; Ripley's was mass-produced, so a UK operator or owner can supply the photograph and a curator can search the community table archives for the second recreation. Unresolved.",
-      "id": "conflict.ripleys.uk-table-scope",
-      "path": "outputs[pinmame.output.solenoid:33|34|35]",
-      "source_refs": [
-        "vpx-table.ripleys-jpsalas-1.0.3-uk",
-        "manual.stern-ripleys.2004",
-        "pinmame.core.4ec52ff0ac13"
-      ]
-    },
-    {
-      "description": "The exact archived table's Q24 callback invokes a sound-only vpmsolsound routine, while the retained VPW v1.3 script comments out its Q24 SolKnocker callback. The Stern manual calls Q24 an optional unassigned 5 V output. The physical disposition is therefore no stock Q24 device, but the two table scripts are not behavior-identical for an optional external installation. Resolution path: a Stern accessory or parts listing, or a service bulletin, naming what the optional 5 V output at J7-P10 is sold to drive, or a photograph of an unmodified 2004 machine's Whitestar I/O Power Driver board showing whether anything is connected at that pin, either of which an operator or owner of this mass-produced machine can supply; the retained gameplay trace already observed public 24 carrying state, so what is open is physical fitment rather than whether the ROM drives the address. Unresolved.",
+      "description": "The exact archived table's Q24 callback plays a knocker sound through vpmsolsound, while the retained VPW v1.3 script comments out its Q24 SolKnocker callback. The Stern manual calls Q24 an optional unassigned 5 V output.",
       "id": "conflict.ripleys-q24-script-revision",
       "path": "outputs[pinmame.output.solenoid:24]",
+      "rationale": "The two table scripts differ, not two claims about the machine: the manual's coil chart leaves the output unassigned, so a stock machine has no device on it and a recreation needs none. Public 24 stays optional.",
       "source_refs": [
         "vpx-table.ripleys-jpsalas-1.0.3-uk",
         "vpx.ripleys-vpwmod-1.3",
         "manual.stern-ripleys.2004"
-      ]
+      ],
+      "status": "ignored"
     }
   ],
   "controller": {
@@ -37,8 +29,7 @@
       "variant_coverage": "validated"
     },
     "missing": [
-      "spatial_placement",
-      "unresolved_conflicts"
+      "spatial_placement"
     ],
     "status": "partial"
   },
@@ -857,6 +848,7 @@
       "label": "Head stand-up",
       "normally_closed": false,
       "physical": {
+        "notes": "Placement: the retained table's sw9; the photograph of a bare board's underside puts the part 0.009 away.",
         "part_number": "515-5162-08",
         "switch_type": "leaf"
       },
@@ -864,7 +856,10 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -875,7 +870,9 @@
             "id": "switch.9-head-stand-up.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -968,8 +965,8 @@
       "label": "Four-ball trough 1 (left)",
       "normally_closed": false,
       "physical": {
-        "location": "Under-playfield or lock assembly; the exact retained table does not expose a named per-address sensor center.",
-        "notes": "Spatial placement is intentionally withheld until the manual drawing and the exact table's shared ball-stack/lock objects can be reconciled per switch address.",
+        "location": "Ball trough",
+        "notes": "The place is the roller of the microswitch under the ball channel. Placement: 0.56 of the way along the assembly on the switch location drawing (PDF 33), as the trough's side view (PDF 96) draws it; it rests on the manual alone. The slot cut in the bare board ends 0.003 and 0.006 from the one on the bottom view (PDF 122).",
         "part_number": "180-5119-02",
         "switch_type": "microswitch"
       },
@@ -977,7 +974,9 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -985,6 +984,26 @@
       "roles": [
         "ball.position"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.11-four-ball-trough-1-left.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.72,
+            "y": 0.906
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
         "drive_connection": "CN5-P3",
@@ -1015,8 +1034,8 @@
       "label": "Four-ball trough 2",
       "normally_closed": false,
       "physical": {
-        "location": "Under-playfield or lock assembly; the exact retained table does not expose a named per-address sensor center.",
-        "notes": "Spatial placement is intentionally withheld until the manual drawing and the exact table's shared ball-stack/lock objects can be reconciled per switch address.",
+        "location": "Ball trough",
+        "notes": "The place is the roller of the microswitch under the ball channel. Placement: 0.67 of the way along the assembly on the switch location drawing (PDF 33), as the trough's side view (PDF 96) draws it; it rests on the manual alone. The slot cut in the bare board ends 0.003 and 0.006 from the one on the bottom view (PDF 122).",
         "part_number": "180-5119-02",
         "switch_type": "microswitch"
       },
@@ -1024,7 +1043,9 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1032,6 +1053,26 @@
       "roles": [
         "ball.position"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.12-four-ball-trough-2.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.765,
+            "y": 0.895
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
         "drive_connection": "CN5-P3",
@@ -1062,8 +1103,8 @@
       "label": "Four-ball trough 3",
       "normally_closed": false,
       "physical": {
-        "location": "Under-playfield or lock assembly; the exact retained table does not expose a named per-address sensor center.",
-        "notes": "Spatial placement is intentionally withheld until the manual drawing and the exact table's shared ball-stack/lock objects can be reconciled per switch address.",
+        "location": "Ball trough",
+        "notes": "The place is the roller of the microswitch under the ball channel. Placement: 0.80 of the way along the assembly on the switch location drawing (PDF 33), as the trough's side view (PDF 96) draws it; it rests on the manual alone. The slot cut in the bare board ends 0.003 and 0.006 from the one on the bottom view (PDF 122).",
         "part_number": "180-5119-02",
         "switch_type": "microswitch"
       },
@@ -1071,7 +1112,9 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1079,6 +1122,26 @@
       "roles": [
         "ball.position"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.13-four-ball-trough-3.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.81,
+            "y": 0.883
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
         "drive_connection": "CN5-P3",
@@ -1110,15 +1173,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "515-0173-00 transmitter + 515-0174-00 receiver",
-        "location": "Under-playfield or lock assembly; the exact retained table does not expose a named per-address sensor center.",
-        "notes": "Spatial placement is intentionally withheld until the manual drawing and the exact table's shared ball-stack/lock objects can be reconciled per switch address.",
+        "location": "Ball trough",
+        "notes": "The place is the hole over the up-kicker, in which the ball stands. Placement: 0.91 of the way along the assembly on the switch location drawing (PDF 33), as the trough's side view (PDF 96) draws it; it rests on the manual alone. The slot cut in the bare board ends 0.003 and 0.006 from the one on the bottom view (PDF 122).",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1126,6 +1191,26 @@
       "roles": [
         "ball.position"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.14-four-ball-trough-4-vuk-opto.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.855,
+            "y": 0.872
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
         "drive_connection": "CN5-P3",
@@ -1156,15 +1241,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "515-0173-00 transmitter + 515-0174-00 receiver",
-        "location": "Under-playfield or lock assembly; the exact retained table does not expose a named per-address sensor center.",
-        "notes": "Spatial placement is intentionally withheld until the manual drawing and the exact table's shared ball-stack/lock objects can be reconciled per switch address.",
+        "location": "Ball trough",
+        "notes": "The place is the hole over the up-kicker, in which the ball stands. Its beam runs above that of switch 14. Placement: 0.91 of the way along the assembly on the switch location drawing (PDF 33), as the trough's side view (PDF 96) draws it; it rests on the manual alone. The slot cut in the bare board ends 0.003 and 0.006 from the one on the bottom view (PDF 122).",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1172,6 +1259,26 @@
       "roles": [
         "ball.path"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.15-four-ball-stacking-opto.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.855,
+            "y": 0.872
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
         "drive_connection": "CN5-P3",
@@ -1201,6 +1308,7 @@
       "label": "Shooter lane",
       "normally_closed": false,
       "physical": {
+        "notes": "The place is that of the ball resting on the switch's lever. Placement: the retained table's swPlunger; the bottom view (PDF 122) puts the part 0.018 away.",
         "part_number": "180-5157-00",
         "switch_type": "leaf"
       },
@@ -1208,7 +1316,9 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1222,7 +1332,9 @@
             "id": "switch.16-shooter-lane.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -1263,6 +1375,7 @@
       "label": "Tombstone 1",
       "normally_closed": false,
       "physical": {
+        "notes": "Placement: the retained table's sw17; the photograph of a bare board's underside puts the part 0.004 away.",
         "part_number": "515-5162-08",
         "switch_type": "leaf"
       },
@@ -1270,7 +1383,10 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1281,7 +1397,9 @@
             "id": "switch.17-tombstone-1.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -1323,13 +1441,15 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-6775-00 transceiver pair",
+        "notes": "The place is the middle between the two opto boards at the ball's path. The table's trigger, about 0.08 away, stands beyond them. Placement: measured on the switch location drawing (PDF 33); it rests on one drawing alone.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1343,14 +1463,15 @@
             "id": "switch.18-super-jackpot-opto.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.131382,
-            "y": 0.056658
+            "x": 0.196,
+            "y": 0.111
           }
         ],
         "status": "validated"
@@ -1384,6 +1505,7 @@
       "label": "Tombstone 5",
       "normally_closed": false,
       "physical": {
+        "notes": "Placement: the retained table's sw19; the photograph of a bare board's underside puts the part 0.005 away.",
         "part_number": "515-5162-08",
         "switch_type": "leaf"
       },
@@ -1391,7 +1513,10 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1402,7 +1527,9 @@
             "id": "switch.19-tombstone-5.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -1443,6 +1570,7 @@
       "label": "Left spinner",
       "normally_closed": false,
       "physical": {
+        "notes": "Placement: the retained table's sw20; the switch location drawing (PDF 33) puts the part 0.011 away.",
         "part_number": "180-5010-04",
         "switch_type": "leaf"
       },
@@ -1450,7 +1578,9 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1461,7 +1591,9 @@
             "id": "switch.20-left-spinner.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -1502,6 +1634,7 @@
       "label": "Right spinner",
       "normally_closed": false,
       "physical": {
+        "notes": "Placement: the retained table's sw21; the switch location drawing (PDF 33) puts the part 0.011 away.",
         "part_number": "180-5010-04",
         "switch_type": "leaf"
       },
@@ -1509,7 +1642,9 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1520,7 +1655,9 @@
             "id": "switch.21-right-spinner.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -1561,6 +1698,7 @@
       "label": "Tombstone 4",
       "normally_closed": false,
       "physical": {
+        "notes": "Placement: the retained table's sw22; the photograph of a bare board's underside puts the part 0.001 away.",
         "part_number": "515-5967-06",
         "switch_type": "leaf"
       },
@@ -1568,7 +1706,10 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1579,7 +1720,9 @@
             "id": "switch.22-tombstone-4.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -1621,13 +1764,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-6775-00 transceiver pair",
+        "notes": "The opto looks along the magnet's core. Placement: the retained table's SMagnet; the photograph of a bare board's underside puts the part 0.014 away.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1641,7 +1788,9 @@
             "id": "switch.23-shrunken-head-opto.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -1683,13 +1832,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-6775-00 transceiver pair",
+        "notes": "The opto looks along the magnet's core. Placement: the retained table's IMagnet; the photograph of a bare board's underside puts the part 0.008 away.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1703,7 +1856,9 @@
             "id": "switch.24-idol-eye-opto.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -1744,6 +1899,7 @@
       "label": "Lower left pop bumper",
       "normally_closed": false,
       "physical": {
+        "notes": "The place is the bumper's centre. Placement: the retained table's Bumper4; the photograph of a bare board's underside puts the part 0.006 away.",
         "part_number": "180-5015-03",
         "switch_type": "leaf"
       },
@@ -1751,7 +1907,10 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1762,7 +1921,9 @@
             "id": "switch.25-lower-left-pop-bumper.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -1803,6 +1964,7 @@
       "label": "Lower right pop bumper",
       "normally_closed": false,
       "physical": {
+        "notes": "The place is the bumper's centre. Placement: the retained table's Bumper5; the photograph of a bare board's underside puts the part 0.007 away.",
         "part_number": "180-5015-03",
         "switch_type": "leaf"
       },
@@ -1810,7 +1972,10 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1821,7 +1986,9 @@
             "id": "switch.26-lower-right-pop-bumper.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -1862,6 +2029,7 @@
       "label": "Lower bottom pop bumper",
       "normally_closed": false,
       "physical": {
+        "notes": "The place is the bumper's centre. Placement: the retained table's Bumper6; the photograph of a bare board's underside puts the part 0.006 away.",
         "part_number": "180-5015-03",
         "switch_type": "leaf"
       },
@@ -1869,7 +2037,10 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1880,7 +2051,9 @@
             "id": "switch.27-lower-bottom-pop-bumper.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -1921,6 +2094,7 @@
       "label": "Side scoop entry",
       "normally_closed": false,
       "physical": {
+        "notes": "The place is the slot for the switch's lever in the floor of the side scoop. The table's kicker, about 0.07 away, only marks where its script takes the ball. Placement: measured on the bottom view (PDF 122); it rests on one drawing alone.",
         "part_number": "180-5183-00",
         "switch_type": "microswitch"
       },
@@ -1928,7 +2102,8 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1942,14 +2117,15 @@
             "id": "switch.28-side-scoop-entry.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.332317,
-            "y": 0.467598
+            "x": 0.397,
+            "y": 0.478
           }
         ],
         "status": "validated"
@@ -1983,6 +2159,7 @@
       "label": "Scoop VUK",
       "normally_closed": false,
       "physical": {
+        "notes": "The place is the chamber that holds the ball. Placement: the retained table's sw29; the bottom view (PDF 122) puts the part 0.003 away.",
         "part_number": "180-5183-00",
         "switch_type": "microswitch"
       },
@@ -1990,7 +2167,9 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2004,7 +2183,9 @@
             "id": "switch.29-scoop-vuk.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -2046,13 +2227,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-6227-02",
+        "notes": "Placement: the retained table's sw30; the photograph of a bare board's underside puts the part 0.002 away.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2066,7 +2251,9 @@
             "id": "switch.30-behind-head.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -2107,6 +2294,7 @@
       "label": "Left ramp make",
       "normally_closed": false,
       "physical": {
+        "notes": "The switch sits on the ramp, its lever across the lane. Placement: the retained table's sw31; the switch location drawing (PDF 33) puts the part 0.019 away.",
         "part_number": "180-5190-28",
         "switch_type": "leaf"
       },
@@ -2114,7 +2302,9 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2128,7 +2318,9 @@
             "id": "switch.31-left-ramp-make.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -2169,7 +2361,7 @@
       "label": "Tombstones 2 and 3",
       "normally_closed": false,
       "physical": {
-        "notes": "Two named VPX hit targets share controller switch 32; retain both physical target assemblies and one public input.",
+        "notes": "Two targets share the address, the one nearer the player first. Placement 1: the retained table's sw32; the bottom view (PDF 122) puts the part 0.002 away. Placement 2: the retained table's sw32a; the bottom view (PDF 122) puts the part 0.004 away.",
         "part_number": "515-5162-08",
         "quantity": 2,
         "switch_type": "leaf"
@@ -2178,7 +2370,9 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2189,7 +2383,9 @@
             "id": "switch.32-tombstones-2-and-3.sensor.a",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -2202,7 +2398,9 @@
             "id": "switch.32-tombstones-2-and-3.sensor.b",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -2244,13 +2442,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-6227-02",
+        "notes": "Placement: the retained table's sw33; the photograph of a bare board's underside puts the part 0.002 away.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2261,7 +2463,9 @@
             "id": "switch.33-bonus-x-inlane-left.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -2303,13 +2507,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-6227-02",
+        "notes": "Placement: the retained table's sw34; the photograph of a bare board's underside puts the part 0.004 away.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2320,7 +2528,9 @@
             "id": "switch.34-bonus-x-inlane-middle.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -2362,13 +2572,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-6227-02",
+        "notes": "Placement: the retained table's sw35; the photograph of a bare board's underside puts the part 0.005 away.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2379,7 +2593,9 @@
             "id": "switch.35-bonus-x-inlane-right.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -2421,13 +2637,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-6227-02",
+        "notes": "Placement: the retained table's sw36; the photograph of a bare board's underside puts the part 0.008 away.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2441,7 +2661,9 @@
             "id": "switch.36-right-orbit.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -2533,6 +2755,7 @@
       "label": "Mini-playfield left",
       "normally_closed": false,
       "physical": {
+        "notes": "Placement: the retained table's sw38; the coil location drawing (PDF 35) puts the part 0.013 away.",
         "part_number": "180-5183-00",
         "switch_type": "leaf"
       },
@@ -2540,7 +2763,9 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2554,7 +2779,9 @@
             "id": "switch.38-mini-playfield-left.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -2595,6 +2822,7 @@
       "label": "Mini-playfield center",
       "normally_closed": false,
       "physical": {
+        "notes": "Placement: the retained table's sw39; the coil location drawing (PDF 35) puts the part 0.018 away.",
         "part_number": "180-5183-00",
         "switch_type": "leaf"
       },
@@ -2602,7 +2830,9 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2616,7 +2846,9 @@
             "id": "switch.39-mini-playfield-center.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -2657,6 +2889,7 @@
       "label": "Mini-playfield right",
       "normally_closed": false,
       "physical": {
+        "notes": "Placement: the retained table's sw40; the coil location drawing (PDF 35) puts the part 0.020 away.",
         "part_number": "180-5183-00",
         "switch_type": "leaf"
       },
@@ -2664,7 +2897,9 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2678,7 +2913,9 @@
             "id": "switch.40-mini-playfield-right.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -2720,14 +2957,15 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "520-5234-00",
-        "notes": "The three exact table trigger objects intentionally overlap on the shared vari-target opto board; do not fan them out into guessed positions.",
+        "notes": "The place is the opto board at the far end of the vari-target's frame, which holds all three optos. The table's three triggers, about 0.07 away, mark points of the moving arm's travel. Placement: 0.82 of the way along the assembly on the bottom view (PDF 122), as the assembly's side view (PDF 105) draws it; it rests on the manual alone.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2741,14 +2979,15 @@
             "id": "switch.41-vari-target-opto-1.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.622044,
-            "y": 0.247893
+            "x": 0.603,
+            "y": 0.314
           }
         ],
         "status": "validated"
@@ -2784,14 +3023,15 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "520-5234-00",
-        "notes": "The three exact table trigger objects intentionally overlap on the shared vari-target opto board; do not fan them out into guessed positions.",
+        "notes": "The place is the opto board at the far end of the vari-target's frame, which holds all three optos. The table's three triggers, about 0.07 away, mark points of the moving arm's travel. Placement: 0.82 of the way along the assembly on the bottom view (PDF 122), as the assembly's side view (PDF 105) draws it; it rests on the manual alone.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2805,14 +3045,15 @@
             "id": "switch.42-vari-target-opto-2.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.622044,
-            "y": 0.248008
+            "x": 0.603,
+            "y": 0.314
           }
         ],
         "status": "validated"
@@ -2848,14 +3089,15 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "520-5234-00",
-        "notes": "The three exact table trigger objects intentionally overlap on the shared vari-target opto board; do not fan them out into guessed positions.",
+        "notes": "The place is the opto board at the far end of the vari-target's frame, which holds all three optos. The table's three triggers, about 0.07 away, mark points of the moving arm's travel. Placement: 0.82 of the way along the assembly on the bottom view (PDF 122), as the assembly's side view (PDF 105) draws it; it rests on the manual alone.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2869,14 +3111,15 @@
             "id": "switch.43-vari-target-opto-3.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.622044,
-            "y": 0.247893
+            "x": 0.603,
+            "y": 0.314
           }
         ],
         "status": "validated"
@@ -2910,8 +3153,8 @@
       "label": "Lock 1 top",
       "normally_closed": false,
       "physical": {
-        "location": "Under-playfield or lock assembly; the exact retained table does not expose a named per-address sensor center.",
-        "notes": "Spatial placement is intentionally withheld until the manual drawing and the exact table's shared ball-stack/lock objects can be reconciled per switch address.",
+        "location": "Lock lane",
+        "notes": "The place is the switch's wire lever in the slot under the lock lane. Placement: measured on the bottom view (PDF 122); it rests on one drawing alone.",
         "part_number": "180-5180-00",
         "switch_type": "microswitch"
       },
@@ -2919,7 +3162,8 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2927,6 +3171,25 @@
       "roles": [
         "ball.position"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.44-lock-1-top.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.878,
+            "y": 0.673
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
         "drive_connection": "CN5-P7",
@@ -2956,8 +3219,8 @@
       "label": "Lock 1 middle",
       "normally_closed": false,
       "physical": {
-        "location": "Under-playfield or lock assembly; the exact retained table does not expose a named per-address sensor center.",
-        "notes": "Spatial placement is intentionally withheld until the manual drawing and the exact table's shared ball-stack/lock objects can be reconciled per switch address.",
+        "location": "Lock lane",
+        "notes": "The place is the switch's wire lever in the slot under the lock lane. Placement: measured on the bottom view (PDF 122); it rests on one drawing alone.",
         "part_number": "180-5179-00",
         "switch_type": "microswitch"
       },
@@ -2965,7 +3228,8 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2973,6 +3237,25 @@
       "roles": [
         "ball.position"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.45-lock-1-middle.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.878,
+            "y": 0.693
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
         "drive_connection": "CN5-P7",
@@ -3002,8 +3285,8 @@
       "label": "Lock 1 bottom",
       "normally_closed": false,
       "physical": {
-        "location": "Under-playfield or lock assembly; the exact retained table does not expose a named per-address sensor center.",
-        "notes": "Spatial placement is intentionally withheld until the manual drawing and the exact table's shared ball-stack/lock objects can be reconciled per switch address.",
+        "location": "Lock lane",
+        "notes": "The place is the switch's wire lever in the slot under the lock lane. Placement: measured on the bottom view (PDF 122); it rests on one drawing alone.",
         "part_number": "180-5178-00",
         "switch_type": "microswitch"
       },
@@ -3011,7 +3294,8 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3019,6 +3303,25 @@
       "roles": [
         "ball.position"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.46-lock-1-bottom.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.878,
+            "y": 0.717
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
         "drive_connection": "CN5-P7",
@@ -3049,13 +3352,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-6227-02",
+        "notes": "Placement: the retained table's sw47; the photograph of a bare board's underside puts the part 0.006 away.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3069,7 +3376,9 @@
             "id": "switch.47-left-jackpot-loop.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -3111,13 +3420,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-6227-02",
+        "notes": "Placement: the retained table's sw48; the photograph of a bare board's underside puts the part 0.009 away.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3131,7 +3444,9 @@
             "id": "switch.48-left-orbit.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -3172,6 +3487,7 @@
       "label": "Upper left pop bumper",
       "normally_closed": false,
       "physical": {
+        "notes": "The place is the bumper's centre. Placement: the retained table's Bumper1; the photograph of a bare board's underside puts the part 0.003 away.",
         "part_number": "180-5015-03",
         "switch_type": "leaf"
       },
@@ -3179,7 +3495,10 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3190,7 +3509,9 @@
             "id": "switch.49-upper-left-pop-bumper.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -3231,6 +3552,7 @@
       "label": "Upper right pop bumper",
       "normally_closed": false,
       "physical": {
+        "notes": "The place is the bumper's centre. Placement: the retained table's Bumper2; the photograph of a bare board's underside puts the part 0.005 away.",
         "part_number": "180-5015-03",
         "switch_type": "leaf"
       },
@@ -3238,7 +3560,10 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3249,7 +3574,9 @@
             "id": "switch.50-upper-right-pop-bumper.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -3290,6 +3617,7 @@
       "label": "Upper bottom pop bumper",
       "normally_closed": false,
       "physical": {
+        "notes": "The place is the bumper's centre. Placement: the retained table's Bumper3; the photograph of a bare board's underside puts the part 0.003 away.",
         "part_number": "180-5015-03",
         "switch_type": "leaf"
       },
@@ -3297,7 +3625,10 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3308,7 +3639,9 @@
             "id": "switch.51-upper-bottom-pop-bumper.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -3349,6 +3682,7 @@
       "label": "Vari-target VUK",
       "normally_closed": false,
       "physical": {
+        "notes": "The place is the hole that holds the ball. Placement: the retained table's sw52; the photograph of a bare board's underside puts the part 0.012 away.",
         "part_number": "180-5116-01",
         "switch_type": "microswitch"
       },
@@ -3356,7 +3690,10 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3370,7 +3707,9 @@
             "id": "switch.52-vari-target-vuk.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -3412,13 +3751,15 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-5190-28",
+        "notes": "The switch sits on the ramp, its lever across the lane. The table's trigger stands about 0.06 further up the lane. Placement: measured on the switch location drawing (PDF 33); it rests on one drawing alone.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3432,14 +3773,15 @@
             "id": "switch.53-right-ramp.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.955255,
-            "y": 0.253975
+            "x": 0.946,
+            "y": 0.311
           }
         ],
         "status": "validated"
@@ -3636,13 +3978,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-6227-02",
+        "notes": "Placement: the retained table's sw57; the photograph of a bare board's underside puts the part 0.003 away.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3653,7 +3999,9 @@
             "id": "switch.57-left-outlane.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -3695,13 +4043,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-6227-02",
+        "notes": "Placement: the retained table's sw58; the photograph of a bare board's underside puts the part 0.003 away.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3712,7 +4064,9 @@
             "id": "switch.58-left-return-lane.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -3753,7 +4107,7 @@
       "label": "Left slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "The exact table exposes one named slingshot collision assembly for the controller address; the manual specifies two parallel physical contacts.",
+        "notes": "Two parallel contacts share the address. The two contacts are the square holes behind the slingshot's rubber, the upper one first. Placement 1: measured on the photograph of a bare board's underside; the bottom view (PDF 122) puts it 0.002 away. Placement 2: measured on the photograph of a bare board's underside; the bottom view (PDF 122) puts it 0.002 away.",
         "part_number": "180-5054-00",
         "quantity": 2,
         "switch_type": "leaf"
@@ -3762,7 +4116,9 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3770,17 +4126,34 @@
       "spatial": {
         "placements": [
           {
-            "id": "switch.59-left-slingshot.sensor",
+            "id": "switch.59-left-slingshot.sensor.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.200825,
-            "y": 0.719714
+            "x": 0.18,
+            "y": 0.702
+          },
+          {
+            "id": "switch.59-left-slingshot.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.212,
+            "y": 0.743
           }
         ],
         "status": "validated"
@@ -3815,13 +4188,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-6227-02",
+        "notes": "Placement: the retained table's sw60; the photograph of a bare board's underside puts the part 0.005 away.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3832,7 +4209,9 @@
             "id": "switch.60-right-outlane.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -3874,13 +4253,17 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "500-6227-02",
+        "notes": "Placement: the retained table's sw61; the photograph of a bare board's underside puts the part 0.005 away.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3891,7 +4274,9 @@
             "id": "switch.61-right-return-lane.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -3932,7 +4317,7 @@
       "label": "Right slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "The exact table exposes one named slingshot collision assembly for the controller address; the manual specifies two parallel physical contacts.",
+        "notes": "Two parallel contacts share the address. The two contacts are the square holes behind the slingshot's rubber, the upper one first. Placement 1: measured on the photograph of a bare board's underside; the bottom view (PDF 122) puts it 0.001 away. Placement 2: measured on the photograph of a bare board's underside; the bottom view (PDF 122) puts it 0.004 away.",
         "part_number": "180-5054-00",
         "quantity": 2,
         "switch_type": "leaf"
@@ -3941,7 +4326,9 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3949,17 +4336,34 @@
       "spatial": {
         "placements": [
           {
-            "id": "switch.62-right-slingshot.sensor",
+            "id": "switch.62-right-slingshot.sensor.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.665007,
-            "y": 0.719714
+            "x": 0.686,
+            "y": 0.701
+          },
+          {
+            "id": "switch.62-right-slingshot.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.657,
+            "y": 0.743
           }
         ],
         "status": "validated"
@@ -4311,7 +4715,7 @@
       "label": "Right flipper end-of-stroke",
       "normally_closed": true,
       "physical": {
-        "notes": "Physical end-of-stroke contact on the flipper; normally closed.",
+        "notes": "Physical end-of-stroke contact on the flipper; normally closed. The place is the pair of contact points on the flipper assembly below the board. Placement: measured on the bottom view (PDF 122); it rests on one drawing alone.",
         "part_number": "180-5149-00",
         "switch_type": "leaf"
       },
@@ -4319,7 +4723,8 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "pinmame.core.4ec52ff0ac13",
-          "vpx.ripleys-vpwmod-1.3"
+          "vpx.ripleys-vpwmod-1.3",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -4333,14 +4738,15 @@
             "id": "switch.81-right-flipper-end-of-stroke.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.592778,
-            "y": 0.835934
+            "x": 0.645,
+            "y": 0.841
           }
         ],
         "status": "validated"
@@ -4428,7 +4834,7 @@
       "label": "Left flipper end-of-stroke",
       "normally_closed": true,
       "physical": {
-        "notes": "Physical end-of-stroke contact on the flipper; normally closed.",
+        "notes": "Physical end-of-stroke contact on the flipper; normally closed. The place is the pair of contact points on the flipper assembly below the board. Placement: measured on the bottom view (PDF 122); it rests on one drawing alone.",
         "part_number": "180-5149-00",
         "switch_type": "leaf"
       },
@@ -4436,7 +4842,8 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "pinmame.core.4ec52ff0ac13",
-          "vpx.ripleys-vpwmod-1.3"
+          "vpx.ripleys-vpwmod-1.3",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -4450,14 +4857,15 @@
             "id": "switch.83-left-flipper-end-of-stroke.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.27365,
-            "y": 0.835934
+            "x": 0.253,
+            "y": 0.864
           }
         ],
         "status": "validated"
@@ -5521,13 +5929,16 @@
       "label": "Trough up-kicker",
       "physical": {
         "location": "Trough up-kicker",
+        "notes": "The place is the hole over the up-kicker, in which the ball stands. Placement: 0.91 of the way along the assembly on the switch location drawing (PDF 33), as the trough's side view (PDF 96) draws it; it rests on the manual alone. The slot cut in the bare board ends 0.003 and 0.006 from the one on the bottom view (PDF 122).",
         "part_number": "090-5044-00B"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -5537,14 +5948,16 @@
             "id": "device.q1-trough-up-kicker.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.87395,
-            "y": 0.86085
+            "x": 0.855,
+            "y": 0.872
           }
         ],
         "status": "validated"
@@ -5581,13 +5994,16 @@
       "label": "Auto-launch",
       "physical": {
         "location": "Auto-launch",
+        "notes": "The coil strikes the ball that rests on shooter-lane switch 16, so the place is that switch. Placement: the retained table's swPlunger; the bottom view (PDF 122) puts the part 0.018 away.",
         "part_number": "090-5001-00B"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -5597,14 +6013,16 @@
             "id": "device.q2-auto-launch.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.949538,
-            "y": 0.977563
+            "x": 0.948693,
+            "y": 0.894464
           }
         ],
         "status": "validated"
@@ -5641,13 +6059,17 @@
       "label": "Vari-target VUK",
       "physical": {
         "location": "Vari-target VUK",
+        "notes": "Placement: the retained table's sw52; the photograph of a bare board's underside puts the part 0.012 away.",
         "part_number": "090-5036-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -5657,7 +6079,9 @@
             "id": "device.q3-vari-target-vuk.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -5701,13 +6125,15 @@
       "label": "Left ramp diverter",
       "physical": {
         "location": "Left ramp diverter",
+        "notes": "The place is the middle of the flap on the ramp. The table's flipper object, about 0.08 away, marks the shaft of its own model. Placement: measured on the coil location drawing (PDF 35); it rests on one drawing alone.",
         "part_number": "090-5031-00"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -5717,14 +6143,15 @@
             "id": "device.q4-left-ramp-diverter.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.008792,
-            "y": 0.089845
+            "x": 0.063,
+            "y": 0.144
           }
         ],
         "status": "validated"
@@ -5761,13 +6188,16 @@
       "label": "Right ramp diverter",
       "physical": {
         "location": "Right ramp diverter",
+        "notes": "The place is the middle of the flap on the ramp. Placement: the retained table's LockDiverter; the coil location drawing (PDF 35) puts the part 0.019 away.",
         "part_number": "090-5031-00"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -5777,7 +6207,9 @@
             "id": "device.q5-right-ramp-diverter.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -5821,13 +6253,17 @@
       "label": "Lower left pop bumper",
       "physical": {
         "location": "Lower left pop bumper",
+        "notes": "The place is the bumper's centre. Placement: the retained table's Bumper4; the photograph of a bare board's underside puts the part 0.006 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -5837,7 +6273,9 @@
             "id": "device.q6-lower-left-pop-bumper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -5881,13 +6319,17 @@
       "label": "Lower right pop bumper",
       "physical": {
         "location": "Lower right pop bumper",
+        "notes": "The place is the bumper's centre. Placement: the retained table's Bumper5; the photograph of a bare board's underside puts the part 0.007 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -5897,7 +6339,9 @@
             "id": "device.q7-lower-right-pop-bumper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -5941,13 +6385,17 @@
       "label": "Lower bottom pop bumper",
       "physical": {
         "location": "Lower bottom pop bumper",
+        "notes": "The place is the bumper's centre. Placement: the retained table's Bumper6; the photograph of a bare board's underside puts the part 0.006 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -5957,7 +6405,9 @@
             "id": "device.q8-lower-bottom-pop-bumper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -6001,13 +6451,17 @@
       "label": "Upper left pop bumper",
       "physical": {
         "location": "Upper left pop bumper",
+        "notes": "The place is the bumper's centre. Placement: the retained table's Bumper1; the photograph of a bare board's underside puts the part 0.003 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6017,7 +6471,9 @@
             "id": "device.q9-upper-left-pop-bumper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -6061,13 +6517,17 @@
       "label": "Upper right pop bumper",
       "physical": {
         "location": "Upper right pop bumper",
+        "notes": "The place is the bumper's centre. Placement: the retained table's Bumper2; the photograph of a bare board's underside puts the part 0.005 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6077,7 +6537,9 @@
             "id": "device.q10-upper-right-pop-bumper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -6121,13 +6583,17 @@
       "label": "Upper bottom pop bumper",
       "physical": {
         "location": "Upper bottom pop bumper",
+        "notes": "The place is the bumper's centre. The bottom view draws this bumper about 0.04 too far to the left; the holes of the bare board stand where the table has it. Placement: the retained table's Bumper3; the photograph of a bare board's underside puts the part 0.003 away.",
         "part_number": "090-5044-NL"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6137,7 +6603,9 @@
             "id": "device.q11-upper-bottom-pop-bumper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -6181,13 +6649,16 @@
       "label": "Scoop VUK",
       "physical": {
         "location": "Scoop VUK",
+        "notes": "Placement: the retained table's sw29; the bottom view (PDF 122) puts the part 0.003 away.",
         "part_number": "090-5036-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6197,7 +6668,9 @@
             "id": "device.q12-scoop-vuk.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -6241,13 +6714,16 @@
       "label": "Lock kicker",
       "physical": {
         "location": "Lock kicker",
+        "notes": "Placement: the retained table's Lock; the coil location drawing (PDF 35) puts the part 0.005 away.",
         "part_number": "090-5001-00B"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6257,7 +6733,9 @@
             "id": "device.q13-lock-kicker.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -6301,13 +6779,17 @@
       "label": "Upper-right flipper",
       "physical": {
         "location": "Upper-right flipper",
+        "notes": "The place is the flipper's shaft. Placement: the retained table's RightFlipper1; the photograph of a bare board's underside puts the part 0.006 away.",
         "part_number": "090-5067-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6317,7 +6799,9 @@
             "id": "device.q14-upper-right-flipper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -6432,13 +6916,17 @@
       "label": "Left slingshot",
       "physical": {
         "location": "Left slingshot",
+        "notes": "The place is the rubber that the kicker arm strikes. Placement: the retained table's Leftslingshot; the photograph of a bare board's underside puts the part 0.006 away.",
         "part_number": "090-5001-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6448,7 +6936,9 @@
             "id": "device.q17-left-slingshot.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -6492,13 +6982,17 @@
       "label": "Right slingshot",
       "physical": {
         "location": "Right slingshot",
+        "notes": "The place is the rubber that the kicker arm strikes. Placement: the retained table's Rightslingshot; the photograph of a bare board's underside puts the part 0.007 away.",
         "part_number": "090-5001-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6508,7 +7002,9 @@
             "id": "device.q18-right-slingshot.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -6552,13 +7048,17 @@
       "label": "Idol magnet",
       "physical": {
         "location": "Idol magnet",
+        "notes": "The place is the magnet's core. Placement: the retained table's IMagnet; the photograph of a bare board's underside puts the part 0.008 away.",
         "part_number": "090-5042-00"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6568,7 +7068,9 @@
             "id": "device.q19-idol-magnet.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -6612,13 +7114,17 @@
       "label": "Shrunken Head magnet",
       "physical": {
         "location": "Shrunken Head magnet",
+        "notes": "The place is the magnet's core. Placement: the retained table's SMagnet; the photograph of a bare board's underside puts the part 0.014 away.",
         "part_number": "090-5042-00"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6628,7 +7134,9 @@
             "id": "device.q20-shrunken-head-magnet.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -6672,14 +7180,34 @@
       "label": "Vari-target reset",
       "physical": {
         "location": "Vari-target reset",
-        "notes": "The exact table exposes the visible vari-target assembly and Q21 callback semantics, but no named reset-coil actuator center. The visible target point is not promoted as a coil location.",
+        "notes": "The place is the coil at the rear of the vari-target's frame, below the board. Placement: measured on the bottom view (PDF 122); it rests on one drawing alone.",
         "part_number": "090-5031-00-ND"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "register.ripleys.2026-12-25"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.q21-vari-target-reset.effect",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.666,
+            "y": 0.235
+          }
         ],
         "status": "validated"
       },
@@ -6715,13 +7243,16 @@
       "label": "Idol opto LED",
       "physical": {
         "location": "Idol opto LED",
-        "notes": "Switched-ground emitter for the Idol Eye opto path; this is not a decorative playfield lamp. Exact Light.f22 is the switched-ground opto emitter position."
+        "notes": "Switched-ground emitter for the Idol Eye opto path; this is not a decorative playfield lamp. The LED is on the same transceiver board as the sensor of switch 24 (wiring diagram, PDF 118), so it shares that place. Placement: the retained table's IMagnet; the photograph of a bare board's underside puts the part 0.008 away."
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6731,14 +7262,16 @@
             "id": "device.q22-idol-opto-led.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.108212,
-            "y": 0.58503
+            "x": 0.107415,
+            "y": 0.581115
           }
         ],
         "status": "validated"
@@ -6775,13 +7308,17 @@
       "label": "Top post",
       "physical": {
         "location": "Top post",
+        "notes": "Placement: the retained table's TopPost; the photograph of a bare board's underside puts the part 0.003 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6791,7 +7328,9 @@
             "id": "device.q23-top-post.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -6889,7 +7428,7 @@
       "label": "Lower pops / lower-left flashers",
       "physical": {
         "location": "Lower pops / lower-left flashers",
-        "notes": "Two #89 flashers share Q25: the lower-pop and lower-left positions printed as X2 in the manual. The selected exact callback object has no meaningful in-playfield point under its retained extraction property (Flasher.f25b:pos_x/pos_y); its placement is intentionally withheld. Each retained position is a direct named Light object used by the exact table's callback; graphical Flasher/Flashm/flare objects are render helpers and are not counted as physical sockets without physical/manual corroboration.",
+        "notes": "Two #89 flashers share Q25: the lower-pop and lower-left positions printed as X2 in the manual. The insert between the lower bumpers first, then the dome at the left edge. Placement 1: the retained table's f25; the photograph of a bare board's underside puts the part 0.004 away. Placement 2: the retained table's FlasherT1; the coil location drawing (PDF 35) puts the part 0.001 away.",
         "part_number": "165-5000-89",
         "quantity": 2
       },
@@ -6897,7 +7436,10 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6907,7 +7449,9 @@
             "id": "device.q25-lower-pops-lower-left-flashers.emitter.a",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -6915,6 +7459,21 @@
             "space": "playfield",
             "x": 0.193871,
             "y": 0.443975
+          },
+          {
+            "id": "device.q25-lower-pops-lower-left-flashers.emitter.b",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.037595,
+            "y": 0.628778
           }
         ],
         "status": "validated"
@@ -6951,14 +7510,37 @@
       "label": "Left spinner flasher",
       "physical": {
         "location": "Left spinner flasher",
-        "notes": "The selected exact callback object has no meaningful in-playfield point under its retained extraction property (Flasher.f26:pos_x/pos_y); its placement is intentionally withheld. Each retained position is a direct named Light object used by the exact table's callback; graphical Flasher/Flashm/flare objects are render helpers and are not counted as physical sockets without physical/manual corroboration.",
+        "notes": "The bulb stands beside that of lamp 65 below the same round insert at the left spinner. Placement: the retained table's l65; the photograph of a bare board's underside puts the part 0.001 away.",
         "part_number": "165-5000-89"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.q26-left-spinner-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.294653,
+            "y": 0.321484
+          }
         ],
         "status": "validated"
       },
@@ -6994,14 +7576,36 @@
       "label": "Upper-left flasher",
       "physical": {
         "location": "Upper-left flasher",
-        "notes": "The selected exact callback object has no meaningful in-playfield point under its retained extraction property (Flasher.f27:pos_x/pos_y); its placement is intentionally withheld. Each retained position is a direct named Light object used by the exact table's callback; graphical Flasher/Flashm/flare objects are render helpers and are not counted as physical sockets without physical/manual corroboration.",
+        "notes": "The place is the dome in the rear left corner. Placement: measured on the photograph of a bare board's underside; the switch location drawing (PDF 33) puts it 0.008 away.",
         "part_number": "165-5004-00"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.q27-upper-left-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.082,
+            "y": 0.028
+          }
         ],
         "status": "validated"
       },
@@ -7037,14 +7641,17 @@
       "label": "Shrunken Head flasher",
       "physical": {
         "location": "Shrunken Head flasher",
-        "notes": "The selected exact callback object has no meaningful in-playfield point under its retained extraction property (Flasher.f28:pos_x/pos_y); its placement is intentionally withheld. Each retained position is a direct named Light object used by the exact table's callback; graphical Flasher/Flashm/flare objects are render helpers and are not counted as physical sockets without physical/manual corroboration.",
+        "notes": "The place is the bulb inside the Shrunken Head, not the magnet in front of it, where the table's light f28a stands. Placement is observed. The top view of the head (PDF 114) gives the bulb's place on its bracket. It was laid on two pilot holes of the bare board that are as far apart as the bracket's holes; that they are the bracket's holes is an assumption. A photograph with the head removed shows the bracket and the bulb behind the magnet. Resolution path: a photograph of the bracket on the board from straight above.",
         "part_number": "165-5004-02"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photos.ripleys.bare-playfield",
+          "photos.ripleys.machines",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -7054,17 +7661,20 @@
             "id": "device.q28-shrunken-head-flasher.emitter.a",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.bare-playfield",
+                "photos.ripleys.machines",
+                "register.ripleys.2026-12-25"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.371927,
-            "y": 0.160119
+            "x": 0.364,
+            "y": 0.112
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board",
@@ -7098,14 +7708,36 @@
       "label": "Vari-target flasher",
       "physical": {
         "location": "Vari-target flasher",
-        "notes": "The selected exact callback object has no meaningful in-playfield point under its retained extraction property (Flasher.f29:pos_x/pos_y); its placement is intentionally withheld. Each retained position is a direct named Light object used by the exact table's callback; graphical Flasher/Flashm/flare objects are render helpers and are not counted as physical sockets without physical/manual corroboration.",
+        "notes": "The place is the clear dome over the vari-target. Placement: the retained table's FlasherT3; the coil location drawing (PDF 35) puts the part 0.013 away.",
         "part_number": "165-5000-89"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.q29-vari-target-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.587593,
+            "y": 0.280335
+          }
         ],
         "status": "validated"
       },
@@ -7141,14 +7773,17 @@
       "label": "Upper pops / right-ramp flashers",
       "physical": {
         "location": "Upper pops / right-ramp flashers",
-        "notes": "Two flashers share Q30 as printed by the manual's X2 suffix: one #89 under the upper playfield and one #906 on the right ramp. The selected exact callback object has no meaningful in-playfield point under its retained extraction property (Flasher.f30b:pos_x/pos_y); its placement is intentionally withheld. Each retained position is a direct named Light object used by the exact table's callback; graphical Flasher/Flashm/flare objects are render helpers and are not counted as physical sockets without physical/manual corroboration.",
+        "notes": "Two flashers share Q30 as printed by the manual's X2 suffix: one #89 under the upper playfield and one #906 on the right ramp. The insert between the upper bumpers first, then the dome on the right ramp. Placement 1: the retained table's f30; the photograph of a bare board's underside puts the part 0.002 away. Placement 2: measured on the coil location drawing (PDF 35); it rests on one drawing alone.",
         "quantity": 2
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -7158,7 +7793,9 @@
             "id": "device.q30-upper-pops-right-ramp-flashers.emitter.a",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -7166,6 +7803,20 @@
             "space": "playfield",
             "x": 0.765534,
             "y": 0.164089
+          },
+          {
+            "id": "device.q30-upper-pops-right-ramp-flashers.emitter.b",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.926,
+            "y": 0.191
           }
         ],
         "status": "validated"
@@ -7202,14 +7853,37 @@
       "label": "Right spinner flasher",
       "physical": {
         "location": "Right spinner flasher",
-        "notes": "The selected exact callback object has no meaningful in-playfield point under its retained extraction property (Flasher.f31:pos_x/pos_y); its placement is intentionally withheld. Each retained position is a direct named Light object used by the exact table's callback; graphical Flasher/Flashm/flare objects are render helpers and are not counted as physical sockets without physical/manual corroboration.",
+        "notes": "The bulb stands beside that of lamp 52 below the same round insert at the right spinner. Placement: the retained table's l52; the photograph of a bare board's underside puts the part 0.001 away.",
         "part_number": "165-5000-89"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.q31-right-spinner-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.823777,
+            "y": 0.353613
+          }
         ],
         "status": "validated"
       },
@@ -7245,14 +7919,36 @@
       "label": "Right-ramp lower flasher",
       "physical": {
         "location": "Right-ramp lower flasher",
-        "notes": "The selected exact callback object has no meaningful in-playfield point under its retained extraction property (Flasher.f32:pos_x/pos_y); its placement is intentionally withheld. Each retained position is a direct named Light object used by the exact table's callback; graphical Flasher/Flashm/flare objects are render helpers and are not counted as physical sockets without physical/manual corroboration.",
+        "notes": "The place is the dome beside the lower end of the right ramp. Placement: the retained table's FlasherT2; the coil location drawing (PDF 35) puts the part 0.005 away.",
         "part_number": "165-5004-00"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "register.ripleys.2026-12-25"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.q32-right-ramp-lower-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.950023,
+            "y": 0.713098
+          }
         ],
         "status": "validated"
       },
@@ -7288,13 +7984,35 @@
       "label": "Optional UK left up/down post",
       "physical": {
         "location": "Optional UK left up/down post",
-        "notes": "Optional UK 520-5068 three-post output. The selected exact table is a UK model, but it exposes no named Q33-Q35 actuator geometry; standard-machine projection is forbidden, so spatial placement remains unresolved.",
+        "notes": "Optional UK hardware on the three-output board 520-5068. It is the UK ball deflector, which rises through the board before the outlane. It is not the adjustable outlane post, a fixed post with a rubber that every machine has and that stands in the slot beside it. The bare board carries the four pilot holes of the deflector's bracket 535-6857-02, and the place is where their diagonals cross, beside the middle pilot hole. The coil location drawing (PDF 35) shows the coil there too. No fitted deflector is on a photograph. Placement: measured on the photograph of a bare board's underside; the G.I. wiring drawing (PDF 120) puts it 0.002 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.aux1-optional-uk-left-up-down-post.effect",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.067,
+            "y": 0.675
+          }
         ],
         "status": "validated"
       },
@@ -7330,13 +8048,35 @@
       "label": "Optional UK center up/down post",
       "physical": {
         "location": "Optional UK center up/down post",
-        "notes": "Optional UK 520-5068 three-post output. The selected exact table is a UK model, but it exposes no named Q33-Q35 actuator geometry; standard-machine projection is forbidden, so spatial placement remains unresolved.",
+        "notes": "Optional UK hardware on the three-output board 520-5068. It is the UK center post between the flippers. The bare board has its pilot hole, but not the holes of its bracket. No fitted post is on a photograph. Placement: measured on the photograph of a bare board's underside; the G.I. wiring drawing (PDF 120) puts it 0.002 away.",
         "part_number": "090-5030-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.aux2-optional-uk-center-up-down-post.effect",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.434,
+            "y": 0.878
+          }
         ],
         "status": "validated"
       },
@@ -7372,13 +8112,35 @@
       "label": "Optional UK right up/down post",
       "physical": {
         "location": "Optional UK right up/down post",
-        "notes": "Optional UK 520-5068 three-post output. The selected exact table is a UK model, but it exposes no named Q33-Q35 actuator geometry; standard-machine projection is forbidden, so spatial placement remains unresolved.",
+        "notes": "Optional UK hardware on the three-output board 520-5068. It is the UK ball deflector, which rises through the board before the outlane. It is not the adjustable outlane post, a fixed post with a rubber that every machine has and that stands in the slot beside it. The bare board carries the four pilot holes of the deflector's bracket 535-6857-02, and the place is where their diagonals cross, beside the middle pilot hole. The coil location drawing (PDF 35) shows the coil there too. No fitted deflector is on a photograph. Placement: measured on the photograph of a bare board's underside; the G.I. wiring drawing (PDF 120) puts it 0.001 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.aux3-optional-uk-right-up-down-post.effect",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.798,
+            "y": 0.675
+          }
         ],
         "status": "validated"
       },
@@ -7765,14 +8527,17 @@
       "label": "Right flipper",
       "physical": {
         "location": "Right flipper",
-        "notes": "Physical Q16 is removed from standard public 16 and exposed through lower-right power/canonical addresses 45/46. Bind the single physical device to public 46, matching the proven table's sLRFlipper callback; public 45 is its power-phase compatibility state, not another coil.",
+        "notes": "Physical Q16 is removed from standard public 16 and exposed through lower-right power/canonical addresses 45/46. Bind the single physical device to public 46, matching the proven table's sLRFlipper callback; public 45 is its power-phase compatibility state, not another coil. The place is the flipper's shaft. Placement: the retained table's RightFlipper; the photograph of a bare board's underside puts the part 0.006 away.",
         "part_number": "090-5032-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -7782,7 +8547,9 @@
             "id": "device.q16-right-flipper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -7862,14 +8629,17 @@
       "label": "Left flipper",
       "physical": {
         "location": "Left flipper",
-        "notes": "Physical Q15 is removed from standard public 15 and exposed through lower-left power/canonical addresses 47/48. Bind the single physical device to public 48, matching the proven table's sLLFlipper callback; public 47 is its power-phase compatibility state, not another coil.",
+        "notes": "Physical Q15 is removed from standard public 15 and exposed through lower-left power/canonical addresses 47/48. Bind the single physical device to public 48, matching the proven table's sLLFlipper callback; public 47 is its power-phase compatibility state, not another coil. The place is the flipper's shaft. Placement: the retained table's LeftFlipper; the photograph of a bare board's underside puts the part 0.004 away.",
         "part_number": "090-5032-00T"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-ripleys.2004",
           "vpx.ripleys-vpwmod-1.3",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "vpx-table.ripleys-jpsalas-1.0.3-uk",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
       },
@@ -7879,7 +8649,9 @@
             "id": "device.q15-left-flipper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "vpx-table.ripleys-jpsalas-1.0.3-uk",
+                "photos.ripleys.bare-playfield",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
@@ -8878,7 +9650,7 @@
       "label": "Scoop Arrow",
       "physical": {
         "location": "Scoop Arrow",
-        "notes": "Factory #44 clear bulb and socket from the official matrix.",
+        "notes": "Factory #44 clear bulb and socket from the official matrix. No placement is given. The table has only a flat flasher sprite for it, which is no evidence of a socket. The photograph of a complete machine shows the arrow-shaped sign with its one bulb above the lower bumpers, but no drawing shows the bulb. Resolution path: photographs of the sign from two sides that also show the inserts around it.",
         "part_number": "165-5000-44",
         "quantity": 1
       },
@@ -8886,7 +9658,8 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "pinmame.core.4ec52ff0ac13",
-          "vpx.ripleys-vpwmod-1.3"
+          "vpx.ripleys-vpwmod-1.3",
+          "photos.ripleys.machines"
         ],
         "status": "validated"
       },
@@ -12400,7 +13173,7 @@
       "label": "Back Panel A",
       "physical": {
         "location": "Back Panel A",
-        "notes": "The exact retained table models the three back-panel lamps only as Flasher sprites sharing one position, differing solely in stacked height on a vertical panel, so no per-bulb playfield coordinate is asserted.",
+        "notes": "Factory #44 clear bulb and socket from the official matrix. Lamps 76, 77 and 78 stand above each other on the upright back panel, 76 at the top. Placement is observed. Photographs of the front and the rear of one removed panel put the column at the same place, but both were read once and no drawing gives it. Resolution path: a second, separate reading of both photographs, or a photograph of another panel.",
         "part_number": "165-5000-44",
         "quantity": 1
       },
@@ -12408,9 +13181,30 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "pinmame.core.4ec52ff0ac13",
-          "vpx.ripleys-vpwmod-1.3"
+          "vpx.ripleys-vpwmod-1.3",
+          "photos.ripleys.back-panel",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.76-back-panel-a.emitter",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.657,
+            "y": 0.0
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board lamp matrix",
@@ -12441,7 +13235,7 @@
       "label": "Back Panel B",
       "physical": {
         "location": "Back Panel B",
-        "notes": "The exact retained table models the three back-panel lamps only as Flasher sprites sharing one position, differing solely in stacked height on a vertical panel, so no per-bulb playfield coordinate is asserted.",
+        "notes": "Factory #44 clear bulb and socket from the official matrix. Lamps 76, 77 and 78 stand above each other on the upright back panel, 76 at the top. Placement is observed. Photographs of the front and the rear of one removed panel put the column at the same place, but both were read once and no drawing gives it. Resolution path: a second, separate reading of both photographs, or a photograph of another panel.",
         "part_number": "165-5000-44",
         "quantity": 1
       },
@@ -12449,9 +13243,30 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "pinmame.core.4ec52ff0ac13",
-          "vpx.ripleys-vpwmod-1.3"
+          "vpx.ripleys-vpwmod-1.3",
+          "photos.ripleys.back-panel",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.77-back-panel-b.emitter",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.657,
+            "y": 0.0
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board lamp matrix",
@@ -12482,7 +13297,7 @@
       "label": "Back Panel C",
       "physical": {
         "location": "Back Panel C",
-        "notes": "The exact retained table models the three back-panel lamps only as Flasher sprites sharing one position, differing solely in stacked height on a vertical panel, so no per-bulb playfield coordinate is asserted.",
+        "notes": "Factory #44 clear bulb and socket from the official matrix. Lamps 76, 77 and 78 stand above each other on the upright back panel, 76 at the top. Placement is observed. Photographs of the front and the rear of one removed panel put the column at the same place, but both were read once and no drawing gives it. Resolution path: a second, separate reading of both photographs, or a photograph of another panel.",
         "part_number": "165-5000-44",
         "quantity": 1
       },
@@ -12490,9 +13305,30 @@
         "source_refs": [
           "manual.stern-ripleys.2004",
           "pinmame.core.4ec52ff0ac13",
-          "vpx.ripleys-vpwmod-1.3"
+          "vpx.ripleys-vpwmod-1.3",
+          "photos.ripleys.back-panel",
+          "register.ripleys.2026-12-25"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.78-back-panel-c.emitter",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.657,
+            "y": 0.0
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board lamp matrix",
@@ -12629,7 +13465,7 @@
       "label": "General illumination relay",
       "physical": {
         "location": "Backbox, playfield, and coin-door general illumination",
-        "notes": "The exact table's 39 named GI Light objects are retained as rendered emitter positions. They map to the manual's four separately fused physical strings; duplicate centers are preserved as separate named emitters, not collapsed or reinterpreted as extra controller channels.",
+        "notes": "One relay switches the manual's four separately fused physical strings; the quantity counts the strings. Placements: the 25 drilled sockets of the bare board first (numbers up to 45), each found on the wiring drawing (PDF 120), then the left and right reflector (46, 47), the ten bulbs of the back panel from left to right (48-57) and the two bulbs of each of its two signs (58-61). The table's other lights rendered a socket twice or stood at none; their numbers are retired. Emitter 46 is observed: The coil location drawing shows the left reflector's neck here, but the reflector swivels on its bracket, and the photograph of a complete machine shows it turned another way. Resolution path: a Stern drawing or bulletin that gives its aim, or matching photographs of two unaltered machines. Emitter 47 is observed: The coil location drawing shows the right reflector's neck here, but the reflector swivels on its bracket too. Resolution path: as for the left one. Emitters 58-61 are observed: The two signs of the back panel have two sockets each. A photograph of the rear of one removed panel shows them; the coil location drawing shows only the signs from above. Resolution path: a second, separate reading of that photograph, or a photograph of another panel's rear.",
         "quantity": 4
       },
       "provenance": {
@@ -12637,7 +13473,11 @@
           "manual.stern-ripleys.2004",
           "pinmame.core.4ec52ff0ac13",
           "runtime.ripleys.boot",
-          "vpx.ripleys-vpwmod-1.3"
+          "vpx.ripleys-vpwmod-1.3",
+          "photos.ripleys.bare-playfield",
+          "register.ripleys.2026-12-25",
+          "photos.ripleys.machines",
+          "photos.ripleys.back-panel"
         ],
         "status": "validated"
       },
@@ -12647,511 +13487,615 @@
             "id": "gi.master.emitter.gi.01",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.132212,
-            "y": 0.791272
+            "x": 0.134,
+            "y": 0.795
           },
           {
             "id": "gi.master.emitter.gi.02",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.734023,
-            "y": 0.791641
+            "x": 0.731,
+            "y": 0.794
           },
           {
             "id": "gi.master.emitter.gi.03",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.306279,
-            "y": 0.372217
-          },
-          {
-            "id": "gi.master.emitter.gi.04",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.771098,
-            "y": 0.290176
+            "x": 0.317,
+            "y": 0.372
           },
           {
             "id": "gi.master.emitter.gi.05",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.689879,
-            "y": 0.804958
+            "x": 0.688,
+            "y": 0.808
           },
           {
             "id": "gi.master.emitter.gi.06",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.175557,
-            "y": 0.804958
+            "x": 0.178,
+            "y": 0.809
           },
           {
             "id": "gi.master.emitter.gi.07",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.837495,
-            "y": 0.532589
+            "x": 0.849,
+            "y": 0.535
           },
           {
             "id": "gi.master.emitter.gi.08",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.880284,
-            "y": 0.559819
-          },
-          {
-            "id": "gi.master.emitter.gi.09",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.20201,
-            "y": 0.327355
-          },
-          {
-            "id": "gi.master.emitter.gi.10",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.306933,
-            "y": 0.371189
+            "x": 0.892,
+            "y": 0.565
           },
           {
             "id": "gi.master.emitter.gi.11",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.830117,
-            "y": 0.245015
-          },
-          {
-            "id": "gi.master.emitter.gi.12",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.282712,
-            "y": 0.181921
-          },
-          {
-            "id": "gi.master.emitter.gi.13",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.515839,
-            "y": 0.115507
+            "x": 0.825,
+            "y": 0.258
           },
           {
             "id": "gi.master.emitter.gi.14",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.192707,
-            "y": 0.749099
+            "x": 0.19,
+            "y": 0.756
           },
           {
             "id": "gi.master.emitter.gi.15",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.054625,
-            "y": 0.0524
-          },
-          {
-            "id": "gi.master.emitter.gi.16",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.152007,
-            "y": 0.019857
+            "x": 0.055,
+            "y": 0.052
           },
           {
             "id": "gi.master.emitter.gi.17",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.938442,
-            "y": 0.013215
+            "x": 0.934,
+            "y": 0.007
           },
           {
             "id": "gi.master.emitter.gi.18",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.513502,
-            "y": 0.053728
+            "x": 0.531,
+            "y": 0.061
           },
           {
             "id": "gi.master.emitter.gi.19",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.667444,
-            "y": 0.065018
+            "x": 0.67,
+            "y": 0.067
           },
           {
             "id": "gi.master.emitter.gi.20",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.577931,
-            "y": 0.061476
-          },
-          {
-            "id": "gi.master.emitter.gi.21",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.667444,
-            "y": 0.065018
-          },
-          {
-            "id": "gi.master.emitter.gi.22",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.577931,
-            "y": 0.061476
+            "x": 0.575,
+            "y": 0.063
           },
           {
             "id": "gi.master.emitter.gi.23",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.75499,
-            "y": 0.062362
-          },
-          {
-            "id": "gi.master.emitter.gi.24",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.75499,
-            "y": 0.062362
+            "x": 0.757,
+            "y": 0.063
           },
           {
             "id": "gi.master.emitter.gi.25",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.844503,
-            "y": 0.061033
-          },
-          {
-            "id": "gi.master.emitter.gi.26",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.844503,
-            "y": 0.061033
+            "x": 0.846,
+            "y": 0.061
           },
           {
             "id": "gi.master.emitter.gi.27",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.961927,
-            "y": 0.27158
-          },
-          {
-            "id": "gi.master.emitter.gi.28",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.027574,
-            "y": 0.324699
-          },
-          {
-            "id": "gi.master.emitter.gi.29",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.1916,
-            "y": 0.753085
+            "x": 0.956,
+            "y": 0.279
           },
           {
             "id": "gi.master.emitter.gi.30",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.670232,
-            "y": 0.754173
-          },
-          {
-            "id": "gi.master.emitter.gi.31",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.176108,
-            "y": 0.807877
-          },
-          {
-            "id": "gi.master.emitter.gi.32",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.134057,
-            "y": 0.79642
-          },
-          {
-            "id": "gi.master.emitter.gi.33",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.737162,
-            "y": 0.797417
-          },
-          {
-            "id": "gi.master.emitter.gi.34",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.690042,
-            "y": 0.806248
-          },
-          {
-            "id": "gi.master.emitter.gi.35",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.673024,
-            "y": 0.749799
-          },
-          {
-            "id": "gi.master.emitter.gi.36",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.837142,
-            "y": 0.536498
-          },
-          {
-            "id": "gi.master.emitter.gi.37",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.201355,
-            "y": 0.327646
+            "x": 0.675,
+            "y": 0.755
           },
           {
             "id": "gi.master.emitter.gi.38",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.037412,
-            "y": 0.340338
+            "x": 0.047,
+            "y": 0.341
           },
           {
-            "id": "gi.master.emitter.gi.39",
+            "id": "gi.master.emitter.gi.40",
             "provenance": {
               "source_refs": [
-                "vpx-table.ripleys-jpsalas-1.0.3-uk"
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.437765,
-            "y": 0.694904
+            "x": 0.799,
+            "y": 0.281
+          },
+          {
+            "id": "gi.master.emitter.gi.41",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.945,
+            "y": 0.303
+          },
+          {
+            "id": "gi.master.emitter.gi.42",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.198,
+            "y": 0.011
+          },
+          {
+            "id": "gi.master.emitter.gi.43",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.246,
+            "y": 0.181
+          },
+          {
+            "id": "gi.master.emitter.gi.44",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.543,
+            "y": 0.131
+          },
+          {
+            "id": "gi.master.emitter.gi.45",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.bare-playfield",
+                "manual.stern-ripleys.2004",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.581,
+            "y": 0.123
+          },
+          {
+            "id": "gi.master.emitter.gi.46",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.machines",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.296,
+            "y": 0.276
+          },
+          {
+            "id": "gi.master.emitter.gi.47",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.machines",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.582,
+            "y": 0.208
+          },
+          {
+            "id": "gi.master.emitter.gi.48",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.095,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.gi.49",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.185,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.gi.50",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.276,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.gi.51",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.366,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.gi.52",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.456,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.gi.53",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.546,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.gi.54",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.637,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.gi.55",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.728,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.gi.56",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.818,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.gi.57",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-ripleys.2004",
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.909,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.gi.58",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.748,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.gi.59",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.761,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.gi.60",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.85,
+            "y": 0.0
+          },
+          {
+            "id": "gi.master.emitter.gi.61",
+            "provenance": {
+              "source_refs": [
+                "photos.ripleys.back-panel",
+                "register.ripleys.2026-12-25"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.854,
+            "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board GI relay"
@@ -13372,6 +14316,45 @@
       "revision": "4ec52ff0ac133ac251681518aed2249e19fe26eb",
       "sha256": "d389ced56f57bccd2704758cdac167b56d0a6f1621f306033adcc74d22fd57c7",
       "uri": "external:pinmame-game-code/ripleys/gameplay-v1/run.json"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "Pinside users",
+      "id": "photos.ripleys.bare-playfield",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Two photographs of a bare new playfield, offered in market ad 213027 (post 9119274): the underside with every hole, slot and insert opening, and the board from above. Retained under external:pinmame-review-artifacts/ripleys-2004-positions-2026-12-25: pinside_market_213027_2_d7e1356bfa0b.jpg SHA-256 41def11a7af16e992d5dfc16627af3da008f7c11a4769b2c92548de97c83db9d; pinside_market_213027_1_0d1db11dfa6f.jpg SHA-256 0f2de47ed686d2415e60caad30e70c0dcdcbf9eeca37805de4b95040347bf661.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/nos-rbion-playfield"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "Pinside users",
+      "id": "photos.ripleys.back-panel",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Front and rear of one removed back panel, offered in market ad 65974 (post 4471568). Retained under external:pinmame-review-artifacts/ripleys-2004-positions-2026-12-25: pinside_market_65974_9bcd683e26fa.jpg SHA-256 a670c6698443f0a48b694f56c7f5cf8ee1677ea0a9621b8cdd3fd3a985b2d0c8; pinside_market_65974_d695551b936f.jpg SHA-256 3c4bfe0f2fc2f41493d88dbb5759b1a1c89775f082d07dcf4f11fc39867e121a.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/market/classifieds/ad/65974"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "Pinside users",
+      "id": "photos.ripleys.machines",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "The Shrunken Head's bracket and bulb with the head removed (post 3307544 of the owners' club), and the upper half of a complete machine with both reflectors and the arrow-shaped sign (market ad 23558). Retained under external:pinmame-review-artifacts/ripleys-2004-positions-2026-12-25: pinside_forum_3307544_242f8b8de3d5.jpg SHA-256 9a27ec3bf4ff183874d01a0ce97aecaf8052b0fab2d047a0a8535ff43d62f1b9; pinside_market_23558_225c9f30c8dc.jpg SHA-256 87c6b21f00495c30d6bb27627d409c8edf20545cb279792cc4a39d748dca1aa6.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/rbion-the-strange-the-unusual-the-bizarre"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "register.ripleys.2026-12-25",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "2026-12-25 register of the playfield: the underside of a bare board, the circles of the G.I. wiring drawing on PDF 120 computed from its paths (tools/wiring_drawing.py), the bottom view on PDF 122, the location drawings on PDF 33 and 35, the side views on PDF 96 and 105, the head on PDF 114 and photographs of a removed back panel. tools/ripleys_register.py fits every page and refuses a position whose reads differ by more than 0.025. The pictures are retained under external:pinmame-review-artifacts/ripleys-2004-positions-2026-12-25 with a pinned manifest.",
+      "sha256": "68688f9d00a0d4ce226a3c1d191493eabbb278b6be8dc4d417da376c579a0f02",
+      "uri": "internal:tools/seeds/stern/ripleys-2004-register.json"
     }
   ]
 }
