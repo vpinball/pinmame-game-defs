@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+import photo_camera_stability
 import starship_troopers_spatial as spatial_evidence
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 from drawing_callouts import placements_of
@@ -1611,7 +1612,7 @@ def source_records() -> list[dict[str, Any]]:
 		},
 		{
 			"id": spatial_evidence.PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/market/classifieds/archive/223155",
-			"sha256": spatial_evidence.FOLDERS["photographs"], "acquired_at": "2026-12-24T17:44:47Z",
+			"sha256": spatial_evidence.FOLDERS["starship-troopers-1997/photographs"], "acquired_at": "2026-12-24T17:44:47Z",
 			"locator": (
 				f"external:review-artifacts/{spatial_evidence.RETAINED}/photographs. Six photographs from four posts: the underside of a playfield and two views across it (archived market "
 				"advertisement 223155), a view across another playfield (advertisement 211664), and from two forum topics the front half of an underside and "
@@ -1785,9 +1786,15 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	}
 
 
+def _listed(names: list[str]) -> str:
+	return ", ".join(f"`{name}`" for name in names[:-1]) + f" and `{names[-1]}`"
+
+
 def render_spatial_report(report: dict[str, Any]) -> str:
 	evidence = report["evidence"]
 	photos, drawings, views = evidence["photo_register"], evidence["drawing_callouts"], evidence["photo_cameras"]
+	moves = views["spreads"]["parts"]
+	loose = [name for name in views["parts"] if name.startswith(("dome", "nuke")) and moves[name]["worst"] > views["limit"]]
 	lines = [
 		"# Starship Troopers (Sega, 1997) spatial review", "",
 		f"Status: {report['status']}. The machine record is `author_ready` at `{DEFINITION_PATH.relative_to(ROOT).as_posix()}`.", "",
@@ -1800,8 +1807,12 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"- {len(evidence['moved_from_the_table'])} placements moved away from the table: " + ", ".join(f"`{name}` ({offset})" for name, offset in evidence["moved_from_the_table"].items()) + ".",
 		"- The table has no object for the brain bug, ramp and pop flashers (Q23, Q30, Q31, Q32), for two of F5's four bulbs and for five G.I. sockets; those 19 placements are measured.",
 		"- One photograph shows switch 9. The bulb socket of G.I. 29, partly hidden by wiring, is the control that encloses it at the rear; the photograph finds the switch 0.0126 from the drawn position. The table's trigger `sw9`, 0.0334 away, stands at the top exit hole above and not at the switch, so it settles nothing.",
-		"- The two bulbs behind the upright plastic at the warrior bug (F5's fourth bulb and lamp 34) are clear on one photograph only. Their height is taken from the plastic's upper edge, which two photographs give, and their printed numbers confirm them.",
-		"- The domes at the rear and the right lie up to 0.04 from the table's on the photographs, always towards the middle of the board, so the two light reflectors and the two bulbs behind the plastic are uncertain by about that much.", "",
+		"- The two bulbs behind the upright plastic at the warrior bug (F5's fourth bulb and lamp 34) are clear on one photograph only, and their height is taken from the plastic's upper edge, which two photographs give. Their printed numbers confirm them. "
+		f"Over the lenses that the controls allow F5's bulb can lie {moves['plastic-pear-bulb']['worst']} from its place, just within the limit of {views['limit']}, and lamp 34 {moves['plastic-tube-bulb']['worst']}, a little more, "
+		f"or {moves['plastic-tube-bulb']['mixed']} when the two readers' own points are taken instead of the worst direction.",
+		"- The domes at the rear and the right lie up to 0.04 from the table's on the photographs, always towards the middle of the board, so the two light reflectors and the two bulbs behind the plastic are uncertain by about that much.",
+		f"- The photographs alone do not settle {_listed(loose)}: over the lenses that the controls allow each of them can lie farther than the limit of {views['limit']} from the table's place. The flash domes and the nuke signs' lamps keep the "
+		"table's coordinates, which their printed numbers on the drawings confirm; the photographs only support them.", "",
 		"## Photo register", "",
 		"| Page | Picture | Controls | Largest residual | Largest leave-one-out error |", "| --- | --- | --- | --- | --- |",
 	]
@@ -1815,8 +1826,17 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines += [f"- {', '.join(f'`{name}`' for name in names)}: {reason}" for reason, names in by_reason.items()]
 	lines += ["", "## Photographs taken at an angle", "", "| View | Picture | Controls | RMS error in pixels |", "| --- | --- | --- | --- |"]
 	lines += [f"| {key} | {photo['locator']} | {photo['controls']} | {photo['rms_pixels']} |" for key, photo in views["photos"].items()]
-	lines += ["", "| Part | x | y | Height | Photographs | Offset from the table |", "| --- | --- | --- | --- | --- | --- |"]
-	lines += [f"| {key} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {part.get('offset', 'not in the table')} |" for key, part in views["parts"].items()]
+	lines += [
+		"", photo_camera_stability.describe_ranges(views["spreads"]["lenses"]), "",
+		"The last two columns say how far a part can lie from its recorded place, which is the table's where the table has the part. Both try every lens. The first moves all reads the "
+		"worst way at once, by the largest difference between two readers, or by one pixel where the part was read once; the second takes the readers' own points in every mixture, so a part that was read once "
+		"only feels the lenses.", "",
+		"| Part | x | y | Height | Photographs | Offset from the table | Read twice | Farthest from its place | With the readers' own points |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+	]
+	lines += [
+		f"| {key} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {part.get('offset', 'not in the table')} | {'yes' if moves[key]['read_twice'] else 'no'} | {moves[key]['worst']} | {moves[key]['mixed']} |"
+		for key, part in views["parts"].items()
+	]
 	lines += ["", "Parts that did not agree and are not used:", ""]
 	lines += [f"- {text}" for text in views["missed_parts"].values()]
 	lines += ["", "## Projections", ""]

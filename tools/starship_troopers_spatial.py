@@ -12,12 +12,16 @@ drawing. A part that was measured on one needs the bare board, a photograph or a
 
 from __future__ import annotations
 
+import copy
+import functools
 import hashlib
+import json
 import re
 from pathlib import Path
 from typing import Any
 
 import drawing_callouts as drawing
+import photo_camera_stability as stability
 import photo_cameras as cameras
 import playfield_register as register
 from build_external_evidence_manifest import check_manifest
@@ -28,14 +32,15 @@ GAME = "startrp"
 SEEDS = {
 	"register": (Path("tools/seeds/sega/starship-troopers-1997-photo-register.json"), "2c610617a1dd10bfcb0b0ab0093bdcbd362ac5eb57e9ec04234d7b4ee9c11746"),
 	"callouts": (Path("tools/seeds/sega/starship-troopers-1997-callouts.json"), "2f219e663bd7511f5f5d128b01b4e9e7594aacb058acc511c03c277d475c42d4"),
-	"cameras": (Path("tools/seeds/sega/starship-troopers-1997-cameras.json"), "b067cb9a5cccab1447e199a4245cf0db9708a06b3d46209fda7f46d823e6186e"),
+	"cameras": (Path("tools/seeds/sega/starship-troopers-1997-cameras.json"), "fde2112fea9e3d2943f8f971053f7f3e2a60ad44aaecc35a1c2bd07101c1989a"),
 }
 TABLE_SEED = Path("tools/seeds/sega/starship-troopers-1997-spatial.json")
 RETAINED = "starship-troopers-1997"
 # Retained folders under the review-artifacts root, with their manifest digests.
 FOLDERS = {
-	"photographs": "f75e8cbb4a2a0663ec6728725e02566c5a21aabebfb905879540b9b01601bf1c",
-	"placement-reads": "3037d283845b0527c2eac4a9d3f8d6d43d6754abe4d4fca849a4e74c0e4a2db6",
+	"starship-troopers-1997/photographs": "f75e8cbb4a2a0663ec6728725e02566c5a21aabebfb905879540b9b01601bf1c",
+	"starship-troopers-1997/placement-reads": "3037d283845b0527c2eac4a9d3f8d6d43d6754abe4d4fca849a4e74c0e4a2db6",
+	"starship-troopers-1997-20261225-second-reads": "1eed8a1e81680c51e27f5c9a117178d4490ed1129800326dc9766e6a9775098d",
 }
 # A table coordinate stays when the measurement lies this close to it; otherwise the measurement is recorded.
 TABLE_AGREEMENT = 0.02
@@ -165,6 +170,27 @@ def end_switches(callouts: dict[str, Any], located: dict[str, Any]) -> dict[str,
 	return rows
 
 
+@functools.lru_cache(maxsize=1)
+def _spreads(cameras_json: str, objects_json: str) -> dict[str, Any]:
+	seed, objects = json.loads(cameras_json), json.loads(objects_json)
+	twice = {part: all(read in seed["photos"][view].get("second_reads", {}) for view, read in item["reads"].items()) for part, item in seed["parts"].items()}
+	for view in seed["photos"].values():
+		view["second_reads"] = {**view["reads"], **view.get("second_reads", {})}
+	return {
+		"lenses": stability.lens_ranges(seed, objects),
+		"parts": {part: {**item, "read_twice": twice[part]} for part, item in stability.measure(seed, objects, seed["parts"], lens_range="controls").items()},
+	}
+
+
+def spreads(seeds: dict[str, dict[str, Any]], objects: dict[str, tuple[float, float]]) -> dict[str, Any]:
+	"""How far every part on the angled photographs can lie from its recorded place over the lenses that their controls allow.
+
+	The recorded place of a part that the table models is the table's. A part that two readers read is moved by their largest
+	difference, any other part by one pixel.
+	"""
+	return copy.deepcopy(_spreads(json.dumps(seeds["cameras"]), json.dumps(objects)))
+
+
 def resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, float]], placed: dict[str, tuple[float, float]]) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
 	"""Every settled placement and the results of the three checks.
 
@@ -173,6 +199,7 @@ def resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, floa
 	objects = object_points(seeds, table)
 	measured = register.evaluate(seeds["register"], objects)
 	located = cameras.evaluate(seeds["cameras"], objects)
+	moves = spreads(seeds, objects)
 	check_controls(seeds["callouts"], objects)
 	pages = seeds["register"]["pages"]
 	rows: dict[str, dict[str, Any]] = {}
@@ -216,7 +243,7 @@ def resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, floa
 		row["status"] = "validated" if row.get("settled") or row.get("callout", {}).get("agrees") else "observed"
 	for name, other in FOLLOWS.items():
 		rows[name]["status"] = rows[other]["status"]
-	return rows, {"register": measured, "callouts": decided, "cameras": located}
+	return rows, {"register": measured, "callouts": decided, "cameras": located, "spreads": moves}
 
 
 def references(row: dict[str, Any], pages: dict[str, Any], origin: list[str]) -> list[str]:
@@ -359,11 +386,11 @@ def summary(root: Path, placed: dict[str, tuple[float, float]]) -> dict[str, Any
 		"photo_cameras": {
 			**entry("cameras"), "limit": views["limit"], "pixel_limit": views["pixel_limit"], "missed_parts": views["missed_parts"],
 			"photos": {key: {**value, "locator": views["photos"][key]["locator"], "image_sha256": views["photos"][key]["image"]["sha256"]} for key, value in results["cameras"]["photos"].items()},
-			"parts": results["cameras"]["parts"],
+			"parts": results["cameras"]["parts"], "spreads": results["spreads"],
 		},
 		"moved_from_the_table": {name: offset for name, offset in sorted(moved.items()) if offset > TABLE_AGREEMENT},
 		"measured_parts": MEASURED_PART,
-		"retained_folders": {f"{RETAINED}/{name}": digest for name, digest in FOLDERS.items()},
+		"retained_folders": dict(FOLDERS),
 	}
 
 
@@ -373,7 +400,7 @@ def verify_external(root: Path, vpx_sources: Path | None, review_artifacts: Path
 	roots = {"vpx-sources": vpx_sources, "review-artifacts": review_artifacts}
 	if review_artifacts is not None:
 		for name, digest in FOLDERS.items():
-			if check_manifest(review_artifacts / RETAINED / name, GAME) != digest:
+			if check_manifest(review_artifacts / name, GAME) != digest:
 				raise RuntimeError(f"retained folder changed: {name}")
 	pages = [*seeds["register"]["pages"].values(), *seeds["callouts"]["pages"].values(), seeds["callouts"]["assembly"], *seeds["cameras"]["photos"].values()]
 	for page in pages:

@@ -531,6 +531,20 @@ class StarshipTroopersMeasurementTests(unittest.TestCase):
 		moved = {name for name, row in rows.items() if name in self.placed and spatial.drawing.distance(self.placed[name], (row["x"], row["y"])) > spatial.TABLE_AGREEMENT}
 		self.assertEqual({("switch" if name.startswith("switch") else "lamp" if name.startswith("lamp") else "solenoid", int(re.search(r"\d+", name).group())) for name in moved}, curator.MEASURED)
 
+	def test_the_report_says_how_far_the_photographs_hold(self) -> None:
+		limit = self.seeds["cameras"]["limit"]
+		moves = spatial.spreads(self.seeds, spatial.object_points(self.seeds, self.table))
+		self.assertEqual({("controls", "controls")}, {tuple(item["ended_by"]) for item in moves["lenses"].values()})
+		parts = moves["parts"]
+		for part in ("plastic-pear-bulb", "reflector-left", "reflector-right"):
+			self.assertTrue(parts[part]["read_twice"], part)
+			self.assertLessEqual(parts[part]["worst"], limit, part)
+		self.assertGreater(parts["plastic-tube-bulb"]["worst"], limit)
+		self.assertLessEqual(parts["plastic-tube-bulb"]["mixed"], limit)
+		text = (ROOT / "reports/spatial/sega/starship-troopers-1997.md").read_text(encoding="utf-8")
+		self.assertIn("The photographs alone do not settle `dome-SR-yellow`", text)
+		self.assertIn(f"lamp 34 {parts['plastic-tube-bulb']['worst']}, a little more", text)
+
 	def test_the_manuals_drawings_count_as_one_source(self) -> None:
 		pages = self.seeds["register"]["pages"]
 		drawings = {key for key, page in pages.items() if spatial.is_drawing(page)}

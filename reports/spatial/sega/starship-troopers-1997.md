@@ -11,8 +11,9 @@ The coordinates start from the retained table, SHA-256 `0d7020ac848dc66f12d5faf2
 - 12 placements moved away from the table: `device.q2-auto-launch.effect` (0.1165), `lamp.34-warrior-bug.emitter` (0.0745), `switch.10-under-trough-bug-hole.sensor` (0.0436), `switch.12-4-ball-trough-1-left.sensor` (0.2014), `switch.13-4-ball-trough-2.sensor` (0.1331), `switch.14-4-ball-trough-3.sensor` (0.0685), `switch.16-shooter-lane.sensor` (0.0289), `switch.33-stepper-motor-rear.sensor` (0.0659), `switch.34-stepper-motor-front.sensor` (0.0644), `switch.35-warrior-bug-target.sensor` (0.0579), `switch.38-brain-bug-hit.sensor` (0.0516), `switch.9-under-trough-skill-shot.sensor` (0.0334).
 - The table has no object for the brain bug, ramp and pop flashers (Q23, Q30, Q31, Q32), for two of F5's four bulbs and for five G.I. sockets; those 19 placements are measured.
 - One photograph shows switch 9. The bulb socket of G.I. 29, partly hidden by wiring, is the control that encloses it at the rear; the photograph finds the switch 0.0126 from the drawn position. The table's trigger `sw9`, 0.0334 away, stands at the top exit hole above and not at the switch, so it settles nothing.
-- The two bulbs behind the upright plastic at the warrior bug (F5's fourth bulb and lamp 34) are clear on one photograph only. Their height is taken from the plastic's upper edge, which two photographs give, and their printed numbers confirm them.
+- The two bulbs behind the upright plastic at the warrior bug (F5's fourth bulb and lamp 34) are clear on one photograph only, and their height is taken from the plastic's upper edge, which two photographs give. Their printed numbers confirm them. Over the lenses that the controls allow F5's bulb can lie 0.045 from its place, just within the limit of 0.045, and lamp 34 0.047, a little more, or 0.028 when the two readers' own points are taken instead of the worst direction.
 - The domes at the rear and the right lie up to 0.04 from the table's on the photographs, always towards the middle of the board, so the two light reflectors and the two bulbs behind the plastic are uncertain by about that much.
+- The photographs alone do not settle `dome-SR-yellow`, `dome-BR-red`, `dome-BR-yellow`, `dome-BR-green`, `dome-BL-yellow`, `dome-BL-blue`, `nuke-right` and `nuke-left`: over the lenses that the controls allow each of them can lie farther than the limit of 0.045 from the table's place. The flash domes and the nuke signs' lamps keep the table's coordinates, which their printed numbers on the drawings confirm; the photographs only support them.
 
 ## Photo register
 
@@ -53,36 +54,40 @@ A number must stand within 0.07 of its placement. Placements that no number chec
 | ad-223155-10 | Pinside advertisement 223155, picture 11: the upper playfield from the front | 22 | 5.3 |
 | ad-223155-11 | Pinside advertisement 223155, picture 12: the rear of the playfield from the front | 13 | 8.0 |
 
-| Part | x | y | Height | Photographs | Offset from the table |
-| --- | --- | --- | --- | --- | --- |
-| bumper-left | 0.507 | 0.165 | 59 | 3 | 0.007 |
-| bumper-right | 0.748 | 0.186 | 55 | 2 | 0.012 |
-| bumper-bottom | 0.596 | 0.241 | -15 | 2 | 0.024 |
-| dome-SL-yellow | 0.104 | 0.497 | 176 | 2 | 0.006 |
-| dome-SL-green | 0.111 | 0.463 | 173 | 2 | 0.004 |
-| dome-SR-yellow | 0.849 | 0.513 | 253 | 2 | 0.037 |
-| dome-SR-green | 0.855 | 0.482 | 259 | 2 | 0.037 |
-| dome-SR-blue | 0.875 | 0.541 | 235 | 2 | 0.029 |
-| dome-BR-red | 0.586 | 0.063 | 271 | 2 | 0.04 |
-| dome-BR-yellow | 0.704 | 0.084 | 252 | 2 | 0.025 |
-| dome-BR-green | 0.649 | 0.073 | 266 | 2 | 0.037 |
-| dome-BR-blue | 0.747 | 0.108 | 249 | 2 | 0.018 |
-| dome-BL-yellow | 0.125 | 0.062 | 245 | 2 | 0.027 |
-| dome-BL-blue | 0.09 | 0.085 | 230 | 2 | 0.016 |
-| bug-bulb-left | 0.262 | 0.184 | 113 | 2 | 0.007 |
-| bug-bulb-right | 0.352 | 0.174 | 99 | 2 | 0.012 |
-| nuke-right | 0.83 | 0.132 | 327 | 2 | 0.032 |
-| nuke-left | 0.122 | 0.141 | 205 | 3 | 0.032 |
-| bug-pin-left | 0.271 | 0.291 | 160 | 2 | not in the table |
-| bug-pin-right | 0.4 | 0.283 | 156 | 2 | not in the table |
-| bug-pin-rear-left | 0.225 | 0.114 | 117 | 2 | not in the table |
-| bug-pin-rear-right | 0.358 | 0.105 | 111 | 2 | not in the table |
-| bug-target | 0.333 | 0.26 | 33 | 2 | not in the table |
-| plastic-corner | 0.216 | 0.108 | 285 | 2 | not in the table |
-| plastic-pear-bulb | 0.305 | 0.095 | 285 | 1 | not in the table |
-| plastic-tube-bulb | 0.324 | 0.079 | 285 | 1 | not in the table |
-| reflector-left | 0.111 | 0.388 | 104 | 2 | not in the table |
-| reflector-right | 0.862 | 0.449 | 193 | 2 | not in the table |
+The focal lengths tried, in lengths of each photograph's long side: `topic-flashers-00` 0.733 to 0.8; `ad-211664-07` 0.591 to 1.078; `ad-223155-10` 0.787 to 0.975; `ad-223155-11` 0.894 to 1.236. A range ends where the residual of the controls has grown by 10 %.
+
+The last two columns say how far a part can lie from its recorded place, which is the table's where the table has the part. Both try every lens. The first moves all reads the worst way at once, by the largest difference between two readers, or by one pixel where the part was read once; the second takes the readers' own points in every mixture, so a part that was read once only feels the lenses.
+
+| Part | x | y | Height | Photographs | Offset from the table | Read twice | Farthest from its place | With the readers' own points |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| bumper-left | 0.507 | 0.165 | 59 | 3 | 0.007 | yes | 0.016 | 0.012 |
+| bumper-right | 0.748 | 0.186 | 55 | 2 | 0.012 | yes | 0.019 | 0.016 |
+| bumper-bottom | 0.596 | 0.241 | -15 | 2 | 0.024 | yes | 0.035 | 0.029 |
+| dome-SL-yellow | 0.104 | 0.497 | 176 | 2 | 0.006 | no | 0.014 | 0.013 |
+| dome-SL-green | 0.111 | 0.463 | 173 | 2 | 0.004 | no | 0.009 | 0.008 |
+| dome-SR-yellow | 0.849 | 0.513 | 253 | 2 | 0.037 | no | 0.046 | 0.045 |
+| dome-SR-green | 0.855 | 0.482 | 259 | 2 | 0.037 | no | 0.044 | 0.043 |
+| dome-SR-blue | 0.875 | 0.541 | 235 | 2 | 0.029 | no | 0.038 | 0.037 |
+| dome-BR-red | 0.586 | 0.063 | 271 | 2 | 0.04 | no | 0.072 | 0.068 |
+| dome-BR-yellow | 0.704 | 0.084 | 252 | 2 | 0.025 | no | 0.049 | 0.045 |
+| dome-BR-green | 0.649 | 0.073 | 266 | 2 | 0.037 | no | 0.066 | 0.062 |
+| dome-BR-blue | 0.747 | 0.108 | 249 | 2 | 0.018 | no | 0.04 | 0.036 |
+| dome-BL-yellow | 0.125 | 0.062 | 245 | 2 | 0.027 | no | 0.076 | 0.074 |
+| dome-BL-blue | 0.09 | 0.085 | 230 | 2 | 0.016 | no | 0.053 | 0.051 |
+| bug-bulb-left | 0.262 | 0.184 | 113 | 2 | 0.007 | yes | 0.032 | 0.013 |
+| bug-bulb-right | 0.352 | 0.174 | 99 | 2 | 0.012 | yes | 0.043 | 0.016 |
+| nuke-right | 0.83 | 0.132 | 327 | 2 | 0.032 | no | 0.047 | 0.044 |
+| nuke-left | 0.122 | 0.141 | 205 | 3 | 0.032 | no | 0.054 | 0.052 |
+| bug-pin-left | 0.271 | 0.291 | 160 | 2 | not in the table | no | 0.004 | 0.003 |
+| bug-pin-right | 0.4 | 0.283 | 156 | 2 | not in the table | no | 0.003 | 0.002 |
+| bug-pin-rear-left | 0.225 | 0.114 | 117 | 2 | not in the table | no | 0.041 | 0.038 |
+| bug-pin-rear-right | 0.358 | 0.105 | 111 | 2 | not in the table | no | 0.028 | 0.024 |
+| bug-target | 0.333 | 0.26 | 33 | 2 | not in the table | no | 0.005 | 0.004 |
+| plastic-corner | 0.216 | 0.108 | 285 | 2 | not in the table | yes | 0.048 | 0.027 |
+| plastic-pear-bulb | 0.305 | 0.095 | 285 | 1 | not in the table | yes | 0.045 | 0.025 |
+| plastic-tube-bulb | 0.324 | 0.079 | 285 | 1 | not in the table | yes | 0.047 | 0.028 |
+| reflector-left | 0.111 | 0.388 | 104 | 2 | not in the table | yes | 0.015 | 0.011 |
+| reflector-right | 0.862 | 0.449 | 193 | 2 | not in the table | yes | 0.02 | 0.013 |
 
 Parts that did not agree and are not used:
 
@@ -118,3 +123,4 @@ Parts that did not agree and are not used:
 - Manual SHA-256 `0b773570c3ddaa38f6d63f7a590d4a8986f34facf70064cf3446cfc44ae22d09`; committed excerpts under `evidence/excerpts/sega.starship-troopers.1997/`.
 - `external:pinmame-review-artifacts/starship-troopers-1997/photographs/`, manifest SHA-256 `f75e8cbb4a2a0663ec6728725e02566c5a21aabebfb905879540b9b01601bf1c`.
 - `external:pinmame-review-artifacts/starship-troopers-1997/placement-reads/`, manifest SHA-256 `3037d283845b0527c2eac4a9d3f8d6d43d6754abe4d4fca849a4e74c0e4a2db6`.
+- `external:pinmame-review-artifacts/starship-troopers-1997-20261225-second-reads/`, manifest SHA-256 `1eed8a1e81680c51e27f5c9a117178d4490ed1129800326dc9766e6a9775098d`.
