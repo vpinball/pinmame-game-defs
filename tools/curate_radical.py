@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -13,6 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from pinmame_game_defs.validation import validate_against_schema, validate_machine
 from pinmame_flipper_column import (flipper_column_inputs, flipper_column_relationships,
                                    VPM_LIBRARY_SOURCE, VPM_LIBRARY_URI, VPM_S11_SHA256)
+import radical_places
 from radical_spatial import apply_spatial, build_report, report_markdown, verify_spatial_evidence
 from radical_evidence import extra_sources, verify_external_evidence, REGISTER
 from radical_knowledge import render_knowledge
@@ -30,7 +32,8 @@ EXCERPTS = {
     "handbook-tables.md": "31214d3cda62bf8bdc9effabe8b57a524adde3dad7693d02161884d6c4907249",
     "jpsalas-6-editions.md": "1500e38e34d2339069eff76b877ac8d12df20988da879538bd934a2b27bbf09a",
     "jpsalas-script.md": "557dc5839ff2009f55df9928110bbc08d14981c7be6870a87bf33df3b524e198",
-    "lamp-location-measurements.md": "75d8b1d9b700fc2e99f8732448c4cb86d56ee54c3b3a8b2ebef589df2e7c9528",
+    "lamp-location-measurements.md": "5f10134033a769d7cf2e3d812d98d9bfc2e42d1e7fe2eb039218fc79b4513019",
+    "parts-targets-and-sockets.md": "b6232e362899e02ca8dbdb39de971e3110e8f498cf062b98f728d490ed1e206f",
     "parts-lighting.md": "001fc855d8919f1c6ba106d0a1d6101755d2ca3478daee5936c27b8c4f985683",
     "physical-photo-observations.md": "d4eb757469fbad267aca3dcd40010dec9c9cfe2c8cd95ad8ae817c4b729b1267",
     "pinned-controller.md": "d0899058ee542ca62ca3a192283e5651131f8b7437b84959b441ce49bc2d6396",
@@ -47,13 +50,16 @@ RUNTIME = {
     "p3": "be59d04be917dde19b19443cbdbaac9bfda847a3d31be641d06793c914f6f1e7"
 }
 CHECKED_INPUTS = {
-    "tools/seeds/bally/radical-1990-evidence.json": "b1dc89b9f1ba2d0f44c4d468427aa7e344e78d6e1f1b850ab1c5b93a19d9a209",
+    "tools/seeds/bally/radical-1990-evidence.json": "441f7d8cf8d6948a1478ee6f769de998f386442bace9f64fe88375ed7b7ed941",
     "tools/seeds/bally/radical-1990-family.json": "68e0cc80594167b296b2527f43b04cbd1fabfaf58d0449a9cbb51dbd5f2b8974",
     "tools/seeds/bally/radical-1990-frame-readings.json": "35b261703ce340a64ba9327496f9321d0cff27754360755e3b03aea34468f5db",
-    "tools/seeds/bally/radical-1990-spatial.json": "e5167dd26d49b3f2b2e389eff00718300b47ea7c677dcc0a4d32bbde78a2b206"
+    "tools/seeds/bally/radical-1990-spatial.json": "0e6b5f2c8e224e48740a6345d2883d67361b112aa37d6239ea8689a6f6f35acd"
 }
 SW, DIP, SOL, LAMP = "pinmame.input.switch", "pinmame.input.dip", "pinmame.output.solenoid", "pinmame.output.lamp"
 MAN, CORE, GAME, SCRIPT, VPW = "manual.radical", "pinmame.core", "pinmame.radical", "vpx.radical.script", "vpx.prototype.script"
+SOUND_DIAGNOSTIC = ("System 11 sound diagnostic input (S11_SWSOUNDDIAG) on the S11_COMINPORT keyboard port. SWITCH_UPDATE(s11) passes it to sndbrd_0_diag, "
+                    "but GEN_S11C initializes only sound board 1 (SNDBRD_S11CS), so board 0 has no interface and sndbrd_diag does nothing: "
+                    "on this machine neither the ROM nor the emulated sound board reads it.")
 FAMILY_SEED = SEEDS / "radical-1990-family.json"
 
 
@@ -188,7 +194,11 @@ def matrix_wiring(row: dict, lamp: bool = False) -> dict:
 def build_inputs(manual: dict, legacy: dict, prototype: bool) -> list[dict]:
     result = []
     for address, label in [(-7, "Advance"), (-6, "Auto Up / Manual Down"), (-5, "CPU Diagnostics"), (-4, "Sound Diagnostics")]:
-        d = make_device("switch." + slug(label), label, "switch", SW, address, "used", (CORE,), legacy, "pinmame.switch")
+        d = make_device("switch." + slug(label), label, "switch", SW, address, "unused" if address == -4 else "used", (GAME, "pinmame.system11") if address == -4 else (CORE,), legacy, "pinmame.switch")
+        if address == -4:
+            d.update(physical={"notes": SOUND_DIAGNOSTIC}, spatial=na("unused", GAME, "pinmame.system11"))
+            result.append(d)
+            continue
         d.update(normally_closed=False, physical={"location": "cabinet service", "switch_type": "button", "notes": "Public closure is 1 through the platform's direct diagnostic read path; Auto-Up/Manual-Down is a maintained selector, the others momentary buttons."}, spatial=na("cabinet_or_service", CORE))
         result.append(d)
     parts = {int(r["item"]): r["part_no"] for r in manual["switch_inventory"] if r["item"].isdigit()}
@@ -206,6 +216,7 @@ def build_inputs(manual: dict, legacy: dict, prototype: bool) -> list[dict]:
         d = make_device(ident, label, "virtual" if virtual or unused else "switch", SW, n,
                         "unused" if unused else "optional" if n == 5 else "used", (MAN, CORE, "pinmame.system11"), legacy, "pinmame.switch")
         if n in (16, 49): d["provenance"]["source_refs"] += (["runtime.p3"] if prototype else ["runtime.l1", "runtime.g1"]) + ["ipdb.radical", SCRIPT]
+        if n == 16 and not prototype: d["provenance"]["source_refs"] += ["parts.radical", radical_places.PHOTOS]
         if virtual or unused:
             d["spatial"] = na("unused" if unused else "virtual", CORE)
             if n == 2:
@@ -220,10 +231,12 @@ def build_inputs(manual: dict, legacy: dict, prototype: bool) -> list[dict]:
             if n in (22, 23, 24, 30, 31, 32):
                 phys.update(switch_type="opto", notes="C-11223-4 contains C-13205-1 optical board with three interrupters (complete tables on PDF76/77 retained). The matrix has no shading, but the assembly establishes construction. s11.c reads the uninverted matrix, INITGAME sets no invSw bits and the working cvpmDropTarget script closes at public1 when down, so the matrix contact normally rests open; this is not inferred from the optical beam.")
             if n == 20: phys.update(switch_type="microswitch", notes="Bowtie assembly C-13809 on PDF73 contains mini microswitch 5647-12073-06 and shaft B-13629; this is physical feedback despite the script's toggled-state substitution.")
-            if n == 16 and not prototype: phys.update(switch_type="unknown", notes="Production service test names SNAKE RUN and the retained table binds a standup HitTarget, replacing the manual's prototype ball popper. The production contact's exact part/construction is not documented here. Public1 is the active closure in the uninverted System11 read path; the VPX handler supplies that level.")
+            if n == 16 and not prototype: phys.update(switch_type="leaf", part_number="SW-1A-170-4", assembly_part_number="B-11696-4", notes="Production service test names SNAKE RUN and the retained table binds a standup HitTarget, replacing the manual's prototype ball popper. The parts list has three front-mounted B-11696-4 leaf targets and the switch inventory assigns two, to 43 and 44. Photographs of three wired undersides show the third as a leaf stack with a diode and the GRN-RED column wire at the drop hole, where the target hangs. One of them has a blue disc, which the parts list names once on its own (03-8093-1). Public1 is the active closure in the uninverted System11 read path; the VPX handler supplies that level.")
             if n == 5: phys["notes"] = "Center coin provision depends on two- or three-slot coin door; inventory prints Not Used."
             if n in (49, 55, 56):
                 phys.update(part_number="SW-1A-120", switch_type="leaf", notes="The whole inventory row lists SW-1A-114 for Kick and SW-1A-120 for Score on this sling. This matrix address is the scoring contact; the separate kick contact belongs to the physical mechanism and is not another matrix input.")
+            if not prototype and n in (55, 56):
+                phys["notes"] = "The inventory lists two leaf switches under this number, SW-1A-114 (Kick) and SW-1A-120 (Score). The matrix has one address for them."
             if n == 28:
                 phys["notes"] = "The April 1990 Operator Handbook 16-2015-101 depicts prototype fitment and names Advance Bonus X; production L1/G1 Switch Levels names SPOT LETTER, while P3 names ADV BONUS X. Construction remains the same standup assembly."
             d["physical"] = phys
@@ -374,7 +387,7 @@ def build(prototype: bool = False) -> dict:
     if {d["id"] for d in drivers} != ids: raise RuntimeError("Catalog does not contain expected drivers")
     machine = {"id": "bally.radical-prototype.1990" if prototype else "bally.radical.1990", "name": "Radical! (Prototype)" if prototype else "Radical!", "manufacturer": "Bally", "year": 1990, "model_number": "2015", "ipdb_id": 1904}
     if not prototype: machine["opdb_id"] = "G59ZY-MD8p7"
-    missing = ["identity", "spatial_placement"] if prototype else ["input_semantics", "spatial_placement"]
+    missing = ["identity", "spatial_placement"] if prototype else ["spatial_placement"]
     displays = [{"id": f"display.line-{i+1}", "label": f"Alphanumeric display line {i+1}", "kind": "segment", "controller_index": i, "segment_start": start,
                  "width": 16, "height": 1, "physical_location": "cabinet_or_service", "spatial": na("cabinet_or_service", GAME, MAN), "provenance": provenance(GAME, MAN)} for i, start in enumerate((0, 20))]
     inputs = build_inputs(manual, legacy, prototype)
@@ -391,7 +404,10 @@ def build(prototype: bool = False) -> dict:
             "drivers": drivers, "inputs": inputs, "outputs": outputs,
             "displays": displays, "mechanisms": mechanisms(prototype, inputs, outputs), "relationships": relations, "sources": src,
             "knowledge": {"path": "knowledge/bally/radical-prototype-1990.md" if prototype else "knowledge/bally/radical-1990.md", "status": "complete"}, "conflicts": []}
-    return apply_spatial(definition, ROOT)
+    apply_spatial(definition, ROOT, frozenset() if prototype else radical_places.measured_devices(ROOT))
+    if not prototype:
+        radical_places.apply(definition, ROOT)
+    return definition
 
 
 def main() -> None:
@@ -402,6 +418,8 @@ def main() -> None:
     args = parser.parse_args()
     verify_external_evidence(ROOT)
     verify_spatial_evidence(ROOT)
+    roots = [Path(value) if (value := os.environ.get(name)) else None for name in ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")]
+    radical_places.verify_external(ROOT, *roots)
     products = []
     for prototype in (False, True):
         name = "radical-prototype-1990" if prototype else "radical-1990"

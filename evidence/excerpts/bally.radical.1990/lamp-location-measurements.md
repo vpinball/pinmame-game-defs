@@ -27,6 +27,8 @@ Control leave-one-out errors: `[0.004730157173862583,0.004303883260131412,0.0043
 
 The region contains 1-56,63,64. Lamps 57-62 are named Insert lamps in the printed inventory and have no playfield symbol in this region; their backbox placement is sourced separately. Every visible numbered playfield insert is transcribed. The narrow number 36 is partly obscured by the drawn ramp; the source inventory and the numbered region identify it, and its center is approximate. Numbers denote illuminated inserts, not exposed sockets.
 
+Corrected 2026-12-25 after a second look at the crop. The number 37 stands above its circle, and the earlier reading took the number. The number 39 stands to the right of the arrow insert in the right return lane; the earlier reading took the round hole at the lane's front end, which bears no number. The four circles above insert 1 read 53, 54, 55 and 56 along the V from the left: 54 is the front left one, 55 the front right one and 56 the rear right one. The earlier reading had moved these three round by one.
+
 | Lamp | Crop pixel x | Crop pixel y | Projected x | Projected y |
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 365 | 1473 | 0.509 | 0.859 |
@@ -65,9 +67,9 @@ The region contains 1-56,63,64. Lamps 57-62 are named Insert lamps in the printe
 | 34 | 425 | 845 | 0.599 | 0.483 |
 | 35 | 446 | 505 | 0.632 | 0.279 |
 | 36 | 441 | 241 | 0.628 | 0.121 |
-| 37 | 29 | 1218 | 0.048 | 0.704 |
+| 37 | 32 | 1248 | 0.052 | 0.722 |
 | 38 | 114 | 1302 | 0.165 | 0.755 |
-| 39 | 597 | 1321 | 0.831 | 0.769 |
+| 39 | 612 | 1202 | 0.853 | 0.698 |
 | 40 | 640 | 1354 | 0.89 | 0.79 |
 | 41 | 30 | 1304 | 0.049 | 0.756 |
 | 42 | 196 | 1038 | 0.281 | 0.597 |
@@ -82,8 +84,8 @@ The region contains 1-56,63,64. Lamps 57-62 are named Insert lamps in the printe
 | 51 | 387 | 1342 | 0.541 | 0.781 |
 | 52 | 433 | 1342 | 0.604 | 0.781 |
 | 53 | 326 | 1391 | 0.456 | 0.81 |
-| 54 | 402 | 1391 | 0.561 | 0.81 |
-| 55 | 341 | 1425 | 0.476 | 0.83 |
-| 56 | 388 | 1425 | 0.541 | 0.83 |
+| 54 | 341 | 1425 | 0.476 | 0.83 |
+| 55 | 388 | 1425 | 0.541 | 0.83 |
+| 56 | 402 | 1391 | 0.561 | 0.81 |
 | 63 | 458 | 792 | 0.645 | 0.452 |
 | 64 | 517 | 808 | 0.726 | 0.462 |

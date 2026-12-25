@@ -1,10 +1,11 @@
 {
   "blockers": [
-    "All placements remain observed. The lamp drawing provides insert-center projections, not socket centers; measurements outside its six-control convex hull are extrapolated. Table geometry and manual drawings are potentially related evidence, not independent factory measurements.",
-    "The 39 modeled playfield GI bulb centers are table observations. No own-machine wiring or complete GI socket diagram assigns/counts every physical emitter; the fitted count and completeness remain unproved.",
-    "Flasher16 now has an observed factory-symbol projection from its own solenoid-location drawing; the point is extrapolated and not independently surveyed. Other playfield flashers use the VPW dome bases; backbox emitters sharing these circuits do not receive invented playfield coordinates.",
-    "The table's Drain kicker is a ball-disposal helper, not an outhole sensor/coil center. Trough switches 11 and 12 and the outhole switch 10 / coil 1 lack defensible table coordinates. A measured underside/location drawing or physical survey is needed.",
-    "Middle Man 27 now has an observed factory-actuator projection onto its own horizontal blade on the switch-location drawing. This point is extrapolated and does not claim the hidden microswitch body center or independent placement validation."
+    "Outhole switch 10 and trough switches 11 and 12: read on two wired machines that agree within .017, but the trough lies outside the controls of both photographs, and the photograph of machine nine shows only the front half of the board, so its fit cannot be proved that far out. Resolution path: a straight photograph of the whole underside of one more machine with its trough in place.",
+    "Switches 15, 18, 19 and 37 sit on the raised ramps, and no picture shows them or switch 27 from a measurable side. Resolution path: a straight photograph of each detached ramp with its switches and screw holes, and one of the side of the board where switch 27 sits.",
+    "Spinners 17 and 29: the undersides show the lever of each spinner switch over an opening, but the coordinate stands for the spinner's axle above the board. Resolution path: a straight photograph from above of a complete machine that shows both spinner brackets.",
+    "Lock switches 39 and 40 lie under the bracket of the ball locker coil on every wired underside. Resolution path: a photograph of the lock with that bracket removed, or one of its lane from above with the ramp off.",
+    "Flashers 25, 26, 27, 28, 29, 31 and 32 stand under domes on ramps and posts and take their wires through openings of the board; the table's domes alone give their places. Resolution path: two photographs from above of a complete machine that show the domes from different sides.",
+    "General illumination placement 27 and the lamp on the bracket at .676, .093: one machine has a socket at placement 27 and another has none, and the wires of the bracket lamp are half hidden. Resolution path: a photograph of the underside behind the lower drop targets and behind the upper right corner that shows both wires of each socket."
   ],
   "coordinate_convention": "x=0 left, x=1 right; y=0 rear/backglass, y=1 apron/player.",
   "coverage_status": "partial",
@@ -339,11 +340,11 @@
       },
       "37": {
         "pixel": [
-          29,
-          1218
+          32,
+          1248
         ],
-        "x": 0.048,
-        "y": 0.704
+        "x": 0.052,
+        "y": 0.722
       },
       "38": {
         "pixel": [
@@ -355,11 +356,11 @@
       },
       "39": {
         "pixel": [
-          597,
-          1321
+          612,
+          1202
         ],
-        "x": 0.831,
-        "y": 0.769
+        "x": 0.853,
+        "y": 0.698
       },
       "4": {
         "pixel": [
@@ -491,27 +492,27 @@
       },
       "54": {
         "pixel": [
-          402,
-          1391
-        ],
-        "x": 0.561,
-        "y": 0.81
-      },
-      "55": {
-        "pixel": [
           341,
           1425
         ],
         "x": 0.476,
         "y": 0.83
       },
-      "56": {
+      "55": {
         "pixel": [
           388,
           1425
         ],
         "x": 0.541,
         "y": 0.83
+      },
+      "56": {
+        "pixel": [
+          402,
+          1391
+        ],
+        "x": 0.561,
+        "y": 0.81
       },
       "6": {
         "pixel": [
@@ -590,6 +591,69 @@
   "format": "pinmame-spatial-blockers",
   "located": [
     {
+      "device": 10,
+      "group": "pinmame.input.switch",
+      "id": "switch.outhole-10",
+      "placements": [
+        {
+          "id": "switch.outhole-10.placement-1",
+          "provenance": {
+            "source_refs": [
+              "photos.radical.boards",
+              "manual.radical"
+            ],
+            "status": "observed"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.55,
+          "y": 0.962
+        }
+      ]
+    },
+    {
+      "device": 11,
+      "group": "pinmame.input.switch",
+      "id": "switch.trough-1-right-11",
+      "placements": [
+        {
+          "id": "switch.trough-1-right-11.placement-1",
+          "provenance": {
+            "source_refs": [
+              "photos.radical.boards",
+              "manual.radical"
+            ],
+            "status": "observed"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.908,
+          "y": 0.902
+        }
+      ]
+    },
+    {
+      "device": 12,
+      "group": "pinmame.input.switch",
+      "id": "switch.trough-2-left-12",
+      "placements": [
+        {
+          "id": "switch.trough-2-left-12.placement-1",
+          "provenance": {
+            "source_refs": [
+              "photos.radical.boards",
+              "manual.radical"
+            ],
+            "status": "observed"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.765,
+          "y": 0.893
+        }
+      ]
+    },
+    {
       "device": 14,
       "group": "pinmame.input.switch",
       "id": "switch.shooter-lane-14",
@@ -600,9 +664,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -644,9 +709,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -730,16 +796,15 @@
           "id": "switch.ball-diverter-20.placement-1",
           "provenance": {
             "source_refs": [
-              "vpx-table.radical.spatial",
-              "vpx-extraction.radical.spatial",
+              "photos.radical.boards",
               "manual.radical"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
-          "x": 0.595434,
-          "y": 0.103644
+          "x": 0.62,
+          "y": 0.061
         }
       ]
     },
@@ -754,9 +819,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -776,9 +842,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -798,9 +865,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -842,9 +910,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -886,9 +955,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -908,9 +978,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -930,9 +1001,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -974,9 +1046,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -1040,9 +1113,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -1062,9 +1136,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -1084,9 +1159,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -1106,9 +1182,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -1128,9 +1205,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -1150,9 +1228,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -1172,9 +1251,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -1194,9 +1274,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -1216,9 +1297,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -1238,9 +1320,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
@@ -1258,16 +1341,27 @@
           "id": "switch.left-sling-55.placement-1",
           "provenance": {
             "source_refs": [
-              "vpx-table.radical.spatial",
-              "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
-          "x": 0.270532,
-          "y": 0.725298
+          "x": 0.25,
+          "y": 0.704
+        },
+        {
+          "id": "switch.left-sling-55.placement-2",
+          "provenance": {
+            "source_refs": [
+              "photos.radical.boards"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.284,
+          "y": 0.746
         }
       ]
     },
@@ -1280,16 +1374,48 @@
           "id": "switch.right-sling-56.placement-1",
           "provenance": {
             "source_refs": [
-              "vpx-table.radical.spatial",
-              "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "sensor",
           "space": "playfield",
-          "x": 0.747329,
-          "y": 0.722943
+          "x": 0.769,
+          "y": 0.703
+        },
+        {
+          "id": "switch.right-sling-56.placement-2",
+          "provenance": {
+            "source_refs": [
+              "photos.radical.boards"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.733,
+          "y": 0.745
+        }
+      ]
+    },
+    {
+      "device": 1,
+      "group": "pinmame.output.solenoid",
+      "id": "output.outhole-1",
+      "placements": [
+        {
+          "id": "output.outhole-1.placement-1",
+          "provenance": {
+            "source_refs": [
+              "photos.radical.boards",
+              "manual.radical"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.524,
+          "y": 0.973
         }
       ]
     },
@@ -1304,9 +1430,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "effect",
           "space": "playfield",
@@ -1326,9 +1453,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "effect",
           "space": "playfield",
@@ -1348,9 +1476,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "effect",
           "space": "playfield",
@@ -1368,16 +1497,15 @@
           "id": "output.ball-diverter-7.placement-1",
           "provenance": {
             "source_refs": [
-              "vpx-table.radical.spatial",
-              "vpx-extraction.radical.spatial",
+              "photos.radical.boards",
               "manual.radical"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "effect",
           "space": "playfield",
-          "x": 0.595434,
-          "y": 0.103644
+          "x": 0.62,
+          "y": 0.061
         }
       ]
     },
@@ -1392,9 +1520,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "effect",
           "space": "playfield",
@@ -1415,9 +1544,10 @@
               "vpx-table.radical.vpw",
               "vpx-script.radical.vpw-retained",
               "vpx-world.radical.vpw",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1437,9 +1567,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1447,29 +1578,15 @@
           "y": 0.401235
         },
         {
-          "id": "output.playfield-gnl-illum-relay-10.placement-2",
-          "provenance": {
-            "source_refs": [
-              "vpx-table.radical.spatial",
-              "vpx-extraction.radical.spatial",
-              "manual.radical"
-            ],
-            "status": "observed"
-          },
-          "role": "emitter",
-          "space": "playfield",
-          "x": 0.055789,
-          "y": 0.33439
-        },
-        {
           "id": "output.playfield-gnl-illum-relay-10.placement-3",
           "provenance": {
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1477,29 +1594,15 @@
           "y": 0.356005
         },
         {
-          "id": "output.playfield-gnl-illum-relay-10.placement-4",
-          "provenance": {
-            "source_refs": [
-              "vpx-table.radical.spatial",
-              "vpx-extraction.radical.spatial",
-              "manual.radical"
-            ],
-            "status": "observed"
-          },
-          "role": "emitter",
-          "space": "playfield",
-          "x": 0.067408,
-          "y": 0.029789
-        },
-        {
           "id": "output.playfield-gnl-illum-relay-10.placement-5",
           "provenance": {
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1507,29 +1610,15 @@
           "y": 0.175485
         },
         {
-          "id": "output.playfield-gnl-illum-relay-10.placement-6",
-          "provenance": {
-            "source_refs": [
-              "vpx-table.radical.spatial",
-              "vpx-extraction.radical.spatial",
-              "manual.radical"
-            ],
-            "status": "observed"
-          },
-          "role": "emitter",
-          "space": "playfield",
-          "x": 0.128795,
-          "y": 0.613139
-        },
-        {
           "id": "output.playfield-gnl-illum-relay-10.placement-7",
           "provenance": {
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1542,9 +1631,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1557,9 +1647,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1572,9 +1663,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1587,9 +1679,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1602,9 +1695,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1617,9 +1711,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1632,9 +1727,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1647,9 +1743,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1662,9 +1759,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1672,29 +1770,15 @@
           "y": 0.163806
         },
         {
-          "id": "output.playfield-gnl-illum-relay-10.placement-17",
-          "provenance": {
-            "source_refs": [
-              "vpx-table.radical.spatial",
-              "vpx-extraction.radical.spatial",
-              "manual.radical"
-            ],
-            "status": "observed"
-          },
-          "role": "emitter",
-          "space": "playfield",
-          "x": 0.264939,
-          "y": 0.302769
-        },
-        {
           "id": "output.playfield-gnl-illum-relay-10.placement-18",
           "provenance": {
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1707,9 +1791,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1717,44 +1802,15 @@
           "y": 0.761738
         },
         {
-          "id": "output.playfield-gnl-illum-relay-10.placement-20",
-          "provenance": {
-            "source_refs": [
-              "vpx-table.radical.spatial",
-              "vpx-extraction.radical.spatial",
-              "manual.radical"
-            ],
-            "status": "observed"
-          },
-          "role": "emitter",
-          "space": "playfield",
-          "x": 0.290668,
-          "y": 0.044999
-        },
-        {
-          "id": "output.playfield-gnl-illum-relay-10.placement-21",
-          "provenance": {
-            "source_refs": [
-              "vpx-table.radical.spatial",
-              "vpx-extraction.radical.spatial",
-              "manual.radical"
-            ],
-            "status": "observed"
-          },
-          "role": "emitter",
-          "space": "playfield",
-          "x": 0.290668,
-          "y": 0.108641
-        },
-        {
           "id": "output.playfield-gnl-illum-relay-10.placement-22",
           "provenance": {
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1767,9 +1823,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1782,9 +1839,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1797,9 +1855,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1812,9 +1871,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1842,9 +1902,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1857,9 +1918,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1872,9 +1934,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1887,9 +1950,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1902,9 +1966,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1917,9 +1982,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1932,9 +1998,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1947,9 +2014,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1962,9 +2030,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1977,9 +2046,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -1987,34 +2057,30 @@
           "y": 0.120248
         },
         {
-          "id": "output.playfield-gnl-illum-relay-10.placement-38",
+          "id": "output.playfield-gnl-illum-relay-10.placement-40",
           "provenance": {
             "source_refs": [
-              "vpx-table.radical.spatial",
-              "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.960551,
-          "y": 0.582855
+          "x": 0.108,
+          "y": 0.265
         },
         {
-          "id": "output.playfield-gnl-illum-relay-10.placement-39",
+          "id": "output.playfield-gnl-illum-relay-10.placement-41",
           "provenance": {
             "source_refs": [
-              "vpx-table.radical.spatial",
-              "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.977046,
-          "y": 0.216913
+          "x": 0.111,
+          "y": 0.585
         }
       ]
     },
@@ -2027,16 +2093,15 @@
           "id": "output.right-ball-gate-13.placement-1",
           "provenance": {
             "source_refs": [
-              "vpx-table.radical.spatial",
-              "vpx-extraction.radical.spatial",
+              "photos.radical.boards",
               "manual.radical"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "effect",
           "space": "playfield",
-          "x": 0.89666,
-          "y": 0.34227
+          "x": 0.954,
+          "y": 0.329
         }
       ]
     },
@@ -2051,9 +2116,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "effect",
           "space": "playfield",
@@ -2073,9 +2139,10 @@
             "source_refs": [
               "manual.radical.solenoid-location",
               "vpx-table.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -2095,9 +2162,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "effect",
           "space": "playfield",
@@ -2117,9 +2185,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "effect",
           "space": "playfield",
@@ -2139,9 +2208,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "effect",
           "space": "playfield",
@@ -2161,9 +2231,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "effect",
           "space": "playfield",
@@ -2183,9 +2254,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "effect",
           "space": "playfield",
@@ -2205,9 +2277,10 @@
             "source_refs": [
               "vpx-table.radical.spatial",
               "vpx-extraction.radical.spatial",
-              "manual.radical"
+              "manual.radical",
+              "photos.radical.boards"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "effect",
           "space": "playfield",
@@ -2340,17 +2413,15 @@
           "id": "output.drop-hole-title-flasher-30.placement-1",
           "provenance": {
             "source_refs": [
-              "vpx-table.radical.vpw",
-              "vpx-script.radical.vpw-retained",
-              "vpx-world.radical.vpw",
+              "photos.radical.boards",
               "manual.radical"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.449416,
-          "y": 0.09728
+          "x": 0.516,
+          "y": 0.089
         }
       ]
     },
@@ -2425,16 +2496,15 @@
           "id": "lamp.shoot-again-1.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.509,
-          "y": 0.859
+          "x": 0.51,
+          "y": 0.861
         }
       ]
     },
@@ -2447,16 +2517,15 @@
           "id": "lamp.bonus-20k-2.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.425,
-          "y": 0.723
+          "x": 0.419,
+          "y": 0.722
         }
       ]
     },
@@ -2469,16 +2538,15 @@
           "id": "lamp.bonus-40k-3.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.433,
-          "y": 0.706
+          "x": 0.43,
+          "y": 0.702
         }
       ]
     },
@@ -2491,16 +2559,15 @@
           "id": "lamp.bonus-60k-4.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.468,
-          "y": 0.695
+          "x": 0.463,
+          "y": 0.687
         }
       ]
     },
@@ -2513,16 +2580,15 @@
           "id": "lamp.bonus-80k-5.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
           "x": 0.509,
-          "y": 0.688
+          "y": 0.681
         }
       ]
     },
@@ -2535,16 +2601,15 @@
           "id": "lamp.bonus-100k-6.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.552,
-          "y": 0.695
+          "x": 0.554,
+          "y": 0.686
         }
       ]
     },
@@ -2557,16 +2622,15 @@
           "id": "lamp.bonus-500k-7.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.582,
-          "y": 0.707
+          "x": 0.588,
+          "y": 0.701
         }
       ]
     },
@@ -2579,16 +2643,15 @@
           "id": "lamp.bonus-1-million-8.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.592,
-          "y": 0.723
+          "x": 0.6,
+          "y": 0.721
         }
       ]
     },
@@ -2601,16 +2664,15 @@
           "id": "lamp.spot-letter-r-9.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.221,
-          "y": 0.602
+          "x": 0.22,
+          "y": 0.601
         }
       ]
     },
@@ -2623,16 +2685,15 @@
           "id": "lamp.spot-letter-a-10.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.335,
-          "y": 0.595
+          "x": 0.333,
+          "y": 0.596
         }
       ]
     },
@@ -2645,15 +2706,14 @@
           "id": "lamp.spot-letter-d-11.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.395,
+          "x": 0.396,
           "y": 0.268
         }
       ]
@@ -2667,16 +2727,15 @@
           "id": "lamp.spot-letter-i-12.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.484,
-          "y": 0.301
+          "x": 0.491,
+          "y": 0.3
         }
       ]
     },
@@ -2689,16 +2748,15 @@
           "id": "lamp.spot-letter-c-13.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.623,
-          "y": 0.428
+          "x": 0.608,
+          "y": 0.425
         }
       ]
     },
@@ -2711,16 +2769,15 @@
           "id": "lamp.spot-letter-a-14.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.72,
-          "y": 0.495
+          "x": 0.723,
+          "y": 0.494
         }
       ]
     },
@@ -2733,16 +2790,15 @@
           "id": "lamp.spot-letter-l-15.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.825,
-          "y": 0.434
+          "x": 0.826,
+          "y": 0.43
         }
       ]
     },
@@ -2755,16 +2811,15 @@
           "id": "lamp.top-million-16.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.483,
-          "y": 0.332
+          "x": 0.491,
+          "y": 0.333
         }
       ]
     },
@@ -2777,16 +2832,15 @@
           "id": "lamp.word-r-17.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
           "x": 0.355,
-          "y": 0.749
+          "y": 0.75
         }
       ]
     },
@@ -2799,16 +2853,15 @@
           "id": "lamp.word-a-18.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
           "x": 0.406,
-          "y": 0.749
+          "y": 0.75
         }
       ]
     },
@@ -2821,16 +2874,15 @@
           "id": "lamp.word-d-19.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.457,
-          "y": 0.75
+          "x": 0.458,
+          "y": 0.749
         }
       ]
     },
@@ -2843,16 +2895,15 @@
           "id": "lamp.word-i-20.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.508,
-          "y": 0.75
+          "x": 0.509,
+          "y": 0.749
         }
       ]
     },
@@ -2865,16 +2916,15 @@
           "id": "lamp.word-c-21.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.561,
-          "y": 0.75
+          "x": 0.56,
+          "y": 0.749
         }
       ]
     },
@@ -2887,16 +2937,15 @@
           "id": "lamp.word-a-22.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
           "x": 0.612,
-          "y": 0.75
+          "y": 0.749
         }
       ]
     },
@@ -2909,16 +2958,15 @@
           "id": "lamp.word-l-23.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.661,
-          "y": 0.751
+          "x": 0.662,
+          "y": 0.749
         }
       ]
     },
@@ -2931,16 +2979,15 @@
           "id": "lamp.letter-value-24.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
           "x": 0.509,
-          "y": 0.722
+          "y": 0.721
         }
       ]
     },
@@ -2953,16 +3000,15 @@
           "id": "lamp.lock-lane-s-25.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.165,
-          "y": 0.471
+          "x": 0.163,
+          "y": 0.47
         }
       ]
     },
@@ -2975,16 +3021,15 @@
           "id": "lamp.lock-lane-n-26.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
           "x": 0.149,
-          "y": 0.494
+          "y": 0.493
         }
       ]
     },
@@ -2997,15 +3042,14 @@
           "id": "lamp.lock-lane-a-27.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.146,
+          "x": 0.145,
           "y": 0.517
         }
       ]
@@ -3019,15 +3063,14 @@
           "id": "lamp.lock-lane-k-28.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.151,
+          "x": 0.153,
           "y": 0.54
         }
       ]
@@ -3041,16 +3084,15 @@
           "id": "lamp.lock-lane-e-29.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.17,
-          "y": 0.562
+          "x": 0.171,
+          "y": 0.563
         }
       ]
     },
@@ -3063,16 +3105,15 @@
           "id": "lamp.top-drop-tgt-right-30.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.663,
-          "y": 0.227
+          "x": 0.654,
+          "y": 0.232
         }
       ]
     },
@@ -3085,16 +3126,15 @@
           "id": "lamp.top-drop-tgt-middle-31.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.612,
-          "y": 0.207
+          "x": 0.608,
+          "y": 0.213
         }
       ]
     },
@@ -3107,16 +3147,15 @@
           "id": "lamp.top-drop-tgt-left-32.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.566,
-          "y": 0.19
+          "x": 0.561,
+          "y": 0.196
         }
       ]
     },
@@ -3129,16 +3168,15 @@
           "id": "lamp.lock-bottom-33.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.283,
-          "y": 0.649
+          "x": 0.281,
+          "y": 0.647
         }
       ]
     },
@@ -3151,16 +3189,15 @@
           "id": "lamp.lock-middle-34.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.599,
-          "y": 0.483
+          "x": 0.587,
+          "y": 0.48
         }
       ]
     },
@@ -3173,16 +3210,15 @@
           "id": "lamp.lock-top-35.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.632,
-          "y": 0.279
+          "x": 0.625,
+          "y": 0.286
         }
       ]
     },
@@ -3195,16 +3231,15 @@
           "id": "lamp.snake-run-36.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.628,
-          "y": 0.121
+          "x": 0.634,
+          "y": 0.133
         }
       ]
     },
@@ -3217,16 +3252,15 @@
           "id": "lamp.left-special-37.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.048,
-          "y": 0.704
+          "x": 0.046,
+          "y": 0.723
         }
       ]
     },
@@ -3239,16 +3273,15 @@
           "id": "lamp.left-return-38.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.165,
-          "y": 0.755
+          "x": 0.169,
+          "y": 0.757
         }
       ]
     },
@@ -3261,16 +3294,15 @@
           "id": "lamp.right-return-39.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.831,
-          "y": 0.769
+          "x": 0.855,
+          "y": 0.697
         }
       ]
     },
@@ -3283,15 +3315,14 @@
           "id": "lamp.right-extra-ball-40.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.89,
+          "x": 0.892,
           "y": 0.79
         }
       ]
@@ -3305,16 +3336,15 @@
           "id": "lamp.left-kickback-41.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.049,
-          "y": 0.756
+          "x": 0.045,
+          "y": 0.757
         }
       ]
     },
@@ -3327,16 +3357,15 @@
           "id": "lamp.loop-ramp-25k-42.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.281,
-          "y": 0.597
+          "x": 0.283,
+          "y": 0.598
         }
       ]
     },
@@ -3349,16 +3378,15 @@
           "id": "lamp.loop-ramp-extra-ball-43.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.365,
-          "y": 0.584
+          "x": 0.377,
+          "y": 0.582
         }
       ]
     },
@@ -3371,16 +3399,15 @@
           "id": "lamp.bonus-advance-44.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.447,
-          "y": 0.506
+          "x": 0.459,
+          "y": 0.505
         }
       ]
     },
@@ -3393,15 +3420,14 @@
           "id": "lamp.bonus-value-45.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.439,
+          "x": 0.443,
           "y": 0.53
         }
       ]
@@ -3415,16 +3441,15 @@
           "id": "lamp.jackpot-mega-million-46.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.441,
-          "y": 0.443
+          "x": 0.444,
+          "y": 0.444
         }
       ]
     },
@@ -3437,11 +3462,10 @@
           "id": "lamp.spinner-3k-47.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
@@ -3459,16 +3483,15 @@
           "id": "lamp.tail-slider-48.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.677,
-          "y": 0.525
+          "x": 0.685,
+          "y": 0.523
         }
       ]
     },
@@ -3481,16 +3504,15 @@
           "id": "lamp.bonus-multiplier-2x-49.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.413,
-          "y": 0.78
+          "x": 0.412,
+          "y": 0.781
         }
       ]
     },
@@ -3503,15 +3525,14 @@
           "id": "lamp.bonus-multiplier-3x-50.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.479,
+          "x": 0.477,
           "y": 0.78
         }
       ]
@@ -3525,16 +3546,15 @@
           "id": "lamp.bonus-multiplier-4x-51.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
           "x": 0.541,
-          "y": 0.781
+          "y": 0.78
         }
       ]
     },
@@ -3547,16 +3567,15 @@
           "id": "lamp.bonus-multiplier-5x-52.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.604,
-          "y": 0.781
+          "x": 0.605,
+          "y": 0.78
         }
       ]
     },
@@ -3569,16 +3588,15 @@
           "id": "lamp.bonus-100k-53.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
           "x": 0.456,
-          "y": 0.81
+          "y": 0.811
         }
       ]
     },
@@ -3591,16 +3609,15 @@
           "id": "lamp.bonus-200k-54.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.561,
-          "y": 0.81
+          "x": 0.477,
+          "y": 0.832
         }
       ]
     },
@@ -3613,16 +3630,15 @@
           "id": "lamp.bonus-300k-55.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.476,
-          "y": 0.83
+          "x": 0.541,
+          "y": 0.832
         }
       ]
     },
@@ -3635,16 +3651,15 @@
           "id": "lamp.bonus-400k-56.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.541,
-          "y": 0.83
+          "x": 0.562,
+          "y": 0.811
         }
       ]
     },
@@ -3657,16 +3672,15 @@
           "id": "lamp.spot-letter-63.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.645,
-          "y": 0.452
+          "x": 0.652,
+          "y": 0.447
         }
       ]
     },
@@ -3679,21 +3693,2568 @@
           "id": "lamp.right-million-64.placement-1",
           "provenance": {
             "source_refs": [
-              "manual.radical.lamp-location",
-              "vpx-table.radical.spatial",
-              "manual.radical"
+              "photos.radical.boards",
+              "manual.radical.lamp-location"
             ],
-            "status": "observed"
+            "status": "validated"
           },
           "role": "emitter",
           "space": "playfield",
-          "x": 0.726,
-          "y": 0.462
+          "x": 0.724,
+          "y": 0.455
         }
       ]
     }
   ],
   "machine_id": "bally.radical.1990",
+  "measurements": {
+    "lamp.bonus-1-million-8.placement-1": {
+      "drawing_offset": 0.0082,
+      "enclosed": true,
+      "largest_offset": 0.0056,
+      "opening": "L8",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.6,
+      "y": 0.721
+    },
+    "lamp.bonus-100k-53.placement-1": {
+      "drawing_offset": 0.001,
+      "enclosed": true,
+      "largest_offset": 0.0123,
+      "opening": "L53",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.456,
+      "y": 0.811
+    },
+    "lamp.bonus-100k-6.placement-1": {
+      "drawing_offset": 0.0092,
+      "enclosed": true,
+      "largest_offset": 0.0042,
+      "opening": "L6",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.554,
+      "y": 0.686
+    },
+    "lamp.bonus-200k-54.placement-1": {
+      "drawing_offset": 0.0022,
+      "enclosed": true,
+      "largest_offset": 0.0107,
+      "opening": "L54",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.477,
+      "y": 0.832
+    },
+    "lamp.bonus-20k-2.placement-1": {
+      "drawing_offset": 0.0061,
+      "enclosed": true,
+      "largest_offset": 0.0028,
+      "opening": "L2",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.419,
+      "y": 0.722
+    },
+    "lamp.bonus-300k-55.placement-1": {
+      "drawing_offset": 0.002,
+      "enclosed": true,
+      "largest_offset": 0.0097,
+      "opening": "L55",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.541,
+      "y": 0.832
+    },
+    "lamp.bonus-400k-56.placement-1": {
+      "drawing_offset": 0.0014,
+      "enclosed": true,
+      "largest_offset": 0.0085,
+      "opening": "L56",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.562,
+      "y": 0.811
+    },
+    "lamp.bonus-40k-3.placement-1": {
+      "drawing_offset": 0.005,
+      "enclosed": true,
+      "largest_offset": 0.0049,
+      "opening": "L3",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.43,
+      "y": 0.702
+    },
+    "lamp.bonus-500k-7.placement-1": {
+      "drawing_offset": 0.0085,
+      "enclosed": true,
+      "largest_offset": 0.0035,
+      "opening": "L7",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.588,
+      "y": 0.701
+    },
+    "lamp.bonus-60k-4.placement-1": {
+      "drawing_offset": 0.0094,
+      "enclosed": true,
+      "largest_offset": 0.006,
+      "opening": "L4",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.463,
+      "y": 0.687
+    },
+    "lamp.bonus-80k-5.placement-1": {
+      "drawing_offset": 0.007,
+      "enclosed": true,
+      "largest_offset": 0.0049,
+      "opening": "L5",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.509,
+      "y": 0.681
+    },
+    "lamp.bonus-advance-44.placement-1": {
+      "drawing_offset": 0.012,
+      "enclosed": true,
+      "largest_offset": 0.0026,
+      "opening": "L44",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.459,
+      "y": 0.505
+    },
+    "lamp.bonus-multiplier-2x-49.placement-1": {
+      "drawing_offset": 0.0014,
+      "enclosed": true,
+      "largest_offset": 0.0091,
+      "opening": "L49",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.412,
+      "y": 0.781
+    },
+    "lamp.bonus-multiplier-3x-50.placement-1": {
+      "drawing_offset": 0.002,
+      "enclosed": true,
+      "largest_offset": 0.0039,
+      "opening": "L50",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.477,
+      "y": 0.78
+    },
+    "lamp.bonus-multiplier-4x-51.placement-1": {
+      "drawing_offset": 0.001,
+      "enclosed": true,
+      "largest_offset": 0.0099,
+      "opening": "L51",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.541,
+      "y": 0.78
+    },
+    "lamp.bonus-multiplier-5x-52.placement-1": {
+      "drawing_offset": 0.0014,
+      "enclosed": true,
+      "largest_offset": 0.002,
+      "opening": "L52",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.605,
+      "y": 0.78
+    },
+    "lamp.bonus-value-45.placement-1": {
+      "drawing_offset": 0.004,
+      "enclosed": true,
+      "largest_offset": 0.0081,
+      "opening": "L45",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.443,
+      "y": 0.53
+    },
+    "lamp.jackpot-mega-million-46.placement-1": {
+      "drawing_offset": 0.0032,
+      "enclosed": true,
+      "largest_offset": 0.0105,
+      "opening": "L46",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.444,
+      "y": 0.444
+    },
+    "lamp.left-kickback-41.placement-1": {
+      "drawing_offset": 0.0041,
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0029,
+        "pages": {
+          "underside one": {
+            "beyond_hull": 0.0773,
+            "held_out": 17,
+            "hold_out_distance": 0.1716,
+            "worst_held_out_error": 0.0064
+          },
+          "underside two": {
+            "beyond_hull": 0.0773,
+            "held_out": 15,
+            "hold_out_distance": 0.1716,
+            "worst_held_out_error": 0.0083
+          }
+        }
+      },
+      "largest_offset": 0.0081,
+      "opening": "L41",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.045,
+      "y": 0.757
+    },
+    "lamp.left-return-38.placement-1": {
+      "drawing_offset": 0.0045,
+      "enclosed": true,
+      "largest_offset": 0.004,
+      "opening": "L38",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.169,
+      "y": 0.757
+    },
+    "lamp.left-special-37.placement-1": {
+      "drawing_offset": 0.0061,
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0022,
+        "pages": {
+          "underside one": {
+            "beyond_hull": 0.0662,
+            "held_out": 11,
+            "hold_out_distance": 0.1343,
+            "worst_held_out_error": 0.0055
+          },
+          "underside two": {
+            "beyond_hull": 0.0662,
+            "held_out": 10,
+            "hold_out_distance": 0.1343,
+            "worst_held_out_error": 0.0064
+          }
+        }
+      },
+      "largest_offset": 0.0086,
+      "opening": "L37",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.046,
+      "y": 0.723
+    },
+    "lamp.letter-value-24.placement-1": {
+      "drawing_offset": 0.001,
+      "enclosed": true,
+      "largest_offset": 0.0018,
+      "opening": "L24",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.509,
+      "y": 0.721
+    },
+    "lamp.lock-bottom-33.placement-1": {
+      "drawing_offset": 0.0028,
+      "enclosed": true,
+      "largest_offset": 0.0089,
+      "opening": "L33",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.281,
+      "y": 0.647
+    },
+    "lamp.lock-lane-a-27.placement-1": {
+      "drawing_offset": 0.001,
+      "enclosed": true,
+      "largest_offset": 0.0098,
+      "opening": "L27",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.145,
+      "y": 0.517
+    },
+    "lamp.lock-lane-e-29.placement-1": {
+      "drawing_offset": 0.0014,
+      "enclosed": true,
+      "largest_offset": 0.0038,
+      "opening": "L29",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.171,
+      "y": 0.563
+    },
+    "lamp.lock-lane-k-28.placement-1": {
+      "drawing_offset": 0.002,
+      "enclosed": true,
+      "largest_offset": 0.0102,
+      "opening": "L28",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.153,
+      "y": 0.54
+    },
+    "lamp.lock-lane-n-26.placement-1": {
+      "drawing_offset": 0.001,
+      "enclosed": true,
+      "largest_offset": 0.0088,
+      "opening": "L26",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.149,
+      "y": 0.493
+    },
+    "lamp.lock-lane-s-25.placement-1": {
+      "drawing_offset": 0.0022,
+      "enclosed": true,
+      "largest_offset": 0.0091,
+      "opening": "L25",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.163,
+      "y": 0.47
+    },
+    "lamp.lock-middle-34.placement-1": {
+      "drawing_offset": 0.0124,
+      "enclosed": true,
+      "largest_offset": 0.0094,
+      "opening": "L34",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.587,
+      "y": 0.48
+    },
+    "lamp.lock-top-35.placement-1": {
+      "drawing_offset": 0.0099,
+      "enclosed": true,
+      "largest_offset": 0.0032,
+      "opening": "L35",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.625,
+      "y": 0.286
+    },
+    "lamp.loop-ramp-25k-42.placement-1": {
+      "drawing_offset": 0.0022,
+      "enclosed": true,
+      "largest_offset": 0.0089,
+      "opening": "L42",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.283,
+      "y": 0.598
+    },
+    "lamp.loop-ramp-extra-ball-43.placement-1": {
+      "drawing_offset": 0.0122,
+      "enclosed": true,
+      "largest_offset": 0.0048,
+      "opening": "L43",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.377,
+      "y": 0.582
+    },
+    "lamp.right-extra-ball-40.placement-1": {
+      "drawing_offset": 0.002,
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0044,
+        "pages": {
+          "underside one": {
+            "beyond_hull": 0.0334,
+            "held_out": 3,
+            "hold_out_distance": 0.0771,
+            "worst_held_out_error": 0.0078
+          },
+          "underside two": {
+            "beyond_hull": 0.0334,
+            "held_out": 3,
+            "hold_out_distance": 0.0963,
+            "worst_held_out_error": 0.0071
+          }
+        }
+      },
+      "largest_offset": 0.0062,
+      "opening": "L40",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.892,
+      "y": 0.79
+    },
+    "lamp.right-million-64.placement-1": {
+      "drawing_offset": 0.0073,
+      "enclosed": true,
+      "largest_offset": 0.0096,
+      "opening": "L64",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.724,
+      "y": 0.455
+    },
+    "lamp.right-return-39.placement-1": {
+      "drawing_offset": 0.0022,
+      "enclosed": true,
+      "largest_offset": 0.0103,
+      "opening": "L39",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.855,
+      "y": 0.697
+    },
+    "lamp.shoot-again-1.placement-1": {
+      "drawing_offset": 0.0022,
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0017,
+        "pages": {
+          "underside one": {
+            "beyond_hull": 0.0187,
+            "held_out": 2,
+            "hold_out_distance": 0.0434,
+            "worst_held_out_error": 0.0054
+          },
+          "underside two": {
+            "beyond_hull": 0.0187,
+            "held_out": 2,
+            "hold_out_distance": 0.0434,
+            "worst_held_out_error": 0.0068
+          }
+        }
+      },
+      "largest_offset": 0.0065,
+      "opening": "L1",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven",
+        "machine eight",
+        "machine nine"
+      ],
+      "status": "validated",
+      "x": 0.51,
+      "y": 0.861
+    },
+    "lamp.snake-run-36.placement-1": {
+      "drawing_offset": 0.0134,
+      "enclosed": true,
+      "largest_offset": 0.0073,
+      "opening": "L36",
+      "page": "underside one",
+      "seen_on": [
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.634,
+      "y": 0.133
+    },
+    "lamp.spinner-3k-47.placement-1": {
+      "drawing_offset": 0.0,
+      "enclosed": true,
+      "largest_offset": 0.0093,
+      "opening": "L47",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.353,
+      "y": 0.133
+    },
+    "lamp.spot-letter-63.placement-1": {
+      "drawing_offset": 0.0086,
+      "enclosed": true,
+      "largest_offset": 0.0095,
+      "opening": "L63",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.652,
+      "y": 0.447
+    },
+    "lamp.spot-letter-a-10.placement-1": {
+      "drawing_offset": 0.0022,
+      "enclosed": true,
+      "largest_offset": 0.0018,
+      "opening": "L10",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.333,
+      "y": 0.596
+    },
+    "lamp.spot-letter-a-14.placement-1": {
+      "drawing_offset": 0.0032,
+      "enclosed": true,
+      "largest_offset": 0.0086,
+      "opening": "L14",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.723,
+      "y": 0.494
+    },
+    "lamp.spot-letter-c-13.placement-1": {
+      "drawing_offset": 0.0153,
+      "enclosed": true,
+      "largest_offset": 0.006,
+      "opening": "L13",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.608,
+      "y": 0.425
+    },
+    "lamp.spot-letter-d-11.placement-1": {
+      "drawing_offset": 0.001,
+      "enclosed": true,
+      "largest_offset": 0.0052,
+      "opening": "L11",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.396,
+      "y": 0.268
+    },
+    "lamp.spot-letter-i-12.placement-1": {
+      "drawing_offset": 0.0071,
+      "enclosed": true,
+      "largest_offset": 0.0079,
+      "opening": "L12",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.491,
+      "y": 0.3
+    },
+    "lamp.spot-letter-l-15.placement-1": {
+      "drawing_offset": 0.0041,
+      "enclosed": true,
+      "largest_offset": 0.0062,
+      "opening": "L15",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.826,
+      "y": 0.43
+    },
+    "lamp.spot-letter-r-9.placement-1": {
+      "drawing_offset": 0.0014,
+      "enclosed": true,
+      "largest_offset": 0.0097,
+      "opening": "L9",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.22,
+      "y": 0.601
+    },
+    "lamp.tail-slider-48.placement-1": {
+      "drawing_offset": 0.0082,
+      "enclosed": true,
+      "largest_offset": 0.0115,
+      "opening": "L48",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.685,
+      "y": 0.523
+    },
+    "lamp.top-drop-tgt-left-32.placement-1": {
+      "drawing_offset": 0.0078,
+      "enclosed": true,
+      "largest_offset": 0.0049,
+      "opening": "L32",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.561,
+      "y": 0.196
+    },
+    "lamp.top-drop-tgt-middle-31.placement-1": {
+      "drawing_offset": 0.0072,
+      "enclosed": true,
+      "largest_offset": 0.0045,
+      "opening": "L31",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.608,
+      "y": 0.213
+    },
+    "lamp.top-drop-tgt-right-30.placement-1": {
+      "drawing_offset": 0.0103,
+      "enclosed": true,
+      "largest_offset": 0.0043,
+      "opening": "L30",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.654,
+      "y": 0.232
+    },
+    "lamp.top-million-16.placement-1": {
+      "drawing_offset": 0.0081,
+      "enclosed": true,
+      "largest_offset": 0.0031,
+      "opening": "L16",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.491,
+      "y": 0.333
+    },
+    "lamp.word-a-18.placement-1": {
+      "drawing_offset": 0.001,
+      "enclosed": true,
+      "largest_offset": 0.0048,
+      "opening": "L18",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.406,
+      "y": 0.75
+    },
+    "lamp.word-a-22.placement-1": {
+      "drawing_offset": 0.001,
+      "enclosed": true,
+      "largest_offset": 0.0025,
+      "opening": "L22",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.612,
+      "y": 0.749
+    },
+    "lamp.word-c-21.placement-1": {
+      "drawing_offset": 0.0014,
+      "enclosed": true,
+      "largest_offset": 0.0041,
+      "opening": "L21",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.56,
+      "y": 0.749
+    },
+    "lamp.word-d-19.placement-1": {
+      "drawing_offset": 0.0014,
+      "enclosed": true,
+      "largest_offset": 0.0036,
+      "opening": "L19",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.458,
+      "y": 0.749
+    },
+    "lamp.word-i-20.placement-1": {
+      "drawing_offset": 0.0014,
+      "enclosed": true,
+      "largest_offset": 0.006,
+      "opening": "L20",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.509,
+      "y": 0.749
+    },
+    "lamp.word-l-23.placement-1": {
+      "drawing_offset": 0.0022,
+      "enclosed": true,
+      "largest_offset": 0.0087,
+      "opening": "L23",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.662,
+      "y": 0.749
+    },
+    "lamp.word-r-17.placement-1": {
+      "drawing_offset": 0.001,
+      "enclosed": true,
+      "largest_offset": 0.0088,
+      "opening": "L17",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.355,
+      "y": 0.75
+    },
+    "output.ball-diverter-7.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0101,
+      "opening": "h7",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven"
+      ],
+      "status": "validated",
+      "table_offset": 0.0492,
+      "x": 0.62,
+      "y": 0.061
+    },
+    "output.ball-locker-8.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0066,
+      "opening": "pin",
+      "page": "machine eight",
+      "seen_on": [
+        "machine ten"
+      ],
+      "status": "validated",
+      "table_offset": 0.0173,
+      "x": 0.063721,
+      "y": 0.61392
+    },
+    "output.ball-shooter-lane-feeder-2.placement-1": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0052,
+        "pages": {
+          "top four": {
+            "beyond_hull": 0.0865,
+            "held_out": 8,
+            "hold_out_distance": 0.1742,
+            "worst_held_out_error": 0.0083
+          },
+          "underside two": {
+            "beyond_hull": 0.0854,
+            "held_out": 10,
+            "hold_out_distance": 0.2072,
+            "worst_held_out_error": 0.0082
+          }
+        }
+      },
+      "largest_offset": 0.0109,
+      "opening": "slot_r",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top three",
+        "top four"
+      ],
+      "status": "validated",
+      "table_offset": 0.0129,
+      "x": 0.89252,
+      "y": 0.864287
+    },
+    "output.bottom-drop-target-bank-6.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0012,
+      "opening": "h64m",
+      "page": "picture",
+      "seen_on": [
+        "underside one"
+      ],
+      "status": "validated",
+      "table_offset": 0.0037,
+      "x": 0.703524,
+      "y": 0.410741
+    },
+    "output.bottom-jet-bumper-21.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0095,
+      "opening": "b29",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two"
+      ],
+      "status": "validated",
+      "table_offset": 0.001,
+      "x": 0.270026,
+      "y": 0.259989
+    },
+    "output.drop-hole-title-flasher-30.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0083,
+      "opening": "h10",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven"
+      ],
+      "status": "validated",
+      "table_offset": 0.0671,
+      "x": 0.516,
+      "y": 0.089
+    },
+    "output.left-curl-ramp-16.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0086,
+      "opening": "h77",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight",
+        "machine nine",
+        "machine ten"
+      ],
+      "status": "validated",
+      "table_offset": 0.001,
+      "x": 0.27,
+      "y": 0.48
+    },
+    "output.left-jet-bumper-17.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0035,
+      "opening": "b18",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two"
+      ],
+      "status": "validated",
+      "table_offset": 0.0012,
+      "x": 0.244834,
+      "y": 0.166166
+    },
+    "output.left-kicker-sling-18.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0058,
+      "opening": "h103",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "machine eight",
+        "machine nine",
+        "machine ten"
+      ],
+      "status": "validated",
+      "table_offset": 0.0136,
+      "x": 0.270532,
+      "y": 0.725298
+    },
+    "output.left-outlane-kicker-14.placement-1": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0008,
+        "pages": {
+          "machine eight": {
+            "beyond_hull": 0.0826,
+            "held_out": 10,
+            "hold_out_distance": 0.2295,
+            "worst_held_out_error": 0.0095
+          },
+          "machine nine": {
+            "beyond_hull": 0.0853,
+            "held_out": 4,
+            "hold_out_distance": 0.2263,
+            "worst_held_out_error": 0.0053
+          }
+        }
+      },
+      "largest_offset": 0.0031,
+      "opening": "h118",
+      "page": "machine eight",
+      "seen_on": [
+        "machine nine",
+        "picture"
+      ],
+      "status": "validated",
+      "table_offset": 0.0038,
+      "x": 0.055812,
+      "y": 0.806505
+    },
+    "output.lwr-dr-bank-lt-face-flasher-9.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0072,
+      "opening": "h59",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight",
+        "machine ten"
+      ],
+      "status": "validated",
+      "table_offset": 0.003,
+      "x": 0.754562,
+      "y": 0.354395
+    },
+    "output.outhole-1.placement-1": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0063,
+        "pages": {
+          "top four": {
+            "beyond_hull": 0.1175,
+            "held_out": 14,
+            "hold_out_distance": 0.2595,
+            "worst_held_out_error": 0.0107
+          },
+          "underside two": {
+            "beyond_hull": 0.1146,
+            "held_out": 17,
+            "hold_out_distance": 0.2295,
+            "worst_held_out_error": 0.0091
+          }
+        }
+      },
+      "largest_offset": 0.0058,
+      "opening": "slot_l",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top three",
+        "top four"
+      ],
+      "status": "validated",
+      "x": 0.524,
+      "y": 0.973
+    },
+    "output.playfield-gnl-illum-relay-10.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0082,
+      "opening": "h67",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight",
+        "machine ten"
+      ],
+      "status": "validated",
+      "table_offset": 0.0007,
+      "x": 0.051639,
+      "y": 0.401235
+    },
+    "output.playfield-gnl-illum-relay-10.placement-10": {
+      "enclosed": true,
+      "largest_offset": 0.0098,
+      "opening": "h68",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine ten",
+        "machine three"
+      ],
+      "status": "validated",
+      "table_offset": 0.001,
+      "x": 0.181113,
+      "y": 0.402035
+    },
+    "output.playfield-gnl-illum-relay-10.placement-11": {
+      "enclosed": true,
+      "largest_offset": 0.0094,
+      "opening": "h39",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven"
+      ],
+      "status": "validated",
+      "table_offset": 0.0003,
+      "x": 0.186195,
+      "y": 0.237172
+    },
+    "output.playfield-gnl-illum-relay-10.placement-12": {
+      "enclosed": true,
+      "largest_offset": 0.0045,
+      "opening": "h83",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight",
+        "machine three"
+      ],
+      "status": "validated",
+      "table_offset": 0.0017,
+      "x": 0.199557,
+      "y": 0.507705
+    },
+    "output.playfield-gnl-illum-relay-10.placement-13": {
+      "enclosed": true,
+      "largest_offset": 0.0057,
+      "opening": "h20",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven"
+      ],
+      "status": "validated",
+      "table_offset": 0.0011,
+      "x": 0.215971,
+      "y": 0.12305
+    },
+    "output.playfield-gnl-illum-relay-10.placement-14": {
+      "enclosed": true,
+      "largest_offset": 0.0089,
+      "opening": "h98",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight",
+        "machine nine",
+        "machine three"
+      ],
+      "status": "validated",
+      "table_offset": 0.001,
+      "x": 0.220298,
+      "y": 0.700047
+    },
+    "output.playfield-gnl-illum-relay-10.placement-15": {
+      "enclosed": true,
+      "largest_offset": 0.008,
+      "opening": "h120",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight",
+        "machine nine"
+      ],
+      "status": "validated",
+      "table_offset": 0.001,
+      "x": 0.24084,
+      "y": 0.817575
+    },
+    "output.playfield-gnl-illum-relay-10.placement-16": {
+      "enclosed": true,
+      "largest_offset": 0.0035,
+      "opening": "b18",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two"
+      ],
+      "status": "validated",
+      "table_offset": 0.0034,
+      "x": 0.245243,
+      "y": 0.163806
+    },
+    "output.playfield-gnl-illum-relay-10.placement-18": {
+      "enclosed": true,
+      "largest_offset": 0.0095,
+      "opening": "b29",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two"
+      ],
+      "status": "validated",
+      "table_offset": 0.0016,
+      "x": 0.269423,
+      "y": 0.258429
+    },
+    "output.playfield-gnl-illum-relay-10.placement-19": {
+      "enclosed": true,
+      "largest_offset": 0.005,
+      "opening": "h113",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine nine"
+      ],
+      "status": "validated",
+      "table_offset": 0.0008,
+      "x": 0.270718,
+      "y": 0.761738
+    },
+    "output.playfield-gnl-illum-relay-10.placement-22": {
+      "enclosed": true,
+      "largest_offset": 0.0058,
+      "opening": "h80",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight",
+        "machine ten"
+      ],
+      "status": "validated",
+      "table_offset": 0.0031,
+      "x": 0.344892,
+      "y": 0.489204
+    },
+    "output.playfield-gnl-illum-relay-10.placement-23": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0005,
+        "pages": {
+          "underside one": {
+            "beyond_hull": 0.0062,
+            "held_out": 2,
+            "hold_out_distance": 0.1212,
+            "worst_held_out_error": 0.0123
+          },
+          "underside two": {
+            "beyond_hull": 0.0539,
+            "held_out": 4,
+            "hold_out_distance": 0.1612,
+            "worst_held_out_error": 0.0096
+          }
+        }
+      },
+      "largest_offset": 0.0079,
+      "opening": "h2",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight"
+      ],
+      "status": "validated",
+      "table_offset": 0.0044,
+      "x": 0.352915,
+      "y": 0.028988
+    },
+    "output.playfield-gnl-illum-relay-10.placement-24": {
+      "enclosed": true,
+      "largest_offset": 0.0035,
+      "opening": "b13",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two"
+      ],
+      "status": "validated",
+      "table_offset": 0.0016,
+      "x": 0.449045,
+      "y": 0.13482
+    },
+    "output.playfield-gnl-illum-relay-10.placement-25": {
+      "enclosed": true,
+      "largest_offset": 0.0034,
+      "opening": "b25",
+      "page": "picture",
+      "seen_on": [
+        "underside one"
+      ],
+      "status": "validated",
+      "table_offset": 0.0036,
+      "x": 0.480824,
+      "y": 0.227776
+    },
+    "output.playfield-gnl-illum-relay-10.placement-26": {
+      "enclosed": true,
+      "largest_offset": 0.0089,
+      "opening": "h61",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine ten",
+        "machine three"
+      ],
+      "status": "validated",
+      "table_offset": 0.0014,
+      "x": 0.705649,
+      "y": 0.369414
+    },
+    "output.playfield-gnl-illum-relay-10.placement-28": {
+      "enclosed": true,
+      "largest_offset": 0.0051,
+      "opening": "h112",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine three"
+      ],
+      "status": "validated",
+      "table_offset": 0.0003,
+      "x": 0.773987,
+      "y": 0.761288
+    },
+    "output.playfield-gnl-illum-relay-10.placement-29": {
+      "enclosed": true,
+      "largest_offset": 0.011,
+      "opening": "h96",
+      "page": "picture",
+      "seen_on": [
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine ten",
+        "machine three"
+      ],
+      "status": "validated",
+      "table_offset": 0.0022,
+      "x": 0.80013,
+      "y": 0.697345
+    },
+    "output.playfield-gnl-illum-relay-10.placement-3": {
+      "enclosed": true,
+      "largest_offset": 0.01,
+      "opening": "h60",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight"
+      ],
+      "status": "validated",
+      "table_offset": 0.0008,
+      "x": 0.055789,
+      "y": 0.356005
+    },
+    "output.playfield-gnl-illum-relay-10.placement-30": {
+      "enclosed": true,
+      "largest_offset": 0.0117,
+      "opening": "h3",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven"
+      ],
+      "status": "validated",
+      "table_offset": 0.0012,
+      "x": 0.800264,
+      "y": 0.034992
+    },
+    "output.playfield-gnl-illum-relay-10.placement-31": {
+      "enclosed": true,
+      "largest_offset": 0.0093,
+      "opening": "h12",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine ten"
+      ],
+      "status": "validated",
+      "table_offset": 0.0008,
+      "x": 0.856287,
+      "y": 0.091429
+    },
+    "output.playfield-gnl-illum-relay-10.placement-32": {
+      "enclosed": true,
+      "largest_offset": 0.0046,
+      "opening": "h71",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven"
+      ],
+      "status": "validated",
+      "table_offset": 0.0004,
+      "x": 0.889589,
+      "y": 0.444163
+    },
+    "output.playfield-gnl-illum-relay-10.placement-33": {
+      "enclosed": true,
+      "largest_offset": 0.0068,
+      "opening": "h86",
+      "page": "picture",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine ten",
+        "machine three"
+      ],
+      "status": "validated",
+      "table_offset": 0.0007,
+      "x": 0.903595,
+      "y": 0.561691
+    },
+    "output.playfield-gnl-illum-relay-10.placement-34": {
+      "enclosed": true,
+      "largest_offset": 0.0049,
+      "opening": "h66",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine three"
+      ],
+      "status": "validated",
+      "table_offset": 0.0003,
+      "x": 0.908263,
+      "y": 0.391028
+    },
+    "output.playfield-gnl-illum-relay-10.placement-35": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0011,
+        "pages": {
+          "underside one": {
+            "beyond_hull": 0.0647,
+            "held_out": 4,
+            "hold_out_distance": 0.143,
+            "worst_held_out_error": 0.0073
+          },
+          "underside two": {
+            "beyond_hull": 0.0875,
+            "held_out": 2,
+            "hold_out_distance": 0.1951,
+            "worst_held_out_error": 0.0063
+          }
+        }
+      },
+      "largest_offset": 0.0126,
+      "opening": "h5",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven"
+      ],
+      "status": "validated",
+      "table_offset": 0.0071,
+      "x": 0.923514,
+      "y": 0.045799
+    },
+    "output.playfield-gnl-illum-relay-10.placement-36": {
+      "enclosed": true,
+      "largest_offset": 0.0055,
+      "opening": "h9",
+      "page": "picture",
+      "seen_on": [
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven"
+      ],
+      "status": "validated",
+      "table_offset": 0.0009,
+      "x": 0.923514,
+      "y": 0.066213
+    },
+    "output.playfield-gnl-illum-relay-10.placement-37": {
+      "enclosed": true,
+      "largest_offset": 0.0082,
+      "opening": "h18",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven"
+      ],
+      "status": "validated",
+      "table_offset": 0.0008,
+      "x": 0.927249,
+      "y": 0.120248
+    },
+    "output.playfield-gnl-illum-relay-10.placement-40": {
+      "enclosed": true,
+      "largest_offset": 0.0047,
+      "opening": "h42",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven"
+      ],
+      "status": "validated",
+      "x": 0.108,
+      "y": 0.265
+    },
+    "output.playfield-gnl-illum-relay-10.placement-41": {
+      "enclosed": true,
+      "largest_offset": 0.0073,
+      "opening": "h88",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight",
+        "machine three"
+      ],
+      "status": "validated",
+      "x": 0.111,
+      "y": 0.585
+    },
+    "output.playfield-gnl-illum-relay-10.placement-5": {
+      "enclosed": true,
+      "largest_offset": 0.0107,
+      "opening": "h31",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight",
+        "machine ten"
+      ],
+      "status": "validated",
+      "table_offset": 0.0017,
+      "x": 0.105587,
+      "y": 0.175485
+    },
+    "output.playfield-gnl-illum-relay-10.placement-7": {
+      "enclosed": true,
+      "largest_offset": 0.0053,
+      "opening": "h117",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight",
+        "machine nine"
+      ],
+      "status": "validated",
+      "table_offset": 0.0005,
+      "x": 0.136264,
+      "y": 0.785604
+    },
+    "output.playfield-gnl-illum-relay-10.placement-8": {
+      "enclosed": true,
+      "largest_offset": 0.0107,
+      "opening": "h13",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight",
+        "machine ten"
+      ],
+      "status": "validated",
+      "table_offset": 0.0013,
+      "x": 0.167834,
+      "y": 0.097033
+    },
+    "output.playfield-gnl-illum-relay-10.placement-9": {
+      "enclosed": true,
+      "largest_offset": 0.004,
+      "opening": "h34",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight"
+      ],
+      "status": "validated",
+      "table_offset": 0.0008,
+      "x": 0.178763,
+      "y": 0.198799
+    },
+    "output.right-ball-gate-13.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0082,
+      "opening": "h52",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven"
+      ],
+      "status": "validated",
+      "table_offset": 0.0589,
+      "x": 0.954,
+      "y": 0.329
+    },
+    "output.right-jet-bumper-19.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0034,
+      "opening": "b25",
+      "page": "picture",
+      "seen_on": [
+        "underside one"
+      ],
+      "status": "validated",
+      "table_offset": 0.003,
+      "x": 0.480854,
+      "y": 0.229214
+    },
+    "output.right-kicker-sling-20.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0055,
+      "opening": "h102",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "machine nine",
+        "machine ten"
+      ],
+      "status": "validated",
+      "table_offset": 0.0119,
+      "x": 0.747329,
+      "y": 0.722943
+    },
+    "output.top-drop-target-bank-4.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0032,
+      "opening": "h25m",
+      "page": "picture",
+      "seen_on": [
+        "underside one"
+      ],
+      "status": "validated",
+      "table_offset": 0.0062,
+      "x": 0.616824,
+      "y": 0.170857
+    },
+    "output.top-jet-bumper-22.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0035,
+      "opening": "b13",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two"
+      ],
+      "status": "validated",
+      "table_offset": 0.0005,
+      "x": 0.447584,
+      "y": 0.135781
+    },
+    "switch.advance-bonus-43.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0038,
+      "opening": "ta",
+      "page": "machine eight",
+      "seen_on": [
+        "machine three",
+        "machine ten"
+      ],
+      "status": "validated",
+      "table_offset": 0.0134,
+      "x": 0.387807,
+      "y": 0.49891
+    },
+    "switch.ball-diverter-20.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0101,
+      "opening": "h7",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven"
+      ],
+      "status": "validated",
+      "table_offset": 0.0492,
+      "x": 0.62,
+      "y": 0.061
+    },
+    "switch.bonus-increase-44.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0032,
+      "opening": "tb",
+      "page": "machine eight",
+      "seen_on": [
+        "machine three",
+        "machine ten"
+      ],
+      "status": "validated",
+      "table_offset": 0.0107,
+      "x": 0.370986,
+      "y": 0.523871
+    },
+    "switch.bottom-drop-tgt-left-24.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0014,
+      "opening": "h64l",
+      "page": "picture",
+      "seen_on": [
+        "underside one"
+      ],
+      "status": "validated",
+      "table_offset": 0.0033,
+      "x": 0.649434,
+      "y": 0.396082
+    },
+    "switch.bottom-drop-tgt-middle-23.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0012,
+      "opening": "h64m",
+      "page": "picture",
+      "seen_on": [
+        "underside one"
+      ],
+      "status": "validated",
+      "table_offset": 0.0037,
+      "x": 0.703524,
+      "y": 0.410741
+    },
+    "switch.bottom-drop-tgt-right-22.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.001,
+      "opening": "h64r",
+      "page": "picture",
+      "seen_on": [
+        "underside one"
+      ],
+      "status": "validated",
+      "table_offset": 0.0041,
+      "x": 0.757136,
+      "y": 0.424939
+    },
+    "switch.bottom-jet-54.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0095,
+      "opening": "b29",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two"
+      ],
+      "status": "validated",
+      "table_offset": 0.001,
+      "x": 0.270026,
+      "y": 0.259989
+    },
+    "switch.left-jet-52.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0035,
+      "opening": "b18",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two"
+      ],
+      "status": "validated",
+      "table_offset": 0.0012,
+      "x": 0.244834,
+      "y": 0.166166
+    },
+    "switch.left-outlane-51.placement-1": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0008,
+        "pages": {
+          "machine eight": {
+            "beyond_hull": 0.0826,
+            "held_out": 10,
+            "hold_out_distance": 0.2295,
+            "worst_held_out_error": 0.0095
+          },
+          "machine nine": {
+            "beyond_hull": 0.0853,
+            "held_out": 4,
+            "hold_out_distance": 0.2263,
+            "worst_held_out_error": 0.0053
+          }
+        }
+      },
+      "largest_offset": 0.0031,
+      "opening": "h118",
+      "page": "machine eight",
+      "seen_on": [
+        "machine nine",
+        "picture"
+      ],
+      "status": "validated",
+      "table_offset": 0.0038,
+      "x": 0.055812,
+      "y": 0.806505
+    },
+    "switch.left-return-46.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0045,
+      "opening": "h97",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two"
+      ],
+      "status": "validated",
+      "table_offset": 0.0024,
+      "x": 0.164943,
+      "y": 0.713828
+    },
+    "switch.left-sling-55.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0099,
+      "opening": "h100",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine three"
+      ],
+      "status": "validated",
+      "x": 0.25,
+      "y": 0.704
+    },
+    "switch.left-sling-55.placement-2": {
+      "enclosed": true,
+      "largest_offset": 0.0061,
+      "opening": "h109",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine eight",
+        "machine nine",
+        "machine ten"
+      ],
+      "status": "validated",
+      "x": 0.284,
+      "y": 0.746
+    },
+    "switch.lock-lane-38.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0062,
+      "opening": "h73",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "machine eight",
+        "machine nine",
+        "machine ten",
+        "machine three"
+      ],
+      "status": "validated",
+      "table_offset": 0.0027,
+      "x": 0.061094,
+      "y": 0.461537
+    },
+    "switch.outhole-10.placement-1": {
+      "enclosed": false,
+      "largest_offset": 0.0126,
+      "opening": "t10",
+      "page": "machine eight",
+      "seen_on": [
+        "machine nine"
+      ],
+      "status": "observed",
+      "x": 0.55,
+      "y": 0.962
+    },
+    "switch.right-jet-53.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0034,
+      "opening": "b25",
+      "page": "picture",
+      "seen_on": [
+        "underside one"
+      ],
+      "status": "validated",
+      "table_offset": 0.003,
+      "x": 0.480854,
+      "y": 0.229214
+    },
+    "switch.right-outlane-48.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.006,
+      "opening": "h105",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "machine nine"
+      ],
+      "status": "validated",
+      "table_offset": 0.0023,
+      "x": 0.893919,
+      "y": 0.749729
+    },
+    "switch.right-return-47.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0048,
+      "opening": "h107",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "machine eight",
+        "machine nine",
+        "machine three"
+      ],
+      "status": "validated",
+      "table_offset": 0.002,
+      "x": 0.824359,
+      "y": 0.753112
+    },
+    "switch.right-sling-56.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0039,
+      "opening": "h99",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine ten"
+      ],
+      "status": "validated",
+      "x": 0.769,
+      "y": 0.703
+    },
+    "switch.right-sling-56.placement-2": {
+      "enclosed": true,
+      "largest_offset": 0.0068,
+      "opening": "h108",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven",
+        "machine nine",
+        "machine ten"
+      ],
+      "status": "validated",
+      "x": 0.733,
+      "y": 0.745
+    },
+    "switch.shooter-lane-14.placement-1": {
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0014,
+        "pages": {
+          "top four": {
+            "beyond_hull": 0.1328,
+            "held_out": 10,
+            "hold_out_distance": 0.2799,
+            "worst_held_out_error": 0.0088
+          },
+          "underside two": {
+            "beyond_hull": 0.1328,
+            "held_out": 11,
+            "hold_out_distance": 0.2799,
+            "worst_held_out_error": 0.0098
+          }
+        }
+      },
+      "largest_offset": 0.0071,
+      "opening": "slit",
+      "page": "underside one",
+      "seen_on": [
+        "underside two",
+        "top three",
+        "top four"
+      ],
+      "status": "validated",
+      "table_offset": 0.0113,
+      "x": 0.960564,
+      "y": 0.898383
+    },
+    "switch.snake-run-16.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0083,
+      "opening": "h10",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "top one",
+        "top two",
+        "top three",
+        "top four",
+        "top five",
+        "top six",
+        "top seven"
+      ],
+      "status": "validated",
+      "table_offset": 0.0134,
+      "x": 0.527079,
+      "y": 0.081462
+    },
+    "switch.spot-letter-28.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0025,
+      "opening": "h65",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two"
+      ],
+      "status": "validated",
+      "table_offset": 0.0033,
+      "x": 0.72616,
+      "y": 0.393766
+    },
+    "switch.top-drop-tgt-left-32.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0035,
+      "opening": "h25l",
+      "page": "picture",
+      "seen_on": [
+        "underside one"
+      ],
+      "status": "validated",
+      "table_offset": 0.0056,
+      "x": 0.569753,
+      "y": 0.152966
+    },
+    "switch.top-drop-tgt-middle-31.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0032,
+      "opening": "h25m",
+      "page": "picture",
+      "seen_on": [
+        "underside one"
+      ],
+      "status": "validated",
+      "table_offset": 0.0062,
+      "x": 0.616824,
+      "y": 0.170857
+    },
+    "switch.top-drop-tgt-right-30.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.004,
+      "opening": "h25r",
+      "page": "picture",
+      "seen_on": [
+        "underside one"
+      ],
+      "status": "validated",
+      "table_offset": 0.0049,
+      "x": 0.666287,
+      "y": 0.189364
+    },
+    "switch.top-jet-50.placement-1": {
+      "enclosed": true,
+      "largest_offset": 0.0035,
+      "opening": "b13",
+      "page": "picture",
+      "seen_on": [
+        "underside one",
+        "underside two"
+      ],
+      "status": "validated",
+      "table_offset": 0.0005,
+      "x": 0.447584,
+      "y": 0.135781
+    },
+    "switch.trough-1-right-11.placement-1": {
+      "enclosed": false,
+      "largest_offset": 0.0071,
+      "opening": "t11",
+      "page": "machine eight",
+      "seen_on": [
+        "machine nine"
+      ],
+      "status": "observed",
+      "x": 0.908,
+      "y": 0.902
+    },
+    "switch.trough-2-left-12.placement-1": {
+      "enclosed": false,
+      "largest_offset": 0.0161,
+      "opening": "t12",
+      "page": "machine eight",
+      "seen_on": [
+        "machine nine"
+      ],
+      "status": "observed",
+      "x": 0.765,
+      "y": 0.893
+    }
+  },
   "not_applicable": [
     {
       "device": -7,
@@ -3717,7 +6278,7 @@
       "device": -4,
       "group": "pinmame.input.switch",
       "id": "switch.sound-diagnostics",
-      "reason": "cabinet_or_service"
+      "reason": "unused"
     },
     {
       "device": 1,
@@ -4218,33 +6779,124 @@
       "reason": "cabinet_or_service"
     }
   ],
-  "omitted": [
-    {
-      "device": 10,
-      "group": "pinmame.input.switch",
-      "id": "switch.outhole-10"
+  "omitted": [],
+  "photographs": {
+    "machine eight": {
+      "board": "board eight",
+      "controls": 42,
+      "leave_one_out_max": 0.0124,
+      "locator": "Pinside post 7645618: the whole underside of a machine with every mechanism in place",
+      "residual_max": 0.0105,
+      "sha256": "e66373ecf8ef5be87694346b07cc34d8b2e30d96d92457c80364227c714e8b44"
     },
-    {
-      "device": 11,
-      "group": "pinmame.input.switch",
-      "id": "switch.trough-1-right-11"
+    "machine nine": {
+      "board": "board nine",
+      "controls": 25,
+      "leave_one_out_max": 0.0062,
+      "locator": "Pinside post 2305376: front half of the underside of another machine with every mechanism in place",
+      "residual_max": 0.0055,
+      "sha256": "1761b1054a2fec4b3756ce26194156c1548a73f68edbd88d2aab92d1ed3b3f86"
     },
-    {
-      "device": 12,
-      "group": "pinmame.input.switch",
-      "id": "switch.trough-2-left-12"
+    "machine ten": {
+      "board": "board ten",
+      "controls": 47,
+      "leave_one_out_max": 0.0098,
+      "locator": "Pinside post 7189737: rear half of the underside of a third machine",
+      "residual_max": 0.0094,
+      "sha256": "c10890198156344211f3f177d04876dbf8303a476a26641388ca98eb6e4780ae"
     },
-    {
-      "device": 1,
-      "group": "pinmame.output.solenoid",
-      "id": "output.outhole-1"
+    "machine three": {
+      "board": "board three",
+      "controls": 30,
+      "leave_one_out_max": 0.0064,
+      "locator": "Pinside post 8522602: front left of the underside of the third machine, before it was stripped",
+      "residual_max": 0.0057,
+      "sha256": "1945504287661205d231bca8a980705558db8aaa4c215584ec6a4d5aaaf3b6be"
+    },
+    "picture": {
+      "controls": 0,
+      "locator": "The playfield picture that the retained table lies on, 1975 by 4096 pixels",
+      "sha256": "13b10b538ddf36e91c59db132314420d7b205818bc753621b42d14f5f593fa0f"
+    },
+    "top five": {
+      "board": "board five",
+      "controls": 51,
+      "leave_one_out_max": 0.0089,
+      "locator": "Pinside post 3578542: a fifth, stripped board from above",
+      "residual_max": 0.0083,
+      "sha256": "882c5d8b5539942e2c73b00fd9a68d5d0e8e24e38b22b2d856121c78d0c3aa7f"
+    },
+    "top four": {
+      "board": "board four",
+      "controls": 53,
+      "leave_one_out_max": 0.0083,
+      "locator": "Pinside post 3505830: a fourth, stripped board from above",
+      "residual_max": 0.0074,
+      "sha256": "292009ce80c43144877d21ff4980210771412eb96383be23a6e3ddbd8acd9505"
+    },
+    "top one": {
+      "board": "board one",
+      "controls": 53,
+      "leave_one_out_max": 0.0117,
+      "locator": "Pinside post 8779072: the first bare board from above",
+      "residual_max": 0.0105,
+      "sha256": "2c7e26ba6bca1c2592348e17eb72e796c15ace06ef7edb16fa02c3bc7800c181"
+    },
+    "top seven": {
+      "board": "board seven",
+      "controls": 53,
+      "leave_one_out_max": 0.014,
+      "locator": "Pinside post 5907901: a seventh board from above",
+      "residual_max": 0.0127,
+      "sha256": "bbe0b2862220875b9cd9287e1553369db076f259044cadf660c51d818d544cd8"
+    },
+    "top six": {
+      "board": "board six",
+      "controls": 51,
+      "leave_one_out_max": 0.0095,
+      "locator": "Pinside post 6419245: a sixth, stripped board from above",
+      "residual_max": 0.0088,
+      "sha256": "d9bc6541a18d9ff44d4035e746ba067eebbb4085a03a5b00f7170a98e66adfdb"
+    },
+    "top three": {
+      "board": "board three",
+      "controls": 53,
+      "leave_one_out_max": 0.011,
+      "locator": "Pinside post 8522602: a third, stripped board from above",
+      "residual_max": 0.0102,
+      "sha256": "3ce714a3b50308ad7f62779762ca364ebb10fc45ec485e6d36696918946cfc7d"
+    },
+    "top two": {
+      "board": "board two",
+      "controls": 49,
+      "leave_one_out_max": 0.0099,
+      "locator": "Pinside post 7192773: the second bare board from above",
+      "residual_max": 0.0092,
+      "sha256": "915021951a97f36463674ce1cfb0b49023e856581ec72f497f356517a84a12b2"
+    },
+    "underside one": {
+      "board": "board one",
+      "controls": 66,
+      "leave_one_out_max": 0.0115,
+      "locator": "Pinside post 8779072: underside of a bare board",
+      "residual_max": 0.009,
+      "sha256": "cac4f52de964e2549b902310735253f26ca78c64c1239a03e0cd6e768cfc12a5"
+    },
+    "underside two": {
+      "board": "board two",
+      "controls": 54,
+      "leave_one_out_max": 0.0095,
+      "locator": "Pinside post 7192773: underside of a second bare board",
+      "residual_max": 0.0092,
+      "sha256": "a6a49c8803ff8031a597629efbc45383bd097aeeb8c854478e7a517fc758f3cc"
     }
-  ],
+  },
   "placement_count": 153,
   "placement_status_counts": {
-    "observed": 153
+    "observed": 21,
+    "validated": 132
   },
-  "promotion_decision": "Remain partial; no author-ready promotion is justified.",
+  "promotion_decision": "Remain partial: the places that the remaining evidence names are not measured.",
   "solenoid_drawing_reconciliation": {
     "controls": [
       {
@@ -4369,8 +7021,11 @@
     ]
   },
   "source_hashes": {
+    "photo_register": "b8e027b5988723ca339a1d2c11c25783e0975bd5cab66ba706f9a17f42296d7e",
+    "retained_photos": "c54de30ccb9eca9ef01874c497a2d3e65d030f69172f76b2f250e9d571453543",
+    "retained_placement_reads": "f699364e98ddd6be729603ddee539d89c77be9d0f0f0f28d3f88250359a67d5d",
     "script": "7e4e81501c8713589ce21c0d1b3b136122357145056cf62c4ecf5212c1b5e584",
-    "spatial_seed": "e5167dd26d49b3f2b2e389eff00718300b47ea7c677dcc0a4d32bbde78a2b206",
+    "spatial_seed": "0e6b5f2c8e224e48740a6345d2883d67361b112aa37d6239ea8689a6f6f35acd",
     "table": "03767a7b25e53d6d104fa807a48819552825b7a8b57a09dba5a12ad99a1bc77e",
     "vpw_table": "3ea276adc2a39ae3fbc05695a2925eefb3f77a52bdee4ad2811ed547312b595f",
     "vpw_world_obj": "8cc29b5cb5dd42764d13573094277dbbaf60d162b3b5652fb83742a1336867a1"

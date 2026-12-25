@@ -29,6 +29,7 @@ Exact hashes, every selected VPX object and source coordinate, diagram pixels, s
 - Flasher16 now has an observed factory-symbol projection from its own solenoid-location drawing; the point is extrapolated and not independently surveyed. Other playfield flashers use the VPW dome bases; backbox emitters sharing these circuits do not receive invented playfield coordinates.
 - The table's Drain kicker is a ball-disposal helper, not an outhole sensor/coil center. Trough switches 11 and 12 and the outhole switch 10 / coil 1 lack defensible table coordinates. A measured underside/location drawing or physical survey is needed.
 - Middle Man 27 now has an observed factory-actuator projection onto its own horizontal blade on the switch-location drawing. This point is extrapolated and does not claim the hidden microswitch body center or independent placement validation.
+- Photographs of ten boards measure most places of the production machine (reports/spatial/bally/radical-1990.md). None shows a machine that is known to be a prototype, so they are not applied here. Two of the boards have the round popper hole that this machine's drawings show, and agree with the other boards at every shared opening within .02. Photographs of a P-3 machine from above and below are needed.
 - Prototype popper and top sling now have observed VPW projections. The popper's entry switch, under-playfield coil and remote return outlet are distinct; no precise physical sensor/coil survey is claimed.
 
 ## Omitted spatial records

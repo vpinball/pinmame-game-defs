@@ -247,7 +247,7 @@
           "value": "s_sound_diagnostics"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": -4,
         "group": "pinmame.input.switch"
@@ -255,26 +255,25 @@
       "id": "switch.sound-diagnostics",
       "kind": "switch",
       "label": "Sound Diagnostics",
-      "normally_closed": false,
       "physical": {
-        "location": "cabinet service",
-        "notes": "Public closure is 1 through the platform's direct diagnostic read path; Auto-Up/Manual-Down is a maintained selector, the others momentary buttons.",
-        "switch_type": "button"
+        "notes": "System 11 sound diagnostic input (S11_SWSOUNDDIAG) on the S11_COMINPORT keyboard port. SWITCH_UPDATE(s11) passes it to sndbrd_0_diag, but GEN_S11C initializes only sound board 1 (SNDBRD_S11CS), so board 0 has no interface and sndbrd_diag does nothing: on this machine neither the ROM nor the emulated sound board reads it."
       },
       "provenance": {
         "source_refs": [
-          "pinmame.core"
+          "pinmame.radical",
+          "pinmame.system11"
         ],
         "status": "validated"
       },
       "spatial": {
         "provenance": {
           "source_refs": [
-            "pinmame.core"
+            "pinmame.radical",
+            "pinmame.system11"
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -10494,8 +10493,8 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.048,
-            "y": 0.704
+            "x": 0.052,
+            "y": 0.722
           }
         ],
         "status": "observed"
@@ -10620,8 +10619,8 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.831,
-            "y": 0.769
+            "x": 0.853,
+            "y": 0.698
           }
         ],
         "status": "observed"
@@ -11568,8 +11567,8 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.561,
-            "y": 0.81
+            "x": 0.476,
+            "y": 0.83
           }
         ],
         "status": "observed"
@@ -11631,7 +11630,7 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.476,
+            "x": 0.541,
             "y": 0.83
           }
         ],
@@ -11694,8 +11693,8 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.541,
-            "y": 0.83
+            "x": 0.561,
+            "y": 0.81
           }
         ],
         "status": "observed"
@@ -12571,12 +12570,21 @@
           "reviewed": true,
           "sha256": "001fc855d8919f1c6ba106d0a1d6101755d2ca3478daee5936c27b8c4f985683",
           "transcribed_by": "primary curator, exact retained source text and visual review, 2026-11-06"
+        },
+        {
+          "id": "excerpt.parts-targets-and-sockets",
+          "locator": "Items 997-1031, 1164-1166, 1194-1203, 1212-1250, 1374-1399, 1452-1490, 1512-1521 and 2035",
+          "method": "mixed",
+          "path": "evidence/excerpts/bally.radical.1990/parts-targets-and-sockets.md",
+          "reviewed": true,
+          "sha256": "b6232e362899e02ca8dbdb39de971e3110e8f498cf062b98f728d490ed1e206f",
+          "transcribed_by": "primary curator, exact retained source text and visual review, 2026-12-25"
         }
       ],
       "id": "parts.radical",
       "kind": "manual",
       "license": "NOASSERTION; original manufacturer copyright retained; factual table excerpts only",
-      "locator": "Verified machine page https://www.ipdb.org/machine.cgi?id=1904; Wayback https://web.archive.org/web/20230531200121id_/https://www.ipdb.org/files/1904/Bally_1990_Radical_Parts_List.txt; whole insert-panel and ramp assembly regions by printed item number",
+      "locator": "Verified machine page https://www.ipdb.org/machine.cgi?id=1904; Wayback https://web.archive.org/web/20230531200121id_/https://www.ipdb.org/files/1904/Bally_1990_Radical_Parts_List.txt; whole insert-panel, ramp assembly, target, switch and socket regions by printed item number",
       "original_filename": "Bally_1990_Radical_Parts_List.txt",
       "sha256": "069c8bf2d74e6fb8ac46f4f4423286151b65653ac5a89fe1709234cb57ff0e6c",
       "source_id": "1904",
@@ -12813,7 +12821,7 @@
       "kind": "human_review",
       "license": "NOASSERTION; compact derived factual coordinates",
       "locator": "The digest identifies the committed coordinate register tools/seeds/bally/radical-1990-spatial.json, not the external directory. Each selected object's exact file path and SHA256 are retained there. Shared extract_spatial_candidates normalization, stored centers or polygon vertex means; render doubles collapsed only at exact bulb centers. Extraction integrity is separately checked against its full-file manifest.",
-      "sha256": "e5167dd26d49b3f2b2e389eff00718300b47ea7c677dcc0a4d32bbde78a2b206",
+      "sha256": "0e6b5f2c8e224e48740a6345d2883d67361b112aa37d6239ea8689a6f6f35acd",
       "uri": "external:pinmame-vpx-sources/bally/radical-1990/extracted-vpxtool"
     },
     {
@@ -12828,7 +12836,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.radical.1990/lamp-location-measurements.md",
           "reviewed": true,
-          "sha256": "75d8b1d9b700fc2e99f8732448c4cb86d56ee54c3b3a8b2ebef589df2e7c9528",
+          "sha256": "5f10134033a769d7cf2e3d812d98d9bfc2e42d1e7fe2eb039218fc79b4513019",
           "transcribed_by": "primary curator, 2026-11-06"
         }
       ],

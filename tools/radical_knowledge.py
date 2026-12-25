@@ -7,6 +7,76 @@ def _paragraphs(text: str) -> str:
 	return "\n\n".join(" ".join(block.splitlines()) for block in text.strip().split("\n\n")) + "\n"
 
 
+_PROTOTYPE_PLACES = """## Spatial evidence and remaining work
+
+The exact retained JPSalas 1 table was re-extracted byte-for-byte with vpxtool `git:v0.33.3`.
+VPW 1.0.1 and JPSalas 6.0.0 were subsequently retained with source URLs, acquisition times, full
+case-sensitive file manifests and hashes. They share ancestry, so agreement is supplementary,
+not independent validation. All use 952×1974 VPX bounds. Normalization is left 0/right 1,
+backglass 0/apron 1 through the shared helper.
+
+The 58 lamp coordinates are manually read **insert-center projections** from the game's own
+native-resolution location drawing. Six independently read bumper centers/flipper pivots
+reconcile it to the table; maximum leave-one-out error is 0.014408 normalized. Coordinates round
+to 0.001; extrapolated points stay observed. They are not a survey of sockets below the inserts.
+The marks of lamps 37, 39, 54, 55 and 56 were misread earlier and are corrected.
+GI has 39 distinct modeled bulb centers after exact-center render doubles are collapsed, but the
+machine-side wiring/count is not established. VPW supplies ten dome-base placements for nine
+flasher circuits and the prototype mechanisms. Flasher 16 is a bulbless glow in all retained
+tables, so its coordinate instead comes from the factory's own round symbol beside 16 on PDF 84.
+A separate six-control fit has maximum leave-one-out error 0.008251; its symbol projection is
+slightly outside the control convex hull, explicitly extrapolated and observed. Switch 27 has
+a handler but no matching table object; its observed projection instead marks the midpoint of
+the distinct horizontal actuator blade beside 27 on PDF 82, separate from the diagonal sling
+beside 49. That page has its own six-control fit and the point is extrapolated; the function
+remains Middle Man and no ramp-entry function or precise microswitch body is inferred. Outhole/trough locations lack
+defensible physical coordinates. These gaps, the GI membership/count and independent placement
+validation keep this edition partial, and so does its OPDB identity.
+
+Photographs of ten other boards measure most places of the production machine. None shows a machine
+that is known to be a prototype, so this record does not use them. Two of those boards have the round
+popper hole at the rear left that this machine's drawings show, and agree with the other boards at
+every shared opening within .02. Photographs of a P-3 machine from above and below would let this
+record take over the same measurements."""
+
+_PRODUCTION_PLACES = """## Spatial evidence and remaining work
+
+The exact retained JPSalas 1 table was re-extracted byte-for-byte with vpxtool `git:v0.33.3`.
+VPW 1.0.1 and JPSalas 6.0.0 were subsequently retained with source URLs, acquisition times, full
+case-sensitive file manifests and hashes. They share ancestry, so agreement is supplementary,
+not independent validation. All use 952×1974 VPX bounds. Normalization is left 0/right 1,
+backglass 0/apron 1 through the shared helper.
+
+Owners' photographs of ten boards, from above and below, bare and wired, are registered to the table's
+playfield picture through the drilled openings. They measure every lamp insert of the playfield, the
+rollover slots, the target banks, the jet bumpers, the slingshots, the diverter and gate shafts, the
+trough slot and the general illumination sockets. `reports/spatial/bally/radical-1990.md` lists
+each measurement, its photographs and its largest offset.
+
+The lamp drawing on PDF 80 is an independent check of the inserts and agrees within .02. Earlier
+readings of it had taken the number 37 instead of its circle and a hole without a number instead of
+the arrow of 39, and had moved 54, 55 and 56 round by one. The V above insert 1 reads 53, 54, 55, 56
+from the left, with 54 and 55 at its front.
+
+General illumination has 32 measured sockets: 28 #44 sockets without a diode, as the parts list counts
+them, and a #555 bulb in each jet bumper. Eight of the table's 39 bulbs have no socket under them and
+are not recorded; two sockets that the table lacks are. One opening (placement 27) holds a socket on
+one machine and none on another, and one lamp on a bracket at (.676, .093) may belong to the lamp
+matrix, so no quantity is stated.
+
+The diverter of coil 7 and switch 20 turns on a shaft at (.620, .061), and the right gate of coil 13 on
+one at (.954, .329); the table's walls stand for the parts that they move. The playfield bulb of
+flasher 30 shines into the drop hole at (.516, .089), beside the target of switch 16.
+
+Two of the ten boards have the round hole of the prototype's popper at the rear left. One of them is a
+complete machine with nothing in that hole and the production target in its drop hole.
+
+Still observed: outhole switch 10 and trough switches 11 and 12, the ramp switches 15, 18, 19 and 37,
+switch 27, spinners 17 and 29, lock switches 39 and 40, the domes of flashers 25 to 29, 31 and 32, and
+general illumination placement 27. Switch 27 has a handler but no table object; its place is the
+midpoint of its own blade on PDF 82. The spatial report names the picture that would settle each."""
+
+
 def render_knowledge(prototype: bool = False) -> str:
 	title = "Radical! — P-3 physical prototype" if prototype else "Radical! — production"
 	identity = (
@@ -24,13 +94,26 @@ def render_knowledge(prototype: bool = False) -> str:
 		"options do not prove prototype firmware timing; use the P-3 driver with the fitted mechanisms."
 		if prototype else
 		"L-1 and German LG-1 name switch 16 SNAKE RUN, switch 28 SPOT LETTER, switch 49 NOT USED, and outputs 3/15 NOT USED. "
-		"The production standup target replaces the prototype ball receiver and the top sling is absent. Its exact target contact "
-		"part/construction has not been established by a production assembly sheet; the public closure and its runtime meaning are known. "
+		"The production standup target replaces the prototype ball receiver and the top sling is absent. The target hangs in the large drop hole. "
+		"It is the third of the parts list's three B-11696-4 leaf targets, of which the switch inventory assigns two to 43 and 44; "
+		"photographs of three wired undersides show its leaf stack, its diode and the GRN-RED column wire at the hole. "
 		"The retained manual's prototype parts are preserved literally rather than assigned to the production target."
 	)
+	coverage = (
+		"Coverage: **partial**. Spatial observations are usable research, not an author-ready socket survey."
+		if prototype else
+		"Coverage: **partial**. Photographs of ten boards validate 132 of the 153 recorded places; the rest are observed."
+	)
+	trough_place = (
+		"Outhole/trough locations remain unmeasured rather than being copied from that helper. `BallRelease` is an observed feed-effect projection only."
+		if prototype else
+		"The trough slot runs from (.524, .973), where the drained ball lies and coil 1 acts, up to its round end at (.901, .874), where coil 2 feeds the shooter lane. "
+		"Both ends are measured on four bare boards. The three switches in the slot are read on two wired machines and stay observed."
+	)
+	spatial = _PROTOTYPE_PLACES if prototype else _PRODUCTION_PLACES
 	return _paragraphs(f"""# {title}
 
-Coverage: **partial**. Spatial observations are usable research, not an author-ready socket survey.
+{coverage}
 
 ## Identity and variants
 
@@ -67,8 +150,8 @@ the old legacy note that called it nonphysical was wrong. Cabinet flipper button
 PinMAME copies them into 57/58 on each update, so drive 82/84. A repeated host pulse on 57/58 can
 race that copy and is not an appropriate consumer interface. Positions 81/83/85..88 are enumerated
 but the game's read path cannot consume them. Cabinet service inputs are Advance (-7), maintained
-Auto-Up/Manual-Down (-6), CPU diagnostic (-5) and sound diagnostic (-4); hold Auto-Up during normal
-play probes. The country jumper selects the USA/Germany configuration; it is not a playfield DIP bank.
+Auto-Up/Manual-Down (-6) and CPU diagnostic (-5); hold Auto-Up during normal
+play probes. The platform's sound diagnostic input (-4) reaches no sound board on this machine and is `unused`. The country jumper selects the USA/Germany configuration; it is not a playfield DIP bank.
 The center coin provision is optional because the handbook depicts both two- and three-slot doors.
 
 The score contact for a sling is SW-1A-120. The inventory also names a separate SW-1A-114 kick
@@ -87,8 +170,7 @@ trough 11/12 or shooter 14 and directs the operator to return a found ball throu
 The virtual table starts with two balls in the trough and an empty lock. A recreation must keep
 ball occupation distinct from the contact's normal electrical state and answer the ROM with
 the positions the balls actually occupy. Its `Drain` kicker is a disposal helper near the apron,
-not the physical outhole's coordinate. Outhole/trough locations remain unmeasured rather than
-being copied from that helper. `BallRelease` is an observed feed-effect projection only.
+not the physical outhole's coordinate. {trough_place}
 
 ## Visible lock
 
@@ -182,31 +264,7 @@ PinMAME layout indices 0/1 start at segment-memory 0/20. Its extra 128×32 rende
 presentation, not a fitted DMD. The sound board is D-11581-2015; unused CPU-board sound ROM slots
 do not imply that the machine lacks audio.
 
-## Spatial evidence and remaining work
-
-The exact retained JPSalas 1 table was re-extracted byte-for-byte with vpxtool `git:v0.33.3`.
-VPW 1.0.1 and JPSalas 6.0.0 were subsequently retained with source URLs, acquisition times, full
-case-sensitive file manifests and hashes. They share ancestry, so agreement is supplementary,
-not independent validation. All use 952×1974 VPX bounds. Normalization is left 0/right 1,
-backglass 0/apron 1 through the shared helper.
-
-The 58 lamp coordinates are manually read **insert-center projections** from the game's own
-native-resolution location drawing. Six independently read bumper centers/flipper pivots
-reconcile it to the table; maximum leave-one-out error is 0.014408 normalized. Coordinates round
-to 0.001; extrapolated points stay observed. They are not a survey of sockets below the inserts.
-GI has 39 distinct modeled bulb centers after exact-center render doubles are collapsed, but the
-machine-side wiring/count is not established. VPW supplies ten dome-base placements for nine
-flasher circuits and the prototype mechanisms. Flasher 16 is a bulbless glow in all retained
-tables, so its coordinate instead comes from the factory's own round symbol beside 16 on PDF 84.
-A separate six-control fit has maximum leave-one-out error 0.008251; its symbol projection is
-slightly outside the control convex hull, explicitly extrapolated and observed. Switch 27 has
-a handler but no matching table object; its observed projection instead marks the midpoint of
-the distinct horizontal actuator blade beside 27 on PDF 82, separate from the diagonal sling
-beside 49. That page has its own six-control fit and the point is extrapolated; the function
-remains Middle Man and no ramp-entry function or precise microswitch body is inferred. Outhole/trough locations lack
-defensible physical coordinates. These gaps, the GI membership/count and independent placement
-validation keep both editions partial. The production target contact construction and prototype
-OPDB identity remain explicitly unresolved in their respective coverage lists.
+{spatial}
 
 Sources and exact locators are in each definition. Whole printed tables, assembly tables,
 script/core fragments, original photo observations and firmware-author evidence are under

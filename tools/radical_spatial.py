@@ -35,12 +35,15 @@ def _placement(device: dict[str, Any], points: list[dict[str, Any]], role: str, 
 	}
 
 
-def _note(device: dict[str, Any], text: str) -> None:
+def _note(device: dict[str, Any], text: str, measured: frozenset[str] = frozenset()) -> None:
+	if device["id"] in measured:
+		return
 	physical = device.setdefault("physical", {})
 	physical["notes"] = (physical.get("notes", "") + " " + text).strip()
 
 
-def apply_spatial(definition: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
+def apply_spatial(definition: dict[str, Any], root: Path = ROOT, measured: frozenset[str] = frozenset()) -> dict[str, Any]:
+	"""Write the observed positions; ``measured`` devices get their notes from the photo register instead."""
 	seed = load_json(root / SEED)
 	prototype = definition["machine"]["id"] == "bally.radical-prototype.1990"
 	manual_refs = [source["id"] for source in definition["sources"] if source["kind"] == "manual"]
@@ -63,45 +66,45 @@ def apply_spatial(definition: dict[str, Any], root: Path = ROOT) -> dict[str, An
 			placement_refs = [SWITCH_DRAWING_SOURCE, TABLE_SOURCE, *manual_refs[:1]] if address == 27 else [VPW_TABLE_SOURCE, VPW_SCRIPT_SOURCE, *manual_refs[:1]] if vpw_point else refs
 			_placement(device, [point], "sensor", placement_refs)
 			if address == 27:
-				_note(device, "Observed factory-actuator projection onto the midpoint of the distinct horizontal blade immediately below27 on PDF82, separate from the diagonal top sling beside49. A page-specific six-control fit is used. The point is outside its control convex hull and explicitly extrapolated; it is not the text center or a surveyed microswitch body. The function remains Middle Man; no ramp-entry behavior is inferred from the appearance.")
+				_note(device, "Observed factory-actuator projection onto the midpoint of the distinct horizontal blade immediately below27 on PDF82, separate from the diagonal top sling beside49. A page-specific six-control fit is used. The point is outside its control convex hull and explicitly extrapolated; it is not the text center or a surveyed microswitch body. The function remains Middle Man; no ramp-entry behavior is inferred from the appearance.", measured)
 			elif vpw_point:
 				if address == 16:
-					_note(device, "Observed sensor projection onto the VPW popper entry kicker sw16a (ball stack 16). The output kicker sw16 at the far rear-left is a distinct return location, not the sensor center. No physical switch-body survey is claimed.")
+					_note(device, "Observed sensor projection onto the VPW popper entry kicker sw16a (ball stack 16). The output kicker sw16 at the far rear-left is a distinct return location, not the sensor center. No physical switch-body survey is claimed.", measured)
 				else:
-					_note(device, "Observed scoring-contact projection onto the VPW top sling's RightSlingshot1 rubber-wall vertex mean (pulse 49), not a measured leaf-contact position. The DisableUpperSling option suppresses this sling's hit response by default.")
+					_note(device, "Observed scoring-contact projection onto the VPW top sling's RightSlingshot1 rubber-wall vertex mean (pulse 49), not a measured leaf-contact position. The DisableUpperSling option suppresses this sling's hit response by default.", measured)
 			elif address == 20:
-				_note(device, "Observed projection of the bowtie microswitch onto the vertex mean of its own DiverterDown wall. The table toggles this physical feedback with coil 7; this is not a measured sensor center.")
+				_note(device, "Observed projection of the bowtie microswitch onto the vertex mean of its own DiverterDown wall. The table toggles this physical feedback with coil 7; this is not a measured sensor center.", measured)
 			elif address in (39, 40):
-				_note(device, f"Observed ball-lock sensor projection onto its own script-bound kicker {point['name']}; no separate microswitch mesh is present.")
+				_note(device, f"Observed ball-lock sensor projection onto its own script-bound kicker {point['name']}; no separate microswitch mesh is present.", measured)
 			elif address in (55, 56):
-				_note(device, f"Observed scoring-contact projection onto the shared spatial helper's vertex mean of the {point['name']} rubber wall; not a measured leaf-contact position.")
+				_note(device, f"Observed scoring-contact projection onto the shared spatial helper's vertex mean of the {point['name']} rubber wall; not a measured leaf-contact position.", measured)
 			else:
-				_note(device, f"Observed retained-table object {point['name']} ({point['type']}); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.")
+				_note(device, f"Observed retained-table object {point['name']} ({point['type']}); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.", measured)
 	for device in definition["outputs"]:
 		group, address = device["binding"]["group"], device["binding"]["device"]
 		if group == "pinmame.output.lamp" and str(address) in seed["drawing"]["lamps"]:
 			_placement(device, [seed["drawing"]["lamps"][str(address)]], "emitter", [DRAWING_SOURCE, TABLE_SOURCE, *manual_refs[:1]])
-			_note(device, "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.")
+			_note(device, "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.", measured)
 		elif group == "pinmame.output.solenoid" and address == 10:
 			_placement(device, seed["gi_bulbs"], "emitter", refs)
-			_note(device, f"The retained aGiLights collection contains {len(seed['gi_bulbs'])} distinct modeled bulb centers after exact-center render doubles are collapsed by show_bulb_mesh, smallest falloff radius and name. These are observed table emitters. The table's grouping is not the machine's wiring and does not establish fitted GI quantity or complete coverage; quantity is deliberately omitted.")
+			_note(device, f"The retained aGiLights collection contains {len(seed['gi_bulbs'])} distinct modeled bulb centers after exact-center render doubles are collapsed by show_bulb_mesh, smallest falloff radius and name. These are observed table emitters. The table's grouping is not the machine's wiring and does not establish fitted GI quantity or complete coverage; quantity is deliberately omitted.", measured)
 		elif group == "pinmame.output.solenoid" and address == 16:
 			_placement(device, [seed["solenoid_drawing"]["flasher16"]], "emitter", [SOLENOID_DRAWING_SOURCE, TABLE_SOURCE, *manual_refs[:1]])
-			_note(device, "Observed projection from the round factory location symbol immediately above16 inside the left curl ramp on PDF84. A separate six-control fit is used for this page; the symbol is slightly outside its control convex hull and explicitly extrapolated. The bulbless table f16 glow does not supply a socket coordinate. No independent physical survey or validated socket location is claimed.")
+			_note(device, "Observed projection from the round factory location symbol immediately above16 inside the left curl ramp on PDF84. A separate six-control fit is used for this page; the symbol is slightly outside its control convex hull and explicitly extrapolated. The bulbless table f16 glow does not supply a socket coordinate. No independent physical survey or validated socket location is claimed.", measured)
 		elif group == "pinmame.output.solenoid" and str(address) in seed["vpw"]["flasher_bases"]:
 			_placement(device, seed["vpw"]["flasher_bases"][str(address)], "emitter", [VPW_TABLE_SOURCE, VPW_SCRIPT_SOURCE, "vpx-world.radical.vpw", *manual_refs[:1]])
-			_note(device, "Observed VPW Flupper dome-base center(s), traced through this table's own SolCallback and ObjLevel-to-Flasherbase array. These are modeled dome locations, not Flasher glow sprites. The table is descended from JPSalas and supplies geometry, not independent validation. Physical photographs corroborate domes; no photographed pixel coordinate is used as a measurement.")
+			_note(device, "Observed VPW Flupper dome-base center(s), traced through this table's own SolCallback and ObjLevel-to-Flasherbase array. These are modeled dome locations, not Flasher glow sprites. The table is descended from JPSalas and supplies geometry, not independent validation. Physical photographs corroborate domes; no photographed pixel coordinate is used as a measurement.", measured)
 		elif group == "pinmame.output.solenoid" and prototype and address in (3, 15):
 			point = seed["vpw"]["prototype_popper_exit" if address == 3 else "prototype_sling49"]
 			_placement(device, [point], "effect", [VPW_TABLE_SOURCE, VPW_SCRIPT_SOURCE, *manual_refs[:1]])
 			if address == 3:
-				_note(device, "Observed effect projection onto the prototype popper return outlet sw16. The popper entry/sensor is sw16a; this remote outlet projection is not the under-playfield coil body or switch center.")
+				_note(device, "Observed effect projection onto the prototype popper return outlet sw16. The popper entry/sensor is sw16a; this remote outlet projection is not the under-playfield coil body or switch center.", measured)
 			else:
-				_note(device, "Observed effect projection onto the prototype top sling's RightSlingshot1 rubber-wall vertex mean, not the under-playfield coil body.")
+				_note(device, "Observed effect projection onto the prototype top sling's RightSlingshot1 rubber-wall vertex mean, not the under-playfield coil body.", measured)
 		elif group == "pinmame.output.solenoid" and str(address) in seed["solenoids"] and device.get("availability") != "unused":
 			point = seed["solenoids"][str(address)]
 			_placement(device, [point], "effect", refs)
-			_note(device, f"Observed mechanism-effect projection onto {point['name']} ({point['type']}); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.")
+			_note(device, f"Observed mechanism-effect projection onto {point['name']} ({point['type']}); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.", measured)
 	definition["machine"]["playfield"] = {"width": 952, "height": 1974, "units": "vpx", "provenance": provenance(TABLE_SOURCE)}
 	definition["sources"].extend(spatial_sources(seed, root))
 	return definition
@@ -223,8 +226,9 @@ def build_report(definition: dict[str, Any], root: Path = ROOT) -> dict[str, Any
 		"Middle Man 27 now has an observed factory-actuator projection onto its own horizontal blade on the switch-location drawing. This point is extrapolated and does not claim the hidden microswitch body center or independent placement validation.",
 	]
 	if prototype:
+		blockers.append("Photographs of ten boards measure most places of the production machine (reports/spatial/bally/radical-1990.md). None shows a machine that is known to be a prototype, so they are not applied here. Two of the boards have the round popper hole that this machine's drawings show, and agree with the other boards at every shared opening within .02. Photographs of a P-3 machine from above and below are needed.")
 		blockers.append("Prototype popper and top sling now have observed VPW projections. The popper's entry switch, under-playfield coil and remote return outlet are distinct; no precise physical sensor/coil survey is claimed.")
-	return {
+	report = {
 		"format": "pinmame-spatial-blockers", "version": 1,
 		"machine_id": definition["machine"]["id"], "coverage_status": "partial",
 		"coordinate_convention": seed["coordinate_convention"], "table_bounds": seed["bounds"],
@@ -236,9 +240,18 @@ def build_report(definition: dict[str, Any], root: Path = ROOT) -> dict[str, Any
 		"located": located, "omitted": omitted, "not_applicable": not_applicable,
 		"blockers": blockers, "promotion_decision": "Remain partial; no author-ready promotion is justified.",
 	}
+	if not prototype:
+		import radical_places
+
+		radical_places.extend_report(report, definition, root)
+	return report
 
 
 def report_markdown(report: dict[str, Any]) -> str:
+	if "measurements" in report:
+		import radical_places
+
+		return radical_places.report_markdown(report)
 	lines = [f"# {report['machine_id']} spatial evidence", "", "Coverage: **partial**. Every located placement remains **observed**.", "", report["coordinate_convention"], "", f"Placements: {report['placement_count']}; omitted device spatial records: {len(report['omitted'])}.", "", "## Evidence and transformation", "", "Exact hashes, every selected VPX object and source coordinate, diagram pixels, six controls and affine coefficients are retained in `tools/seeds/bally/radical-1990-spatial.json`. Full extraction integrity is checked separately. VPX normalization uses the shared helper against bounds 0,0,952,1974. The manual lamp-location drawing is projected through `tools/drawing_callouts.py` and rounded to 0.001; these are insert-center projections and no socket survey is claimed. The maximum control leave-one-out error is 0.014408 normalized. All extrapolated measurements stay observed. The 0.07 callout convention is only a cross-check limit; it does not promote these projections.", "", "## Projection classes", "", "- Matrix lamps: center of each numbered illuminated insert in the manual drawing, projected to the playfield plane.", "- Lock sensors: their own script-bound ball kickers, not separate switch bodies.", "- Bowtie sensor: vertex mean of its own mechanism wall, not a measured microswitch.", "- Sling scoring contacts: own rubber-wall vertex means, not leaf-contact bodies.", "- Coils: effect anchors on their own mechanism/ball path; no under-playfield coil location is asserted.", "- GI: one bulb-mesh light per exact center; retain the smallest falloff-radius render double, then lexical name.", "", "## Remaining evidence", ""]
 	lines[-3:-3] = [
 		"- Flashers 9/25..32: the callback-bound VPW dome bases, whose origins were checked against actual exported world-mesh bounds; independent Bumper controls verify that coordinate plane.",

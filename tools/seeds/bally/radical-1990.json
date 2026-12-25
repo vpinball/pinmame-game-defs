@@ -17,7 +17,6 @@
       "variant_coverage": "validated"
     },
     "missing": [
-      "input_semantics",
       "spatial_placement"
     ],
     "status": "partial"
@@ -266,7 +265,7 @@
           "value": "s_sound_diagnostics"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": -4,
         "group": "pinmame.input.switch"
@@ -274,26 +273,25 @@
       "id": "switch.sound-diagnostics",
       "kind": "switch",
       "label": "Sound Diagnostics",
-      "normally_closed": false,
       "physical": {
-        "location": "cabinet service",
-        "notes": "Public closure is 1 through the platform's direct diagnostic read path; Auto-Up/Manual-Down is a maintained selector, the others momentary buttons.",
-        "switch_type": "button"
+        "notes": "System 11 sound diagnostic input (S11_SWSOUNDDIAG) on the S11_COMINPORT keyboard port. SWITCH_UPDATE(s11) passes it to sndbrd_0_diag, but GEN_S11C initializes only sound board 1 (SNDBRD_S11CS), so board 0 has no interface and sndbrd_diag does nothing: on this machine neither the ROM nor the emulated sound board reads it."
       },
       "provenance": {
         "source_refs": [
-          "pinmame.core"
+          "pinmame.radical",
+          "pinmame.system11"
         ],
         "status": "validated"
       },
       "spatial": {
         "provenance": {
           "source_refs": [
-            "pinmame.core"
+            "pinmame.radical",
+            "pinmame.system11"
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -836,6 +834,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): the roller on the lever of the outhole switch, measured on the photograph machine eight and seen within 0.0126 on the photograph machine nine; it lies outside the controls of both photographs, so it stays observed. The switch drawing prints 10 at the lower left end of the trough slot.",
         "part_number": "5647-12133-12"
       },
       "provenance": {
@@ -845,6 +844,25 @@
           "pinmame.system11"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.outhole-10.placement-1",
+            "provenance": {
+              "source_refs": [
+                "photos.radical.boards",
+                "manual.radical"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.55,
+            "y": 0.962
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "drive_connection": "1J8-2",
@@ -880,6 +898,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): the free end of the long lever of the trough switch, measured on the photograph machine eight and seen within 0.0071 on the photograph machine nine; it lies outside the controls of both photographs, so it stays observed. The switch drawing prints 11 at the upper right end of the trough slot.",
         "part_number": "5647-12073-08"
       },
       "provenance": {
@@ -889,6 +908,25 @@
           "pinmame.system11"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.trough-1-right-11.placement-1",
+            "provenance": {
+              "source_refs": [
+                "photos.radical.boards",
+                "manual.radical"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.908,
+            "y": 0.902
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "drive_connection": "1J8-2",
@@ -924,6 +962,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position (see the spatial report): the block of the trough switch on its plate, measured on the photograph machine eight and seen within 0.0161 on the photograph machine nine; it lies outside the controls of both photographs, so it stays observed. The switch drawing prints 12 between 10 and 11 in the trough slot.",
         "part_number": "5647-12073-00"
       },
       "provenance": {
@@ -933,6 +972,25 @@
           "pinmame.system11"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.trough-2-left-12.placement-1",
+            "provenance": {
+              "source_refs": [
+                "photos.radical.boards",
+                "manual.radical"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.765,
+            "y": 0.893
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "drive_connection": "1J8-2",
@@ -1001,7 +1059,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Observed retained-table object sw14 (Trigger); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "Position (see the spatial report): the slit of the shooter lane switch, measured on the photograph underside one and seen within 0.0071 on the photographs underside two, top three and top four; it lies 0.1328 outside the controls on the photograph top four (controls held out as far as 0.2799 from the rest come out within 0.0088) and 0.1328 outside the controls on the photograph underside two (controls held out as far as 0.2799 from the rest come out within 0.0098), where photographs of two boards differ by 0.0014; the table's object lies 0.0113 away and gives the coordinate.",
         "part_number": "5647-12073-04"
       },
       "provenance": {
@@ -1020,9 +1078,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1030,7 +1089,7 @@
             "y": 0.898383
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-2",
@@ -1127,9 +1186,11 @@
       "label": "Snake Run",
       "normally_closed": false,
       "physical": {
+        "assembly_part_number": "B-11696-4",
         "location": "playfield",
-        "notes": "Production service test names SNAKE RUN and the retained table binds a standup HitTarget, replacing the manual's prototype ball popper. The production contact's exact part/construction is not documented here. Public1 is the active closure in the uninverted System11 read path; the VPX handler supplies that level. Observed retained-table object sw16 (HitTarget); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
-        "switch_type": "unknown"
+        "notes": "Production service test names SNAKE RUN and the retained table binds a standup HitTarget, replacing the manual's prototype ball popper. The parts list has three front-mounted B-11696-4 leaf targets and the switch inventory assigns two, to 43 and 44. Photographs of three wired undersides show the third as a leaf stack with a diode and the GRN-RED column wire at the drop hole, where the target hangs. One of them has a blue disc, which the parts list names once on its own (03-8093-1). Public1 is the active closure in the uninverted System11 read path; the VPX handler supplies that level. Position (see the spatial report): the drop hole that its target hangs in, measured on the picture of the playfield and seen within 0.0083 on the photographs underside one, top one, top two, top three, top four, top five, top six and top seven; the table's object lies 0.0134 away and gives the coordinate.",
+        "part_number": "SW-1A-170-4",
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
@@ -1139,7 +1200,9 @@
           "runtime.l1",
           "runtime.g1",
           "ipdb.radical",
-          "vpx.radical.script"
+          "vpx.radical.script",
+          "parts.radical",
+          "photos.radical.boards"
         ],
         "status": "validated"
       },
@@ -1151,9 +1214,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1161,7 +1225,7 @@
             "y": 0.081462
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-2",
@@ -1389,7 +1453,7 @@
       "physical": {
         "assembly_part_number": "B-13629",
         "location": "playfield",
-        "notes": "Bowtie assembly C-13809 on PDF73 contains mini microswitch 5647-12073-06 and shaft B-13629; this is physical feedback despite the script's toggled-state substitution. Observed projection of the bowtie microswitch onto the vertex mean of its own DiverterDown wall. The table toggles this physical feedback with coil 7; this is not a measured sensor center.",
+        "notes": "Bowtie assembly C-13809 on PDF73 contains mini microswitch 5647-12073-06 and shaft B-13629; this is physical feedback despite the script's toggled-state substitution. Position (see the spatial report): the opening of the diverter shaft, whose cam works the switch, measured on the picture of the playfield and seen within 0.0101 on the photographs underside one, top one, top two, top three, top four, top five, top six and top seven; the table's object lies 0.0492 away and is not used. The leader of 20 on the switch drawing and that of 7A on the solenoid drawing end here. The table's wall stands for the flap of the diverter and not for its shaft.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1406,19 +1470,18 @@
             "id": "switch.ball-diverter-20.placement-1",
             "provenance": {
               "source_refs": [
-                "vpx-table.radical.spatial",
-                "vpx-extraction.radical.spatial",
+                "photos.radical.boards",
                 "manual.radical"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.595434,
-            "y": 0.103644
+            "x": 0.62,
+            "y": 0.061
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-3",
@@ -1488,7 +1551,7 @@
       "physical": {
         "assembly_part_number": "C-11223-4",
         "location": "playfield",
-        "notes": "C-11223-4 contains C-13205-1 optical board with three interrupters (complete tables on PDF76/77 retained). The matrix has no shading, but the assembly establishes construction. s11.c reads the uninverted matrix, INITGAME sets no invSw bits and the working cvpmDropTarget script closes at public1 when down, so the matrix contact normally rests open; this is not inferred from the optical beam. Observed retained-table object sw22 (HitTarget); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "C-11223-4 contains C-13205-1 optical board with three interrupters (complete tables on PDF76/77 retained). The matrix has no shading, but the assembly establishes construction. s11.c reads the uninverted matrix, INITGAME sets no invSw bits and the working cvpmDropTarget script closes at public1 when down, so the matrix contact normally rests open; this is not inferred from the optical beam. Position (see the spatial report): the right third of the slot of the lower target bank, measured on the picture of the playfield and seen within 0.001 on the photograph underside one; the table's object lies 0.0041 away and gives the coordinate.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1507,9 +1570,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1517,7 +1581,7 @@
             "y": 0.424939
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-3",
@@ -1552,7 +1616,7 @@
       "physical": {
         "assembly_part_number": "C-11223-4",
         "location": "playfield",
-        "notes": "C-11223-4 contains C-13205-1 optical board with three interrupters (complete tables on PDF76/77 retained). The matrix has no shading, but the assembly establishes construction. s11.c reads the uninverted matrix, INITGAME sets no invSw bits and the working cvpmDropTarget script closes at public1 when down, so the matrix contact normally rests open; this is not inferred from the optical beam. Observed retained-table object sw23 (HitTarget); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "C-11223-4 contains C-13205-1 optical board with three interrupters (complete tables on PDF76/77 retained). The matrix has no shading, but the assembly establishes construction. s11.c reads the uninverted matrix, INITGAME sets no invSw bits and the working cvpmDropTarget script closes at public1 when down, so the matrix contact normally rests open; this is not inferred from the optical beam. Position (see the spatial report): the middle third of the slot of the lower target bank, measured on the picture of the playfield and seen within 0.0012 on the photograph underside one; the table's object lies 0.0037 away and gives the coordinate.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1571,9 +1635,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1581,7 +1646,7 @@
             "y": 0.410741
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-3",
@@ -1617,7 +1682,7 @@
       "physical": {
         "assembly_part_number": "C-11223-4",
         "location": "playfield",
-        "notes": "C-11223-4 contains C-13205-1 optical board with three interrupters (complete tables on PDF76/77 retained). The matrix has no shading, but the assembly establishes construction. s11.c reads the uninverted matrix, INITGAME sets no invSw bits and the working cvpmDropTarget script closes at public1 when down, so the matrix contact normally rests open; this is not inferred from the optical beam. Observed retained-table object sw24 (HitTarget); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "C-11223-4 contains C-13205-1 optical board with three interrupters (complete tables on PDF76/77 retained). The matrix has no shading, but the assembly establishes construction. s11.c reads the uninverted matrix, INITGAME sets no invSw bits and the working cvpmDropTarget script closes at public1 when down, so the matrix contact normally rests open; this is not inferred from the optical beam. Position (see the spatial report): the left third of the slot of the lower target bank, measured on the picture of the playfield and seen within 0.0014 on the photograph underside one; the table's object lies 0.0033 away and gives the coordinate.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1636,9 +1701,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1646,7 +1712,7 @@
             "y": 0.396082
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-3",
@@ -1814,7 +1880,7 @@
       "physical": {
         "assembly_part_number": "B-13900-4",
         "location": "playfield",
-        "notes": "The April 1990 Operator Handbook 16-2015-101 depicts prototype fitment and names Advance Bonus X; production L1/G1 Switch Levels names SPOT LETTER, while P3 names ADV BONUS X. Construction remains the same standup assembly. Observed retained-table object sw28 (HitTarget); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed."
+        "notes": "The April 1990 Operator Handbook 16-2015-101 depicts prototype fitment and names Advance Bonus X; production L1/G1 Switch Levels names SPOT LETTER, while P3 names ADV BONUS X. Construction remains the same standup assembly. Position (see the spatial report): the opening of its target, measured on the picture of the playfield and seen within 0.0025 on the photographs underside one and underside two; the table's object lies 0.0033 away and gives the coordinate."
       },
       "provenance": {
         "source_refs": [
@@ -1832,9 +1898,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1842,7 +1909,7 @@
             "y": 0.393766
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-4",
@@ -1942,7 +2009,7 @@
       "physical": {
         "assembly_part_number": "C-11223-4",
         "location": "playfield",
-        "notes": "C-11223-4 contains C-13205-1 optical board with three interrupters (complete tables on PDF76/77 retained). The matrix has no shading, but the assembly establishes construction. s11.c reads the uninverted matrix, INITGAME sets no invSw bits and the working cvpmDropTarget script closes at public1 when down, so the matrix contact normally rests open; this is not inferred from the optical beam. Observed retained-table object sw30 (HitTarget); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "C-11223-4 contains C-13205-1 optical board with three interrupters (complete tables on PDF76/77 retained). The matrix has no shading, but the assembly establishes construction. s11.c reads the uninverted matrix, INITGAME sets no invSw bits and the working cvpmDropTarget script closes at public1 when down, so the matrix contact normally rests open; this is not inferred from the optical beam. Position (see the spatial report): the right third of the slot of the upper target bank, measured on the picture of the playfield and seen within 0.004 on the photograph underside one; the table's object lies 0.0049 away and gives the coordinate.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1961,9 +2028,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1971,7 +2039,7 @@
             "y": 0.189364
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-4",
@@ -2006,7 +2074,7 @@
       "physical": {
         "assembly_part_number": "C-11223-4",
         "location": "playfield",
-        "notes": "C-11223-4 contains C-13205-1 optical board with three interrupters (complete tables on PDF76/77 retained). The matrix has no shading, but the assembly establishes construction. s11.c reads the uninverted matrix, INITGAME sets no invSw bits and the working cvpmDropTarget script closes at public1 when down, so the matrix contact normally rests open; this is not inferred from the optical beam. Observed retained-table object sw31 (HitTarget); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "C-11223-4 contains C-13205-1 optical board with three interrupters (complete tables on PDF76/77 retained). The matrix has no shading, but the assembly establishes construction. s11.c reads the uninverted matrix, INITGAME sets no invSw bits and the working cvpmDropTarget script closes at public1 when down, so the matrix contact normally rests open; this is not inferred from the optical beam. Position (see the spatial report): the middle third of the slot of the upper target bank, measured on the picture of the playfield and seen within 0.0032 on the photograph underside one; the table's object lies 0.0062 away and gives the coordinate.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -2025,9 +2093,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2035,7 +2104,7 @@
             "y": 0.170857
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-4",
@@ -2071,7 +2140,7 @@
       "physical": {
         "assembly_part_number": "C-11223-4",
         "location": "playfield",
-        "notes": "C-11223-4 contains C-13205-1 optical board with three interrupters (complete tables on PDF76/77 retained). The matrix has no shading, but the assembly establishes construction. s11.c reads the uninverted matrix, INITGAME sets no invSw bits and the working cvpmDropTarget script closes at public1 when down, so the matrix contact normally rests open; this is not inferred from the optical beam. Observed retained-table object sw32 (HitTarget); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "C-11223-4 contains C-13205-1 optical board with three interrupters (complete tables on PDF76/77 retained). The matrix has no shading, but the assembly establishes construction. s11.c reads the uninverted matrix, INITGAME sets no invSw bits and the working cvpmDropTarget script closes at public1 when down, so the matrix contact normally rests open; this is not inferred from the optical beam. Position (see the spatial report): the left third of the slot of the upper target bank, measured on the picture of the playfield and seen within 0.0035 on the photograph underside one; the table's object lies 0.0056 away and gives the coordinate.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -2090,9 +2159,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2100,7 +2170,7 @@
             "y": 0.152966
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-4",
@@ -2335,7 +2405,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Observed retained-table object sw38 (Trigger); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "Position (see the spatial report): the slot of the rollover, measured on the picture of the playfield and seen within 0.0062 on the photographs underside one, underside two, machine eight, machine nine, machine ten and machine three; the table's object lies 0.0027 away and gives the coordinate.",
         "part_number": "A-12688"
       },
       "provenance": {
@@ -2354,9 +2424,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2364,7 +2435,7 @@
             "y": 0.461537
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-5",
@@ -2595,7 +2666,7 @@
       "physical": {
         "assembly_part_number": "B-11696-4",
         "location": "playfield",
-        "notes": "Observed retained-table object sw43 (HitTarget); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed."
+        "notes": "Position (see the spatial report): the point of the common slot opposite the rear pair of bracket screws, measured on the photograph machine eight and seen within 0.0038 on the photographs machine three and machine ten; the table's object lies 0.0134 away and gives the coordinate."
       },
       "provenance": {
         "source_refs": [
@@ -2613,9 +2684,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2623,7 +2695,7 @@
             "y": 0.49891
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-7",
@@ -2659,7 +2731,7 @@
       "physical": {
         "assembly_part_number": "B-11696-4",
         "location": "playfield",
-        "notes": "Observed retained-table object sw44 (HitTarget); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed."
+        "notes": "Position (see the spatial report): the point of the common slot opposite the front pair of bracket screws, measured on the photograph machine eight and seen within 0.0032 on the photographs machine three and machine ten; the table's object lies 0.0107 away and gives the coordinate."
       },
       "provenance": {
         "source_refs": [
@@ -2677,9 +2749,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2687,7 +2760,7 @@
             "y": 0.523871
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-7",
@@ -2756,7 +2829,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Observed retained-table object sw46 (Trigger); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "Position (see the spatial report): the slot of the rollover, measured on the picture of the playfield and seen within 0.0045 on the photographs underside one and underside two; the table's object lies 0.0024 away and gives the coordinate.",
         "part_number": "5647-12073-19"
       },
       "provenance": {
@@ -2775,9 +2848,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2785,7 +2859,7 @@
             "y": 0.713828
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-7",
@@ -2819,7 +2893,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Observed retained-table object sw47 (Trigger); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "Position (see the spatial report): the slot of the rollover, measured on the picture of the playfield and seen within 0.0048 on the photographs underside one, underside two, machine eight, machine nine and machine three; the table's object lies 0.002 away and gives the coordinate.",
         "part_number": "5647-12073-19"
       },
       "provenance": {
@@ -2838,9 +2912,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2848,7 +2923,7 @@
             "y": 0.753112
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-7",
@@ -2883,7 +2958,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Observed retained-table object sw48 (Trigger); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "Position (see the spatial report): the slot of the rollover, measured on the picture of the playfield and seen within 0.006 on the photographs underside one, underside two and machine nine; the table's object lies 0.0023 away and gives the coordinate.",
         "part_number": "5647-12073-19"
       },
       "provenance": {
@@ -2902,9 +2977,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2912,7 +2988,7 @@
             "y": 0.749729
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-7",
@@ -2993,7 +3069,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Observed retained-table object Bumper2 (Bumper); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "Position (see the spatial report): the middle between the bumper's two stem holes, measured on the picture of the playfield and seen within 0.0035 on the photographs underside one and underside two; the table's object lies 0.0005 away and gives the coordinate.",
         "part_number": "SW-11A-37"
       },
       "provenance": {
@@ -3013,9 +3089,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3023,7 +3100,7 @@
             "y": 0.135781
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-8",
@@ -3058,7 +3135,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Observed retained-table object sw51 (Trigger); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "Position (see the spatial report): the slot of the rollover, measured on the photograph machine eight and seen within 0.0031 on the photograph machine nine and on the picture of the playfield; it lies 0.0826 outside the controls on the photograph machine eight (controls held out as far as 0.2295 from the rest come out within 0.0095) and 0.0853 outside the controls on the photograph machine nine (controls held out as far as 0.2263 from the rest come out within 0.0053), where photographs of two boards differ by 0.0008; the table's object lies 0.0038 away and gives the coordinate.",
         "part_number": "5647-12073-19"
       },
       "provenance": {
@@ -3077,9 +3154,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3087,7 +3165,7 @@
             "y": 0.806505
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-8",
@@ -3122,7 +3200,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Observed retained-table object Bumper1 (Bumper); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "Position (see the spatial report): the middle between the bumper's two stem holes, measured on the picture of the playfield and seen within 0.0035 on the photographs underside one and underside two; the table's object lies 0.0012 away and gives the coordinate.",
         "part_number": "SW-11A-37"
       },
       "provenance": {
@@ -3142,9 +3220,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3152,7 +3231,7 @@
             "y": 0.166166
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-8",
@@ -3187,7 +3266,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Observed retained-table object Bumper4 (Bumper); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "Position (see the spatial report): the middle between the bumper's two stem holes, measured on the picture of the playfield and seen within 0.0034 on the photograph underside one; the table's object lies 0.003 away and gives the coordinate.",
         "part_number": "SW-11A-37"
       },
       "provenance": {
@@ -3207,9 +3286,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3217,7 +3297,7 @@
             "y": 0.229214
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-8",
@@ -3252,7 +3332,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Observed retained-table object Bumper3 (Bumper); its source coordinate is normalized against 0,0,952,1974. Physical location has not been independently surveyed.",
+        "notes": "Position (see the spatial report): the middle between the bumper's two stem holes, measured on the picture of the playfield and seen within 0.0095 on the photographs underside one and underside two; the table's object lies 0.001 away and gives the coordinate.",
         "part_number": "SW-11A-37"
       },
       "provenance": {
@@ -3272,9 +3352,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3282,7 +3363,7 @@
             "y": 0.259989
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-8",
@@ -3316,7 +3397,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The whole inventory row lists SW-1A-114 for Kick and SW-1A-120 for Score on this sling. This matrix address is the scoring contact; the separate kick contact belongs to the physical mechanism and is not another matrix input. Observed scoring-contact projection onto the shared spatial helper's vertex mean of the LeftSlingshot rubber wall; not a measured leaf-contact position.",
+        "notes": "The inventory lists two leaf switches under this number, SW-1A-114 (Kick) and SW-1A-120 (Score). The matrix has one address for them. The two leaf switches stand behind and before the arm; the photographs do not tell which of them is SW-1A-114 and which is SW-1A-120. Position (see the spatial report): Placement 1: the opening of the rear contact, measured on the picture of the playfield and seen within 0.0099 on the photographs underside one, underside two, top one, top two, top three, top four, top five, top six, top seven and machine three. Placement 2: the opening of the front contact, measured on the picture of the playfield and seen within 0.0061 on the photographs underside one, underside two, top one, top two, top three, top four, top five, top six, top seven, machine eight, machine nine and machine ten.",
         "part_number": "SW-1A-120",
         "switch_type": "leaf"
       },
@@ -3335,19 +3416,30 @@
             "id": "switch.left-sling-55.placement-1",
             "provenance": {
               "source_refs": [
-                "vpx-table.radical.spatial",
-                "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.270532,
-            "y": 0.725298
+            "x": 0.25,
+            "y": 0.704
+          },
+          {
+            "id": "switch.left-sling-55.placement-2",
+            "provenance": {
+              "source_refs": [
+                "photos.radical.boards"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.284,
+            "y": 0.746
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-8",
@@ -3382,7 +3474,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The whole inventory row lists SW-1A-114 for Kick and SW-1A-120 for Score on this sling. This matrix address is the scoring contact; the separate kick contact belongs to the physical mechanism and is not another matrix input. Observed scoring-contact projection onto the shared spatial helper's vertex mean of the RightSlingshot rubber wall; not a measured leaf-contact position.",
+        "notes": "The inventory lists two leaf switches under this number, SW-1A-114 (Kick) and SW-1A-120 (Score). The matrix has one address for them. The two leaf switches stand behind and before the arm; the photographs do not tell which of them is SW-1A-114 and which is SW-1A-120. Position (see the spatial report): Placement 1: the opening of the rear contact, measured on the picture of the playfield and seen within 0.0039 on the photographs underside one, underside two, top one, top two, top three, top four, top five, top six, top seven and machine ten. Placement 2: the opening of the front contact, measured on the picture of the playfield and seen within 0.0068 on the photographs underside one, underside two, top one, top two, top three, top four, top five, top six, top seven, machine nine and machine ten.",
         "part_number": "SW-1A-120",
         "switch_type": "leaf"
       },
@@ -3401,19 +3493,30 @@
             "id": "switch.right-sling-56.placement-1",
             "provenance": {
               "source_refs": [
-                "vpx-table.radical.spatial",
-                "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.747329,
-            "y": 0.722943
+            "x": 0.769,
+            "y": 0.703
+          },
+          {
+            "id": "switch.right-sling-56.placement-2",
+            "provenance": {
+              "source_refs": [
+                "photos.radical.boards"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.733,
+            "y": 0.745
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J8-8",
@@ -4408,7 +4511,7 @@
       "kind": "coil",
       "label": "Outhole",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed.",
+        "notes": "Manual load identity; Position (see the spatial report): the square lower left end of the trough slot, where a drained ball lies, measured on the photograph underside one and seen within 0.0058 on the photographs underside two, top three and top four; it lies 0.1175 outside the controls on the photograph top four (controls held out as far as 0.2595 from the rest come out within 0.0107) and 0.1146 outside the controls on the photograph underside two (controls held out as far as 0.2295 from the rest come out within 0.0091), where photographs of two boards differ by 0.0063. The coil sits on the bottom arch above the board (B-11873).",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -4416,6 +4519,25 @@
           "manual.radical",
           "pinmame.core",
           "pinmame.system11"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "output.outhole-1.placement-1",
+            "provenance": {
+              "source_refs": [
+                "photos.radical.boards",
+                "manual.radical"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.524,
+            "y": 0.973
+          }
         ],
         "status": "validated"
       },
@@ -4458,7 +4580,7 @@
       "kind": "coil",
       "label": "Ball Shooter Lane Feeder",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed. Observed mechanism-effect projection onto BallRelease (Kicker); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.",
+        "notes": "Manual load identity; Position (see the spatial report): the round upper right end of the trough slot, where the ball leaves for the shooter lane, measured on the photograph underside one and seen within 0.0109 on the photographs underside two, top three and top four; it lies 0.0865 outside the controls on the photograph top four (controls held out as far as 0.1742 from the rest come out within 0.0083) and 0.0854 outside the controls on the photograph underside two (controls held out as far as 0.2072 from the rest come out within 0.0082), where photographs of two boards differ by 0.0052; the table's object lies 0.0129 away and gives the coordinate.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -4477,9 +4599,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -4487,7 +4610,7 @@
             "y": 0.864287
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P11-3",
@@ -4588,7 +4711,7 @@
       "kind": "coil",
       "label": "Top Drop Target Bank",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed. Observed mechanism-effect projection onto sw31 (HitTarget); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.",
+        "notes": "Manual load identity; Position (see the spatial report): the middle of the slot of the upper target bank, measured on the picture of the playfield and seen within 0.0032 on the photograph underside one; the table's object lies 0.0062 away and gives the coordinate.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -4607,9 +4730,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -4617,7 +4741,7 @@
             "y": 0.170857
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P11-5",
@@ -4718,7 +4842,7 @@
       "kind": "coil",
       "label": "Bottom Drop Target Bank",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed. Observed mechanism-effect projection onto sw23 (HitTarget); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.",
+        "notes": "Manual load identity; Position (see the spatial report): the middle of the slot of the lower target bank, measured on the picture of the playfield and seen within 0.0012 on the photograph underside one; the table's object lies 0.0037 away and gives the coordinate.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -4737,9 +4861,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -4747,7 +4872,7 @@
             "y": 0.410741
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P11-7",
@@ -4788,7 +4913,7 @@
       "kind": "coil",
       "label": "Ball Diverter",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed. Observed mechanism-effect projection onto DiverterDown (Wall); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.",
+        "notes": "Manual load identity; Position (see the spatial report): the opening of the diverter shaft, measured on the picture of the playfield and seen within 0.0101 on the photographs underside one, top one, top two, top three, top four, top five, top six and top seven; the table's object lies 0.0492 away and is not used. The leader of 7A on the solenoid drawing ends here. The table's wall stands for the flap of the diverter and not for its shaft.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -4805,19 +4930,18 @@
             "id": "output.ball-diverter-7.placement-1",
             "provenance": {
               "source_refs": [
-                "vpx-table.radical.spatial",
-                "vpx-extraction.radical.spatial",
+                "photos.radical.boards",
                 "manual.radical"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.595434,
-            "y": 0.103644
+            "x": 0.62,
+            "y": 0.061
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P11-8",
@@ -4858,7 +4982,7 @@
       "kind": "coil",
       "label": "Ball Locker",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed. Observed mechanism-effect projection onto sw40k (Kicker); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.",
+        "notes": "Manual load identity; Position (see the spatial report): the pin of the ball locker in its slot, measured on the photograph machine eight and seen within 0.0066 on the photograph machine ten; the table's object lies 0.0173 away and gives the coordinate.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -4877,9 +5001,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -4887,7 +5012,7 @@
             "y": 0.61392
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P11-9",
@@ -4928,7 +5053,7 @@
       "kind": "flasher",
       "label": "Lwr Dr Bank & Lt Face Flasher",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed. Manual quantity/location: 1p 1b. Observed VPW Flupper dome-base center(s), traced through this table's own SolCallback and ObjLevel-to-Flasherbase array. These are modeled dome locations, not Flasher glow sprites. The table is descended from JPSalas and supplies geometry, not independent validation. Physical photographs corroborate domes; no photographed pixel coordinate is used as a measurement.",
+        "notes": "Manual load identity;  Manual quantity/location: 1p 1b. Position (see the spatial report): the opening of its socket, measured on the picture of the playfield and seen within 0.0072 on the photographs underside one, top one, top two, top three, top four, top five, top six, top seven, machine eight and machine ten; the table's object lies 0.003 away and gives the coordinate.",
         "part_number": "#89/#906 fshlmps",
         "quantity": 2
       },
@@ -4949,9 +5074,10 @@
                 "vpx-table.radical.vpw",
                 "vpx-script.radical.vpw-retained",
                 "vpx-world.radical.vpw",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -4959,7 +5085,7 @@
             "y": 0.354395
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P12-1",
@@ -4996,7 +5122,7 @@
       "kind": "gi",
       "label": "Playfield Gnl Illum Relay",
       "physical": {
-        "notes": "Relay energization extinguishes this GI string; table script simplifies both strings to one callback. The retained aGiLights collection contains 39 distinct modeled bulb centers after exact-center render doubles are collapsed by show_bulb_mesh, smallest falloff radius and name. These are observed table emitters. The table's grouping is not the machine's wiring and does not establish fitted GI quantity or complete coverage; quantity is deliberately omitted.",
+        "notes": "Relay energization extinguishes this GI string; table script simplifies both strings to one callback. Position (see the spatial report): 32 sockets, each measured at its opening and seen within 0.0126 on photographs of other boards. Table bulbs stand at 30 of them, at most 0.0071 away, and give the coordinate; the table has none at placements 40 and 41. Placements 16, 18, 24 and 25 are the bulbs of the jet bumpers. The parts list has 28 #44 sockets without a diode and four #555 bulbs in the jet bumpers, which is the same count. Yellow wires reach the sockets on photographs of three wired undersides. Eight table bulbs (numbers 2, 4, 6, 17, 20, 21, 38 and 39) have no socket under them and have no placement. Placement 27 stays observed: its opening holds a socket with yellow wires on one machine and no socket on another. A bracket at the edge of the opening at .676, .093 holds one more lamp with one yellow wire, which may be a matrix lamp; it has no placement. No quantity is stated until these two are settled. Placement 23 lies 0.0062 outside the controls on the photograph underside one (controls held out as far as 0.1212 from the rest come out within 0.0123) and 0.0539 outside the controls on the photograph underside two (controls held out as far as 0.1612 from the rest come out within 0.0096), where photographs of two boards differ by 0.0005. Placement 35 lies 0.0647 outside the controls on the photograph underside one (controls held out as far as 0.143 from the rest come out within 0.0073) and 0.0875 outside the controls on the photograph underside two (controls held out as far as 0.1951 from the rest come out within 0.0063), where photographs of two boards differ by 0.0011.",
         "part_number": "5580-09555-01 4a"
       },
       "provenance": {
@@ -5015,9 +5141,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5025,29 +5152,15 @@
             "y": 0.401235
           },
           {
-            "id": "output.playfield-gnl-illum-relay-10.placement-2",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.radical.spatial",
-                "vpx-extraction.radical.spatial",
-                "manual.radical"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.055789,
-            "y": 0.33439
-          },
-          {
             "id": "output.playfield-gnl-illum-relay-10.placement-3",
             "provenance": {
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5055,29 +5168,15 @@
             "y": 0.356005
           },
           {
-            "id": "output.playfield-gnl-illum-relay-10.placement-4",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.radical.spatial",
-                "vpx-extraction.radical.spatial",
-                "manual.radical"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.067408,
-            "y": 0.029789
-          },
-          {
             "id": "output.playfield-gnl-illum-relay-10.placement-5",
             "provenance": {
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5085,29 +5184,15 @@
             "y": 0.175485
           },
           {
-            "id": "output.playfield-gnl-illum-relay-10.placement-6",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.radical.spatial",
-                "vpx-extraction.radical.spatial",
-                "manual.radical"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.128795,
-            "y": 0.613139
-          },
-          {
             "id": "output.playfield-gnl-illum-relay-10.placement-7",
             "provenance": {
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5120,9 +5205,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5135,9 +5221,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5150,9 +5237,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5165,9 +5253,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5180,9 +5269,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5195,9 +5285,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5210,9 +5301,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5225,9 +5317,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5240,9 +5333,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5250,29 +5344,15 @@
             "y": 0.163806
           },
           {
-            "id": "output.playfield-gnl-illum-relay-10.placement-17",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.radical.spatial",
-                "vpx-extraction.radical.spatial",
-                "manual.radical"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.264939,
-            "y": 0.302769
-          },
-          {
             "id": "output.playfield-gnl-illum-relay-10.placement-18",
             "provenance": {
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5285,9 +5365,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5295,44 +5376,15 @@
             "y": 0.761738
           },
           {
-            "id": "output.playfield-gnl-illum-relay-10.placement-20",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.radical.spatial",
-                "vpx-extraction.radical.spatial",
-                "manual.radical"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.290668,
-            "y": 0.044999
-          },
-          {
-            "id": "output.playfield-gnl-illum-relay-10.placement-21",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.radical.spatial",
-                "vpx-extraction.radical.spatial",
-                "manual.radical"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.290668,
-            "y": 0.108641
-          },
-          {
             "id": "output.playfield-gnl-illum-relay-10.placement-22",
             "provenance": {
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5345,9 +5397,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5360,9 +5413,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5375,9 +5429,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5390,9 +5445,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5420,9 +5476,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5435,9 +5492,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5450,9 +5508,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5465,9 +5524,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5480,9 +5540,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5495,9 +5556,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5510,9 +5572,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5525,9 +5588,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5540,9 +5604,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5555,9 +5620,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5565,34 +5631,30 @@
             "y": 0.120248
           },
           {
-            "id": "output.playfield-gnl-illum-relay-10.placement-38",
+            "id": "output.playfield-gnl-illum-relay-10.placement-40",
             "provenance": {
               "source_refs": [
-                "vpx-table.radical.spatial",
-                "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.960551,
-            "y": 0.582855
+            "x": 0.108,
+            "y": 0.265
           },
           {
-            "id": "output.playfield-gnl-illum-relay-10.placement-39",
+            "id": "output.playfield-gnl-illum-relay-10.placement-41",
             "provenance": {
               "source_refs": [
-                "vpx-table.radical.spatial",
-                "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.977046,
-            "y": 0.216913
+            "x": 0.111,
+            "y": 0.585
           }
         ],
         "status": "observed"
@@ -5720,7 +5782,7 @@
       "kind": "coil",
       "label": "Right Ball Gate",
       "physical": {
-        "notes": "Printed table repeats 5J2-4 for coils 13 and 14; retained literally. Observed mechanism-effect projection onto RightDiverter1 (Wall); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.",
+        "notes": "Printed table repeats 5J2-4 for coils 13 and 14; retained literally. Position (see the spatial report): the opening of the gate shaft, measured on the picture of the playfield and seen within 0.0082 on the photographs underside one, underside two, top one, top two, top three, top four, top five, top six and top seven; the table's object lies 0.0589 away and is not used. The leader of 13 on the solenoid drawing ends at this shaft. The table's wall stands for the lane that the gate closes.",
         "part_number": "AE-26-1500"
       },
       "provenance": {
@@ -5737,19 +5799,18 @@
             "id": "output.right-ball-gate-13.placement-1",
             "provenance": {
               "source_refs": [
-                "vpx-table.radical.spatial",
-                "vpx-extraction.radical.spatial",
+                "photos.radical.boards",
                 "manual.radical"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.89666,
-            "y": 0.34227
+            "x": 0.954,
+            "y": 0.329
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P12-6",
@@ -5786,7 +5847,7 @@
       "kind": "coil",
       "label": "Left Outlane Kicker",
       "physical": {
-        "notes": "Printed table repeats 5J2-4 for coils 13 and 14; retained literally. Observed mechanism-effect projection onto sw51 (Trigger); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.",
+        "notes": "Printed table repeats 5J2-4 for coils 13 and 14; retained literally. Position (see the spatial report): the rollover slot of the lane whose ball the coil kicks back, measured on the photograph machine eight and seen within 0.0031 on the photograph machine nine and on the picture of the playfield; it lies 0.0826 outside the controls on the photograph machine eight (controls held out as far as 0.2295 from the rest come out within 0.0095) and 0.0853 outside the controls on the photograph machine nine (controls held out as far as 0.2263 from the rest come out within 0.0053), where photographs of two boards differ by 0.0008; the table's object lies 0.0038 away and gives the coordinate. The coil body under the board is not measured.",
         "part_number": "AE-24-900"
       },
       "provenance": {
@@ -5805,9 +5866,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5815,7 +5877,7 @@
             "y": 0.806505
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P12-7",
@@ -5904,7 +5966,7 @@
       "kind": "flasher",
       "label": "Left Curl Ramp",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed. Historical fake lamp 116 aliases are retained on this real solenoid 16 flasher: SolCallback(16) calls SetLamp 116 as a script animation key. There is no controller lamp 116 binding. Manual quantity/location: 1p. Observed projection from the round factory location symbol immediately above16 inside the left curl ramp on PDF84. A separate six-control fit is used for this page; the symbol is slightly outside its control convex hull and explicitly extrapolated. The bulbless table f16 glow does not supply a socket coordinate. No independent physical survey or validated socket location is claimed.",
+        "notes": "Manual load identity;  Historical fake lamp 116 aliases are retained on this real solenoid 16 flasher: SolCallback(16) calls SetLamp 116 as a script animation key. There is no controller lamp 116 binding. Manual quantity/location: 1p. Position (see the spatial report): the opening of its socket, measured on the picture of the playfield and seen within 0.0086 on the photographs underside one, underside two, top one, top two, top three, top four, top five, top six, top seven, machine eight, machine nine and machine ten; the table's object lies 0.001 away and gives the coordinate.",
         "part_number": "#906 flashlamp",
         "quantity": 1
       },
@@ -5926,9 +5988,10 @@
               "source_refs": [
                 "manual.radical.solenoid-location",
                 "vpx-table.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5936,7 +5999,7 @@
             "y": 0.48
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P12-9",
@@ -5961,7 +6024,7 @@
       "kind": "coil",
       "label": "Left Jet Bumper",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed. Observed mechanism-effect projection onto Bumper1 (Bumper); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.",
+        "notes": "Manual load identity; Position (see the spatial report): the middle between the bumper's two stem holes, measured on the picture of the playfield and seen within 0.0035 on the photographs underside one and underside two; the table's object lies 0.0012 away and gives the coordinate.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5980,9 +6043,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5990,7 +6054,7 @@
             "y": 0.166166
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P19-7",
@@ -6015,7 +6079,7 @@
       "kind": "coil",
       "label": "Left Kicker (Sling)",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed. Observed mechanism-effect projection onto LeftSlingshot (Wall); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.",
+        "notes": "Manual load identity; Position (see the spatial report): the slot of the slingshot arm, measured on the picture of the playfield and seen within 0.0058 on the photographs underside one, underside two, machine eight, machine nine and machine ten; the table's object lies 0.0136 away and gives the coordinate.",
         "part_number": "AE-26-1500"
       },
       "provenance": {
@@ -6034,9 +6098,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6044,7 +6109,7 @@
             "y": 0.725298
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P19-4",
@@ -6069,7 +6134,7 @@
       "kind": "coil",
       "label": "Right Jet Bumper",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed. Observed mechanism-effect projection onto Bumper4 (Bumper); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.",
+        "notes": "Manual load identity; Position (see the spatial report): the middle between the bumper's two stem holes, measured on the picture of the playfield and seen within 0.0034 on the photograph underside one; the table's object lies 0.003 away and gives the coordinate.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -6088,9 +6153,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6098,7 +6164,7 @@
             "y": 0.229214
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P19-3",
@@ -6123,7 +6189,7 @@
       "kind": "coil",
       "label": "Right Kicker (Sling)",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed. Observed mechanism-effect projection onto RightSlingshot (Wall); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.",
+        "notes": "Manual load identity; Position (see the spatial report): the slot of the slingshot arm, measured on the picture of the playfield and seen within 0.0055 on the photographs underside one, underside two, machine nine and machine ten; the table's object lies 0.0119 away and gives the coordinate.",
         "part_number": "AE-26-1500"
       },
       "provenance": {
@@ -6142,9 +6208,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6152,7 +6219,7 @@
             "y": 0.722943
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P19-6",
@@ -6177,7 +6244,7 @@
       "kind": "coil",
       "label": "Bottom Jet Bumper",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed. Observed mechanism-effect projection onto Bumper3 (Bumper); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.",
+        "notes": "Manual load identity; Position (see the spatial report): the middle between the bumper's two stem holes, measured on the picture of the playfield and seen within 0.0095 on the photographs underside one and underside two; the table's object lies 0.001 away and gives the coordinate.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -6196,9 +6263,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6206,7 +6274,7 @@
             "y": 0.259989
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P19-8",
@@ -6231,7 +6299,7 @@
       "kind": "coil",
       "label": "Top Jet Bumper",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed. Observed mechanism-effect projection onto Bumper2 (Bumper); this marks the acted-on bank, gate, bumper, sling rubber, lock or kickback lane rather than the under-playfield coil body. No measured coil center or travel time is claimed.",
+        "notes": "Manual load identity; Position (see the spatial report): the middle between the bumper's two stem holes, measured on the picture of the playfield and seen within 0.0035 on the photographs underside one and underside two; the table's object lies 0.0005 away and gives the coordinate.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -6250,9 +6318,10 @@
               "source_refs": [
                 "vpx-table.radical.spatial",
                 "vpx-extraction.radical.spatial",
-                "manual.radical"
+                "manual.radical",
+                "photos.radical.boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6260,7 +6329,7 @@
             "y": 0.135781
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "control_connection": "1P19-9",
@@ -6719,7 +6788,7 @@
       "kind": "flasher",
       "label": "Drop Hole & Title Flasher",
       "physical": {
-        "notes": "Manual load identity; observed emitter/effect placements are recorded separately where available. Fitted socket and coil centers have not been physically surveyed. Manual quantity/location: 1p 3b. Observed VPW Flupper dome-base center(s), traced through this table's own SolCallback and ObjLevel-to-Flasherbase array. These are modeled dome locations, not Flasher glow sprites. The table is descended from JPSalas and supplies geometry, not independent validation. Physical photographs corroborate domes; no photographed pixel coordinate is used as a measurement.",
+        "notes": "Manual load identity;  Manual quantity/location: 1p 3b. Position (see the spatial report): the large drop hole, measured on the picture of the playfield and seen within 0.0083 on the photographs underside one, top one, top two, top three, top four, top five, top six and top seven; the table's object lies 0.0671 away and is not used. The name on the solenoid table is Drop Hole. On two wired undersides a large bayonet socket stands at the left edge of the hole and points into it. The table's dome stands elsewhere and is not used. The three backbox bulbs of this circuit have no playfield place.",
         "part_number": "#89 flashlamp",
         "quantity": 4
       },
@@ -6737,20 +6806,18 @@
             "id": "output.drop-hole-title-flasher-30.placement-1",
             "provenance": {
               "source_refs": [
-                "vpx-table.radical.vpw",
-                "vpx-script.radical.vpw-retained",
-                "vpx-world.radical.vpw",
+                "photos.radical.boards",
                 "manual.radical"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.449416,
-            "y": 0.09728
+            "x": 0.516,
+            "y": 0.089
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "5J5-3 (C)",
@@ -8105,7 +8172,7 @@
       "label": "Shoot Again",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0065 on the photographs underside two, top one, top three, top four, top seven, machine eight and machine nine; it lies 0.0187 outside the controls on the photograph underside one (controls held out as far as 0.0434 from the rest come out within 0.0054) and 0.0187 outside the controls on the photograph underside two (controls held out as far as 0.0434 from the rest come out within 0.0068), where photographs of two boards differ by 0.0017; the insert on the lamp drawing lies 0.0022 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -8120,19 +8187,18 @@
             "id": "lamp.shoot-again-1.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.509,
-            "y": 0.859
+            "x": 0.51,
+            "y": 0.861
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-1",
@@ -8172,7 +8238,7 @@
       "label": "Bonus 20K",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0028 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0061 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -8187,19 +8253,18 @@
             "id": "lamp.bonus-20k-2.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.425,
-            "y": 0.723
+            "x": 0.419,
+            "y": 0.722
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-1",
@@ -8239,7 +8304,7 @@
       "label": "Bonus 40K",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0049 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.005 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -8254,19 +8319,18 @@
             "id": "lamp.bonus-40k-3.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.433,
-            "y": 0.706
+            "x": 0.43,
+            "y": 0.702
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-1",
@@ -8306,7 +8370,7 @@
       "label": "Bonus 60K",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.006 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0094 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -8321,19 +8385,18 @@
             "id": "lamp.bonus-60k-4.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.468,
-            "y": 0.695
+            "x": 0.463,
+            "y": 0.687
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-1",
@@ -8373,7 +8436,7 @@
       "label": "Bonus 80K",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0049 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.007 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -8388,19 +8451,18 @@
             "id": "lamp.bonus-80k-5.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
             "x": 0.509,
-            "y": 0.688
+            "y": 0.681
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-1",
@@ -8440,7 +8502,7 @@
       "label": "Bonus 100K",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0042 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0092 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -8455,19 +8517,18 @@
             "id": "lamp.bonus-100k-6.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.552,
-            "y": 0.695
+            "x": 0.554,
+            "y": 0.686
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-1",
@@ -8507,7 +8568,7 @@
       "label": "Bonus 500K",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0035 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0085 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -8522,19 +8583,18 @@
             "id": "lamp.bonus-500k-7.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.582,
-            "y": 0.707
+            "x": 0.588,
+            "y": 0.701
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-1",
@@ -8574,7 +8634,7 @@
       "label": "Bonus 1 Million",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0056 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0082 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -8589,19 +8649,18 @@
             "id": "lamp.bonus-1-million-8.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.592,
-            "y": 0.723
+            "x": 0.6,
+            "y": 0.721
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-1",
@@ -8641,7 +8700,7 @@
       "label": "Spot Letter R",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0097 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0014 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -8656,19 +8715,18 @@
             "id": "lamp.spot-letter-r-9.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.221,
-            "y": 0.602
+            "x": 0.22,
+            "y": 0.601
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-2",
@@ -8704,7 +8762,7 @@
       "label": "Spot Letter A",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0018 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0022 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -8719,19 +8777,18 @@
             "id": "lamp.spot-letter-a-10.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.335,
-            "y": 0.595
+            "x": 0.333,
+            "y": 0.596
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-2",
@@ -8767,7 +8824,7 @@
       "label": "Spot Letter D",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0052 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.001 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -8782,19 +8839,18 @@
             "id": "lamp.spot-letter-d-11.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.395,
+            "x": 0.396,
             "y": 0.268
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-2",
@@ -8830,7 +8886,7 @@
       "label": "Spot Letter I",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0079 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0071 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -8845,19 +8901,18 @@
             "id": "lamp.spot-letter-i-12.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.484,
-            "y": 0.301
+            "x": 0.491,
+            "y": 0.3
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-2",
@@ -8893,7 +8948,7 @@
       "label": "Spot Letter C",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.006 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0153 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -8908,19 +8963,18 @@
             "id": "lamp.spot-letter-c-13.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.623,
-            "y": 0.428
+            "x": 0.608,
+            "y": 0.425
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-2",
@@ -8956,7 +9010,7 @@
       "label": "Spot Letter A",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0086 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0032 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -8971,19 +9025,18 @@
             "id": "lamp.spot-letter-a-14.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.72,
-            "y": 0.495
+            "x": 0.723,
+            "y": 0.494
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-2",
@@ -9019,7 +9072,7 @@
       "label": "Spot Letter L",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0062 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0041 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -9034,19 +9087,18 @@
             "id": "lamp.spot-letter-l-15.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.825,
-            "y": 0.434
+            "x": 0.826,
+            "y": 0.43
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-2",
@@ -9082,7 +9134,7 @@
       "label": "Top Million",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0031 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0081 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -9097,19 +9149,18 @@
             "id": "lamp.top-million-16.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.483,
-            "y": 0.332
+            "x": 0.491,
+            "y": 0.333
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-2",
@@ -9145,7 +9196,7 @@
       "label": "Word-R",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0088 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.001 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -9160,19 +9211,18 @@
             "id": "lamp.word-r-17.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
             "x": 0.355,
-            "y": 0.749
+            "y": 0.75
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-3",
@@ -9208,7 +9258,7 @@
       "label": "Word-A",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0048 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.001 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -9223,19 +9273,18 @@
             "id": "lamp.word-a-18.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
             "x": 0.406,
-            "y": 0.749
+            "y": 0.75
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-3",
@@ -9271,7 +9320,7 @@
       "label": "Word-D",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0036 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0014 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -9286,19 +9335,18 @@
             "id": "lamp.word-d-19.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.457,
-            "y": 0.75
+            "x": 0.458,
+            "y": 0.749
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-3",
@@ -9334,7 +9382,7 @@
       "label": "Word-I",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.006 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0014 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -9349,19 +9397,18 @@
             "id": "lamp.word-i-20.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.508,
-            "y": 0.75
+            "x": 0.509,
+            "y": 0.749
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-3",
@@ -9397,7 +9444,7 @@
       "label": "Word-C",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0041 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0014 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -9412,19 +9459,18 @@
             "id": "lamp.word-c-21.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.561,
-            "y": 0.75
+            "x": 0.56,
+            "y": 0.749
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-3",
@@ -9460,7 +9506,7 @@
       "label": "Word-A",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0025 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.001 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -9475,19 +9521,18 @@
             "id": "lamp.word-a-22.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
             "x": 0.612,
-            "y": 0.75
+            "y": 0.749
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-3",
@@ -9523,7 +9568,7 @@
       "label": "Word-L",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0087 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0022 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -9538,19 +9583,18 @@
             "id": "lamp.word-l-23.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.661,
-            "y": 0.751
+            "x": 0.662,
+            "y": 0.749
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-3",
@@ -9586,7 +9630,7 @@
       "label": "Letter Value",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0018 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.001 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -9601,19 +9645,18 @@
             "id": "lamp.letter-value-24.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
             "x": 0.509,
-            "y": 0.722
+            "y": 0.721
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-3",
@@ -9649,7 +9692,7 @@
       "label": "Lock Lane S",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0091 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0022 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -9664,19 +9707,18 @@
             "id": "lamp.lock-lane-s-25.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.165,
-            "y": 0.471
+            "x": 0.163,
+            "y": 0.47
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-4",
@@ -9712,7 +9754,7 @@
       "label": "Lock Lane N",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0088 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.001 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -9727,19 +9769,18 @@
             "id": "lamp.lock-lane-n-26.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
             "x": 0.149,
-            "y": 0.494
+            "y": 0.493
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-4",
@@ -9775,7 +9816,7 @@
       "label": "Lock Lane A",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0098 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.001 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -9790,19 +9831,18 @@
             "id": "lamp.lock-lane-a-27.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.146,
+            "x": 0.145,
             "y": 0.517
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-4",
@@ -9838,7 +9878,7 @@
       "label": "Lock Lane K",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0102 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.002 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -9853,19 +9893,18 @@
             "id": "lamp.lock-lane-k-28.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.151,
+            "x": 0.153,
             "y": 0.54
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-4",
@@ -9901,7 +9940,7 @@
       "label": "Lock Lane E",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0038 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0014 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -9916,19 +9955,18 @@
             "id": "lamp.lock-lane-e-29.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.17,
-            "y": 0.562
+            "x": 0.171,
+            "y": 0.563
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-4",
@@ -9964,7 +10002,7 @@
       "label": "Top Drop Tgt Right",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0043 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0103 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -9979,19 +10017,18 @@
             "id": "lamp.top-drop-tgt-right-30.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.663,
-            "y": 0.227
+            "x": 0.654,
+            "y": 0.232
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-4",
@@ -10027,7 +10064,7 @@
       "label": "Top Drop Tgt Middle",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0045 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0072 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -10042,19 +10079,18 @@
             "id": "lamp.top-drop-tgt-middle-31.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.612,
-            "y": 0.207
+            "x": 0.608,
+            "y": 0.213
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-4",
@@ -10090,7 +10126,7 @@
       "label": "Top Drop Tgt Left",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0049 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0078 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -10105,19 +10141,18 @@
             "id": "lamp.top-drop-tgt-left-32.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.566,
-            "y": 0.19
+            "x": 0.561,
+            "y": 0.196
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-4",
@@ -10153,7 +10188,7 @@
       "label": "Lock Bottom",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0089 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0028 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -10168,19 +10203,18 @@
             "id": "lamp.lock-bottom-33.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.283,
-            "y": 0.649
+            "x": 0.281,
+            "y": 0.647
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-6",
@@ -10216,7 +10250,7 @@
       "label": "Lock Middle",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0094 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0124 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -10231,19 +10265,18 @@
             "id": "lamp.lock-middle-34.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.599,
-            "y": 0.483
+            "x": 0.587,
+            "y": 0.48
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-6",
@@ -10279,7 +10312,7 @@
       "label": "Lock Top",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0032 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0099 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -10294,19 +10327,18 @@
             "id": "lamp.lock-top-35.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.632,
-            "y": 0.279
+            "x": 0.625,
+            "y": 0.286
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-6",
@@ -10342,7 +10374,7 @@
       "label": "Snake Run",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0073 on the photographs top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0134 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -10357,19 +10389,18 @@
             "id": "lamp.snake-run-36.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.628,
-            "y": 0.121
+            "x": 0.634,
+            "y": 0.133
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-6",
@@ -10405,7 +10436,7 @@
       "label": "Left Special",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0086 on the photographs underside two, top one, top three, top four and top seven; it lies 0.0662 outside the controls on the photograph underside one (controls held out as far as 0.1343 from the rest come out within 0.0055) and 0.0662 outside the controls on the photograph underside two (controls held out as far as 0.1343 from the rest come out within 0.0064), where photographs of two boards differ by 0.0022; the insert on the lamp drawing lies 0.0061 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -10420,19 +10451,18 @@
             "id": "lamp.left-special-37.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.048,
-            "y": 0.704
+            "x": 0.046,
+            "y": 0.723
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-6",
@@ -10468,7 +10498,7 @@
       "label": "Left Return",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.004 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0045 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -10483,19 +10513,18 @@
             "id": "lamp.left-return-38.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.165,
-            "y": 0.755
+            "x": 0.169,
+            "y": 0.757
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-6",
@@ -10531,7 +10560,7 @@
       "label": "Right Return",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0103 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0022 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -10546,19 +10575,18 @@
             "id": "lamp.right-return-39.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.831,
-            "y": 0.769
+            "x": 0.855,
+            "y": 0.697
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-6",
@@ -10594,7 +10622,7 @@
       "label": "Right Extra Ball",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0062 on the photographs underside two, top one, top three, top four and top seven; it lies 0.0334 outside the controls on the photograph underside one (controls held out as far as 0.0771 from the rest come out within 0.0078) and 0.0334 outside the controls on the photograph underside two (controls held out as far as 0.0963 from the rest come out within 0.0071), where photographs of two boards differ by 0.0044; the insert on the lamp drawing lies 0.002 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -10609,19 +10637,18 @@
             "id": "lamp.right-extra-ball-40.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.89,
+            "x": 0.892,
             "y": 0.79
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-6",
@@ -10657,7 +10684,7 @@
       "label": "Left Kickback",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0081 on the photographs underside two, top one, top three, top four and top seven; it lies 0.0773 outside the controls on the photograph underside one (controls held out as far as 0.1716 from the rest come out within 0.0064) and 0.0773 outside the controls on the photograph underside two (controls held out as far as 0.1716 from the rest come out within 0.0083), where photographs of two boards differ by 0.0029; the insert on the lamp drawing lies 0.0041 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -10672,19 +10699,18 @@
             "id": "lamp.left-kickback-41.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.049,
-            "y": 0.756
+            "x": 0.045,
+            "y": 0.757
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-7",
@@ -10720,7 +10746,7 @@
       "label": "Loop Ramp 25K",
       "physical": {
         "location": "playfield",
-        "notes": "Matrix and all three ROM service sets identify25K (raw decoder2SK, S/5 shared glyph); inventory prints50K. Label follows the matrix plus runtime, while both literal readings are preserved. Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Matrix and all three ROM service sets identify25K (raw decoder2SK, S/5 shared glyph); inventory prints50K. Label follows the matrix plus runtime, while both literal readings are preserved. Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0089 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0022 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -10738,19 +10764,18 @@
             "id": "lamp.loop-ramp-25k-42.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.281,
-            "y": 0.597
+            "x": 0.283,
+            "y": 0.598
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-7",
@@ -10786,7 +10811,7 @@
       "label": "Loop Ramp Extra Ball",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0048 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0122 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -10801,19 +10826,18 @@
             "id": "lamp.loop-ramp-extra-ball-43.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.365,
-            "y": 0.584
+            "x": 0.377,
+            "y": 0.582
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-7",
@@ -10849,7 +10873,7 @@
       "label": "Bonus Advance",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0026 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.012 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -10864,19 +10888,18 @@
             "id": "lamp.bonus-advance-44.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.447,
-            "y": 0.506
+            "x": 0.459,
+            "y": 0.505
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-7",
@@ -10912,7 +10935,7 @@
       "label": "Bonus Value",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0081 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.004 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -10927,19 +10950,18 @@
             "id": "lamp.bonus-value-45.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.439,
+            "x": 0.443,
             "y": 0.53
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-7",
@@ -10975,7 +10997,7 @@
       "label": "Jackpot Mega Million",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0105 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0032 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -10990,19 +11012,18 @@
             "id": "lamp.jackpot-mega-million-46.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.441,
-            "y": 0.443
+            "x": 0.444,
+            "y": 0.444
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-7",
@@ -11038,7 +11059,7 @@
       "label": "Spinner 3K",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0093 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -11053,11 +11074,10 @@
             "id": "lamp.spinner-3k-47.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11065,7 +11085,7 @@
             "y": 0.133
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-7",
@@ -11101,7 +11121,7 @@
       "label": "Tail Slider",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0115 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0082 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -11116,19 +11136,18 @@
             "id": "lamp.tail-slider-48.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.677,
-            "y": 0.525
+            "x": 0.685,
+            "y": 0.523
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-7",
@@ -11164,7 +11183,7 @@
       "label": "Bonus Multiplier 2X",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0091 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0014 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -11179,19 +11198,18 @@
             "id": "lamp.bonus-multiplier-2x-49.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.413,
-            "y": 0.78
+            "x": 0.412,
+            "y": 0.781
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-8",
@@ -11227,7 +11245,7 @@
       "label": "Bonus Multiplier 3X",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0039 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.002 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -11242,19 +11260,18 @@
             "id": "lamp.bonus-multiplier-3x-50.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.479,
+            "x": 0.477,
             "y": 0.78
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-8",
@@ -11290,7 +11307,7 @@
       "label": "Bonus Multiplier 4X",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0099 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.001 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -11305,19 +11322,18 @@
             "id": "lamp.bonus-multiplier-4x-51.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
             "x": 0.541,
-            "y": 0.781
+            "y": 0.78
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-8",
@@ -11353,7 +11369,7 @@
       "label": "Bonus Multiplier 5X",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.002 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0014 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -11368,19 +11384,18 @@
             "id": "lamp.bonus-multiplier-5x-52.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.604,
-            "y": 0.781
+            "x": 0.605,
+            "y": 0.78
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-8",
@@ -11416,7 +11431,7 @@
       "label": "Bonus 100K",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0123 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.001 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -11431,19 +11446,18 @@
             "id": "lamp.bonus-100k-53.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
             "x": 0.456,
-            "y": 0.81
+            "y": 0.811
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-8",
@@ -11479,7 +11493,7 @@
       "label": "Bonus 200K",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0107 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0022 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -11494,19 +11508,18 @@
             "id": "lamp.bonus-200k-54.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.561,
-            "y": 0.81
+            "x": 0.477,
+            "y": 0.832
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-8",
@@ -11542,7 +11555,7 @@
       "label": "Bonus 300K",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0097 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.002 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -11557,19 +11570,18 @@
             "id": "lamp.bonus-300k-55.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.476,
-            "y": 0.83
+            "x": 0.541,
+            "y": 0.832
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-8",
@@ -11605,7 +11617,7 @@
       "label": "Bonus 400K",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0085 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0014 away. The socket under the insert is not measured separately.",
         "part_number": "#555 Bulb"
       },
       "provenance": {
@@ -11620,19 +11632,18 @@
             "id": "lamp.bonus-400k-56.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.541,
-            "y": 0.83
+            "x": 0.562,
+            "y": 0.811
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-8",
@@ -11992,7 +12003,7 @@
       "label": "Spot Letter",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0095 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0086 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -12007,19 +12018,18 @@
             "id": "lamp.spot-letter-63.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.645,
-            "y": 0.452
+            "x": 0.652,
+            "y": 0.447
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-9",
@@ -12055,7 +12065,7 @@
       "label": "Right Million",
       "physical": {
         "location": "playfield",
-        "notes": "Observed projection of the bulb onto the center of its numbered insert on the game's own lamp-location drawing, reconciled with six retained-table mechanism controls. The drawing shows the illuminated insert, not a measured socket below it. Measured positions are rounded to 0.001; no physical socket survey or validation is claimed.",
+        "notes": "Position (see the spatial report): the pocket of its insert, measured on the photograph underside one and seen within 0.0096 on the photographs underside two, top one, top three, top four and top seven; the insert on the lamp drawing lies 0.0073 away. The socket under the insert is not measured separately.",
         "part_number": "#44 Bulb"
       },
       "provenance": {
@@ -12070,19 +12080,18 @@
             "id": "lamp.right-million-64.placement-1",
             "provenance": {
               "source_refs": [
-                "manual.radical.lamp-location",
-                "vpx-table.radical.spatial",
-                "manual.radical"
+                "photos.radical.boards",
+                "manual.radical.lamp-location"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.726,
-            "y": 0.462
+            "x": 0.724,
+            "y": 0.455
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "1J7-9",
@@ -12492,12 +12501,21 @@
           "reviewed": true,
           "sha256": "001fc855d8919f1c6ba106d0a1d6101755d2ca3478daee5936c27b8c4f985683",
           "transcribed_by": "primary curator, exact retained source text and visual review, 2026-11-06"
+        },
+        {
+          "id": "excerpt.parts-targets-and-sockets",
+          "locator": "Items 997-1031, 1164-1166, 1194-1203, 1212-1250, 1374-1399, 1452-1490, 1512-1521 and 2035",
+          "method": "mixed",
+          "path": "evidence/excerpts/bally.radical.1990/parts-targets-and-sockets.md",
+          "reviewed": true,
+          "sha256": "b6232e362899e02ca8dbdb39de971e3110e8f498cf062b98f728d490ed1e206f",
+          "transcribed_by": "primary curator, exact retained source text and visual review, 2026-12-25"
         }
       ],
       "id": "parts.radical",
       "kind": "manual",
       "license": "NOASSERTION; original manufacturer copyright retained; factual table excerpts only",
-      "locator": "Verified machine page https://www.ipdb.org/machine.cgi?id=1904; Wayback https://web.archive.org/web/20230531200121id_/https://www.ipdb.org/files/1904/Bally_1990_Radical_Parts_List.txt; whole insert-panel and ramp assembly regions by printed item number",
+      "locator": "Verified machine page https://www.ipdb.org/machine.cgi?id=1904; Wayback https://web.archive.org/web/20230531200121id_/https://www.ipdb.org/files/1904/Bally_1990_Radical_Parts_List.txt; whole insert-panel, ramp assembly, target, switch and socket regions by printed item number",
       "original_filename": "Bally_1990_Radical_Parts_List.txt",
       "sha256": "069c8bf2d74e6fb8ac46f4f4423286151b65653ac5a89fe1709234cb57ff0e6c",
       "source_id": "1904",
@@ -12734,7 +12752,7 @@
       "kind": "human_review",
       "license": "NOASSERTION; compact derived factual coordinates",
       "locator": "The digest identifies the committed coordinate register tools/seeds/bally/radical-1990-spatial.json, not the external directory. Each selected object's exact file path and SHA256 are retained there. Shared extract_spatial_candidates normalization, stored centers or polygon vertex means; render doubles collapsed only at exact bulb centers. Extraction integrity is separately checked against its full-file manifest.",
-      "sha256": "e5167dd26d49b3f2b2e389eff00718300b47ea7c677dcc0a4d32bbde78a2b206",
+      "sha256": "0e6b5f2c8e224e48740a6345d2883d67361b112aa37d6239ea8689a6f6f35acd",
       "uri": "external:pinmame-vpx-sources/bally/radical-1990/extracted-vpxtool"
     },
     {
@@ -12749,7 +12767,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.radical.1990/lamp-location-measurements.md",
           "reviewed": true,
-          "sha256": "75d8b1d9b700fc2e99f8732448c4cb86d56ee54c3b3a8b2ebef589df2e7c9528",
+          "sha256": "5f10134033a769d7cf2e3d812d98d9bfc2e42d1e7fe2eb039218fc79b4513019",
           "transcribed_by": "primary curator, 2026-11-06"
         }
       ],
@@ -12793,6 +12811,16 @@
       "locator": "Exact script of retained VPW1.0.1; source selection radcl_l1, prototype mechanism geometry, default DisableUpperSling=1, forced popper eject. Used for its own bindings, never unmeasured factory timing.",
       "sha256": "17c0f0141b07ee83b3911150e3597e0cba26f83d0e735e4b81946500e582a7eb",
       "uri": "external:pinmame-vpx-sources/bally/radical-1990/vpw-1.0.1/extracted-vpxtool/script.vbs"
+    },
+    {
+      "acquired_at": "2026-12-25T00:38:40Z",
+      "attribution": "Pinside posters in the Radical! owners' topic",
+      "id": "photos.radical.boards",
+      "kind": "human_review",
+      "license": "Copyright of the photographers; retained for research only",
+      "locator": "Owners' photographs of bare and stripped boards from above and below and of wired undersides; sources.json names the post and the time of every picture. The openings, controls and pixels are in tools/seeds/bally/radical-1990-photo-register.json.",
+      "sha256": "c54de30ccb9eca9ef01874c497a2d3e65d030f69172f76b2f250e9d571453543",
+      "uri": "external:pinmame-review-artifacts/bally.radical.1990/photos/manifest.json"
     }
   ]
 }

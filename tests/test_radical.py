@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -18,6 +19,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 import build_external_evidence_manifest as manifests
 import curate_radical as curator
 import drawing_callouts
+import radical_places
 import radical_spatial
 import radical_evidence
 from pinmame_game_defs.schema_validation import validate_against_schema
@@ -60,7 +62,7 @@ class RadicalDefinitionTests(unittest.TestCase):
                 self.assertEqual([], validate_against_schema(definition, ROOT / "schemas/machine.schema.json", "radical"))
                 self.assertEqual([], validate_machine(definition, ROOT))
                 self.assertEqual("partial", definition["coverage"]["status"])
-                self.assertIn("spatial_placement", definition["coverage"]["missing"])
+                self.assertEqual(["identity", "spatial_placement"] if definition is self.definitions[1] else ["spatial_placement"], definition["coverage"]["missing"])
                 promoted = copy.deepcopy(definition)
                 promoted["coverage"].update(status="author_ready", missing=[])
                 self.assertTrue(validate_machine(promoted, ROOT), "unresolved evidence must prevent promotion")
@@ -106,7 +108,7 @@ class RadicalDefinitionTests(unittest.TestCase):
             switches = devices(definition, "inputs", SW)
             coils = devices(definition, "outputs", SOL)
             for n, d in switches.items():
-                expected = "optional" if n == 5 else "unused" if n in unused_switches or (n == 49 and not prototype) else "used"
+                expected = "optional" if n == 5 else "unused" if n == -4 or n in unused_switches or (n == 49 and not prototype) else "used"
                 self.assertEqual(expected, d["availability"], n)
             for n, d in coils.items():
                 expected = "unused" if n in unused_coils or (n in (3, 15) and not prototype) else "used"
@@ -178,7 +180,10 @@ class RadicalDefinitionTests(unittest.TestCase):
                 self.assertLessEqual(set(device["provenance"]["source_refs"]), source_ids)
                 spatial = device.get("spatial", {})
                 if "placements" in spatial:
-                    self.assertEqual("observed", spatial["status"])
+                    states = {p["provenance"]["status"] for p in spatial["placements"]}
+                    self.assertEqual("validated" if states == {"validated"} else "observed", spatial["status"])
+                    if definition["machine"]["id"] != radical_places.MACHINE_ID:
+                        self.assertEqual({"observed"}, states)
                     for p in spatial["placements"]:
                         self.assertLessEqual(set(p["provenance"]["source_refs"]), source_ids)
                         self.assertTrue(0 <= p["x"] <= 1 and 0 <= p["y"] <= 1)
@@ -233,19 +238,98 @@ class RadicalDefinitionTests(unittest.TestCase):
                 xy = drawing_callouts.apply(fit, reading["pixel"])
                 self.assertEqual((round(xy[0], 3), round(xy[1], 3)), (reading["x"], reading["y"]))
                 placement = lamps[int(address)]["spatial"]["placements"][0]
-                self.assertEqual((reading["x"], reading["y"]), (placement["x"], placement["y"]))
+                if definition is self.definitions[1]:
+                    self.assertEqual((reading["x"], reading["y"]), (placement["x"], placement["y"]))
+                else:
+                    self.assertLessEqual(math.dist((reading["x"], reading["y"]), (placement["x"], placement["y"])), .02, address)
             gi = devices(definition, "outputs", SOL)[10]
             centers = {(p["x"], p["y"]) for p in gi["spatial"]["placements"]}
-            self.assertEqual(39, len(centers))
+            self.assertEqual(39 if definition is self.definitions[1] else 33, len(centers))
             self.assertEqual(len(centers), len(gi["spatial"]["placements"]))
             self.assertNotIn("quantity", gi["physical"])
             flasher = devices(definition, "outputs", SOL)[16]["spatial"]
-            self.assertEqual("observed", flasher["status"])
+            self.assertEqual("observed" if definition is self.definitions[1] else "validated", flasher["status"])
             self.assertEqual((.270, .480), tuple(flasher["placements"][0][axis] for axis in ("x", "y")))
             self.assertIn(radical_spatial.SOLENOID_DRAWING_SOURCE, flasher["placements"][0]["provenance"]["source_refs"])
             middle_man = devices(definition, "inputs", SW)[27]["spatial"]["placements"][0]
             self.assertEqual((.876, .303), tuple(middle_man[axis] for axis in ("x", "y")))
             self.assertIn(radical_spatial.SWITCH_DRAWING_SOURCE, middle_man["provenance"]["source_refs"])
+
+
+class RadicalMeasuredPlaceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.production, cls.prototype = [read(ROOT / f"machines/partial/bally/{name}.json") for name in NAMES]
+        cls.places = {p["id"]: p for d in cls.production["inputs"] + cls.production["outputs"] for p in d.get("spatial", {}).get("placements", [])}
+
+    def at(self, device, number=1):
+        place = self.places[f"{device}.placement-{number}"]
+        return place["x"], place["y"], place["provenance"]["status"]
+
+    def test_every_measurement_is_the_recorded_place(self):
+        rows = radical_places.measurements(self.production, ROOT)
+        self.assertEqual(135, len(rows))
+        for name, row in rows.items():
+            place = self.places[name]
+            self.assertEqual((row["x"], row["y"], row["status"]), (place["x"], place["y"], place["provenance"]["status"]), name)
+            self.assertLessEqual(row["largest_offset"], .02)
+            self.assertTrue(row["status"] == "observed" or row["enclosed"] or "extrapolation" in row, name)
+        self.assertEqual(rows, read(ROOT / "reports/spatial/bally/radical-1990.json")["measurements"])
+        self.assertEqual({name for name, place in self.places.items() if place["provenance"]["status"] == "validated"}, {name for name, row in rows.items() if row["status"] == "validated"})
+
+    def test_misread_lamps_stand_at_their_own_inserts(self):
+        for lamp, place in {"lamp.left-special-37": (.046, .723), "lamp.right-return-39": (.855, .697), "lamp.bonus-100k-53": (.456, .811),
+                            "lamp.bonus-200k-54": (.477, .832), "lamp.bonus-300k-55": (.541, .832), "lamp.bonus-400k-56": (.562, .811)}.items():
+            self.assertEqual((*place, "validated"), self.at(lamp))
+        drawing = {d["id"]: d["spatial"]["placements"][0] for d in self.prototype["outputs"] if d["id"].startswith("lamp.") and "placements" in d["spatial"]}
+        self.assertLess(drawing["lamp.bonus-200k-54"]["x"], drawing["lamp.bonus-300k-55"]["x"])
+        self.assertLess(drawing["lamp.bonus-300k-55"]["x"], drawing["lamp.bonus-400k-56"]["x"])
+        self.assertGreater(drawing["lamp.bonus-300k-55"]["y"], drawing["lamp.bonus-400k-56"]["y"])
+
+    def test_moved_and_open_places(self):
+        for device, place in {"switch.ball-diverter-20": (.62, .061), "output.ball-diverter-7": (.62, .061), "output.right-ball-gate-13": (.954, .329),
+                              "output.drop-hole-title-flasher-30": (.516, .089), "output.outhole-1": (.524, .973)}.items():
+            self.assertEqual((*place, "validated"), self.at(device))
+        self.assertEqual({"switch.outhole-10", "switch.trough-1-right-11", "switch.trough-2-left-12", "switch.left-ramp-15", "switch.top-spinner-17",
+                          "switch.x-ramp-left-18", "switch.x-ramp-right-19", "switch.middle-man-27", "switch.right-spin-29", "switch.left-loop-37",
+                          "switch.left-lockup-top-39", "switch.left-lockup-40", "output.playfield-gnl-illum-relay-10", "output.ball-lock-flasher-25",
+                          "output.left-ramp-flasher-26", "output.top-left-flipper-flasher-27", "output.top-left-left-girl-flashers-28",
+                          "output.top-spin-jackpot-flashers-29", "output.top-right-t-shirt-flasher-31", "output.ball-gate-shooter-lane-flshr-32"},
+                         {name.rsplit(".", 1)[0] for name, place in self.places.items() if place["provenance"]["status"] == "observed"})
+        for sling in ("switch.left-sling-55", "switch.right-sling-56"):
+            self.assertLess(self.at(sling, 1)[1], self.at(sling, 2)[1])
+
+    def test_general_illumination_sockets(self):
+        numbers = {int(name.rsplit("-", 1)[1]) for name in self.places if name.startswith(radical_places.GI)}
+        self.assertEqual(set(range(1, 42)) - set(radical_places.NO_SOCKET), numbers)
+        self.assertEqual({27}, {n for n in numbers if self.at(radical_places.GI, n)[2] == "observed"})
+
+    def test_drop_hole_target_and_sound_diagnostic(self):
+        target = devices(self.production, "inputs", SW)[16]
+        self.assertEqual(("leaf", "SW-1A-170-4", "B-11696-4", False), (target["physical"]["switch_type"], target["physical"]["part_number"], target["physical"]["assembly_part_number"], target["normally_closed"]))
+        self.assertNotIn("switch_type", devices(self.prototype, "inputs", SW)[16]["physical"])
+        for definition in (self.production, self.prototype):
+            diagnostic = devices(definition, "inputs", SW)[-4]
+            self.assertEqual(("unused", "unused"), (diagnostic["availability"], diagnostic["spatial"]["reason"]))
+            self.assertNotIn("normally_closed", diagnostic)
+        self.assertFalse(any(s["id"] == radical_places.PHOTOS for s in self.prototype["sources"]))
+
+    def test_changed_reads_are_refused(self):
+        seed = read(ROOT / radical_places.SEED)
+        name = "output.right-ball-gate-13.placement-1"
+        page = seed["positions"][name]["checks"][0]["page"]
+        seed["pages"][page]["reads"][seed["positions"][name]["read"]]["pixel"][0] += 200
+        with self.assertRaises(ValueError):
+            radical_places.register.evaluate(seed, {})
+        with mock.patch.object(radical_places, "SEED_SHA256", "f" * 64), self.assertRaisesRegex(RuntimeError, "absent or changed"):
+            curator.build(False)
+
+    @unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT") and os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "evidence roots are unset")
+    def test_retained_photographs(self):
+        roots = Path(os.environ["PINMAME_VPX_SOURCES_ROOT"]), Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
+        radical_places.verify_external(ROOT, *roots)
+        with mock.patch.dict(radical_places.FOLDERS, photos="f" * 64), self.assertRaisesRegex(RuntimeError, "retained folder changed"):
+            radical_places.verify_external(ROOT, *roots)
 
 
 class RadicalEvidenceAndGenerationTests(unittest.TestCase):
@@ -390,7 +474,7 @@ class RadicalEvidenceAndGenerationTests(unittest.TestCase):
             self.assertEqual(0, result.returncode, result.stdout + result.stderr)
 
             manual = next(s for s in read(root / "machines/partial/bally/radical-1990.json")["sources"] if s["kind"] == "manual" and s.get("excerpts"))
-            mutations = [root / "tools/seeds/bally/radical-1990-manual.json", root / "tools/seeds/bally/radical-1990-legacy-aliases.json", *[root / relative for relative in curator.CHECKED_INPUTS], root / manual["excerpts"][0]["path"], root / "evidence/excerpts/bally.radical.1990/lamp-location-drawing.webp", root / "evidence/excerpts/bally.radical.1990/solenoid-location-drawing.webp", root / "machines/partial/bally/radical-1990.json"]
+            mutations = [root / "tools/seeds/bally/radical-1990-manual.json", root / "tools/seeds/bally/radical-1990-legacy-aliases.json", *[root / relative for relative in curator.CHECKED_INPUTS], root / radical_places.SEED, root / manual["excerpts"][0]["path"], root / "evidence/excerpts/bally.radical.1990/lamp-location-drawing.webp", root / "evidence/excerpts/bally.radical.1990/solenoid-location-drawing.webp", root / "machines/partial/bally/radical-1990.json"]
             for path in mutations:
                 with self.subTest(tampered=path.name):
                     original = path.read_bytes()
