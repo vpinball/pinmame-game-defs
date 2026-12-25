@@ -117,6 +117,7 @@ PAGE_SCALE_DRAWINGS = {
 	"excerpt.harley-davidson.switch-lamp-locations",
 	"excerpt.harley-davidson.coil-flash-locations",
 	"excerpt.harley-davidson.gi-wiring",
+	"excerpt.harley-davidson.mechanism-wiring",
 	"excerpt.harley-davidson.flipper-circuit",
 	"excerpt.t2.lamp-locations",
 	"excerpt.t2.switch-locations",

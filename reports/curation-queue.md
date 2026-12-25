@@ -83,9 +83,9 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 77 | 2000 | Sharkey's Shootout | Stern | author_ready | 100% |
 | 78 | 2000 | Striker Xtreme | Stern | partial | 13% |
 | 79 | 1999 | Revenge from Mars | Bally | partial | 94% |
-| 80 | 1999 | Harley Davidson | Sega | partial | 88% |
+| 80 | 1999 | Harley Davidson | Sega | author_ready | 100% |
 | 81 | 1999 | South Park | Sega | partial | 94% |
-| 82 | 1999 | Harley Davidson | Stern | partial | 88% |
+| 82 | 1999 | Harley Davidson | Stern | author_ready | 100% |
 | 83 | 1999 | Star Wars Episode I | Williams | partial | 88% |
 | 84 | 1999 | Star Wars Episode I (Prototype) | Williams | partial | 19% |
 | 85 | 1998 | Cactus Canyon | Bally | partial | 94% |

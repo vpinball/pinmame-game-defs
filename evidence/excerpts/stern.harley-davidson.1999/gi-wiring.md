@@ -41,3 +41,13 @@ Circled markers, counted on the render:
 
 38 playfield markers in all, matching the bulb counts above (8 + 10 + 10 + 10); circuit 3's two #555 bulbs are on the
 coin door, not on the playfield, for 40 G.I. bulbs in all.
+
+## Strings of the sockets
+
+Every marker was laid onto the playfield picture and lies on one of its socket holes. The numbers are those of the
+placements `gi.relay.emitter.N`:
+
+- B: 1, 2, 3, 18, 22, 23, 29, 33, 34, 35
+- V: 4, 5, 6, 21, 24, 25, 26, 27, 28, 30
+- Y: 9, 10, 12, 13, 14, 15, 19, 20, 31, 32
+- G: 7, 8, 11, 16, 17, 36, 37, 38

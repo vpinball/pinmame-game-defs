@@ -1,11 +1,9 @@
 # Harley-Davidson (Sega, 1999)
 
-Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and
-recreation note is source-reconciled except lamps 52-54, which the 3rd-edition manual and the 1.03 ROM's own Single
-Lamp Test both name NOT USED but `harl_a13` drives during play, so `output_semantics` is missing; `spatial_placement` is
-missing because the retained table does not model the trough, the motorcycle trough, the lift or the stop light,
-several flashers are drawn only with overlay objects, and no placement has been checked against the factory location
-drawings**
+Coverage: **author ready - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and
+recreation note is source-reconciled, and all 188 placements are measured on photographs of the machine or checked
+against the manual's location drawings; the four switches inside the motorcycle trough rest on the manual's drawings
+alone**
 
 ## Identity and edition
 
@@ -130,13 +128,12 @@ The record's labels keep the manual's names; each device note quotes what the RO
 
 ## Lamps 52-54
 
-The 3rd-edition Lamp Matrix Grid prints 52, 53 and 54 NOT USED, black with no bulb line, the lamp location drawing
-marks none of them, and the 1.03 ROM's own Single Lamp Test names all three NOT USED. Yet `harl_a13` switches them
-during play, as Stern's later ROMs do: in the gameplay run from about a second after the served ball reached the
-shooter lane, usually all three at once and in step with lamp effects on 36, 37, 42 and 49, never in attract mode,
-while 55 and 56 stayed dark. No retained script binds them. What that state reaches is unknown, so they carry
-`availability = unknown`. The 1st-edition manual (780-5067-01, not retained) or a look under an early production
-playfield would settle whether anything was ever fitted there.
+Nothing is fitted at 52, 53 and 54: the 3rd-edition Lamp Matrix Grid prints them NOT USED, black with no bulb line, the
+lamp location drawing marks none of them, and the 1.03 ROM's own Single Lamp Test names all three NOT USED. `harl_a13`
+still switches them, as Stern's later ROMs do, but only inside two lamp shows. The front-to-rear sweep, seen while a
+ball waited in the shooter lane or was held in the scoop or the motorcycle trough, and at the drain, lights them within
+0.05 s of lamp 42 as if they stood level with it, and a chase over many lamps after the drain lights 53 and 54. Neither
+shows a state of the game, and no retained script binds them. They carry `availability = unused`; 55 and 56 stay dark.
 
 ## Production changes
 
@@ -221,12 +218,14 @@ bottom) and the bracket that carries opto 37, so it stands at the motorcycle ent
 
 A UK machine adds two outlane ball deflectors (Q21 left, Q22 right) on the main I/O board. The chart prints a 28-1050
 coil and the UK Ball Deflector Assembly page a 26-1200; the record keeps the chart's number. The US table models
-neither; their placements are projections onto the outlane rollovers.
+neither. All playfields seen have the five holes of the deflector's plate beside each outlane, and the two coils are
+placed there.
 
 ## Lamps, flashers and general illumination
 
 - **Lamps.** 62 matrix lamps are fitted: 1-51 and 65-72 on the playfield, the stop light 57-59 and the Launch button lamp
   47 in the cabinet. 7, 8, 9, 16, 57-59, 71 and 72 are #44 bulbs, the rest #555. 32 and 70 each light two sockets.
+  The bulb of 72 stands under the clear NEXT CITY plate behind the scoop.
 - **Flashers.** Q20 (one #89 at the scoop), Q25 (two at the left drop targets), Q26 (two on the left), Q27 (four at the
   turbo bumpers), Q28 (two on the rear discs), Q29 (four around the motorcycle), Q30 (two at the super VUK), Q31 (two down
   the right ramp) and Q32 (two at the speedometer). se.c models every one as a #89 20v DC bulb.
@@ -248,23 +247,23 @@ The retained 1.2 table is known to work, but a recreation built from its script 
 - G.I. 0 and the EOS inputs 81/83 are never written, the shaker callback shakes nothing, and the motorcycle trough ejects
   on Q5 whatever the lift's position.
 
-## Spatial status and why the record stays partial
+## Where the placements come from
 
-Placements come from the retained table's script-bound objects, normalized against its 1000 x 2000 bounds. They stay
-`observed` and `spatial_placement` stays missing because:
+Placements start from the retained table's script-bound objects, normalized against its 1000 x 2000 bounds. Every one is
+checked against the machine; `reports/spatial/stern/harley-davidson-1999.md` lists the offsets.
 
-- **Projections onto mechanism objects.** The table does not model the trough (11-15), projected onto the release
-  kicker; the motorcycle trough (41-44) and the lift switches 35 and 36, projected onto the kicker Kicker1; or the lift
-  relay 19, also on Kicker1. The drop-target resets sit on their banks' mean, the EOS contacts on the flippers.
-- **Unplaced devices.** Switch 27 has no bound object. The stop light 57-59, the Next City lamp 72 and the flashers 20,
-  25, 27 and 29-32 are drawn only with Flasher overlay objects or not at all.
-- **UK coils.** Q21 and Q22 are projections onto US-table objects.
-- **No callout check.** No placement has been fitted against the switch, lamp, coil and flash location drawings (DR. 5
-  and DR. 7), whose crops are in the excerpts.
-- **G.I.** The table models 20 G.I. sockets against the 38 playfield bulbs the G.I. page draws; matching them to the
-  circuit-lettered sockets of its mirrored bottom-view drawing is not done.
-
-Nothing here is a disagreement between sources about the machine, so the record carries no conflicts.
+- **Photographs.** Undersides and stripped tops of six playfields, from the 1st to the 3rd edition, are fitted to the holes and
+  inserts of the table's playfield picture. They give the trough switches 11-13, the shooter-lane switch 16, the lift's
+  switches 35 and 36 and relay Q19, the coils under the playfield and the hidden flash bulbs, which the table lacks.
+- **Parts above the playfield.** The stop light, the Next City lamp, the red domes and the ramp gates are located on photographs
+  of two machines taken from the front. The rear right dome and the gates of 25 and 27 depend too much on the camera's lens there, so
+  they rest on the table and the location drawings. The table's gates for 26 and 27 stand 0.05 and 0.04 from the real ones.
+- **Location drawings.** The numbers on DR. 5 and DR. 7 confirm the placements. They come from one manual and never confirm
+  each other.
+- **Motorcycle trough.** Switches 41-44 hide inside the trough on every photograph. Their places are measured on the manual's own
+  plan of the trough and rest on that manual alone; photographs confirm the coil Q5 at the trough's low end.
+- **G.I.** The table models 20 of the 38 sockets, some of them up to 0.06 off. All 38 are measured, and the circuit letters of the
+  G.I. page give the string of each.
 
 ## Author construction checklist
 
@@ -277,9 +276,9 @@ Nothing here is a disagreement between sources about the machine, so the record 
   stand-up targets, the spinner, the four lanes and the up/down post.
 - **Initial state.** Initialize 11-14, 36 and -3 at 1. Pulse 15 per kicked ball.
 - **Bindings.** Bind Q15 at 48 and Q16 at 46; 45/47 are power phases, and public 15 never rises on a Sega set. Bind
-  Q21-Q22 only for a UK build, Q8 only with a token dispenser and Q24 only with a coin meter. Leave 52-54 unbound until
-  their load is known.
-- **Displays and lights.** One 128x32 DMD in the cabinet. Recreate the 38 playfield G.I. bulbs and the two coin-door bulbs,
+  Q21-Q22 only for a UK build, Q8 only with a token dispenser and Q24 only with a coin meter. Leave 52-54 unbound:
+  no bulb is fitted there.
+- **Displays and lights.** One 128x32 DMD in the backbox. Recreate the 38 playfield G.I. bulbs and the two coin-door bulbs,
   all lamps, the stop light and every flasher bulb.
 - **Early production.** Some early machines had ball guides without flanged ends at the motorcycle entrance, machines up
   to serial 150600 had no support plate under the -16 plastic, and the -15 plastic's plate came as a 2001 kit; build
@@ -294,6 +293,8 @@ Nothing here is a disagreement between sources about the machine, so the record 
   5277's 3rd-edition manual; excerpts under `evidence/excerpts/stern.harley-davidson.1999/`.
 - `service-bulletin.stern.harley-davidson.rom-readme`: Stern's ROM readme (`abff199c...`), from the Wayback Machine.
 - `service-bulletin.stern.harley-davidson.113`, `.114` and `.121`: the three bulletins from the Internet Archive.
+- `photographs.harley-davidson.owners`: 14 photographs from Pinside topics, a 1st-edition underside among them; the
+  Stern record's excerpt `placement-method.md` says how they were measured.
 - `service-bulletin.stern.harley-davidson.tech-brief-49`: Technical Brief 49 (`7605f4c4...`).
 - `vpx-table.harley-davidson-1-2` and its embedded script (`eb0960bc...`), with the retained extraction and its manifest.
   The table runs the Stern CPU 3.00 set; every Harley-Davidson set shares `harlGameData`, so its bindings apply here.

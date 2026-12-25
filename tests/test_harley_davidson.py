@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -16,11 +17,13 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import curate_harley_davidson as curator  # noqa: E402
 import harley_davidson_runtime_evidence as evidence_tool  # noqa: E402
+import harley_davidson_spatial as spatial  # noqa: E402
 import harley_davidson_spatial_seed as seed_tool  # noqa: E402
+from drawing_callouts import distance, placements_of  # noqa: E402
 
 MACHINE_ID = "stern.harley-davidson.1999"
-DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "harley-davidson-1999.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "stern" / "harley-davidson-1999.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "stern" / "harley-davidson-1999.json"
+STALE_PARTIAL_PATH = ROOT / "machines" / "partial" / "stern" / "harley-davidson-1999.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "stern" / "harley-davidson-1999.md"
 SEED_PATH = ROOT / "tools" / "seeds" / "stern" / "harley-davidson-1999-spatial.json"
 EVIDENCE_A40_PATH = ROOT / "evidence" / "runtime" / "whitestar" / "harley-davidson-harl-a40-motorcycle-and-gameplay.json"
@@ -31,8 +34,8 @@ DRIVER_IDS = {f"harl_{language}{version}" for language in "afgil" for version in
 # The Switch Matrix Grid's NOT USED cells (excerpt switch-matrix.md), and the Lamp Matrix Grid's (lamp-matrix.md).
 NOT_USED_SWITCHES = {9, 10, 38, 39, 40, 47, 63, 64}
 NOT_USED_LAMPS = {52, 53, 54, 55, 56, 60, 61, 62, 63, 64} | set(range(73, 81))
-# Printed NOT USED, yet both exercised ROMs drive them during play.
-UNRESOLVED_LAMPS = {52, 53, 54}
+# Printed NOT USED, yet two lamp shows of the ROMs light them.
+SHOW_ONLY_LAMPS = {52, 53, 54}
 # The UK-only left cabinet button and the coin-door positions beyond the three stock slots.
 OPTIONAL_SWITCHES = {1, 2, 3, 7}
 LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
@@ -61,6 +64,24 @@ def rises(run: dict, kind: str, number: int) -> list[float]:
 	return [event["time_s"] for event in run["events"] if event["event"] == kind and event["number"] == number and event["state"] and not event.get("initial")]
 
 
+def check_lamp_shows(case: unittest.TestCase, run: dict, name: str) -> None:
+	"""The unfitted lamps 52-54 light only inside two lamp shows, as the notes say."""
+	lit = {address: rises(run, "lamp", address) for address in (1, 25, 42, 51, 52, 53, 54, 55, 56, 57, 58, 59)}
+	near = lambda address, time, margin=0.05: any(abs(other - time) <= margin for other in lit[address])  # noqa: E731
+	sweeps = lit[52]
+	case.assertEqual((9, []), (len(sweeps), lit[55] + lit[56]), name)
+	case.assertGreater(sweeps[0], rises(run, "switch", 16)[0], name)
+	for time in sweeps:
+		case.assertTrue(near(42, time) and near(53, time) and near(54, time), (name, time))
+		case.assertTrue(any(0 < time - other < 0.2 for other in lit[51]), (name, time))
+		for address in (57, 58, 59):
+			case.assertGreater(min(other - time for other in lit[address] if abs(other - time) < 0.2), -0.015, (name, time, address))
+	for address in (53, 54):
+		chase = [time for time in lit[address] if not near(52, time)]
+		case.assertEqual(4, len(chase), (name, address))
+		case.assertTrue(all(199 < time < 201.5 and near(1, time) and near(25, time) for time in chase), (name, address))
+
+
 class HarleyDavidsonTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls) -> None:
@@ -70,15 +91,14 @@ class HarleyDavidsonTests(unittest.TestCase):
 	def device(self, group: str, address: int) -> dict:
 		return self.by_binding[(f"pinmame.{group}", address)]
 
-	def test_identity_drivers_and_the_honest_gate(self) -> None:
+	def test_identity_drivers_and_the_complete_gate(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual((MACHINE_ID, 4455, "G56lO-MDXpW", 1999, "PINBALL-HD"), (machine["id"], machine["ipdb_id"], machine["opdb_id"], machine["year"], machine["model_number"]))
 		compatibility = {driver["id"]: driver["physical_compatibility"] for driver in self.definition["drivers"]}
 		self.assertEqual(dict.fromkeys(DRIVER_IDS, "identical"), compatibility)
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["output_semantics", "spatial_placement"], self.definition["coverage"]["missing"])
-		self.assertEqual("candidate", self.definition["coverage"]["dimensions"]["semantic_naming"])
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+		self.assertEqual(("author_ready", []), (self.definition["coverage"]["status"], self.definition["coverage"]["missing"]))
+		self.assertEqual({"validated"}, set(self.definition["coverage"]["dimensions"].values()))
+		self.assertFalse(STALE_PARTIAL_PATH.exists())
 		self.assertEqual([], self.definition["conflicts"])
 		catalog = load(ROOT / "catalog/pinmame.json")
 		claimed = {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] == MACHINE_ID}
@@ -97,18 +117,18 @@ class HarleyDavidsonTests(unittest.TestCase):
 		keys = [(item["binding"]["group"], item["binding"]["device"]) for item in self.definition["inputs"] + self.definition["outputs"]]
 		self.assertEqual(len(keys), len(set(keys)))
 
-	def test_unused_optional_and_unresolved_cells_follow_the_grids(self) -> None:
+	def test_unused_and_optional_cells_follow_the_grids(self) -> None:
 		unused = {address for address in range(1, 65) if self.device("input.switch", address)["availability"] == "unused"}
 		self.assertEqual(NOT_USED_SWITCHES, unused)
 		optional = {address for address in range(1, 65) if self.device("input.switch", address)["availability"] == "optional"}
 		self.assertEqual(OPTIONAL_SWITCHES, optional)
 		self.assertEqual("used", self.device("input.switch", 8)["availability"])
-		self.assertEqual(NOT_USED_LAMPS - UNRESOLVED_LAMPS, {address for address in range(1, 81) if self.device("output.lamp", address)["availability"] == "unused"})
-		for address in UNRESOLVED_LAMPS:
+		self.assertEqual(NOT_USED_LAMPS, {address for address in range(1, 81) if self.device("output.lamp", address)["availability"] == "unused"})
+		for address in SHOW_ONLY_LAMPS:
 			lamp = self.device("output.lamp", address)
-			self.assertEqual(("unknown", "candidate"), (lamp["availability"], lamp["provenance"]["status"]), address)
-			self.assertNotIn("spatial", lamp)
-			self.assertIn("Resolution path:", lamp["physical"]["notes"])
+			# The published ID keeps its old ending.
+			self.assertEqual((f"lamp.{address}-unresolved", "validated", "unused"), (lamp["id"], lamp["provenance"]["status"], lamp["spatial"]["reason"]))
+			self.assertIn("only inside two lamp shows", lamp["physical"]["notes"])
 		self.assertEqual({8, 21, 22, 24}, {address for address in range(1, 51) if self.device("output.solenoid", address)["availability"] == "optional"})
 		self.assertEqual("unused", self.device("input.switch", 88)["availability"])
 		self.assertEqual({1, 2, 3, 4, 5}, {address for address in range(1, 9) if self.device("input.dip", address)["availability"] == "used"})
@@ -186,7 +206,8 @@ class HarleyDavidsonTests(unittest.TestCase):
 			cited.update(item["provenance"]["source_refs"])
 		declared = {source["id"] for source in self.definition["sources"]}
 		self.assertTrue(cited <= declared, cited - declared)
-		self.assertEqual(set(), declared - cited - {curator.CATALOG_SOURCE, curator.VPX_EXTRACTION_SOURCE, curator.ROM_SOURCE, curator.ROM_A30_SOURCE})
+		# The photographs are cited by the placements they settle.
+		self.assertEqual(set(), declared - cited - {curator.CATALOG_SOURCE, curator.VPX_EXTRACTION_SOURCE, curator.ROM_SOURCE, curator.ROM_A30_SOURCE, spatial.PHOTOS})
 		paths = set()
 		for source in self.definition["sources"]:
 			for excerpt in source.get("excerpts", []):
@@ -203,32 +224,38 @@ class HarleyDavidsonTests(unittest.TestCase):
 		foreign = {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] != MACHINE_ID and len(driver["id"]) >= 5}
 		texts = [DEFINITION_PATH.read_text(encoding="utf-8"), KNOWLEDGE_PATH.read_text(encoding="utf-8")]
 		words = set(re.findall(r"[a-z0-9_]{5,}", "\n".join(texts)))
-		# Relay 19's "white diamond" is the coil location drawing's marker shape, not a reference to the driver of that name.
-		self.assertEqual(set(), words & foreign - SEGA_DRIVERS - {"diamond"})
+		# Relay 19's "white diamond" is the coil location drawing's marker shape and "pinball" a part of a source's address, not references to the drivers of those names.
+		self.assertEqual(set(), words & foreign - SEGA_DRIVERS - {"diamond", "pinball"})
 
-	def test_placements_are_in_range_unique_and_from_the_seed(self) -> None:
-		seed = load(SEED_PATH)
-		self.assertEqual(curator.TABLE_SHA256, seed["table"]["sha256"])
+	def test_placements_are_in_range_unique_and_complete(self) -> None:
+		self.assertEqual(curator.TABLE_SHA256, load(SEED_PATH)["table"]["sha256"])
 		placement_ids = []
 		for item in self.definition["inputs"] + self.definition["outputs"]:
-			spatial = item.get("spatial")
-			if not spatial or spatial["status"] == "not_applicable":
+			self.assertIn("spatial", item, item["id"])
+			if item["spatial"]["status"] == "not_applicable":
 				continue
-			self.assertEqual("observed", spatial["status"], item["id"])
-			for placement in spatial["placements"]:
+			self.assertEqual("validated", item["spatial"]["status"], item["id"])
+			for placement in item["spatial"]["placements"]:
 				placement_ids.append(placement["id"])
+				self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
-		self.assertEqual(len(placement_ids), len(set(placement_ids)))
-		missing = {(item["binding"]["group"], item["binding"]["device"]) for item in self.definition["inputs"] + self.definition["outputs"] if item.get("availability") in {"used", "optional"} and "spatial" not in item}
-		expected = {("pinmame.input.switch", 27)} | {("pinmame.output.lamp", address) for address in (57, 58, 59, 72)} | {("pinmame.output.solenoid", address) for address in (20, 25, 27, 29, 30, 31, 32)}
-		self.assertEqual(expected, missing)
-		self.assertEqual(sorted(self.by_binding[key]["id"] for key in expected), load(curator.SPATIAL_REPORT_PATH)["without_placements"])
+		self.assertEqual((188, 188), (len(placement_ids), len(set(placement_ids))))
 		gi = self.device("output.gi", 0)
-		self.assertEqual(20, len(gi["spatial"]["placements"]))
+		self.assertEqual([f"gi.relay.emitter.{number}" for number in range(1, 39)], [item["id"] for item in gi["spatial"]["placements"]])
+		# Two more bulbs light the coin door.
 		self.assertEqual(40, gi["physical"]["quantity"])
-		self.assertEqual(2, len(self.device("output.lamp", 70)["spatial"]["placements"]))
-		for address in (26, 28):
-			self.assertEqual(2, len(self.device("output.solenoid", address)["spatial"]["placements"]), address)
+		for address in (32, 70):
+			self.assertEqual(2, len(self.device("output.lamp", address)["spatial"]["placements"]), address)
+		for address, quantity in curator.FLASHER_QUANTITY.items():
+			self.assertEqual(quantity, len(self.device("output.solenoid", address)["spatial"]["placements"]), address)
+
+	def test_the_general_illumination_strings_match_the_printed_quantities(self) -> None:
+		rows, _ = spatial.settle(ROOT, placements_of(curator.table_definition()))
+		text = (EXCERPT_DIRECTORY / "gi-wiring.md").read_text(encoding="utf-8")
+		for letter, quantity in (("B", 10), ("V", 10), ("Y", 10), ("G", 8)):
+			numbers = sorted(int(name.rsplit(".", 1)[1]) for name, row in rows.items() if name.startswith("gi.") and row["callout"]["label"] == letter)
+			self.assertEqual(quantity, len(numbers), letter)
+			self.assertIn(f"- {letter}: {', '.join(map(str, numbers))}\n", text)
 
 	def test_the_curator_reproduces_every_artifact(self) -> None:
 		curator.check(ROOT)
@@ -293,8 +320,8 @@ class HarleyDavidsonTests(unittest.TestCase):
 			observations = load(path)["runtime"]["observations"]
 			self.assertFalse(set(observations["solenoid_addresses_seen"]) & {5, 8, 21, 22}, path.name)
 			lamps = set(observations["lamp_addresses_seen"])
-			self.assertTrue(UNRESOLVED_LAMPS <= lamps, path.name)
-			self.assertFalse(lamps & (NOT_USED_LAMPS - UNRESOLVED_LAMPS), path.name)
+			self.assertTrue(SHOW_ONLY_LAMPS <= lamps, path.name)
+			self.assertFalse(lamps & (NOT_USED_LAMPS - SHOW_ONLY_LAMPS), path.name)
 			self.assertNotIn(47, lamps, path.name)
 
 	def test_ds5_probe_shows_the_rom_ignores_input_88(self) -> None:
@@ -380,18 +407,10 @@ class HarleyDavidsonTests(unittest.TestCase):
 		self.assertEqual(3, len([time for time in rises(run, "solenoid", 20) if scoop <= time < kicks[0]]))
 
 	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
-	def test_unresolved_lamps_light_only_during_play(self) -> None:
+	def test_unfitted_lamps_light_only_inside_the_lamp_shows(self) -> None:
 		for name in ("harl-a40-gameplay", "harl-a30-gameplay"):
 			run = raw_run(name)
-			start = rises(run, "switch", 54)[0]
-			ball = rises(run, "switch", 16)[0]
-			for address in UNRESOLVED_LAMPS:
-				lit = rises(run, "lamp", address)
-				self.assertTrue(lit, (name, address))
-				self.assertGreater(min(lit), ball, (name, address))
-				self.assertGreater(min(lit), start, (name, address))
-			for address in (55, 56):
-				self.assertEqual([], rises(run, "lamp", address), (name, address))
+			check_lamp_shows(self, run, name)
 
 	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
 	def test_stacking_opto_run_draws_no_coil_in_attract_mode(self) -> None:
@@ -437,6 +456,138 @@ class HarleyDavidsonTests(unittest.TestCase):
 		root = Path(os.environ["PINMAME_MANUALS_ROOT"]) / "by-machine" / MACHINE_ID / "ipdb"
 		self.assertEqual(curator.MANUAL_SHA256, sha256(root / curator.MANUAL_NAME))
 		self.assertEqual(curator.TECH_BRIEF_SHA256, sha256(root / curator.TECH_BRIEF_NAME))
+
+
+class HarleyDavidsonMeasurementTests(unittest.TestCase):
+	"""A placement must lose its support when the evidence stops agreeing about it."""
+
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.seeds = spatial.read_seeds(ROOT)
+		cls.table = spatial.table_objects(ROOT)
+		cls.placed = placements_of(curator.table_definition())
+		cls.rows, cls.results = spatial.settle(ROOT, cls.placed)
+
+	def resolve(self, seeds: dict) -> dict:
+		return spatial.resolve(seeds, self.table, self.placed)[0]
+
+	def test_every_placement_rests_on_a_check(self) -> None:
+		self.assertEqual({"validated"}, {row["status"] for row in self.rows.values()})
+		self.assertEqual(set(), set(self.placed) - set(self.rows))
+		# 18 sockets of the G.I., 17 flash bulbs, the stop light, the Next City lamp and the second bulb of lamp 32.
+		added = set(self.rows) - set(self.placed)
+		self.assertEqual((18, 17, 5), tuple(sum(name.startswith(prefix) for name in added) for prefix in ("gi.", "device.", "lamp.")))
+		self.assertEqual(40, len(added))
+
+	def test_drawings_alone_place_only_the_four_switches_inside_the_trough(self) -> None:
+		pages = self.seeds["register"]["pages"]
+		self.assertEqual({"factory drawing"}, {pages[name]["board"] for name in pages if name.endswith("-drawing")})
+		for name, item in self.seeds["register"]["positions"].items():
+			seen = {pages[page]["board"] for page in (item["page"], *(check["page"] for check in item["checks"] if "page" in check))}
+			self.assertTrue(seen - {"factory drawing"}, name)
+		drawn = {name for name, row in self.rows.items() if "drawn" in row}
+		self.assertEqual({41, 42, 43, 44}, {int(name.split(".")[1].split("-")[0]) for name in drawn})
+		for name in drawn:
+			device = name.rsplit(".", 1)[0]
+			note = next(item for item in load(DEFINITION_PATH)["inputs"] if item["id"] == device)["physical"]["notes"]
+			self.assertIn("rests on the drawings of this one manual alone", note)
+			self.assertTrue(self.rows[name]["drawn"]["enclosed"], name)
+
+	def test_a_drawn_switch_outside_the_controls_is_not_settled(self) -> None:
+		seeds = copy.deepcopy(self.seeds)
+		name = "switch.41-motorcycle-trough-4-top.sensor"
+		seeds["drawn"]["trough_plan"]["positions"][name]["pixel"] = [700, 600]
+		self.assertEqual("observed", self.resolve(seeds)[name]["status"])
+
+	def test_an_extrapolation_needs_two_boards(self) -> None:
+		seeds = copy.deepcopy(self.seeds)
+		extrapolated = {name for name, item in seeds["register"]["positions"].items() if "extrapolation" in item}
+		self.assertEqual({f"switch.{number}" for number in (11, 12, 13)}, {name.split("-")[0] for name in extrapolated})
+		seeds["register"]["pages"]["under-b"]["board"] = "board 1"
+		with self.assertRaisesRegex(ValueError, "different boards"):
+			self.resolve(seeds)
+
+	def test_a_part_at_the_edge_of_the_controls_needs_its_number(self) -> None:
+		seeds = copy.deepcopy(self.seeds)
+		name = "switch.16-shooter-lane.sensor"
+		self.assertFalse(self.rows[name]["settled"])
+		label = next(read for read in seeds["callouts"]["pages"]["dr5-switches"]["reads"] if read["label"] == "16")
+		label["pixel"][0] -= 150
+		self.assertEqual("observed", self.resolve(seeds)[name]["status"])
+
+	def test_a_moved_read_is_refused(self) -> None:
+		seeds = copy.deepcopy(self.seeds)
+		item = seeds["register"]["positions"]["device.q19-motor-relay.effect"]
+		seeds["register"]["pages"][item["page"]]["reads"][item["read"]]["pixel"][0] += 250
+		with self.assertRaises(ValueError):
+			self.resolve(seeds)
+
+	def test_raised_parts_are_seen_on_two_machines(self) -> None:
+		photos = self.seeds["cameras"]["photos"]
+		self.assertEqual({"board 4", "board 7"}, {photo["board"] for photo in photos.values()})
+		self.assertEqual(11, len(self.seeds["cameras"]["parts"]))
+		for name, part in self.seeds["cameras"]["parts"].items():
+			self.assertTrue(spatial.seen_on_two_machines(part, photos), name)
+		for photo in photos.values():
+			used = {read for part in self.seeds["cameras"]["parts"].values() for reads in part.get("ends") or [part["reads"]] for key, read in reads.items() if photos[key] is photo}
+			self.assertTrue(used <= set(photo["second_reads"]), used - set(photo["second_reads"]))
+		one = {name: {**photo, "board": "board 4"} for name, photo in photos.items()}
+		self.assertFalse(any(spatial.seen_on_two_machines(part, one) for part in self.seeds["cameras"]["parts"].values()))
+		for number in (57, 58, 59):
+			row = next(row for name, row in self.rows.items() if name.startswith(f"lamp.{number}-"))
+			self.assertLess(distance((row["x"], row["y"]), (0.602, 0.258)), 0.005, number)
+
+	def test_photographs_count_only_for_parts_that_other_lenses_and_reads_leave_in_place(self) -> None:
+		firm = self.results["stability"]
+		self.assertEqual({"dome-rear-right", "gate-ramp-enter", "gate-ramp-mid"}, {name for name, item in firm.items() if not item["stable"]})
+		for name in ("stop-light-red", "stop-light-yellow", "stop-light-green", "next-city-bulb"):
+			self.assertLess(max(firm[name][kind]["moves"] for kind in ("one_lens", "own_lens")), 0.01, name)
+		weak = {name: row for name, row in self.rows.items() if "weak_cameras" in row}
+		self.assertEqual({"device.q28-ramp-top-flashers-x2.emitter.1", "switch.25-right-ramp-enter.sensor", "switch.27-right-ramp-mid.sensor"}, set(weak))
+		for name, row in weak.items():
+			if "gate" in row:
+				self.assertTrue(row["gate"]["enclosed"], name)
+				self.assertLess(row["gate"]["object_offset"], self.seeds["cameras"]["limit"], name)
+			else:
+				self.assertTrue(row["from_table"] and row["callout"]["agrees"] and not row["settled"], name)
+				# The part itself is drawn there, among the drawing's controls, not only its number.
+				self.assertLess(row["drawn_offset"], 0.02, name)
+				page = self.seeds["callouts"]["pages"][row["callout"]["page"]]
+				part = next(item for item in self.seeds["cameras"]["parts"].values() if item["placement"] == name)
+				read = min((read for read in page["reads"] if read["label"] == part["drawn"]["label"]), key=lambda read: -read["pixel"][0])
+				self.assertTrue(spatial.register.inside(tuple(read.get("part", read["pixel"])), spatial.register.hull([tuple(control["pixel"]) for control in page["controls"]])), name)
+			self.assertNotIn(spatial.PHOTOS, spatial.references(row, ["table"]))
+		# A second read far from the first makes every place of that part uncertain, and a missing one leaves it unconfirmed.
+		seeds = copy.deepcopy(self.seeds)
+		seeds["cameras"]["photos"]["p1188"]["second_reads"]["stop-green"][0] += 200
+		del seeds["cameras"]["photos"]["p1188"]["second_reads"]["next-city-glow"]
+		changed = spatial.stability(seeds, spatial.object_points(seeds, self.table))
+		self.assertEqual((False, False, True), tuple(changed[name]["stable"] for name in ("stop-light-green", "next-city-bulb", "stop-light-red")))
+
+	def test_the_middle_gate_needs_the_table_object(self) -> None:
+		name, limit = "switch.27-right-ramp-mid.sensor", self.seeds["cameras"]["limit"]
+		self.assertTrue(spatial.drawn_gate(self.seeds["callouts"], name, self.table["Trigger27q"], limit)["settled"])
+		self.assertFalse(spatial.drawn_gate(self.seeds["callouts"], name, (0.6, 0.048), limit)["settled"])
+
+	def test_a_stand_in_is_not_called_the_table_object_of_a_device(self) -> None:
+		borrowed = spatial.stand_ins(ROOT, self.placed)
+		self.assertEqual({"device.q6", "device.q7", "device.q19", "device.q21", "device.q22"} | {f"switch.{number}" for number in (11, 12, 13, 14, 15, 35, 36, 41, 42, 43, 44, 81, 83)}, {name.split("-")[0] for name in borrowed})
+		report = load(curator.SPATIAL_REPORT_PATH)
+		self.assertEqual(sorted(borrowed), report["evidence"]["stand_ins"])
+		self.assertFalse(borrowed & set(report["evidence"]["moved_from_the_table"]))
+
+	def test_seeds_are_pinned(self) -> None:
+		for name, (path, _) in spatial.SEEDS.items():
+			with mock.patch.dict(spatial.SEEDS, {name: (path, "f" * 64)}), self.assertRaisesRegex(RuntimeError, "absent or changed"):
+				spatial.read_seeds(ROOT)
+
+	def test_the_committed_drawings_match_the_seeds(self) -> None:
+		spatial.verify_external(ROOT, None, None)
+
+	@unittest.skipUnless(any(os.environ.get(name) for name in ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")), "no retained evidence root configured")
+	def test_seeds_match_the_retained_files(self) -> None:
+		roots = [Path(os.environ[name]).resolve() if os.environ.get(name) else None for name in ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")]
+		spatial.verify_external(ROOT, *roots)
 
 
 if __name__ == "__main__":

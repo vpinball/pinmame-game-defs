@@ -8,9 +8,10 @@ the pinned 1.2 table.
 
 Each device lists the table objects its placement comes from. An object is chosen through the table's embedded
 script binding (its Hit/Slingshot/Spin handler, cvpmBallStack/cvpmMagnet registration, SolCallback target or lamp
-fader), never from its name alone. A ``projection`` text marks a device whose sensor or actuator the table does not
-model and that is projected onto the object of the mechanism it belongs to; a ``midpoint`` entry is the mean of the
-named objects and is always a projection.
+fader), never from its name alone; only the gate of switch 27 has no binding, as the script's handler names a trigger
+that does not exist, and the factory drawing confirms it. A ``projection`` text marks a device whose sensor or actuator
+the table does not model and that is projected onto the object of the mechanism it belongs to; a ``midpoint`` entry is
+the mean of the named objects and is always a projection.
 
     python tools/harley_davidson_spatial_seed.py --extracted <extracted-vpxtool> --vpx <table.vpx> [--check]
 """
@@ -49,7 +50,7 @@ SWITCHES = {
 	16: [("Kicker", "Kicker2", None)],
 	17: [("HitTarget", "sw17", None)], 18: [("HitTarget", "sw18", None)], 19: [("HitTarget", "sw19", None)], 20: [("HitTarget", "sw20", None)],
 	21: [("HitTarget", "sw21", None)], 22: [("HitTarget", "sw22", None)], 23: [("HitTarget", "sw23", None)], 24: [("HitTarget", "sw24", None)],
-	25: [("Gate", "sw25", None)], 26: [("Trigger", "Trigger26", None)], 28: [("Spinner", "Spinner1", None)],
+	25: [("Gate", "sw25", None)], 26: [("Trigger", "Trigger26", None)], 27: [("Gate", "Trigger27q", None)], 28: [("Spinner", "Spinner1", None)],
 	29: [("HitTarget", "sw29", None)], 30: [("HitTarget", "sw30", None)], 31: [("HitTarget", "sw31", None)], 32: [("HitTarget", "sw32", None)],
 	33: [("Trigger", "sw33", None)], 34: [("Trigger", "sw34", None)],
 	35: [("Kicker", "Kicker1", LIFT)], 36: [("Kicker", "Kicker1", LIFT)], 37: [("Trigger", "sw37", None)],

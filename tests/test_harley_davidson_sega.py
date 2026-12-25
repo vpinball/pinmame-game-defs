@@ -20,8 +20,8 @@ import harley_davidson_runtime_evidence as stern_evidence_tool  # noqa: E402
 import harley_davidson_sega_runtime_evidence as evidence_tool  # noqa: E402
 
 MACHINE_ID = "sega.harley-davidson.1999"
-DEFINITION_PATH = ROOT / "machines" / "partial" / "sega" / "harley-davidson-1999.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "sega" / "harley-davidson-1999.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "sega" / "harley-davidson-1999.json"
+STALE_PARTIAL_PATH = ROOT / "machines" / "partial" / "sega" / "harley-davidson-1999.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "sega" / "harley-davidson-1999.md"
 EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "whitestar" / "harley-davidson-harl-a13-service-tests-and-gameplay.json"
 FRAME_READINGS_PATH = ROOT / "tools" / "seeds" / "sega" / "harley-davidson-1999-frame-readings.json"
@@ -29,7 +29,7 @@ EXCERPT_DIRECTORY = ROOT / "evidence" / "excerpts" / MACHINE_ID
 
 DRIVER_IDS = {"harl_a10", "harl_a13", "harl_f13", "harl_g13", "harl_i13", "harl_l13", "harl_u13"}
 NOT_USED_LAMPS = {52, 53, 54, 55, 56, 60, 61, 62, 63, 64} | set(range(73, 81))
-UNRESOLVED_LAMPS = {52, 53, 54}
+SHOW_ONLY_LAMPS = {52, 53, 54}
 LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
 # The committed text names the Stern sets it compares against: the retained table's ROM, the Stern scenarios this
 # record's runs repeat, and the one set MACHINE_INIT(se) gives the fast-flip byte.
@@ -57,25 +57,42 @@ def rises(run: dict, kind: str, number: int) -> list[float]:
 	return [event["time_s"] for event in run["events"] if event["event"] == kind and event["number"] == number and event["state"] and not event.get("initial")]
 
 
+def check_lamp_shows(case: unittest.TestCase, run: dict, name: str) -> None:
+	"""The unfitted lamps 52-54 light only inside two lamp shows, as the notes say."""
+	lit = {address: rises(run, "lamp", address) for address in (1, 25, 42, 51, 52, 53, 54, 55, 56, 57, 58, 59)}
+	near = lambda address, time, margin=0.05: any(abs(other - time) <= margin for other in lit[address])  # noqa: E731
+	sweeps = lit[52]
+	case.assertEqual((9, []), (len(sweeps), lit[55] + lit[56]), name)
+	case.assertGreater(sweeps[0], rises(run, "switch", 16)[0], name)
+	for time in sweeps:
+		case.assertTrue(near(42, time) and near(53, time) and near(54, time), (name, time))
+		case.assertTrue(any(0 < time - other < 0.2 for other in lit[51]), (name, time))
+		for address in (57, 58, 59):
+			case.assertGreater(min(other - time for other in lit[address] if abs(other - time) < 0.2), -0.015, (name, time, address))
+	for address in (53, 54):
+		chase = [time for time in lit[address] if not near(52, time)]
+		case.assertEqual(4, len(chase), (name, address))
+		case.assertTrue(all(199 < time < 201.5 and near(1, time) and near(25, time) for time in chase), (name, address))
+
+
 class HarleyDavidsonSegaTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls) -> None:
 		cls.definition = load(DEFINITION_PATH)
-		cls.stern = load(stern.PARTIAL_PATH)
+		cls.stern = load(stern.DEFINITION_PATH)
 		cls.by_binding = {(item["binding"]["group"], item["binding"]["device"]): item for item in cls.definition["inputs"] + cls.definition["outputs"]}
 		cls.snapshots = {item["label"]: item for item in load(EVIDENCE_PATH)["runtime"]["observations"]["diagnostic_snapshots"]}
 
 	def device(self, group: str, address: int) -> dict:
 		return self.by_binding[(f"pinmame.{group}", address)]
 
-	def test_identity_drivers_and_the_honest_gate(self) -> None:
+	def test_identity_drivers_and_the_complete_gate(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual((MACHINE_ID, "Sega", 4453, "G56lO-Mx00O", 1999, "67"), (machine["id"], machine["manufacturer"], machine["ipdb_id"], machine["opdb_id"], machine["year"], machine["model_number"]))
 		self.assertEqual(dict.fromkeys(DRIVER_IDS, "identical"), {driver["id"]: driver["physical_compatibility"] for driver in self.definition["drivers"]})
 		self.assertEqual({driver_id: "harl_a13" for driver_id in DRIVER_IDS - {"harl_a13"}}, {driver["id"]: driver["clone_of"] for driver in self.definition["drivers"] if "clone_of" in driver})
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["output_semantics", "spatial_placement"], self.definition["coverage"]["missing"])
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+		self.assertEqual(("author_ready", []), (self.definition["coverage"]["status"], self.definition["coverage"]["missing"]))
+		self.assertFalse(STALE_PARTIAL_PATH.exists())
 		self.assertEqual([], self.definition["conflicts"])
 		catalog = load(ROOT / "catalog/pinmame.json")
 		self.assertEqual(DRIVER_IDS, {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] == MACHINE_ID})
@@ -182,12 +199,12 @@ class HarleyDavidsonSegaTests(unittest.TestCase):
 		observations = load(EVIDENCE_PATH)["runtime"]["observations"]
 		outside = set(observations["lamp_addresses_driven_outside_self_test"])
 		self.assertEqual(set(range(1, 81)), set(observations["lamp_addresses_seen"]))
-		self.assertTrue(UNRESOLVED_LAMPS | {69} <= outside)
-		self.assertFalse(outside & ((NOT_USED_LAMPS - UNRESOLVED_LAMPS) | {47}))
-		for address in UNRESOLVED_LAMPS:
+		self.assertTrue(SHOW_ONLY_LAMPS | {69} <= outside)
+		self.assertFalse(outside & ((NOT_USED_LAMPS - SHOW_ONLY_LAMPS) | {47}))
+		for address in SHOW_ONLY_LAMPS:
 			lamp = self.device("output.lamp", address)
-			self.assertEqual(("unknown", "candidate"), (lamp["availability"], lamp["provenance"]["status"]), address)
-			self.assertIn("Resolution path:", lamp["physical"]["notes"])
+			self.assertEqual(("unused", "validated"), (lamp["availability"], lamp["provenance"]["status"]), address)
+			self.assertIn("only inside two lamp shows", lamp["physical"]["notes"])
 			self.assertIn("names 52 to 56 NOT USED", lamp["physical"]["notes"])
 		self.assertIn(curator.README_SOURCE, self.device("output.lamp", 69)["provenance"]["source_refs"])
 
@@ -247,8 +264,9 @@ class HarleyDavidsonSegaTests(unittest.TestCase):
 		cited = {ref for item in self.definition["inputs"] + self.definition["outputs"] + self.definition["mechanisms"] + self.definition["displays"] for ref in item["provenance"]["source_refs"]}
 		declared = {source["id"] for source in self.definition["sources"]}
 		self.assertTrue(cited <= declared, cited - declared)
-		# The machine identity, the -15 plate bulletin and the files that only pin other sources are read by the knowledge note.
-		self.assertEqual({stern.CATALOG_SOURCE, stern.VPX_EXTRACTION_SOURCE, curator.ROM_SOURCE, curator.IDENTITY_SOURCE, curator.BULLETIN_SOURCES[121]}, declared - cited)
+		# The machine identity, the -15 plate bulletin and the files that only pin other sources are read by the knowledge note;
+		# the photographs are cited by the placements they settle.
+		self.assertEqual({stern.CATALOG_SOURCE, stern.VPX_EXTRACTION_SOURCE, curator.ROM_SOURCE, curator.IDENTITY_SOURCE, curator.BULLETIN_SOURCES[121], stern.spatial_evidence.PHOTOS}, declared - cited)
 		own = set()
 		for source in self.definition["sources"]:
 			for excerpt in source.get("excerpts", []):
@@ -266,8 +284,8 @@ class HarleyDavidsonSegaTests(unittest.TestCase):
 		foreign = {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] != MACHINE_ID and len(driver["id"]) >= 5}
 		texts = [DEFINITION_PATH.read_text(encoding="utf-8"), KNOWLEDGE_PATH.read_text(encoding="utf-8")]
 		words = set(re.findall(r"[a-z0-9_]{5,}", "\n".join(texts)))
-		# Relay 19's "white diamond" is the coil location drawing's marker shape, not a reference to the driver of that name.
-		self.assertEqual(set(), words & foreign - STERN_DRIVERS - {"diamond"})
+		# Relay 19's "white diamond" is the coil location drawing's marker shape and "pinball" a part of a source's address, not references to the drivers of those names.
+		self.assertEqual(set(), words & foreign - STERN_DRIVERS - {"diamond", "pinball"})
 
 	def test_the_curators_reproduce_every_artifact(self) -> None:
 		curator.check(ROOT)
@@ -318,12 +336,7 @@ class HarleyDavidsonSegaTests(unittest.TestCase):
 	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
 	def test_raw_runs_behind_the_rewritten_notes(self) -> None:
 		gameplay = raw_run("harl-a13-gameplay")
-		ball = rises(gameplay, "switch", 16)[0]
-		for address in UNRESOLVED_LAMPS:
-			lit = rises(gameplay, "lamp", address)
-			self.assertTrue(lit and min(lit) > ball, address)
-		for address in (55, 56):
-			self.assertEqual([], rises(gameplay, "lamp", address), address)
+		check_lamp_shows(self, gameplay, "harl-a13-gameplay")
 		# The headlight blinks in attract mode from about 9.3 s after power-up in every run but the lamp walk.
 		for name in evidence_tool.RUNS:
 			if name != evidence_tool.LAMP_TEST_RUN:

@@ -29,8 +29,8 @@ from harley_davidson_sega_runtime_evidence import RUNS as RUN_MANIFESTS
 ROOT = base.ROOT
 
 MACHINE_ID = "sega.harley-davidson.1999"
-PARTIAL_PATH = ROOT / "machines/partial/sega/harley-davidson-1999.json"
-AUTHOR_READY_PATH = ROOT / "machines/author-ready/sega/harley-davidson-1999.json"
+DEFINITION_PATH = ROOT / "machines/author-ready/sega/harley-davidson-1999.json"
+STALE_PARTIAL_PATH = ROOT / "machines/partial/sega/harley-davidson-1999.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/sega/harley-davidson-1999.md"
 KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/sega/harley-davidson-1999-knowledge.md"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/sega/harley-davidson-1999.json"
@@ -217,7 +217,7 @@ def switch_test_readings(evidence: dict[str, Any]) -> dict[int, tuple[str, str]]
 
 def lamp_test_readings(evidence: dict[str, Any]) -> dict[int, tuple[str, str]]:
 	"""Lamp -> (name, wire text) the 1.03 Single Lamp Test printed at that step, refused unless the name matches the Lamp
-	Matrix Grid (NOT USED for every unused and unresolved cell), the wires match the lamp matrix, and the step changed this
+	Matrix Grid (NOT USED for every unused cell), the wires match the lamp matrix, and the step changed this
 	lamp and at most the one the previous step lit."""
 	snapshots = _snapshots(evidence)
 	changed: dict[int, set[int]] = {}
@@ -328,21 +328,12 @@ DEVICE_REWRITES = {
 	)],
 	"mechanism.kick-out-trough": [("; no run fired Q5.", "; no run but the Single Coil Test fired Q5.")],
 }
-UNRESOLVED_LAMP_TAIL = (
-	" Yet both exercised ROMs (harl_a40 and harl_a30) switch 52, 53 and 54 during play: from about 1 s after the served ball "
-	"reaches the shooter lane, usually all three at the same instant and in step with lamp effects on 36, 37, 42 and 49, never "
-	"in attract mode, while 55 and 56 stay dark. No retained script binds them. Nothing available here explains what that state "
-	"reaches, so availability stays unknown. Resolution path: the 1st- or 2nd-edition manual's lamp grid (manual part numbers "
-	"780-5067-01 and 780-5067-10, neither retained) or the ROM's Single Lamp test, read on a harness run, would show whether an "
-	"earlier edition fitted bulbs here."
-)
-SEGA_UNRESOLVED_LAMP_TAIL = (
-	" The 1.03 ROM's own Single Lamp Test agrees and names 52 to 56 NOT USED. Yet harl_a13 switches 52, 53 and 54 during play: "
-	"in the gameplay run from about 1 s after the served ball reached the shooter lane, usually all three at the same instant "
-	"and in step with lamp effects on 36, 37, 42 and 49, never in attract mode, while 55 and 56 stayed dark. No retained script "
-	"binds them. Nothing available here explains what that state reaches, so availability stays unknown. Resolution path: the "
-	"1st-edition manual's lamp grid (manual part number 780-5067-01, dated AUG 99 in the 3rd-edition manual's production "
-	"appendix, not retained) or a look under an early production playfield would show whether anything was ever fitted here."
+SEGA_SHOW_ONLY_RUNS = (
+	" The 1.03 ROM's own Single Lamp Test agrees and names 52 to 56 NOT USED. harl_a13 still switches 52, 53 and 54, but only inside "
+	"two lamp shows. In the gameplay run nine sweeps light the lamps from the front of the playfield to the rear, and each sweep "
+	"lights 52, 53 and 54 within 0.05 s of lamp 42 (y 0.25), after lamp 51 (y 0.32) and no later than the stop light 57-59. The chase "
+	"at 199 to 201 s lights 53 and 54 four more times, together with lamps 1 and 25. Neither shows a state of the game, and no "
+	"retained script binds the three."
 )
 FAST_FLIP_NOTE = (
 	"se.c sets public 15 while the ROM's fast-flip byte is non-zero, i.e. while the flippers are enabled in a game; MACHINE_INIT(se) "
@@ -386,10 +377,10 @@ def rewrite_runtime_claims(definition: dict[str, Any], evidence: dict[str, Any])
 		container, key = by_owner[owner]
 		for old, new in rewrites:
 			container[key] = _replace_once(container[key], old, new, owner)
-	for address in base.UNRESOLVED_LAMPS:
+	for address in base.SHOW_ONLY_LAMPS:
 		container, key = by_owner[base.lamp_id(address)]
-		container[key] = _replace_once(container[key], UNRESOLVED_LAMP_TAIL, SEGA_UNRESOLVED_LAMP_TAIL, base.lamp_id(address))
-	if 15 in observations["solenoid_addresses_seen"] or set(base.UNRESOLVED_LAMPS) - outside or 69 not in outside or outside & set(LAMPS_NOT_SEEN):
+		container[key] = _replace_once(container[key], base.SHOW_ONLY_RUNS, SEGA_SHOW_ONLY_RUNS, base.lamp_id(address))
+	if 15 in observations["solenoid_addresses_seen"] or set(base.SHOW_ONLY_LAMPS) - outside or 69 not in outside or outside & set(LAMPS_NOT_SEEN):
 		raise RuntimeError("Sega Harley-Davidson runtime evidence contradicts the fast-flip, lamp 52-54, headlight or unlit-lamp claims")
 	fast_flip = next(device for device in definition["outputs"] if device["id"] == "virtual.15-fast-flip-game-on")
 	fast_flip["availability"] = "unused"
@@ -660,9 +651,9 @@ def render_knowledge() -> str:
 # --- Spatial report ------------------------------------------------------------------------------------
 DERIVATION = (
 	"Sega's model 67 is the production run Stern continued as its 1st edition (IPDB 4453 and 4455), one playfield and one "
-	"wiring, so every placement comes over unchanged from the Stern record's placement seed "
-	"tools/seeds/stern/harley-davidson-1999-spatial.json, built from the retained table, whose title calls it the Sega 1999 "
-	"machine; tools/curate_harley_davidson_sega.py derives this record from tools/curate_harley_davidson.py."
+	"wiring, so every placement and every check comes over unchanged from the Stern record. The retained table's title calls it "
+	"the Sega 1999 machine, and board 1 of the photographs is a 1st-edition playfield. tools/curate_harley_davidson_sega.py derives this "
+	"record from tools/curate_harley_davidson.py."
 )
 
 
@@ -674,32 +665,31 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
-	lines = base.render_spatial_report(report).split("\n")
-	if lines[0] != "# Harley-Davidson (Stern, 1999) spatial blockers":
-		raise RuntimeError("Stern Harley-Davidson spatial report heading changed")
-	return "\n".join(["# Harley-Davidson (Sega, 1999) spatial blockers", "", report["derivation"], *lines[1:]])
+	text = base.render_spatial_report(report)
+	text = _replace_once(text, "# Harley-Davidson (Stern, 1999) spatial review\n", f"# Harley-Davidson (Sega, 1999) spatial review\n\n{report['derivation']}\n", "spatial report")
+	return _replace_once(text, base.DEFINITION_PATH.relative_to(ROOT).as_posix(), DEFINITION_PATH.relative_to(ROOT).as_posix(), "spatial report")
 
 
 # --- Generation ----------------------------------------------------------------------------------------
 def generate(root: Path = ROOT) -> Path:
-	if AUTHOR_READY_PATH.exists():
-		raise RuntimeError(f"Refusing to overwrite an author-ready Sega Harley-Davidson artifact: {AUTHOR_READY_PATH}")
+	if STALE_PARTIAL_PATH.exists():
+		raise RuntimeError(f"Refusing to write beside a partial Sega Harley-Davidson artifact: {STALE_PARTIAL_PATH}")
 	definition = build()
-	write_json(PARTIAL_PATH, definition)
+	write_json(DEFINITION_PATH, definition)
 	report = build_spatial_report(definition)
 	write_json(SPATIAL_REPORT_PATH, report)
 	write_text(SPATIAL_REPORT_MARKDOWN_PATH, render_spatial_report(report))
 	write_text(KNOWLEDGE_PATH, render_knowledge())
-	return PARTIAL_PATH
+	return DEFINITION_PATH
 
 
 def check(root: Path = ROOT) -> None:
-	if AUTHOR_READY_PATH.exists():
-		raise RuntimeError(f"Stale Sega Harley-Davidson author-ready artifact: {AUTHOR_READY_PATH}")
+	if STALE_PARTIAL_PATH.exists():
+		raise RuntimeError(f"Stale Sega Harley-Davidson partial artifact: {STALE_PARTIAL_PATH}")
 	definition = build()
 	report = build_spatial_report(definition)
 	expected = (
-		(PARTIAL_PATH, canonical_bytes(definition)),
+		(DEFINITION_PATH, canonical_bytes(definition)),
 		(SPATIAL_REPORT_PATH, canonical_bytes(report)),
 		(SPATIAL_REPORT_MARKDOWN_PATH, render_spatial_report(report).encode("utf-8")),
 		(KNOWLEDGE_PATH, render_knowledge().encode("utf-8")),
