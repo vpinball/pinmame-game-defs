@@ -34,9 +34,13 @@ On Whitestar (`src/wpc/se.c`), `switch_r` complements `core_getSwCol` and `invSw
 6. **Spini-Me (Mini-Me) Opto Spinner** (`Sw. 34` Pulse-Stretcher Opto `520-5212-00`). Spinning the Mini-Me figurine interrupts the slotted opto and pulses `Sw. 34` via its `NE555` stretcher.
 7. **Dancing Austin** (`Q7` `26-1200` 50v DC; `Sw. 52` `180-5119-02`). Solenoid `Q7` shakes the Austin figurine above the Scoop (`Q3` / `Sw. 46`).
 8. **Orbit Diverter** (`Q23` `32-1800` 20v DC). Routes upper-orbit shots into the top lanes (`Sw. 47`/`Sw. 48`) and pop bumpers (`Q9-Q11` / `Sw. 49-51`).
-9. **UK-Only Post Save Up/Down Posts** (Solenoid Expander Board `520-5192-00` on I/O Board `J3`, UK DIP setting on `SW300`; `Sw. 1` Left Cabinet Button, `Sw. 8` Right Cabinet Button). Per `se.c:845-851` (`(data & 0x38) >> 3`, high = coil on) and I/O Board schematic Sheet 4 (`U206`, PDF pp. 131-132), `J3-P9` (`BSTB`) = public **33**, `J3-P10` (`CSTB`) = public **34** (`AUX 2: Center Up/Down Post`, `23-1100`, `500-6293-00`), and `J3-P11` (`DSTB`) = public **35**. However, **the manual contradicts itself on Left vs. Right**: PDF pp. 34-35 wire `J3-P9` to `Q3`/`AUX 3` (Right) and `J3-P11` to `Q1`/`AUX 1` (Left), whereas the `520-5192-00` schematic on PDF p. 149 wires `CN1-1` (`J3-P9`) to `Q1`/`AUX 1` (Left) and `CN1-4` (`J3-P11`) to `Q3`/`AUX 3` (Right). This disagreement is recorded as `conflict.uk-aux-posts-33-35-pinout` pending a UK-DIP harness run. On non-UK machines without `520-5192-00`, `BSTB`/`CSTB`/`DSTB` idle high, so public `33-35` read `1` continuously in PinMAME.
+9. **UK-Only Post Save** (Solenoid Expander Board `520-5192-00`, UK DIP setting on `SW300`; `Sw. 1` Left Cabinet Button, `Sw. 8` Right Cabinet Button). A UK machine has a ball deflector before each outlane (`500-5788-02`, `AUX 1` left and `AUX 3` right) and an up/down post between the flippers (`500-6293-00`, `AUX 2`).
+   - **What the ROM does.** In CPU 3.02 the coil routine at `$A8B1` (ROM page 6) writes the latch at `$2006` (`U201`, AUX OUT): bit 0 from the timer `$015F`, bit 1 from `$0160`, bit 2 from `$0161`. The left button's handler (`$BA97`) starts bit 0, the right button's (`$BACD`) bit 2, and either starts bit 1 while the other button is held, all only when the setting at `$1E53` is on. So bit 0 is the left deflector, bit 1 the center post and bit 2 the right deflector. All seven ROM sets hold the same routine.
+   - **Which pin.** The expander's schematic (PDF p. 149) has the same order: `CN1-1` (`J3-P9`) to `AUX 1` Left, `CN1-2` (`J3-P10`) to `AUX 2` Center, `CN1-4` (`J3-P11`) to `AUX 3` Right. The coil chart and the wiring page (PDF pp. 34-35) print `J3-P11` for `AUX 1` and `J3-P9` for `AUX 3`.
+   - **PinMAME.** `init_austin` uses the board flag `SE_BOARDID_520_5192_00_J3`, which takes public **33-35** from the strobes of `$200B` (`U206`). The ROM holds those strobes high, so public 33-35 read a constant `1` on every machine and never follow the posts, not even in the Single Coil Test (steps 33-35). A recreation of a UK machine has to raise the posts from the two cabinet buttons itself.
+   - **Not the outlane posts.** The UK deflector is a plunger that rises through a round hole. The adjustable outlane post is a fixed post with a rubber, which every machine has and which stands in the slot just behind the deflector's place. No fitted deflector or center post is on a photograph.
 
-## Known Retained-Table Defects and Remaining Spatial Blockers
+## Known Retained-Table Defects and Placements
 
 The retained VPX table (`Austin Powers (Stern 2001) 1.01.vpx`, Javier / 32Assassin / Ninuzzu) has five documented defects that are recorded on the affected devices rather than as machine conflicts:
 
@@ -44,11 +48,17 @@ The retained VPX table (`Austin Powers (Stern 2001) 1.01.vpx`, Javier / 32Assass
 2. `Sub Sw26Hit` omits the underscore (`Sw26_Hit`), leaving standup `sw26` unbound in 1.01's script.
 3. `Sw52` (Dancing Austin) is not bound in 1.01's script.
 4. `FlasherLight27` / `F127a` is placed on the right side of the playfield `(776.1, 734.1)`, whereas manual PDF p. 33 places `#27 Flash: Left Ramp` on the upper-left side.
-5. `Light54` (`DR. EVIL SPOTLIGHT X2`, 2x `#555` bulbs flanking Dr. Evil on PDF p. 37) is modelled as a single light parked in the pop bumpers `(695.4, 439.5)`.
+5. `Light54` (`DR. EVIL SPOTLIGHT X2`, 2x `#555` bulbs at Dr. Evil on PDF p. 37) is a single light between the pop bumpers `(695.4, 439.5)`, where the board has the insert of flasher `Q31`.
 
-**Remaining `spatial_placement` blockers keeping `coverage.status = "partial"`**:
-- Flashers `Q5` (Time Machine, 1 manual bulb vs 2 flanking table lights `F105`/`F105a`), `Q27` (Left Ramp, wrong-side table light), and `Q31` (Pops X2, 2 manual bulbs vs 1 table light `FlasherLight31`) lack verified playfield socket placements.
-- Lamp `54` (`DR. EVIL SPOTLIGHT X2`, 2 physical bulbs) lacks verified placements for both sockets.
-- Optional UK-only Aux coils `33-35` are not modelled in the US-layout table or drawn on PDF p. 33.
-- General Illumination channel `0` comprises 37 playfield bulbs (plus 10 backbox light-board bulbs and 2 coin-door bulbs, 49 total on PDF p. 107), whereas the retained table models only 27 playfield `GILights`.
-- All retained-table placements remain `observed` pending independent drawing-callout verification (`tools/drawing_callouts.py`) or a second independent factory-layout table.
+The register `tools/seeds/stern/austin-powers-2001-register.json` measures the playfield on photographs of an unused bare board from above and on the manual's drill drawing (PDF 109), G.I. wiring drawing (PDF 107) and location drawing (PDF 31 and 33). Every insert, G.I. socket, slingshot contact and the openings of Dr. Evil, the scoop, the ramp opto, the crank, the toilet post and the orbit gate are measured on the photograph and found on a drawing. Table objects are kept only where the board or a drawing puts the part at the same place.
+
+The table is wrong or silent in these further places, so do not copy them from it: its triggers for the ramp gates `37`, `38` and `42` and its flap for the diverter `Q22` stand too far towards the player; its dome for `Q12` stands too far left; it has no trough switches; and it places 27 of the 37 playfield G.I. bulbs.
+
+These parts rest on one of the manual's drawings alone: the ramp gates `37`, `38` and `42`, the switch `52`, the contacts of `81`, the dome of `Q12`, the diverter `Q22`, the sockets of the flashers `Q25-Q31` and the two UK deflectors. The trough switches `11-15` and `Q1` come from the trough's side view, laid along its slot on the board. The Time Machine's disc (`Q14`, `Q20`) comes from its side view, laid between a bolt hole and the opening for its belt, and agrees with the location drawing.
+
+`spatial_placement` stays missing because these places are observed only:
+
+- **Laser cannon.** `Sw. 43-45`, `Q4` and `Q21` are read on the location drawing, outside its controls.
+- **Left end-of-stroke contact.** `Sw. 83` lies just outside the drill drawing's controls.
+- **Spotlights.** The two reflectors of lamp `54` swivel on their brackets, and the manual itself says that the place of the G.I. spotlight on the right ramp varies (PDF p. 100).
+- **UK center post.** Its hole on the drill drawing lies outside that page's controls.

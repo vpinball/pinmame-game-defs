@@ -6,36 +6,38 @@ Bounds: `left=0 top=0 right=952 bottom=2115`. Normalized coordinates use `x/952`
 
 ## Placement status
 
-- `validated`: 0 devices
-- `observed`: 141 devices
+- `validated`: 140 devices
+- `observed`: 9 devices
 - `candidate`: 0 devices
 - controlled `not_applicable` records: 66
-- used/optional devices with no placement record: 8
-  - `device.aux1-uk-left-up-down-post`
-  - `device.aux2-uk-center-up-down-post`
-  - `device.aux3-uk-right-up-down-post`
-  - `device.q27-flash-left-ramp`
-  - `device.q31-flash-pops-x2`
-  - `device.q5-flash-time-machine`
-  - `gi.relay`
-  - `lamp.54-dr-evil-spotlight-x2`
+- used/optional devices with no placement record: 0
 
-## Projection classes
+## Pages
 
-- **switch:** Direct VPX object centers (triggers, walls, hit targets, bumpers, kickers, spinner). Trough 11-15 projected onto Ballrelease; Dr. Evil limit switches 22-23 onto Sw24P world OBJ center; Laser Beam 43-44 onto PCannon world OBJ center; Dancing Austin 52 onto AustinDancerP world OBJ center; EOS 81/83 onto RightFlipper/LeftFlipper.
-- **solenoid:** Direct VPX kickers, plunger, bumpers, slingshots, flippers, magnet, gate, and modelled #906 flasher domes (Primitive68/10/9/11) and #89 flasher lights (FlasherLight25/26/28/29/30). Mechanisms Q7/Q19/Q20/Q21/Q22 projected onto world-space OBJ bounds centers of AustinDancerP, Sw24P, TimeMachineP, PCannon, and Primitive_RampDiverter.
-- **lamp:** Direct script-bound Light centers for 68 of 69 playfield lamps (pop bumper lamps 13-15 use smaller-radius Bumper*_Flasher_a). Lamp 53 (Fire Button) is cabinet not_applicable; Lamp 54 (Dr. Evil Spotlight X2) is withheld.
+Every measured part agrees with its check within 0.025 of the playfield. The register is `tools/seeds/stern/austin-powers-2001-register.json`.
 
-## Unresolved physical geometry
+- **table:** The retained table's playfield picture, a redrawn board that fills the table's frame.
+- **board:** Photograph of an unused bare playfield from above, Pinside market ad 78701. 80 controls; leaving each out in turn misses by at most 0.0132.
+- **rear:** Photograph of the rear half of the same bare playfield, Pinside market ad 78701. 28 controls; leaving each out in turn misses by at most 0.0071.
+- **drill:** Service manual, PDF page 109, 'Playfield Terminal Strips, Fuses & Misc.', which shows the drilled board and the assemblies from below, rendered at 300 dpi. 79 controls; leaving each out in turn misses by at most 0.0110.
+- **wiring:** Service manual, PDF page 107, the general illumination wiring with the circuit letter of each socket, the board seen from below, rendered at 300 dpi. 26 controls; leaving each out in turn misses by at most 0.0054.
+- **map:** Service manual, PDF pages 31 and 33, switch and coil locations seen from above; the drawing's own image, which both pages use. 65 controls; leaving each out in turn misses by at most 0.0186.
+- **overview:** Service manual, PDF page 79, the assemblies below the playfield seen from below; the drawing's own image. 30 controls; leaving each out in turn misses by at most 0.0106.
 
-- Flasher Q5 (Time Machine, manual qty 1) is withheld because the retained 1.01 table drives two flanking lights F105/F105a.
-- Flasher Q27 (Left Ramp, manual qty 1) is withheld because the retained 1.01 table places FlasherLight27/F127a on the right side (776.1, 734.1) opposite to manual PDF p. 33.
-- Flasher Q31 (Pops X2, manual qty 2) is withheld because the retained 1.01 table models only a single FlasherLight31.
-- Lamp 54 (Dr. Evil Spotlight X2, manual qty 2 flanking Dr. Evil on PDF p. 37) is withheld because the retained 1.01 table models only a single Light54 in the pop bumpers.
-- Optional UK-only Aux coils 33-35 (Post Save Up/Down Posts) are absent from the US-layout table and PDF p. 33.
-- General Illumination channel 0 (49 physical bulbs: 37 playfield, 10 backbox light board, 2 coin door on PDF p. 107) is withheld because the retained 1.01 table models only 27 playfield GILights.
-- All retained-table placements remain observed pending an independent drawing-callout fit (tools/drawing_callouts.py) or second independent factory-layout table.
+These parts rest on one drawing or, for the trough, on its side view alone: `left-ramp-exit`, `right-ramp-enter`, `right-ramp-exit`, `dome-12`, `ramp-coil`, `dancing-switch`, `right-flipper-contact`, `aux-1`, `aux-3`, `flash-25`, `flash-26`, `flash-27`, `flash-28`, `flash-29`, `flash-30`, `flash-31-rear`, `flash-31-front`, `trough-1`, `trough-2`, `trough-3`, `trough-up-kicker`.
+
+## Blockers
+
+- `switch.43-laser-beam-home.sensor`: The place is the pair of microswitches on the cannon's trough. It is read on the location drawing, but outside that page's controls. Resolution path: a photograph of an assembled underside or of the front of a machine without its apron, with inserts or cut-outs around the part as controls.
+- `switch.44-laser-beam-enable.sensor`: The place is the microswitch at the turret. It is read on the location drawing, but outside that page's controls. Resolution path: a photograph of an assembled underside or of the front of a machine without its apron, with inserts or cut-outs around the part as controls.
+- `switch.45-laser-beam-loaded.sensor`: The place is the tip of the switch's lever in the cannon's trough. It is read on the location drawing, but outside that page's controls. Resolution path: a photograph of an assembled underside or of the front of a machine without its apron, with inserts or cut-outs around the part as controls.
+- `switch.83-left-flipper-end-of-stroke.sensor`: The place is the pair of contact points on the flipper assembly below the board, which lies just outside the drill drawing's controls. Resolution path: a photograph of an assembled underside or of the front of a machine without its apron, with inserts or cut-outs around the part as controls.
+- `device.q4-laser-beam-eject.effect`: The place is the pivot of the turret. It is read on the location drawing, but outside that page's controls. Resolution path: a photograph of an assembled underside or of the front of a machine without its apron, with inserts or cut-outs around the part as controls.
+- `device.q21-laser-beam-motor-relay-board.effect`: The place is the shaft of the motor's cam plate. It is read on the location drawing, but outside that page's controls. Resolution path: a photograph of an assembled underside or of the front of a machine without its apron, with inserts or cut-outs around the part as controls.
+- `device.aux2-uk-center-up-down-post.effect`: The place is the post's round hole on the drill drawing, which lies outside that page's controls. Resolution path: a photograph of a UK machine's fitted post, or of a board's underside with the pilot holes of its bracket.
+- `lamp.54-dr-evil-spotlight-x2.emitter.1`, `lamp.54-dr-evil-spotlight-x2.emitter.2`: The drill drawing shows the reflector here, but it swivels on a bracket with one screw. Resolution path: matching photographs of two unaltered machines.
+- `gi.relay.emitter.37`: The location drawing shows the reflector here, but the manual says of it that its location may differ from that of the drawings (PDF 100). Resolution path: matching photographs of two unaltered machines.
 
 ## Promotion decision
 
-partial: 15 of 16 coverage requirements are validated (zero unresolved conflicts); spatial_placement remains in coverage.missing due to unlocated Q5/Q27/Q31 flashers, Lamp 54, UK Aux 33-35, GI channel 0, and single-table observed status.
+partial: the observed placements keep spatial_placement in coverage.missing.

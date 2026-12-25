@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import copy
 import hashlib
+import json
 import os
 import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -15,6 +18,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from pinmame_game_defs.jsonio import load_json  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
+import austin_powers_register as register  # noqa: E402
 import curate_austin_powers as curator  # noqa: E402
 
 
@@ -64,12 +68,16 @@ class AustinPowersTests(unittest.TestCase):
 			self.assertTrue(by_sw[init_sw].get("initial_active"))
 
 		by_sol = {d["binding"]["device"]: d for d in self.definition["outputs"] if d["binding"]["group"] == "pinmame.output.solenoid"}
-		self.assertEqual(by_sol[33]["provenance"]["status"], "conflicted")
-		self.assertEqual(by_sol[34]["provenance"]["status"], "validated")
-		self.assertEqual(by_sol[35]["provenance"]["status"], "conflicted")
-		for aux in (33, 34, 35):
+		# The CPU ROM starts bit 0 from the left cabinet button and bit 2 from the right one; the published IDs moved with the parts.
+		for aux, identifier, pin in (
+			(33, "device.aux1-uk-left-up-down-post", "J3-P9"), (34, "device.aux2-uk-center-up-down-post", "J3-P10"), (35, "device.aux3-uk-right-up-down-post", "J3-P11"),
+		):
+			self.assertEqual(by_sol[aux]["id"], identifier)
+			self.assertEqual(by_sol[aux]["wiring"]["control_connection"], pin)
 			self.assertEqual(by_sol[aux]["availability"], "optional")
-			self.assertNotIn("spatial", by_sol[aux])
+			self.assertEqual(by_sol[aux]["provenance"]["status"], "validated")
+			self.assertIn(curator.ROM_SOURCE, by_sol[aux]["provenance"]["source_refs"])
+			self.assertIn("They read a constant 1", by_sol[aux]["physical"]["notes"])
 		self.assertEqual(by_sol[46]["id"], "device.q16-right-flipper")
 		self.assertEqual(by_sol[48]["id"], "device.q15-left-flipper")
 		self.assertEqual(by_sol[15]["availability"], "used")
@@ -77,29 +85,84 @@ class AustinPowersTests(unittest.TestCase):
 
 	def test_spatial_blockers_and_partial_gate(self) -> None:
 		self.assertEqual(self.definition["coverage"]["status"], "partial")
-		self.assertEqual(self.definition["coverage"]["missing"], ["spatial_placement", "unresolved_conflicts"])
-		self.assertEqual([c["id"] for c in self.definition["conflicts"]], ["conflict.uk-aux-posts-33-35-pinout"])
-
+		self.assertEqual(self.definition["coverage"]["missing"], ["spatial_placement"])
+		self.assertEqual(self.definition["conflicts"], [])
+		devices = self.definition["inputs"] + self.definition["outputs"]
+		self.assertEqual([], [d["id"] for d in devices if d["availability"] in {"used", "optional"} and "spatial" not in d])
+		observed = {p["id"] for d in devices for p in d["spatial"].get("placements", []) if p["provenance"]["status"] == "observed"}
+		self.assertEqual(observed, {
+			"switch.43-laser-beam-home.sensor", "switch.44-laser-beam-enable.sensor", "switch.45-laser-beam-loaded.sensor", "switch.83-left-flipper-end-of-stroke.sensor",
+			"device.q4-laser-beam-eject.effect", "device.q21-laser-beam-motor-relay-board.effect", "device.aux2-uk-center-up-down-post.effect",
+			"lamp.54-dr-evil-spotlight-x2.emitter.1", "lamp.54-dr-evil-spotlight-x2.emitter.2", "gi.relay.emitter.37",
+		})
 		by_lamp = {d["binding"]["device"]: d for d in self.definition["outputs"] if d["binding"]["group"] == "pinmame.output.lamp"}
 		self.assertEqual(by_lamp[53]["spatial"]["status"], "not_applicable")
-		self.assertNotIn("spatial", by_lamp[54])
-		self.assertEqual(by_lamp[54]["physical"]["quantity"], 2)
+		for device in devices:
+			if device["binding"]["group"] in {"pinmame.output.lamp", "pinmame.output.solenoid"} and "placements" in device["spatial"] and "quantity" in device["physical"]:
+				self.assertEqual(len(device["spatial"]["placements"]), device["physical"]["quantity"], device["id"])
 
-		by_sol = {d["binding"]["device"]: d for d in self.definition["outputs"] if d["binding"]["group"] == "pinmame.output.solenoid"}
-		for withheld in (5, 27, 31):
-			self.assertNotIn("spatial", by_sol[withheld])
-		self.assertEqual(by_sol[31]["physical"]["quantity"], 2)
+	def test_the_record_and_the_report_hold_the_measured_places(self) -> None:
+		measured = register.measure()
+		self.assertEqual(json.loads(json.dumps(register.report(measured))), self.spatial_report["register"])
+		self.assertEqual(register.blockers(self.definition, measured), self.spatial_report["blockers"])
+		self.assertEqual([], self.spatial_report["without_placements"])
+		devices = self.definition["inputs"] + self.definition["outputs"]
+		placements = [p for d in devices for p in d.get("spatial", {}).get("placements", [])]
+		self.assertEqual(len(placements), len({p["id"] for p in placements}))
+		fresh = copy.deepcopy(self.definition)
+		register.apply(fresh, measured)
+		self.assertEqual(placements, [p for d in fresh["inputs"] + fresh["outputs"] for p in d.get("spatial", {}).get("placements", [])])
+		for page, figure in measured["figures"]["pages"].items():
+			if page != "table":
+				self.assertGreaterEqual(figure["controls"], 26, page)
+				self.assertLess(figure["leave_one_out_max"], 0.02, page)
 
+	def test_the_gi_list_is_the_wiring_drawings_census(self) -> None:
 		gi = next(d for d in self.definition["outputs"] if d["binding"]["group"] == "pinmame.output.gi")
 		self.assertEqual(gi["physical"]["quantity"], 49)
-		self.assertNotIn("spatial", gi)
+		names = list(register.GI.values())
+		self.assertEqual({"gi-y": 14, "gi-g": 10, "gi-v": 12}, {circuit: sum(name.startswith(circuit) for name in names) for circuit in ("gi-y", "gi-g", "gi-v")})
+		self.assertEqual([f"gi.relay.emitter.{number}" for number in range(1, 38)], [p["id"] for p in gi["spatial"]["placements"]])
+
+	def test_the_uk_deflectors_are_not_the_adjustable_outlane_posts(self) -> None:
+		by_sol = {d["binding"]["device"]: d for d in self.definition["outputs"] if d["binding"]["group"] == "pinmame.output.solenoid"}
+		for address in (33, 35):
+			notes = by_sol[address]["physical"]["notes"]
+			for text in ("UK ball deflector", "not the adjustable outlane post", "No fitted deflector is on a photograph"):
+				self.assertIn(text, notes)
+			self.assertAlmostEqual(0.685, by_sol[address]["spatial"]["placements"][0]["y"], delta=0.01)
+		self.assertLess(by_sol[33]["spatial"]["placements"][0]["x"], 0.1)
+		self.assertGreater(by_sol[35]["spatial"]["placements"][0]["x"], 0.8)
+
+	def test_changed_reads_are_refused(self) -> None:
+		seed = load_json(ROOT / register.REGISTER_SEED)
+
+		def move(page: str, read: str, axis: int, offset: float) -> dict:
+			changed = copy.deepcopy(seed)
+			changed["pages"][page]["reads"][read]["pixel"][axis] += offset
+			return changed
+
+		beyond = copy.deepcopy(seed)
+		beyond["along"]["trough"]["parts"]["trough-1"] = 950
+		letter = copy.deepcopy(seed)
+		letter["pages"]["wiring"]["reads"]["gi-g1"]["note"] = "circuit letter V"
+		swapped = copy.deepcopy(seed)
+		reads = swapped["pages"]["wiring"]["reads"]
+		reads["gi-y1"]["pixel"], reads["gi-y4"]["pixel"] = reads["gi-y4"]["pixel"], reads["gi-y1"]["pixel"]
+		for name, changed in (
+			("gi-y7", move("board", "gi-y7", 0, 60)), ("slot-57", move("board", "slot-57", 0, 60)), ("aux-1", move("drill", "aux-1", 0, 60)), ("trough-left", move("board", "trough-left", 0, 60)),
+			("time-machine", move("map", "disc", 1, 80)), ("dome-12", move("map", "Q12", 0, 2000)), ("trough-1", beyond), ("gi-g1", letter), ("gi-y1", swapped),
+		):
+			with self.subTest(name), mock.patch.object(register, "load_json", side_effect=lambda path, changed=changed: changed if path.name.endswith("-register.json") else load_json(path)):
+				with self.assertRaisesRegex(ValueError, name):
+					register.measure()
 
 	def test_schema_validation_and_catalog(self) -> None:
 		errors = validate_machine(self.definition, ROOT)
 		self.assertEqual(errors, [])
 
 		cat_machine = next(m for m in self.catalog["machines"] if m["id"] == "stern.austin-powers.2001")
-		self.assertEqual(cat_machine["completion_score"], 88)
+		self.assertEqual(cat_machine["completion_score"], 94)
 		self.assertEqual(cat_machine["coverage_status"], "partial")
 		mapped = sorted(d["id"] for d in self.catalog["drivers"] if d["machine_id"] == "stern.austin-powers.2001")
 		self.assertEqual(mapped, list(curator.DRIVER_IDS))
@@ -142,6 +205,11 @@ class AustinPowersTests(unittest.TestCase):
 		self.assertEqual(by_label["austin-gameplay: Left Flipper Button switch 84"]["active_solenoid_addresses"], [47, 48])
 		self.assertEqual(by_label["austin-gameplay: Right Flipper Button switch 82"]["active_solenoid_addresses"], [45, 46])
 
+		# The steps of the three UK posts change no public output
+		for step in (33, 34, 35):
+			fired_step = by_label[f"austin-single-coil-test: Black ENTER on RUN: coil step {step} fired"]
+			self.assertEqual((fired_step["active_solenoid_addresses"], fired_step["transitioned_solenoid_addresses"]), ([], []))
+
 		# Single coil test sequential 1..32 coverage
 		fired = set()
 		for o in obs:
@@ -167,8 +235,15 @@ class AustinPowersTests(unittest.TestCase):
 			self.assertEqual(len(mf["files"]), curator.EXTRACTION_FILE_COUNT)
 			self.assertEqual(sum(int(f["size"]) for f in mf["files"]), curator.EXTRACTION_TOTAL_BYTES)
 			self.assertEqual(hashlib.sha256((extracted / "manifest.json").read_bytes()).hexdigest(), curator.EXTRACTION_MANIFEST_SHA256)
-			seed_res = subprocess.run([sys.executable, "-B", str(ROOT / "tools/austin_spatial_seed.py"), "--extracted", str(extracted), "--vpx", str(vpx_file), "--obj", str(obj_file), "--check"], capture_output=True, text=True)
-			self.assertEqual(seed_res.returncode, 0, seed_res.stderr or seed_res.stdout)
+			for name, item in load_json(ROOT / register.SPATIAL_SEED)["objects"].items():
+				value = next(iter(json.loads((extracted / "gameitems" / f"{item['type']}.{name}.json").read_bytes().decode("utf-8-sig")).values()))
+				if item["type"] == "Wall":
+					x, y = (sum(point[axis] for point in value["drag_points"]) / len(value["drag_points"]) for axis in ("x", "y"))
+				else:
+					point = value.get("center") or value.get("position") or {"x": value.get("pos_x"), "y": value.get("pos_y")}
+					x, y = point["x"], point["y"]
+				self.assertEqual((item["x"], item["y"]), (round(x / curator.PLAYFIELD_WIDTH, 6), round(y / curator.PLAYFIELD_HEIGHT, 6)), name)
+		register.verify_external()
 		manuals_root = os.environ.get("PINMAME_MANUALS_ROOT")
 		if manuals_root:
 			pdf_file = Path(manuals_root) / "by-machine/stern.austin-powers.2001/ipdb-4504" / curator.MANUAL_NAME

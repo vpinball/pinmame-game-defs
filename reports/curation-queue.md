@@ -75,7 +75,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 69 | 2002 | Monopoly (Coin Dropper) | Stern | partial | 6% |
 | 70 | 2002 | Playboy | Stern | partial | 13% |
 | 71 | 2002 | RollerCoaster Tycoon | Stern | partial | 19% |
-| 72 | 2001 | Austin Powers | Stern | partial | 88% |
+| 72 | 2001 | Austin Powers | Stern | partial | 94% |
 | 73 | 2001 | High Roller Casino | Stern | partial | 13% |
 | 74 | 2001 | Monopoly | Stern | author_ready | 100% |
 | 75 | 2001 | NFL | Stern | partial | 13% |

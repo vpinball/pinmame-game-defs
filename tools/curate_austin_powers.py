@@ -2,8 +2,7 @@
 """Curate the physical Stern Austin Powers (2001) machine definition.
 
 Deterministic, side-effect-free builder that embeds every reviewed switch, solenoid, flasher, lamp, GI,
-mechanism, and variant fact alongside the committed spatial seed (``tools/seeds/stern/austin-powers-2001-spatial.json``)
-and derived runtime evidence (``evidence/runtime/whitestar/austin-service-tests-and-gameplay.json``).
+mechanism, and variant fact alongside the measured placements (``tools/austin_powers_register.py``) and derived runtime evidence (``evidence/runtime/whitestar/austin-service-tests-and-gameplay.json``).
 ``--check`` refuses drift; ``--regenerate`` writes the partial definition, knowledge note, and spatial reports.
 """
 
@@ -19,9 +18,11 @@ from typing import Any
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT / "src") not in sys.path:
-	sys.path.insert(0, str(ROOT / "src"))
+for _path in (ROOT / "src", ROOT / "tools"):
+	if str(_path) not in sys.path:
+		sys.path.insert(0, str(_path))
 
+import austin_powers_register as register  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text  # noqa: E402
 
 MACHINE_ID = "stern.austin-powers.2001"
@@ -29,7 +30,6 @@ PARTIAL_PATH = ROOT / "machines/partial/stern/austin-powers-2001.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/stern/austin-powers-2001.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/stern/austin-powers-2001.md"
 KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/stern/austin-powers-2001.md"
-SPATIAL_SEED_PATH = ROOT / "tools/seeds/stern/austin-powers-2001-spatial.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/stern/austin-powers-2001.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/stern/austin-powers-2001.md"
 RUNTIME_EVIDENCE_PATH = "evidence/runtime/whitestar/austin-service-tests-and-gameplay.json"
@@ -114,49 +114,6 @@ def provenance(status: str, *refs: str) -> dict[str, Any]:
 
 def not_applicable(reason: str, *refs: str) -> dict[str, Any]:
 	return {"status": "not_applicable", "reason": reason, "provenance": provenance("validated", *refs)}
-
-
-def _placement_note(kind: str, address: int) -> str:
-	seed = _spatial_seed()
-	bucket = {"switch": "switches", "solenoid": "solenoids", "lamp": "lamps"}[kind]
-	entries = seed[bucket].get(str(address)) or []
-	if not entries:
-		return ""
-	parts = []
-	for entry in entries:
-		text = f"{entry['vpx_type']} {entry['object']}"
-		if entry.get("coord_source") == "world_obj_bounds":
-			text += " (world-space OBJ bounds center)"
-		if entry.get("projection"):
-			text += f" [projection: {entry['projection']}]"
-		if entry.get("note"):
-			text += f" ({entry['note']})"
-		parts.append(text)
-	return " Placement from retained table: " + ", ".join(parts) + "."
-
-
-def _spatial_seed() -> dict[str, Any]:
-	return load_json(SPATIAL_SEED_PATH)
-
-
-def located(kind: str, address: int, device_id: str, role: str) -> dict[str, Any] | None:
-	seed = _spatial_seed()
-	bucket = {"switch": "switches", "solenoid": "solenoids", "lamp": "lamps"}[kind]
-	entries = seed[bucket].get(str(address))
-	if not entries:
-		return None
-	placements = []
-	for idx, entry in enumerate(entries, start=1):
-		pid = f"{device_id}.{role}.{idx}" if len(entries) > 1 else f"{device_id}.{role}"
-		placements.append({
-			"id": pid,
-			"role": role,
-			"space": "playfield",
-			"x": entry["x"],
-			"y": entry["y"],
-			"provenance": provenance("observed", VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE),
-		})
-	return {"status": "observed", "placements": placements}
 
 
 def _device(
@@ -335,10 +292,7 @@ def _dedicated_switch(address: int) -> dict[str, Any]:
 	refs: tuple[str, ...] = (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, VPM_LIBRARY_SOURCE)
 	if address in (-2, -1, 0, 82, 84):
 		refs += (RUNTIME_SOURCE,)
-	spatial = located("switch", address, identifier, "sensor") if address in (81, 83) else not_applicable("cabinet_or_service", MANUAL_SOURCE)
-	if address in (81, 83):
-		refs += (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
-		notes += _placement_note("switch", address)
+	spatial = None if address in (81, 83) else not_applicable("cabinet_or_service", MANUAL_SOURCE)
 	return _device(
 		identifier, label, "switch", SWITCH_GROUP, address, "used", refs,
 		aliases=aliases, roles=list(roles), normally_closed=nc, pulse=False,
@@ -394,7 +348,7 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 	elif address == 26:
 		notes += " Table defect in retained 1.01 script: Sub Sw26Hit omits the underscore (Sw26_Hit), leaving sw26 unbound in 1.01."
 	elif address == 52:
-		notes += " Table omission in retained 1.01 script: switch 52 is not bound in 1.01; projected onto Primitive AustinDancerP."
+		notes += " Table omission in retained 1.01 script: switch 52 is not bound in 1.01."
 	elif address in (59, 62):
 		physical["quantity"] = 2
 		notes += " Two parallel leaf switches (180-5054-00) share this matrix address."
@@ -408,10 +362,8 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 		physical["location"] = "coin door" if "Coin Door" in mounting else "cabinet"
 		spatial = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 	else:
-		spatial = located("switch", address, identifier, "sensor")
-		if spatial:
-			refs += (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
-			notes += _placement_note("switch", address)
+		spatial = None
+		refs += (VPX_SCRIPT_SOURCE,)
 	physical["notes"] = notes
 	initial_active = True if address in (11, 12, 13, 14, 23, 43) else None
 	return _device(
@@ -514,21 +466,20 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		refs: tuple[str, ...] = (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, RUNTIME_SOURCE)
 		notes = f"Manual PDF pp. 34-35: #{q} {printed} (Q{q}, {part}). Confirmed in austin-single-coil-test."
 		if q == 5:
-			notes += " Spatial omitted: manual specifies 1 #89 bulb behind Time Machine, whereas retained 1.01 table drives two flanking lights F105/F105a."
+			notes += " The manual gives one #89 bulb behind the Time Machine; the retained 1.01 table drives two flanking lights F105/F105a."
 		elif q == 24:
 			notes += " Table defect in retained 1.01 script: SolCallBack(24) plays fx_knocker, whereas manual pp. 34, 35, 112 prove Q24 is Optional Coin Meter. Note: in austin-gameplay (coins on 5, Start 54) and austin-single-coil-test step 24, austin 3.02 pulses public 17, 18, 19, 20, 21, and 24 together."
 		elif q == 27:
-			notes += " Spatial omitted: retained 1.01 table places FlasherLight27/F127a on the right side (776.1, 734.1), whereas manual p. 33 places #27 on upper-left."
+			notes += " The retained 1.01 table puts FlasherLight27/F127a on the right side (776.1, 734.1), whereas manual p. 33 puts #27 on the upper left."
 		elif q == 31:
-			notes += " Spatial omitted: manual pp. 33 and 35 specify 2x #89 bulbs in the pop bumpers, whereas retained 1.01 table models only 1 light FlasherLight31."
+			notes += " The manual (pp. 33 and 35) gives two #89 bulbs between the pop bumpers; the retained 1.01 table models only one light, FlasherLight31."
 		if q in (15, 16):
 			notes += f" Whitestar PinMAME removes Q{q} from public {q} and publishes it via lower-flipper callback {pub} (power bit {pub - 1})."
 			refs += (VPM_LIBRARY_SOURCE,)
 
-		spatial = not_applicable("cabinet_or_service", MANUAL_SOURCE) if q == 24 else located("solenoid", pub, identifier, "emitter" if kind == "flasher" else "effect")
-		if spatial and spatial["status"] == "observed":
-			refs += (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
-			notes += _placement_note("solenoid", pub)
+		spatial = not_applicable("cabinet_or_service", MANUAL_SOURCE) if q == 24 else None
+		if spatial is None:
+			refs += (VPX_SCRIPT_SOURCE,)
 		physical: dict[str, Any] = {"part_number": part, "quantity": qty, "notes": notes}
 		wiring = {
 			"board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -558,19 +509,25 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		spatial=not_applicable("unused", CORE_SOURCE),
 	))
 
-	# UK-only Solenoid Expander 520-5192-00 on J3 (U206 bits 3-5 -> public 33-35; se.c:845 high = coil on)
+	# UK-only Solenoid Expander 520-5192-00: the bit order of the CPU ROM and of the board's schematic
+	never = (
+		"The CPU ROM drives the three posts from bits 0-2 of its latch at $2006 (U201, AUX OUT) and holds the strobes of $200B (U206) high, but PinMAME 46e1a01a builds this game with SE_BOARDID_520_5192_00_J3 and so takes public "
+		"33-35 from those strobes. They read a constant 1 and never follow the posts."
+	)
+	pins = (
+		"The expander's schematic (p. 149) takes this output from {own}, in the order of the ROM's bits; the coil chart and the wiring page (pp. 34-35) print {other} for it."
+	)
 	aux_defs = [
-		(33, "device.aux3-uk-right-up-down-post", "UK Right Up/Down Post (Aux 3 / Left per p. 149)", "AUX 3: RIGHT UP/DOWN POST", "Q3", "J3-P9", "26-1200 / 090-5044-00T", "conflicted", "U206 D3 (BSTB) -> se.c:848 bit 0 -> public 33 (high = coil on; idles high on non-UK machines). Conflicted (conflict.uk-aux-posts-33-35-pinout): manual pp. 34-35 wire J3-P9 to Q3/AUX 3 (Right), whereas the 520-5192-00 schematic on p. 149 wires CN1-1 (J3-P9) to Q1/AUX 1 (Left)."),
-		(34, "device.aux2-uk-center-up-down-post", "UK Center Up/Down Post (Aux 2)", "AUX 2: CENTER UP/DOWN POST", "Q2", "J3-P10", "23-1100 / 090-5030-00T", "validated", "U206 D4 (CSTB) -> se.c:848 bit 1 -> public 34 (high = coil on; idles high on non-UK machines). Both manual pp. 34-35 and p. 149 agree J3-P10 -> CN1-2 -> Q2 -> CN2-4 RED -> AUX 2 Center Up/Down Post (500-6293-00)."),
-		(35, "device.aux1-uk-left-up-down-post", "UK Left Up/Down Post (Aux 1 / Right per p. 149)", "AUX 1: LEFT UP/DOWN POST", "Q1", "J3-P11", "26-1200 / 090-5044-00T", "conflicted", "U206 D5 (DSTB) -> se.c:848 bit 2 -> public 35 (high = coil on; idles high on non-UK machines). Conflicted (conflict.uk-aux-posts-33-35-pinout): manual pp. 34-35 wire J3-P11 to Q1/AUX 1 (Left), whereas the 520-5192-00 schematic on p. 149 wires CN1-4 (J3-P11) to Q3/AUX 3 (Right)."),
+		(33, "device.aux1-uk-left-up-down-post", "Left Outlane Ball Deflector (UK)", "AUX 1: LEFT UP/DOWN POST", "Q1", "J3-P9", "26-1200 / 090-5044-00T", f"Bit 0, which the left cabinet button 1 starts. {pins.format(own='CN1-1 (J3-P9)', other='J3-P11')}"),
+		(34, "device.aux2-uk-center-up-down-post", "Center Up/Down Post (UK)", "AUX 2: CENTER UP/DOWN POST", "Q2", "J3-P10", "23-1100 / 090-5030-00T", "Bit 1, which either cabinet button starts while the other is held. Assembly 500-6293-00; pp. 34-35 and 149 agree on J3-P10."),
+		(35, "device.aux3-uk-right-up-down-post", "Right Outlane Ball Deflector (UK)", "AUX 3: RIGHT UP/DOWN POST", "Q3", "J3-P11", "26-1200 / 090-5044-00T", f"Bit 2, which the right cabinet button 8 starts. {pins.format(own='CN1-4 (J3-P11)', other='J3-P9')}"),
 	]
-	for pub, ident, label, printed, q_tr, conn, part, st, notes in aux_defs:
+	for pub, ident, label, printed, q_tr, conn, part, bit in aux_defs:
 		items.append(_device(
-			ident, label, "coil", SOLENOID_GROUP, pub, "optional", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE),
-			status=st,
+			ident, label, "coil", SOLENOID_GROUP, pub, "optional", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, ROM_SOURCE, RUNTIME_SOURCE),
 			aliases=[{"namespace": "pinmame.solenoid", "value": str(pub)}, {"namespace": "manual.label", "value": printed}],
-			physical={"part_number": part, "quantity": 1, "notes": notes},
-			wiring={"board": "UK Solenoid Expander PC Board 520-5192-00 (on I/O Board J3)", "driver_transistor": q_tr, "control_connection": conn, "power_wire": "BRN", "power_connection": "J7-P1", "nominal_voltage_v": 20, "voltage_type": "dc"},
+			physical={"part_number": part, "quantity": 1, "notes": f"Only UK machines have it. {bit} {never} Step {pub} of the Single Coil Test names it {printed} and changes no public output when it fires."},
+			wiring={"board": "UK Solenoid Expander PC Board 520-5192-00", "driver_transistor": q_tr, "control_connection": conn, "power_wire": "BRN", "power_connection": "J7-P1", "nominal_voltage_v": 20, "voltage_type": "dc"},
 		))
 
 	# Unused / reserved / synthetic power-phase slots
@@ -719,13 +676,11 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			notes += " Mounted in the cabinet front top molding (off-playfield, below apron on PDF p. 37)."
 			spatial = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 		elif n == 54:
-			notes += " Spatial omitted: manual p. 37 draws 2x #555 bulbs flanking Dr. Evil, whereas retained 1.01 table places a single Light54 in the pop bumpers."
+			notes += " The manual (p. 37) draws two #555 bulbs at Dr. Evil; the retained 1.01 table puts a single Light54 between the pop bumpers, at the insert of flasher Q31."
 			spatial = None
 		else:
-			spatial = located("lamp", n, ident, "emitter")
-			if spatial:
-				refs += (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
-				notes += _placement_note("lamp", n)
+			spatial = None
+			refs += (VPX_SCRIPT_SOURCE,)
 		part_no = "165-5002-00" if bulb == "#555" else "165-5000-44"
 		items.append(_device(
 			ident, label, "lamp", LAMP_GROUP, n, "used", refs,
@@ -744,8 +699,7 @@ def gi_outputs() -> list[dict[str, Any]]:
 		"GRN/WHT-GRN, 10x #44 Bottom Playfield + 2x #555 Coin Door), Circuit 4 (V, F27, VIO/WHT-VIO, 12x #44 Upper & "
 		"Mid Right Playfield + 1x #555 Above Playfield Spotlight on Right Ramp). Total 49 bulbs (37 playfield, 10 "
 		"backbox light board, 2 coin door). PinMAME publishes aggregate GI channel 0 (observed active in austin-gameplay "
-		"and austin-stacking-opto). Spatial omitted because retained 1.01 table models only 27 playfield GILights "
-		"against 37 physical playfield bulbs."
+		"and austin-stacking-opto). The retained 1.01 table models only 27 of the 37 playfield bulbs."
 	)
 	return [_device(
 		"gi.relay", "General Illumination Relay", "gi", GI_GROUP, 0, "used",
@@ -816,8 +770,8 @@ def mechanisms() -> list[dict[str, Any]]:
 		_mechanism("uk-post-save", "UK-only Post Save up/down posts", "other",
 			["device.aux1-uk-left-up-down-post", "device.aux2-uk-center-up-down-post", "device.aux3-uk-right-up-down-post"],
 			[s(1), s(8)],
-			"Optional UK-only Solenoid Expander Board 520-5192-00 on I/O Board J3 driving Left/Right Outlane Ball Deflectors (500-5788-02, Aux 1 public 35 / Aux 3 public 33) and Center Up/Down Post (500-6293-00, Aux 2 public 34) from UK cabinet buttons Sw. 1 and Sw. 8.",
-			(MANUAL_SOURCE, CORE_SOURCE)),
+			"Only UK machines have it: Solenoid Expander Board 520-5192-00 drives the ball deflectors before the left (500-5788-02, Aux 1) and right outlane (Aux 3) and the up/down post between the flippers (500-6293-00, Aux 2). In the CPU ROM the left cabinet button Sw. 1 raises the left deflector, the right button Sw. 8 the right one, and either raises the center post while the other is held. The deflectors are not the adjustable outlane posts, fixed posts with a rubber that every machine has. PinMAME's public 33-35 read a constant 1 and never follow these coils, so a recreation has to raise them from the two buttons itself.",
+			(MANUAL_SOURCE, CORE_SOURCE, ROM_SOURCE)),
 	]
 
 
@@ -949,7 +903,7 @@ def source_records() -> list[dict[str, Any]]:
 			"id": VPX_TABLE_SOURCE, "kind": "vpx_table", "known_working": True,
 			"uri": "external:pinmame-vpx-sources/stern/austin-powers-2001/" + quote(TABLE_NAME),
 			"original_filename": TABLE_NAME, "sha256": TABLE_SHA256,
-			"locator": f"Retained Javier / 32Assassin / Ninuzzu VPX 1.01 table ({TABLE_BOUNDS}); world-space OBJ export SHA-256 {WORLD_OBJ_SHA256}; placement seed tools/seeds/stern/austin-powers-2001-spatial.json.",
+			"locator": f"Retained Javier / 32Assassin / Ninuzzu VPX 1.01 table ({TABLE_BOUNDS}); world-space OBJ export SHA-256 {WORLD_OBJ_SHA256}. It is used only for parts that a bare board or a factory drawing puts at the same place; {register.SPATIAL_SEED} lists the objects.",
 			"license": "NOASSERTION", "attribution": "Javier, 32Assassin, DStruct, Francisco666, Rom, ClarkKent, Ninuzzu", "rights": "NOASSERTION",
 		},
 		{
@@ -982,7 +936,8 @@ def source_records() -> list[dict[str, Any]]:
 		},
 		{
 			"id": ROM_SOURCE, "kind": "rom_static_analysis", "uri": "external:vpinmame-roms/austin.zip", "revision": "3.02", "sha256": ROM_ARCHIVE_SHA256,
-			"locator": "User-authorized read-only archive austin.zip (CPU 3.02 / Display 3.00 English) booted in all three harness runs; ROM bytes remain external.",
+			"locator": "User-authorized read-only archive austin.zip (CPU 3.02 / Display 3.00 English) booted in all three harness runs; ROM bytes remain external. Static analysis of apcpu.302, CPU ROM page 6: the coil routine at $A8B1 writes $200B with bits 1-5 forced high and bits 0, 1 and 2 of $2006 from the timers $015F, $0160 and $0161; the handler of the left cabinet button at $BA97 starts $015F, that of the right button at $BACD starts $0161, and either starts $0160 while the other is held, all only when the setting at $1E53 is on. "
+			f"The listing is retained as external:pinmame-review-artifacts/{load_json(ROOT / register.REGISTER_SEED)['retained_artifacts']['directory']}/uk-post-routine.txt.",
 			"license": "NOASSERTION", "attribution": "Stern Pinball game code; ROM bytes remain external",
 		},
 		{
@@ -1014,7 +969,7 @@ def build() -> dict[str, Any]:
 		},
 		"coverage": {
 			"status": "partial",
-			"missing": ["spatial_placement", "unresolved_conflicts"],
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
@@ -1033,25 +988,11 @@ def build() -> dict[str, Any]:
 		"displays": displays(),
 		"mechanisms": mechanisms(),
 		"relationships": [],
-		"sources": source_records(),
+		"sources": source_records() + register.sources(),
 		"knowledge": {"path": "knowledge/stern/austin-powers-2001.md", "status": "complete"},
-		"conflicts": [
-			{
-				"id": "conflict.uk-aux-posts-33-35-pinout",
-				"path": "outputs.device.aux3-uk-right-up-down-post",
-				"description": (
-					"Pinned PinMAME se.c:845-851 maps I/O Board U206 bits 3-5 ((data & 0x38) >> 3, high = coil on) to public solenoids 33 (BSTB / J3-P9), "
-					"34 (CSTB / J3-P10), and 35 (DSTB / J3-P11). The official Austin Powers manual contradicts itself on which outlane deflector J3-P9 and J3-P11 "
-					"drive: Coils Detailed Chart Table (PDF p. 34) and Backbox I/O Power Driver Wiring (PDF p. 35) wire J3-P9 (BRN-WHT) to Q3 / AUX 3 (Right Up/Down Post) "
-					"and J3-P11 (BLU-WHT) to Q1 / AUX 1 (Left Up/Down Post), whereas the Solenoid Expander PC Board 520-5192-00 schematic (PDF p. 149) wires CN1-1 (J3-P9) "
-					"to D1/R1/Q1/CN2-5 WHT (AUX 1 Left) and CN1-4 (J3-P11) to D3/R3/Q3/CN2-3 ORG (AUX 3 Right). Both pages agree J3-P10 -> CN1-2 -> Q2 -> AUX 2 Center (public 34). "
-					"Resolution path: run austin 3.02 in PinMAME with UK DIP SW300 positions 2, 3, and 4 ON, press UK Left Button (Sw. 1) and UK Right Button (Sw. 8) separately, "
-					"and record whether Sw. 1 drives public 33 or 35 (and verify harness pinout on a UK Austin Powers machine)."
-				),
-				"source_refs": [MANUAL_SOURCE, CORE_SOURCE],
-			}
-		],
+		"conflicts": [],
 	}
+	register.apply(definition, register.measure())
 	ids = [d["id"] for d in definition["inputs"] + definition["outputs"]]
 	dups = sorted({i for i in ids if ids.count(i) > 1})
 	if dups:
@@ -1065,6 +1006,7 @@ def build() -> dict[str, Any]:
 
 
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
+	measured = register.measure()
 	devices = definition["inputs"] + definition["outputs"]
 	statuses: dict[str, list[str]] = {"validated": [], "observed": [], "candidate": []}
 	without: list[str] = []
@@ -1094,7 +1036,6 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"embedded_script_sha256": SCRIPT_SHA256,
 			"world_obj_sha256": WORLD_OBJ_SHA256,
 			"manual_sha256": MANUAL_SHA256,
-			"spatial_seed_sha256": _file_sha256(SPATIAL_SEED_PATH),
 		},
 		"extraction": {
 			"fail_closed": True,
@@ -1106,21 +1047,9 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"placement_status": {k: sorted(v) for k, v in statuses.items()},
 		"not_applicable_device_count": na_count,
 		"without_placements": sorted(without),
-		"projection_classes": {
-			"switch": "Direct VPX object centers (triggers, walls, hit targets, bumpers, kickers, spinner). Trough 11-15 projected onto Ballrelease; Dr. Evil limit switches 22-23 onto Sw24P world OBJ center; Laser Beam 43-44 onto PCannon world OBJ center; Dancing Austin 52 onto AustinDancerP world OBJ center; EOS 81/83 onto RightFlipper/LeftFlipper.",
-			"solenoid": "Direct VPX kickers, plunger, bumpers, slingshots, flippers, magnet, gate, and modelled #906 flasher domes (Primitive68/10/9/11) and #89 flasher lights (FlasherLight25/26/28/29/30). Mechanisms Q7/Q19/Q20/Q21/Q22 projected onto world-space OBJ bounds centers of AustinDancerP, Sw24P, TimeMachineP, PCannon, and Primitive_RampDiverter.",
-			"lamp": "Direct script-bound Light centers for 68 of 69 playfield lamps (pop bumper lamps 13-15 use smaller-radius Bumper*_Flasher_a). Lamp 53 (Fire Button) is cabinet not_applicable; Lamp 54 (Dr. Evil Spotlight X2) is withheld.",
-		},
-		"unresolved_geometry": [
-			"Flasher Q5 (Time Machine, manual qty 1) is withheld because the retained 1.01 table drives two flanking lights F105/F105a.",
-			"Flasher Q27 (Left Ramp, manual qty 1) is withheld because the retained 1.01 table places FlasherLight27/F127a on the right side (776.1, 734.1) opposite to manual PDF p. 33.",
-			"Flasher Q31 (Pops X2, manual qty 2) is withheld because the retained 1.01 table models only a single FlasherLight31.",
-			"Lamp 54 (Dr. Evil Spotlight X2, manual qty 2 flanking Dr. Evil on PDF p. 37) is withheld because the retained 1.01 table models only a single Light54 in the pop bumpers.",
-			"Optional UK-only Aux coils 33-35 (Post Save Up/Down Posts) are absent from the US-layout table and PDF p. 33.",
-			"General Illumination channel 0 (49 physical bulbs: 37 playfield, 10 backbox light board, 2 coin door on PDF p. 107) is withheld because the retained 1.01 table models only 27 playfield GILights.",
-			"All retained-table placements remain observed pending an independent drawing-callout fit (tools/drawing_callouts.py) or second independent factory-layout table.",
-		],
-		"promotion_decision": "partial: 15 of 16 coverage requirements are validated (zero unresolved conflicts); spatial_placement remains in coverage.missing due to unlocated Q5/Q27/Q31 flashers, Lamp 54, UK Aux 33-35, GI channel 0, and single-table observed status.",
+		"register": register.report(measured),
+		"blockers": register.blockers(definition, measured),
+		"promotion_decision": "partial: the observed placements keep spatial_placement in coverage.missing.",
 	}
 
 
@@ -1137,12 +1066,15 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines.append(f"- used/optional devices with no placement record: {len(report['without_placements'])}")
 	for item in report["without_placements"]:
 		lines.append(f"  - `{item}`")
-	lines += ["", "## Projection classes", ""]
-	for k, v in report["projection_classes"].items():
-		lines.append(f"- **{k}:** {v}")
-	lines += ["", "## Unresolved physical geometry", ""]
-	for item in report["unresolved_geometry"]:
-		lines.append(f"- {item}")
+	figures = report["register"]
+	lines += ["", "## Pages", "", f"Every measured part agrees with its check within {figures['limit']} of the playfield. The register is `{figures['seed']}`.", ""]
+	for name, page in figures["pages"].items():
+		fit = f" {page['controls']} controls; leaving each out in turn misses by at most {page['leave_one_out_max']:.4f}." if "leave_one_out_max" in page else ""
+		lines.append(f"- **{name}:** {page['locator']}{fit}")
+	drawn = [*figures["drawn"], *(name for group in figures["along"].values() for name, place in group["places"].items() if "check" not in place)]
+	lines += ["", f"These parts rest on one drawing or, for the trough, on its side view alone: {', '.join(f'`{name}`' for name in drawn)}.", "", "## Blockers", ""]
+	for item in report["blockers"]:
+		lines.append(f"- {', '.join(f'`{name}`' for name in item['placements'])}: {item['blocker']}")
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
 	return "\n".join(lines)
 
