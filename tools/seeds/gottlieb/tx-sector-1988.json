@@ -25,21 +25,16 @@
       "address_enumeration": "validated",
       "catalog_identity": "validated",
       "display_inventory": "validated",
-      "mechanisms": "observed",
-      "physical_wiring": "observed",
+      "mechanisms": "validated",
+      "physical_wiring": "validated",
       "recreation_knowledge": "validated",
-      "runtime_observation": "observed",
-      "semantic_naming": "observed",
-      "spatial_placement": "observed",
+      "runtime_observation": "validated",
+      "semantic_naming": "validated",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "input_semantics",
-      "output_semantics",
-      "polarity",
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -190,7 +185,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -222,7 +217,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -254,7 +249,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -286,7 +281,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -318,7 +313,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -350,7 +345,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -382,7 +377,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -416,6 +411,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.slam-tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -442,16 +440,16 @@
           "value": "000"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 0,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-0",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 00",
+      "label": "Not Used Matrix Position 00",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -459,7 +457,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -477,16 +485,16 @@
           "value": "001"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 1,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-1",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 01",
+      "label": "Not Used Matrix Position 01",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -494,7 +502,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -512,16 +530,16 @@
           "value": "002"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 2,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-2",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 02",
+      "label": "Not Used Matrix Position 02",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -529,7 +547,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -547,16 +575,16 @@
           "value": "003"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 3,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-3",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 03",
+      "label": "Not Used Matrix Position 03",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -564,7 +592,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -582,16 +620,16 @@
           "value": "004"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 4,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-4",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 04",
+      "label": "Not Used Matrix Position 04",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -599,7 +637,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -617,16 +665,16 @@
           "value": "005"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 5,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-5",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 05",
+      "label": "Not Used Matrix Position 05",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -634,7 +682,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -708,7 +766,7 @@
       "normally_closed": false,
       "physical": {
         "location": "cabinet or coin door",
-        "notes": "Cabinet diagram printed46; direct host writes with keyboard handling off.",
+        "notes": "Cabinet diagram folio 46; direct host writes with keyboard handling off.",
         "quantity": 1,
         "switch_type": "button"
       },
@@ -720,6 +778,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -742,16 +803,16 @@
           "value": "010"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 10,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-10",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 10",
+      "label": "Not Used Matrix Position 10",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -759,7 +820,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -773,16 +844,16 @@
           "value": "011"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 11,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-11",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 11",
+      "label": "Not Used Matrix Position 11",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -790,7 +861,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -804,16 +885,16 @@
           "value": "012"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 12,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-12",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 12",
+      "label": "Not Used Matrix Position 12",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -821,7 +902,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -835,16 +926,16 @@
           "value": "013"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 13,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-13",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 13",
+      "label": "Not Used Matrix Position 13",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -852,7 +943,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -866,16 +967,16 @@
           "value": "014"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 14,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-14",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 14",
+      "label": "Not Used Matrix Position 14",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -883,7 +984,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -897,16 +1008,16 @@
           "value": "015"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 15,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-15",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 15",
+      "label": "Not Used Matrix Position 15",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -914,7 +1025,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -980,7 +1101,7 @@
       "normally_closed": false,
       "physical": {
         "location": "cabinet or coin door",
-        "notes": "Cabinet diagram printed46; direct host writes with keyboard handling off.",
+        "notes": "Cabinet diagram folio 46; direct host writes with keyboard handling off.",
         "quantity": 1,
         "switch_type": "unknown"
       },
@@ -992,6 +1113,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -1014,16 +1138,16 @@
           "value": "020"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 20,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-20",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 20",
+      "label": "Not Used Matrix Position 20",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -1031,7 +1155,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -1045,16 +1179,16 @@
           "value": "021"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 21,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-21",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 21",
+      "label": "Not Used Matrix Position 21",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -1062,7 +1196,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -1076,16 +1220,16 @@
           "value": "022"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 22,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-22",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 22",
+      "label": "Not Used Matrix Position 22",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -1093,7 +1237,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -1107,16 +1261,16 @@
           "value": "023"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 23,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-23",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 23",
+      "label": "Not Used Matrix Position 23",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -1124,7 +1278,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -1138,16 +1302,16 @@
           "value": "024"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 24,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-24",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 24",
+      "label": "Not Used Matrix Position 24",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -1155,7 +1319,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -1169,16 +1343,16 @@
           "value": "025"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 25,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-25",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 25",
+      "label": "Not Used Matrix Position 25",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -1186,7 +1360,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -1200,16 +1384,16 @@
           "value": "026"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 26,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-26",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 26",
+      "label": "Not Used Matrix Position 26",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "Strobes 0 to 2 carry no playboard wire: the switch matrix sheet prints their strobe lines with empty wire boxes and their cells as bare SW contacts without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -1217,7 +1401,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -1242,7 +1436,7 @@
       "normally_closed": false,
       "physical": {
         "location": "cabinet or coin door",
-        "notes": "Cabinet diagram printed46; direct host writes with keyboard handling off.",
+        "notes": "Cabinet diagram folio 46; direct host writes with keyboard handling off.",
         "quantity": 1,
         "switch_type": "unknown"
       },
@@ -1254,6 +1448,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -1276,16 +1473,16 @@
           "value": "030"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 30,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-30",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 30",
+      "label": "Not Used Matrix Position 30",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "On strobe 3 the switch matrix sheet draws a diode and a description only at 35 and 36, the two return rollovers; this cell is a bare SW contact without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -1293,7 +1490,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -1307,16 +1514,16 @@
           "value": "031"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 31,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-31",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 31",
+      "label": "Not Used Matrix Position 31",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "On strobe 3 the switch matrix sheet draws a diode and a description only at 35 and 36, the two return rollovers; this cell is a bare SW contact without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -1324,7 +1531,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -1338,16 +1555,16 @@
           "value": "032"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 32,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-32",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 32",
+      "label": "Not Used Matrix Position 32",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "On strobe 3 the switch matrix sheet draws a diode and a description only at 35 and 36, the two return rollovers; this cell is a bare SW contact without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -1355,7 +1572,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -1369,16 +1596,16 @@
           "value": "033"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 33,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-33",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 33",
+      "label": "Not Used Matrix Position 33",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "On strobe 3 the switch matrix sheet draws a diode and a description only at 35 and 36, the two return rollovers; this cell is a bare SW contact without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -1386,7 +1613,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -1400,16 +1637,16 @@
           "value": "034"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 34,
         "group": "pinmame.input.switch"
       },
       "id": "switch.address-34",
       "kind": "switch",
-      "label": "Unresolved Matrix Address 34",
+      "label": "Not Used Matrix Position 34",
       "physical": {
-        "notes": "Generic blank cell in the factory matrix; no physical function or non-fitment is established. Blank is not an unused declaration.",
+        "notes": "On strobe 3 the switch matrix sheet draws a diode and a description only at 35 and 36, the two return rollovers; this cell is a bare SW contact without diode, description or wire code. The playboard assignment list names no switch here, and the cabinet sheet's only contacts on strobes 0 to 3 are at returns 6 and 7 (06, 07, 16, 17, 27 and 37).",
         "switch_type": "unknown"
       },
       "provenance": {
@@ -1417,7 +1654,17 @@
           "manual.tx-sector",
           "pinmame.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       }
     },
     {
@@ -1442,7 +1689,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. The sheet leaves its wire box empty.",
         "part_number": "25824",
         "quantity": 1,
         "switch_type": "unknown"
@@ -1454,31 +1701,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.left-return-rollover.sw35",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.132,
-            "y": 0.6825
-          }
-        ],
-        "status": "observed"
-      },
-      "wiring": {
-        "board": "A3 master driver board",
-        "drive_connection": "A3J4-7",
-        "driver_transistor": "Q60 (2N6043)"
       }
     },
     {
@@ -1503,7 +1725,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. The sheet leaves its wire box empty.",
         "part_number": "25824",
         "quantity": 1,
         "switch_type": "unknown"
@@ -1515,31 +1737,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.right-return-rollover.sw36",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.772,
-            "y": 0.688
-          }
-        ],
-        "status": "observed"
-      },
-      "wiring": {
-        "board": "A3 master driver board",
-        "drive_connection": "A3J4-13",
-        "driver_transistor": "Q57 (MPS-U45), Q58 (2N3055)"
       }
     },
     {
@@ -1564,7 +1761,7 @@
       "normally_closed": false,
       "physical": {
         "location": "cabinet or coin door",
-        "notes": "Cabinet diagram printed46; direct host writes with keyboard handling off.",
+        "notes": "Cabinet diagram folio 46; direct host writes with keyboard handling off.",
         "quantity": 1,
         "switch_type": "unknown"
       },
@@ -1576,6 +1773,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -1609,7 +1809,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Observed XY projection onto the script-bound physical target; the underlying contact is not separately measured.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 011. Playboard connector A9 P3/J3-1. It stays closed while the target is down.",
         "part_number": "25682",
         "quantity": 1,
         "switch_type": "unknown"
@@ -1621,26 +1821,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.top-drop-target-1.sw40",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.409781,
-            "y": 0.31342
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -1665,7 +1845,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Observed XY projection onto the script-bound physical target; the underlying contact is not separately measured.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 055. Playboard connector A9 P4/J4-1. It stays closed while the target is down.",
         "part_number": "25682",
         "quantity": 1,
         "switch_type": "unknown"
@@ -1677,26 +1857,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.right-drop-target-1.sw41",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.596375,
-            "y": 0.391937
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -1721,7 +1881,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Observed XY projection onto the script-bound physical target; the underlying contact is not separately measured.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 111. Playboard connector A9 P5/J5-1. It stays closed while the target is down.",
         "part_number": "25817",
         "quantity": 1,
         "switch_type": "unknown"
@@ -1733,26 +1893,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.rollover-drop-target.sw42",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.215,
-            "y": 0.358875
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -1777,7 +1917,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 166.",
         "part_number": "22672",
         "quantity": 1,
         "switch_type": "unknown"
@@ -1789,26 +1929,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.left-ramp-rollunder.sw43",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.152,
-            "y": 0.2505
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -1833,7 +1953,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 155.",
         "part_number": "21137",
         "quantity": 1,
         "switch_type": "unknown"
@@ -1845,26 +1965,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.right-ramp-rollunder.sw44",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.83,
-            "y": 0.09925
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -1889,7 +1989,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 177.",
         "part_number": "18085",
         "quantity": 1,
         "switch_type": "unknown"
@@ -1901,26 +2001,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.top-left-hole.kickertre",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.1735,
-            "y": 0.0955
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -1945,7 +2025,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 377. Two rollovers in parallel, one in each outlane.",
         "part_number": "25824",
         "quantity": 2,
         "switch_type": "unknown"
@@ -1957,41 +2037,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.outside-rollovers.sw46l",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.059,
-            "y": 0.6825
-          },
-          {
-            "id": "switch.outside-rollovers.sw46r",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.847,
-            "y": 0.6885
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2016,7 +2061,7 @@
       "normally_closed": false,
       "physical": {
         "location": "cabinet or coin door",
-        "notes": "Cabinet diagram printed46; direct host writes with keyboard handling off.",
+        "notes": "Cabinet diagram folio 46; direct host writes with keyboard handling off.",
         "quantity": 1,
         "switch_type": "button"
       },
@@ -2028,6 +2073,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.start"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -2061,7 +2109,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Observed XY projection onto the script-bound physical target; the underlying contact is not separately measured.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 022. Playboard connector A9 P3/J3-2. It stays closed while the target is down.",
         "part_number": "25682",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2073,26 +2121,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.top-drop-target-2.sw50",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.448708,
-            "y": 0.290854
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2117,7 +2145,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Observed XY projection onto the script-bound physical target; the underlying contact is not separately measured.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 066. Playboard connector A9 P4/J4-2. It stays closed while the target is down.",
         "part_number": "25682",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2129,26 +2157,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.right-drop-target-2.sw51",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.626375,
-            "y": 0.417687
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2173,7 +2181,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 144.",
         "part_number": "21356",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2185,26 +2193,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.top-left-pop-bumper.bumper2",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.313,
-            "y": 0.1155
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2229,7 +2217,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Observed XY projection onto the script-bound physical target; the underlying contact is not separately measured.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 322.",
         "part_number": "25460Z",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2241,26 +2229,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.left-spot-target.sw53",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.056875,
-            "y": 0.163688
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2285,7 +2253,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Observed XY projection onto the script-bound physical target; the underlying contact is not separately measured.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 311.",
         "part_number": "25460Z",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2297,26 +2265,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.right-spot-target.sw54",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.86375,
-            "y": 0.372188
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2341,7 +2289,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 300.",
         "part_number": "18085",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2353,26 +2301,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.lower-left-hole.kickertre1",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.1275,
-            "y": 0.1715
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2398,10 +2326,10 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Script synthesizes this from TroughBalls; no individual contact coordinate is bound. It starts closed with three modeled balls.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 700. The second trough position. The script holds it closed while it counts enough balls in the trough and starts it closed with three balls.",
         "part_number": "25824",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
@@ -2433,9 +2361,10 @@
       "label": "Tilt",
       "normally_closed": false,
       "physical": {
-        "location": "cabinet tilt system",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Cabinet diagram shows parallel plumb-bob and ball-roll contacts; the playboard tilt part list alone does not establish total count.",
+        "location": "cabinet and playboard",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 777. Three contacts in parallel on one matrix address: the playboard tilt (with bracket), part 9141, and the plumb-bob and ball-roll tilt contacts in the cabinet, which the cabinet sheet draws in parallel at strobe 5 and return 7. Public 1 means that one of them is closed.",
         "part_number": "9141",
+        "quantity": 3,
         "switch_type": "tilt"
       },
       "provenance": {
@@ -2446,16 +2375,9 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.tx-sector"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
-      }
+      "roles": [
+        "cabinet.tilt"
+      ]
     },
     {
       "aliases": [
@@ -2479,7 +2401,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Observed XY projection onto the script-bound physical target; the underlying contact is not separately measured.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 033. Playboard connector A9 P3/J3-3. It stays closed while the target is down.",
         "part_number": "25683",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2491,26 +2413,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.top-drop-target-3.sw60",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.487635,
-            "y": 0.268288
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2535,7 +2437,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Observed XY projection onto the script-bound physical target; the underlying contact is not separately measured.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 077. Playboard connector A9 P4/J4-3. It stays closed while the target is down.",
         "part_number": "25683",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2547,26 +2449,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.right-drop-target-3.sw61",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.656375,
-            "y": 0.443437
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2591,7 +2473,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 133.",
         "part_number": "21353",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2603,26 +2485,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.top-right-pop-bumper.bumper3",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.531,
-            "y": 0.0925
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2647,7 +2509,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 344.",
         "part_number": "21137",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2659,26 +2521,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.shooter-ramp-rollunder.sw63",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.296,
-            "y": 0.342
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2703,7 +2545,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Observed XY projection onto the script-bound physical target; the underlying contact is not separately measured.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 355.",
         "part_number": "25460Z",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2715,26 +2557,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.top-spot-target.sw64",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.28526,
-            "y": 0.039839
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2759,7 +2581,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 366.",
         "part_number": "18085",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2771,26 +2593,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.top-right-hole.kickerpassagebottom",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.87025,
-            "y": 0.30675
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2816,7 +2618,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Script starts this closed, then clears it after SolOuthole. Drain center is an observed event-region anchor, not a measured contact.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 755. The script starts it closed and clears it after the outhole coil fires.",
         "part_number": "25825",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2828,26 +2630,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.outhole.drain",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.54,
-            "y": 0.936
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2912,7 +2694,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Observed XY projection onto the script-bound physical target; the underlying contact is not separately measured.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 044. Playboard connector A9 P3/J3-4. It stays closed while the target is down.",
         "part_number": "25681",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2924,26 +2706,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.top-drop-target-4.sw70",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.526399,
-            "y": 0.245485
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -2968,7 +2730,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. Observed XY projection onto the script-bound physical target; the underlying contact is not separately measured.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 088. Playboard connector A9 P4/J4-4. It stays closed while the target is down.",
         "part_number": "25681",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2980,26 +2742,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.right-drop-target-4.sw71",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.686875,
-            "y": 0.469187
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -3024,7 +2766,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 122.",
         "part_number": "21353",
         "quantity": 1,
         "switch_type": "unknown"
@@ -3036,26 +2778,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.bottom-pop-bumper.bumper1",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.463,
-            "y": 0.1905
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -3080,7 +2802,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 711.",
         "part_number": "18627",
         "quantity": 1,
         "switch_type": "unknown"
@@ -3092,26 +2814,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.left-spinner.sw73",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.32625,
-            "y": 0.24025
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -3136,7 +2838,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 722.",
         "part_number": "18627",
         "quantity": 1,
         "switch_type": "unknown"
@@ -3148,26 +2850,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.right-spinner.sw74",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.68425,
-            "y": 0.12525
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -3192,7 +2874,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 733.",
         "part_number": "18085",
         "quantity": 1,
         "switch_type": "unknown"
@@ -3204,26 +2886,6 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "switch.lower-right-hole.kickerpassagebottom1",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.78,
-            "y": 0.37175
-          }
-        ],
-        "status": "observed"
       }
     },
     {
@@ -3248,7 +2910,8 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Factory open-contact symbol; public 1 asserts the matrix bit. Specific contact construction is not inferred from the table object. The shared scoring net has seven script event regions, not a proven count of all physical contact leaves; the four kicking-rubber actuation contacts are separate from their scoring contacts. Wall centroids are observed regions, not physical-contact centers.",
+        "notes": "The switch matrix sheet draws a normally open contact; public 1 means closed. Factory switch wire 766. Seven scoring contacts in parallel, by the assignment list: two on the kicking rubbers (18808), one on each kicking target (left 18808, right 16029), the rubber switches behind the top and the right four-target bank (20089 each) and the top right rubber switch (22227). The list's four actuating switches with bracket (22224) fire the kicking rubbers' coils locally and are not on the matrix. The script pulses this address from seven walls.",
+        "quantity": 7,
         "switch_type": "unknown"
       },
       "provenance": {
@@ -3328,7 +2991,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -3362,6 +3025,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.right.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -3401,7 +3067,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -3435,6 +3101,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.left.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -3474,7 +3143,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -3506,7 +3175,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -3538,7 +3207,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -3570,7 +3239,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -4861,25 +4530,24 @@
           "value": "33"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 33,
         "group": "pinmame.input.dip"
       },
       "id": "dip.setting-33",
       "kind": "virtual",
-      "label": "Sound Board Setting Unresolved (DIP 33)",
+      "label": "Unread Sound Board DIP Input 33",
       "physical": {
-        "location": "sound subsystem",
-        "notes": "Emulator configuration input; physical DIP construction or fitment on this sound board is not established. Selected System 80B sound read consumes 33 and 37-42; 34-36 do not reach that read. Older SS/S labels are not physical proof for this game."
+        "notes": "PinMAME maps DIP inputs 33-42 to the System 80B sound board's Y-CPU at $4000 only. This game's sound ROM (yrom1.snd, CRC 469ef444) never reads $4000, and the CPU board reads the 32 switches of its four packages only, so nothing consumes this input. The manual lists 32 control-board switches and no DIP switch on the sound board."
       },
       "provenance": {
         "source_refs": [
           "pinmame.tx-sector",
-          "vpx.tx-sector",
+          "rom.tx-sector-sound-dip-scan",
           "manual.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -4906,18 +4574,17 @@
       },
       "id": "dip.setting-34",
       "kind": "virtual",
-      "label": "Sound Board Setting Unresolved (DIP 34)",
+      "label": "Unread Sound Board DIP Input 34",
       "physical": {
-        "location": "sound subsystem",
-        "notes": "Emulator configuration input; physical DIP construction or fitment on this sound board is not established. Selected System 80B sound read consumes 33 and 37-42; 34-36 do not reach that read. Older SS/S labels are not physical proof for this game."
+        "notes": "PinMAME maps DIP inputs 33-42 to the System 80B sound board's Y-CPU at $4000 only. This game's sound ROM (yrom1.snd, CRC 469ef444) never reads $4000, and the CPU board reads the 32 switches of its four packages only, so nothing consumes this input. The manual lists 32 control-board switches and no DIP switch on the sound board."
       },
       "provenance": {
         "source_refs": [
           "pinmame.tx-sector",
-          "vpx.tx-sector",
+          "rom.tx-sector-sound-dip-scan",
           "manual.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -4944,18 +4611,17 @@
       },
       "id": "dip.setting-35",
       "kind": "virtual",
-      "label": "Sound Board Setting Unresolved (DIP 35)",
+      "label": "Unread Sound Board DIP Input 35",
       "physical": {
-        "location": "sound subsystem",
-        "notes": "Emulator configuration input; physical DIP construction or fitment on this sound board is not established. Selected System 80B sound read consumes 33 and 37-42; 34-36 do not reach that read. Older SS/S labels are not physical proof for this game."
+        "notes": "PinMAME maps DIP inputs 33-42 to the System 80B sound board's Y-CPU at $4000 only. This game's sound ROM (yrom1.snd, CRC 469ef444) never reads $4000, and the CPU board reads the 32 switches of its four packages only, so nothing consumes this input. The manual lists 32 control-board switches and no DIP switch on the sound board."
       },
       "provenance": {
         "source_refs": [
           "pinmame.tx-sector",
-          "vpx.tx-sector",
+          "rom.tx-sector-sound-dip-scan",
           "manual.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -4982,18 +4648,17 @@
       },
       "id": "dip.setting-36",
       "kind": "virtual",
-      "label": "Sound Board Setting Unresolved (DIP 36)",
+      "label": "Unread Sound Board DIP Input 36",
       "physical": {
-        "location": "sound subsystem",
-        "notes": "Emulator configuration input; physical DIP construction or fitment on this sound board is not established. Selected System 80B sound read consumes 33 and 37-42; 34-36 do not reach that read. Older SS/S labels are not physical proof for this game."
+        "notes": "PinMAME maps DIP inputs 33-42 to the System 80B sound board's Y-CPU at $4000 only. This game's sound ROM (yrom1.snd, CRC 469ef444) never reads $4000, and the CPU board reads the 32 switches of its four packages only, so nothing consumes this input. The manual lists 32 control-board switches and no DIP switch on the sound board."
       },
       "provenance": {
         "source_refs": [
           "pinmame.tx-sector",
-          "vpx.tx-sector",
+          "rom.tx-sector-sound-dip-scan",
           "manual.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -5013,25 +4678,24 @@
           "value": "37"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 37,
         "group": "pinmame.input.dip"
       },
       "id": "dip.setting-37",
       "kind": "virtual",
-      "label": "Sound Board Setting Unresolved (DIP 37)",
+      "label": "Unread Sound Board DIP Input 37",
       "physical": {
-        "location": "sound subsystem",
-        "notes": "Emulator configuration input; physical DIP construction or fitment on this sound board is not established. Selected System 80B sound read consumes 33 and 37-42; 34-36 do not reach that read. Older SS/S labels are not physical proof for this game."
+        "notes": "PinMAME maps DIP inputs 33-42 to the System 80B sound board's Y-CPU at $4000 only. This game's sound ROM (yrom1.snd, CRC 469ef444) never reads $4000, and the CPU board reads the 32 switches of its four packages only, so nothing consumes this input. The manual lists 32 control-board switches and no DIP switch on the sound board."
       },
       "provenance": {
         "source_refs": [
           "pinmame.tx-sector",
-          "vpx.tx-sector",
+          "rom.tx-sector-sound-dip-scan",
           "manual.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -5051,25 +4715,24 @@
           "value": "38"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 38,
         "group": "pinmame.input.dip"
       },
       "id": "dip.setting-38",
       "kind": "virtual",
-      "label": "Sound Board Setting Unresolved (DIP 38)",
+      "label": "Unread Sound Board DIP Input 38",
       "physical": {
-        "location": "sound subsystem",
-        "notes": "Emulator configuration input; physical DIP construction or fitment on this sound board is not established. Selected System 80B sound read consumes 33 and 37-42; 34-36 do not reach that read. Older SS/S labels are not physical proof for this game."
+        "notes": "PinMAME maps DIP inputs 33-42 to the System 80B sound board's Y-CPU at $4000 only. This game's sound ROM (yrom1.snd, CRC 469ef444) never reads $4000, and the CPU board reads the 32 switches of its four packages only, so nothing consumes this input. The manual lists 32 control-board switches and no DIP switch on the sound board."
       },
       "provenance": {
         "source_refs": [
           "pinmame.tx-sector",
-          "vpx.tx-sector",
+          "rom.tx-sector-sound-dip-scan",
           "manual.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -5089,25 +4752,24 @@
           "value": "39"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 39,
         "group": "pinmame.input.dip"
       },
       "id": "dip.setting-39",
       "kind": "virtual",
-      "label": "Sound Board Setting Unresolved (DIP 39)",
+      "label": "Unread Sound Board DIP Input 39",
       "physical": {
-        "location": "sound subsystem",
-        "notes": "Emulator configuration input; physical DIP construction or fitment on this sound board is not established. Selected System 80B sound read consumes 33 and 37-42; 34-36 do not reach that read. Older SS/S labels are not physical proof for this game."
+        "notes": "PinMAME maps DIP inputs 33-42 to the System 80B sound board's Y-CPU at $4000 only. This game's sound ROM (yrom1.snd, CRC 469ef444) never reads $4000, and the CPU board reads the 32 switches of its four packages only, so nothing consumes this input. The manual lists 32 control-board switches and no DIP switch on the sound board."
       },
       "provenance": {
         "source_refs": [
           "pinmame.tx-sector",
-          "vpx.tx-sector",
+          "rom.tx-sector-sound-dip-scan",
           "manual.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -5127,25 +4789,24 @@
           "value": "40"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 40,
         "group": "pinmame.input.dip"
       },
       "id": "dip.setting-40",
       "kind": "virtual",
-      "label": "Sound Board Setting Unresolved (DIP 40)",
+      "label": "Unread Sound Board DIP Input 40",
       "physical": {
-        "location": "sound subsystem",
-        "notes": "Emulator configuration input; physical DIP construction or fitment on this sound board is not established. Selected System 80B sound read consumes 33 and 37-42; 34-36 do not reach that read. Older SS/S labels are not physical proof for this game."
+        "notes": "PinMAME maps DIP inputs 33-42 to the System 80B sound board's Y-CPU at $4000 only. This game's sound ROM (yrom1.snd, CRC 469ef444) never reads $4000, and the CPU board reads the 32 switches of its four packages only, so nothing consumes this input. The manual lists 32 control-board switches and no DIP switch on the sound board."
       },
       "provenance": {
         "source_refs": [
           "pinmame.tx-sector",
-          "vpx.tx-sector",
+          "rom.tx-sector-sound-dip-scan",
           "manual.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -5165,25 +4826,24 @@
           "value": "41"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 41,
         "group": "pinmame.input.dip"
       },
       "id": "dip.setting-41",
       "kind": "virtual",
-      "label": "Sound Board Setting Unresolved (DIP 41)",
+      "label": "Unread Sound Board DIP Input 41",
       "physical": {
-        "location": "sound subsystem",
-        "notes": "Emulator configuration input; physical DIP construction or fitment on this sound board is not established. Selected System 80B sound read consumes 33 and 37-42; 34-36 do not reach that read. Older SS/S labels are not physical proof for this game."
+        "notes": "PinMAME maps DIP inputs 33-42 to the System 80B sound board's Y-CPU at $4000 only. This game's sound ROM (yrom1.snd, CRC 469ef444) never reads $4000, and the CPU board reads the 32 switches of its four packages only, so nothing consumes this input. The manual lists 32 control-board switches and no DIP switch on the sound board."
       },
       "provenance": {
         "source_refs": [
           "pinmame.tx-sector",
-          "vpx.tx-sector",
+          "rom.tx-sector-sound-dip-scan",
           "manual.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -5203,25 +4863,24 @@
           "value": "42"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 42,
         "group": "pinmame.input.dip"
       },
       "id": "dip.setting-42",
       "kind": "virtual",
-      "label": "Sound Board Setting Unresolved (DIP 42)",
+      "label": "Unread Sound Board DIP Input 42",
       "physical": {
-        "location": "sound subsystem",
-        "notes": "Emulator configuration input; physical DIP construction or fitment on this sound board is not established. Selected System 80B sound read consumes 33 and 37-42; 34-36 do not reach that read. Older SS/S labels are not physical proof for this game."
+        "notes": "PinMAME maps DIP inputs 33-42 to the System 80B sound board's Y-CPU at $4000 only. This game's sound ROM (yrom1.snd, CRC 469ef444) never reads $4000, and the CPU board reads the 32 switches of its four packages only, so nothing consumes this input. The manual lists 32 control-board switches and no DIP switch on the sound board."
       },
       "provenance": {
         "source_refs": [
           "pinmame.tx-sector",
-          "vpx.tx-sector",
+          "rom.tx-sector-sound-dip-scan",
           "manual.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -5237,7 +4896,7 @@
   ],
   "knowledge": {
     "path": "knowledge/gottlieb/tx-sector-1988.md",
-    "status": "partial"
+    "status": "complete"
   },
   "machine": {
     "id": "gottlieb.tx-sector.1988",
@@ -5247,17 +4906,6 @@
     "model_number": "712",
     "name": "TX-Sector",
     "opdb_id": "GRLzj-MJPYK",
-    "playfield": {
-      "height": 2000,
-      "provenance": {
-        "source_refs": [
-          "vpx-extraction.tx-sector"
-        ],
-        "status": "validated"
-      },
-      "units": "vpx",
-      "width": 1000
-    },
     "year": 1988
   },
   "mechanisms": [
@@ -5332,7 +4980,7 @@
       "actuators": [
         "coil.top-left-hole-and-left-teleport-flash-circuit"
       ],
-      "behavior": "A resting ball holds the hole switch. S routes the shared driver to the hole or its paired flash lamps; runtime script enables the hole at public 12=0 and flash effects at12=1. Clear the switch only as the ball leaves. Default empty; ROM startup/search and captive-ball rules may pulse the drive. Retained cvpmBallStack exit angles/speeds are table tuning, not physical constants. Hole assemblies use a coil/plunger/link/cam and spring return, with a distinct switch arm; no electronic position counter.",
+      "behavior": "A ball in the hole rests on the arm of the hole's switch and keeps it closed. The kicker coil pulls its plunger, whose link turns a cam that throws the ball out; a spring returns the cam. The coil shares its driver with two flash bulbs: relay S selects the coil at public lamp 12 = 0 and the bulbs at 1. Open the switch only when the ball leaves. The ROM may also pulse the drive at the start of a game, when it searches for balls and while balls are captured. The exit angle and speed in the tables are their authors' tuning. Nothing senses the position of the kicker.",
       "id": "mech.top-left-hole",
       "kind": "kicker",
       "label": "Top Left Hole",
@@ -5340,9 +4988,10 @@
         "source_refs": [
           "manual.tx-sector",
           "vpx.tx-sector",
-          "pinmame.tx-sector"
+          "pinmame.tx-sector",
+          "runtime.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.top-left-hole"
@@ -5352,7 +5001,7 @@
       "actuators": [
         "coil.lower-left-hole-and-right-teleport-flash-circuit"
       ],
-      "behavior": "A resting ball holds the hole switch. S routes the shared driver to the hole or its paired flash lamps; runtime script enables the hole at public 12=0 and flash effects at12=1. Clear the switch only as the ball leaves. Default empty; ROM startup/search and captive-ball rules may pulse the drive. Retained cvpmBallStack exit angles/speeds are table tuning, not physical constants. Hole assemblies use a coil/plunger/link/cam and spring return, with a distinct switch arm; no electronic position counter.",
+      "behavior": "A ball in the hole rests on the arm of the hole's switch and keeps it closed. The kicker coil pulls its plunger, whose link turns a cam that throws the ball out; a spring returns the cam. The coil shares its driver with two flash bulbs: relay S selects the coil at public lamp 12 = 0 and the bulbs at 1. Open the switch only when the ball leaves. The ROM may also pulse the drive at the start of a game, when it searches for balls and while balls are captured. The exit angle and speed in the tables are their authors' tuning. Nothing senses the position of the kicker.",
       "id": "mech.lower-left-hole",
       "kind": "kicker",
       "label": "Lower Left Capture Hole",
@@ -5360,9 +5009,10 @@
         "source_refs": [
           "manual.tx-sector",
           "vpx.tx-sector",
-          "pinmame.tx-sector"
+          "pinmame.tx-sector",
+          "runtime.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.lower-left-hole"
@@ -5372,7 +5022,7 @@
       "actuators": [
         "coil.top-right-hole-and-left-ramp-flash-circuit"
       ],
-      "behavior": "A resting ball holds the hole switch. S routes the shared driver to the hole or its paired flash lamps; runtime script enables the hole at public 12=0 and flash effects at12=1. Clear the switch only as the ball leaves. Default empty; ROM startup/search and captive-ball rules may pulse the drive. Retained cvpmBallStack exit angles/speeds are table tuning, not physical constants. Hole assemblies use a coil/plunger/link/cam and spring return, with a distinct switch arm; no electronic position counter.",
+      "behavior": "A ball in the hole rests on the arm of the hole's switch and keeps it closed. The kicker coil pulls its plunger, whose link turns a cam that throws the ball out; a spring returns the cam. The coil shares its driver with two flash bulbs: relay S selects the coil at public lamp 12 = 0 and the bulbs at 1. Open the switch only when the ball leaves. The ROM may also pulse the drive at the start of a game, when it searches for balls and while balls are captured. The exit angle and speed in the tables are their authors' tuning. Nothing senses the position of the kicker.",
       "id": "mech.top-right-hole",
       "kind": "kicker",
       "label": "Top Right Hole",
@@ -5380,9 +5030,10 @@
         "source_refs": [
           "manual.tx-sector",
           "vpx.tx-sector",
-          "pinmame.tx-sector"
+          "pinmame.tx-sector",
+          "runtime.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.top-right-hole"
@@ -5392,7 +5043,7 @@
       "actuators": [
         "coil.lower-right-hole-and-right-ramp-flash-circuit"
       ],
-      "behavior": "A resting ball holds the hole switch. S routes the shared driver to the hole or its paired flash lamps; runtime script enables the hole at public 12=0 and flash effects at12=1. Clear the switch only as the ball leaves. Default empty; ROM startup/search and captive-ball rules may pulse the drive. Retained cvpmBallStack exit angles/speeds are table tuning, not physical constants. Hole assemblies use a coil/plunger/link/cam and spring return, with a distinct switch arm; no electronic position counter.",
+      "behavior": "A ball in the hole rests on the arm of the hole's switch and keeps it closed. The kicker coil pulls its plunger, whose link turns a cam that throws the ball out; a spring returns the cam. The coil shares its driver with two flash bulbs: relay S selects the coil at public lamp 12 = 0 and the bulbs at 1. Open the switch only when the ball leaves. The ROM may also pulse the drive at the start of a game, when it searches for balls and while balls are captured. The exit angle and speed in the tables are their authors' tuning. Nothing senses the position of the kicker.",
       "id": "mech.lower-right-hole",
       "kind": "kicker",
       "label": "Lower Right Capture Hole",
@@ -5400,9 +5051,10 @@
         "source_refs": [
           "manual.tx-sector",
           "vpx.tx-sector",
-          "pinmame.tx-sector"
+          "pinmame.tx-sector",
+          "runtime.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.lower-right-hole"
@@ -5433,7 +5085,7 @@
     },
     {
       "actuators": [],
-      "behavior": "Three pop bumpers use their own driver boards and5194 coils; two slingshot/contact kickers and two kicking targets use1496 coils and local contacts under Q supply. These are not CPU solenoid channels. Each pop has a distinct scoring switch; the rubber/target scoring contacts share76, separately from local actuation contacts. A recreation fires the local mechanics from physical collision and reports the scoring net; do not invent controller outputs or one coil for76.",
+      "behavior": "Three pop bumpers have driver boards of their own and 5194 coils; two kicking rubbers and two kicking targets have 1496 coils. All fire through local contacts from the supply that relay Q switches, not from CPU solenoid drivers. Each bumper scores on a switch of its own. The rubbers and targets score on 76, through contacts that are separate from those that fire the coils. A recreation fires them from the collision and reports the scoring switch; do not invent controller outputs for them, or one coil for 76.",
       "id": "mech.local-kickers",
       "kind": "other",
       "label": "Local Pop Bumpers Slingshots and Kicking Targets",
@@ -5454,7 +5106,7 @@
     },
     {
       "actuators": [],
-      "behavior": "Left button powers upper and lower left flippers; right powers lower right. Factory20095 coils and end-of-stroke hardware are local, behind Q enable. Public45/46 and47/48 are synthetic button states and do not measure power/hold winding timing. PinMAME copies cabinet buttons into advance inputs16/06 even outside play. sys80.vbs writes the correct buttons; direct table06/16 writes are redundant.",
+      "behavior": "The left button powers the upper and the lower left flipper, the right button the lower right one, while relay Q supplies them. The coils (20095) and their end-of-stroke switches are local. Public 45/46 and 47/48 follow the buttons and say nothing about the windings. PinMAME copies the right button (112) into the advance input 16 and the left one (114) into 06, also outside a game.",
       "id": "mech.flippers",
       "kind": "other",
       "label": "Three Cabinet Wired Flippers",
@@ -5502,7 +5154,7 @@
         "relay.tilt-relay-t",
         "relay.switching-relay-s"
       ],
-      "behavior": "Q controls local coil power; T controls playboard illumination and controlled-lamp supply; S multiplexes four drives. The physical-mode GI model follows reversed T; binary GI 0 is constant 0. Three steady #455 energy-level lamps, three coin-chute lamps and lightbox illumination are not extra controlled addresses. The scan gives no complete GI socket map; no quantity is fabricated.",
+      "behavior": "Relay Q switches the local coil power. Relay T, while energized, cuts the playboard illumination and the supply of the controlled lamps. Relay S selects the load of four solenoid drivers. PinMAME's physical output mode publishes the illumination as the reverse of lamp 1; its binary callback stays 0. The illumination has nine sockets on the board. Three steady #455 bulbs light the ENERGY LEVEL legend, and the coin chutes and the lightbox have lamps of their own; none of these has a controlled address.",
       "id": "mech.illumination",
       "kind": "other",
       "label": "Relay Gating and Uncontrolled Illumination",
@@ -5510,9 +5162,10 @@
         "source_refs": [
           "manual.tx-sector",
           "vpx.tx-sector",
-          "pinmame.tx-sector"
+          "pinmame.tx-sector",
+          "photos.tx-sector.owners"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": []
     }
@@ -5535,8 +5188,9 @@
       "label": "Top Left Hole and Left Teleport Flash Circuit",
       "physical": {
         "location": "playfield",
-        "notes": "S multiplexes one hole kicker against two #67 bulbs via A19. Runtime script: public 12=0 hole,12=1 flash. Main placement is a hole mechanism projection; two independent flashbulb positions remain unplaced. Factory S ON/OFF labels are retained without treating public 12 as an armature measurement.",
-        "part_number": "5195"
+        "notes": "Relay S (public lamp 12) selects the load through diode board A19: with lamp 12 = 0 a pulse fires the kicker coil of the top left hole (wire 277), with lamp 12 = 1 it lights the two #67 bulbs of the left dome (\"LEFT TELEPORT ACTIVE\") through a 4 ohm resistor on board A13. Both scripts follow this predicate, and the retained ROM run agrees with it. The manual's S table prints the coil under \"S ON\" and the bulbs under \"S OFF\"; see the ignored conflict.",
+        "part_number": "5195",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5547,25 +5201,11 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.top-left-hole-and-left-teleport-flash-circuit.kickertre",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.1735,
-            "y": 0.0955
-          }
-        ],
-        "status": "observed"
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J4-7",
+        "drive_wire": "266",
+        "driver_transistor": "Q60 (2N6043)"
       }
     },
     {
@@ -5585,8 +5225,9 @@
       "label": "Lower Left Hole and Right Teleport Flash Circuit",
       "physical": {
         "location": "playfield",
-        "notes": "S multiplexes one hole kicker against two #67 bulbs via A19. Runtime script: public 12=0 hole,12=1 flash. Main placement is a hole mechanism projection; two independent flashbulb positions remain unplaced. Factory S ON/OFF labels are retained without treating public 12 as an armature measurement.",
-        "part_number": "5195"
+        "notes": "Relay S (public lamp 12) selects the load through diode board A19: with lamp 12 = 0 a pulse fires the kicker coil of the lower left hole (wire 288), with lamp 12 = 1 it lights the two #67 bulbs of the right dome (\"RIGHT TELEPORT ACTIVE\") through a 4 ohm resistor on board A13. Both scripts follow this predicate, and the retained ROM run agrees with it. The manual's S table prints the coil under \"S ON\" and the bulbs under \"S OFF\"; see the ignored conflict.",
+        "part_number": "5195",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5597,25 +5238,11 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.lower-left-hole-and-right-teleport-flash-circuit.kickertre1",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.1275,
-            "y": 0.1715
-          }
-        ],
-        "status": "observed"
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J4-13",
+        "drive_wire": "200",
+        "driver_transistor": "Q57 (MPS-U45), Q58 (2N3055)"
       }
     },
     {
@@ -5635,8 +5262,9 @@
       "label": "Right Four Target Bank Reset",
       "physical": {
         "location": "playfield",
-        "notes": "One reset coil serves the whole four-target bank; its exact coil center is unmeasured. Do not use four target centers as four coils. A3 control output feeds the separate A16 power driver; A3 is not the complete coil circuit.",
-        "part_number": "5194"
+        "notes": "One reset coil raises all four targets of the right bank. The A3 output drives transistor Q3 (2N5879) on driver board 1A16, which switches the coil (wire 288, fuse F13, 2 A slo-blo).",
+        "part_number": "5194",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5670,8 +5298,9 @@
       "label": "Top Four Target Bank Reset",
       "physical": {
         "location": "playfield",
-        "notes": "One reset coil serves the whole four-target bank; its exact coil center is unmeasured. Do not use four target centers as four coils. A3 control output feeds the separate A16 power driver; A3 is not the complete coil circuit.",
-        "part_number": "5194"
+        "notes": "One reset coil raises all four targets of the top bank. The A3 output drives transistor Q2 (2N5879) on driver board 1A16, which switches the coil (wire 277, fuse F13, 2 A slo-blo).",
+        "part_number": "5194",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5705,8 +5334,9 @@
       "label": "Top Right Hole and Left Ramp Flash Circuit",
       "physical": {
         "location": "playfield",
-        "notes": "S multiplexes one hole kicker against two #67 bulbs via A19. Runtime script: public 12=0 hole,12=1 flash. Main placement is a hole mechanism projection; two independent flashbulb positions remain unplaced. Factory S ON/OFF labels are retained without treating public 12 as an armature measurement.",
-        "part_number": "5195"
+        "notes": "Relay S (public lamp 12) selects the load through diode board A19: with lamp 12 = 0 a pulse fires the kicker coil of the top right hole (wire 055), with lamp 12 = 1 it lights the two #67 bulbs of the left ramp through a 4 ohm resistor on board A13. Both scripts follow this predicate, and the retained ROM run agrees with it. The manual's S table prints the coil under \"S ON\" and the bulbs under \"S OFF\"; see the ignored conflict.",
+        "part_number": "5195",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5717,29 +5347,10 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.top-right-hole-and-left-ramp-flash-circuit.kickerpassagebottom",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.87025,
-            "y": 0.30675
-          }
-        ],
-        "status": "observed"
-      },
       "wiring": {
         "board": "A3 master driver board",
         "drive_connection": "A3J4-6",
+        "drive_wire": "211",
         "driver_transistor": "Q61 (MPS-U45), Q62 (2N3055)"
       }
     },
@@ -5760,8 +5371,9 @@
       "label": "Lower Right Hole and Right Ramp Flash Circuit",
       "physical": {
         "location": "playfield",
-        "notes": "S multiplexes one hole kicker against two #67 bulbs via A19. Runtime script: public 12=0 hole,12=1 flash. Main placement is a hole mechanism projection; two independent flashbulb positions remain unplaced. Factory S ON/OFF labels are retained without treating public 12 as an armature measurement.",
-        "part_number": "5195"
+        "notes": "Relay S (public lamp 12) selects the load through diode board A19: with lamp 12 = 0 a pulse fires the kicker coil of the lower right hole (wire 077), with lamp 12 = 1 it lights the two #67 bulbs of the right ramp through a 4 ohm resistor on board A13. Both scripts follow this predicate, and the retained ROM run agrees with it. The manual's S table prints the coil under \"S ON\" and the bulbs under \"S OFF\"; see the ignored conflict.",
+        "part_number": "5195",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5772,29 +5384,10 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.lower-right-hole-and-right-ramp-flash-circuit.kickerpassagebottom1",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.78,
-            "y": 0.37175
-          }
-        ],
-        "status": "observed"
-      },
       "wiring": {
         "board": "A3 master driver board",
         "drive_connection": "A3J4-12",
+        "drive_wire": "233",
         "driver_transistor": "Q63 (MPS-U45), Q64 (2N3055)"
       }
     },
@@ -5815,8 +5408,9 @@
       "label": "Rollover Drop Target Reset",
       "physical": {
         "location": "playfield",
-        "notes": "Controlled solenoid driver; see full factory tables for connector and diode branches. A3 control output feeds the separate A16 power driver; A3 is not the complete coil circuit.",
-        "part_number": "5195"
+        "notes": "Raises the rollover drop target, which lamp 13 trips. The A3 output drives transistor Q1 (MJ2955) on driver board 1A16, which switches the coil (wire 244, fuse F12, 1 A slo-blo).",
+        "part_number": "5195",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5826,26 +5420,6 @@
           "runtime.tx-sector"
         ],
         "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.rollover-drop-target-reset.sw42",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.215,
-            "y": 0.358875
-          }
-        ],
-        "status": "observed"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -5870,8 +5444,9 @@
       "label": "Knocker",
       "physical": {
         "location": "cabinet",
-        "notes": "Controlled solenoid driver; see full factory tables for connector and diode branches.",
-        "part_number": "5195"
+        "notes": "Knocker in the cabinet.",
+        "part_number": "5195",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5882,6 +5457,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5915,8 +5493,9 @@
       "label": "Outhole",
       "physical": {
         "location": "playfield",
-        "notes": "Controlled solenoid driver; see full factory tables for connector and diode branches.",
-        "part_number": "5195"
+        "notes": "Kicks a drained ball from the outhole into the trough.",
+        "part_number": "5195",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -5927,29 +5506,10 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.outhole.drain",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.54,
-            "y": 0.936
-          }
-        ],
-        "status": "observed"
-      },
       "wiring": {
         "board": "A3 master driver board",
         "drive_connection": "A3J4-8",
+        "drive_wire": "244",
         "driver_transistor": "Q59 (2N6043)"
       }
     },
@@ -6198,7 +5758,7 @@
       "label": "Game Over Relay Q",
       "physical": {
         "location": "playfield underside",
-        "notes": "Relay itself is internal/nonvisual. Factory prints L3 for Q, duplicating Shoot Again; source/runtime establish public 0.",
+        "notes": "Relay Q, coil 16890 below the board, connector A9P7/J7 pin 9. Its contact switches the +24 V DC supply (wire 388) of the flippers, pop bumpers, kicking rubbers and kicking targets. The manual's playboard sheet and assignment note print L3 for it, the number of Shoot Again; the driver board prints L0, and the ROM, the script and PinMAME use public 0.",
         "part_number": "16890",
         "quantity": 1
       },
@@ -6219,6 +5779,12 @@
         },
         "reason": "internal_nonvisual",
         "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-A",
+        "drive_wire": "277",
+        "driver_transistor": "Q1 (MPS-U45)"
       }
     },
     {
@@ -6238,7 +5804,7 @@
       "label": "Tilt Relay T",
       "physical": {
         "location": "playfield underside",
-        "notes": "Relay itself is internal/nonvisual. T switches playboard GI and controlled-lamp supply; source does not model every power contact.",
+        "notes": "Relay T, coil 16890 below the board, connector A9P7/J7 pin 8. Its normally closed contact feeds the playboard illumination, so it goes dark while lamp 1 is on. PinMAME does not model every contact that the relay switches.",
         "part_number": "16890",
         "quantity": 1
       },
@@ -6259,6 +5825,12 @@
         },
         "reason": "internal_nonvisual",
         "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-B",
+        "drive_wire": "288",
+        "driver_transistor": "Q2 (MPS-U45)"
       }
     },
     {
@@ -6278,7 +5850,7 @@
       "label": "Ball Release",
       "physical": {
         "location": "playfield underside",
-        "notes": "Projected onto the script-bound BallRelease kicker as a disclosed ball-release mechanism anchor, not a measured coil center.",
+        "notes": "Lamp driver L2 switches transistor Q1 (MJ2955) on driver board 1A16, which fires the ball release coil 16570 (wire 088, fuse F10, 1 A slo-blo) and feeds a ball from the trough to the shooter lane.",
         "part_number": "16570",
         "quantity": 1
       },
@@ -6290,25 +5862,11 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.ball-release.ballrelease",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.870625,
-            "y": 0.854313
-          }
-        ],
-        "status": "observed"
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J5-2",
+        "drive_wire": "877",
+        "driver_transistor": "Q3 (MPS-U45)"
       }
     },
     {
@@ -6328,7 +5886,7 @@
       "label": "Shoot Again",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "Two #44 bulbs (LA-0) in parallel, one below each of the two inserts.",
         "part_number": "LA-0",
         "quantity": 2
       },
@@ -6339,6 +5897,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-C",
+        "drive_wire": "588",
+        "driver_transistor": "Q4 (MPS-U45)"
       }
     },
     {
@@ -6374,7 +5938,7 @@
           ],
           "status": "validated"
         },
-        "reason": "virtual",
+        "reason": "internal_nonvisual",
         "status": "not_applicable"
       }
     },
@@ -6395,7 +5959,7 @@
       "label": "Top Left Pop Bumper Lamp",
       "physical": {
         "location": "playfield",
-        "notes": "One factory bulb in the pop-bumper body/socket assembly (MA-27, printed50). Observed XY projection onto its own bumper axis; no height or off-axis socket measurement is claimed.",
+        "notes": "One #44 bulb (LA-0) in the pop bumper's body.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -6407,25 +5971,11 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "lamp.top-left-pop-bumper-lamp.l5",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.312,
-            "y": 0.116
-          }
-        ],
-        "status": "observed"
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J2-3",
+        "drive_wire": "511",
+        "driver_transistor": "Q6 (MPS-A13)"
       }
     },
     {
@@ -6445,7 +5995,7 @@
       "label": "Top Right Pop Bumper Lamp",
       "physical": {
         "location": "playfield",
-        "notes": "One factory bulb in the pop-bumper body/socket assembly (MA-27, printed50). Observed XY projection onto its own bumper axis; no height or off-axis socket measurement is claimed.",
+        "notes": "One #44 bulb (LA-0) in the pop bumper's body.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -6457,25 +6007,11 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "lamp.top-right-pop-bumper-lamp.l6",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.53,
-            "y": 0.094
-          }
-        ],
-        "status": "observed"
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J2-5",
+        "drive_wire": "522",
+        "driver_transistor": "Q7 (MPS-A13)"
       }
     },
     {
@@ -6495,7 +6031,7 @@
       "label": "Bottom Pop Bumper Lamp",
       "physical": {
         "location": "playfield",
-        "notes": "One factory bulb in the pop-bumper body/socket assembly (MA-27, printed50). Observed XY projection onto its own bumper axis; no height or off-axis socket measurement is claimed.",
+        "notes": "One #44 bulb (LA-0) in the pop bumper's body.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -6507,25 +6043,11 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "lamp.bottom-pop-bumper-lamp.l7",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.46,
-            "y": 0.192
-          }
-        ],
-        "status": "observed"
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J2-4",
+        "drive_wire": "533",
+        "driver_transistor": "Q8 (MPS-A13)"
       }
     },
     {
@@ -6545,7 +6067,7 @@
       "label": "Teleport to Capture",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -6556,6 +6078,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J2-10",
+        "drive_wire": "544",
+        "driver_transistor": "Q9 (MPS-A13)"
       }
     },
     {
@@ -6575,7 +6103,7 @@
       "label": "Shoot to Release",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -6586,6 +6114,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J2-9",
+        "drive_wire": "555",
+        "driver_transistor": "Q10 (MPS-A13)"
       }
     },
     {
@@ -6605,7 +6139,7 @@
       "label": "Warning Rollover Drop Target",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0). It has no insert of its own: the bulb stands in a hole of the board beside the rollover drop target, behind the warning shield.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -6616,6 +6150,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J2-7",
+        "drive_wire": "577",
+        "driver_transistor": "Q11 (MPS-A13)"
       }
     },
     {
@@ -6635,7 +6175,7 @@
       "label": "Ball in Transit",
       "physical": {
         "location": "playfield",
-        "notes": "One factory bulb. Light11 has a coincident glow double Light11A; only one mesh-bearing center is retained.",
+        "notes": "One #44 bulb (LA-0) in the dome at the corner of the plastic ramp, whose band reads \"TELE-PORTING\". The older table draws its light twice, Light11 and the glow Light11A, for this one bulb.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -6647,25 +6187,11 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "lamp.ball-in-transit.light11",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.936,
-            "y": 0.0375
-          }
-        ],
-        "status": "observed"
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J2-8",
+        "drive_wire": "566",
+        "driver_transistor": "Q12 (MPS-A13)"
       }
     },
     {
@@ -6685,7 +6211,7 @@
       "label": "Switching Relay S",
       "physical": {
         "location": "playfield underside",
-        "notes": "Internal S relay with factory ON/OFF labels retained. Public lamp 12 = 0 selects hole callbacks and 1 flash effects in both scripts; native output history is consistent with that predicate under the recorded host stimulus. Armature/coil energization is not measured or inferred. Its labeling distinction is recorded as ignored because it cannot change those recreation branches.",
+        "notes": "Relay S, coil 16890 below the board, connector A9P7/J7 pin 10. It moves solenoids 1, 2, 5 and 6 between the four hole coils (public lamp 12 = 0) and the four pairs of #67 bulbs (public lamp 12 = 1), as both scripts have it and as the retained ROM run agrees with. The manual's S table labels the two states the other way round, ON for the holes; nobody has measured the relay's coil, and that cannot change the public routing.",
         "part_number": "16890",
         "quantity": 1
       },
@@ -6693,9 +6219,11 @@
         "source_refs": [
           "manual.tx-sector",
           "pinmame.tx-sector",
-          "vpx.tx-sector"
+          "vpx.tx-sector",
+          "runtime.tx-sector",
+          "newer-vpx.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -6706,6 +6234,12 @@
         },
         "reason": "internal_nonvisual",
         "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-25",
+        "drive_wire": "133",
+        "driver_transistor": "Q13 (MPS-U45)"
       }
     },
     {
@@ -6725,7 +6259,7 @@
       "label": "Rollover Drop Target Trip",
       "physical": {
         "location": "playfield underside",
-        "notes": "Projected onto the script-bound SW42 rollover drop target as a disclosed target mechanism anchor, not a measured trip-coil center.",
+        "notes": "Lamp driver L13 fires the trip coil 18642 (fuse F12, 1 A slo-blo), which drops the rollover drop target. Solenoid 7 raises it again.",
         "part_number": "18642",
         "quantity": 1
       },
@@ -6737,25 +6271,11 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.rollover-drop-target-trip.sw42",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.215,
-            "y": 0.358875
-          }
-        ],
-        "status": "observed"
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-24",
+        "drive_wire": "122",
+        "driver_transistor": "Q14 (MPS-U45)"
       }
     },
     {
@@ -6765,24 +6285,34 @@
           "value": "14"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 14,
         "group": "pinmame.output.lamp"
       },
-      "id": "control_signal.unresolved-lamp-driver-14",
+      "id": "control_signal.unfitted-lamp-driver-14",
       "kind": "control_signal",
-      "label": "Unresolved Lamp Driver 14",
+      "label": "Unfitted Lamp Driver 14 (Q15, A3J3-22)",
       "physical": {
-        "notes": "A3 Q15 / A3J3-22 is a physical low-power driver provision, not proof of a fitted load. control_signal names that electrical provision without inventing a bulb, coil or relay load. Load class, fitment, quantity and location are unknown. The game assignment list omits 14 and diagnostics sweep it; neither establishes physical fitment. The game-specific PDF 48 table clearly prints L21 MEGA LEVEL 2 at A3J3-22, wire 322, while the board maps Q22/public 21 to A3J3-20. That literal pin-22 reading suggests a bulb on this connector pin but does not reconcile the harness to a public branch. Structured Q15/A3J3-22 data here is board-internal provision only; it does not establish this output's fitted load. Lamp 21's harness pin remains unset; runtime address 21 cannot resolve physical wiring."
+        "notes": "The driver board provides Q15 (MPS-U45) at A3J3-22, but the game connects nothing to it: its lamp sheet draws every other driver from L3 to L51 with its load, and neither that sheet nor the assignment list has a row for 14. The ROM turns it on only while its lamp test steps through all lamp drivers. The lamp sheet prints pin 22 beside lamp 21; that is a misprint for pin 20, as lamp 21's note explains, so it is no load of this driver."
       },
       "provenance": {
         "source_refs": [
           "manual.tx-sector",
           "pinmame.tx-sector",
-          "vpx.tx-sector"
+          "runtime.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -6807,7 +6337,7 @@
       "label": "Right Ramp Lightshow 1 6 11",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "Three #86 bulbs (LA-6) in parallel on the plastic ramp, of the fifteen of the right ramp light show.",
         "part_number": "LA-6",
         "quantity": 3
       },
@@ -6819,55 +6349,11 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "lamp.right-ramp-lightshow-1-6-11.l15",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.3835,
-            "y": 0.02525
-          },
-          {
-            "id": "lamp.right-ramp-lightshow-1-6-11.l15a",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.8655,
-            "y": 0.05925
-          },
-          {
-            "id": "lamp.right-ramp-lightshow-1-6-11.l15b",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.9495,
-            "y": 0.24375
-          }
-        ],
-        "status": "observed"
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-23",
+        "drive_wire": "111",
+        "driver_transistor": "Q16 (MPS-U45)"
       }
     },
     {
@@ -6887,7 +6373,7 @@
       "label": "Right Ramp Lightshow 2 7 12",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled. Table defect: Lights(16) shares lamp 15 glow helper L15C2 instead of L16C2; three actual bulb candidates remain separately bound.",
+        "notes": "Three #86 bulbs (LA-6) in parallel on the plastic ramp, of the fifteen of the right ramp light show. The older table's Lights(16) names lamp 15's glow helper L15C2 instead of L16C2; that is a defect of the table.",
         "part_number": "LA-6",
         "quantity": 3
       },
@@ -6899,55 +6385,11 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "lamp.right-ramp-lightshow-2-7-12.l16",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.2895,
-            "y": 0.02275
-          },
-          {
-            "id": "lamp.right-ramp-lightshow-2-7-12.l16a",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.7805,
-            "y": 0.03825
-          },
-          {
-            "id": "lamp.right-ramp-lightshow-2-7-12.l16b",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.9695,
-            "y": 0.21175
-          }
-        ],
-        "status": "observed"
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-13",
+        "drive_wire": "144",
+        "driver_transistor": "Q17 (MPS-U45)"
       }
     },
     {
@@ -6967,7 +6409,7 @@
       "label": "Right Ramp Lightshow 3 8 13",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "Three #86 bulbs (LA-6) in parallel on the plastic ramp, of the fifteen of the right ramp light show.",
         "part_number": "LA-6",
         "quantity": 3
       },
@@ -6979,55 +6421,11 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "lamp.right-ramp-lightshow-3-8-13.l17",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.1975,
-            "y": 0.02075
-          },
-          {
-            "id": "lamp.right-ramp-lightshow-3-8-13.l17a",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.6835,
-            "y": 0.03275
-          },
-          {
-            "id": "lamp.right-ramp-lightshow-3-8-13.l17b",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.9785,
-            "y": 0.17375
-          }
-        ],
-        "status": "observed"
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-14",
+        "drive_wire": "155",
+        "driver_transistor": "Q18 (MPS-U45)"
       }
     },
     {
@@ -7047,7 +6445,7 @@
       "label": "Right Ramp Lightshow 4 9 14",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "Three #86 bulbs (LA-6) in parallel on the plastic ramp, of the fifteen of the right ramp light show.",
         "part_number": "LA-6",
         "quantity": 3
       },
@@ -7059,55 +6457,11 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "lamp.right-ramp-lightshow-4-9-14.l18",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.1075,
-            "y": 0.02475
-          },
-          {
-            "id": "lamp.right-ramp-lightshow-4-9-14.l18a",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.5895,
-            "y": 0.02975
-          },
-          {
-            "id": "lamp.right-ramp-lightshow-4-9-14.l18b",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.9635,
-            "y": 0.13175
-          }
-        ],
-        "status": "observed"
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-16",
+        "drive_wire": "177",
+        "driver_transistor": "Q19 (MPS-U45)"
       }
     },
     {
@@ -7127,7 +6481,7 @@
       "label": "Right Ramp Lightshow 5 10 15",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "Three #86 bulbs (LA-6) in parallel on the plastic ramp, of the fifteen of the right ramp light show.",
         "part_number": "LA-6",
         "quantity": 3
       },
@@ -7139,55 +6493,11 @@
         ],
         "status": "validated"
       },
-      "spatial": {
-        "placements": [
-          {
-            "id": "lamp.right-ramp-lightshow-5-10-15.l19",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.0435,
-            "y": 0.03475
-          },
-          {
-            "id": "lamp.right-ramp-lightshow-5-10-15.l19a",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.4875,
-            "y": 0.02675
-          },
-          {
-            "id": "lamp.right-ramp-lightshow-5-10-15.l19b",
-            "provenance": {
-              "source_refs": [
-                "spatial.tx-sector",
-                "vpx.tx-sector",
-                "manual.tx-sector"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.9295,
-            "y": 0.09325
-          }
-        ],
-        "status": "observed"
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-15",
+        "drive_wire": "166",
+        "driver_transistor": "Q20 (MPS-U45)"
       }
     },
     {
@@ -7207,7 +6517,7 @@
       "label": "Mega Level 1",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7218,6 +6528,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-21",
+        "drive_wire": "333",
+        "driver_transistor": "Q21 (MPS-U45)"
       }
     },
     {
@@ -7237,7 +6553,7 @@
       "label": "Mega Level 2",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled. The game-specific PDF 48 table clearly prints A3J3-22, wire 322, for L21 MEGA LEVEL 2; the shared board maps Q22/public 21 to A3J3-20 and Q15/public 14 to A3J3-22. Both readings are retained. No structured harness pin is supplied because no independent physical evidence reconciles them. Runtime binding 21 identifies the logical lamp, not its connector pin.",
+        "notes": "One #44 bulb (LA-0). The game's lamp sheet prints A3J3 pin 22 beside its wire 322. The driver board connects lamp 21 (Q22) to pin 20 and lamp 14 (Q15) to pin 22, and the same maker's lamp sheet for Robo-War, a game on the same driver board, prints wire 322 of lamp 21 at pin 20. The pin 22 is read as a misprint; the lamp and its address are not in doubt.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7248,6 +6564,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-20",
+        "drive_wire": "322",
+        "driver_transistor": "Q22 (MPS-U45)"
       }
     },
     {
@@ -7267,7 +6589,7 @@
       "label": "Mega Level 3",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7278,6 +6600,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-18",
+        "drive_wire": "300",
+        "driver_transistor": "Q23 (MPS-U45)"
       }
     },
     {
@@ -7297,7 +6625,7 @@
       "label": "Mega Level 4",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7308,6 +6636,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-19",
+        "drive_wire": "311",
+        "driver_transistor": "Q24 (MPS-U45)"
       }
     },
     {
@@ -7327,7 +6661,7 @@
       "label": "Mega Level 5",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7338,6 +6672,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-9",
+        "drive_wire": "344",
+        "driver_transistor": "Q25 (MPS-U45)"
       }
     },
     {
@@ -7357,7 +6697,7 @@
       "label": "Mega Level 6",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7368,6 +6708,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-10",
+        "drive_wire": "355",
+        "driver_transistor": "Q26 (MPS-U45)"
       }
     },
     {
@@ -7387,7 +6733,7 @@
       "label": "Mega Level 7",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7398,6 +6744,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-12",
+        "drive_wire": "377",
+        "driver_transistor": "Q27 (MPS-U45)"
       }
     },
     {
@@ -7417,7 +6769,7 @@
       "label": "Mega Level 8",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7428,6 +6780,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-11",
+        "drive_wire": "366",
+        "driver_transistor": "Q28 (MPS-U45)"
       }
     },
     {
@@ -7447,7 +6805,7 @@
       "label": "Mega Level 9",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7458,6 +6816,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-Y",
+        "drive_wire": "533",
+        "driver_transistor": "Q29 (MPS-U45)"
       }
     },
     {
@@ -7477,7 +6841,7 @@
       "label": "Lock",
       "physical": {
         "location": "playfield",
-        "notes": "Two factory bulbs, only one bound table light; the second socket remains unlocated.",
+        "notes": "Two #44 bulbs (LA-0) in parallel below the one long LOCK insert. Both tables draw one light for the two.",
         "part_number": "LA-0",
         "quantity": 2
       },
@@ -7488,6 +6852,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-X",
+        "drive_wire": "522",
+        "driver_transistor": "Q30 (MPS-U45)"
       }
     },
     {
@@ -7507,7 +6877,7 @@
       "label": "Top Bank Multiplier 1X",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7518,6 +6888,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-V",
+        "drive_wire": "500",
+        "driver_transistor": "Q31 (MPS-U45)"
       }
     },
     {
@@ -7537,7 +6913,7 @@
       "label": "Top Bank Multiplier 2X",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7548,6 +6924,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-W",
+        "drive_wire": "511",
+        "driver_transistor": "Q32 (MPS-U45)"
       }
     },
     {
@@ -7567,7 +6949,7 @@
       "label": "Top Bank Multiplier 3X",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7578,6 +6960,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-5",
+        "drive_wire": "544",
+        "driver_transistor": "Q33 (MPS-A13)"
       }
     },
     {
@@ -7597,7 +6985,7 @@
       "label": "Right Bank Multiplier 1X",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7608,6 +6996,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-6",
+        "drive_wire": "555",
+        "driver_transistor": "Q34 (MPS-A13)"
       }
     },
     {
@@ -7627,7 +7021,7 @@
       "label": "Right Bank Multiplier 2X",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7638,6 +7032,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-K",
+        "drive_wire": "566",
+        "driver_transistor": "Q35 (MPS-A13)"
       }
     },
     {
@@ -7657,7 +7057,7 @@
       "label": "Right Bank Multiplier 3X",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7668,6 +7068,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-7",
+        "drive_wire": "577",
+        "driver_transistor": "Q36 (MPS-A13)"
       }
     },
     {
@@ -7687,7 +7093,7 @@
       "label": "Left Ramp Tele",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7698,6 +7104,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J4-1",
+        "drive_wire": "700",
+        "driver_transistor": "Q37 (MPS-A13)"
       }
     },
     {
@@ -7717,7 +7129,7 @@
       "label": "Left Ramp Port",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7728,6 +7140,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J4-2",
+        "drive_wire": "711",
+        "driver_transistor": "Q38 (MPS-A13)"
       }
     },
     {
@@ -7747,7 +7165,7 @@
       "label": "Right Ramp Tele",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7758,6 +7176,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J4-4",
+        "drive_wire": "722",
+        "driver_transistor": "Q39 (MPS-A13)"
       }
     },
     {
@@ -7777,7 +7201,7 @@
       "label": "Right Ramp Port",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7788,6 +7212,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J4-3",
+        "drive_wire": "733",
+        "driver_transistor": "Q40 (MPS-A13)"
       }
     },
     {
@@ -7807,7 +7237,7 @@
       "label": "Top Right Hole Tele",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7818,6 +7248,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-4",
+        "drive_wire": "777",
+        "driver_transistor": "Q41 (MPS-A13)"
       }
     },
     {
@@ -7837,7 +7273,7 @@
       "label": "Top Right Hole Port",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7848,6 +7284,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-3",
+        "drive_wire": "755",
+        "driver_transistor": "Q42 (MPS-A13)"
       }
     },
     {
@@ -7867,7 +7309,7 @@
       "label": "Left Spot Extra Ball",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7878,6 +7320,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-T",
+        "drive_wire": "766",
+        "driver_transistor": "Q43 (MPS-A13)"
       }
     },
     {
@@ -7897,7 +7345,7 @@
       "label": "Right Spot Extra Ball",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled. The game-specific PDF 48 cell beside L43 and wire 744 is E or 2; ambiguous, not a settled E. The board maps Q44/public 43 to A3J3-2 and Q49/public 48 to A3J3-E. Both possible readings and board paths are retained. No structured harness pin is supplied because the glyph and actual harness are not independently reconciled. Runtime binding 43 does not prove a connector pin.",
+        "notes": "One #44 bulb (LA-0). The pin beside its wire 744 on the game's lamp sheet is printed so narrow that it reads as 2 or E. It is a 2: the driver board connects lamp 43 (Q44) to pin 2, and Robo-War's lamp sheet for the same board prints wire 744 of lamp 43 at pin 2.",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7908,6 +7356,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-2",
+        "drive_wire": "744",
+        "driver_transistor": "Q44 (MPS-A13)"
       }
     },
     {
@@ -7927,7 +7381,7 @@
       "label": "Left Spot Special",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7938,6 +7392,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-D",
+        "drive_wire": "800",
+        "driver_transistor": "Q45 (MPS-U45)"
       }
     },
     {
@@ -7957,7 +7417,7 @@
       "label": "Right Spot Special",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7968,6 +7428,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-F",
+        "drive_wire": "822",
+        "driver_transistor": "Q46 (MPS-U45)"
       }
     },
     {
@@ -7987,7 +7453,7 @@
       "label": "Left Spot Advance",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -7998,6 +7464,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-P",
+        "drive_wire": "866",
+        "driver_transistor": "Q47 (MPS-U45)"
       }
     },
     {
@@ -8017,7 +7489,7 @@
       "label": "Left Spinner and Return",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "Two #44 bulbs (LA-0) in parallel: one in front of the left spinner, one at the left return lane.",
         "part_number": "LA-0",
         "quantity": 2
       },
@@ -8028,6 +7500,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-M",
+        "drive_wire": "844",
+        "driver_transistor": "Q48 (MPS-U45)"
       }
     },
     {
@@ -8037,25 +7515,34 @@
           "value": "48"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 48,
         "group": "pinmame.output.lamp"
       },
-      "id": "control_signal.unresolved-lamp-driver-48",
+      "id": "control_signal.unfitted-lamp-driver-48",
       "kind": "control_signal",
-      "label": "Unresolved Lamp Driver 48",
+      "label": "Unfitted Lamp Driver 48 (Q49, A3J3-E)",
       "physical": {
-        "notes": "A3 Q49 / A3J3-E is a physical low-power driver provision, not proof of a fitted load. control_signal names that electrical provision without inventing a bulb, coil or relay load. Load class, fitment, quantity and location are unknown. A selector 12 write publishes its native binary state as the complement of lamp 44; the inverted relationship records that latch-update behavior, not unconditional initialization or physical brightness. Out-of-range binary selectors 13-15 can override it, and physical output integration is separate. This does not establish any fitted load. The game-specific PDF 48 L43 EXTRA BALL, RIGHT SPOT TARGET cell, wire 744, has an E or 2; ambiguous pin glyph. E would place a fitted bulb on this connector pin; 2 would agree with board Q44/public 43 at A3J3-2. Neither reading is silently resolved. Structured Q49/A3J3-E data here follows board-internal evidence only; the actual harness load remains unknown and lamp 43's harness pin is unset. Runtime binding 43 is not independent connector evidence."
+        "notes": "The driver board provides Q49 (MPS-U45) at A3J3-E, but the game connects nothing to it: its lamp sheet draws every other driver from L3 to L51 with its load, and neither that sheet nor the assignment list has a row for 48. A selector 12 write publishes this address as the complement of lamp 44, whether or not anything is connected; the inverted relationship records that latch behavior. Out-of-range binary selectors 13-15 can write it as well. The narrow pin beside lamp 43 on the lamp sheet is a 2, not this driver's E."
       },
       "provenance": {
         "source_refs": [
           "manual.tx-sector",
           "pinmame.tx-sector",
-          "vpx.tx-sector",
-          "newer-vpx.tx-sector"
+          "runtime.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8070,25 +7557,35 @@
           "value": "49"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 49,
         "group": "pinmame.output.lamp"
       },
-      "id": "control_signal.unresolved-lamp-driver-49",
+      "id": "control_signal.unfitted-lamp-driver-49",
       "kind": "control_signal",
-      "label": "Unresolved Lamp Driver 49",
+      "label": "Unfitted Lamp Driver 49 (Q50, A3J3-H)",
       "physical": {
-        "notes": "A3 Q50 / A3J3-H is a physical low-power driver provision, not proof of a fitted load. control_signal names that electrical provision without inventing a bulb, coil or relay load. Load class, fitment, quantity and location are unknown. A selector 12 write publishes its native binary state as the complement of lamp 45; the inverted relationship records that latch-update behavior, not unconditional initialization or physical brightness. Out-of-range binary selectors 13-15 can override it, and physical output integration is separate. This does not establish any fitted load. The newer script binds light48 at public 49, which does not identify a physical load."
+        "notes": "The driver board provides Q50 (MPS-U45) at A3J3-H, but the game connects nothing to it: its lamp sheet draws every other driver from L3 to L51 with its load, and neither that sheet nor the assignment list has a row for 49. A selector 12 write publishes this address as the complement of lamp 45, whether or not anything is connected; the inverted relationship records that latch behavior. Out-of-range binary selectors 13-15 can write it as well. The newer table fades its light48 from this address; that light marks no lamp of the game."
       },
       "provenance": {
         "source_refs": [
           "manual.tx-sector",
           "pinmame.tx-sector",
-          "vpx.tx-sector",
+          "runtime.tx-sector",
           "newer-vpx.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.tx-sector"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "A3 master driver board",
@@ -8113,7 +7610,7 @@
       "label": "Right Spot Advance",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "One #44 bulb (LA-0).",
         "part_number": "LA-0",
         "quantity": 1
       },
@@ -8124,6 +7621,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-R",
+        "drive_wire": "877",
+        "driver_transistor": "Q51 (MPS-U45)"
       }
     },
     {
@@ -8143,7 +7646,7 @@
       "label": "Right Spinner and Return",
       "physical": {
         "location": "playfield",
-        "notes": "Factory wiring defines bulb count. Table insert centers remain observed until individual physical sockets are reconciled.",
+        "notes": "Two #44 bulbs (LA-0) in parallel: one in front of the right spinner, one at the right return lane.",
         "part_number": "LA-0",
         "quantity": 2
       },
@@ -8154,6 +7657,12 @@
           "vpx.tx-sector"
         ],
         "status": "validated"
+      },
+      "wiring": {
+        "board": "A3 master driver board",
+        "drive_connection": "A3J3-N",
+        "drive_wire": "855",
+        "driver_transistor": "Q52 (MPS-U45)"
       }
     },
     {
@@ -8522,7 +8031,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8559,7 +8068,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8596,7 +8105,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8617,15 +8126,19 @@
       "label": "Playboard Illumination via Tilt Relay",
       "physical": {
         "location": "playfield",
-        "notes": "Physical-mode reversed lamp 1 model; binary GI callback stays0. Script UseGI=0 and toggles its37-member render collection from lamp 1. These helpers do not prove physical bulb count or socket membership. Coin-chute, steady energy-level and lightbox illumination remain separate circuits described in the knowledge note."
+        "notes": "The 6.3 V AC playboard illumination runs through relay T's normally closed contact (wire 066 to wire 788 on A9P7/J7), so it goes dark whenever lamp 1 energizes T. PinMAME's physical output mode publishes it as the reverse of lamp 1; the binary callback stays 0, and the scripts switch their lights from lamp 1. The manual prints no count. The board has nine lamp holes without an insert that no other circuit uses, and photographs of two machines show a socket or its bulb at each. The sheet gives #44 for every bulb it does not mark otherwise. Not part of this circuit: the three #455 bulbs that light the ENERGY LEVEL legend steadily, the lamps of the coin chutes and those of the lightbox.",
+        "part_number": "LA-0",
+        "quantity": 9
       },
       "provenance": {
         "source_refs": [
           "manual.tx-sector",
           "pinmame.tx-sector",
-          "vpx.tx-sector"
+          "vpx.tx-sector",
+          "photos.tx-sector.owners",
+          "photo-investigation.tx-sector"
         ],
-        "status": "observed"
+        "status": "validated"
       }
     }
   ],
@@ -8715,7 +8228,7 @@
       "source": "relay.switching-relay-s"
     },
     {
-      "destination": "control_signal.unresolved-lamp-driver-48",
+      "destination": "control_signal.unfitted-lamp-driver-48",
       "id": "relationship.complement-48",
       "kind": "inverted",
       "provenance": {
@@ -8727,7 +8240,7 @@
       "source": "lamp.left-spot-special"
     },
     {
-      "destination": "control_signal.unresolved-lamp-driver-49",
+      "destination": "control_signal.unfitted-lamp-driver-49",
       "id": "relationship.complement-49",
       "kind": "inverted",
       "provenance": {
@@ -8800,7 +8313,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/gottlieb.tx-sector.1988/manual-lamps-direct-coils.md",
           "reviewed": true,
-          "sha256": "ac165eb623001884cc669343d0121b9e5d8ccbab08c733a2ba392fcafef80371",
+          "sha256": "e1817b33f8e01d971eebf3a9370e07975187da415537b1ecde48a11a322e7ac4",
           "transcribed_by": "curator transcription and derivation; curator source checks/corrections"
         },
         {
@@ -8875,7 +8388,7 @@
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.tx-sector.1988/manual-driver-board.md",
           "reviewed": true,
-          "sha256": "38d1a66eb02acd225c3377113f4cf9b3c4a9d5609188b78de3d77ac7e5a89e83",
+          "sha256": "cae00f7b7cf0a6209b61174e018c178d914aacb3fa269cf781c32071cc3e7d45",
           "transcribed_by": "curator transcription and derivation; curator source checks/corrections"
         }
       ],
@@ -9033,53 +8546,6 @@
       "uri": "local:review-artifacts/gottlieb.tx-sector.1988/session-20261029/harness"
     },
     {
-      "attribution": "Retained table authors; source-specific physical checks from Premier manual and Pinside photos",
-      "excerpts": [
-        {
-          "id": "spatial-mapping",
-          "locator": "Script-bound object candidates and exact geometry",
-          "method": "mixed",
-          "path": "evidence/excerpts/gottlieb.tx-sector.1988/spatial-mapping.txt",
-          "reviewed": true,
-          "sha256": "d93c32ccae051990fc5131938699d17a6a8dbad064e6e1857d533cd77436dca1",
-          "transcribed_by": "curator transcription and derivation; curator source checks/corrections"
-        },
-        {
-          "id": "manual54-controls",
-          "locator": "Seven independent visual control reads, affine and LOO residuals",
-          "method": "mixed",
-          "path": "evidence/excerpts/gottlieb.tx-sector.1988/manual54-controls.txt",
-          "reviewed": true,
-          "sha256": "26bdc39f54d85d838986238735b6aadf215274796648b7101c1b67bc390af0cb",
-          "transcribed_by": "curator transcription and derivation; curator source checks/corrections"
-        },
-        {
-          "id": "manual54-checks",
-          "locator": "Independent symbol reads and extrapolation, observed only",
-          "method": "mixed",
-          "path": "evidence/excerpts/gottlieb.tx-sector.1988/manual54-checks.txt",
-          "reviewed": true,
-          "sha256": "88182fbda61759fab405a1f95a11c9f34f5ec79057044ecc2976fb8ec7fbf09c",
-          "transcribed_by": "curator transcription and derivation; curator source checks/corrections"
-        },
-        {
-          "id": "retained-derivations",
-          "locator": "Portable photo/spatial/newer derivations: root-relative scripts and inputs, exact hashes, dependencies, relocation rules and output comparisons.",
-          "method": "mixed",
-          "path": "evidence/excerpts/gottlieb.tx-sector.1988/derivations.txt",
-          "reviewed": true,
-          "sha256": "5327fb09e3470862ffaebc06aaacee4491aa8912b8ee90445e0a50af7061c853",
-          "transcribed_by": "curator derivation and source checks"
-        }
-      ],
-      "id": "spatial.tx-sector",
-      "kind": "vpx_table",
-      "license": "NOASSERTION; compact derived object evidence only",
-      "locator": "Geometry excerpt names exact script-bound objects, source object digests, raw coordinates and helper normalization. Manual54 controls/checks retain independent pixel reads and extrapolation. Pinside photos2850224/2850228 are perspective checks only; resource URLs and hashes retained.",
-      "sha256": "3babb92928e512b7fc549888d5025b395d9ac98b7d720924d97800a96c59906d",
-      "uri": "local:vpx-sources/gottlieb/tx-sector-1988/full-extraction-vpxtool"
-    },
-    {
       "acquired_at": "2026-10-29T11:29:00Z",
       "attribution": "Pinside archive image2850224; gallery does not identify photographer",
       "excerpts": [
@@ -9123,40 +8589,22 @@
     },
     {
       "acquired_at": "2026-10-29T11:47:00Z",
-      "attribution": "Pinside archive, individual915xxx keys; photographer not named; original rights retained",
+      "attribution": "Pinside archive; photographer not named",
       "excerpts": [
         {
           "id": "photo-investigation",
-          "locator": "53 production photos; exact URLs/hashes, independent pixel reads and failed affine/projective fit; observed only",
-          "method": "mixed",
+          "locator": "What the retained archive photographs show and which of them serve as camera photographs",
+          "method": "manual",
           "path": "evidence/excerpts/gottlieb.tx-sector.1988/photo-investigation.md",
           "reviewed": true,
-          "sha256": "d5a368d31fdfd8d1179dc70e8dd7b3d49cdb39d631212c24875a9b14ad47f109",
-          "transcribed_by": "curator transcription and derivation; curator source checks/corrections"
-        },
-        {
-          "id": "photo-pixel-reads",
-          "locator": "53 production photos; exact URLs/hashes, independent pixel reads and failed affine/projective fit; observed only",
-          "method": "mixed",
-          "path": "evidence/excerpts/gottlieb.tx-sector.1988/photo-pixel-reads.txt",
-          "reviewed": true,
-          "sha256": "8a96d7d1205dc77b51e75bc6e6ed9d80f281c0840c9f78300554a6b16486b542",
-          "transcribed_by": "curator transcription and derivation; curator source checks/corrections"
-        },
-        {
-          "id": "photo-fit",
-          "locator": "53 production photos; exact URLs/hashes, independent pixel reads and failed affine/projective fit; observed only",
-          "method": "mixed",
-          "path": "evidence/excerpts/gottlieb.tx-sector.1988/photo-fit.txt",
-          "reviewed": true,
-          "sha256": "0c7f6183555ecb7365784d98f8a3f7b666716a2796e75aa9391e4ef261828b0e",
-          "transcribed_by": "curator transcription and derivation; curator source checks/corrections"
+          "sha256": "67a570db75a81b9e86bbfa58af17e8febe027c065848ef5aa6c5c59a1d4205df",
+          "transcribed_by": "curator 2026-12-25"
         }
       ],
       "id": "photo-investigation.tx-sector",
       "kind": "human_review",
       "license": "NOASSERTION; original photos retained externally",
-      "locator": "Production underside and stripped playfield images; individual resource URLs and hashes in retained manifest and portable excerpt. No normalized coordinates accepted from failed fits.",
+      "locator": "53 photographs of one machine, Pinside archive keys 915018 to 915073, retained at external:pinmame-review-artifacts/gottlieb.tx-sector.1988/session-20261029/parent-more-photos. This digest is that of session-20261029/photo-manifest.json, which gives the address and SHA-256 of each picture.",
       "sha256": "693e8634288ab107ddc99040a3c33c98d4fcdb3f69a07ab06d47a364ae4530d8",
       "uri": "https://pinside.com/pinball/machine/tx-sector/gallery"
     },
@@ -9188,22 +8636,13 @@
       "attribution": "SG1bsoN and VPW contributors; original balater/Bigus1 credits; full embedded header and acquisition record retained",
       "excerpts": [
         {
-          "id": "newer-comparison",
-          "locator": "Exact embedded LF line ranges and source-specific comparison; observed candidates only",
-          "method": "mixed",
-          "path": "evidence/excerpts/gottlieb.tx-sector.1988/newer-comparison.md",
+          "id": "spatial-method",
+          "locator": "Frame, register and cameras: what each placement marks and where it is seen",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.tx-sector.1988/spatial-method.md",
           "reviewed": true,
-          "sha256": "8845d5b963bd29433d2701a3596abbb96feca3d608e3af01ac48b3a4fb153b4f",
-          "transcribed_by": "curator transcription and derivation; curator source checks/corrections"
-        },
-        {
-          "id": "newer-socket-meshes",
-          "locator": "Exact embedded LF line ranges and source-specific comparison; observed candidates only",
-          "method": "mixed",
-          "path": "evidence/excerpts/gottlieb.tx-sector.1988/newer-socket-meshes.txt",
-          "reviewed": true,
-          "sha256": "be75ca8855ac17f7ed4dbf7477a60ca4b5b5770ef476b4449ff9bd1134ca64c3",
-          "transcribed_by": "curator transcription and derivation; curator source checks/corrections"
+          "sha256": "2c6ff7b93f1b9a2643b87d74c15efdeb13fdcdd7bbb851ca03310da5252ac951",
+          "transcribed_by": "curator 2026-12-25"
         }
       ],
       "id": "newer-extraction.tx-sector",
@@ -9213,6 +8652,48 @@
       "revision": "VPU version 1.1, published 2022-03-21; filename V1.1; embedded header Version 1.0 and info version 1.30 retained literally",
       "sha256": "eaab51777892f9a6f79905a840934b775390d01e98bc3469408cff125bcbbad5",
       "uri": "https://vpuniverse.com/files/file/9459-tx-sector-gottlieb-1988-sg1bson-mod/"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "Pinside members 20eyes, Colehvac1, cottonm4, rgb635, Spybryon, Star_Gazer, Vandy89, Whysnow and Zigzagzag",
+      "excerpts": [
+        {
+          "id": "owner-photographs",
+          "locator": "What the owners' photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.tx-sector.1988/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "9f2084e791878f8ef1adffac9953e28af0985febe3e9b36633bbbe31d0ecc131",
+          "transcribed_by": "curator 2026-12-25"
+        }
+      ],
+      "id": "photos.tx-sector.owners",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "49 photographs from four Pinside topics: bare boards, undersides and machines. Retained at external:pinmame-review-artifacts/gottlieb.tx-sector.1988/photos-20261225; sources.json gives each picture's topic, post, poster, address and digest, and this record's digest is the folder's manifest. The pixel reads are in tools/seeds/gottlieb/tx-sector-1988-photo-register.json and tx-sector-1988-photo-cameras.json.",
+      "rights": "NOASSERTION; retained for local research, not redistributed",
+      "sha256": "9c40f6516ab72542f65ea9aa489d0f662fc6e11bf3b2796bfd99821ba879219b",
+      "uri": "https://pinside.com/pinball/forum/topic/tx-sector-fan-and-owners-club-all-are-welcome"
+    },
+    {
+      "attribution": "Gottlieb game code; ROM bytes remain external",
+      "excerpts": [
+        {
+          "id": "sound-dip-scan",
+          "locator": "The scan's analysis, with its control",
+          "method": "mixed",
+          "path": "evidence/excerpts/gottlieb.tx-sector.1988/sound-dip-scan.txt",
+          "reviewed": true,
+          "sha256": "00fc4ccb85a247ac235fc1a0256ba593e203319325e1109745ee25a90623db3c",
+          "transcribed_by": "curator 2026-12-25"
+        }
+      ],
+      "id": "rom.tx-sector-sound-dip-scan",
+      "kind": "rom_static_analysis",
+      "license": "NOASSERTION",
+      "locator": "Static scan of the sound board's Y-CPU ROM (yrom1.snd, CRC 469ef444) for reads of the DIP port at $4000, with Victory's ROM as control",
+      "sha256": "41b47fdde72fec074a8002e56e345ae22e7614977d26a4961c56d6c108cb0177",
+      "uri": "local:review-artifacts/gottlieb.tx-sector.1988/sound-dip-scan-20261225/scan-output.json"
     }
   ]
 }

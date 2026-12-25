@@ -146,8 +146,10 @@ The drawing labels this block `GROUND RETURNS FROM A3 MASTER DRIVER BOARD`. Each
 - The A9P6/J6 pin positions are tightly packed beside the right-ramp lamp block. Pin labels 1–6 and 7–8 are recorded as printed, but no unprinted return/load relationship is supplied.
 - The number of flipper/kicker/bumper symbols in this schematic is stated only as a count of drawn rows. No count is derived from an unlabelled or partially hidden mark.
 
-## Board provision versus game-harness readings
+## Two pin readings against the driver board
 
-Native PDF 48 / printed 42 clearly prints A3J3 pin **22**, wire **322**, for L21 MEGA LEVEL 2. The shared E-20915 board drawing on PDF 33-34 / printed 27-28 instead connects Q22/public 21 to A3J3-20 and Q15/public 14 to A3J3-22. The L21 table cell is retained literally; it suggests a fitted bulb on pin 22 but does not settle which public branch the actual game harness uses. The structured record for 14 describes only the Q15 board provision; its fitted load remains unknown. Lamp 21 has no structured harness pin because these readings are not independently reconciled.
+The sheet prints A3J3 pin **22** beside wire **322** of L21 MEGA LEVEL 2. The driver board E-20915 (PDF 33-34, printed 27-28) connects lamp 21 (Q22) to A3J3-20 and lamp 14 (Q15) to A3J3-22. The lamp sheet of Robo-War, a Premier game on the same driver board, prints wire 322 of its L21 at pin 20 ([excerpt](../gottlieb.robo-war.1988/manual-lamps-noncontrolled.md)). The 22 here is read as a misprint for 20. No row of this sheet belongs to lamp 14.
 
-For L43 EXTRA BALL, RIGHT SPOT TARGET, the native PDF 48 cell beside wire **744** is **E or 2; ambiguous**. Comparing other numeric and alphabetic pin marks does not justify silently choosing either. The board drawing positively connects Q44/public 43 to A3J3-2 and Q49/public 48 to A3J3-E. An E reading would suggest a fitted bulb on the latter branch; a 2 reading would agree with Q44, but neither is asserted as the resolved game-harness pin. Structured 48 wiring describes only the Q49 board provision and fitment remains unknown; lamp 43's harness pin remains unset. Public runtime bindings 21/43 identify logical outputs, not independently measured connector pins. These wiring-detail observations do not add blocking physical conflicts or settle physical polarity.
+The pin beside wire **744** of L43 EXTRA BALL, RIGHT SPOT TARGET is printed so narrow that it reads as 2 or E. The driver board connects lamp 43 (Q44) to A3J3-2 and output 48 (Q49) to A3J3-E, and Robo-War's sheet prints wire 744 of its L43 at pin 2. It is read as a 2. No row of this sheet belongs to 48 or 49.
+
+The table above keeps both cells as printed.

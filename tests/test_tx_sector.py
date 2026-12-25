@@ -4,7 +4,7 @@ import copy
 import hashlib
 import json
 import os
-import subprocess
+import re
 import sys
 import tempfile
 import unittest
@@ -14,6 +14,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import curate_tx_sector as curator
+import tx_sector_spatial as spatial
 from pinmame_game_defs.jsonio import canonical_bytes, load_json
 from pinmame_game_defs.conflicts import unresolved_conflicts
 from pinmame_game_defs.validation import validate_machine
@@ -23,7 +24,7 @@ from build_external_evidence_manifest import write_manifest
 class TxSectorTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.definition = load_json(curator.PARTIAL)
+        cls.definition = load_json(curator.READY)
         cls.devices = {(d["binding"]["group"].rsplit(".", 1)[-1], d["binding"]["device"]): d for d in cls.definition["inputs"] + cls.definition["outputs"]}
 
     def test_identity_variants_and_unique_catalog_claim(self):
@@ -39,29 +40,25 @@ class TxSectorTests(unittest.TestCase):
                 claimants.append(machine["machine"]["id"])
         self.assertEqual([curator.MACHINE_ID], claimants)
 
-    def test_complete_ranges_and_blank_is_not_unused(self):
+    def test_complete_ranges_and_blank_cells(self):
         self.assertEqual(set(range(-8, 0)) | {10 * s + r for s in range(8) for r in range(8)} | set(range(111, 119)), {n for (g, n) in self.devices if g == "switch"})
         self.assertEqual(set(range(1, 43)), {n for g, n in self.devices if g == "dip"})
         self.assertEqual(set(range(64)), {n for g, n in self.devices if g == "lamp"})
         self.assertEqual(set(range(1, 12)) | set(range(45, 49)), {n for g, n in self.devices if g == "solenoid"})
-        self.assertEqual("unknown", self.devices["switch", 0]["availability"])
-        for (group, number), device in self.devices.items():
-            if group == "switch" and 0 <= number <= 77 and device["availability"] == "unknown":
-                self.assertEqual("switch", device["kind"])
-                self.assertEqual("unknown", device["physical"]["switch_type"])
-                self.assertNotIn("normally_closed", device)
-                self.assertNotIn("spatial", device)
-        self.assertEqual("used", self.devices["switch", 47]["availability"])
-        self.assertEqual("unused", self.devices["switch", 67]["availability"])
-        self.assertEqual("unused", self.devices["switch", 77]["availability"])
-        for number in [67, 77]:
+        blank = {*range(6), *range(10, 16), *range(20, 27), *range(30, 35), 67, 77}
+        self.assertEqual(blank, {n for (g, n), d in self.devices.items() if g == "switch" and 0 <= n < 80 and d["availability"] == "unused"})
+        matrix = (ROOT / "evidence/excerpts" / curator.MACHINE_ID / "manual-switch-matrix.md").read_text(encoding="utf-8")
+        self.assertIn("| 3 | 5 | SW 35 |", matrix)
+        for number in blank:
             cell = self.devices["switch", number]
             self.assertEqual("switch", cell["kind"])
             self.assertEqual("unused", cell["spatial"]["reason"])
             self.assertNotIn("normally_closed", cell)
-            for field in ["quantity", "switch_type", "location", "part_number"]:
-                self.assertNotIn(field, cell["physical"])
-        self.assertEqual("unknown", self.devices["lamp", 14]["availability"])
+            self.assertNotIn("quantity", cell["physical"])
+        for number in range(33, 43):
+            self.assertEqual(("virtual", "unused"), (self.devices["dip", number]["kind"], self.devices["dip", number]["availability"]))
+            self.assertIn("never reads $4000", self.devices["dip", number]["physical"]["notes"])
+        self.assertEqual("used", self.devices["switch", 47]["availability"])
 
     def test_button_copies_polarity_and_local_mechanisms(self):
         self.assertEqual("virtual", self.devices["switch", 6]["kind"])
@@ -80,44 +77,37 @@ class TxSectorTests(unittest.TestCase):
         for n in [1, 2, 5, 6]:
             self.assertIn("two #67", self.devices["solenoid", n]["physical"]["notes"])
 
-    def test_emitters_are_not_render_double_counts(self):
-        for n in range(15, 20):
-            lamp = self.devices["lamp", n]
-            self.assertEqual(3, lamp["physical"]["quantity"])
-            self.assertEqual(3, len(lamp["spatial"]["placements"]))
-        self.assertEqual(1, self.devices["lamp", 11]["physical"]["quantity"])
-        self.assertEqual(1, len(self.devices["lamp", 11]["spatial"]["placements"]))
-        self.assertEqual(2, self.devices["lamp", 29]["physical"]["quantity"])
-        self.assertNotIn("spatial", self.devices["lamp", 29])
-        self.assertNotIn("spatial", self.devices["switch", 76])
-        self.assertEqual(2, self.devices["lamp", 3]["physical"]["quantity"])
-        self.assertNotIn("quantity", self.devices["gi", 0]["physical"])
-        self.assertNotIn("spatial", self.devices["switch", 56])
+    def test_every_bulb_and_contact_has_one_placement(self):
+        for key, count in {("gi", 0): 9, ("switch", 76): 7, ("lamp", 3): 2, ("lamp", 29): 2, ("lamp", 47): 2, ("lamp", 51): 2, ("lamp", 11): 1, ("lamp", 10): 1, **{("lamp", n): 3 for n in range(15, 20)}}.items():
+            device = self.devices[key]
+            self.assertEqual(count, device["physical"]["quantity"], key)
+            self.assertEqual(count, len(device["spatial"]["placements"]), key)
+        for number in (1, 2, 5, 6):
+            hole, *bulbs = self.devices["solenoid", number]["spatial"]["placements"]
+            self.assertEqual(2, len(bulbs))
+            self.assertTrue(all((hole["x"], hole["y"]) != (b["x"], b["y"]) for b in bulbs))
+        tilt = self.devices["switch", 57]
+        self.assertEqual((3, 1), (tilt["physical"]["quantity"], len(tilt["spatial"]["placements"])))
+        for device in self.devices.values():
+            for placement in device.get("spatial", {}).get("placements", []):
+                self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
 
-    def test_driver_provisions_do_not_assert_fitted_loads(self):
-        expected = {14: ("Q15 (MPS-U45)", "A3J3-22"), 48: ("Q49 (MPS-U45)", "A3J3-E"), 49: ("Q50 (MPS-U45)", "A3J3-H")}
+    def test_unfitted_drivers_have_no_load(self):
+        expected = {14: ("Q15", "A3J3-22"), 48: ("Q49", "A3J3-E"), 49: ("Q50", "A3J3-H")}
+        table = (ROOT / "evidence/excerpts" / curator.MACHINE_ID / "manual-lamps-direct-coils.md").read_text(encoding="utf-8")
         for number, (transistor, connector) in expected.items():
             driver = self.devices["lamp", number]
-            self.assertEqual("control_signal", driver["kind"])
-            self.assertTrue(driver["id"].startswith("control_signal."))
-            self.assertEqual("unknown", driver["availability"])
-            self.assertEqual("observed", driver["provenance"]["status"])
-            self.assertNotIn("spatial", driver)
-            self.assertNotIn("virtual", driver["id"])
+            self.assertEqual("control_signal.unfitted-lamp-driver-%d" % number, driver["id"])
+            self.assertEqual(("control_signal", "unused", "unused"), (driver["kind"], driver["availability"], driver["spatial"]["reason"]))
+            self.assertIn(f"{transistor}, {connector}", driver["label"])
+            self.assertNotIn(f"| L{number} |", table)
             for field in ["quantity", "location", "part_number"]:
                 self.assertNotIn(field, driver["physical"])
-            self.assertEqual(transistor, driver["wiring"]["driver_transistor"])
-            self.assertEqual(connector, driver["wiring"]["drive_connection"])
-        relationships = {row["id"]: row for row in self.definition["relationships"]}
-        for number in [48, 49]:
-            relation = relationships["relationship.complement-" + str(number)]
-            self.assertEqual("inverted", relation["kind"])
-            self.assertEqual(self.devices["lamp", number - 4]["id"], relation["source"])
-            self.assertEqual(self.devices["lamp", number]["id"], relation["destination"])
-            self.assertEqual(["pinmame.tx-sector"], relation["provenance"]["source_refs"])
-            notes = self.devices["lamp", number]["physical"]["notes"]
-            self.assertIn("selector 12 write", notes)
-            self.assertIn("Out-of-range binary selectors 13-15", notes)
+        relations = {r["id"]: r for r in self.definition["relationships"]}
+        for number in (48, 49):
+            self.assertIn("selector 12 write", self.devices["lamp", number]["physical"]["notes"])
+            self.assertIn("Out-of-range binary selectors 13-15", self.devices["lamp", number]["physical"]["notes"])
+            self.assertEqual(self.devices["lamp", number]["id"], relations[f"relationship.complement-{number}"]["destination"])
 
     def test_game_declarations_stay_in_game_scope(self):
         note = (ROOT / self.definition["knowledge"]["path"]).read_text(encoding="utf-8")
@@ -146,43 +136,63 @@ class TxSectorTests(unittest.TestCase):
         board = (directory / "manual-driver-board.md").read_text(encoding="utf-8")
         for row in ["| 14 | Q15 MPS-U45 | A3J3-22 |", "| 21 | Q22 MPS-U45 | A3J3-20 |", "| 43 | Q44 MPS-A13 | A3J3-2 |", "| 48 | Q49 MPS-U45 | A3J3-E |"]:
             self.assertIn(row, board)
-        for number, code in [(14, "322"), (21, "322"), (43, "744"), (48, "744")]:
-            self.assertIn(code, self.devices["lamp", number]["physical"]["notes"])
-        for number in [21, 43]:
+        self.assertIn("| L43 | 2 | [744] |", (ROOT / "evidence/excerpts/gottlieb.robo-war.1988/manual-lamps-noncontrolled.md").read_text(encoding="utf-8"))
+        self.assertIn("| L21 | 20 | [322] |", (ROOT / "evidence/excerpts/gottlieb.robo-war.1988/manual-lamps-noncontrolled.md").read_text(encoding="utf-8"))
+        for number, pin, wire, transistor in [(21, "A3J3-20", "322", "Q22 (MPS-U45)"), (43, "A3J3-2", "744", "Q44 (MPS-A13)")]:
+            wiring = self.devices["lamp", number]["wiring"]
+            self.assertEqual((pin, wire, transistor), (wiring["drive_connection"], wiring["drive_wire"], wiring["driver_transistor"]))
+        for number in range(3, 52):
             device = self.devices["lamp", number]
-            self.assertNotIn("wiring", device)
-            self.assertIn("No structured harness pin", device["physical"]["notes"])
-        for number in [14, 48]:
-            self.assertIn("board-internal", self.devices["lamp", number]["physical"]["notes"])
-            self.assertEqual("unknown", self.devices["lamp", number]["availability"])
-        self.assertIn("E or 2; ambiguous", self.devices["lamp", 43]["physical"]["notes"])
-        self.assertIn("E or 2; ambiguous", self.devices["lamp", 48]["physical"]["notes"])
+            if number in (4, 12, 13, 14, 48, 49):
+                continue
+            transistor, kind = re.match(r"(Q\d+) \((\S+)\)", device["wiring"]["driver_transistor"]).groups()
+            self.assertRegex(board, rf"\| {number} \| {transistor} {kind} \| {device['wiring']['drive_connection']}[ ;]")
+            self.assertIn(device["wiring"]["drive_wire"], table)
+        for number in (35, 36):
+            self.assertNotIn("wiring", self.devices["switch", number])
+        self.assertEqual("A3J4-7", self.devices["solenoid", 1]["wiring"]["drive_connection"])
+        self.assertEqual("A3J4-13", self.devices["solenoid", 2]["wiring"]["drive_connection"])
 
-    def test_projection_notes_identify_the_single_retained_anchor(self):
-        for number, name, point in [(2, "BallRelease", (0.870625, 0.854313)), (13, "SW42", (0.215, 0.358875))]:
-            device = self.devices["lamp", number]
-            self.assertIn(name, device["physical"]["notes"])
-            self.assertNotIn(" or ", device["physical"]["notes"])
-            placement, = device["spatial"]["placements"]
-            self.assertEqual(point, (placement["x"], placement["y"]))
-            self.assertEqual("effect", placement["role"])
-            self.assertEqual("observed", placement["provenance"]["status"])
+    def test_placements_stand_where_the_evidence_puts_them(self):
+        def points(group, number):
+            return [(p["x"], p["y"]) for p in self.devices[group, number]["spatial"]["placements"]]
 
-    def test_neutral_attribution_and_retained_derivation_references(self):
-        audit = load_json(curator.AUDIT_SEED)
-        guarded = {item["relative_path"]: item["sha256"] for item in audit["retained_artifacts"] if item["environment"] == "PINMAME_REVIEW_ARTIFACTS_ROOT"}
-        prefix = curator.MACHINE_ID + "/session-20261029/"
-        for path in guarded:
-            self.assertTrue(path.startswith(prefix))
-            local = path.removeprefix(prefix)
-            self.assertTrue(local.startswith(("derivations/", "parent-browser/", "parent-more-photos/")) or local in {"harness", "runtime-observations.json"}, path)
-        index = load_json(ROOT / "evidence/excerpts" / curator.MACHINE_ID / "derivations.txt")
-        self.assertEqual("PINMAME_REVIEW_ARTIFACTS_ROOT", index["root_environment"])
-        self.assertEqual(5, len(index["scripts"]))
-        for item in [*index["scripts"], *index["retained_inputs"], index["instructions"]]:
-            self.assertTrue(item["path"].startswith(prefix + "derivations/"))
-            self.assertNotIn("..", Path(item["path"]).parts)
-            self.assertEqual(item["sha256"], guarded[item["path"]])
+        self.assertEqual([(0.861, 0.938)], points("lamp", 2))
+        self.assertIn("agree within 0.0009", self.devices["lamp", 2]["physical"]["notes"])
+        self.assertEqual(points("switch", 42), points("lamp", 13))
+        self.assertEqual(points("switch", 42), points("solenoid", 7))
+        for number, hole in ((1, 45), (2, 55), (5, 65), (6, 75)):
+            self.assertEqual(points("switch", hole)[0], points("solenoid", number)[0])
+        report = load_json(curator.AUDIT)
+        self.assertEqual(["ball-release-cutout"], [name for name, p in report["positions"].items() if p.get("extrapolation")])
+        self.assertTrue(all(p["enclosed"] for p in report["raised"]["drawing"].values()))
+
+    def test_ramp_lamps_agree_with_the_photographs_of_four_machines(self):
+        seed, raised = spatial.camera_seed(ROOT), load_json(curator.AUDIT)["raised"]
+        self.assertEqual(4, len({photo["machine"] for photo in seed["photos"].values()}))
+        self.assertEqual(16, len(raised["placements"]))
+        for name, part in raised["parts"].items():
+            self.assertLessEqual(part["offset"], seed["limit"], name)
+            self.assertLessEqual(raised["stability"]["parts"][name]["worst"], seed["limit"], name)
+        moved = {name: dict(point) for name, point in spatial.drawn(ROOT).items()}
+        moved["ramp-lamp-17-rear"]["x"] += 0.03
+        with patch.object(spatial, "drawn", return_value=moved):
+            with self.assertRaisesRegex(ValueError, "ramp-lamp-17-rear"):
+                spatial.seen(ROOT)
+
+    @unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "slow; run with the retained evidence")
+    def test_recorded_stability_is_reproduced(self):
+        recorded = spatial.camera_seed(ROOT)["stability"]["parts"]
+        measured = spatial.stable(ROOT)
+        self.assertEqual({name: (p["worst"], p["mixed"]) for name, p in recorded.items()}, {name: (measured[name]["worst"], measured[name]["mixed"]) for name in recorded})
+
+    def test_neutral_attribution_and_retained_references(self):
+        prefix = curator.MACHINE_ID + "/"
+        for environment, path, _, _ in curator.RETAINED:
+            self.assertNotIn("..", Path(path).parts)
+            if environment == "PINMAME_REVIEW_ARTIFACTS_ROOT":
+                self.assertTrue(path.startswith(prefix), path)
+        self.assertNotIn("spatial.tx-sector", canonical_bytes(self.definition).decode("utf-8"))
         for source in self.definition["sources"]:
             for excerpt in source.get("excerpts", []):
                 self.assertTrue(excerpt["transcribed_by"].startswith("curator "))
@@ -203,26 +213,23 @@ class TxSectorTests(unittest.TestCase):
         for field in ["license", "attribution"]:
             self.assertTrue(any(f"$.sources[{index}].{field}" in error for error in errors))
 
-    def test_partial_gate_rejects_cosmetic_promotion(self):
+    def test_ready_gate_refuses_gaps(self):
+        self.assertEqual("author_ready", self.definition["coverage"]["status"])
+        self.assertEqual([], self.definition["coverage"]["missing"])
         self.assertEqual([], validate_machine(self.definition, ROOT))
-        promoted = copy.deepcopy(self.definition)
-        promoted["coverage"]["status"] = "author_ready"
-        promoted["coverage"]["missing"] = []
-        promoted["coverage"]["dimensions"] = {k: "validated" for k in promoted["coverage"]["dimensions"]}
-        errors = validate_machine(promoted, ROOT)
-        self.assertTrue(any("availability" in e for e in errors))
-        self.assertTrue(any("spatial" in e for e in errors))
+        for key, field, value in ((("lamp", 29), "spatial", None), (("lamp", 14), "availability", "unknown")):
+            broken = copy.deepcopy(self.definition)
+            device = next(d for d in broken["inputs"] + broken["outputs"] if d["id"] == self.devices[key]["id"])
+            if value is None:
+                del device[field]
+            else:
+                device[field] = value
+            self.assertTrue(any(field in error for error in validate_machine(broken, ROOT)), key)
         self.assertEqual([], unresolved_conflicts(self.definition))
-        self.assertNotIn("unresolved_conflicts", self.definition["coverage"]["missing"])
         conflict = self.definition["conflicts"][0]
         self.assertEqual("ignored", conflict["status"])
         self.assertIn("Resolution path:", conflict["description"])
         self.assertIn("cannot change the public routing", conflict["rationale"])
-        self.assertIn("output_semantics", self.definition["coverage"]["missing"])
-        self.assertIn("polarity", self.definition["coverage"]["missing"])
-        with patch.object(curator, "load_json", return_value=promoted):
-            with self.assertRaisesRegex(ValueError, "cannot authorize promotion"):
-                curator.build()
 
     def test_committed_replay_scenarios_match_the_recorded_raw_run_pins(self):
         summary = load_json(ROOT / "evidence/excerpts" / curator.MACHINE_ID / "runtime-observations.txt")
@@ -237,12 +244,12 @@ class TxSectorTests(unittest.TestCase):
             self.assertEqual(digest, curator.digest(scenarios / filename))
 
     def test_curator_is_deterministic_and_refuses_incomplete_inventory(self):
-        self.assertEqual(curator.PARTIAL.read_bytes(), canonical_bytes(curator.build()))
+        self.assertEqual(curator.READY.read_bytes(), canonical_bytes(curator.build()))
         first = curator.artifacts()
         self.assertEqual(first, curator.artifacts())
         for path, expected in first.items():
             self.assertEqual(expected, path.read_bytes(), str(path))
-        incomplete = copy.deepcopy(self.definition)
+        incomplete = load_json(curator.SEED)
         incomplete["inputs"] = [d for d in incomplete["inputs"] if d["binding"] != {"group": "pinmame.input.switch", "device": 0}]
         with patch.object(curator, "load_json", return_value=incomplete):
             with self.assertRaisesRegex(ValueError, "Incomplete controller address inventory"):
@@ -267,123 +274,37 @@ class TxSectorTests(unittest.TestCase):
                 file.unlink()
                 with self.assertRaisesRegex(ValueError, "Missing"):
                     curator.verify_excerpts(definition)
-            artifact = {"environment": "TX_TEST_EVIDENCE", "relative_path": "fact.txt", "sha256": digest}
+            artifact = ("TX_TEST_EVIDENCE", "fact.txt", digest, False)
             with patch.dict(os.environ, {"TX_TEST_EVIDENCE": str(root)}):
                 with self.assertRaisesRegex(ValueError, "Missing retained"):
-                    curator.verify_external({"retained_artifacts": [artifact]})
+                    curator.verify_external((artifact,))
                 file.write_bytes(b"wrong root bytes\n")
                 with self.assertRaisesRegex(ValueError, "Changed retained"):
-                    curator.verify_external({"retained_artifacts": [artifact]})
+                    curator.verify_external((artifact,))
                 manifest = write_manifest(root, "txsector")
-                directory = {"environment": "TX_TEST_EVIDENCE", "relative_path": ".", "sha256": manifest, "directory_manifest": True}
-                curator.verify_external({"retained_artifacts": [directory]})
+                directory = ("TX_TEST_EVIDENCE", ".", manifest, True)
+                curator.verify_external((directory,))
                 file.write_bytes(b"manifest drift\n")
                 with self.assertRaisesRegex(ValueError, "manifest content is stale"):
-                    curator.verify_external({"retained_artifacts": [directory]})
+                    curator.verify_external((directory,))
 
-    def test_check_refuses_drift_and_regeneration_refuses_ready_artifact(self):
+    def test_check_refuses_drift_and_a_left_over_partial(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            file = root / "canonical.txt"
+            file, partial = root / "canonical.txt", root / "partial.json"
             file.write_bytes(b"drift\n")
-            ready = root / "ready.json"
-            with patch.object(curator, "READY", ready), patch.object(curator, "artifacts", return_value={file: b"expected\n"}), patch.object(sys, "argv", ["curator", "--check"]):
+            with patch.object(curator, "PARTIAL", partial), patch.object(curator, "RETAINED", ()), patch.object(curator, "verify_external"), patch.object(spatial, "verify_external"), patch.object(curator, "artifacts", return_value={file: b"expected\n"}), patch.object(sys, "argv", ["curator", "--check"]):
                 with self.assertRaisesRegex(ValueError, "Curator drift"):
                     curator.main()
                 self.assertEqual(b"drift\n", file.read_bytes())
-            ready.write_bytes(b"promoted\n")
-            with patch.object(curator, "READY", ready), patch.object(sys, "argv", ["curator", "--regenerate"]):
-                with self.assertRaisesRegex(ValueError, "author-ready artifact"):
+                partial.write_bytes(b"left over\n")
+                with self.assertRaisesRegex(ValueError, "left over"):
                     curator.main()
-                self.assertEqual(b"promoted\n", ready.read_bytes())
 
     @unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained VPX root not configured")
-    def test_retained_extraction_manifest_and_coordinates(self):
-        curator.verify_external(load_json(curator.AUDIT_SEED))
-        extracted = Path(os.environ["PINMAME_VPX_SOURCES_ROOT"]) / "gottlieb/tx-sector-1988/full-extraction-vpxtool"
-        names = {}
-        for file in (extracted / "gameitems").glob("*.json"):
-            body = next(iter(load_json(file).values()))
-            names[body.get("name", "").lower()] = body
-        for device in self.definition["inputs"] + self.definition["outputs"]:
-            for placement in device.get("spatial", {}).get("placements", []):
-                if "spatial.tx-sector" not in placement["provenance"]["source_refs"]:
-                    continue
-                body = names[placement["id"].rsplit(".", 1)[-1].lower()]
-                point = body.get("center") or body.get("position")
-                if point is None:
-                    points = body["drag_points"]
-                    point = {axis: sum(p[axis] for p in points) / len(points) for axis in ("x", "y")}
-                self.assertEqual(round(point["x"] / 1000, 6), placement["x"])
-                self.assertEqual(round(point["y"] / 2000, 6), placement["y"])
-
-    @unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained VPX root not configured")
-    def test_newer_mesh_observations_recompute_without_promoting_socket_identity(self):
-        items = Path(os.environ["PINMAME_VPX_SOURCES_ROOT"]) / "gottlieb/tx-sector-1988/newer-sg1bson-1-1/full-extraction-vpxtool/gameitems"
-        evidence = load_json(ROOT / "evidence/excerpts" / curator.MACHINE_ID / "newer-socket-meshes.txt")
-        self.assertEqual(16, len(evidence["items"]))
-        matches = []
-        for row in evidence["items"]:
-            object_path, mesh_path = items / row["json"], items / row["obj"]
-            self.assertEqual(row["json_sha256"], curator.digest(object_path))
-            self.assertEqual(row["obj_sha256"], curator.digest(mesh_path))
-            primitive = load_json(object_path)["Primitive"]
-            self.assertFalse(any(primitive["rot_and_tra"]))
-            vertices = [[float(v) for v in line.split()[1:4]] for line in mesh_path.read_text().splitlines() if line.startswith("v ")]
-            center = []
-            for axis, extent in enumerate("xyz"):
-                low, high = min(v[axis] for v in vertices), max(v[axis] for v in vertices)
-                center.append(primitive["position"][extent] + primitive["size"][extent] * (low + high) / 2)
-            self.assertEqual([round(center[0] / 952, 6), round(center[1] / 1974, 6)], row["normalized_xy"])
-            if row["nearby_bound_ramp_light"]:
-                match = row["nearby_bound_ramp_light"]
-                self.assertLess(match["distance"], 0.003)
-                matches.append((match["address"], match["light"]))
-        self.assertEqual(15, len(set(matches)))
-        sources = {source["id"]: source for source in self.definition["sources"]}
-        self.assertFalse(sources["newer-vpx.tx-sector"]["known_working"])
-        self.assertEqual("partial", self.definition["coverage"]["status"])
-
-    @unittest.skipUnless(all(os.environ.get(name) for name in ["PINMAME_VPX_SOURCES_ROOT", "PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT"]), "retained derivation roots not configured")
-    def test_portable_derivations_reproduce_retained_values(self):
-        review = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
-        work = Path(os.environ["PINMAME_VPX_SOURCES_ROOT"]).parent
-        session = review / curator.MACHINE_ID / "session-20261029"
-        derivations = session / "derivations"
-        index = load_json(ROOT / "evidence/excerpts" / curator.MACHINE_ID / "derivations.txt")
-        for item in [*index["scripts"], *index["retained_inputs"], index["instructions"]]:
-            self.assertEqual(item["sha256"], curator.digest(review / item["path"]))
-
-        def relocated(value):
-            if isinstance(value, dict):
-                return {key: relocated(item) for key, item in value.items()}
-            if isinstance(value, list):
-                return [relocated(item) for item in value]
-            if isinstance(value, str) and (value.startswith("/") or len(value) > 2 and value[1] == ":"):
-                posix = value.replace("\\", "/")
-                for marker in ["/vpx-sources/", "/manuals/", "/review-artifacts/"]:
-                    if marker in posix:
-                        return marker + posix.split(marker, 1)[1]
-            return value
-
-        with tempfile.TemporaryDirectory(prefix="reproduction-", dir=derivations) as temporary:
-            output = Path(temporary)
-            commands = [
-                ["photo/fit_photo.py", "--output-root", str(output / "photo")],
-                ["photo/create_pixel_reads.py", "--photo-root", str(session / "parent-more-photos"), "--output-root", str(output / "photo")],
-                ["spatial/map_candidates.py", "--working-root", str(work), "--repository-root", str(ROOT), "--photo-root", str(session / "parent-browser"), "--output-root", str(output / "spatial")],
-                ["newer-comparison/compare.py", "--working-root", str(work), "--repository-root", str(ROOT), "--output-root", str(output / "newer-comparison")],
-                ["newer-comparison/inspect_socket_meshes.py", "--working-root", str(work), "--output-root", str(output / "newer-comparison")],
-            ]
-            for script, *args in commands:
-                completed = subprocess.run([sys.executable, "-B", str(derivations / script), *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=120)
-                self.assertEqual(0, completed.returncode, completed.stdout + completed.stderr)
-            for record in index["output_comparisons"]:
-                expected = load_json(review / record["retained_path"])
-                actual = load_json(output / record["output"])
-                if record["output"] == "newer-comparison/comparison.json":
-                    expected["source"]["old_mapping"] = str(derivations / "spatial/inputs/mapping.json")
-                self.assertEqual(relocated(expected), relocated(actual), record["output"])
+    def test_retained_evidence_matches_its_pins(self):
+        curator.verify_external()
+        spatial.verify_external(ROOT, curator.configured_root)
 
     @unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review root not configured")
     def test_raw_runtime_recomputes_observations_and_hashes(self):

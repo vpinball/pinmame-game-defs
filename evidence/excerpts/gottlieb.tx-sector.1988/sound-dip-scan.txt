@@ -1,0 +1,22 @@
+TX-Sector sound-board DIP inputs: static scan of the Y-CPU sound ROM
+
+Retained at external:pinmame-review-artifacts/gottlieb.tx-sector.1988/sound-dip-scan-20261225
+scan_sound_dip_port.py SHA256 df8ff0d4ee0e7fc73876943684a7b415d4f8e8c31053659a21a9c4f5ae9fbf28
+scan-output.json SHA256 41b47fdde72fec074a8002e56e345ae22e7614977d26a4961c56d6c108cb0177
+analysis.txt SHA256 f0555ef97257ed1ea9b73baebc1b43c17a49aefe7d0c24ce31104be8a54ad019
+
+Analysis (analysis.txt, verbatim):
+
+    TX-Sector Y-CPU sound ROM (txsector.zip yrom1.snd, CRC 469ef444, 32,768 bytes at $8000) against the PinMAME DIP port.
+
+    PinMAME 46e1a01a maps s80bs1_sound_input_r (DIP inputs 33-42) only at Y-CPU address $4000.
+    scan_sound_dip_port.py finds:
+    - no absolute-mode read of $4000 (Victory, the control, has BIT $4000 at 0x81f5);
+    - no absolute indexed read whose base lies in $3F00-$4000;
+    - one immediate $40 stored to zero page: 0x8d75 LDA #$40; STA $1D; LDA #$04; STA $1E.
+      $1D is the low byte and $1E the high byte of that address, so it is $0440, in RAM. Every one of the thirteen
+      immediate writes of $1D (0x8c4b, 0x8c8c, 0x8d3b, 0x8d77, 0x8e28, 0x8e64, 0x8f15, 0x8f51, 0x9002, 0x903e, 0x9609, 0xeace,
+      0xf802) is followed by one of $1E, with the high bytes $94, $04, $05, $96, $EA and $F8, never $40. The code at 0x8557 copies the pair in the
+      same order into the table of addresses that it reads through. The bytes 01 1D at 0xe8c3 and 0xe8cf lie in a data table (b7 00 01 ... 01 1D ea 0e e9).
+
+The manual (PDF page 12, folio 6) lists 32 control-board switches in four packages and no DIP switch on the sound board. PinMAME's CPU board reads those four packages only (inputs 1-32).
