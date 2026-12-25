@@ -1,0 +1,154 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "eatpm_l4",
+  "notes": "Control for eatpm-flip-up-targets: only 53 and 54 are pulsed before the ball enters the eject hole.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    11,
+    21,
+    33,
+    34,
+    48,
+    53,
+    54,
+    55,
+    56
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "coin 1",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "coin 2",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "max_pulses": 1,
+      "channel": "solenoid",
+      "addresses": [
+        23
+      ],
+      "label": "credit starts a game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 15.0,
+      "label": "shooter lane feeder fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball leaves the trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "T lane",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "baseline"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 60,
+      "settle_s": 4,
+      "label": "53 pulse only",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 60,
+      "settle_s": 4,
+      "label": "54 pulse only",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "both done"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 6,
+      "label": "ball in the eject hole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 4,
+      "label": "ball leaves the eject hole"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "after"
+    }
+  ]
+}

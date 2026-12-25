@@ -1,0 +1,19 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "eatpm_l4",
+  "notes": "Thirty seconds from an empty state directory: the ROM stops on FACTORY SETTING and writes eatpm_l4.nv, which the other eatpm scenarios start from.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 30.0,
+      "label": "boot"
+    }
+  ]
+}

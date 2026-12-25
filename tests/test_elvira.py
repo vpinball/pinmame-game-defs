@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -20,6 +21,7 @@ KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "elvira-and-the-party-monsters-1
 CATALOG_PATH = ROOT / "catalog" / "pinmame.json"
 
 DRIVER_IDS = {"eatpm_l4", "eatpm_l1", "eatpm_l2", "eatpm_f1", "eatpm_4u", "eatpm_4g", "eatpm_3g", "eatpm_p7"}
+OPEN_PLACEMENTS = {"lamp.matrix-57.emitter", "lamp.matrix-58.emitter", "lamp.matrix-59.emitter", "device.moon-wolfman-flashers.emitter.2"}
 UNUSED_MATRIX = {10, 14, 24, 38, 39, 40, 59, 60, 61, 62, 63, 64}
 
 
@@ -51,7 +53,7 @@ class ElviraTests(unittest.TestCase):
 		self.assertEqual(("bally.elvira-and-the-party-monsters.1989", 782, "Grlxp-MVKBW"), (machine["id"], machine["ipdb_id"], machine["opdb_id"]))
 		self.assertEqual({"width": 952.0, "height": 1974.0, "units": "vpx"}, machine["playfield"])
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["input_semantics", "output_semantics", "mechanism_behavior", "spatial_placement", "unresolved_conflicts"], self.definition["coverage"]["missing"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertFalse(AUTHOR_READY_PATH.exists())
 		self.assertEqual({"platform": "pinmame.system-11", "hardware_generation": "0x100", "inversion_applied_by_emulator": True}, self.definition["controller"])
 
@@ -116,7 +118,8 @@ class ElviraTests(unittest.TestCase):
 		self.assertEqual("A/C Select Relay", self.solenoids[12]["label"])
 		self.assertEqual(("gi", "gi"), (self.solenoids[10]["kind"], self.solenoids[11]["kind"]))
 		self.assertEqual("cabinet_or_service", self.solenoids[10]["spatial"]["reason"])
-		self.assertNotIn("spatial", self.solenoids[11])
+		self.assertEqual(29, len(self.solenoids[11]["spatial"]["placements"]))
+		self.assertEqual(29, self.solenoids[11]["physical"]["quantity"])
 
 	def test_special_solenoids_keep_the_printed_special_order(self) -> None:
 		expected = {
@@ -169,11 +172,27 @@ class ElviraTests(unittest.TestCase):
 		elvira = [first_x(self.lamps[address]) for address in range(1, 7)]
 		self.assertEqual(sorted(elvira), elvira)
 
-	def test_disputed_and_offboard_lamps_carry_no_invented_coordinates(self) -> None:
-		for address in (11, 20):
-			self.assertNotIn("spatial", self.lamps[address])
-		for address in range(57, 65):
+	def test_slingshot_and_back_panel_lamps(self) -> None:
+		for address, side in ((11, "Left"), (20, "Right")):
+			self.assertEqual(f"{side} Slingshot", self.lamps[address]["label"])
+			xs = [item["x"] for item in self.lamps[address]["spatial"]["placements"]]
+			self.assertEqual(2, len(xs))
+			self.assertTrue(all((x < 0.5) == (side == "Left") for x in xs))
+		row = [self.lamps[address]["spatial"]["placements"][0] for address in (57, 58, 59)]
+		self.assertEqual({0.04}, {item["y"] for item in row})
+		self.assertEqual(sorted(item["x"] for item in row), [item["x"] for item in row])
+		for address in range(60, 65):
 			self.assertEqual("cabinet_or_service", self.lamps[address]["spatial"]["reason"], address)
+
+	def test_the_open_placements_are_named(self) -> None:
+		found = {
+			item["id"] for device in self.definition["inputs"] + self.definition["outputs"]
+			for item in (device.get("spatial") or {}).get("placements", []) if item["provenance"]["status"] != "validated"
+		}
+		self.assertEqual(OPEN_PLACEMENTS, found)
+		report = load_json(ROOT / "reports/spatial/bally/elvira-and-the-party-monsters-1989.json")
+		self.assertEqual(sorted(OPEN_PLACEMENTS), report["unvalidated_placements"])
+		self.assertEqual(2, len(report["blockers"]))
 
 	def test_placements_are_normalized(self) -> None:
 		for item in self.definition["inputs"] + self.definition["outputs"]:
@@ -183,22 +202,65 @@ class ElviraTests(unittest.TestCase):
 					self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
 					self.assertEqual(placement["x"], round(placement["x"], 6))
 
-	def test_addresses_named_by_conflicts_stay_conflicted(self) -> None:
-		for address in (53, 54, 55, 56):
-			self.assertEqual("conflicted", self.switches[address]["provenance"]["status"], address)
-		for address in (11, 20):
-			self.assertEqual("conflicted", self.lamps[address]["provenance"]["status"], address)
-		for address in (15, 16):
-			self.assertEqual("conflicted", self.solenoids[address]["provenance"]["status"], address)
-			self.assertEqual("observed", self.solenoids[address]["spatial"]["status"], address)
-		self.assertEqual("conflicted", next(m for m in self.definition["mechanisms"] if m["id"] == "mechanism.flip-up-targets")["provenance"]["status"])
+	def test_nothing_is_conflicted_any_more(self) -> None:
+		self.assertEqual([], self.definition["conflicts"])
+		for collection in ("inputs", "outputs", "mechanisms"):
+			self.assertEqual({"validated"}, {item["provenance"]["status"] for item in self.definition[collection]}, collection)
 
-	def test_conflicts_are_actionable(self) -> None:
-		conflicts = {conflict["id"]: conflict for conflict in self.definition["conflicts"]}
-		self.assertEqual({"conflict.slingshot-lamp-sides", "conflict.flasher-bulb-quantities", "conflict.flip-up-switch-roles"}, set(conflicts))
-		for conflict in conflicts.values():
-			self.assertIn("Resolution path:", conflict["description"])
-			self.assertNotEqual("ignored", conflict.get("status"))
+	def test_flip_up_switch_roles_follow_the_rom(self) -> None:
+		evidence = load_json(ROOT / "evidence/runtime/system-11/elvira-l4-flip-up-targets.json")
+		source = self.sources["runtime.elvira.l4-flip-up-targets"]
+		self.assertEqual(source["sha256"], hashlib.sha256((ROOT / source["uri"].removeprefix("internal:")).read_bytes()).hexdigest())
+		self.assertEqual("eatpm_l4", evidence["runtime"]["game"])
+		self.assertIn("lights lamp 14", self.switches[55]["physical"]["notes"])
+		self.assertIn("lights lamp 15", self.switches[56]["physical"]["notes"])
+		self.assertIn("It only scores", self.switches[53]["physical"]["notes"])
+
+	def test_flasher_bulb_counts(self) -> None:
+		self.assertEqual((2, 1), (self.solenoids[15]["physical"]["quantity"], len(self.solenoids[15]["spatial"]["placements"])))
+		self.assertEqual((2, 2), (self.solenoids[16]["physical"]["quantity"], len(self.solenoids[16]["spatial"]["placements"])))
+
+	def test_the_register_places_what_the_definition_says(self) -> None:
+		import curate_elvira as curator
+
+		published = {
+			item["id"]: (item["x"], item["y"], item["provenance"]["status"]) for device in self.definition["inputs"] + self.definition["outputs"]
+			for item in (device.get("spatial") or {}).get("placements", [])
+		}
+		places = curator.register_places()
+		self.assertEqual(59, len(places))
+		for name, item in places.items():
+			self.assertEqual((item["x"], item["y"], item["status"]), published[name], name)
+		result = curator.register_result()
+		self.assertLessEqual(max(check["offset"] for item in result["positions"].values() for check in item["checks"]), 0.008)
+		self.assertTrue(all(item["enclosed"] for item in result["positions"].values()))
+		self.assertLess(max(item["photograph_apart"] for item in result["drawn"].values()), 0.012)
+
+	def test_the_register_refuses_unsupported_claims(self) -> None:
+		import elvira_register as register
+
+		seed, photos = register.load(), register.load(register.CAMERAS)
+		moved = copy.deepcopy(seed)
+		entry = moved["positions"]["device.organ-flasher.emitter"]["checks"][0]
+		moved["pages"][entry["page"]]["reads"][entry["read"]]["pixel"][0] += 60
+		with self.assertRaises(ValueError):
+			register.measure(moved, photos)
+		moved = copy.deepcopy(seed)
+		moved["pages"]["switch-drawing"]["reads"]["wire-52"]["pixel"][0] += 60
+		with self.assertRaisesRegex(ValueError, "from the drawing|do not enclose"):
+			register.measure(moved, photos)
+		turned = copy.deepcopy(photos)
+		turned["single"]["sk"]["reads"]["panel-bulb"][0] += 60
+		with self.assertRaisesRegex(ValueError, "the two machines put it"):
+			register.measure(seed, turned)
+
+	def test_raised_parts_hold_with_other_lenses(self) -> None:
+		import curate_elvira as curator
+		import elvira_register as register
+
+		moved = register.stability(register.load(), register.load(register.CAMERAS), curator.register_result())
+		panel = moved.pop(register.PANEL_BULB)
+		self.assertEqual(curator.CAMERA_STABILITY, {"raised": max(moved.values()), "panel": panel})
 
 	def test_special_solenoid_relationships_pair_same_named_devices(self) -> None:
 		pairs = {(item["source"], item["destination"]) for item in self.definition["relationships"] if item["id"].startswith("relationship.special-solenoid-")}
@@ -214,6 +276,7 @@ class ElviraTests(unittest.TestCase):
 	def test_excerpts_are_reviewed_manual_transcriptions(self) -> None:
 		excerpts = self.sources["manual.bally.elvira-and-the-party-monsters.1989"]["excerpts"]
 		self.assertEqual(11, len(excerpts))
+		excerpts = excerpts + self.sources["photo.elvira.boards-and-machines"]["excerpts"]
 		for excerpt in excerpts:
 			self.assertEqual(("manual", True), (excerpt["method"], excerpt["reviewed"]))
 			self.assertTrue((ROOT / excerpt["path"]).is_file())
@@ -248,6 +311,40 @@ class ElviraTests(unittest.TestCase):
 
 		manual = self._root("PINMAME_MANUALS_ROOT") / "by-machine" / "bally.elvira-and-the-party-monsters.1989" / "Elvira_and_the_Partymonsters_OCR_searchable.pdf"
 		self.assertEqual(curate_elvira.MANUAL_SHA256, hashlib.sha256(manual.read_bytes()).hexdigest())
+
+
+	def test_retained_photographs_match_the_reads(self) -> None:
+		import curate_elvira as curator
+		import elvira_register as register
+		from bally_board_register import verify_images
+
+		folder = self._root("PINMAME_REVIEW_ARTIFACTS_ROOT") / "elvira-and-the-party-monsters-1989" / curator.PHOTO_DIRECTORY
+		manifest = folder / "manifest.json"
+		self.assertEqual(curator.PHOTO_MANIFEST_SHA256, hashlib.sha256(manifest.read_bytes()).hexdigest())
+		for entry in load_json(manifest)["files"]:
+			self.assertEqual(entry["sha256"], hashlib.sha256((folder / entry["path"]).read_bytes()).hexdigest(), entry["path"])
+		roots = {root: self._root(variable) for root, variable in register.ROOT_VARIABLES.items()}
+		seed, photos = register.load(), register.load(register.CAMERAS)
+		verify_images(seed, roots)
+		verify_images({"pages": {**photos["photos"], **photos["single"], "loose-panel": seed["loose_panel"]}}, roots)
+
+	def test_runtime_evidence_rebuilds_from_the_retained_runs(self) -> None:
+		import elvira_runtime_evidence as runtime
+		from pinmame_game_defs.jsonio import canonical_bytes
+
+		self.assertEqual(canonical_bytes(runtime.build(self._root("PINMAME_REVIEW_ARTIFACTS_ROOT"))), runtime.OUT.read_bytes())
+
+	def test_committed_runtime_evidence_is_consistent(self) -> None:
+		import elvira_runtime_evidence as runtime
+
+		document = load_json(runtime.OUT)
+		runtime.validate_compact(document)
+		run = next(iter(runtime.EXPECTED))
+		rows = document["runtime"]["observations"]["runs"][run]
+		self.assertIn('"solenoid_22_pulses":1', rows["note"])
+		rows["note"] = rows["note"].replace('"solenoid_22_pulses":1', '"solenoid_22_pulses":0', 1)
+		with self.assertRaisesRegex(ValueError, "compact steps differ"):
+			runtime.validate_compact(document)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,235 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "eatpm_l4",
+  "notes": "Flip-up targets in play: 53 and 54 are pulsed while 55 and 56 are open and closed, 55 and 56 are held closed, the ball enters the eject hole and 55 and 56 open again one after the other.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    11,
+    21,
+    33,
+    34,
+    48,
+    53,
+    54,
+    55,
+    56
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "coin 1",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "coin 2",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "max_pulses": 1,
+      "channel": "solenoid",
+      "addresses": [
+        23
+      ],
+      "label": "credit starts a game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 15.0,
+      "label": "shooter lane feeder fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball leaves the trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "T lane",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "baseline"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "53 while 55 open",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 1,
+      "settle_s": 4,
+      "label": "55 held"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "53 while 55 closed",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "53 again while 55 closed",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "54 while 56 open",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 1,
+      "settle_s": 4,
+      "label": "56 held"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "54 while 56 closed",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "53 with both closed",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "54 with both closed",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 6,
+      "label": "ball in the eject hole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball leaves the eject hole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "55 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 0,
+      "settle_s": 8,
+      "label": "56 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "53 after the reset",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 1,
+      "settle_s": 4,
+      "label": "55 held again"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "53 while 55 closed, second round",
+      "snapshot_while_held": true
+    }
+  ]
+}

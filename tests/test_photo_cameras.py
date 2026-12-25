@@ -50,6 +50,22 @@ class PhotoCamerasTests(unittest.TestCase):
 		self.assertLess(math.dist(found[:2], (0.3, 0.2)), 0.001)
 		self.assertAlmostEqual(-PART[2], found[2], delta=1.0)
 
+	def test_a_start_that_runs_away_is_passed_over(self) -> None:
+		views = [(camera, SIZE, read) for camera, read in zip(self.cameras, self.reads)]
+		solve, calls = photo_cameras.least_squares, []
+
+		def first_fails(*arguments: object) -> list[float]:
+			calls.append(arguments)
+			if len(calls) == 1:
+				raise ValueError("degenerate camera system")
+			return solve(*arguments)
+
+		with mock.patch.object(photo_cameras, "least_squares", first_fails):
+			found, _ = photo_cameras.locate(views, SHAPE)
+		self.assertLess(math.dist(found[:2], (0.3, 0.2)), 0.001)
+		with mock.patch.object(photo_cameras, "least_squares", side_effect=ValueError("degenerate camera system")), self.assertRaises(ValueError):
+			photo_cameras.locate(views, SHAPE)
+
 	def test_views_square_on_need_the_focal_length(self) -> None:
 		# Reads three pixels off leave the focal length of such views open; the fixed one stays near the truth.
 		free = [photo_cameras.solve_camera(camera, SIZE, controls(camera, SHAPE, 3.0)) for camera in self.cameras]

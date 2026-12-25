@@ -209,10 +209,17 @@ def locate(views: list[tuple[Vector, tuple[float, float], tuple[float, float]]],
 			seen = image_of(camera, size, point)
 			result += [seen[0] - pixel[0], seen[1] - pixel[1]]
 		return result
-	point = min(
-		(least_squares(residuals, [bounds[0] * x, bounds[1] * y, -100.0], [1.0, 1.0, 1.0]) for x in (0.25, 0.75) for y in (0.15, 0.55)),
-		key=lambda value: sum(r * r for r in residuals(value)),
-	)
+	found = []
+	for x in (0.25, 0.75):
+		for y in (0.15, 0.55):
+			try:
+				found.append(least_squares(residuals, [bounds[0] * x, bounds[1] * y, -100.0], [1.0, 1.0, 1.0]))
+			except ValueError:
+				# A start on the far side of the board can run away; the others still find the part.
+				continue
+	if not found:
+		raise ValueError("degenerate camera system")
+	point = min(found, key=lambda value: sum(r * r for r in residuals(value)))
 	offsets = residuals(point)
 	return [point[0] / bounds[0], point[1] / bounds[1], -point[2]], max(math.hypot(offsets[i], offsets[i + 1]) for i in range(0, len(offsets), 2))
 

@@ -20,7 +20,8 @@ below was read from its rendered image; the crop is the Flip Up Targets page (PD
 | | Plastic Cover | 03-8322 |
 
 The drawing shows the top target (2) pivoting on the bracket (1) with the switch (3) on its own
-bracket (4) under the pivot. The switch is printed `5674-12073-30` here; the switch location list
+bracket (4) under the pivot; the switch's long wire reaches up under the raised top target. The bottom
+target (6) hangs from the other end of the bracket (1). The switch is printed `5674-12073-30` here; the switch location list
 (printed 2-37) prints items 55 and 56, Flip Up #1/#2 Open, as `5647-12073-30`.
 
 **Flip Up Reset Coil Assembly B-12916**
@@ -104,6 +105,40 @@ Items include `2 Knocker & Bracket Assy B-10686-1*`, `11 Aux Power Driver Bd D-1
 `18* Bally Insert Assembly 2011-IN` with `a) Bally Right Display Bd D-12502-1`,
 `b) Bally Left Display Bd D-12706`, `c) Drop Mount Relay C-11998-1`. The drawing places item 2 at the
 top right of the backbox.
+
+## Ramps — PDF page 84, printed page 2-32 (upper part)
+
+| Assembly | Description | Part Number |
+| --- | --- | --- |
+| Right Ramp Assy (Monster Slide Return) D-13006 | Switch & Diode Assy | A-12556 |
+| | Switch Bracket | 01-8774 |
+| | Microswitch | 5647-12073-21 |
+| | Ramp Support Brckt | 01-9369 |
+| | R-Return Ramp | 03-8293 |
+| | Rivet | 07-6688-19N |
+| | Ramp Decal | 31-1515-2011-2, -3, -6, -8 |
+| | Mach. Screw #2-56x3/8 P-PH | 4002-01005-06 |
+| | LW #2 Split | 4701-00024-00 |
+| Left Ramp Assy (Monster Slide Entrance) D-13007 | Switch Gate Assy | A-13068 |
+| | Switch Gate Bracket | 01-9345 |
+| | Switch Wireform | 12-6796 |
+| | Sub-mini Switch Assy | A-12239 |
+| | Sub-mini Microswitch | 5647-12073-11 |
+| | Left Ramp End Cable | H-13074 |
+| | Switch Bracket | 01-8774 |
+| | Ramp Flap | 01-9380 |
+| | Left Ramp | 03-8296 |
+| | Rivet-Nickel Plate | 07-6688-17N |
+| | Rivet | 07-6688-19N |
+| | Mach. Screw #2-56x3/8 P-PH | 4002-01005-06 |
+| | Mach. Screw #6-32x3/8 P-RWH | 4006-01027-06 |
+| | Flat Washer .125x.281x.032 | 4700-00003-00 |
+| Right Ramp Assy (Party Punch Entrance) D-13008 | Switch Gate Assy | A-13068 |
+| | Bracket | 01-9345 |
+| | Wireform | 12-6796 |
+| Release Ramp Assy B-13011 | Metal Ramp | 01-9306 |
+| | Rivet 1/8"x3/16" | 07-6697-4 |
+| | Spade Bolt | 20-9284 |
 
 ## Skull Bracket and Lights Assembly B-13069 — PDF page 84, printed page 2-32 (lower part)
 

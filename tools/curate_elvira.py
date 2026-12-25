@@ -18,12 +18,14 @@ PinMAME only drives through the PIA path.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import os
 import re
 from pathlib import Path
 from typing import Any
 
+import elvira_register as register
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 from pinmame_flipper_column import (
 	VPM_CORE_SHA256,
@@ -57,6 +59,16 @@ VPX_SCRIPT_SOURCE = "vpx-script.elvira-and-the-party-monsters-1989"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.elvira-and-the-party-monsters-1989"
 CORPUS_SCRIPT_SOURCE = "vpx-script.elvira-and-the-party-monsters-v1-03"
 GEOMETRY_SOURCE = "human-review.elvira-and-the-party-monsters-1989.vpx-geometry"
+BOARD_PHOTOS = "photo.elvira.boards-and-machines"
+REGISTER_SOURCE = "measurement.elvira.photo-register"
+CAMERA_SOURCE = "measurement.elvira.cameras"
+RUNTIME_SOURCE = "runtime.elvira.l4-flip-up-targets"
+RUNTIME_EVIDENCE_PATH = ROOT / "evidence/runtime/system-11/elvira-l4-flip-up-targets.json"
+RUNTIME_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
+PHOTO_DIRECTORY = "playfield-photographs-2026-12-25"
+PHOTO_MANIFEST_SHA256 = "6f041f484e44b7962e494c4b7aaf6e269e5ad51dadd48bae03382e13329fa60e"
+# How far the raised parts, and the panel's bulb along the panel, move with other lenses and reads (tools/elvira_register.py --stability).
+CAMERA_STABILITY = {"raised": 0.011, "panel": 0.006}
 # (left, right) in the driver's own FLIP_SWNO(swLFlip, swRFlip) order (sims/s11/prelim/eatpm.c).
 FLIP_SWNO = (58, 57)
 
@@ -222,17 +234,16 @@ SWITCH_POSITIONS = {
 	17: [(0.060388, 0.747407)], 18: [(0.142123, 0.745298)], 19: [(0.770353, 0.745987)], 20: [(0.853438, 0.747907)],
 	21: [(0.945358, 0.892678)], 22: [(0.910737, 0.089012)], 23: [(0.935114, 0.280412)],
 	25: [(0.106505, 0.516826)], 26: [(0.106057, 0.543416)], 27: [(0.106505, 0.571087)], 28: [(0.105608, 0.598758)],
-	29: [(0.059166, 0.232809)], 30: [(0.188416, 0.291540)], 31: [(0.362162, 0.016098)], 32: [(0.273117, 0.083053)],
+	29: [(0.059166, 0.232809)], 30: [(0.188416, 0.291540)], 32: [(0.273117, 0.083053)],
 	33: [(0.229364, 0.739857)], 34: [(0.681711, 0.735746)],
 	35: [(0.604813, 0.220739)], 36: [(0.812558, 0.221619)], 37: [(0.708029, 0.306336)],
 	41: [(0.577831, 0.352642)], 42: [(0.606603, 0.376124)], 43: [(0.637035, 0.399606)],
 	44: [(0.824243, 0.340205)], 45: [(0.614347, 0.129899)], 46: [(0.707481, 0.130009)], 47: [(0.798423, 0.128842)],
 	48: [(0.488445, 0.102204)],
-	49: [(0.185836, 0.212467)], 50: [(0.185836, 0.212467)], 51: [(0.185836, 0.212467)], 52: [(0.308526, 0.198249)],
-	53: [(0.324144, 0.304030)], 54: [(0.375267, 0.298921)], 55: [(0.298730, 0.241744)], 56: [(0.352271, 0.237074)],
+	53: [(0.324144, 0.304030)], 54: [(0.375267, 0.298921)],
 }
-# Placements the manual's own drawing does not corroborate get "observed" instead of "validated".
-OBSERVED_SWITCH_PLACEMENTS = frozenset({31, 52, 55, 56})
+# Placed by tools/elvira_register.py instead of a table object.
+MEASURED_SWITCHES = frozenset({31, 49, 50, 51, 52, 55, 56})
 SWITCH_PROJECTIONS = {
 	9: (
 		"Projected onto the Drain kicker (Kicker.Drain, object centre): the retained script manages the outhole "
@@ -246,34 +257,14 @@ SWITCH_PROJECTIONS = {
 	),
 	12: "Projected onto the BallRelease kicker; see switch 11.",
 	13: "Projected onto the BallRelease kicker; see switch 11.",
-	31: (
-		"Taken from Trigger.sw31, the invisible trigger the script's sw31_Hit handler pulses, which sits at the "
-		"rear edge where the left (Monster Slide) ramp ends. The manual's switch drawing prints no callout 31, "
-		"so the position is observed rather than validated."
-	),
 	33: (
 		"Projected onto the drag-point centroid of Wall.LeftSlingShot, whose _Slingshot event the script uses to "
 		"pulse this address; the switch is part of the slingshot assembly (manual note ***, paired kicker "
 		"actuating switch B-12459/B-12715)."
 	),
 	34: "Projected onto the drag-point centroid of Wall.RightSlingShot; see switch 33.",
-	49: (
-		"Projected onto the BallLock kicker (Kicker.BallLock, object centre): bsLock.InitSw 0, 49, 50, 51 manages "
-		"the three lock positions against that single kicker. The manual's leaders for 49, 50, 51 and 52 all "
-		"end in the upper-left lock lane."
-	),
-	50: "Projected onto the BallLock kicker; see switch 49.",
-	51: "Projected onto the BallLock kicker; see switch 49.",
-	52: (
-		"Taken from Trigger.sw52, the invisible trigger the script's sw52_Hit handler pulses. It sits about 0.1 "
-		"right of where the manual's leader for 52 ends in the lock lane, so the position is observed."
-	),
-	55: (
-		"Projected onto Primitive.Coffin_Elvira, the open-state visual the script shows when target 53 is hit. "
-		"The retained table has no object for the flip-up position switch; the manual's leader for 55 ends at "
-		"the first flip-up. Observed, not validated; see conflict.flip-up-switch-roles."
-	),
-	56: "Projected onto Primitive.Coffin_Drac, the open-state visual shown for target 54; see switch 55.",
+	55: "Placed at the middle of the first coffin's raised top target, whose open position the switch reports. Its body sits below, on the bracket.",
+	56: "Placed at the middle of the second coffin's raised top target, whose open position the switch reports. Its body sits below, on the bracket.",
 }
 
 # --- Solenoid table (public address = the manual's own Sol. No.; 01A-08A are public 1-8 and 01C-08C
@@ -336,7 +327,7 @@ SOLENOID_DRIVER = {
 SOLENOID_PART = {
 	1: "AE-23-800", 2: "AE-23-800", 3: "AE-26-1200", 5: "AE-23-800", 6: "AE-23-800", 7: "AE-23-800", 8: "AE-23-800",
 	9: "#89 flashlamp", 10: "5580-09555-01", 11: "5580-09555-01", 12: "5580-09555-01",
-	13: "#906/#89 flashlamps", 14: "AE-26-1200", 15: "#906/#89 flashlamps", 16: "#906 flashlamp",
+	13: "#906/#89 flashlamps", 14: "AE-26-1200", 15: "#906/#89 flashlamps", 16: "#906 flashlamps",
 	17: "AE-23-800", 18: "AE-26-1500", 19: "AE-23-800", 20: "AE-26-1500", 21: "AE-23-800", 22: "AE-26-1200",
 	25: "#906/#89 flashlamps", 26: "#906 flashlamp", 27: "#906/#89 flashlamps", 28: "#906/#89 flashlamps",
 	29: "#906/#89 flashlamps", 30: "#906/#89 flashlamps", 31: "#906/#89 flashlamps", 32: "#906/#89 flashlamps",
@@ -360,18 +351,15 @@ SOLENOID_CALLBACKS = {
 	25: "vpmflasher f25", 26: "vpmflasher f26", 27: "vpmflasher f27", 28: "vpmflasher f28",
 	29: "vpmflasher f29", 30: "vpmflasher f30", 31: "vpmflasher f31", 32: "vpmflasher f32",
 }
+# Placed by tools/elvira_register.py instead of a table object.
+MEASURED_SOLENOIDS = frozenset({11, 13, 14, 15, 16, 26, 27, 28, 29, 30, 31, 32})
 SOLENOID_POSITIONS = {
 	1: [(0.454331, 0.966750)], 2: [(0.874847, 0.873597)], 3: [(0.606603, 0.376124)],
 	5: [(0.488445, 0.102204)], 6: [(0.273117, 0.083053)], 8: [(0.185836, 0.212467)],
-	13: [(0.895775, 0.500507)], 14: [(0.276522, 0.151153), (0.337421, 0.124650)], 15: [(0.057306, 0.448722)],
-	16: [(0.224693, 0.101030), (0.406670, 0.073041), (0.326994, 0.170765)],
 	17: [(0.604813, 0.220739)], 18: [(0.229364, 0.739857)], 19: [(0.812558, 0.221619)],
 	20: [(0.681711, 0.735746)], 21: [(0.708029, 0.306336)], 22: [(0.324144, 0.304030), (0.375267, 0.298921)],
-	25: [(0.708246, 0.249303)], 26: [(0.639902, 0.358525)], 27: [(0.786568, 0.358255)], 28: [(0.241193, 0.345242)],
-	29: [(0.483844, 0.475450)], 30: [(0.761876, 0.800655)], 31: [(0.147195, 0.802395)], 32: [(0.052404, 0.305978)],
+	25: [(0.708246, 0.249303)],
 }
-OBSERVED_SOLENOID_PLACEMENTS = frozenset({15, 16, 29, 32})
-CONFLICTED_SOLENOIDS = frozenset({15, 16})
 SOLENOID_PROJECTIONS = {
 	1: "Projected onto the Drain kicker (Kicker.Drain), the object bsTrough.SolIn kicks from; the manual draws 01A at the outhole.",
 	2: "Projected onto the BallRelease kicker (Kicker.BallRelease), the object bsTrough.SolOut ejects from; the manual draws 02A at the shooter-lane feed.",
@@ -386,19 +374,8 @@ SOLENOID_PROJECTIONS = {
 	),
 	8: "Projected onto the lock kicker (Kicker.BallLock) that bsLock.SolOut ejects; the manual draws 08A at the lock release.",
 	14: (
-		"Two effect placements at the two rubber boogie men (Primitive.boogie1 and Primitive.boogie2) that "
-		"SolBoogie moves. The Boogie Monsters Assembly C-12920 has one coil driving a rocker link between two "
-		"shafts, so the placements mark where the one coil's effect is seen, not two coils."
-	),
-	15: (
-		"Placed at Light.f15, the one object the script flashes for this address. The location drawing's single "
-		"leader for callout 15 ends on the left side rail, which agrees with this position, but the solenoid "
-		"table prints two playfield bulbs; observed pending conflict.flasher-bulb-quantities."
-	),
-	16: (
-		"Three placements at Light.f16, f16a and f16b, the array the script flashes for this address. The manual's "
-		"location drawing gives callout 16 three leaders in the upper-left quadrant, but the solenoid table prints "
-		"\"#906 flashlamp 2p\". Observed pending conflict.flasher-bulb-quantities."
+		"Two effect placements at the holes of the shafts that carry the two rubber boogie men. The Boogie Monsters Assembly C-12920 "
+		"has one coil driving a rocker link between two shafts, so the placements mark where the one coil's effect is seen, not two coils."
 	),
 	17: "Projected onto the upper-left bumper (Bumper.Bumper1) whose hit pulses switch 35; the manual draws 17 inside the upper-left bumper.",
 	18: "Projected onto the drag-point centroid of Wall.LeftSlingShot; the manual draws 18 inside the left slingshot.",
@@ -408,11 +385,6 @@ SOLENOID_PROJECTIONS = {
 	22: (
 		"Two effect placements at the two flip-up targets (HitTarget.sw53 and sw54) that SolFlipReset resets. One "
 		"reset coil (B-12916) serves the Flip Up Targets Assembly; the manual draws 22 at the flip-up targets."
-	),
-	32: (
-		"Placed at Light.f32, the object the script flashes for this address. The manual's leader for 08C runs "
-		"toward the skull passage roughly 0.1 lower and further right than this object, so the position is "
-		"observed rather than validated."
 	),
 }
 
@@ -507,7 +479,8 @@ LAMP_ROLE_CONTEXT = {
 }
 BACKBOARD_LAMPS = frozenset({57, 58, 59})
 BACKBOX_LAMPS = frozenset({60, 61, 62, 63, 64})
-UNPLACED_LAMPS = (11, 20)
+# Placed by tools/elvira_register.py instead of a table object.
+MEASURED_LAMPS = frozenset({11, 17, 18, 20, 57, 58, 59})
 LAMP_COLUMN_WIRING = {
 	1: ("YEL-BRN", "1J7-1", "Q66"), 2: ("YEL-RED", "1J7-2", "Q64"), 3: ("YEL-ORN", "1J7-3", "Q62"),
 	4: ("YEL-BLK", "1J7-4", "Q60"), 5: ("YEL-GRN", "1J7-6", "Q58"), 6: ("YEL-BLU", "1J7-7", "Q56"),
@@ -522,8 +495,7 @@ LAMP_POSITIONS = {
 	1: (0.299238, 0.673951), 2: (0.356749, 0.664706), 3: (0.422138, 0.656790), 4: (0.488183, 0.656474),
 	5: (0.551864, 0.660526), 6: (0.614102, 0.670531), 7: (0.346288, 0.736937), 8: (0.563417, 0.738197),
 	9: (0.334917, 0.790423), 10: (0.575334, 0.790673), 12: (0.179753, 0.482271), 13: (0.136292, 0.432214),
-	14: (0.342831, 0.345010), 15: (0.397584, 0.339912), 16: (0.455882, 0.701156), 17: (0.068008, 0.422524),
-	18: (0.122509, 0.413822), 19: (0.457327, 0.892613), 21: (0.195247, 0.536823), 22: (0.195772, 0.562659),
+	14: (0.342831, 0.345010), 15: (0.397584, 0.339912), 16: (0.455882, 0.701156), 19: (0.457327, 0.892613), 21: (0.195247, 0.536823), 22: (0.195772, 0.562659),
 	23: (0.195509, 0.588748), 24: (0.194722, 0.615218), 25: (0.256515, 0.399036), 26: (0.369879, 0.578774),
 	27: (0.330488, 0.518302), 28: (0.287946, 0.451560), 29: (0.058824, 0.691562), 30: (0.853598, 0.691752),
 	31: (0.138655, 0.680164), 32: (0.772059, 0.679848), 33: (0.605173, 0.528742), 34: (0.678900, 0.543797),
@@ -546,7 +518,7 @@ EXCERPTS = [
 	("solenoid-flasher-locations", "PDF page 67, printed page 2-15, Solenoids & Flashers Location Diagram"),
 	("cabinet-wiring", "PDF page 94, printed page 3-2, ELVIRA Cabinet Wiring"),
 	("drop-target-opto-board", "PDF pages 79 and 95, printed pages 2-27 and 3-3, 3-Bank Drop Target Opto Board C-12559"),
-	("assemblies-and-rules", "PDF pages 4, 44, 63, 64, 82, 83, 84 and 86: rules, special-solenoid logic, lamp boards, playfield parts, flip-up targets, Boogie Monsters, skull lights and backbox parts"),
+	("assemblies-and-rules", "PDF pages 4, 44, 63, 64, 82, 83, 84 and 86: rules, special-solenoid logic, lamp boards, playfield parts, flip-up targets, Boogie Monsters, ramps, skull lights and backbox parts"),
 	("interconnect-board-optos", "PDF pages 110 and 62, printed pages 3-18 and 2-10, Backbox Interconnect Board schematic and parts list: opto isolators U1-U3"),
 ]
 EXCERPT_DERIVATIONS = {
@@ -636,6 +608,70 @@ def located(identifier: str, role: str, positions: list[tuple[float, float]], *s
 			"x": round(x, 6), "y": round(y, 6), "provenance": provenance(*source_refs, status=status),
 		})
 	return {"status": status, "placements": placements}
+
+
+@functools.lru_cache(maxsize=1)
+def register_result() -> dict[str, Any]:
+	return register.measure(register.load(), register.load(register.CAMERAS))
+
+
+@functools.lru_cache(maxsize=1)
+def register_places() -> dict[str, dict[str, Any]]:
+	return register.places(register_result())
+
+
+def place_method(name: str) -> tuple[str, tuple[str, ...]]:
+	"""How the register places one position, in words, and the sources of that position."""
+	seed, result, item = register.load(), register_result(), register_places()[name]
+	if name in result["positions"]:
+		entry = seed["positions"][name]
+		text = {
+			"board-scan": "the hole measured on the scan of a stripped board and on the bare underside of another",
+			"underside-rw": "the bulb measured on the wired undersides of two machines",
+			"lock-lane": "the bend of its wire in the lock slot, measured on a photograph of a board and confirmed by the end of the leader on the switch location drawing",
+		}[entry["page"]]
+		return text, (BOARD_PHOTOS, REGISTER_SOURCE, MANUAL_SOURCE)
+	if name in result["drawn"]:
+		return (
+			f"the bend of its wire, measured on the switch location drawing; a photograph of a machine shows it {item['photograph_apart']} away at the height of the ball's centre",
+			(MANUAL_SOURCE, REGISTER_SOURCE, BOARD_PHOTOS, CAMERA_SOURCE),
+		)
+	if name in result["apart"]:
+		return f"the middle of two machines whose undersides show the bulb {item['disagreement']} apart, because its socket hangs on a bent bracket", (BOARD_PHOTOS, REGISTER_SOURCE)
+	if name in result["cameras"]["raised"]:
+		text = f"located by the cameras of {len(seed_photos(item['part']))} photographs of one machine, about {item['height']} table units above the board"
+		if "other_machine_apart" in item:
+			text += f"; a photograph of a second machine puts it {item['other_machine_apart']} away at that height"
+		return text, (BOARD_PHOTOS, CAMERA_SOURCE, REGISTER_SOURCE)
+	if item["status"] == "validated":
+		return f"on the back panel, x from two photographs of one machine; a photograph of a second machine with its own camera puts it at x {item['other_machine_x']}, {item['apart']} away", (BOARD_PHOTOS, CAMERA_SOURCE, REGISTER_SOURCE)
+	return f"on the back panel, x from one photograph of one machine; the loose panel of another puts it at x {item['loose_panel_x']}, {item['apart']} away", (BOARD_PHOTOS, CAMERA_SOURCE, REGISTER_SOURCE)
+
+
+def seed_photos(part: str) -> set[str]:
+	"""The photographs that show a raised part."""
+	item = register.load(register.CAMERAS)["parts"][part]
+	return {key for reads in item.get("ends", [item.get("reads")]) for key in reads}
+
+
+def measured(identifier: str, role: str) -> tuple[dict[str, Any], str]:
+	"""The spatial record of a device from the register, and the sentence that says how each position was found."""
+	stem = f"{identifier}.{role}"
+	names = {0: stem} if stem in register_places() else {}
+	names.update({int(name[len(stem) + 1:]): name for name in register_places() if name.startswith(stem + ".")})
+	if not names:
+		raise RuntimeError(f"the photo register does not place {stem}")
+	placements, methods = [], {}
+	for _, name in sorted(names.items()):
+		item, (text, refs) = register_places()[name], place_method(name)
+		placements.append({"id": name, "role": role, "space": "playfield", "x": item["x"], "y": item["y"], "provenance": provenance(*refs, status=item["status"])})
+		methods.setdefault(text, []).append(name.rsplit(".", 1)[1] if name != stem else role)
+	status = "validated" if all(item["provenance"]["status"] == "validated" for item in placements) else "observed"
+	if len(methods) == 1:
+		words = next(iter(methods))
+	else:
+		words = "; ".join(f"{', '.join(numbers)}: {text}" for text, numbers in methods.items())
+	return {"status": status, "placements": placements}, f" Position: {words}."
 
 
 def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
@@ -831,6 +867,43 @@ def source_records(root: Path = ROOT) -> list[dict[str, Any]]:
 			),
 			"license": "NOASSERTION", "attribution": "pinmame-game-defs curation",
 		},
+		{
+			"id": BOARD_PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/elvira-and-the-party-monsters-club-monsterous",
+			"sha256": PHOTO_MANIFEST_SHA256, "acquired_at": "2026-12-25T00:00:00Z",
+			"locator": (
+				"Pictures of a new-old-stock board, wired undersides of four machines, a lock lane, four stripped or complete machines, the loose ramps of one and the loose back "
+				"panel of another, from that topic and three others; the hash is that of manifest.json beside the retained copies in "
+				f"external:pinmame-review-artifacts/elvira-and-the-party-monsters-1989/{PHOTO_DIRECTORY}, whose README.md names the post of each file"
+			),
+			"license": "NOASSERTION", "attribution": "Pinside members",
+			"excerpts": [{
+				"id": "excerpt.elvira.playfield-photographs", "locator": "What the retained photographs show", "path": f"{EXCERPT_DIR}/playfield-photographs.md",
+				"sha256": _file_sha256(root / f"{EXCERPT_DIR}/playfield-photographs.md"), "method": "manual",
+				"transcribed_by": "curator, read on enlargements of the photographs", "reviewed": True,
+			}],
+		},
+		{
+			"id": REGISTER_SOURCE, "kind": "human_review", "uri": f"internal:{register.SEED.relative_to(ROOT).as_posix()}",
+			"sha256": _file_sha256(register.SEED), "acquired_at": "2026-12-25T00:00:00Z",
+			"locator": "Pixel readings of the stripped boards, the undersides, the lock lane, the switch location drawing and the loose panel with their controls, checked by tools/elvira_register.py; the raw readings are retained beside the pictures",
+			"license": "MIT", "attribution": "This repository",
+		},
+		{
+			"id": CAMERA_SOURCE, "kind": "human_review", "uri": f"internal:{register.CAMERAS.relative_to(ROOT).as_posix()}",
+			"sha256": _file_sha256(register.CAMERAS), "acquired_at": "2026-12-25T00:00:00Z",
+			"locator": "Pixel readings of five photographs of two machines and one photograph each of two more, with the controls that fit their cameras, evaluated by tools/photo_cameras.py, tools/photo_camera_stability.py and tools/elvira_register.py",
+			"license": "MIT", "attribution": "This repository",
+		},
+		{
+			"id": RUNTIME_SOURCE, "kind": "runtime_scenario", "uri": f"internal:{RUNTIME_EVIDENCE_PATH.relative_to(ROOT).as_posix()}",
+			"revision": RUNTIME_REVISION, "sha256": _file_sha256(RUNTIME_EVIDENCE_PATH), "acquired_at": "2026-12-25T00:00:00Z",
+			"locator": (
+				"Two pinned LibPinMAME runs of eatpm_l4 in play, each from a new state directory with the NVRAM of a first 30 second run: switches 55 and 56 held closed "
+				"while 53 and 54 are pulsed and the ball enters the eject hole, and the same with 55 and 56 open throughout. Raw runs, manifest and hashes are "
+				"retained outside the repository."
+			),
+			"license": "NOASSERTION", "attribution": "Generated locally from pinned PinMAME and a user-authorized ROM; ROM bytes and NVRAM remain external",
+		},
 	]
 
 
@@ -924,14 +997,16 @@ def input_devices() -> list[dict[str, Any]]:
 			)
 		if address in (53, 54):
 			notes += (
-				" A standup target switch (SW-1A-170-4, Standup Target Assembly B-11696-4) paired with the flip-up "
-				"target. Its runtime role is disputed: see conflict.flip-up-switch-roles."
+				" The standup target switch (SW-1A-170-4, Standup Target Assembly B-11696-4) behind the flip-up's bottom target. It "
+				"only scores: in the retained runs a hit lights nothing, whether the coffin is open or closed. The retained script holds it "
+				"closed until the reset, which is a defect of the table; close it for the time of the hit."
 			)
 		if address in (55, 56):
 			notes += (
-				" The position switch mounted on the Flip Up Targets Assembly C-12922 bracket (printed there as "
-				"5674-12073-30, on the location list as 5647-12073-30). Its runtime role is disputed: see "
-				"conflict.flip-up-switch-roles."
+				" The position switch on the Flip Up Targets Assembly C-12922 bracket (printed there as 5674-12073-30, on the location "
+				"list as 5647-12073-30); its wire follows the top target. Hold it closed while the coffin is open: in the retained runs "
+				f"it lights lamp {address - 41}, and with both closed a ball in the eject hole makes the ROM repeat solenoid 22 until both are open. "
+				"The retained script only pulses it, which is a defect of the table."
 			)
 		if address in (57, 58):
 			notes += (
@@ -951,8 +1026,25 @@ def input_devices() -> list[dict[str, Any]]:
 				"swLLFlip = 84) before the table's own Controller.Switch(57/58) writes, which therefore have no effect. "
 				"Drive 82/84, enumerated in this definition as the flipper-column inputs."
 			)
+		if address == 31:
+			notes += (
+				" It is the one microswitch on the return ramp of the Monster Slide, where the ball comes back over the playfield. The manual's "
+				"switch drawing prints no callout 31, and its parts pages disagree: the location list prints 5647-12073-11, which page 2-32 lists on "
+				"the left ramp with a \"Left Ramp End Cable\", and the return ramp's switch is 5647-12073-21 there. Photographs settle it: the "
+				"plastic ramps taken off one machine have one switch bracket each, the left ramp's being that of its entry gate, and a complete second "
+				"machine carries the switch on the return ramp. The gates of the two entrance ramps are 30 and 44, and every other microswitch has "
+				"its callout, which leaves 31 for this one. The retained table pulses 31 from an invisible trigger at the end of the left ramp."
+			)
+		if address in (49, 50, 51, 52):
+			notes += (
+				" The four lock switches stand along the skull's lock lane: 51 and 50 in the slot of the lane, 49 and 52 at the lock guide in front of it. "
+				"The retained table keeps the lock on one kicker and pulses 52 from a trigger in another place."
+			)
 		if address in SWITCH_PROJECTIONS:
 			notes += " " + SWITCH_PROJECTIONS[address]
+		if address in MEASURED_SWITCHES:
+			spatial, words = measured(identifier, "sensor")
+			notes += words
 		physical["notes"] = notes
 
 		extra: dict[str, Any] = {
@@ -990,12 +1082,16 @@ def input_devices() -> list[dict[str, Any]]:
 			refs = (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, VPM_LIBRARY_SOURCE)
 		else:
 			availability = "used"
-			status = "observed" if address in OBSERVED_SWITCH_PLACEMENTS else "validated"
-			extra["spatial"] = located(identifier, "sensor", SWITCH_POSITIONS[address], VPX_TABLE_SOURCE, MANUAL_SOURCE, status=status)
+			if address in MEASURED_SWITCHES:
+				extra["spatial"] = spatial
+			else:
+				extra["spatial"] = located(identifier, "sensor", SWITCH_POSITIONS[address], VPX_TABLE_SOURCE, MANUAL_SOURCE)
 			refs = (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
+			if address in (53, 54, 55, 56):
+				refs = (MANUAL_SOURCE, RUNTIME_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
+			if address == 31:
+				refs = (MANUAL_SOURCE, BOARD_PHOTOS, VPX_SCRIPT_SOURCE, CORE_SOURCE)
 		device = _device(identifier, label, "switch", "pinmame.input.switch", address, availability, refs, **extra)
-		if address in (53, 54, 55, 56):
-			device["provenance"]["status"] = "conflicted"
 		items.append(device)
 
 	items.extend(flipper_column_inputs(
@@ -1109,10 +1205,12 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		if address == 11:
 			notes += (
 				" Note [4a] mounts this relay on the playfield (Relay Board C-11998-1). It switches playfield general "
-				"illumination; the retained script's SolGI handler turns the 29-member GI light collection off while "
-				"the relay is energized. The manual enumerates no GI bulb count or socket position, so no spatial "
-				"record is asserted. PinMAME's MACHINE_INIT comment calls this address \"Backbox GI output\"; see "
-				"address 10."
+				"illumination; the retained script's SolGI handler turns its GI light collection off while the relay is energized. "
+				"PinMAME's MACHINE_INIT comment calls this address \"Backbox GI output\"; see address 10. The manual prints no list of the "
+				"bulbs. Each placement is a hole with a G.I. socket below it on wired undersides, and one bulb behind the round hole in the back "
+				"panel; the sockets were followed by their jumpers. One string has yellow feed wires and runs through 1, the left rail (3-8), 28 "
+				"and 27; the other has violet-marked ones and runs through 2, 9-11, 12-13, 14-15, 16-26 and the panel's 29. Three holes of the "
+				"board without a socket on any of the pictures are not placed."
 			)
 		if address == 12:
 			notes += (
@@ -1131,24 +1229,37 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				" The manual abbreviates the playfield half \"B/board L. Side\", but the location drawing puts the "
 				"callout on the left side rail, not on the backboard. The table prints the playfield connection "
 				"\"5J5-2: 5J6-2\" where the neighbouring controlled rows print 5J2- pins; transcribed as printed. "
-				"See conflict.flasher-bulb-quantities for the bulb count."
+				"It also prints two playfield bulbs. The drawing gives the callout one leader, and photographs of four machines and two bare "
+				"boards show one flash lamp socket for it and no hole for a second, so one is recorded."
 			)
 		if address == 16:
-			notes += " Flashes the Boogie Monsters; see conflict.flasher-bulb-quantities for the bulb count."
+			notes += (
+				" Two #906 bulbs beside the two rubber figures, in the numbering of the placements the left and the right one. The location "
+				"drawing gives the callout three leaders and the retained script flashes three objects, but photographs show two flash lamp sockets, "
+				"as the table prints; the third object stands over a hole with a G.I. socket."
+			)
 		if address == 17:
 			notes += " The table prints the CPU pin \"1P10-7\" where the other five special solenoids print 1P19- pins; transcribed as printed."
 		if address == 22:
 			notes += (
-				" Flip Up Reset Coil Assembly B-12916 (bell armature A-6306-1, coil AE-26-1200). One coil resets both "
-				"flip-up targets; the retained script's SolFlipReset clears switches 53 and 54 and restores both "
-				"coffin visuals."
+				" Flip Up Reset Coil Assembly B-12916 (bell armature A-6306-1, coil AE-26-1200). One coil closes both "
+				"coffins. The ROM fires it at the start of a game and, after a ball in the eject hole, again and again until switches 55 and 56 are "
+				"both open; with both open already it gives one pulse. The retained script's SolFlipReset instead clears switches 53 and 54."
 			)
 		if address == 29:
 			notes += (
 				" The table prints the C-side connection \"5J4-5 (C)\", the same pin as 05A, where every other C row "
-				"prints a 5J5- pin; transcribed as printed. The retained table has one flasher object for two "
-				"playfield bulbs, so one observed placement is recorded against two playfield bulbs."
+				"prints a 5J5- pin; transcribed as printed. The two playfield bulbs are wedge bulbs behind the large round window, "
+				"left and right of the ELVIRA lamp's socket. The sockets hang on brackets that bend: the right bulb differs between two machines, and an "
+				"underside picture of a third would settle its usual place."
 			)
+		if address == 28:
+			notes += " The bulb stands in the hole in front of the lock lane; the retained table's Light.f28 lies beside it, over an empty hole."
+		if address == 32:
+			notes += " The bulb stands inside the vacuum-formed skull, on its light bracket, above and behind the two eyes."
+		if address in MEASURED_SOLENOIDS:
+			spatial, words = measured(identifier, "effect" if address == 14 else "emitter")
+			notes += words
 		if address in SOLENOID_PROJECTIONS:
 			notes += " " + SOLENOID_PROJECTIONS[address]
 
@@ -1168,8 +1279,10 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		physical: dict[str, Any] = {"notes": notes}
 		if address in SOLENOID_PART:
 			physical["part_number"] = SOLENOID_PART[address]
-		if address in FLASHER_BULBS and address != 16:
-			physical["quantity"] = sum(FLASHER_BULBS[address])
+		if address in FLASHER_BULBS:
+			physical["quantity"] = 2 if address == 15 else sum(FLASHER_BULBS[address])
+		if address == 11:
+			physical["quantity"] = len(spatial["placements"])
 		manual_alias = SOLENOID_TABLE_WORDING[address].split(" ", 1)[0]
 		aliases = [
 			{"namespace": "pinmame.solenoid", "value": str(address)},
@@ -1196,17 +1309,18 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 		elif address == 11:
 			extra["roles"] = ["gi.playfield"]
+			extra["spatial"] = spatial
 		elif address == 12:
 			extra["roles"] = ["internal.ac-select-relay"]
 			extra["spatial"] = not_applicable("internal_nonvisual", MANUAL_SOURCE, CORE_SOURCE)
 		else:
 			role = "emitter" if kind == "flasher" else "effect"
-			status = "observed" if address in OBSERVED_SOLENOID_PLACEMENTS else "validated"
-			extra["spatial"] = located(identifier, role, SOLENOID_POSITIONS[address], VPX_TABLE_SOURCE, MANUAL_SOURCE, status=status)
-		device = _device(identifier, label, kind, "pinmame.output.solenoid", address, availability, refs, **extra)
-		if address in CONFLICTED_SOLENOIDS:
-			device["provenance"]["status"] = "conflicted"
-		items.append(device)
+			extra["spatial"] = spatial if address in MEASURED_SOLENOIDS else located(identifier, role, SOLENOID_POSITIONS[address], VPX_TABLE_SOURCE, MANUAL_SOURCE)
+		if address in (11, 15, 16):
+			refs = (MANUAL_SOURCE, BOARD_PHOTOS, VPX_SCRIPT_SOURCE, CORE_SOURCE)
+		if address == 22:
+			refs = (MANUAL_SOURCE, RUNTIME_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
+		items.append(_device(identifier, label, kind, "pinmame.output.solenoid", address, availability, refs, **extra))
 
 	for address in list(range(23, 25)) + list(range(33, 51)):
 		label = VIRTUAL_SOLENOID_LABELS[address]
@@ -1257,8 +1371,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				" A skull eye in the Skull Bracket and Lights Assembly B-13069, whose parts list includes a green "
 				f"light bulb sleeve (03-8063-2). The retained script drives {object_name} (the green bulb cover) and "
 				f"the glow Flasher.fl{address} for this address, but the two glow objects sit beside the opposite "
-				"eyes' covers. The placement is the bulb cover, which matches the Lamp Location Diagram's ordering "
-				"(18 above and right of 17)."
+				"eyes' covers. The Lamp Location Diagram has 18 above and right of 17, as the bulbs are."
 			)
 		if address == 25:
 			notes += " The retained script drives the red bulb cover Primitive.L25 (commented \"Ramp Entrance RED LED\") and the glow Flasher.fl25 for this address; the placement is the bulb cover."
@@ -1276,22 +1389,20 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				f"helpers from this address, a table defect; the placement is Light.l{address}'s centre."
 			)
 		if address in (11, 20):
+			side, other = ("left", "right") if address == 11 else ("right", "left")
 			notes += (
-				" The lamp matrix prints this address \"Left Slingshot\"" if address == 11 else
-				" The lamp matrix prints this address \"Right Slingshot\""
-			)
-			notes += (
-				", and the retained script drives the lights inside that slingshot "
-				f"({'l11, l11a, L11b, L11c' if address == 11 else 'l20, l20a, L20b, L20c'}). The manual's Lamp Location "
-				f"Diagram prints {address} inside the {'right' if address == 11 else 'left'} slingshot instead. No "
-				"spatial record is asserted until conflict.slingshot-lamp-sides is resolved."
+				f" Two bulbs in the {side} slingshot. The three printed copies of the lamp matrix name this address \"{side.capitalize()} Slingshot\" and the retained script "
+				f"drives the lights there; the Lamp Location Diagram has the callouts of 11 and 20 exchanged and prints {address} in the {other} one. "
+				f"The wires decide for the matrix: on the undersides of two machines the sockets of the {side} slingshot carry the "
+				f"{'red mark of its yellow column wire' if address == 11 else 'orange mark of its yellow column wire and the yellow mark of its red row wire'}."
 			)
 		if address in BACKBOARD_LAMPS:
 			notes += (
-				" A backboard lamp, not a playfield insert: the rules page says completing the four Dead Head "
-				"standups lights one Dead Head on the Backboard, the Lamp Boards page lists a 3-Lamp Back Stop "
-				"C-13066, and the playfield lamp drawing has no callout for 57-64. The retained script flashes "
-				f"Flasher.f{address} (commented \"BackWall\") at the rear edge as a visual proxy."
+				" On the back panel of the playfield: the rules page says completing the four Dead Head standups lights one Dead Head on the "
+				"Backboard, the Lamp Boards page lists a 3-Lamp Back Stop C-13066, and photographs show its three bulbs behind the plate \"The Deadheads\" at the "
+				"panel's right end. The lamps are taken as numbered from left to right; no source names the window of an address. The playfield "
+				f"lamp drawing has no callout for it, and the retained script flashes Flasher.f{address}, which stands outside the table, as a visual proxy."
+				" The plate hides the bulbs on every machine photographed more than once, so two photographs of one machine that locate them are missing."
 			)
 		if address in BACKBOX_LAMPS:
 			notes += (
@@ -1299,7 +1410,12 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				f"the retained script flashes Flasher.l{address} (commented \"BackGlass\"), an object placed beyond "
 				"the playfield's right edge."
 			)
+		if address in MEASURED_LAMPS:
+			spatial, words = measured(identifier, "emitter")
+			notes += words
 		physical: dict[str, Any] = {"notes": notes}
+		if address in (11, 20):
+			physical["quantity"] = 2
 		extra: dict[str, Any] = {
 			"aliases": [
 				{"namespace": "pinmame.lamp", "value": str(address)},
@@ -1316,19 +1432,16 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			},
 		}
 		if address in BACKBOARD_LAMPS:
-			extra["roles"] = ["cabinet.backboard-indicator"]
-			extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE, VPX_SCRIPT_SOURCE)
+			extra["spatial"] = spatial
 		elif address in BACKBOX_LAMPS:
 			extra["roles"] = ["cabinet.backglass-indicator"]
 			extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE, VPX_SCRIPT_SOURCE)
-		elif address in UNPLACED_LAMPS:
-			pass
+		elif address in MEASURED_LAMPS:
+			extra["spatial"] = spatial
 		else:
 			extra["spatial"] = located(identifier, "emitter", [LAMP_POSITIONS[address]], VPX_TABLE_SOURCE, MANUAL_SOURCE)
-		device = _device(identifier, label, "lamp", "pinmame.output.lamp", address, "used", (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE), **extra)
-		if address in UNPLACED_LAMPS:
-			device["provenance"]["status"] = "conflicted"
-		items.append(device)
+		refs = (MANUAL_SOURCE, BOARD_PHOTOS, VPX_SCRIPT_SOURCE, CORE_SOURCE) if address in (11, 20, 57, 58, 59) else (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
+		items.append(_device(identifier, label, "lamp", "pinmame.output.lamp", address, "used", refs, **extra))
 	return items
 
 
@@ -1411,14 +1524,14 @@ def mechanisms() -> list[dict[str, Any]]:
 		mechanism(
 			"mechanism.flip-up-targets", "Two flip-up targets with a shared reset coil", "other",
 			[output_id(22)], ["switch.matrix-53", "switch.matrix-54", "switch.matrix-55", "switch.matrix-56"],
-			"Two flip-up targets below the left ramp (Flip Up Targets Assembly C-12922, each with a Standup Target "
-			"Assembly B-11696-4). Each position has a standup target switch (53, 54; SW-1A-170-4) and a position "
-			"switch on the flip-up bracket (55, 56 \"Flip Up #1/#2 Open\"). A hit flips the top target over; one "
-			"reset coil (solenoid 22, Flip Up Reset Coil Assembly B-12916, Special #6) restores both. Completing both "
-			"lights BARBEQUE on the eject hole. The retained script instead holds 53/54 closed from the hit until "
-			"SolFlipReset and only pulses 55/56 once, which disagrees with the parts layout about which switch "
-			"reports the flipped state; see conflict.flip-up-switch-roles.",
-			MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, assembly_part_number="C-12922", status="conflicted",
+			"Two coffins beside the left ramp (Flip Up Targets Assembly C-12922). Each has a hanging bottom target, a top target that opens like "
+			"a lid when the ball hits the bottom one, and a position switch whose wire follows the top target (55, 56, \"Flip Up #1/#2 Open\"); a "
+			"standup target (53, 54; Standup Target Assembly B-11696-4) stands behind each bottom target. Hold 55 or 56 closed from the hit until the "
+			"reset, and close 53 or 54 for each hit. The ROM lights lamp 14 when 55 closes and lamp 15 when 56 closes; 53 and 54 only score. Both open "
+			"light BARBEQUE on the eject hole. The next ball in the eject hole puts both lamps out and fires solenoid 22 (Flip Up Reset Coil "
+			"Assembly B-12916, Special #6), which closes both, again and again until 55 and 56 are open; the coil also fires at the start of a game. "
+			"The retained script has it the other way round: it holds 53 and 54 and pulses 55 and 56.",
+			MANUAL_SOURCE, RUNTIME_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, assembly_part_number="C-12922",
 		),
 		mechanism(
 			"mechanism.boogie-monsters", "Boogie Monsters", "toy",
@@ -1433,10 +1546,11 @@ def mechanisms() -> list[dict[str, Any]]:
 			"mechanism.ramps", "Monster Slide and Party Punch ramps", "other",
 			[], ["switch.matrix-30", "switch.matrix-31", "switch.matrix-44"],
 			"The left ramp is the Monster Slide (L. (Monster Slide) Ramp D-13007) with Left Ramp Entry (switch 30, "
-			"Switch Gate Assy A-13068) and Left Ramp End (switch 31); the right ramp is the Party Punch (R. (Party "
-			"Punch) Ramp D-13008) with Right Ramp Entry (switch 44, A-13068). The playfield parts also list an R. "
-			"(Slide Return) Ramp D-13006 and a Release (Metal) Ramp B-13011. No coil acts on either ramp.",
-			MANUAL_SOURCE, VPX_SCRIPT_SOURCE,
+			"Switch Gate Assy A-13068). It leads through an opening of the back panel, and the ball comes back through a second one onto the return ramp, whose "
+			"microswitch is Left Ramp End (switch 31). The right ramp is the Party Punch (R. (Party "
+			"Punch) Ramp D-13008) with Right Ramp Entry (switch 44, A-13068). The playfield parts call the return ramp R. "
+			"(Slide Return) Ramp D-13006 and list a Release (Metal) Ramp B-13011. No coil acts on either ramp.",
+			MANUAL_SOURCE, BOARD_PHOTOS, VPX_SCRIPT_SOURCE,
 		),
 		mechanism(
 			"mechanism.jet-bumpers", "Three thumper bumpers", "kicker",
@@ -1496,65 +1610,6 @@ def relationships() -> list[dict[str, Any]]:
 	)
 
 
-def conflicts() -> list[dict[str, Any]]:
-	return [
-		{
-			"id": "conflict.slingshot-lamp-sides",
-			"path": "outputs[binding.group=pinmame.output.lamp,binding.device=11|20]",
-			"description": (
-				"The manual disagrees with itself about which slingshot carries lamps 11 and 20. The Lamp Wiring "
-				"Diagram & Matrix (printed 2-38) and its two repeats (printed 1-36 and PDF page 117) name 11 \"Left "
-				"Slingshot\" and 20 \"Right Slingshot\", and the retained known-working script drives the lights "
-				"inside the left slingshot from 11 and inside the right slingshot from 20. The Lamp Location "
-				"Diagram (printed 2-39) prints callout 20 inside the left slingshot and 11 inside the right. The "
-				"script follows the matrix names, so it cannot independently confirm the physical wiring. Both "
-				"lamps are recorded with their matrix labels and without spatial records. Resolution path: a "
-				"Single Lamps diagnostic on a real machine (the manual's test 04 blinks one address at a time) or a "
-				"look at the wire colours at the left slingshot insert (YEL-RED/RED-ORN for 11, YEL-ORN/RED-YEL for "
-				"20), which an owner or a photograph of an unrestored underside can supply."
-			),
-			"source_refs": [MANUAL_SOURCE, VPX_SCRIPT_SOURCE],
-		},
-		{
-			"id": "conflict.flasher-bulb-quantities",
-			"path": "outputs[binding.group=pinmame.output.solenoid,binding.device=15|16]",
-			"description": (
-				"Two flasher circuits have different bulb counts in the table and in the location drawing of the "
-				"same manual. The Solenoids & Flashers table (printed 2-14) prints 16 Boogie Monsters \"#906 flashlamp "
-				"2p\", but the Solenoids & Flashers Location Diagram (printed 2-15) draws three leaders from callout "
-				"16, and the retained script flashes three objects (f16, f16a, f16b) for it. The same table prints "
-				"15 \"#906/#89 flashlamps 2p,1i\", but the drawing gives callout 15 one leader and the script one "
-				"object. Address 16 carries three observed placements and no quantity; address 15 records the "
-				"table's total of three bulbs with one placement. Resolution path: counting the #906 sockets on the "
-				"Boogie Men area and along the left rail of a real playfield, or a Williams parts catalogue listing "
-				"the flasher socket harness for these circuits."
-			),
-			"source_refs": [MANUAL_SOURCE, VPX_SCRIPT_SOURCE],
-		},
-		{
-			"id": "conflict.flip-up-switch-roles",
-			"path": "mechanisms[id=mechanism.flip-up-targets]",
-			"description": (
-				"The manual and the retained script describe the flip-up target switches differently, and the "
-				"difference changes what a recreation must hold. The manual's parts pages give each flip-up two "
-				"switches: a standup target switch (53, 54; SW-1A-170-4 in the Standup Target Assembly) and a "
-				"switch mounted on the flip-up bracket under the pivot (55, 56, printed \"Flip Up #1/#2 Open\"), "
-				"which reads as a position switch that stays closed while the target is flipped. The retained "
-				"known-working script instead holds 53/54 closed from the hit until solenoid 22 fires and only "
-				"pulses 55/56 once; the pinned corpus v1.03 script is the same lineage. The table plays, but the "
-				"ROM may tolerate either pattern. Resolution path: the ROM's Switch Levels test (test 06) on a real "
-				"machine with a target flipped shows which address stays closed, or a gameplay harness trace that "
-				"completes both targets and collects the award at the eject hole while watching when the ROM fires "
-				"22, or static analysis of the L-4 game ROMs' switch handlers. The System 11B boot stop that once "
-				"blocked the harness route is lifted (see the runtime-harness notes); a first 2026-10-01 probe from "
-				"initialized NVRAM saw 22 fire only at game start, whether 53/54 were pulsed or held or 55/56 held "
-				"for 10 s, which does not decide the roles."
-			),
-			"source_refs": [MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORPUS_SCRIPT_SOURCE],
-		},
-	]
-
-
 def drivers() -> list[dict[str, Any]]:
 	catalog = load_json(ROOT / "catalog/pinmame.json")
 	by_id = {record["id"]: record for record in catalog["drivers"]}
@@ -1587,16 +1642,16 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 		},
 		"coverage": {
 			"status": "partial",
-			"missing": ["input_semantics", "output_semantics", "mechanism_behavior", "spatial_placement", "unresolved_conflicts"],
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
-				"semantic_naming": "conflicted",
+				"semantic_naming": "validated",
 				"physical_wiring": "validated",
-				"mechanisms": "candidate",
+				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "candidate",
+				"spatial_placement": "observed",
 			},
 		},
 		"controller": {
@@ -1612,7 +1667,7 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 		"relationships": relationships(),
 		"sources": source_records(root),
 		"knowledge": {"path": KNOWLEDGE_PATH, "status": "complete"},
-		"conflicts": conflicts(),
+		"conflicts": [],
 	}
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
@@ -1621,10 +1676,28 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 	return definition
 
 
+SPATIAL_BLOCKERS = [
+	"Lamps 57-59 (Dead Head 1-3): the three bulbs stand behind the plate \"The Deadheads\" on the back panel. One photograph of one machine without its plate, with a camera of its "
+	"own, and the loose panel of another machine put each at the same place, but a back-panel part needs photographs from two directions of one machine, and "
+	"no source names the lamp behind each window. A second photograph, from another direction, of one machine with the plate off, or a photograph through the lit "
+	"windows, settles the places; a Single Lamps test filmed on a machine settles the order.",
+	"Solenoid 29 (Moon / Wolfman), the right one of its two bulbs: the sockets hang on bent brackets and the undersides of two machines show this bulb 0.0179 apart, too far for one "
+	"to confirm the other. An underside picture of a third machine settles its usual place.",
+]
+
+
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	located_inputs: list[int] = []
 	not_applicable_inputs: dict[str, list[int]] = {}
 	placement_count = 0
+	statuses: dict[str, int] = {}
+	unvalidated: list[str] = []
+	for device in definition["inputs"] + definition["outputs"]:
+		for item in (device.get("spatial") or {}).get("placements", []):
+			status = item["provenance"]["status"]
+			statuses[status] = statuses.get(status, 0) + 1
+			if status != "validated":
+				unvalidated.append(item["id"])
 	observed: list[dict[str, Any]] = []
 	for device in definition["inputs"]:
 		address = int(device["binding"]["device"])
@@ -1656,20 +1729,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
 		"status": "observed",
-		"blockers": [
-			"Lamps 11 and 20 (slingshot inserts) carry no spatial record: the manual's lamp matrix and its location "
-			"drawing put them on opposite slingshots (conflict.slingshot-lamp-sides).",
-			"Solenoid 11 (Playfield GI Relay) switches playfield general illumination, but the manual enumerates no "
-			"GI bulb count or position; the retained table's 29-member GI collection is not adopted.",
-			"Solenoid 16 (Boogie Monsters flashers) carries three observed placements against a printed two-bulb "
-			"count, and solenoid 15 one placement against two printed playfield bulbs (conflict.flasher-bulb-quantities).",
-			"Solenoid 29 (Moon / Wolfman) has one retained object for two printed playfield bulbs; its placement is observed.",
-			"Flashers 13, 25, 27, 28, 29, 30, 31 and 32 also light Insert Board bulbs in the backbox (1 to 3 each, "
-			"included in physical.quantity); only their playfield bulbs are placed.",
-			"Switches 31, 52, 55 and 56 and solenoids 15, 16, 29 and 32 have observed rather than validated "
-			"placements: the manual's drawings print no callout, end the leader visibly away from the retained "
-			"object, or print more bulbs than the table models.",
-		],
+		"blockers": SPATIAL_BLOCKERS,
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
@@ -1689,6 +1749,14 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"table_sha256": TABLE_SHA256,
 		},
 		"placement_count": placement_count,
+		"placement_status_counts": dict(sorted(statuses.items())),
+		"unvalidated_placements": sorted(unvalidated),
+		"photo_register": {
+			"seed": register.SEED.relative_to(ROOT).as_posix(), "seed_sha256": _file_sha256(register.SEED),
+			"cameras": register.CAMERAS.relative_to(ROOT).as_posix(), "cameras_sha256": _file_sha256(register.CAMERAS),
+			"camera_stability": CAMERA_STABILITY,
+			**register.report(register.load(), register_result()),
+		},
 		"resolved_input_addresses": sorted(located_inputs),
 		"resolved_output_bindings": sorted(located_outputs, key=lambda item: (item["group"], item["address"])),
 		"observed_bindings": sorted(observed, key=lambda item: (item["group"], item["address"])),
@@ -1703,14 +1771,14 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			+ [{"group": "pinmame.output.solenoid", "address": address, "reason": reason} for address, reason in sorted(SOLENOID_PROJECTIONS.items())]
 		),
 		"excluded_object_classes": [
-			"l11a/L11b/L11c and l20a/L20b/L20c: additional lights inside each slingshot driven with lamps 11 and 20",
+			"l11a/L11b/L11c and l20a/L20b/L20c: lights inside each slingshot driven with lamps 11 and 20; the two sockets of each are measured instead",
 			"l21a-l24a: lights beside the four left standups driven with lamps 21-24; the manual shows one insert per address",
 			"l54a/l54b, l55a/l55b, l56a/l56b: co-located bumper-cap helpers of lamps 54-56",
-			"fl17/fl18/fl25 flashers: glow effects driven with lamps 17, 18 and 25; the bulb-cover primitives L17/L18/L25 are placed, and fl17/fl18 each sit beside the other eye's cover",
-			"f57-f59 (\"BackWall\") and l60-l64 (\"BackGlass\"): proxies for backboard and backglass lamps, recorded as not_applicable cabinet_or_service",
-			"Coffin_1/Coffin_2 and Coffin_Elvira/Coffin_Drac: closed and open flip-up target visuals; the open visuals anchor the projections for 55 and 56",
+			"fl17/fl18/fl25 flashers: glow effects driven with lamps 17, 18 and 25; the bulb-cover primitive L25 is placed, and fl17/fl18 each sit beside the other eye's cover",
+			"f57-f59 (\"BackWall\") and l60-l64 (\"BackGlass\"): proxies outside the table; 57-59 are placed on the back panel and 60-64 recorded as not_applicable cabinet_or_service",
+			"Coffin_1/Coffin_2 and Coffin_Elvira/Coffin_Drac: closed and open flip-up target visuals",
 			"Trigger2-Trigger5, Balldrop1/2 and the LeftDrop/RightDrop kickers: sound and ball-routing helpers with no Controller.Switch call",
-			"GI collection (29 lights): playfield GI effect lights with no manual bulb inventory",
+			"GI collection (29 lights): glow lights; the sockets are measured on the boards instead",
 		],
 		"unresolved": [conflict["id"] for conflict in definition["conflicts"]],
 	}
@@ -1730,9 +1798,9 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Evidence decisions",
 		"",
-		"- Positions come only from objects the retained script binds to an address. Each was compared with the "
-		"manual's switch, lamp and solenoid location drawings (printed 2-37, 2-39, 2-15); where the drawing "
-		"prints no callout or ends its leader visibly elsewhere, the placement is `observed`.",
+		"- Table positions come only from objects the retained script binds to an address. Each was compared with the "
+		"manual's switch, lamp and solenoid location drawings (printed 2-37, 2-39, 2-15). Where the table has no "
+		"object at the part, the place is measured on boards and machines instead, as described below.",
 		"- The manual owns physical construction and location; the known-working script owns runtime binding; "
 		"pinned PinMAME owns the System 11B address space. The table's objects agree with the manual's drawings "
 		"on every bumper, slingshot, lane, target, saucer and lock callout checked.",
@@ -1740,11 +1808,52 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"are documented projections onto the object of their own mechanism.",
 		"- Cabinet and backbox devices get controlled `not_applicable` records: the cabinet switches, the two "
 		"flipper-button optos, the diagnostic inputs, the Country jumper, the knocker, the ELVIRA insert "
-		"flashers, the insert GI relay, the A/C relay, the backboard Dead Head lamps 57-59, the backglass "
+		"flashers, the insert GI relay, the A/C relay, the backglass "
 		"Barbeque lamps 60-64 and both displays.",
 		"",
-		"## Explicit projections",
+		"## Boards",
 		"",
+	]
+	boards = report["photo_register"]
+	fits = ", ".join(f"{key} ({page['controls']} controls, leave-one-out error at most {page['leave_one_out_max']})" for key, page in boards["pages"].items() if page.get("controls"))
+	photos = ", ".join(f"{key} ({photo['controls']} controls, rms {photo['rms_pixels']} px, largest {photo['largest_pixels']} px)" for key, photo in boards["photographs"].items())
+	singles = ", ".join(f"{key} ({photo['controls']} controls, rms {photo['rms_pixels']} px, largest {photo['largest_pixels']} px)" for key, photo in boards["single_photographs"].items())
+	lines += [
+		f"`{boards['seed']}` holds pixel readings by independent readers from crops that name no part. The frame is the flat scan of a stripped factory board "
+		"that the retained table uses as its playfield picture, so its holes stand on the table's coordinates. The other pictures are fitted to holes, inserts and fasteners "
+		f"read on the scan: {fits}. `tools/elvira_register.py` checks every position on a second board with a limit of {boards['limit']}; no two boards differ by more than "
+		f"{boards['worst_disagreement_of_two_boards']}. {boards['measured_on_boards']} positions are measured this way.",
+		"",
+		"The manual's location drawings, the wired undersides and the script say which device a hole belongs to.",
+		"",
+		"## Lock switches on the drawing",
+		"",
+		f"The switch location drawing (manual PDF page 89) is fitted by {boards['pages']['switch-drawing']['controls']} holes and parts, the largest residual "
+		f"{boards['pages']['switch-drawing']['residual_max']}. It draws the bent wires of the two switches on the lock guide inside its controls, and their places are read there. "
+		"One photograph of a machine shows both wires above the board; its camera puts them, at the height of the ball's centre, as far away as stated here. The drawing's leaders of the two lock switches that a photograph does measure, 50 and 51, end within 0.007 of them.",
+		"",
+	]
+	lines += [f"- `{name}`: ({item['x']}, {item['y']}), photograph {item['photograph_apart']} away." for name, item in boards["drawn_on_one_drawing_alone"].items()]
+	lines += [
+		"", "## Raised parts", "",
+		f"Cameras fitted to the photographs of two machines locate the parts above the board: {photos}. The rd pictures show one machine and the rw pictures another. "
+		f"Single photographs of two more machines have cameras of their own: {singles}; a single one checks a part at a given height. `sk-lock` shows the same machine as `sk`.",
+		"", "| Placement | x | y | Height | Largest offset in the pictures | Other machine apart |", "| --- | ---: | ---: | ---: | ---: | ---: |",
+	]
+	lines += [f"| `{name}` | {item['x']} | {item['y']} | {item['height']} | {item['largest_pixels']} px | {item.get('other_machine_apart', '-')} |" for name, item in boards["raised"].items()]
+	lines += [
+		"", f"With other reads and every lens that the controls allow the raised parts move by at most {boards['camera_stability']['raised']} and the panel's bulb by {boards['camera_stability']['panel']} along the panel "
+		"(`python tools/elvira_register.py --stability`).",
+		"", "## Back panel", "",
+		f"y is the rear edge of the board, {boards['rear_edge']}, measured on the scan.", "",
+		"| Placement | x | Other machine x | Apart | Status |", "| --- | ---: | ---: | ---: | --- |",
+	]
+	lines += [f"| `{name}` | {item['x']} | {item.get('other_machine_x', item.get('loose_panel_x'))} | {item['apart']} | {item['status']} |" for name, item in boards["back_panel"].items()]
+	lines += [
+		"", "The general-illumination bulb is on two photographs of one machine and one of a second. The three lamps are on one photograph of one machine, and the other "
+		f"figure is that of a loose panel, fitted by {boards['loose_panel_fit']['points']} of the panel's points that the cameras located (largest residual {boards['loose_panel_fit']['largest']}). "
+		"All pictures in the galleries of the topics were looked through for a second view without the plate; its windows are mirror film, so no picture with the plate shows the bulbs.",
+		"", "## Explicit projections", "",
 	]
 	for entry in report["projections"]:
 		short = "Switch" if entry["group"] == "pinmame.input.switch" else "Solenoid"
@@ -1753,7 +1862,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Counts",
 		"",
-		f"- Placements: {report['placement_count']}",
+		f"- Placements: {report['placement_count']} ({', '.join(f'{value} {key}' for key, value in report['placement_status_counts'].items())})",
 		f"- Located input addresses: {len(report['resolved_input_addresses'])}",
 		f"- Located output bindings: {len(report['resolved_output_bindings'])}",
 		f"- Observed (not validated) bindings: {len(report['observed_bindings'])}",
@@ -1773,17 +1882,16 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"Every controller address is enumerated with a semantic disposition and its printed wiring, and polarity "
 		"is settled: `eatpmGameData` leaves `wpc.invSw` all zero, the drop-target optos reach the matrix through "
 		"the C-12559 comparator board as ordinary closures, and the flipper-button optos carry button state. "
-		"Promotion is refused because the slingshot lamps and the playfield GI have no placement, two flasher "
-		"counts disagree inside the manual, and the flip-up switch roles are disputed. `coverage.missing` is "
-		"`[\"input_semantics\", \"output_semantics\", \"mechanism_behavior\", \"spatial_placement\", "
-		"\"unresolved_conflicts\"]`; the addresses the three conflicts name (switches 53-56, lamps 11 and 20, "
-		"flashers 15 and 16) carry `conflicted` provenance.",
+		"Every used device has a placement or a controlled `not_applicable` record. Promotion is refused because of the placements "
+		"that are `observed`: " + ", ".join(f"`{name}`" for name in report["unvalidated_placements"]) + ". Every other dimension is complete, "
+		"so `coverage.missing` is `[\"spatial_placement\"]`.",
 		"",
 		"## Retained evidence",
 		"",
 		f"- Retained vpxtool extraction, {EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes, manifest SHA-256 `{EXTRACTION_MANIFEST_SHA256}`.",
 		"- Object-by-object geometry dump `external:pinmame-review-artifacts/elvira-and-the-party-monsters/vpx-geometry-raw.tsv`.",
-		f"- Eleven transcribed manual excerpts with rendered crops under `{EXCERPT_DIR}/`.",
+		f"- Eleven transcribed manual excerpts and one of the photographs with rendered crops under `{EXCERPT_DIR}/`.",
+		f"- Photographs `external:pinmame-review-artifacts/elvira-and-the-party-monsters-1989/{PHOTO_DIRECTORY}`, manifest SHA-256 `{PHOTO_MANIFEST_SHA256}`.",
 		"",
 	]
 	return "\n".join(lines)

@@ -1,11 +1,7 @@
 {
   "blockers": [
-    "Lamps 11 and 20 (slingshot inserts) carry no spatial record: the manual's lamp matrix and its location drawing put them on opposite slingshots (conflict.slingshot-lamp-sides).",
-    "Solenoid 11 (Playfield GI Relay) switches playfield general illumination, but the manual enumerates no GI bulb count or position; the retained table's 29-member GI collection is not adopted.",
-    "Solenoid 16 (Boogie Monsters flashers) carries three observed placements against a printed two-bulb count, and solenoid 15 one placement against two printed playfield bulbs (conflict.flasher-bulb-quantities).",
-    "Solenoid 29 (Moon / Wolfman) has one retained object for two printed playfield bulbs; its placement is observed.",
-    "Flashers 13, 25, 27, 28, 29, 30, 31 and 32 also light Insert Board bulbs in the backbox (1 to 3 each, included in physical.quantity); only their playfield bulbs are placed.",
-    "Switches 31, 52, 55 and 56 and solenoids 15, 16, 29 and 32 have observed rather than validated placements: the manual's drawings print no callout, end the leader visibly away from the retained object, or print more bulbs than the table models."
+    "Lamps 57-59 (Dead Head 1-3): the three bulbs stand behind the plate \"The Deadheads\" on the back panel. One photograph of one machine without its plate, with a camera of its own, and the loose panel of another machine put each at the same place, but a back-panel part needs photographs from two directions of one machine, and no source names the lamp behind each window. A second photograph, from another direction, of one machine with the plate off, or a photograph through the lit windows, settles the places; a Single Lamps test filmed on a machine settles the order.",
+    "Solenoid 29 (Moon / Wolfman), the right one of its two bulbs: the sockets hang on bent brackets and the undersides of two machines show this bulb 0.0179 apart, too far for one to confirm the other. An underside picture of a third machine settles its usual place."
   ],
   "coordinate_convention": {
     "source_bounds": {
@@ -19,14 +15,14 @@
     "y": "y/1974; 0=rear/backglass, 1=apron/player"
   },
   "excluded_object_classes": [
-    "l11a/L11b/L11c and l20a/L20b/L20c: additional lights inside each slingshot driven with lamps 11 and 20",
+    "l11a/L11b/L11c and l20a/L20b/L20c: lights inside each slingshot driven with lamps 11 and 20; the two sockets of each are measured instead",
     "l21a-l24a: lights beside the four left standups driven with lamps 21-24; the manual shows one insert per address",
     "l54a/l54b, l55a/l55b, l56a/l56b: co-located bumper-cap helpers of lamps 54-56",
-    "fl17/fl18/fl25 flashers: glow effects driven with lamps 17, 18 and 25; the bulb-cover primitives L17/L18/L25 are placed, and fl17/fl18 each sit beside the other eye's cover",
-    "f57-f59 (\"BackWall\") and l60-l64 (\"BackGlass\"): proxies for backboard and backglass lamps, recorded as not_applicable cabinet_or_service",
-    "Coffin_1/Coffin_2 and Coffin_Elvira/Coffin_Drac: closed and open flip-up target visuals; the open visuals anchor the projections for 55 and 56",
+    "fl17/fl18/fl25 flashers: glow effects driven with lamps 17, 18 and 25; the bulb-cover primitive L25 is placed, and fl17/fl18 each sit beside the other eye's cover",
+    "f57-f59 (\"BackWall\") and l60-l64 (\"BackGlass\"): proxies outside the table; 57-59 are placed on the back panel and 60-64 recorded as not_applicable cabinet_or_service",
+    "Coffin_1/Coffin_2 and Coffin_Elvira/Coffin_Drac: closed and open flip-up target visuals",
     "Trigger2-Trigger5, Balldrop1/2 and the LeftDrop/RightDrop kickers: sound and ball-routing helpers with no Controller.Switch call",
-    "GI collection (29 lights): playfield GI effect lights with no manual bulb inventory"
+    "GI collection (29 lights): glow lights; the sockets are measured on the boards instead"
   ],
   "extraction": {
     "fail_closed": true,
@@ -84,18 +80,6 @@
   },
   "not_applicable_outputs": {
     "cabinet_or_service": [
-      {
-        "address": 57,
-        "group": "pinmame.output.lamp"
-      },
-      {
-        "address": 58,
-        "group": "pinmame.output.lamp"
-      },
-      {
-        "address": 59,
-        "group": "pinmame.output.lamp"
-      },
       {
         "address": 60,
         "group": "pinmame.output.lamp"
@@ -226,53 +210,260 @@
   },
   "observed_bindings": [
     {
-      "address": 31,
-      "group": "pinmame.input.switch"
+      "address": 57,
+      "group": "pinmame.output.lamp"
     },
     {
-      "address": 52,
-      "group": "pinmame.input.switch"
+      "address": 58,
+      "group": "pinmame.output.lamp"
     },
     {
-      "address": 55,
-      "group": "pinmame.input.switch"
-    },
-    {
-      "address": 56,
-      "group": "pinmame.input.switch"
-    },
-    {
-      "address": 15,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 16,
-      "group": "pinmame.output.solenoid"
+      "address": 59,
+      "group": "pinmame.output.lamp"
     },
     {
       "address": 29,
       "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 32,
-      "group": "pinmame.output.solenoid"
     }
   ],
-  "omitted_outputs": [
-    {
-      "address": 11,
-      "group": "pinmame.output.lamp"
+  "omitted_outputs": [],
+  "photo_register": {
+    "back_panel": {
+      "device.playfield-gi-relay.emitter.29": {
+        "apart": 0.004,
+        "located_y": 0.048,
+        "other_machine_x": 0.317,
+        "status": "validated",
+        "x": 0.321,
+        "y": 0.04
+      },
+      "lamp.matrix-57.emitter": {
+        "apart": 0.0026,
+        "loose_panel_x": 0.742,
+        "status": "observed",
+        "x": 0.744,
+        "y": 0.04
+      },
+      "lamp.matrix-58.emitter": {
+        "apart": 0.0013,
+        "loose_panel_x": 0.827,
+        "status": "observed",
+        "x": 0.825,
+        "y": 0.04
+      },
+      "lamp.matrix-59.emitter": {
+        "apart": 0.0093,
+        "loose_panel_x": 0.916,
+        "status": "observed",
+        "x": 0.906,
+        "y": 0.04
+      }
     },
-    {
-      "address": 20,
-      "group": "pinmame.output.lamp"
+    "bulb_that_stands_differently": {
+      "device.moon-wolfman-flashers.emitter.2": {
+        "disagreement": 0.0179,
+        "status": "observed",
+        "x": 0.513,
+        "y": 0.467
+      }
     },
-    {
-      "address": 11,
-      "group": "pinmame.output.solenoid"
-    }
-  ],
-  "placement_count": 124,
+    "camera_stability": {
+      "panel": 0.006,
+      "raised": 0.011
+    },
+    "cameras": "tools/seeds/bally/elvira-and-the-party-monsters-1989-cameras.json",
+    "cameras_sha256": "eff80f0d4d6bdb9d6c8a1a700aea317793f20b9fc14c0c0f74b9955f4532a1f6",
+    "drawn_on_one_drawing_alone": {
+      "switch.matrix-49.sensor": {
+        "photograph_apart": 0.0059,
+        "status": "validated",
+        "x": 0.191,
+        "y": 0.222
+      },
+      "switch.matrix-52.sensor": {
+        "photograph_apart": 0.0115,
+        "status": "validated",
+        "x": 0.259,
+        "y": 0.216
+      }
+    },
+    "limit": 0.02,
+    "loose_panel_fit": {
+      "largest": 0.0058,
+      "points": 10
+    },
+    "measured_on_boards": 46,
+    "pages": {
+      "board-scan": {
+        "controls": 0,
+        "image_sha256": "970999aac6dc2c607145bd81c69c89d0de5e7e308a99bf6ef512cfab0dd5bb61"
+      },
+      "lock-lane": {
+        "controls": 14,
+        "image_sha256": "fc97537d4f46ef6a5aeccf04c1ea9a70336bab45b50fcdd122da72460e85d1f1",
+        "leave_one_out_max": 0.0055,
+        "residual_max": 0.0029
+      },
+      "switch-drawing": {
+        "controls": 34,
+        "image_sha256": "4ef7417e5d9b12a2af506fc1d691e8e5dc9cd5e6db912b178c576c07bd5239cc",
+        "leave_one_out_max": 0.0066,
+        "residual_max": 0.0053
+      },
+      "underside-bare": {
+        "controls": 106,
+        "image_sha256": "56c56df5cd48c11beb475206aa90bd1493bd973a5648e0ba61622f33e0eef14a",
+        "leave_one_out_max": 0.0185,
+        "residual_max": 0.0167
+      },
+      "underside-js": {
+        "controls": 41,
+        "image_sha256": "e52820fdafdb5fdc9670f907b175bff5c13fa6954e1cf0c489adf6a25acca327",
+        "leave_one_out_max": 0.0147,
+        "residual_max": 0.0111
+      },
+      "underside-rw": {
+        "controls": 37,
+        "image_sha256": "9069c8cafbf2ff506b96fb4f4f34fbc840de06eac7286dcee6f18791704364bc",
+        "leave_one_out_max": 0.0119,
+        "residual_max": 0.0097
+      }
+    },
+    "photographs": {
+      "rd-1": {
+        "controls": 20,
+        "largest_pixels": 6.8,
+        "rms_pixels": 3.0
+      },
+      "rd-2": {
+        "controls": 52,
+        "largest_pixels": 9.4,
+        "rms_pixels": 4.3
+      },
+      "rd-3": {
+        "controls": 54,
+        "largest_pixels": 7.4,
+        "rms_pixels": 4.0
+      },
+      "rw-1": {
+        "controls": 21,
+        "largest_pixels": 10.5,
+        "rms_pixels": 4.2
+      },
+      "rw-2": {
+        "controls": 13,
+        "largest_pixels": 10.9,
+        "rms_pixels": 6.9
+      }
+    },
+    "raised": {
+      "device.skull-house-flashers.emitter": {
+        "height": 94,
+        "largest_pixels": 4.4,
+        "other_machine_apart": 0.0062,
+        "part": "skull-flasher",
+        "status": "validated",
+        "x": 0.077,
+        "y": 0.365
+      },
+      "lamp.matrix-17.emitter": {
+        "height": 118,
+        "largest_pixels": 4.5,
+        "other_machine_apart": 0.0082,
+        "part": "eye-1",
+        "status": "validated",
+        "x": 0.075,
+        "y": 0.403
+      },
+      "lamp.matrix-18.emitter": {
+        "height": 117,
+        "largest_pixels": 4.5,
+        "other_machine_apart": 0.005,
+        "part": "eye-2",
+        "status": "validated",
+        "x": 0.133,
+        "y": 0.392
+      },
+      "switch.matrix-31.sensor": {
+        "height": 153,
+        "largest_pixels": 16.8,
+        "part": "ramp-switch-blade",
+        "status": "validated",
+        "x": 0.572,
+        "y": 0.154
+      },
+      "switch.matrix-55.sensor": {
+        "height": 100,
+        "largest_pixels": 2.6,
+        "part": "plate-1",
+        "status": "validated",
+        "x": 0.311,
+        "y": 0.252
+      },
+      "switch.matrix-56.sensor": {
+        "height": 99,
+        "largest_pixels": 3.6,
+        "part": "plate-2",
+        "status": "validated",
+        "x": 0.362,
+        "y": 0.249
+      }
+    },
+    "rear_edge": 0.04,
+    "seed": "tools/seeds/bally/elvira-and-the-party-monsters-1989-photo-register.json",
+    "seed_sha256": "77cc3b165d4c14b3e34116ce559086afdfa95fdd6039f41fd92788e19103ab07",
+    "single_photographs": {
+      "mo": {
+        "controls": 66,
+        "largest_pixels": 13.0,
+        "rms_pixels": 6.4
+      },
+      "sk": {
+        "controls": 44,
+        "largest_pixels": 11.9,
+        "rms_pixels": 5.6
+      },
+      "sk-lock": {
+        "controls": 29,
+        "largest_pixels": 11.7,
+        "rms_pixels": 6.4
+      }
+    },
+    "slots": {
+      "coffin-slot": {
+        "disagreement": 0.0055,
+        "ends": [
+          [
+            0.307,
+            0.305
+          ],
+          [
+            0.39,
+            0.297
+          ]
+        ]
+      },
+      "lock-slot": {
+        "disagreement": 0.0045,
+        "ends": [
+          [
+            0.186,
+            0.135
+          ],
+          [
+            0.185,
+            0.203
+          ]
+        ]
+      }
+    },
+    "worst_disagreement_of_two_boards": 0.0077
+  },
+  "placement_count": 160,
+  "placement_status_counts": {
+    "observed": 4,
+    "validated": 156
+  },
   "projections": [
     {
       "address": 9,
@@ -295,11 +486,6 @@
       "reason": "Projected onto the BallRelease kicker; see switch 11."
     },
     {
-      "address": 31,
-      "group": "pinmame.input.switch",
-      "reason": "Taken from Trigger.sw31, the invisible trigger the script's sw31_Hit handler pulses, which sits at the rear edge where the left (Monster Slide) ramp ends. The manual's switch drawing prints no callout 31, so the position is observed rather than validated."
-    },
-    {
       "address": 33,
       "group": "pinmame.input.switch",
       "reason": "Projected onto the drag-point centroid of Wall.LeftSlingShot, whose _Slingshot event the script uses to pulse this address; the switch is part of the slingshot assembly (manual note ***, paired kicker actuating switch B-12459/B-12715)."
@@ -310,34 +496,14 @@
       "reason": "Projected onto the drag-point centroid of Wall.RightSlingShot; see switch 33."
     },
     {
-      "address": 49,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the BallLock kicker (Kicker.BallLock, object centre): bsLock.InitSw 0, 49, 50, 51 manages the three lock positions against that single kicker. The manual's leaders for 49, 50, 51 and 52 all end in the upper-left lock lane."
-    },
-    {
-      "address": 50,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the BallLock kicker; see switch 49."
-    },
-    {
-      "address": 51,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the BallLock kicker; see switch 49."
-    },
-    {
-      "address": 52,
-      "group": "pinmame.input.switch",
-      "reason": "Taken from Trigger.sw52, the invisible trigger the script's sw52_Hit handler pulses. It sits about 0.1 right of where the manual's leader for 52 ends in the lock lane, so the position is observed."
-    },
-    {
       "address": 55,
       "group": "pinmame.input.switch",
-      "reason": "Projected onto Primitive.Coffin_Elvira, the open-state visual the script shows when target 53 is hit. The retained table has no object for the flip-up position switch; the manual's leader for 55 ends at the first flip-up. Observed, not validated; see conflict.flip-up-switch-roles."
+      "reason": "Placed at the middle of the first coffin's raised top target, whose open position the switch reports. Its body sits below, on the bracket."
     },
     {
       "address": 56,
       "group": "pinmame.input.switch",
-      "reason": "Projected onto Primitive.Coffin_Drac, the open-state visual shown for target 54; see switch 55."
+      "reason": "Placed at the middle of the second coffin's raised top target, whose open position the switch reports. Its body sits below, on the bracket."
     },
     {
       "address": 1,
@@ -372,17 +538,7 @@
     {
       "address": 14,
       "group": "pinmame.output.solenoid",
-      "reason": "Two effect placements at the two rubber boogie men (Primitive.boogie1 and Primitive.boogie2) that SolBoogie moves. The Boogie Monsters Assembly C-12920 has one coil driving a rocker link between two shafts, so the placements mark where the one coil's effect is seen, not two coils."
-    },
-    {
-      "address": 15,
-      "group": "pinmame.output.solenoid",
-      "reason": "Placed at Light.f15, the one object the script flashes for this address. The location drawing's single leader for callout 15 ends on the left side rail, which agrees with this position, but the solenoid table prints two playfield bulbs; observed pending conflict.flasher-bulb-quantities."
-    },
-    {
-      "address": 16,
-      "group": "pinmame.output.solenoid",
-      "reason": "Three placements at Light.f16, f16a and f16b, the array the script flashes for this address. The manual's location drawing gives callout 16 three leaders in the upper-left quadrant, but the solenoid table prints \"#906 flashlamp 2p\". Observed pending conflict.flasher-bulb-quantities."
+      "reason": "Two effect placements at the holes of the shafts that carry the two rubber boogie men. The Boogie Monsters Assembly C-12920 has one coil driving a rocker link between two shafts, so the placements mark where the one coil's effect is seen, not two coils."
     },
     {
       "address": 17,
@@ -413,11 +569,6 @@
       "address": 22,
       "group": "pinmame.output.solenoid",
       "reason": "Two effect placements at the two flip-up targets (HitTarget.sw53 and sw54) that SolFlipReset resets. One reset coil (B-12916) serves the Flip Up Targets Assembly; the manual draws 22 at the flip-up targets."
-    },
-    {
-      "address": 32,
-      "group": "pinmame.output.solenoid",
-      "reason": "Placed at Light.f32, the object the script flashes for this address. The manual's leader for 08C runs toward the skull passage roughly 0.1 lower and further right than this object, so the position is observed rather than validated."
     }
   ],
   "resolved_input_addresses": [
@@ -506,6 +657,10 @@
       "group": "pinmame.output.lamp"
     },
     {
+      "address": 11,
+      "group": "pinmame.output.lamp"
+    },
+    {
       "address": 12,
       "group": "pinmame.output.lamp"
     },
@@ -535,6 +690,10 @@
     },
     {
       "address": 19,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 20,
       "group": "pinmame.output.lamp"
     },
     {
@@ -682,6 +841,18 @@
       "group": "pinmame.output.lamp"
     },
     {
+      "address": 57,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 58,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 59,
+      "group": "pinmame.output.lamp"
+    },
+    {
       "address": 1,
       "group": "pinmame.output.solenoid"
     },
@@ -703,6 +874,10 @@
     },
     {
       "address": 8,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 11,
       "group": "pinmame.output.solenoid"
     },
     {
@@ -784,10 +959,12 @@
     "table_sha256": "b9f54017274ccb4f3bddb08f6a999723502745527cdd8e237d639c1222552330"
   },
   "status": "observed",
-  "unresolved": [
-    "conflict.slingshot-lamp-sides",
-    "conflict.flasher-bulb-quantities",
-    "conflict.flip-up-switch-roles"
+  "unresolved": [],
+  "unvalidated_placements": [
+    "device.moon-wolfman-flashers.emitter.2",
+    "lamp.matrix-57.emitter",
+    "lamp.matrix-58.emitter",
+    "lamp.matrix-59.emitter"
   ],
   "version": 1
 }

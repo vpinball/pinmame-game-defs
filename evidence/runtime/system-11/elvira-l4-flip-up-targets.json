@@ -1,0 +1,167 @@
+{
+  "driver_ids": [
+    "eatpm_l4"
+  ],
+  "extractor": {
+    "id": "tools/elvira_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.elvira-and-the-party-monsters.1989"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game eatpm_l4 --rom-path <read-only-roms> --work-dir <fresh-state> --scenario <committed-scenario> --output <external-run.json>",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "eatpm_l4",
+    "observations": {
+      "runs": {
+        "standups-only": {
+          "limitation": "Both standups also score, which this run does not tell apart from other scores.",
+          "note": "With 55 and 56 open throughout, a pulse each of 53 and 54 lights neither lamp 14 nor 15, and the ball in the eject hole gives solenoid 22 one single pulse. Steps: [{\"step\":\"53 pulse only\",\"switch\":53,\"level\":\"pulse\",\"solenoid_22_pulses\":0,\"lamps\":{}},{\"step\":\"54 pulse only\",\"switch\":54,\"level\":\"pulse\",\"solenoid_22_pulses\":0,\"lamps\":{}},{\"step\":\"ball in the eject hole\",\"switch\":48,\"level\":1,\"solenoid_22_pulses\":1,\"lamps\":{}},{\"step\":\"ball leaves the eject hole\",\"switch\":48,\"level\":0,\"solenoid_22_pulses\":0,\"lamps\":{}}]"
+        },
+        "targets": {
+          "limitation": "The run shows which addresses the ROM reads as the position of the targets. It does not show how fast the coil raises or drops them.",
+          "note": "Closing 55 lights lamp 14 (Left Flip Up) and closing 56 lights lamp 15 (Right Flip Up); a pulse of 53 or 54 changes neither lamp, whether 55 and 56 are open or closed. With 55 and 56 held closed the ball in the eject hole puts both lamps out and starts solenoid 22, which is fired again and again until both 55 and 56 are open; afterwards 55 lights lamp 14 again. Steps: [{\"step\":\"53 while 55 open\",\"switch\":53,\"level\":\"pulse\",\"solenoid_22_pulses\":0,\"lamps\":{}},{\"step\":\"55 held\",\"switch\":55,\"level\":1,\"solenoid_22_pulses\":0,\"lamps\":{\"14\":1}},{\"step\":\"53 while 55 closed\",\"switch\":53,\"level\":\"pulse\",\"solenoid_22_pulses\":0,\"lamps\":{}},{\"step\":\"53 again while 55 closed\",\"switch\":53,\"level\":\"pulse\",\"solenoid_22_pulses\":0,\"lamps\":{}},{\"step\":\"54 while 56 open\",\"switch\":54,\"level\":\"pulse\",\"solenoid_22_pulses\":0,\"lamps\":{}},{\"step\":\"56 held\",\"switch\":56,\"level\":1,\"solenoid_22_pulses\":0,\"lamps\":{\"15\":1}},{\"step\":\"54 while 56 closed\",\"switch\":54,\"level\":\"pulse\",\"solenoid_22_pulses\":0,\"lamps\":{}},{\"step\":\"53 with both closed\",\"switch\":53,\"level\":\"pulse\",\"solenoid_22_pulses\":0,\"lamps\":{}},{\"step\":\"54 with both closed\",\"switch\":54,\"level\":\"pulse\",\"solenoid_22_pulses\":0,\"lamps\":{}},{\"step\":\"ball in the eject hole\",\"switch\":48,\"level\":1,\"solenoid_22_pulses\":2,\"lamps\":{\"14\":0,\"15\":0}},{\"step\":\"ball leaves the eject hole\",\"switch\":48,\"level\":0,\"solenoid_22_pulses\":2,\"lamps\":{}},{\"step\":\"55 opens\",\"switch\":55,\"level\":0,\"solenoid_22_pulses\":1,\"lamps\":{}},{\"step\":\"56 opens\",\"switch\":56,\"level\":0,\"solenoid_22_pulses\":0,\"lamps\":{}},{\"step\":\"53 after the reset\",\"switch\":53,\"level\":\"pulse\",\"solenoid_22_pulses\":0,\"lamps\":{}},{\"step\":\"55 held again\",\"switch\":55,\"level\":1,\"solenoid_22_pulses\":0,\"lamps\":{\"14\":1}},{\"step\":\"53 while 55 closed, second round\",\"switch\":53,\"level\":\"pulse\",\"solenoid_22_pulses\":0,\"lamps\":{}}]"
+        }
+      },
+      "service_language": "English"
+    },
+    "raw_runs": [
+      {
+        "action_count": 1,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          }
+        ],
+        "name": "init",
+        "nvram_initialization": "Empty state directory.",
+        "retained_from": "external:pinmame-review-artifacts/elvira-and-the-party-monsters-1989/harness/flip-up-2026-12-25/init/run.json",
+        "scenario_path": "tools/harness-scenarios/system-11/eatpm-nvram-init.json",
+        "scenario_sha256": "f9e2cf8fdaeb306c371be0584bee4599388fb7d2ad030c4a38412a5e2da03a9e",
+        "self_test_pulses": 0,
+        "sha256": "8f081a08fd2a825de4dfcd0b969beb0f62f9f808b5556959c81edf990f97d3be",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -6
+        ]
+      },
+      {
+        "action_count": 26,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          }
+        ],
+        "name": "targets",
+        "nvram_initialization": "Fresh state directory with only the eatpm_l4.nv that the init run wrote, SHA-256 fc1af4a1b16d294e58437925895858ab40f422b93dbc2c81ce5125d45b9f7905.",
+        "retained_from": "external:pinmame-review-artifacts/elvira-and-the-party-monsters-1989/harness/flip-up-2026-12-25/targets/run.json",
+        "scenario_path": "tools/harness-scenarios/system-11/eatpm-flip-up-targets.json",
+        "scenario_sha256": "603fcd194474c4929a932a540bb413ab067913bf8e921edbe901a2fd491da6ea",
+        "self_test_pulses": 0,
+        "sha256": "e734bdd13544ecb3a091c726e27d7e2351f10281c4c0c65149dfbc8077dc2227",
+        "snapshot_count": 39,
+        "watch_switches": [
+          -6,
+          3,
+          6,
+          11,
+          12,
+          13,
+          21,
+          33,
+          34,
+          47,
+          48,
+          53,
+          54,
+          55,
+          56
+        ]
+      },
+      {
+        "action_count": 16,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          }
+        ],
+        "name": "standups-only",
+        "nvram_initialization": "Fresh state directory with only the eatpm_l4.nv that the init run wrote, SHA-256 fc1af4a1b16d294e58437925895858ab40f422b93dbc2c81ce5125d45b9f7905.",
+        "retained_from": "external:pinmame-review-artifacts/elvira-and-the-party-monsters-1989/harness/flip-up-2026-12-25/standups-only/run.json",
+        "scenario_path": "tools/harness-scenarios/system-11/eatpm-flip-up-standups-only.json",
+        "scenario_sha256": "0c15cd14ef294a10a1e50e041de8f88b5c13efbcf8649d68fe567edc4d903da4",
+        "self_test_pulses": 0,
+        "sha256": "38feff138f805d10481b808391546f1eab1e68936dd2ff7b2dd6f78f3128e838",
+        "snapshot_count": 22,
+        "watch_switches": [
+          -6,
+          3,
+          6,
+          11,
+          12,
+          13,
+          21,
+          33,
+          34,
+          47,
+          48,
+          53,
+          54,
+          55,
+          56
+        ]
+      }
+    ],
+    "rom_archive_sha256": "37b2c5e47489e31f62d460a471d1e80413a907600a1d88f830e3b76a27fc49cf"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and a user-authorized ROM; ROM bytes and NVRAM remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "SHA-256 of canonical manifest.json bytes with one LF; tools/build_external_evidence_manifest.py lists every file recursively except root manifest.json and manifest.sha256, sorted by case-sensitive POSIX path.",
+    "path": "external:pinmame-review-artifacts/elvira-and-the-party-monsters-1989/harness/flip-up-2026-12-25",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "a222be79cc34552479138fef2350a9ea0bb7e2fffb876c11c339d3aa7cb9ff8c"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}
