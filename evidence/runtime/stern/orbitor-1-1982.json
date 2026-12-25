@@ -1,0 +1,306 @@
+{
+  "driver_ids": [
+    "orbitor1"
+  ],
+  "extractor": {
+    "id": "tools/curate_orbitor_1.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.orbitor-1.1982"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <working-root>/builds/pinmame-46e1a01a/Release/pinmame64.dll --game orbitor1 --rom-path <authorized-ROM-root> --work-dir <new-state> --scenario tools/harness-scenarios/stern/orbitor-1-<name>.json --output <review-root>/orbitor-1-1982/harness/<name>.json; awards runs through tools/frontier_dip_harness.py with --dip-bank 2=0xF9 --dip-bank 3=0xF0",
+    "emulator": {
+      "binary": "builds/pinmame-46e1a01a/Release/pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "orbitor1",
+    "observations": {
+      "gi_addresses_seen": [],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "Left bank completed",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "Right bank completed",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "Side gate with the first O standing",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "Ball falls into the holder",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "Seven targets down with a ball in the holder",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            5
+          ]
+        }
+      ],
+      "physical_service_solenoid_to_public": {
+        "1": 2,
+        "10": 12,
+        "11": 14,
+        "12": 13,
+        "13": 9,
+        "14": 10,
+        "15": 19,
+        "16": 15,
+        "17": 17,
+        "18": 20,
+        "19": 18,
+        "2": 1,
+        "3": 6,
+        "4": 7,
+        "5": 3,
+        "6": 4,
+        "7": 5,
+        "8": 8,
+        "9": 11
+      },
+      "service_language": "numeric seven-segment diagnostics",
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 1,
+        "name": "orbitor-1-1982/harness/attract.json",
+        "nvram_initialization": "New state directory; nothing inherited from another run.",
+        "scenario_path": "orbitor-1-1982/harness/attract-scenario.json",
+        "scenario_sha256": "7555154c7edf0f64c4cd9fc1449798e60a8e89116b3fc6b3cd64e04e10ee6b6c",
+        "self_test_pulses": 0,
+        "sha256": "f2d95c9161f5d4410a8544f5818a544a25953f7575ad3253677c530f3dd2b4b9"
+      },
+      {
+        "action_count": 58,
+        "name": "orbitor-1-1982/harness/awards.json",
+        "nvram_initialization": "New state directory; nothing inherited from another run.",
+        "scenario_path": "orbitor-1-1982/harness/awards-scenario.json",
+        "scenario_sha256": "1cccd724bdb2461b15200e9cb1c4de643aac2108e00a88c343db80190157c7ec",
+        "self_test_pulses": 0,
+        "sha256": "bb0078ac2ba8bce1aa500440609ca1dc80a29c899e6d91433678cfaab813a14a"
+      },
+      {
+        "action_count": 6,
+        "name": "orbitor-1-1982/harness/captive-at-power-up.json",
+        "nvram_initialization": "New state directory; nothing inherited from another run.",
+        "scenario_path": "orbitor-1-1982/harness/captive-at-power-up-scenario.json",
+        "scenario_sha256": "ec2c3c0346f13225f1d11b4bd4286d3e795f3ccce9dd838dff3cd89943c2e687",
+        "self_test_pulses": 0,
+        "sha256": "48bfda5654e8439e5380de96b128673601656fb694c3cd19ca2a70bce44c03f3"
+      },
+      {
+        "action_count": 61,
+        "name": "orbitor-1-1982/harness/end-of-game.json",
+        "nvram_initialization": "New state directory; nothing inherited from another run.",
+        "scenario_path": "orbitor-1-1982/harness/end-of-game-scenario.json",
+        "scenario_sha256": "b41615c18daddf36d06a0e9b81be3348c6bbb36067bc51628854f77c4dbb0786",
+        "self_test_pulses": 0,
+        "sha256": "a71cdc2161d8add1fecda08fa319ddf27b0b7f981a98b89411a56784d9c2e103"
+      },
+      {
+        "action_count": 40,
+        "name": "orbitor-1-1982/harness/gameplay.json",
+        "nvram_initialization": "New state directory; nothing inherited from another run.",
+        "scenario_path": "orbitor-1-1982/harness/gameplay-scenario.json",
+        "scenario_sha256": "6bc46738ac02dd7e3edb5b99541d0fac2e4077ac405cc5e7e931d195b1b3dc1e",
+        "self_test_pulses": 0,
+        "sha256": "7e17957012c51921dce5b2fccb04b9b11a6d96318654a724e37d6e826a75f92a"
+      },
+      {
+        "action_count": 35,
+        "name": "orbitor-1-1982/harness/gates.json",
+        "nvram_initialization": "New state directory; nothing inherited from another run.",
+        "scenario_path": "orbitor-1-1982/harness/gates-scenario.json",
+        "scenario_sha256": "ccd91f31c84b8c4574f8d3d73337a827cf124c864186e9edeb32bc7ecb9fd633",
+        "self_test_pulses": 0,
+        "sha256": "4ff68b244d5bb9f072de3f4ddb57c76450fc18ed026de4fb6728e4b8225231d0"
+      },
+      {
+        "action_count": 4,
+        "name": "orbitor-1-1982/harness/lamp-test.json",
+        "nvram_initialization": "New state directory; nothing inherited from another run.",
+        "scenario_path": "orbitor-1-1982/harness/lamp-test-scenario.json",
+        "scenario_sha256": "66447515e840e9960ae52bdcff626e8aa6b8dc84e4f965a65d9dfc7b1112df6d",
+        "self_test_pulses": 2,
+        "sha256": "7c88f296f4dec2ab22602bcf311fb5cb361e112453f672211326b76f01c0433c"
+      },
+      {
+        "action_count": 99,
+        "name": "orbitor-1-1982/harness/multiplier.json",
+        "nvram_initialization": "New state directory; nothing inherited from another run.",
+        "scenario_path": "orbitor-1-1982/harness/multiplier-scenario.json",
+        "scenario_sha256": "4fbe0c64ed90e13cfa48fa1479b286e5f6d983c282583b966bb53020acf2780e",
+        "self_test_pulses": 0,
+        "sha256": "4a45ac8717518dcab6c5b0bd95d50df8ee44481e758c2a74f7b7483780cd6e86"
+      },
+      {
+        "action_count": 6,
+        "name": "orbitor-1-1982/harness/solenoid-test.json",
+        "nvram_initialization": "New state directory; nothing inherited from another run.",
+        "scenario_path": "orbitor-1-1982/harness/solenoid-test-scenario.json",
+        "scenario_sha256": "26c40ca99cfed1031b1ada6789e478aca34af18a78f80bfaf333e8d552d37d67",
+        "self_test_pulses": 4,
+        "sha256": "bfb5b47d4ab53ce08e04eceac9aada23fb8cbf142cdfa035e50b63488ff1104f"
+      },
+      {
+        "action_count": 46,
+        "name": "orbitor-1-1982/harness/switch-test.json",
+        "nvram_initialization": "New state directory; nothing inherited from another run.",
+        "scenario_path": "orbitor-1-1982/harness/switch-test-scenario.json",
+        "scenario_sha256": "91e9aca18f0418b8388fd0e65688eb5a9dedf2fa4d609f4a075418a7688a16c6",
+        "self_test_pulses": 5,
+        "sha256": "2a135ca4c3ebb9bdc5f8249be2e57d29e313c44277737579dfee7a66d85db6da"
+      },
+      {
+        "action_count": 13,
+        "name": "orbitor-1-1982/harness/two-balls.json",
+        "nvram_initialization": "New state directory; nothing inherited from another run.",
+        "scenario_path": "orbitor-1-1982/harness/two-balls-scenario.json",
+        "scenario_sha256": "784b3ca63cb5584e477e6aaccdc006214303d7228a5f1089415ffe2bf713cf12",
+        "self_test_pulses": 0,
+        "sha256": "05baebcb97556d2e6958f992ab928b6d67376c3b16248db1ef8fdf721add7156"
+      }
+    ],
+    "rom_archive_sha256": "553c7abe8afd2aa8caaa5d901dcc57f21dc8f71097c4ac47720f2848e0298f3a"
+  },
+  "source": {
+    "attribution": "PinMAME contributors; Stern Electronics; authorized local ROM corpus",
+    "kind": "runtime_scenario",
+    "license": "MIT tooling; original ROM rights retained",
+    "path": "orbitor-1-1982/harness/manifest.json",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "0ebd937e6e57c146ded8b0c4ce9c39953b948a665210e9d0ba60419f410cf7e5"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

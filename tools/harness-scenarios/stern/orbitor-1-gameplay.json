@@ -1,0 +1,296 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "orbitor1",
+  "initial_switches": [
+    {
+      "switch": 33,
+      "state": 1
+    },
+    {
+      "switch": 34,
+      "state": 1
+    }
+  ],
+  "notes": "Fresh state. Factory-default options. Each playfield switch once in play. Both balls start in the outhole.",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "coin chute 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "coin chute 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "credit button starts a game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the outhole kicker has served ball 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball 1 rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball 1 leaves the lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "upper left stand-up target (4)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "spinner (5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "spinner (5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "flipper time check (9)"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "second R stand-up (10)"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "second O stand-up (11)"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "T stand-up (12)"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "I stand-up (13)"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "B stand-up (14)"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "first R stand-up (15)"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "first O stand-up (16)"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "top left rubber (37)"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "top right rubber (38)"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "bottom left rubber (39)"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "bottom right rubber (40)"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "lower rotor (17)"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "upper rotor (25)"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "left bank left target (19)"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "left bank middle target (20)"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "left bank right target (21)"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "right bank left target (22)"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "right bank middle target (23)"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "right bank right target (24)"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "side gate (8)"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "side gate (8)"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "second R drop target (26)"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "second O drop target (27)"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "T drop target (28)"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "I drop target (29)"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "B drop target (30)"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "first R drop target (31)"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "first O drop target (32)"
+    }
+  ]
+}

@@ -1,0 +1,422 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "orbitor1",
+  "initial_switches": [
+    {
+      "switch": 33,
+      "state": 1
+    },
+    {
+      "switch": 34,
+      "state": 1
+    }
+  ],
+  "notes": "Fresh state. Needs option banks 2=0xF9 and 3=0xF0: tools/frontier_dip_harness.py --dip-bank 2=0xF9 --dip-bank 3=0xF0. Lights and collects EXTRA BALL at 5X and SPECIAL at 7X, then the special of the right bank. Both balls start in the outhole.",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "credit button starts a game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the outhole kicker has served ball 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball 1 passes the lane switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball 1 is on the playfield"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "rubber"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 1 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 1 mid"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank 1 right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 2 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 2 mid"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank 2 right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 3 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 3 mid"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank 3 right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 4 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 4 mid"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank 4 right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "target up"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.4,
+      "label": "spinner with extra ball lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "T target after the spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 6,
+      "label": "spinner"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 5 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 5 mid"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank 5 right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 6 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 6 mid"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank 6 right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "target up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "target up"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.4,
+      "label": "spinner with special lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "second R target after the spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 6,
+      "label": "spinner again"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "T too late"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "first O stand-up (16)"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "first R stand-up (15)"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "B stand-up (14)"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "I stand-up (13)"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "T stand-up (12)"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "second O stand-up (11)"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "second R stand-up (10)"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 150,
+      "settle_s": 5,
+      "label": "middle target of the right bank with special lit"
+    }
+  ]
+}

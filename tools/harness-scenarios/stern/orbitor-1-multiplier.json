@@ -1,0 +1,709 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "orbitor1",
+  "initial_switches": [
+    {
+      "switch": 33,
+      "state": 1
+    },
+    {
+      "switch": 34,
+      "state": 1
+    }
+  ],
+  "notes": "Fresh state. Factory-default options. Nine left banks advance the bonus multiplier; no EXTRA BALL or SPECIAL lights without the award options. Both balls start in the outhole.",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "credit button starts a game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the outhole kicker has served ball 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball 1 passes the lane switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball 1 is on the playfield"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 1 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank middle"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1,
+      "label": "bank up"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "spinner"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 2 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank middle"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1,
+      "label": "bank up"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "spinner"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 3 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank middle"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1,
+      "label": "bank up"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "spinner"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 4 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank middle"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1,
+      "label": "bank up"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "spinner"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 5 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank middle"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1,
+      "label": "bank up"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "spinner"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 6 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank middle"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1,
+      "label": "bank up"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "spinner"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 7 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank middle"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1,
+      "label": "bank up"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "spinner"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 8 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank middle"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1,
+      "label": "bank up"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "spinner"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank 9 left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left bank middle"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "left bank right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1,
+      "label": "bank up"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "T target right after the spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "second R right after the spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "first O stand-up (16)"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "first R stand-up (15)"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "B stand-up (14)"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "I stand-up (13)"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "T stand-up (12)"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "second O stand-up (11)"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "second R stand-up (10)"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "middle target of the right bank"
+    }
+  ]
+}

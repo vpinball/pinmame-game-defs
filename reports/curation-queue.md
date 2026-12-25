@@ -529,7 +529,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 523 | 1982 | Spain 82 | Playmatic | partial | 6% |
 | 524 | 1982 | Cue | Stern | partial | 19% |
 | 525 | 1982 | Dragonfist | Stern | partial | 19% |
-| 526 | 1982 | Orbitor 1 | Stern | partial | 19% |
+| 526 | 1982 | Orbitor 1 | Stern | partial | 94% |
 | 527 | 1982 | Gemini 2000 | Taito | partial | 6% |
 | 528 | 1982 | Gork | Taito | partial | 6% |
 | 529 | 1982 | Hawkman | Taito | partial | 6% |

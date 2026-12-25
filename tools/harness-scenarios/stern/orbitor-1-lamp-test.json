@@ -1,0 +1,42 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "orbitor1",
+  "initial_switches": [
+    {
+      "switch": 33,
+      "state": 1
+    },
+    {
+      "switch": 34,
+      "state": 1
+    }
+  ],
+  "notes": "Fresh state. Two Self Test presses of 600 ms reach the lamp test, which flashes every feature lamp together. Both balls start in the outhole.",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 600,
+      "settle_s": 1,
+      "label": "self test press 1"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 600,
+      "settle_s": 1,
+      "label": "self test press 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 10,
+      "label": "feature lamps on and off"
+    }
+  ]
+}
