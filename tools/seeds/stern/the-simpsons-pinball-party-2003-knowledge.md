@@ -292,6 +292,21 @@ two independently read body centres agree; correlated printed-art controls,
 camera assumptions and replacement-versus-original filament uncertainty remain
 explicit in the portable measurement seed. The .03 x/.02 y allowance is a
 conservative projection allowance, not a statistical confidence interval.
+Its holder is a black wedge housing with a rivet. A second restored machine and
+an unrestored one show the same housing in the same place, so it is Stern's.
+The manual lists two wedge holders on PDF page 92: 077-5206-00, "W.B. Socket
+(Bumpers/Special App.)", quantity 4, and 077-5030-00, "Wedge Base Socket
+(Laydown GI)", quantity 1. The housing looks more like the first, the name fits
+the second, and nothing found so far settles which it is. An original bulb's
+filament would stand up to .008 across and .004 along the playfield from the
+recorded place, if the bulb sits 5 to 9.5 mm deep. That depth is an estimate
+from the manual's drawings.
+
+The five reflector lamps can be aimed: the right-return one points in different
+directions on different machines. Photographs do not hold the recorded places,
+so the five are observed only. `reflector-photographs.json` holds the readings; for each lamp:
+
+{{OPEN_REFLECTORS}}
 
 Each physical fixture has its own placement provenance. The extra rear-floor sockets are
 visible in owner hawkeyexx's

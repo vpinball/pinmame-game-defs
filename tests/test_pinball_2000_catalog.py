@@ -107,14 +107,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Apollo 13's likewise.
 		# Xenon went back to partial.
 		# Judge Dredd's prototype record adds one partial.
+		# The Simpsons Pinball Party did too.
 		self.assertEqual(
 			{
-				"author_ready_count": 102,
+				"author_ready_count": 101,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
-				"partial_count": 717,
+				"partial_count": 718,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

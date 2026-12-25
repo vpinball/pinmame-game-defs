@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import curate_simpsons_party as curator
-from simpsons_party_photogrammetry import replay, triangulate
+from simpsons_party_photogrammetry import filament_offsets, replay, triangulate
 
 
 def digest(path):
@@ -34,6 +34,25 @@ class PartyLampTests(unittest.TestCase):
         self.assertIn(curator.PARTY_GI_SOURCE, placed['provenance']['source_refs'])
         self.assertGreater(math.dist((placed['x'], placed['y']), (.80, .78)), .1)
         self.assertEqual([.03, .02], self.data['physical_review']['uncertainty_normalized_xy'])
+        self.assertEqual('validated', placed['provenance']['status'])
+
+    def test_original_filament_and_holder_are_stated(self):
+        review = self.data['physical_review']
+        offsets = filament_offsets(self.data)
+        self.assertEqual(2, len(offsets))
+        self.assertLessEqual(max(x for x, _ in offsets), .008)
+        self.assertLessEqual(max(y for _, y in offsets), .004)
+        for lens in (.006, .014):  # reading errors of one and of four pixels
+            self.assertLess(.008 + lens, review['uncertainty_normalized_xy'][0])
+            self.assertLess(.004 + lens, review['uncertainty_normalized_xy'][1])
+        self.assertIn('An estimate from the manual', review['filament_check']['seated_depth_basis'])
+        notes = curator.gi_outputs()[0]['physical']['notes']
+        knowledge = curator.render_knowledge()
+        for part in ('077-5206-00', '077-5030-00'):
+            self.assertIn(part, {item['part'] for item in review['holder']['candidates']})
+            self.assertIn(part, notes)
+            self.assertIn(part, knowledge)
+        self.assertIn('is an estimate from the drawings', notes)
 
     def test_camera_controls_and_hulls_reconcile(self):
         w, h = self.data['table_bounds']

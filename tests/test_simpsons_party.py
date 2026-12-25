@@ -15,7 +15,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 PARTIAL_PATH = ROOT / "machines" / "partial" / "stern" / "the-simpsons-pinball-party-2003.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "stern" / "the-simpsons-pinball-party-2003.json"
 AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "stern" / "the-simpsons-pinball-party-2003.json"
-DEFINITION_PATH = AUTHOR_READY_PATH
+DEFINITION_PATH = PARTIAL_PATH
+REFLECTORS = {"spot-monorail-support", "spot-primitive24", "spot-primitive98", "spot-primitive108", "spot-primitive116"}
 KNOWLEDGE_PATH = ROOT / "knowledge" / "stern" / "the-simpsons-pinball-party-2003.md"
 CONTROLLER_PATH = ROOT / "controllers" / "pinmame" / "whitestar.json"
 SPATIAL_REPORT_PATH = ROOT / "reports" / "spatial" / "stern" / "the-simpsons-pinball-party-2003.json"
@@ -75,12 +76,12 @@ class SimpsonsPartyDefinitionTests(unittest.TestCase):
 		cls.lamps = bindings(cls.definition, "outputs", "pinmame.output.lamp")
 		cls.gi = bindings(cls.definition, "outputs", "pinmame.output.gi")
 
-	def test_author_ready_identity_and_coverage(self) -> None:
+	def test_partial_identity_and_coverage(self) -> None:
 		self.assertEqual(2, self.definition["schema_version"])
-		self.assertEqual("author_ready", self.definition["coverage"]["status"])
-		self.assertEqual([], self.definition["coverage"]["missing"])
+		self.assertEqual("partial", self.definition["coverage"]["status"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		for dimension, state in self.definition["coverage"]["dimensions"].items():
-			self.assertEqual("validated", state, dimension)
+			self.assertEqual("observed" if dimension == "spatial_placement" else "validated", state, dimension)
 		self.assertEqual("stern.the-simpsons-pinball-party.2003", self.definition["machine"]["id"])
 		self.assertEqual("physical_pinball", self.definition["machine"]["kind"])
 		self.assertEqual(4674, self.definition["machine"]["ipdb_id"])
@@ -108,8 +109,8 @@ class SimpsonsPartyDefinitionTests(unittest.TestCase):
 		for claim in ("structurally unreachable", "always reads inactive", "never read by this driver"):
 			self.assertNotIn(claim, text, claim)
 
-	def test_the_stale_partial_artifact_is_gone(self) -> None:
-		self.assertFalse(PARTIAL_PATH.exists())
+	def test_the_stale_author_ready_artifact_is_gone(self) -> None:
+		self.assertFalse(AUTHOR_READY_PATH.exists())
 		self.assertTrue(DEFINITION_PATH.is_file())
 		self.assertTrue(KNOWLEDGE_PATH.is_file())
 
@@ -283,7 +284,8 @@ class SimpsonsPartyDefinitionTests(unittest.TestCase):
 	def test_gi_is_a_single_aggregate_channel(self) -> None:
 		self.assertEqual({0}, set(self.gi))
 		gi = self.gi[0]
-		self.assertEqual("validated", gi["spatial"]["status"])
+		self.assertEqual("observed", gi["spatial"]["status"])
+		self.assertEqual(REFLECTORS, {p["id"].removeprefix("gi.string-1.emitter.") for p in gi["spatial"]["placements"] if p["provenance"]["status"] == "observed"})
 		self.assertEqual("used", gi["availability"])
 		for fuse in ("F24", "F25", "F26", "F27"):
 			self.assertIn(fuse, gi["physical"]["notes"])
@@ -301,15 +303,17 @@ class SimpsonsPartyDefinitionTests(unittest.TestCase):
 			self.assertEqual("emitter", flasher["spatial"]["placements"][0]["role"])
 			self.assertEqual(expected, tuple(flasher["spatial"]["placements"][0][k] for k in ("x", "y")))
 
-	def test_every_spatial_placement_is_validated_unique_and_in_range(self) -> None:
+	def test_every_other_spatial_placement_is_validated_unique_and_in_range(self) -> None:
 		seen_ids: set[str] = set()
 		for collection in ("inputs", "outputs"):
 			for device in self.definition[collection]:
 				spatial = device.get("spatial")
 				if spatial is None or spatial["status"] == "not_applicable":
 					continue
-				self.assertEqual("validated", spatial["status"], device["id"])
+				self.assertEqual("observed" if device["id"] == "gi.string-1" else "validated", spatial["status"], device["id"])
 				for placement in spatial["placements"]:
+					reflector = placement["id"].removeprefix("gi.string-1.emitter.") in REFLECTORS
+					self.assertEqual("observed" if reflector else "validated", placement["provenance"]["status"], placement["id"])
 					self.assertNotIn(placement["id"], seen_ids, placement["id"])
 					seen_ids.add(placement["id"])
 					self.assertGreaterEqual(placement["x"], 0.0)
@@ -350,9 +354,12 @@ class SimpsonsPartyDefinitionTests(unittest.TestCase):
 
 	def test_spatial_report_has_no_omitted_devices(self) -> None:
 		report = load_json(SPATIAL_REPORT_PATH)
-		self.assertEqual("pinmame-spatial-audit", report["format"])
-		self.assertEqual([], report["unresolved"])
-		self.assertEqual([], report["blockers"])
+		self.assertEqual("pinmame-spatial-blockers", report["format"])
+		self.assertEqual(["gi.string-1: spatial status observed"], report["unresolved"])
+		open_reflectors = [item for item in report["blockers"] if item.startswith("GI: ")]
+		self.assertEqual(REFLECTORS, {item.removeprefix("GI: ").split(":")[0] for item in open_reflectors})
+		self.assertTrue(all("Resolution path: " in item for item in open_reflectors))
+		self.assertEqual(7, len(report["blockers"]))
 		self.assertEqual([], report["omitted_outputs"])
 		self.assertEqual([], report["omitted_inputs"])
 		self.assertEqual(3, len(report["additional_tables_checked"]))

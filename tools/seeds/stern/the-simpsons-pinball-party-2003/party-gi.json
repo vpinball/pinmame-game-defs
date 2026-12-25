@@ -73,8 +73,8 @@
     }
   ],
   "physical_review": {
-    "identity": "Horizontal unhooded lamp under PARTY right-return plastic, between the spotlight and right flipper. Both HEP views show the same white replacement LED cap with a translucent yellow body behind it. It is distinct from the elevated reflector and nearby cylindrical-brass V01 bayonet. The actual socket/contact interface is hidden under the plastic.",
-    "classification": "The factory lists one F25 lamp above the right-return plastic and one F25 #555 among eleven #44 bulbs, with one laydown GI wedge holder 077-5030-00 in the parts list. The observed separate horizontal lamp in exactly that location reconciles the #555. Assigning the #555 to this location is a curation inference from these agreeing physical facts, not a per-location bulb-type label printed on PDF121 or a direct view of wedge contacts. F25 wiring is not directly traced in the photograph.",
+    "identity": "Horizontal unhooded lamp under PARTY right-return plastic, between the spotlight and right flipper. Both HEP views show the same white replacement LED cap with a translucent yellow body behind it, held by a black wedge housing with a rivet and with its wires at the rear. It is distinct from the elevated reflector and nearby cylindrical-brass V01 bayonet. The contacts are hidden under the plastic.",
+    "classification": "The factory lists one F25 lamp above the right-return plastic and one F25 #555 among eleven #44 bulbs. The observed separate horizontal lamp in exactly that location reconciles the #555. Assigning the #555 to this location is a curation inference from these agreeing physical facts, not a per-location bulb-type label printed on PDF121 or a direct view of wedge contacts. F25 wiring is not directly traced in the photograph.",
     "manual_sha256": "412023c67f699d68c10c6a70120712d34d71417b7dd16f1662e252a66561c898",
     "manual_pages": [
       90,
@@ -86,7 +86,54 @@
       0.03,
       0.02
     ],
-    "uncertainty_basis": "Conservative allowance for partial cap occlusion, camera/UV/lens-model error, correlated art controls, coarse rounding and replacement-LED versus original-filament displacement. This is not a statistical confidence interval or manufacturing tolerance."
+    "uncertainty_basis": "The .03 x/.02 y allowance was set for partial cap occlusion, camera/UV/lens-model error, correlated art controls, coarse rounding and replacement-LED versus original-filament displacement. A later check adds these up: every lens that the controls allow moves the reading by up to .006, or .014 with reading errors of 4 pixels, and an original #555 filament would stand up to .008 across and .004 along the playfield from the recorded place. Together that is at most .022 across and .018 along, inside the allowance. This is not a statistical confidence interval or manufacturing tolerance.",
+    "holder": {
+      "candidates": [
+        {
+          "part": "077-5206-00",
+          "name": "W.B. Socket (Bumpers/Special App.)",
+          "quantity": 4,
+          "drawn": "black back, two wires, no bracket"
+        },
+        {
+          "part": "077-5030-00",
+          "name": "Wedge Base Socket (Laydown GI)",
+          "quantity": 1,
+          "drawn": "light metal plate with an L bracket"
+        }
+      ],
+      "source": "Manual PDF page 92, printed page 74, items 3 and 4.",
+      "settled": "The holder is a factory part: photographs 5 and 6 of the HEP machine, a second restored machine (Pinside post 4879547) and an unrestored one (Pinside ad 198006, photo 14) show the same black housing in the same place, and the manual lists wedge holders of this kind. The LED in it is a replacement.",
+      "not_settled": "Which of the two part numbers it is. The black housing looks more like the drawing of 077-5206-00, which has no bracket, while the parts list calls 077-5030-00 the laydown G.I. holder. Its underside, where a bracket would sit, is hidden, and neither the photographs nor the manual name the holder at this place. The page says that a #555 fits both."
+    },
+    "filament_check": {
+      "holder_mouth_pixels": [
+        {
+          "photo": 5,
+          "pixel": [
+            858,
+            990
+          ]
+        },
+        {
+          "photo": 6,
+          "pixel": [
+            458.5,
+            852
+          ]
+        }
+      ],
+      "bulb": {
+        "light_center_length_mm": 16.5,
+        "source": "spotlights.json, CEC Industries #555"
+      },
+      "seated_depth_mm": [
+        5.0,
+        9.5
+      ],
+      "seated_depth_basis": "An estimate from the manual's drawings, not a measurement: the housing is thinner than the glass of the bulb, so only the wedge base goes in.",
+      "millimeters_per_unit": 0.53975
+    }
   },
   "measurements": {
     "right-return-unhooded": {

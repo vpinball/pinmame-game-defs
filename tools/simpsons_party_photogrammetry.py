@@ -102,6 +102,24 @@ def replay(document, name, readings_key='target_pixels'):
             'reprojections': errors}
 
 
+def filament_offsets(document, name='right-return-unhooded'):
+    """How far an original bulb's filament would stand from the recorded place, for each seated depth.
+
+    The bulb points from the mouth of its holder to the reading of the replacement lamp.
+    """
+    check = document['physical_review']['filament_check']
+    measurement = document['measurements'][name]
+    mouth, _ = triangulate(measurement['cameras'], check['holder_mouth_pixels'], document['image_size'])
+    lamp, _ = triangulate(measurement['cameras'], measurement['target_pixels'], document['image_size'])
+    length = math.dist(mouth, lamp)
+    offsets = []
+    for depth in check['seated_depth_mm']:
+        distance = (check['bulb']['light_center_length_mm'] - depth) / check['millimeters_per_unit']
+        place = [a + (b - a) / length * distance for a, b in zip(mouth, lamp)]
+        offsets.append([abs(place[i] / document['table_bounds'][i] - measurement['coarse_xy'][i]) for i in (0, 1)])
+    return offsets
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('evidence', type=Path)

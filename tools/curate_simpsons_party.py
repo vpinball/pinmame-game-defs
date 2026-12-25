@@ -18,6 +18,7 @@ from typing import Any
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 from drawing_callouts import apply as apply_drawing_fit, fit as drawing_fit
 from simpsons_party_photogrammetry import replay as replay_photogrammetry
+from simpsons_party_reflectors import verify as verify_reflectors
 from simpsons_party_spotlights import project as project_spotlight
 from simpsons_party_right_return import replay as replay_right_return
 from simpsons_party_left_socket import replay as replay_left_socket
@@ -30,7 +31,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # VPW 2.0 geometry resolve the previously unassigned outputs and missing sign LED.
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/stern/the-simpsons-pinball-party-2003.json"
 PARTIAL_PATH = ROOT / "machines/partial/stern/the-simpsons-pinball-party-2003.json"
-DEFINITION_PATH = AUTHOR_READY_PATH
+DEFINITION_PATH = PARTIAL_PATH
+STALE_DEFINITION_PATH = AUTHOR_READY_PATH if DEFINITION_PATH == PARTIAL_PATH else PARTIAL_PATH
 SEED_PATH = ROOT / "tools/seeds/stern/the-simpsons-pinball-party-2003.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/stern/the-simpsons-pinball-party-2003.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/stern/the-simpsons-pinball-party-2003.md"
@@ -94,6 +96,8 @@ LEFT_RETURN_PATH = ROOT / "tools/seeds/stern/the-simpsons-pinball-party-2003/lef
 LEFT_RETURN_SOURCE = "human-review.simpsons-party.left-return-socket"
 PARTY_GI_PATH = ROOT / "tools/seeds/stern/the-simpsons-pinball-party-2003/party-gi.json"
 PARTY_GI_SOURCE = "human-review.simpsons-party.party-horizontal-lamp"
+REFLECTORS_PATH = ROOT / "tools/seeds/stern/the-simpsons-pinball-party-2003/reflector-photographs.json"
+REFLECTORS_SOURCE = "human-review.simpsons-party.reflector-photographs"
 UK_POSTS_PATH = ROOT / "tools/seeds/stern/the-simpsons-pinball-party-2003/uk-posts.json"
 UK_POSTS_SOURCE = "human-review.simpsons-party.uk-post-save-drawing"
 KNOWLEDGE_PATH = ROOT / "knowledge/stern/the-simpsons-pinball-party-2003.md"
@@ -579,7 +583,10 @@ GI_BULB_OBJECTS = (
     "GI_055", "GI_056", "GI_057", "GI_059", "GI_060", "GI_1", "GI_27", "GI_30",
 )
 # Physical identity and the final PARTY lamp projection have been reconciled.
-GI_REVIEW_PENDING = ()
+GI_REVIEW_PENDING = tuple(
+	f"{record['placement']}: {record['finding']} Resolution path: {record['resolution_path']}"
+	for record in load_json(REFLECTORS_PATH)["records"]
+)
 
 
 def _file_sha256(path: Path) -> str:
@@ -748,9 +755,16 @@ def completion_sources() -> list[dict[str, Any]]:
 		{
 			"id": PARTY_GI_SOURCE, "kind": "human_review",
 			"uri": "internal:" + PARTY_GI_PATH.relative_to(ROOT).as_posix(),
-			"sha256": "e7917082fc27ea0044ec9dc594a56b35535513ded6d6aa3447061ce02bf4d1a6",
-			"locator": "High_End_Pins HEP post15408 (8323533), photos5/6: separate horizontal unhooded lamp under PARTY, distinct from the nearby reflector and V01 bayonet. Its own visible replacement LED body projects to (.69,.82) through four jointly calibrated photo views. Target lies inside the printed-art control hull in both measurement views. Correlated SIFT controls and shared-lens/no-distortion assumptions are disclosed; allowance .03 in x/.02 in y includes replacement-body versus original-filament uncertainty. The original filament, socket contacts and F25 wire colors are not observed. Matching the factory right-return description and unique laydown GI wedge holder identifies the nominal #555 by inference, not a printed per-location label.",
+			"sha256": "bda1dd3f08cb6e34922e65b329033a2ff312dc1564b9727b3c415462ab1e9103",
+			"locator": "High_End_Pins HEP post15408 (8323533), photos5/6: separate horizontal unhooded lamp under PARTY, distinct from the nearby reflector and V01 bayonet. Its own visible replacement LED body projects to (.69,.82) through four jointly calibrated photo views. Target lies inside the printed-art control hull in both measurement views. Correlated SIFT controls and shared-lens/no-distortion assumptions are disclosed; allowance .03 in x/.02 in y includes replacement-body versus original-filament uncertainty. The original filament, socket contacts and F25 wire colors are not observed. The black wedge holder is a factory part, but the photographs do not settle whether it is 077-5206-00 or 077-5030-00. Matching the factory right-return description and circuit totals identifies the nominal #555 by inference, not a printed per-location label.",
 			"license": "NOASSERTION", "attribution": "High_End_Pins, Pinside HEP build photographs; Stern factory physical description; derived calibrated two-view replacement-body projection",
+		},
+		{
+			"id": REFLECTORS_SOURCE, "kind": "human_review",
+			"uri": "internal:" + REFLECTORS_PATH.relative_to(ROOT).as_posix(),
+			"sha256": _file_sha256(REFLECTORS_PATH),
+			"locator": "The recorded places of the five #555 reflector lamps compared with photographs: four of them triangulated on one machine (post 15408), the right-side one checked on a second (post148-9), the right-return one read on four single photographs of other machines. One reader and one lens model per photograph, so errors of about .01 are expected. The record moves no coordinate; it says why the five placements are observed and what would settle each.",
+			"license": "NOASSERTION", "attribution": "Photographs by High_End_Pins, hawkeyexx, Dancingbear and contributors to Pinside's archive; derived measurements by pinmame-game-defs curation",
 		},
 		{
 			"id": UK_POSTS_SOURCE, "kind": "human_review",
@@ -825,15 +839,15 @@ def completion_sources() -> list[dict[str, Any]]:
 		{
 			"id": SPOTLIGHT_SOURCE, "kind": "human_review",
 			"uri": "internal:" + SPOTLIGHTS_PATH.relative_to(ROOT).as_posix(),
-			"sha256": "a258aac9ad784b752cc52e4315ebef91a52b81c5ab0954776fb637bd288cce44",
-			"locator": "Four physical reflector/socket axes from exact VPW world vertices (Primitive24/98/108/116), not whole-assembly centroids. Factory #555 bulbs use manufacturer CEC light-center-length16.5mm and documented VPX units. Projection bounds use the entire modeled seating interval plus10% scale allowance; rounded .01 with .02 normalized uncertainty, conditional on the recorded model/seat assumptions. No original filament is directly observed.",
+			"sha256": "5768f7107211921be12f4a0da37f7ce2e4af5cb603960f33fe82705de8b683b5",
+			"locator": "Four physical reflector/socket axes from exact VPW world vertices (Primitive24/98/108/116), not whole-assembly centroids. Factory #555 bulbs use manufacturer CEC light-center-length16.5mm and documented VPX units. Projection bounds use the entire modeled seating interval plus10% scale allowance; rounded .01 with .02 normalized uncertainty, conditional on the recorded model/seat assumptions. The allowance holds no term for a photograph, and photographs of real machines put the lamps .01 to .045 away, so the four placements are observed only. No original filament is directly observed.",
 			"license": "NOASSERTION", "attribution": "Stern hardware identity; VPW geometry; CEC Industries #555 specification; Visual Pinball unit documentation; local derived projection",
 		},
 		{
 			"id": PHOTOGRAMMETRY_SOURCE, "kind": "human_review",
 			"uri": "internal:" + PHOTOGRAMMETRY_PATH.relative_to(ROOT).as_posix(),
-			"sha256": "0c54550c1fe200be4b3cbe05ba2729e0e896032c976134112ab9dcc22de06258",
-			"locator": "hawkeyexx's Pinside post7385 (8334936), head and upper playfield removed: Homer own socket in photos6/7/9 and fifth GI spotlight in photos5/7. Fixed-camera stdlib replay follows retained OpenCV planar calibration and source pixel readings. Coarse playfield projection, uncertainty .01 normalized; replacement LED and socket anchors, not observed original incandescent filaments. Camera assumptions, sensitivity fits and rejected mismatched points are explicit in the record.",
+			"sha256": "28e881948b7253f92530d741b032517969d39490da7c6a0e78512ae25e466ef8",
+			"locator": "hawkeyexx's Pinside post7385 (8334936), head and upper playfield removed: Homer own socket in photos6/7/9 and fifth GI spotlight in photos5/7. Fixed-camera stdlib replay follows retained OpenCV planar calibration and source pixel readings. Coarse playfield projection, uncertainty .01 normalized for the Homer socket; for the fifth spotlight that allowance was too small (about .016 with the shift to an original filament) and its placement is observed only. Replacement LED and socket anchors, not observed original incandescent filaments. Camera assumptions, sensitivity fits and rejected mismatched points are explicit in the record.",
 			"license": "NOASSERTION", "attribution": "Owner photographs by hawkeyexx; derived measurements by pinmame-game-defs curation",
 		},
 		{
@@ -1955,11 +1969,11 @@ def gi_outputs() -> list[dict[str, Any]]:
 	by_name = {item["object"]: item for item in components["gi_emitters"]}
 	placements = []
 
-	def add(suffix, position, *refs):
+	def add(suffix, position, *refs, status="validated"):
 		x, y = position
 		placements.append({
 			"id": f"{identifier}.emitter.{suffix}", "role": "emitter", "space": "playfield",
-			"x": x, "y": y, "provenance": provenance(MANUAL_SOURCE, *refs),
+			"x": x, "y": y, "provenance": {**provenance(MANUAL_SOURCE, *refs), "status": status},
 		})
 
 	for index, name in enumerate(GI_BULB_OBJECTS, 1):
@@ -1979,8 +1993,8 @@ def gi_outputs() -> list[dict[str, Any]]:
 		add(f"backpanel-{index:02d}", xy, PHYSICAL_REVIEW_SOURCE)
 	spots = load_json(SPOTLIGHTS_PATH)
 	for record in spots["records"]:
-		add("spot-" + record["object"].lower(), project_spotlight(record, spots)["coarse_xy"], SPOTLIGHT_SOURCE, VPW_GEOMETRY_SOURCE)
-	add("spot-monorail-support", replay_photogrammetry(load_json(PHOTOGRAMMETRY_PATH), "gi5")["coarse_xy"], PHOTOGRAMMETRY_SOURCE)
+		add("spot-" + record["object"].lower(), project_spotlight(record, spots)["coarse_xy"], SPOTLIGHT_SOURCE, VPW_GEOMETRY_SOURCE, REFLECTORS_SOURCE, status="observed")
+	add("spot-monorail-support", replay_photogrammetry(load_json(PHOTOGRAMMETRY_PATH), "gi5")["coarse_xy"], PHOTOGRAMMETRY_SOURCE, REFLECTORS_SOURCE, status="observed")
 	add("right-return-bayonet", replay_right_return(load_json(RIGHT_RETURN_PATH))["coarse_xy"], RIGHT_RETURN_SOURCE)
 	add("right-return-unhooded", replay_photogrammetry(load_json(PARTY_GI_PATH), "right-return-unhooded")["coarse_xy"], PARTY_GI_SOURCE)
 	notes = (
@@ -1992,9 +2006,9 @@ def gi_outputs() -> list[dict[str, Any]]:
 		"anchors and the CBG factory-symbol projection), seven upper-playfield "
 		"bayonets and ten rear-panel bayonets, plus five #555 reflector spots and the separate "
 		"horizontal unhooded lamp under the PARTY right-return plastic: 49 playfield/rear emitters, "
-		"all placed. Its #555/F25 association follows the factory location description, circuit "
-		"totals and unique laydown GI wedge holder; the photograph does not expose the contacts "
-		"or wire colors. Physical quantity 51 includes the two US coin-door #555 bulbs, which have no "
+		"all placed. Its #555/F25 association follows the factory location description and circuit "
+		"totals; the photographs show a black wedge holder but not its contacts or wire colors, and "
+		"do not settle whether it is part 077-5206-00 or the laydown GI holder 077-5030-00. Physical quantity 51 includes the two US coin-door #555 bulbs, which have no "
 		"playfield coordinates; the European one-bulb coin door gives 50. This quantity describes the "
 		"retained physical layout, not a universal production invariant. PDF121 nominally lists "
 		"40 GI #44 and six non-cabinet #555; PDF90's 45 total #44 minus four matrix #44 implies "
@@ -2010,12 +2024,20 @@ def gi_outputs() -> list[dict[str, Any]]:
 		"with .01 normalized uncertainty. The separate left and right-return sockets use their "
 		"own flat texture annuli with .02 allowance; the fourth left-return socket uses .01. "
 		"The CBG-area GI uses the factory bulb-symbol projection at (.17,.32), with .05 schematic "
-		"allowance per axis, not a photographed filament. Four reflector axes use conditional #555 "
-		"filament projections with .02 allowance, and the fifth uses a replacement LED-cap "
-		"projection with .01 allowance. The PARTY lamp uses its own replacement LED body "
-		"projection at (.69,.82), with .03 x/.02 y allowance for camera/UV assumptions, "
-		"partial occlusion and original-filament displacement; it is not the V01 bayonet, "
-		"reflector or GI31 wiring passage. Original incandescent filaments are not observed."
+		"allowance per axis, not a photographed filament. The PARTY lamp uses its own replacement "
+		"LED body projection at (.69,.82), with .03 x/.02 y allowance: reading, lens and the shift "
+		"to an original filament add up to at most .022 x/.018 y, where the seated depth of the "
+		"bulb, 5-9.5 mm, is an estimate from the drawings. It is not the V01 bayonet, "
+		"reflector or GI31 wiring passage. "
+		"The five #555 reflector lamps are observed, not validated, because the reflectors can "
+		"be aimed and photographs of real machines do not hold the recorded places. The places "
+		"of four come from the later table's model of the reflectors; their .02 allowance covers "
+		"the bulb's seat, scale and rounding but no photograph. On one machine the lamps stand "
+		"about .045 (right return), .04 (right side, near Krusty), .01 and .015 (the two at the "
+		"front of the upper playfield, right and left) from those places. The fifth rests on "
+		"photographs of one machine; its .01 allowance was too small, as reading, lens and the "
+		"shift to an original filament add up to about .016. "
+		"Original incandescent filaments are not observed."
 	)
 	return [_device(
 		identifier, "General Illumination", "gi", "pinmame.output.gi", 0, "used",
@@ -2393,8 +2415,8 @@ def build() -> dict[str, Any]:
 			"opdb_id": "GRvBL-MP3Ev",
 		},
 		"coverage": {
-			"status": "author_ready",
-			"missing": [],
+			"status": "partial" if GI_REVIEW_PENDING else "author_ready",
+			"missing": ["spatial_placement"] if GI_REVIEW_PENDING else [],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
@@ -2403,7 +2425,7 @@ def build() -> dict[str, Any]:
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "validated",
+				"spatial_placement": "observed" if GI_REVIEW_PENDING else "validated",
 			},
 		},
 		"controller": {
@@ -2451,13 +2473,15 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 def render_knowledge() -> str:
 	text = KNOWLEDGE_SEED_PATH.read_text(encoding="utf-8")
 	status = (
-		"**partial** — the ROM/output and sign gaps are resolved; the factory-listed separate "
-		"F25 #555 above the right return still needs a defensible location."
+		"**partial** — physical I/O, Whitestar bindings, opto polarity, flipper inputs, mechanism "
+		"causality, driver variants and recreation behavior are documented; the places of the five "
+		"#555 reflector lamps are observed and not validated."
 		if GI_REVIEW_PENDING else
 		"**author-ready** — physical I/O, Whitestar bindings, opto polarity, flipper inputs, "
 		"mechanism causality, driver variants, spatial placement, and recreation behavior are documented."
 	)
 	text = text.replace("{{COVERAGE_STATUS}}", status)
+	text = text.replace("{{OPEN_REFLECTORS}}", "\n".join("- " + item for item in GI_REVIEW_PENDING))
 	text = text.replace("{{GI_INVENTORY}}", gi_outputs()[0]["physical"]["notes"])
 	if "{{" in text or "}}" in text:
 		raise RuntimeError("Simpsons Pinball Party knowledge still contains an unresolved placeholder")
@@ -2488,6 +2512,7 @@ def verify_proposal(definition: dict[str, Any]) -> None:
 	spots = load_json(SPOTLIGHTS_PATH)
 	for record in spots["records"]:
 		project_spotlight(record, spots)
+	verify_reflectors(load_json(REFLECTORS_PATH))
 	replay_right_return(load_json(RIGHT_RETURN_PATH))
 	replay_left_socket(load_json(LEFT_SOCKET_PATH))
 	replay_left_return(load_json(LEFT_RETURN_PATH))
@@ -2513,18 +2538,16 @@ def generate(root: Path = ROOT) -> Path:
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
 	write_text(root / KNOWLEDGE_PATH.relative_to(ROOT), render_knowledge())
-	stale_partial = root / PARTIAL_PATH.relative_to(ROOT)
-	if DEFINITION_PATH == AUTHOR_READY_PATH and stale_partial.exists():
-		stale_partial.unlink()
+	(root / STALE_DEFINITION_PATH.relative_to(ROOT)).unlink(missing_ok=True)
 	return root / DEFINITION_PATH.relative_to(ROOT)
 
 
 def check(root: Path = ROOT) -> None:
 	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
 	seed_path = root / SEED_PATH.relative_to(ROOT)
-	stale_partial_path = root / PARTIAL_PATH.relative_to(ROOT)
-	if DEFINITION_PATH == AUTHOR_READY_PATH and stale_partial_path.exists():
-		raise RuntimeError(f"Stale Simpsons Pinball Party partial definition is present: {stale_partial_path}")
+	stale_path = root / STALE_DEFINITION_PATH.relative_to(ROOT)
+	if stale_path.exists():
+		raise RuntimeError(f"Stale Simpsons Pinball Party definition is present: {stale_path}")
 	if not definition_path.is_file():
 		raise RuntimeError(f"Simpsons Pinball Party definition is missing: {definition_path}")
 	if not seed_path.is_file():

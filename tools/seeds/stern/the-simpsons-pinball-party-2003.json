@@ -13,11 +13,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -13127,7 +13129,7 @@
       "kind": "gi",
       "label": "General Illumination",
       "physical": {
-        "notes": "One aggregate GI relay: Whitestar nGI=1 and the known-working UpdateGI script agree with the factory relay switching all four fused branches together (PDF121): F24 backpanel, F25 left playfield plus right return, F26 upper playfield plus five reflector spots and coin door, F27 right playfield. These are not four independently controllable strings. The reconciled physical layout has 26 main-floor #44 locations (25 physical socket anchors and the CBG factory-symbol projection), seven upper-playfield bayonets and ten rear-panel bayonets, plus five #555 reflector spots and the separate horizontal unhooded lamp under the PARTY right-return plastic: 49 playfield/rear emitters, all placed. Its #555/F25 association follows the factory location description, circuit totals and unique laydown GI wedge holder; the photograph does not expose the contacts or wire colors. Physical quantity 51 includes the two US coin-door #555 bulbs, which have no playfield coordinates; the European one-bulb coin door gives 50. This quantity describes the retained physical layout, not a universal production invariant. PDF121 nominally lists 40 GI #44 and six non-cabinet #555; PDF90's 45 total #44 minus four matrix #44 implies 41 GI bayonets, while the reconciled #44 locations total 43. The socket rows likewise sum to 45 (19 staple-down + four laydown + 22 long-shell), two fewer than the 47 #44 locations including the matrix. The factory explicitly warns GI quantities may change during production. The photo-confirmed extra rear-floor sockets are retained instead of deleting physical hardware to fit either nominal count. GI030/GI053 coincide with the mini-flipper shafts and are excluded; GI040/GI043 are one socket, not two. GI032 and GI31 mark flasher/spotlight wiring passages, not bulbs. The older 42-member render collection is not a physical inventory. Upper missing socket and backpanel coordinates are calibrated factory/photo projections with .01 normalized uncertainty. The separate left and right-return sockets use their own flat texture annuli with .02 allowance; the fourth left-return socket uses .01. The CBG-area GI uses the factory bulb-symbol projection at (.17,.32), with .05 schematic allowance per axis, not a photographed filament. Four reflector axes use conditional #555 filament projections with .02 allowance, and the fifth uses a replacement LED-cap projection with .01 allowance. The PARTY lamp uses its own replacement LED body projection at (.69,.82), with .03 x/.02 y allowance for camera/UV assumptions, partial occlusion and original-filament displacement; it is not the V01 bayonet, reflector or GI31 wiring passage. Original incandescent filaments are not observed.",
+        "notes": "One aggregate GI relay: Whitestar nGI=1 and the known-working UpdateGI script agree with the factory relay switching all four fused branches together (PDF121): F24 backpanel, F25 left playfield plus right return, F26 upper playfield plus five reflector spots and coin door, F27 right playfield. These are not four independently controllable strings. The reconciled physical layout has 26 main-floor #44 locations (25 physical socket anchors and the CBG factory-symbol projection), seven upper-playfield bayonets and ten rear-panel bayonets, plus five #555 reflector spots and the separate horizontal unhooded lamp under the PARTY right-return plastic: 49 playfield/rear emitters, all placed. Its #555/F25 association follows the factory location description and circuit totals; the photographs show a black wedge holder but not its contacts or wire colors, and do not settle whether it is part 077-5206-00 or the laydown GI holder 077-5030-00. Physical quantity 51 includes the two US coin-door #555 bulbs, which have no playfield coordinates; the European one-bulb coin door gives 50. This quantity describes the retained physical layout, not a universal production invariant. PDF121 nominally lists 40 GI #44 and six non-cabinet #555; PDF90's 45 total #44 minus four matrix #44 implies 41 GI bayonets, while the reconciled #44 locations total 43. The socket rows likewise sum to 45 (19 staple-down + four laydown + 22 long-shell), two fewer than the 47 #44 locations including the matrix. The factory explicitly warns GI quantities may change during production. The photo-confirmed extra rear-floor sockets are retained instead of deleting physical hardware to fit either nominal count. GI030/GI053 coincide with the mini-flipper shafts and are excluded; GI040/GI043 are one socket, not two. GI032 and GI31 mark flasher/spotlight wiring passages, not bulbs. The older 42-member render collection is not a physical inventory. Upper missing socket and backpanel coordinates are calibrated factory/photo projections with .01 normalized uncertainty. The separate left and right-return sockets use their own flat texture annuli with .02 allowance; the fourth left-return socket uses .01. The CBG-area GI uses the factory bulb-symbol projection at (.17,.32), with .05 schematic allowance per axis, not a photographed filament. The PARTY lamp uses its own replacement LED body projection at (.69,.82), with .03 x/.02 y allowance: reading, lens and the shift to an original filament add up to at most .022 x/.018 y, where the seated depth of the bulb, 5-9.5 mm, is an estimate from the drawings. It is not the V01 bayonet, reflector or GI31 wiring passage. The five #555 reflector lamps are observed, not validated, because the reflectors can be aimed and photographs of real machines do not hold the recorded places. The places of four come from the later table's model of the reflectors; their .02 allowance covers the bulb's seat, scale and rounding but no photograph. On one machine the lamps stand about .045 (right return), .04 (right side, near Krusty), .01 and .015 (the two at the front of the upper playfield, right and left) from those places. The fifth rests on photographs of one machine; its .01 allowance was too small, as reading, lens and the shift to an original filament add up to about .016. Original incandescent filaments are not observed.",
         "quantity": 51
       },
       "provenance": {
@@ -13773,9 +13775,10 @@
               "source_refs": [
                 "manual.stern.the-simpsons-pinball-party.2003",
                 "human-review.simpsons-party.spotlight-socket-axes",
-                "vpx-geometry.simpsons-party-vpw-2-0"
+                "vpx-geometry.simpsons-party-vpw-2-0",
+                "human-review.simpsons-party.reflector-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13788,9 +13791,10 @@
               "source_refs": [
                 "manual.stern.the-simpsons-pinball-party.2003",
                 "human-review.simpsons-party.spotlight-socket-axes",
-                "vpx-geometry.simpsons-party-vpw-2-0"
+                "vpx-geometry.simpsons-party-vpw-2-0",
+                "human-review.simpsons-party.reflector-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13803,9 +13807,10 @@
               "source_refs": [
                 "manual.stern.the-simpsons-pinball-party.2003",
                 "human-review.simpsons-party.spotlight-socket-axes",
-                "vpx-geometry.simpsons-party-vpw-2-0"
+                "vpx-geometry.simpsons-party-vpw-2-0",
+                "human-review.simpsons-party.reflector-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13818,9 +13823,10 @@
               "source_refs": [
                 "manual.stern.the-simpsons-pinball-party.2003",
                 "human-review.simpsons-party.spotlight-socket-axes",
-                "vpx-geometry.simpsons-party-vpw-2-0"
+                "vpx-geometry.simpsons-party-vpw-2-0",
+                "human-review.simpsons-party.reflector-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13832,9 +13838,10 @@
             "provenance": {
               "source_refs": [
                 "manual.stern.the-simpsons-pinball-party.2003",
-                "human-review.simpsons-party.physical-socket-projections"
+                "human-review.simpsons-party.physical-socket-projections",
+                "human-review.simpsons-party.reflector-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -13870,7 +13877,7 @@
             "y": 0.82
           }
         ],
-        "status": "validated"
+        "status": "observed"
       }
     }
   ],
@@ -13896,9 +13903,18 @@
       "id": "human-review.simpsons-party.party-horizontal-lamp",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "High_End_Pins HEP post15408 (8323533), photos5/6: separate horizontal unhooded lamp under PARTY, distinct from the nearby reflector and V01 bayonet. Its own visible replacement LED body projects to (.69,.82) through four jointly calibrated photo views. Target lies inside the printed-art control hull in both measurement views. Correlated SIFT controls and shared-lens/no-distortion assumptions are disclosed; allowance .03 in x/.02 in y includes replacement-body versus original-filament uncertainty. The original filament, socket contacts and F25 wire colors are not observed. Matching the factory right-return description and unique laydown GI wedge holder identifies the nominal #555 by inference, not a printed per-location label.",
-      "sha256": "e7917082fc27ea0044ec9dc594a56b35535513ded6d6aa3447061ce02bf4d1a6",
+      "locator": "High_End_Pins HEP post15408 (8323533), photos5/6: separate horizontal unhooded lamp under PARTY, distinct from the nearby reflector and V01 bayonet. Its own visible replacement LED body projects to (.69,.82) through four jointly calibrated photo views. Target lies inside the printed-art control hull in both measurement views. Correlated SIFT controls and shared-lens/no-distortion assumptions are disclosed; allowance .03 in x/.02 in y includes replacement-body versus original-filament uncertainty. The original filament, socket contacts and F25 wire colors are not observed. The black wedge holder is a factory part, but the photographs do not settle whether it is 077-5206-00 or 077-5030-00. Matching the factory right-return description and circuit totals identifies the nominal #555 by inference, not a printed per-location label.",
+      "sha256": "bda1dd3f08cb6e34922e65b329033a2ff312dc1564b9727b3c415462ab1e9103",
       "uri": "internal:tools/seeds/stern/the-simpsons-pinball-party-2003/party-gi.json"
+    },
+    {
+      "attribution": "Photographs by High_End_Pins, hawkeyexx, Dancingbear and contributors to Pinside's archive; derived measurements by pinmame-game-defs curation",
+      "id": "human-review.simpsons-party.reflector-photographs",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "The recorded places of the five #555 reflector lamps compared with photographs: four of them triangulated on one machine (post 15408), the right-side one checked on a second (post148-9), the right-return one read on four single photographs of other machines. One reader and one lens model per photograph, so errors of about .01 are expected. The record moves no coordinate; it says why the five placements are observed and what would settle each.",
+      "sha256": "2a6f67edaf103ff8939aaaea14d5a3da63e3ccf4841779894af96808fd34d396",
+      "uri": "internal:tools/seeds/stern/the-simpsons-pinball-party-2003/reflector-photographs.json"
     },
     {
       "attribution": "Stern Pinball factory drawing; derived placement of the drawn assemblies",
@@ -13995,8 +14011,8 @@
       "id": "human-review.simpsons-party.spotlight-socket-axes",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "Four physical reflector/socket axes from exact VPW world vertices (Primitive24/98/108/116), not whole-assembly centroids. Factory #555 bulbs use manufacturer CEC light-center-length16.5mm and documented VPX units. Projection bounds use the entire modeled seating interval plus10% scale allowance; rounded .01 with .02 normalized uncertainty, conditional on the recorded model/seat assumptions. No original filament is directly observed.",
-      "sha256": "a258aac9ad784b752cc52e4315ebef91a52b81c5ab0954776fb637bd288cce44",
+      "locator": "Four physical reflector/socket axes from exact VPW world vertices (Primitive24/98/108/116), not whole-assembly centroids. Factory #555 bulbs use manufacturer CEC light-center-length16.5mm and documented VPX units. Projection bounds use the entire modeled seating interval plus10% scale allowance; rounded .01 with .02 normalized uncertainty, conditional on the recorded model/seat assumptions. The allowance holds no term for a photograph, and photographs of real machines put the lamps .01 to .045 away, so the four placements are observed only. No original filament is directly observed.",
+      "sha256": "5768f7107211921be12f4a0da37f7ce2e4af5cb603960f33fe82705de8b683b5",
       "uri": "internal:tools/seeds/stern/the-simpsons-pinball-party-2003/spotlights.json"
     },
     {
@@ -14004,8 +14020,8 @@
       "id": "human-review.simpsons-party.physical-socket-projections",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "hawkeyexx's Pinside post7385 (8334936), head and upper playfield removed: Homer own socket in photos6/7/9 and fifth GI spotlight in photos5/7. Fixed-camera stdlib replay follows retained OpenCV planar calibration and source pixel readings. Coarse playfield projection, uncertainty .01 normalized; replacement LED and socket anchors, not observed original incandescent filaments. Camera assumptions, sensitivity fits and rejected mismatched points are explicit in the record.",
-      "sha256": "0c54550c1fe200be4b3cbe05ba2729e0e896032c976134112ab9dcc22de06258",
+      "locator": "hawkeyexx's Pinside post7385 (8334936), head and upper playfield removed: Homer own socket in photos6/7/9 and fifth GI spotlight in photos5/7. Fixed-camera stdlib replay follows retained OpenCV planar calibration and source pixel readings. Coarse playfield projection, uncertainty .01 normalized for the Homer socket; for the fifth spotlight that allowance was too small (about .016 with the shift to an original filament) and its placement is observed only. Replacement LED and socket anchors, not observed original incandescent filaments. Camera assumptions, sensitivity fits and rejected mismatched points are explicit in the record.",
+      "sha256": "28e881948b7253f92530d741b032517969d39490da7c6a0e78512ae25e466ef8",
       "uri": "internal:tools/seeds/stern/the-simpsons-pinball-party-2003/photogrammetry.json"
     },
     {

@@ -1,0 +1,1494 @@
+{
+  "format": "simpsons-party-reflector-photographs-v1",
+  "purpose": "Compares the recorded places of the five #555 reflector lamps with photographs of real machines. It moves no coordinate; it says why the five placements are observed and not validated.",
+  "coordinate_convention": "x left to right, y rear to apron, z positive into the playfield, in units of the VPW 2.0 table; places are projected onto the playfield",
+  "table_bounds": [
+    952.94,
+    2117.65
+  ],
+  "image_size": [
+    1536,
+    2048
+  ],
+  "method": [
+    "Each camera is solved from points of the printed playfield (SIFT matches against the table's playfield picture, square pixels, principal point in the middle, no lens distortion); one focal length per photograph is chosen by the smallest error.",
+    "A point read on several photographs of one machine is triangulated. The lamp is then set along the line between two points of the reflector: 12.5 units in front of the neck, as in the table's model, or 10 to 20 units behind the middle of the LED's globe, an estimate.",
+    "A point that only one photograph of a machine shows is placed at assumed heights above the playfield."
+  ],
+  "limitations": [
+    "One reader read every point, on enlarged crops, and saw the recorded places while doing so.",
+    "One lens model per photograph; other lenses that the controls allow were not tried. Expect errors of about .01.",
+    "The rim and the clip are read on their visible parts, and the readings differ from the triangulated point by up to 17 pixels.",
+    "The LEDs are replacements. No original filament is seen.",
+    "That the four single photographs of the right-return reflector show four further machines is taken from their different cameras and fittings, not from a serial number."
+  ],
+  "photo_sources": [
+    {
+      "photo": "15408-5",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-5.jpg",
+      "sha256": "7ad7acf010f02600359612fb69f5c680e73bfcaf2fdfeb7ac975d2f34b954e21",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    },
+    {
+      "photo": "15408-6",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-6.jpg",
+      "sha256": "496663dae1a9939cdb7c9a29ed6fc26d874be205c2461082fb469d2d43b4847c",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    },
+    {
+      "photo": "15408-9",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-9.jpg",
+      "sha256": "987c8948de17ec985592886e4aadc27c14de1c5499ad9100fd63c863dd1b5bc4",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    },
+    {
+      "photo": "15408-12",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-12.jpg",
+      "sha256": "048e77b791f4c36f89560988dfce8abede8690761c47cc445495cc6aab66c784",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    },
+    {
+      "photo": "15408-4",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-4.jpg",
+      "sha256": "1baaaa41588bdf7d0982cd089a972e6d37d40059dbd2fdef00d0018eb599190a",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    },
+    {
+      "photo": "gallery-07-full",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/gallery/gallery-07-full.jpg",
+      "sha256": "c0c358213ffc1811094843e63bdbc9372596a55a5660639c642780bcbc5ab677",
+      "attribution": "Pinside archive of The Simpsons Pinball Party, photographs of several people",
+      "license": "NOASSERTION"
+    },
+    {
+      "photo": "photo-04",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/gi-additional/dancingbear-198006/photo-04.jpg",
+      "sha256": "113ccde15d1b36eefcfbf660bc77effbb88c83eec1b93ac9a8c348eea4ccc49f",
+      "attribution": "Dancingbear, Pinside ad 198006",
+      "license": "NOASSERTION"
+    },
+    {
+      "photo": "gallery-38",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/gallery/gallery-38.jpg",
+      "sha256": "9ecac265b71dd35ed7b5a0dd8f5bd2155b625024294deb156814b80248769a91",
+      "attribution": "Pinside archive of The Simpsons Pinball Party, photographs of several people",
+      "license": "NOASSERTION"
+    },
+    {
+      "photo": "gallery-55",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/gallery/gallery-55.jpg",
+      "sha256": "016f37279d6d50add2e5b4aa4e68f5f8f0d0d19b2841606f3055a21eda61c13a",
+      "attribution": "Pinside archive of The Simpsons Pinball Party, photographs of several people",
+      "license": "NOASSERTION"
+    },
+    {
+      "photo": "15408-11",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-11.jpg",
+      "sha256": "d7ac7f7dcf5308b16712f6892ccaaedd3b7ad02b580f59e973b745e986f591fa",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    },
+    {
+      "photo": "15408-13",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-13.jpg",
+      "sha256": "cf1b70a9c416158e85040029e48cd1b92aeb1379d69d736cb284e36085045b5a",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    },
+    {
+      "photo": "15408-15",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-15.jpg",
+      "sha256": "2f7515ab812df0fb368a8cf919c788385c22cba7d5ec244707979dc2764e0233",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    },
+    {
+      "photo": "15408-16",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-16.jpg",
+      "sha256": "94f0190cd7a7c9455c7053807ff13621e09f357e7108eaa07e02f9711e9e7160",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    },
+    {
+      "photo": "15408-17",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-17.jpg",
+      "sha256": "e5942c712671fca47a27fca01b9fd7a8117286fc5786a956d8aed61afdf473cc",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    },
+    {
+      "photo": "15408-20",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-20.jpg",
+      "sha256": "6e95dca9101afada36666385f3d93bfe4f201d4fd010ce7e6157dd8bc4bffaea",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    },
+    {
+      "photo": "15408-23",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-23.jpg",
+      "sha256": "8bb98802e98f40b0962796b03c941e63fb06ce2cf97a56e437be90ffb85da942",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    },
+    {
+      "photo": "post148-9",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/gi-independent/post148-9.jpg",
+      "sha256": "2acb64b62033597d439f16e6555895306787b546264629c4dffa9da55fbc5736",
+      "attribution": "hawkeyexx",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/tspp-owners-club-members-only/page/148#post-8334936"
+    },
+    {
+      "photo": "15408-19",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-19.jpg",
+      "sha256": "532b2b5646aacdc60ec7ba41b5f87909141d985ee04719c2e553bfa9ae54d2ef",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    },
+    {
+      "photo": "15408-22",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-22.jpg",
+      "sha256": "b5ba34809789df5687df1768d1f759f84d73354f0581b63a7027a8848b01d964",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    },
+    {
+      "photo": "15408-18",
+      "path": "the-simpsons-pinball-party-2003/completion-20261029/club-gallery/hep-tspp/15408-18.jpg",
+      "sha256": "18729a0b24821dab6da305519219b18e51157e37f573219bc0e54532f854cbd5",
+      "attribution": "High_End_Pins, HEP build",
+      "license": "NOASSERTION",
+      "post": "https://pinside.com/pinball/forum/topic/hep-this-week-9-17-18/page/309#post-8323533"
+    }
+  ],
+  "cameras": {
+    "15408-5": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.8,
+      "world_to_image_matrix": [
+        [
+          -626.580739598,
+          1567.957564247,
+          650.449239745,
+          -1631252.626690203
+        ],
+        [
+          -381.34480386,
+          -417.257522107,
+          1847.539677737,
+          1746881.041977881
+        ],
+        [
+          0.531271793,
+          0.390146381,
+          0.752021332,
+          -275.818871771
+        ]
+      ]
+    },
+    "15408-6": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.75,
+      "world_to_image_matrix": [
+        [
+          -1353.876988626,
+          646.748562313,
+          835.376200771,
+          274069.030080783
+        ],
+        [
+          189.766608868,
+          -619.524668451,
+          1728.597645301,
+          1825572.767278454
+        ],
+        [
+          0.197625754,
+          0.59062638,
+          0.782371101,
+          -138.943906688
+        ]
+      ]
+    },
+    "15408-9": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.75,
+      "world_to_image_matrix": [
+        [
+          1536.290944164,
+          -299.894555722,
+          706.394642058,
+          663475.737317731
+        ],
+        [
+          -22.410732901,
+          966.781179826,
+          1572.483357427,
+          111010.287690299
+        ],
+        [
+          0.000604001,
+          -0.418230364,
+          0.908340794,
+          1809.613292996
+        ]
+      ]
+    },
+    "15408-12": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.75,
+      "world_to_image_matrix": [
+        [
+          1529.364981831,
+          538.061641894,
+          566.261796231,
+          -1267765.793995104
+        ],
+        [
+          -320.520838302,
+          548.510998114,
+          1733.284188228,
+          406926.739915922
+        ],
+        [
+          0.367299535,
+          -0.464621683,
+          0.805740494,
+          1117.604619079
+        ]
+      ]
+    },
+    "15408-4": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.85,
+      "world_to_image_matrix": [
+        [
+          1622.719694901,
+          -154.63050504,
+          981.365802691,
+          -279309.731061549
+        ],
+        [
+          -193.8887256,
+          1484.274497451,
+          1355.838123929,
+          -1629169.544086325
+        ],
+        [
+          -0.13248919,
+          -0.211892432,
+          0.968270733,
+          1243.369861957
+        ]
+      ]
+    },
+    "gallery-07-full": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.75,
+      "world_to_image_matrix": [
+        [
+          1435.652771254,
+          373.11667753,
+          865.335232924,
+          -1451118.839076091
+        ],
+        [
+          -275.893860417,
+          1714.070113045,
+          627.469700744,
+          -1996440.421964332
+        ],
+        [
+          -0.107326779,
+          0.225678018,
+          0.96827186,
+          162.168543906
+        ]
+      ]
+    },
+    "photo-04": {
+      "image_size": [
+        3000,
+        2250
+      ],
+      "focal_in_long_sides": 0.8,
+      "world_to_image_matrix": [
+        [
+          2376.661270504,
+          -1051.011018799,
+          1121.096357878,
+          1713616.192776378
+        ],
+        [
+          26.547396761,
+          1050.218463988,
+          2433.508046756,
+          -932861.837281478
+        ],
+        [
+          -0.015112959,
+          -0.662907663,
+          0.748548615,
+          1764.175090998
+        ]
+      ]
+    },
+    "gallery-38": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.85,
+      "world_to_image_matrix": [
+        [
+          1739.469290904,
+          -598.292119187,
+          486.314472455,
+          1119650.897355792
+        ],
+        [
+          9.217372756,
+          331.673951503,
+          1992.201814559,
+          1398775.152172527
+        ],
+        [
+          -0.001684696,
+          -0.766954536,
+          0.64169923,
+          2413.734603736
+        ]
+      ]
+    },
+    "gallery-55": {
+      "image_size": [
+        866,
+        577
+      ],
+      "focal_in_long_sides": 1.35,
+      "world_to_image_matrix": [
+        [
+          1175.548363736,
+          -316.560014477,
+          268.625411588,
+          568780.416435887
+        ],
+        [
+          12.081768426,
+          556.398724368,
+          1067.849029776,
+          -221550.232052485
+        ],
+        [
+          0.015265127,
+          -0.750290146,
+          0.660932427,
+          2551.383714862
+        ]
+      ]
+    },
+    "15408-11": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.8,
+      "world_to_image_matrix": [
+        [
+          1629.860053003,
+          -339.599850536,
+          708.806538584,
+          367348.530656558
+        ],
+        [
+          -88.496917758,
+          862.874986068,
+          1726.425675772,
+          -7866.493406595
+        ],
+        [
+          -0.008511623,
+          -0.521377771,
+          0.853283524,
+          1579.919806367
+        ]
+      ]
+    },
+    "15408-13": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.75,
+      "world_to_image_matrix": [
+        [
+          1574.390082017,
+          -329.870905043,
+          601.332732897,
+          448216.146488773
+        ],
+        [
+          26.581630048,
+          786.733237893,
+          1669.795265695,
+          707002.957774431
+        ],
+        [
+          0.053142072,
+          -0.515459585,
+          0.855264483,
+          1676.062964046
+        ]
+      ]
+    },
+    "15408-15": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.75,
+      "world_to_image_matrix": [
+        [
+          1526.991739706,
+          -447.974107764,
+          645.550482645,
+          340994.596373676
+        ],
+        [
+          -18.330842456,
+          664.020402299,
+          1722.385812048,
+          468035.227212993
+        ],
+        [
+          -0.011577685,
+          -0.576829658,
+          0.816782409,
+          1402.326444384
+        ]
+      ]
+    },
+    "15408-16": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.75,
+      "world_to_image_matrix": [
+        [
+          1555.795126692,
+          514.822937831,
+          513.399324547,
+          -1165252.861956261
+        ],
+        [
+          -224.489202999,
+          429.653201129,
+          1781.256501601,
+          681194.833968682
+        ],
+        [
+          0.415594821,
+          -0.513089013,
+          0.751013055,
+          1005.42700509
+        ]
+      ]
+    },
+    "15408-17": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.75,
+      "world_to_image_matrix": [
+        [
+          1548.831903386,
+          -453.728848453,
+          586.830356351,
+          436412.571653952
+        ],
+        [
+          -9.014819755,
+          524.945710915,
+          1769.808671472,
+          1360791.001555996
+        ],
+        [
+          0.01731107,
+          -0.639704883,
+          0.768425657,
+          1601.475547193
+        ]
+      ]
+    },
+    "15408-20": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.75,
+      "world_to_image_matrix": [
+        [
+          1631.367330723,
+          102.334237332,
+          526.581746855,
+          -573152.445844805
+        ],
+        [
+          -121.405076787,
+          505.30431778,
+          1771.383739838,
+          886732.320450927
+        ],
+        [
+          0.261090509,
+          -0.589760438,
+          0.76420833,
+          1025.674332761
+        ]
+      ]
+    },
+    "15408-23": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.75,
+      "world_to_image_matrix": [
+        [
+          1540.617134507,
+          -377.404461968,
+          658.167696679,
+          -359075.922772906
+        ],
+        [
+          -71.341199109,
+          641.293569683,
+          1729.602552841,
+          803284.817016225
+        ],
+        [
+          0.008830621,
+          -0.586530795,
+          0.809878785,
+          1023.703369987
+        ]
+      ]
+    },
+    "post148-9": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.65,
+      "world_to_image_matrix": [
+        [
+          1460.644429635,
+          -2.041817135,
+          477.944684203,
+          -359492.411465
+        ],
+        [
+          50.266030218,
+          763.44647182,
+          1495.089378891,
+          490229.122833231
+        ],
+        [
+          0.236126962,
+          -0.404507015,
+          0.883525966,
+          862.04374425
+        ]
+      ]
+    },
+    "15408-19": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.75,
+      "world_to_image_matrix": [
+        [
+          1491.848379954,
+          -516.222252493,
+          676.034760393,
+          283911.918223448
+        ],
+        [
+          -36.701573806,
+          638.379282014,
+          1731.761209513,
+          713101.16301675
+        ],
+        [
+          -0.054377099,
+          -0.588112503,
+          0.806949078,
+          1209.263666329
+        ]
+      ]
+    },
+    "15408-22": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.75,
+      "world_to_image_matrix": [
+        [
+          1550.091620255,
+          -428.961159079,
+          601.937116996,
+          54473.230892626
+        ],
+        [
+          -30.741105914,
+          534.631518936,
+          1766.662424847,
+          926933.660292797
+        ],
+        [
+          0.019848271,
+          -0.635108905,
+          0.77216755,
+          1085.244669821
+        ]
+      ]
+    },
+    "15408-18": {
+      "image_size": [
+        1536,
+        2048
+      ],
+      "focal_in_long_sides": 0.8,
+      "world_to_image_matrix": [
+        [
+          1410.814648395,
+          -927.96710009,
+          650.12125717,
+          850991.666188364
+        ],
+        [
+          133.615223537,
+          631.480497271,
+          1821.073835298,
+          685304.673808506
+        ],
+        [
+          -0.203598851,
+          -0.589525548,
+          0.781669455,
+          1233.049906558
+        ]
+      ]
+    }
+  },
+  "records": [
+    {
+      "placement": "spot-primitive24",
+      "object": "Primitive24",
+      "recorded_xy": [
+        0.8,
+        0.77
+      ],
+      "readings": {
+        "bulb": [
+          {
+            "photo": "15408-5",
+            "pixel": [
+              604.0,
+              965.8
+            ]
+          },
+          {
+            "photo": "15408-6",
+            "pixel": [
+              317.0,
+              914.8
+            ]
+          },
+          {
+            "photo": "15408-9",
+            "pixel": [
+              1144.6,
+              1438.0
+            ]
+          },
+          {
+            "photo": "15408-12",
+            "pixel": [
+              1142.8,
+              1640.2
+            ]
+          }
+        ],
+        "rivet": [
+          {
+            "photo": "15408-4",
+            "pixel": [
+              817.4,
+              796.6
+            ]
+          },
+          {
+            "photo": "15408-9",
+            "pixel": [
+              1191.4,
+              1496.2
+            ]
+          }
+        ]
+      },
+      "lamp": {
+        "from": "bulb",
+        "toward": "rivet",
+        "distance": [
+          10,
+          20
+        ]
+      },
+      "single_views": [
+        {
+          "photo": "gallery-07-full",
+          "point": "neck",
+          "pixel": [
+            435.4,
+            1447.4
+          ],
+          "heights": [
+            65,
+            85,
+            105
+          ],
+          "xy": [
+            [
+              0.779,
+              0.773
+            ],
+            [
+              0.788,
+              0.768
+            ],
+            [
+              0.796,
+              0.763
+            ]
+          ]
+        },
+        {
+          "photo": "photo-04",
+          "point": "neck",
+          "pixel": [
+            2702.0,
+            987.0
+          ],
+          "heights": [
+            65,
+            85,
+            105
+          ],
+          "xy": [
+            [
+              0.781,
+              0.763
+            ],
+            [
+              0.767,
+              0.772
+            ],
+            [
+              0.752,
+              0.782
+            ]
+          ]
+        },
+        {
+          "photo": "gallery-38",
+          "point": "neck",
+          "pixel": [
+            1233.6,
+            1615.7
+          ],
+          "heights": [
+            65,
+            85,
+            105
+          ],
+          "xy": [
+            [
+              0.767,
+              0.768
+            ],
+            [
+              0.76,
+              0.774
+            ],
+            [
+              0.754,
+              0.779
+            ]
+          ]
+        },
+        {
+          "photo": "gallery-55",
+          "point": "neck",
+          "pixel": [
+            725.0,
+            465.6
+          ],
+          "heights": [
+            65,
+            85,
+            105
+          ],
+          "xy": [
+            [
+              0.813,
+              0.759
+            ],
+            [
+              0.806,
+              0.767
+            ],
+            [
+              0.798,
+              0.774
+            ]
+          ]
+        }
+      ],
+      "measured": {
+        "points": {
+          "bulb": [
+            710.4,
+            1614.8,
+            -85.8
+          ],
+          "rivet": [
+            739.4,
+            1651.8,
+            -78.2
+          ]
+        },
+        "largest_residual_px": {
+          "bulb": 4.9,
+          "rivet": 0.2
+        },
+        "lamp_xy": [
+          [
+            0.752,
+            0.766
+          ],
+          [
+            0.758,
+            0.77
+          ]
+        ],
+        "offset": [
+          0.048,
+          0.042
+        ]
+      },
+      "finding": "On the machine of post 15408 the lamp stands about .045 left of the recorded place, more than twice the .02 allowance. The reflector can be aimed: in four other photographs, apparently of other machines, its neck lies between .76 and .81 across at a height of 85 units and it points in different directions. The recorded place lies inside that range, but no one place fits within .02.",
+      "resolution_path": "a factory picture or an untouched machine that shows how Stern aimed this reflector, or a decision which place a lamp gets that every owner can aim."
+    },
+    {
+      "placement": "spot-primitive98",
+      "object": "Primitive98",
+      "recorded_xy": [
+        0.92,
+        0.33
+      ],
+      "readings": {
+        "rivet": [
+          {
+            "photo": "15408-9",
+            "pixel": [
+              1209.4,
+              424.4
+            ]
+          },
+          {
+            "photo": "15408-11",
+            "pixel": [
+              1323.0,
+              290.0
+            ]
+          },
+          {
+            "photo": "15408-12",
+            "pixel": [
+              362.2,
+              297.6
+            ]
+          },
+          {
+            "photo": "15408-13",
+            "pixel": [
+              1200.4,
+              868.4
+            ]
+          },
+          {
+            "photo": "15408-15",
+            "pixel": [
+              1441.8,
+              820.2
+            ]
+          },
+          {
+            "photo": "15408-16",
+            "pixel": [
+              536.6,
+              635.6
+            ]
+          },
+          {
+            "photo": "15408-17",
+            "pixel": [
+              1294.4,
+              1434.4
+            ]
+          },
+          {
+            "photo": "15408-20",
+            "pixel": [
+              1161.4,
+              1281.0
+            ]
+          },
+          {
+            "photo": "15408-23",
+            "pixel": [
+              1203.8,
+              1974.6
+            ]
+          }
+        ],
+        "clip": [
+          {
+            "photo": "15408-9",
+            "pixel": [
+              1199.0,
+              403.6
+            ]
+          },
+          {
+            "photo": "15408-11",
+            "pixel": [
+              1306.3,
+              267.6
+            ]
+          },
+          {
+            "photo": "15408-12",
+            "pixel": [
+              333.6,
+              277.8
+            ]
+          },
+          {
+            "photo": "15408-13",
+            "pixel": [
+              1190.0,
+              849.6
+            ]
+          },
+          {
+            "photo": "15408-15",
+            "pixel": [
+              1418.4,
+              794.2
+            ]
+          },
+          {
+            "photo": "15408-16",
+            "pixel": [
+              500.8,
+              626.8
+            ]
+          },
+          {
+            "photo": "15408-17",
+            "pixel": [
+              1272.6,
+              1416.2
+            ]
+          },
+          {
+            "photo": "15408-20",
+            "pixel": [
+              1128.2,
+              1253.4
+            ]
+          },
+          {
+            "photo": "15408-23",
+            "pixel": [
+              1158.6,
+              1943.4
+            ]
+          }
+        ],
+        "bulb": [
+          {
+            "photo": "15408-15",
+            "pixel": [
+              1379.4,
+              757.8
+            ]
+          },
+          {
+            "photo": "15408-17",
+            "pixel": [
+              1243.0,
+              1378.2
+            ]
+          },
+          {
+            "photo": "15408-20",
+            "pixel": [
+              1072.0,
+              1222.2
+            ]
+          },
+          {
+            "photo": "15408-23",
+            "pixel": [
+              1106.6,
+              1857.6
+            ]
+          }
+        ]
+      },
+      "lamp": {
+        "from": "bulb",
+        "toward": "rivet",
+        "distance": [
+          10,
+          20
+        ]
+      },
+      "single_views": [
+        {
+          "photo": "post148-9",
+          "point": "rivet",
+          "pixel": [
+            1266.2,
+            1371.8
+          ],
+          "heights": [
+            115,
+            135,
+            155
+          ],
+          "xy": [
+            [
+              0.908,
+              0.344
+            ],
+            [
+              0.896,
+              0.345
+            ],
+            [
+              0.883,
+              0.346
+            ]
+          ]
+        },
+        {
+          "photo": "post148-9",
+          "point": "clip",
+          "pixel": [
+            1240.2,
+            1339.0
+          ],
+          "heights": [
+            127,
+            147,
+            167
+          ],
+          "xy": [
+            [
+              0.893,
+              0.337
+            ],
+            [
+              0.881,
+              0.338
+            ],
+            [
+              0.869,
+              0.339
+            ]
+          ]
+        }
+      ],
+      "measured": {
+        "points": {
+          "rivet": [
+            857.5,
+            730.7,
+            -136.9
+          ],
+          "clip": [
+            844.2,
+            720.8,
+            -147.9
+          ],
+          "bulb": [
+            827.8,
+            696.1,
+            -148.0
+          ]
+        },
+        "largest_residual_px": {
+          "rivet": 10.0,
+          "clip": 13.4,
+          "bulb": 3.4
+        },
+        "lamp_xy": [
+          [
+            0.875,
+            0.332
+          ],
+          [
+            0.882,
+            0.336
+          ]
+        ],
+        "offset": [
+          0.045,
+          0.038
+        ]
+      },
+      "finding": "On the machine of post 15408 the lamp stands about .04 left of the recorded place, twice the .02 allowance. On a second machine (post148-9) the screw of the holder and the bracket agree with the first machine within .005 when they are taken at the same height, so the table's model of this reflector is probably wrong.",
+      "resolution_path": "a second reader who has not seen the first readings, and every lens that the controls of the photographs allow, on both machines. If they hold, the place moves to about (.88, .33)."
+    },
+    {
+      "placement": "spot-primitive108",
+      "object": "Primitive108",
+      "recorded_xy": [
+        0.37,
+        0.27
+      ],
+      "readings": {
+        "neck": [
+          {
+            "photo": "15408-17",
+            "pixel": [
+              545.4,
+              1149.6
+            ]
+          },
+          {
+            "photo": "15408-19",
+            "pixel": [
+              521.8,
+              954.8
+            ]
+          },
+          {
+            "photo": "15408-22",
+            "pixel": [
+              383.8,
+              1437.6
+            ]
+          }
+        ],
+        "rim": [
+          {
+            "photo": "15408-9",
+            "pixel": [
+              649.2,
+              175.8
+            ]
+          },
+          {
+            "photo": "15408-13",
+            "pixel": [
+              572.2,
+              618.2
+            ]
+          },
+          {
+            "photo": "15408-15",
+            "pixel": [
+              557.8,
+              461.6
+            ]
+          },
+          {
+            "photo": "15408-17",
+            "pixel": [
+              570.4,
+              1147.0
+            ]
+          },
+          {
+            "photo": "15408-18",
+            "pixel": [
+              1076.6,
+              1021.2
+            ]
+          },
+          {
+            "photo": "15408-19",
+            "pixel": [
+              559.2,
+              961.0
+            ]
+          },
+          {
+            "photo": "15408-22",
+            "pixel": [
+              430.6,
+              1436.6
+            ]
+          }
+        ]
+      },
+      "lamp": {
+        "from": "neck",
+        "toward": "rim",
+        "distance": [
+          12.5
+        ]
+      },
+      "measured": {
+        "points": {
+          "neck": [
+            350.2,
+            565.5,
+            -251.3
+          ],
+          "rim": [
+            366.7,
+            573.2,
+            -262.3
+          ]
+        },
+        "largest_residual_px": {
+          "neck": 6.4,
+          "rim": 17.0
+        },
+        "lamp_xy": [
+          [
+            0.378,
+            0.269
+          ]
+        ],
+        "offset": [
+          0.008
+        ]
+      },
+      "finding": "On the machine of post 15408 the lamp stands about .01 from the recorded place. The model's own interval of .0125 across and its rounding of .004 come on top, so the .02 allowance is used up before any error of the photographs.",
+      "resolution_path": "a second reader and every lens that the controls allow, on the photographs of post 15408, and a second machine that shows this reflector."
+    },
+    {
+      "placement": "spot-primitive116",
+      "object": "Primitive116",
+      "recorded_xy": [
+        0.26,
+        0.27
+      ],
+      "readings": {
+        "neck": [
+          {
+            "photo": "15408-9",
+            "pixel": [
+              512.4,
+              199.0
+            ]
+          },
+          {
+            "photo": "15408-13",
+            "pixel": [
+              415.8,
+              637.8
+            ]
+          },
+          {
+            "photo": "15408-15",
+            "pixel": [
+              332.8,
+              480.6
+            ]
+          },
+          {
+            "photo": "15408-17",
+            "pixel": [
+              389.8,
+              1174.8
+            ]
+          },
+          {
+            "photo": "15408-18",
+            "pixel": [
+              766.2,
+              976.0
+            ]
+          },
+          {
+            "photo": "15408-19",
+            "pixel": [
+              279.2,
+              983.2
+            ]
+          },
+          {
+            "photo": "15408-22",
+            "pixel": [
+              70.8,
+              1497.6
+            ]
+          }
+        ],
+        "rim": [
+          {
+            "photo": "15408-9",
+            "pixel": [
+              492.6,
+              198.0
+            ]
+          },
+          {
+            "photo": "15408-11",
+            "pixel": [
+              346.8,
+              39.2
+            ]
+          },
+          {
+            "photo": "15408-13",
+            "pixel": [
+              394.0,
+              636.2
+            ]
+          },
+          {
+            "photo": "15408-15",
+            "pixel": [
+              304.2,
+              480.6
+            ]
+          },
+          {
+            "photo": "15408-17",
+            "pixel": [
+              366.4,
+              1167.0
+            ]
+          },
+          {
+            "photo": "15408-18",
+            "pixel": [
+              721.0,
+              965.6
+            ]
+          },
+          {
+            "photo": "15408-19",
+            "pixel": [
+              236.6,
+              985.8
+            ]
+          },
+          {
+            "photo": "15408-22",
+            "pixel": [
+              24.0,
+              1466.4
+            ]
+          }
+        ]
+      },
+      "lamp": {
+        "from": "neck",
+        "toward": "rim",
+        "distance": [
+          12.5
+        ]
+      },
+      "measured": {
+        "points": {
+          "neck": [
+            246.1,
+            584.8,
+            -255.9
+          ],
+          "rim": [
+            226.0,
+            574.0,
+            -247.3
+          ]
+        },
+        "largest_residual_px": {
+          "neck": 11.2,
+          "rim": 13.7
+        },
+        "lamp_xy": [
+          [
+            0.247,
+            0.274
+          ]
+        ],
+        "offset": [
+          0.014
+        ]
+      },
+      "finding": "On the machine of post 15408 the lamp stands about .015 from the recorded place. The model's own interval of .012 across and its rounding of .003 come on top, so the .02 allowance is used up before any error of the photographs.",
+      "resolution_path": "a second reader and every lens that the controls allow, on the photographs of post 15408, and a second machine that shows this reflector."
+    },
+    {
+      "placement": "spot-monorail-support",
+      "recorded_xy": [
+        0.34,
+        0.26
+      ],
+      "measured_in": "photogrammetry.json, measurement gi5",
+      "finding": "Photographs of one machine show this reflector. The readings are of the end cap of a replacement LED, and the .01 allowance of that measurement was too small: reading and lens move the cap by up to .007, an original filament would stand up to .009 from the recorded place, and together that is about .016. It is the same kind of reflector as the right return's, which stands differently on another machine.",
+      "resolution_path": "photographs of a second machine with its head and upper playfield removed that show this reflector."
+    }
+  ]
+}
