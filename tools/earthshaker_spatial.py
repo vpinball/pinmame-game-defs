@@ -53,12 +53,15 @@ def camera_objects(seed: dict[str, Any]) -> dict[str, tuple[float, float]]:
 def _measured() -> str:
 	register, cameras = read_seed("photo-register"), read_seed("photo-cameras")
 	objects = camera_objects(cameras)
-	stability = photo_camera_stability.evaluate(cameras, objects)
+	# Every photograph takes its own lens, also where one owner took several.
+	alone = {**cameras, "photos": {key: {field: value for field, value in photo.items() if field != "camera"} for key, photo in cameras["photos"].items()}}
+	stability = photo_camera_stability.evaluate(alone, objects, lens_range="controls")
+	ranges = photo_camera_stability.lens_ranges(alone, objects)
 	for name, item in stability.items():
 		limit = register["limit"] if "object" not in cameras["parts"][name] else cameras["limit"]
 		if item["worst"] > limit:
 			raise RuntimeError(f"Earthshaker: {name} moves by {item['worst']} when its reads and lenses change")
-	return json.dumps({"register": playfield_register.evaluate(register, {}), "cameras": photo_cameras.evaluate(cameras, objects), "stability": stability})
+	return json.dumps({"register": playfield_register.evaluate(register, {}), "cameras": photo_cameras.evaluate(cameras, objects), "stability": stability, "lens_ranges": ranges})
 
 
 def measured() -> dict[str, Any]:
@@ -128,7 +131,8 @@ def report(figures: dict[str, Any]) -> dict[str, Any]:
 			"register_offsets": figures["register_offsets"], "not_used_as_checks": register["not_used_as_checks"], "extrapolated": figures["extrapolated"],
 			"camera_seed": SEEDS["photo-cameras"], "camera_seed_sha256": seed_sha256("photo-cameras"), "cameras": figures["cameras"],
 			"camera_offsets": figures["camera_offsets"], "stability": figures["stability"],
-			"stability_terms": "Reads moved by the distance between the two readers' reads, at least one pixel, all at once in the worst directions, with every photograph's lens 5 percent longer or shorter and with or without distortion, in every combination; mixed takes every mixture of the two readings. Tried as well, with moves that differ from the ones in the table: one lens for all photographs of one owner, and lenses as far from the best one as the controls allow (lens_range controls), which are focal lengths from 0.5 to 1.05 lengths of the picture's long side; the lower end of board 7's range is the shortest ordinary lens and not set by its controls. There too, no part passed its limit, 0.02 for a part without a table object and 0.07 for the two that check one: the windows and the bottom popper entry switch moved by 0.02 at most.",
+			"lens_ranges": figures["lens_ranges"],
+			"stability_terms": "Reads moved by the distance between the two readers' reads, at least one pixel, all at once in the worst directions, with every photograph's lens as short and as long as its own controls allow, with and without distortion, in every combination; mixed takes every mixture of the two readings instead. A part without a table object has to stay within 0.02, one that checks a table object within 0.07. " + photo_camera_stability.describe_ranges(figures["lens_ranges"]) + " One lens for all photographs of one owner moves no part farther.",
 			"drawing_only": figures["drawing_only"], "placed_with": figures["placed_with"],
 		},
 	}

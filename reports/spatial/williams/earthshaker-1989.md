@@ -195,27 +195,27 @@ Tried as checks and left out because they miss by more than 0.02: none.
 
 ## Raised parts from cameras
 
-Seed `tools/seeds/williams/earthshaker-1989-photo-cameras.json`, SHA-256 `ed1a2eb64cab0e51bb0c1f9f852863a3312c0197e931d9b65fa1a4738e691e62`. Reads moved by the distance between the two readers' reads, at least one pixel, all at once in the worst directions, with every photograph's lens 5 percent longer or shorter and with or without distortion, in every combination; mixed takes every mixture of the two readings. Tried as well, with moves that differ from the ones in the table: one lens for all photographs of one owner, and lenses as far from the best one as the controls allow (lens_range controls), which are focal lengths from 0.5 to 1.05 lengths of the picture's long side; the lower end of board 7's range is the shortest ordinary lens and not set by its controls. There too, no part passed its limit, 0.02 for a part without a table object and 0.07 for the two that check one: the windows and the bottom popper entry switch moved by 0.02 at most.
+Seed `tools/seeds/williams/earthshaker-1989-photo-cameras.json`, SHA-256 `ed1a2eb64cab0e51bb0c1f9f852863a3312c0197e931d9b65fa1a4738e691e62`. Reads moved by the distance between the two readers' reads, at least one pixel, all at once in the worst directions, with every photograph's lens as short and as long as its own controls allow, with and without distortion, in every combination; mixed takes every mixture of the two readings instead. A part without a table object has to stay within 0.02, one that checks a table object within 0.07. The focal lengths tried, in lengths of each photograph's long side: `board-1-assembled-front` 0.747 to 0.824; `board-1-assembled-side` 0.714 to 0.863; `board-1-underside-rear` 0.73 to 1.045; `board-5-assembled` 0.746 to 1.051; `board-6-underside` 0.676 to 0.764; `board-6-underside-rear` 0.713 to 0.756; `board-6-underside-wired` 0.53 to 0.713; `board-7-underside` 0.5 to 1.006; `board-8-underside` 0.566 to 0.918. A range ends where the residual of the controls has grown by 10 %, but for the short end of `board-7-underside`: there the controls allow every ordinary lens on that side and the range ends at 0.5 or 3.0. One lens for all photographs of one owner moves no part farther.
 
 | Part | Place | Height | Largest miss in pixels | Published off by | Read error in pixels | Worst move | Mixed reads |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bottom popper entry switch | 0.908, 0.569 | -86 | 7.8 | 0.0 | 3.0 | 0.009 | 0.005 |
-| fault switch | 0.668, 0.058 | -85 | 4.4 | 0.0 | 2.2 | 0.005 | 0.003 |
+| bottom popper entry switch | 0.908, 0.569 | -86 | 7.8 | 0.0 | 3.0 | 0.02 | 0.015 |
+| fault switch | 0.668, 0.058 | -85 | 4.4 | 0.0 | 2.2 | 0.008 | 0.006 |
 | outhole switch lever | 0.554, 0.947 | 23 | 13.0 | 0.055 | 1.0 | 0.057 | 0.056 |
-| shooter lane switch foot screw | 0.966, 0.865 | 14 | 6.9 | 0.042 | 1.0 | 0.051 | 0.049 |
-| subway switch lever | 0.881, 0.276 | -71 | 10.4 | 0.0 | 2.2 | 0.005 | 0.003 |
-| trough switch 1 wire | 0.866, 0.868 | 14 | 4.1 | 0.003 | 2.2 | 0.01 | 0.007 |
-| trough switch 2 wire | 0.805, 0.88 | 16 | 3.8 | 0.005 | 1.0 | 0.008 | 0.006 |
-| trough switch 3 wire | 0.749, 0.897 | 17 | 2.7 | 0.003 | 1.0 | 0.007 | 0.007 |
-| window 1 | 0.394, 0.217 | 73 | 2.3 | 0.009 | 1.9 | 0.014 | 0.013 |
+| shooter lane switch foot screw | 0.966, 0.865 | 14 | 6.9 | 0.042 | 1.0 | 0.049 | 0.048 |
+| subway switch lever | 0.881, 0.276 | -71 | 10.4 | 0.0 | 2.2 | 0.007 | 0.004 |
+| trough switch 1 wire | 0.866, 0.868 | 14 | 4.1 | 0.003 | 2.2 | 0.012 | 0.009 |
+| trough switch 2 wire | 0.805, 0.88 | 16 | 3.8 | 0.005 | 1.0 | 0.009 | 0.007 |
+| trough switch 3 wire | 0.749, 0.897 | 17 | 2.7 | 0.003 | 1.0 | 0.008 | 0.007 |
+| window 1 | 0.394, 0.217 | 73 | 2.3 | 0.009 | 1.9 | 0.014 | 0.012 |
 | window 2 | 0.438, 0.226 | 76 | 1.3 | 0.014 | 1.5 | 0.018 | 0.017 |
 | window 3 | 0.482, 0.235 | 78 | 1.5 | 0.017 | 1.0 | 0.02 | 0.019 |
-| window 4 | 0.393, 0.217 | 116 | 2.3 | 0.01 | 1.1 | 0.015 | 0.014 |
-| window 5 | 0.438, 0.226 | 118 | 1.6 | 0.014 | 1.5 | 0.019 | 0.017 |
-| window 6 | 0.483, 0.234 | 119 | 2.0 | 0.015 | 1.0 | 0.02 | 0.019 |
+| window 4 | 0.393, 0.217 | 116 | 2.3 | 0.01 | 1.1 | 0.014 | 0.014 |
+| window 5 | 0.438, 0.226 | 118 | 1.6 | 0.014 | 1.5 | 0.018 | 0.017 |
+| window 6 | 0.483, 0.234 | 119 | 2.0 | 0.015 | 1.0 | 0.019 | 0.018 |
 | window 7 | 0.393, 0.217 | 159 | 2.6 | 0.01 | 1.2 | 0.016 | 0.015 |
 | window 8 | 0.439, 0.225 | 159 | 3.0 | 0.012 | 1.2 | 0.018 | 0.017 |
-| window 9 | 0.484, 0.234 | 159 | 3.2 | 0.015 | 1.2 | 0.02 | 0.019 |
+| window 9 | 0.484, 0.234 | 159 | 3.2 | 0.015 | 1.2 | 0.019 | 0.018 |
 
 Heights are in table units above the playfield; a negative height is below it.
 
