@@ -20,6 +20,9 @@ from pinmame_game_defs.jsonio import load_json  # noqa: E402
 DEFINITION_PATH = ROOT / "machines/partial/data-east/lethal-weapon-3-1992.json"
 SEED_PATH = ROOT / "tools/seeds/data-east/lethal-weapon-3-1992.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/data-east/lethal-weapon-3-1992.json"
+OPEN_PLACEMENTS = {f"flasher.driver-2-right.effect.{n}" for n in (2, 3, 4)} | {"switch.matrix-50.sensor"}
+RUNTIME_PATH = ROOT / "evidence/runtime/data-east/lethal-weapon-3-lw3_208-service-tests.json"
+RUNTIME_SEED_PATH = ROOT / "tools/lethal_weapon_3_runtime.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/data-east/lethal-weapon-3-1992.md"
 
 
@@ -57,11 +60,14 @@ MANUAL_LAMPS = {
     40: "Extra Ball",
     41: "Ramp Looping",
     48: "Left Bank 4 Bot.",
-    49: "3 Million",
     56: "Video Mode",
     57: "Karate Kick",
     64: "Leo Getz",
 }
+# The chart prints 3, 6, 9, 12 and 15 Million here; the ROM's lamp test and the playfield's windows
+# read these values.
+PLAYFIELD_MILLIONS = {49: ("3 Million", "5 Million"), 50: ("6 Million", "10 Million"), 51: ("9 Million", "15 Million"),
+                      52: ("12 Million", "20 Million"), 53: ("15 Million", "25 Million")}
 # Lamp 33 is the one cabinet lamp on this machine (Batman's was 54).
 MANUAL_CABINET_LAMPS = {33}
 # Right-side bulb composition per drive, from the Special Coil Wiring Diagram. Unlike Batman,
@@ -200,7 +206,7 @@ class LethalWeapon3DefinitionTests(unittest.TestCase):
     def test_four_addresses_drive_two_emitters_each(self) -> None:
         """One lamp address, two bulbs at genuinely different playfield positions.
 
-        Lamp 18's pair sits at x=64.6 and x=808.4 in the retained table - opposite sides. Both are
+        Lamp 18's pair lies at opposite sides of the playfield. Both are
         placed rather than averaged, because a centroid between two real inserts is a coordinate
         with no bulb in it.
         """
@@ -222,6 +228,11 @@ class LethalWeapon3DefinitionTests(unittest.TestCase):
         """
         for address, expected in MANUAL_LAMPS.items():
             self.assertEqual(expected, self.lamps[address]["label"], address)
+        runtime = load_json(RUNTIME_SEED_PATH)["lamps"]
+        for address, (printed, fitted) in PLAYFIELD_MILLIONS.items():
+            self.assertEqual(fitted, self.lamps[address]["label"], address)
+            self.assertIn(f"'{printed}'", self.lamps[address]["physical"]["notes"], address)
+            self.assertEqual(fitted.upper(), runtime[str(address)]["name"], address)
 
     def test_the_cabinet_lamp_is_not_placed_on_the_playfield(self) -> None:
         for address in MANUAL_CABINET_LAMPS:
@@ -400,10 +411,14 @@ class LethalWeapon3DefinitionTests(unittest.TestCase):
         # Each excerpt hangs off the document it was read from. An earlier revision attached the
         # addendum's transcription to the operations manual, so the digest described a document
         # that source did not name.
-        self.assertEqual(3, len(manual["excerpts"]))
+        self.assertEqual(["switch-matrix", "lamp-matrix", "coil-drivers", "cpu-jumper-j8"],
+                         [Path(excerpt["path"]).stem for excerpt in manual["excerpts"]])
         self.assertEqual(1, len(addendum["excerpts"]))
         self.assertEqual("excerpt.lethal-weapon-3.addendum", addendum["excerpts"][0]["id"])
-        for excerpt in manual["excerpts"] + addendum["excerpts"]:
+        photographs = [by_id[name] for name in ("photos.lethal-weapon-3-threads", "photos.lethal-weapon-3-gallery")]
+        for source in photographs:
+            self.assertEqual(["owner-photographs", "spatial-method"], [Path(excerpt["path"]).stem for excerpt in source["excerpts"]])
+        for excerpt in manual["excerpts"] + addendum["excerpts"] + [e for source in photographs for e in source["excerpts"]]:
             path = ROOT / excerpt["path"]
             self.assertTrue(path.is_file(), excerpt["path"])
             self.assertEqual(excerpt["sha256"], hashlib.sha256(path.read_bytes()).hexdigest(), excerpt["id"])
@@ -438,12 +453,14 @@ class LethalWeapon3DefinitionTests(unittest.TestCase):
         self.assertIn("callout 6L", drive["physical"]["notes"])
         self.assertIn("dtM", drive["physical"]["notes"])
 
-    def test_drive_three_fitment_conflict_is_not_silently_decided(self) -> None:
+    def test_drive_three_has_no_left_coil(self) -> None:
+        """The wiring diagram and the ROM say so; the location drawing's 3L is a wrong number for drive 12's coil."""
         drive = self.solenoids[3]
-        self.assertEqual("unknown", drive["availability"])
-        self.assertNotIn("spatial", drive)
-        self.assertIn("NO COIL AT THIS LOCATION", drive["physical"]["notes"])
-        self.assertIn("3L callout", drive["physical"]["notes"])
+        self.assertEqual("unused", drive["availability"])
+        self.assertEqual("unused", drive["spatial"]["reason"])
+        self.assertIn("NO COIL", drive["physical"]["notes"])
+        self.assertIn("callout 3L", drive["physical"]["notes"])
+        self.assertEqual("COIL: NOT USED", load_json(RUNTIME_SEED_PATH)["solenoids"]["3"]["name"])
         self.assertEqual("used", self.solenoids[27]["availability"])
 
     def test_addresses_33_to_44_are_inert(self) -> None:
@@ -510,7 +527,7 @@ class LethalWeapon3DefinitionTests(unittest.TestCase):
 
     def test_unfitted_left_halves_match_the_printed_wiring_diagram(self) -> None:
         for drive in range(1, 9):
-            expected = "unknown" if drive in MANUAL_UNFITTED_LEFT_DRIVES else "used"
+            expected = "unused" if drive in MANUAL_UNFITTED_LEFT_DRIVES else "used"
             self.assertEqual(expected, self.solenoids[drive]["availability"], drive)
             self.assertEqual("used", self.solenoids[drive + 24]["availability"], drive)
             self.assertIn(MANUAL_RIGHT_SIDE_BULBS[drive], self.solenoids[drive + 24]["physical"]["notes"], drive)
@@ -549,9 +566,8 @@ class LethalWeapon3DefinitionTests(unittest.TestCase):
     def test_mechanism_topology_follows_the_known_working_script(self) -> None:
         """The script is authoritative for runtime causality, and here it settles two things.
 
-        The Special Coil Wiring Diagram draws the mars light on a node both drive 13 and drive 14
-        touch, and prints "NO COIL AT THIS LOCATION" against 13, so the drawing alone cannot say
-        which energises the beacon. `SolCallback(14) = "SolRotateBeacons"` does. Separately the
+        The Special Coil Wiring Diagram draws the mars light on drive 14's line alone and prints
+        "NO COIL AT THIS LOCATION" against 13; `SolCallback(14) = "SolRotateBeacons"` agrees. Separately the
         drop-target banks are real drop targets - the script builds DropTarget instances for
         25-27 and 33-35 - while 17-20 gets none, so that bank is not claimed as one.
         """
@@ -606,33 +622,35 @@ class LethalWeapon3DefinitionTests(unittest.TestCase):
         self.assertIn("manual-addendum.data-east.lethal-weapon-3.1992",
                       display["provenance"]["source_refs"])
 
-    def test_script_bound_flasher_and_gi_emitters_are_placed_individually(self) -> None:
-        """The exact retained script binds these solenoids to exact Light objects."""
-        expected_counts = {9: 2, 11: 35, 16: 1, 25: 1, 26: 2, 27: 2, 28: 3, 29: 2, 30: 4, 31: 1, 32: 2}
+    def test_flash_lamps_and_illumination_are_placed_at_their_sockets(self) -> None:
+        """One placement per window, dome or bracket socket. A window over two sockets of a drive has one."""
+        expected_counts = {9: 3, 11: 33, 16: 2, 25: 1, 26: 4, 27: 2, 28: 3, 29: 1, 30: 3, 31: 1, 32: 2}
         for address, count in expected_counts.items():
             output = self.solenoids[address]
             self.assertIn(output["kind"], {"flasher", "gi"}, address)
             spatial = output["spatial"]
-            self.assertEqual("observed", spatial["status"], address)
+            self.assertEqual("observed" if address == 26 else "validated", spatial["status"], address)
             self.assertEqual(count, len(spatial["placements"]), address)
             for placement in spatial["placements"]:
                 self.assertEqual("emitter" if address == 11 else "effect", placement["role"], address)
                 self.assertEqual("playfield", placement["space"], address)
-                self.assertGreaterEqual(placement["x"], 0.0, address)
-                self.assertLessEqual(placement["x"], 1.0, address)
-                self.assertGreaterEqual(placement["y"], 0.0, address)
-                self.assertLessEqual(placement["y"], 1.0, address)
             if address in MANUAL_FLASH_QUANTITIES:
                 self.assertEqual(MANUAL_FLASH_QUANTITIES[address], output["physical"]["quantity"], address)
-                if count != MANUAL_FLASH_QUANTITIES[address]:
-                    self.assertIn("presentation effect", output["physical"]["notes"], address)
-
+        self.assertEqual(33, self.solenoids[11]["physical"]["quantity"])
+        # Drive 2R's three back-panel domes lie on the panel at the rear edge, drive 6R has none there.
+        self.assertEqual(3, sum(p["y"] == 0 for p in self.solenoids[26]["spatial"]["placements"]))
+        self.assertTrue(all(p["y"] > 0 for p in self.solenoids[30]["spatial"]["placements"]))
         self.assertEqual("cabinet_or_service", self.solenoids[14]["spatial"]["reason"])
 
-    def test_conflicts_are_declared_and_counted(self) -> None:
-        ids = {c["id"] for c in self.definition["conflicts"]}
-        self.assertEqual({"conflict.drive-3-left-fitment", "conflict.drive-6-flasher-effect-count"}, ids)
-        self.assertIn("unresolved_conflicts", self.definition["coverage"]["missing"])
+    def test_placement_ids_published_before_the_sockets_were_known_are_kept(self) -> None:
+        ids = lambda address: [p["id"] for p in self.solenoids[address]["spatial"]["placements"]]
+        self.assertEqual(["coil.driver-16.effect", "coil.driver-16.effect.2"], ids(16))
+        self.assertEqual(["flasher.driver-5-right.effect.1"], ids(29))
+        self.assertEqual([f"flasher.driver-6-right.effect.{n}" for n in (1, 2, 4)], ids(30))
+
+    def test_both_former_conflicts_are_closed(self) -> None:
+        self.assertEqual([], self.definition["conflicts"])
+        self.assertNotIn("unresolved_conflicts", self.definition["coverage"]["missing"])
 
     def test_no_other_machine_leaks_into_this_record(self) -> None:
         """The guard that would have caught four blockers at once.
@@ -693,6 +711,8 @@ class LethalWeapon3DefinitionTests(unittest.TestCase):
             # legitimate provenance in the knowledge note. All other text remains checked.
             if knowledge_note:
                 blob = blob.replace(approved_source_url, "")
+            # The addresses of the photographs' source pages carry the word too.
+            blob = blob.replace("https://pinside.com/pinball/", "")
             return re.search(r"(?<![A-Za-z0-9_])" + re.escape(needle) + r"(?![A-Za-z0-9_])", blob)
 
         self.assertIsNone(foreign_match("pinball", approved_source_url, knowledge_note=True))
@@ -719,10 +739,11 @@ class LethalWeapon3DefinitionTests(unittest.TestCase):
         up sharing one identical coordinate. Nothing caught it, because the gates checked counts
         and origins rather than the coordinates themselves.
 
-        Co-located devices are real - four lamp addresses here legitimately drive two emitters -
-        so the rule is per-address: two DIFFERENT addresses may not sit on the exact same point
-        unless that sharing is declared.
+        Co-located devices are real, so the rule is per address: two DIFFERENT addresses may not sit
+        on the exact same point unless that sharing is declared. Here the ball launcher's coil and the
+        flash lamp in its gun share the front end of the shooter lane's slot.
         """
+        declared = {frozenset({"coil.driver-12", "coil.driver-16"})}
         seen = {}
         for collection in ("inputs", "outputs"):
             for device in self.definition[collection]:
@@ -730,6 +751,8 @@ class LethalWeapon3DefinitionTests(unittest.TestCase):
                 for placement in device.get("spatial", {}).get("placements", []):
                     point = (group, placement["x"], placement["y"])
                     other = seen.get(point)
+                    if frozenset({device["id"], other}) in declared:
+                        continue
                     self.assertIsNone(
                         other,
                         f"{device['id']} shares the exact coordinate of {other} at {point[1:]}")
@@ -748,10 +771,47 @@ class LethalWeapon3DefinitionTests(unittest.TestCase):
                 self.assertEqual("used", outputs[actuator]["availability"],
                                  f"{mechanism['id']} is driven by {actuator}, which is not used")
 
-    def test_promotion_state_is_partial(self) -> None:
+    def test_only_the_placement_dimension_is_open(self) -> None:
         coverage = self.definition["coverage"]
         self.assertEqual("partial", coverage["status"])
-        self.assertEqual(["output_semantics", "polarity", "spatial_placement", "unresolved_conflicts"], coverage["missing"])
+        self.assertEqual(["spatial_placement"], coverage["missing"])
+        self.assertEqual({"spatial_placement": "observed"}, {name: state for name, state in coverage["dimensions"].items() if state != "validated"})
+
+    def test_every_contact_is_normally_open_as_the_rom_reads_it(self) -> None:
+        """The Active Switch Test names an address while it is held at 1, so public 1 is the closed contact."""
+        named = load_json(RUNTIME_SEED_PATH)["switches"]
+        for address, switch in self.switches.items():
+            if switch["availability"] != "used":
+                self.assertNotIn("normally_closed", switch, address)
+                continue
+            self.assertIs(False, switch["normally_closed"], address)
+            # The service buttons navigate the test itself, and 15/16 are overwritten from 84/82.
+            if address not in {-7, -6, 15, 16}:
+                self.assertIn(str(address), named, address)
+
+    def test_the_rom_names_every_lamp_and_coil(self) -> None:
+        runtime = load_json(RUNTIME_SEED_PATH)
+        self.assertEqual(set(range(1, 65)), {int(address) for address in runtime["lamps"]})
+        self.assertEqual("LIGHT: MARS", runtime["solenoids"]["14"]["name"])
+        self.assertEqual("COIL: NOT USED", runtime["solenoids"]["13"]["name"])
+
+    def test_the_runtime_evidence_is_pinned(self) -> None:
+        import hashlib
+
+        import curate_lethal_weapon_3 as curator
+
+        source = next(s for s in self.definition["sources"] if s["id"] == "runtime.lethal-weapon-3-lw3-208-service-tests")
+        self.assertEqual(source["sha256"], hashlib.sha256(RUNTIME_PATH.read_bytes()).hexdigest())
+        self.assertEqual(curator.RUNTIME_SEED_SHA256, hashlib.sha256(RUNTIME_SEED_PATH.read_bytes()).hexdigest())
+        self.assertIn(curator.RUNTIME_SEED_SHA256, source["locator"])
+
+    def test_the_knocker_and_the_jumper_are_settled(self) -> None:
+        self.assertEqual(["cabinet.knocker"], self.solenoids[8]["roles"])
+        self.assertEqual("cabinet_or_service", self.solenoids[8]["spatial"]["reason"])
+        [jumper] = [item for item in self.definition["inputs"] if item["kind"] == "dip_switch"]
+        self.assertEqual("used", jumper["availability"])
+        self.assertIn("J8", jumper["physical"]["notes"])
+
 
 
 class LethalWeapon3SpatialTests(unittest.TestCase):
@@ -772,9 +832,12 @@ class LethalWeapon3SpatialTests(unittest.TestCase):
         self.assertEqual(2162.0, playfield["height"])
         self.assertEqual("vpx", playfield["units"])
 
-    def test_report_is_a_blocker_report_for_a_partial_machine(self) -> None:
+    def test_the_report_names_exactly_the_open_placements(self) -> None:
         self.assertEqual("pinmame-spatial-blockers", self.report["format"])
         self.assertEqual("data-east.lethal-weapon-3.1992", self.report["machine_id"])
+        self.assertEqual(OPEN_PLACEMENTS, {item["placement_id"] for item in self.report["unresolved"]})
+        for item in self.report["unresolved"]:
+            self.assertIn("Resolution path: ", item["reason"])
 
     def test_placement_count_matches_the_definition(self) -> None:
         placements = sum(
@@ -793,66 +856,126 @@ class LethalWeapon3SpatialTests(unittest.TestCase):
             if spatial["status"] == "not_applicable":
                 self.assertIn(spatial["reason"], {"cabinet_or_service", "dip_switch"}, item["id"])
             else:
-                self.assertEqual("observed", spatial["status"], item["id"])
+                self.assertEqual("observed" if item["id"] == "switch.matrix-50" else "validated", spatial["status"], item["id"])
                 self.assertGreater(len(spatial["placements"]), 0, item["id"])
-        self.assertEqual([], self.report["unresolved"]["switches"])
 
-    def test_spatial_blocker_names_every_used_or_unknown_device_without_a_coordinate(self) -> None:
-        blocker = next(item for item in self.report["blockers"] if item["id"] == "devices-without-a-retained-object")
-        recorded = set(blocker["internal_nonvisual_devices"]) | set(blocker["omitted_spatial_key_devices"])
-        expected = set()
-        for collection in ("inputs", "outputs"):
-            for item in self.definition[collection]:
-                if item["availability"] not in {"used", "unknown"}:
-                    continue
-                spatial = item.get("spatial")
-                if spatial is None or (spatial["status"] == "not_applicable" and spatial.get("reason") == "internal_nonvisual"):
-                    expected.add(item["id"])
-        self.assertEqual(expected, recorded)
-
-    def test_computed_centroids_are_reported_separately_from_measurements(self) -> None:
-        """A centroid of an extended object's drag points is a derivation, not an observation.
-
-        Walls, ramps and rubbers carry no center at all, so their coordinate is computed. Letting
-        that pass as a measurement is precisely the error that demoted Bally Centaur.
-        """
-        origins = self.report["coordinate_origins"]
-        self.assertGreater(origins["computed_centroid"], 0)
-        self.assertEqual(self.report["placement_count"],
-                         origins["measured_center"] + origins["computed_centroid"])
-        # Devices are named by canonical id, never by bare address: switch 17 and lamp 17 are
-        # different devices and a numeric-only audit cannot tell them apart.
-        devices = origins["computed_devices"]
-        self.assertEqual(origins["computed_centroid"], len(devices))
-        self.assertEqual(sorted(set(devices)), sorted(devices), "duplicate device in the centroid audit")
-        ids = {d["id"] for collection in ("inputs", "outputs") for d in self.definition[collection]}
-        for device_id in devices:
-            self.assertRegex(device_id, r"^(?:(?:switch|lamp)[.]matrix|coil[.]driver)-[0-9]+$", device_id)
-            self.assertIn(device_id, ids, device_id + " is audited but absent from the definition")
-
-    def test_every_placement_is_observed_because_only_one_table_was_retained(self) -> None:
+    def test_every_other_placement_is_validated_and_names_its_evidence(self) -> None:
         for collection in ("inputs", "outputs"):
             for device in self.definition[collection]:
                 for placement in device.get("spatial", {}).get("placements", []):
-                    self.assertEqual("observed", placement["provenance"]["status"], device["id"])
+                    self.assertEqual("observed" if placement["id"] in OPEN_PLACEMENTS else "validated", placement["provenance"]["status"], placement["id"])
+                    refs = placement["provenance"]["source_refs"]
+                    # The spinners and the ramp's gates rest on the table and the manual's switch drawing.
+                    drawn = placement["id"] in {f"switch.matrix-{address}.sensor" for address in (47, 48, 49, 50)}
+                    self.assertEqual(not drawn, any(ref.startswith("photos.") for ref in refs), placement["id"])
+                    if drawn:
+                        self.assertIn("manual.data-east.lethal-weapon-3.1992", refs)
 
-    def test_single_recreation_is_declared_a_blocker(self) -> None:
-        ids = {b["id"] for b in self.report["blockers"]}
-        self.assertIn("single-retained-recreation", ids)
+    def test_the_seeds_reproduce_every_placement(self) -> None:
+        """The register and the cameras are evaluated again; nothing is copied from the definition."""
+        import copy
 
-    def test_standup_targets_use_the_retained_hit_target_centers(self) -> None:
-        inputs = {item["binding"]["device"]: item for item in self.definition["inputs"]
-                  if item["kind"] == "switch"}
-        expected = {
-            17: (0.09751, 0.362563),
-            18: (0.108582, 0.388027),
-            19: (0.120202, 0.413487),
-            20: (0.132375, 0.440165),
-            39: (0.104045, 0.578682),
-        }
-        for address, point in expected.items():
-            placement = inputs[address]["spatial"]["placements"][0]
-            self.assertEqual(point, (placement["x"], placement["y"]), address)
+        import lethal_weapon_3_spatial as spatial
+
+        stripped = copy.deepcopy(self.definition)
+        for collection in ("inputs", "outputs"):
+            for device in stripped[collection]:
+                if device["spatial"]["status"] != "not_applicable":
+                    del device["spatial"]
+        spatial.apply(stripped, ROOT)
+        expected = {d["id"]: d["spatial"] for c in ("inputs", "outputs") for d in self.definition[c]}
+        self.assertEqual(expected, {d["id"]: d["spatial"] for c in ("inputs", "outputs") for d in stripped[c]})
+
+    def test_raised_parts_need_two_sources_that_stay_together(self) -> None:
+        """A settled part keeps within its limit under every lens with every read moved; the rear domes do not."""
+        import lethal_weapon_3_spatial as spatial
+
+        raised = self.report["raised"]
+        self.assertEqual({f"dome-back-{n}" for n in (1, 2, 3)}, {name for name in spatial.SOURCES if not raised["stability"][name]["stable"]})
+        for name, pair in spatial.SOURCES.items():
+            item = raised["stability"][name]
+            self.assertEqual(list(pair), item["sources"], name)
+            self.assertTrue(item["seen_by_a_second_reader"], name)
+            self.assertEqual(0.02 if name.startswith("dome-back") else 0.025, item["limit"], name)
+            self.assertGreaterEqual(item["read_error"], 1.0, name)
+            on_panel = "depth" not in item or max(map(abs, item["depth"])) <= 0.03
+            self.assertEqual(name.startswith("dome-back"), "depth" in item, name)
+            self.assertEqual(item["stable"], item["disagreement"]["read error"] <= item["limit"] and on_panel, name)
+            machines = {raised["photos"][key]["machine"] for source in pair for key in item["reader_distances"].get(source, ())}
+            self.assertTrue(len(machines) == 2 or pair[1].startswith("L27"), name)
+        for placement in raised["placements"]:
+            if placement["part"] in spatial.SOURCES:
+                self.assertEqual("validated" if raised["stability"][placement["part"]]["stable"] else "observed", placement["status"], placement["placement_id"])
+
+    def test_a_larger_read_error_opens_a_settled_part(self) -> None:
+        import copy
+
+        import lethal_weapon_3_spatial as spatial
+
+        seed, models, points = spatial.camera_seed(ROOT), spatial.lens_models(ROOT), spatial.matched(ROOT)
+        self.assertTrue(spatial._stability(seed, models, points, spatial.SOURCES["sign-2"])["stable"])
+        moved, [x, y] = copy.deepcopy(seed), seed["photos"]["m1a"]["reads"]["sign-2"]
+        moved["second_reads"]["photos"]["m1a"]["sign-2"] = [[x + 12, y]]
+        self.assertFalse(spatial._stability(moved, models, points, spatial.SOURCES["sign-2"])["stable"])
+        unseen = copy.deepcopy(seed)
+        for key in ("m1a", "m1b"):
+            del unseen["second_reads"]["photos"][key]["sign-2"]
+        self.assertFalse(spatial._stability(unseen, models, points, spatial.SOURCES["sign-2"])["stable"])
+
+    def test_a_read_moves_by_the_read_error_in_any_direction_and_no_farther(self) -> None:
+        """The worst case of each read is a step of that length, not one of that length along both axes of the picture."""
+        import math
+
+        import lethal_weapon_3_spatial as spatial
+
+        seed, points = spatial.camera_seed(ROOT), spatial.matched(ROOT)
+        models = {"the seed's lens": spatial.lens_models(ROOT)["the seed's lens"]}
+        pair = spatial.SOURCES["dome-back-2"]
+        item = spatial._stability(seed, models, points, pair)
+        places, reach = [], 0.0
+        for name in pair:
+            reads = seed["parts"][name]["reads"]
+            views = [(models["the seed's lens"][key], (seed["photos"][key]["image"]["width"], seed["photos"][key]["image"]["height"])) for key in reads]
+            pixels = [tuple(seed["photos"][key]["reads"][read]) for key, read in reads.items()]
+            place = spatial.cameras.locate([(*view, pixel) for view, pixel in zip(views, pixels)], tuple(seed["bounds"]))[0]
+            places.append(place[0])
+            for index, (x, y) in enumerate(pixels):
+                turned = [spatial._place(views, [*pixels[:index], (x + math.cos(math.tau * n / 72), y + math.sin(math.tau * n / 72)), *pixels[index + 1:]], place, seed["bounds"])[0] for n in range(72)]
+                reach += max(abs(value - place[0]) for value in turned)
+        self.assertAlmostEqual(abs(places[0] - places[1]) + reach, item["disagreement"]["1 px"], 3)
+
+    def test_the_spinners_and_gates_take_the_tables_place_and_the_drawing_confirms_it(self) -> None:
+        switches = bindings(self.definition, "inputs", "pinmame.input.switch")
+        objects = load_json(ROOT / "tools/seeds/data-east/lethal-weapon-3-1992-geometry.json")["objects"]
+        for number, item in self.report["raised"]["drawn"].items():
+            [placement] = switches[int(number)]["spatial"]["placements"]
+            self.assertAlmostEqual(objects[f"Sw{number}"]["x"], placement["x"], 5)
+            self.assertAlmostEqual(objects[f"Sw{number}"]["y"], placement["y"], 5)
+            self.assertLessEqual(item["offset"], 0.035)
+
+    def test_changed_seeds_stop_the_build(self) -> None:
+        import dataclasses
+
+        import lethal_weapon_3_spatial as spatial
+        import photo_register_placements as placements
+
+        with self.assertRaises(RuntimeError):
+            placements.read_seeds(dataclasses.replace(spatial.GAME, register_sha256=""), ROOT)
+
+    def test_published_ids_name_the_placements_they_are_given_for(self) -> None:
+        import dataclasses
+
+        import lethal_weapon_3_spatial as spatial
+        import photo_register_placements as placements
+
+        key = ("solenoid", 16)
+        self.assertEqual(["coil.driver-16.effect", "coil.driver-16.effect.2"],
+                         [placements.placement_id(spatial.GAME, "coil.driver-16", key, "effect", n) for n in (1, 2)])
+        plain = dataclasses.replace(spatial.GAME, published_ids={})
+        self.assertNotEqual("coil.driver-16.effect", placements.placement_id(plain, "coil.driver-16", key, "effect", 1))
+        short = dataclasses.replace(spatial.GAME, published_ids={key: ("coil.driver-16.effect",)})
+        with self.assertRaisesRegex(RuntimeError, "another number of positions"):
+            placements.placement_id(short, "coil.driver-16", key, "effect", 1)
 
     def test_launch_trigger_is_a_cabinet_control(self) -> None:
         launch = next(item for item in self.definition["inputs"]
@@ -860,23 +983,6 @@ class LethalWeapon3SpatialTests(unittest.TestCase):
         self.assertEqual(["cabinet.launch"], launch["roles"])
         self.assertEqual("not_applicable", launch["spatial"]["status"])
         self.assertEqual("cabinet_or_service", launch["spatial"]["reason"])
-
-    def test_ball_path_and_orbit_backup_switches_use_exact_retained_objects(self) -> None:
-        inputs = {item["binding"]["device"]: item for item in self.definition["inputs"]
-                  if item["kind"] == "switch"}
-        expected = {
-            10: (0.471004, 0.962556),
-            11: (0.721638, 0.901326),
-            12: (0.796335, 0.882002),
-            13: (0.863672, 0.864162),
-            54: (0.077806, 0.09892),
-            55: (0.927818, 0.197142),
-        }
-        for address, point in expected.items():
-            spatial = inputs[address]["spatial"]
-            self.assertEqual("observed", spatial["status"], address)
-            placement = spatial["placements"][0]
-            self.assertEqual(point, (placement["x"], placement["y"]), address)
 
     def test_flipper_buttons_are_cabinet_controls(self) -> None:
         inputs = {item["binding"]["device"]: item for item in self.definition["inputs"]
@@ -905,7 +1011,7 @@ class LethalWeapon3CuratorTests(unittest.TestCase):
         import curate_lethal_weapon_3 as curator
 
         owned = {path.relative_to(ROOT) for path, _ in curator._artifacts()}
-        self.assertGreaterEqual(len(owned), 4)
+        self.assertEqual(5, len(owned))
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)
             for relative in owned:
@@ -1089,128 +1195,60 @@ class LethalWeapon3RetainedEvidenceTests(unittest.TestCase):
             self.assertEqual(entry["bytes"], path.stat().st_size, entry["path"])
             self.assertEqual(entry["sha256"], self._sha256(path), entry["path"])
 
-    def test_retained_hit_target_positions_match_the_spatial_definition(self) -> None:
-        """The first resolver skipped HitTarget objects; verify the repaired centers at source."""
-        if self.base is None:
-            self.skipTest("retained VPX sources are not available")
-        extraction = self.base / "vpxtool-extract" / "gameitems"
-        definition = {item["binding"]["device"]: item for item in self.definition["inputs"]
-                      if item["kind"] == "switch"}
-        for address in (17, 18, 19, 20, 39):
-            path = extraction / f"HitTarget.sw{address}.json"
-            self.assertTrue(path.is_file(), str(path))
-            item = json.loads(path.read_text(encoding="utf-8"))["HitTarget"]
-            position = item["position"]
-            placement = definition[address]["spatial"]["placements"][0]
-            self.assertEqual(round(position["x"] / 952.0, 6), placement["x"], address)
-            self.assertEqual(round(position["y"] / 2162.0, 6), placement["y"], address)
+    def test_the_photographs_reads_and_table_objects_are_the_pinned_ones(self) -> None:
+        import os
 
-    def test_retained_ball_path_and_orbit_switch_positions_match_the_definition(self) -> None:
-        if self.base is None:
-            self.skipTest("retained VPX sources are not available")
-        extraction = self.base / "vpxtool-extract" / "gameitems"
-        definition = {item["binding"]["device"]: item for item in self.definition["inputs"]
-                      if item["kind"] == "switch"}
-        object_types = {10: "Kicker", 11: "Kicker", 12: "Kicker", 13: "Kicker", 54: "Trigger", 55: "Trigger"}
-        for address, object_type in object_types.items():
-            name = f"sw{address}" if address < 54 else f"Sw{address}"
-            path = extraction / f"{object_type}.{name}.json"
-            self.assertTrue(path.is_file(), str(path))
-            item = json.loads(path.read_text(encoding="utf-8"))[object_type]
-            center = item["center"]
-            placement = definition[address]["spatial"]["placements"][0]
-            self.assertEqual(round(center["x"] / 952.0, 6), placement["x"], address)
-            self.assertEqual(round(center["y"] / 2162.0, 6), placement["y"], address)
+        import lethal_weapon_3_spatial as spatial
 
-    def test_retained_flasher_and_gi_light_centers_match_the_definition(self) -> None:
-        if self.base is None:
-            self.skipTest("retained VPX sources are not available")
-        script = (self.base / "Lethal Weapon 3 (Data East 1992) VPW 2.0.vbs").read_text(encoding="utf-8-sig", errors="replace")
-        extraction = self.base / "vpxtool-extract" / "gameitems"
-        definition = bindings(self.definition, "outputs", "pinmame.output.solenoid")
-        callbacks = {
-            int(address): callback
-            for address, callback in re.findall(r'(?im)^\s*SolModCallback\((\d+)\)\s*=\s*"([^"]+)"', script)
-        }
-        collections = load_json(self.base / "vpxtool-extract" / "collections.json")
-        gi_names = next(item["items"] for item in collections if item["name"] == "GI")
-        for address in (9, 11, 16, 25, 26, 27, 28, 29, 30, 31, 32):
-            callback = callbacks[address]
-            if address == 11:
-                body = re.search(rf'(?ims)^\s*Sub\s+{re.escape(callback)}\s*\([^)]*\)(.*?)^\s*End\s+Sub', script).group(1)
-                self.assertRegex(body, r'(?i)For\s+each\s+bulb\s+in\s+GI')
-                object_names = gi_names
-            else:
-                body = re.search(rf'(?ims)^\s*Sub\s+{re.escape(callback)}\s*\([^)]*\)(.*?)^\s*End\s+Sub', script).group(1)
-                object_names = re.findall(r'(?im)^\s*(F\d+[A-Za-z]*)\.state\s*=\s*level\b', body)
-            observed = []
-            for object_name in object_names:
-                path = extraction / f"Light.{object_name}.json"
-                self.assertTrue(path.is_file(), str(path))
-                center = json.loads(path.read_text(encoding="utf-8"))["Light"]["center"]
-                if 0.0 <= center["x"] <= 952.0 and 0.0 <= center["y"] <= 2162.0:
-                    observed.append((round(center["x"] / 952.0, 6), round(center["y"] / 2162.0, 6)))
-            recorded = [(item["x"], item["y"]) for item in definition[address]["spatial"]["placements"]]
-            self.assertEqual(sorted(observed), sorted(recorded), address)
+        roots = {name: os.environ.get(name) for name in ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")}
+        if not any(roots.values()):
+            self.skipTest("no retained evidence root is configured")
+        spatial.verify_external(ROOT, lambda name: Path(roots[name]) if roots.get(name) else None)
 
-    def test_retained_actuator_objects_independently_reproduce_coil_locations(self) -> None:
-        if self.base is None:
-            self.skipTest("retained VPX sources are not available")
-        extraction = self.base / "vpxtool-extract" / "gameitems"
-        objects = {
-            1: ("Kicker.sw10.json", "Kicker", "center"),
-            2: ("Kicker.sw13.json", "Kicker", "center"),
-            4: ("Kicker.Sw40.json", "Kicker", "center"),
-            5: ("Kicker.Sw32.json", "Kicker", "center"),
-            6: ("Primitive.BM_sw26.json", "Primitive", "position"),
-            7: ("Primitive.BM_sw34.json", "Primitive", "position"),
-            12: ("Trigger.swPlunger.json", "Trigger", "center"),
-            15: ("Kicker.sw31.json", "Kicker", "center"),
-            17: ("Bumper.Bumper1.json", "Bumper", "center"),
-            18: ("Bumper.Bumper2.json", "Bumper", "center"),
-            19: ("Bumper.Bumper3.json", "Bumper", "center"),
-            22: ("Plunger.kickback.json", "Plunger", "center"),
-        }
-        observed = {}
-        for address, (filename, section, point_name) in objects.items():
-            payload = json.loads((extraction / filename).read_text(encoding="utf-8"))[section]
-            point = payload[point_name]
-            observed[address] = (round(point["x"] / 952.0, 6), round(point["y"] / 2162.0, 6))
-        for address, filename in ((20, "Wall.LeftSlingShot.json"), (21, "Wall.RightSlingShot.json")):
-            wall = json.loads((extraction / filename).read_text(encoding="utf-8"))["Wall"]
-            points = wall["drag_points"]
-            observed[address] = (
-                round(sum(point["x"] for point in points) / len(points) / 952.0, 6),
-                round(sum(point["y"] for point in points) / len(points) / 2162.0, 6),
-            )
-        definition = bindings(self.definition, "outputs", "pinmame.output.solenoid")
-        for address, expected in observed.items():
-            placements = definition[address]["spatial"]["placements"]
-            self.assertEqual(1, len(placements), address)
-            self.assertEqual(expected, (placements[0]["x"], placements[0]["y"]), address)
-        self.assertNotIn("spatial", definition[3], "drive 3 fitment conflicts within the manual")
-        self.assertNotIn("spatial", definition[8], "the drawing has no readable 8L callout and the script only supplies a sound helper")
+    # The table's own objects are an independent check on the photographs. Its author placed them by eye,
+    # so they agree within a few hundredths, and the listed ones stand elsewhere for a stated reason.
+    TOLERANCE = 0.035
 
-    def test_retained_alllamps_collection_independently_reproduces_lamp_addresses(self) -> None:
+    def _near(self, point: tuple[float, float], placement: dict, label: object) -> None:
+        distance = max(abs(point[0] - placement["x"]), abs(point[1] - placement["y"]))
+        self.assertLessEqual(distance, self.TOLERANCE, f"{label}: the table has {point}, the definition {placement['x']}, {placement['y']}")
+
+    def test_the_tables_switches_and_coils_lie_near_the_measured_ones(self) -> None:
         if self.base is None:
             self.skipTest("retained VPX sources are not available")
         extraction = self.base / "vpxtool-extract" / "gameitems"
-        collections = load_json(self.base / "vpxtool-extract" / "collections.json")
-        names = next(item["items"] for item in collections if item["name"] == "AllLamps")
-        observed = {address: [] for address in range(1, 65)}
-        for object_name in names:
-            path = extraction / f"Light.{object_name}.json"
-            self.assertTrue(path.is_file(), str(path))
-            light = json.loads(path.read_text(encoding="utf-8"))["Light"]
-            address = light["timer_interval"]
-            self.assertIn(address, observed, object_name)
+        switches = bindings(self.definition, "inputs", "pinmame.input.switch")
+        solenoids = bindings(self.definition, "outputs", "pinmame.output.solenoid")
+        # Kickers sw11 to sw13 stand farther apart than the balls of the real trough, so 11 is left out.
+        objects = [(switches, address, f"HitTarget.sw{address}.json", "position") for address in (17, 18, 19, 20, 39)]
+        objects += [(switches, address, f"Kicker.sw{address}.json", "center") for address in (10, 12, 13)]
+        objects += [(switches, address, f"Trigger.Sw{address}.json", "center") for address in (54, 55)]
+        objects += [(solenoids, 4, "Kicker.Sw40.json", "center"), (solenoids, 5, "Kicker.Sw32.json", "center"), (solenoids, 15, "Kicker.sw31.json", "center"),
+                    (solenoids, 6, "Primitive.BM_sw26.json", "position"), (solenoids, 7, "Primitive.BM_sw34.json", "position"),
+                    (solenoids, 17, "Bumper.Bumper1.json", "center"), (solenoids, 18, "Bumper.Bumper2.json", "center"), (solenoids, 19, "Bumper.Bumper3.json", "center")]
+        for devices, address, filename, field in objects:
+            [value] = load_json(extraction / filename).values()
+            [placement] = devices[address]["spatial"]["placements"]
+            self._near((value[field]["x"] / 952.0, value[field]["y"] / 2162.0), placement, filename)
+
+    def test_the_tables_lamps_lie_near_the_measured_ones(self) -> None:
+        """Every light of the AllLamps collection names its lamp in ``timer_interval``."""
+        if self.base is None:
+            self.skipTest("retained VPX sources are not available")
+        extraction = self.base / "vpxtool-extract" / "gameitems"
+        names = next(item["items"] for item in load_json(self.base / "vpxtool-extract" / "collections.json") if item["name"] == "AllLamps")
+        lights = {address: [] for address in range(1, 65)}
+        for name in names:
+            light = load_json(extraction / f"Light.{name}.json")["Light"]
             center = light["center"]
             if 0.0 <= center["x"] <= 952.0 and 0.0 <= center["y"] <= 2162.0:
-                observed[address].append((round(center["x"] / 952.0, 6), round(center["y"] / 2162.0, 6)))
-        definition = bindings(self.definition, "outputs", "pinmame.output.lamp")
-        for address in range(1, 65):
-            recorded = [(item["x"], item["y"]) for item in definition[address].get("spatial", {}).get("placements", [])]
-            self.assertEqual(sorted(observed[address]), sorted(recorded), address)
+                lights[light["timer_interval"]].append((center["x"] / 952.0, center["y"] / 2162.0))
+        lamps = bindings(self.definition, "outputs", "pinmame.output.lamp")
+        for address, points in lights.items():
+            placements = lamps[address]["spatial"].get("placements", [])
+            self.assertEqual(len(points), len(placements), address)
+            for placement in placements:
+                self._near(min(points, key=lambda p: abs(p[0] - placement["x"]) + abs(p[1] - placement["y"])), placement, f"lamp {address}")
 
 
 if __name__ == "__main__":

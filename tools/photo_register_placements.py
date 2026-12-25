@@ -84,6 +84,8 @@ class Game:
 	role_ids: bool = False
 	# What stands between the role and the number in such an id.
 	id_separator: str = "-"
+	# Ids of devices whose published placements follow neither form, one for each planned position.
+	published_ids: dict[Key, tuple[str, ...]] = field(default_factory=dict)
 
 
 def sha(path: Path) -> str:
@@ -171,6 +173,11 @@ def devices_by_key(definition: dict[str, Any]) -> dict[Key, dict[str, Any]]:
 
 
 def placement_id(game: Game, device_id: str, key: Key, role: str, number: int) -> str:
+	if key in game.published_ids:
+		ids = game.published_ids[key]
+		if len(ids) != (1 if isinstance(game.plan[key], str) else len(game.plan[key])):
+			raise RuntimeError(f"{device_id}: {len(ids)} published ids for another number of positions")
+		return ids[number - 1]
 	if game.role_ids:
 		return f"{device_id}.{role}{game.id_separator}{number}"
 	return f"placement.{key[0]}-{key[1]}" + ("" if isinstance(game.plan[key], str) else f"-{number}")

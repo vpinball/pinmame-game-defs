@@ -1,0 +1,840 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "lw3_208",
+  "notes": "CYCLING COILS: the ROM fires every coil in turn. CPU 2.08 / display A2.06. The title is a visually read checkpoint. Direct switch inputs only.",
+  "watch_switches": [
+    -7,
+    -6,
+    3,
+    15,
+    16,
+    82,
+    84
+  ],
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "Green button up for the diagnostic walk"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "CYCLING COILS"
+      ],
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "max_pulses": 30,
+      "label": "checkpoint CYCLING COILS"
+    },
+    {
+      "type": "wait",
+      "seconds": 2.0,
+      "label": "settled CYCLING COILS"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 000"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 001"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 002"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 003"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 004"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 005"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 006"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 007"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 008"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 009"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 010"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 011"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 012"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 013"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 014"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 015"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 016"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 017"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 018"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 019"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 020"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 021"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 022"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 023"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 024"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 025"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 026"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 027"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 028"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 029"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 030"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 031"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 032"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 033"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 034"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 035"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 036"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 037"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 038"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 039"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 040"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 041"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 042"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 043"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 044"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 045"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 046"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 047"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 048"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 049"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 050"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 051"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 052"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 053"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 054"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 055"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 056"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 057"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 058"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 059"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 060"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 061"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 062"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 063"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 064"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 065"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 066"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 067"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 068"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 069"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 070"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 071"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 072"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 073"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 074"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 075"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 076"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 077"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 078"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 079"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 080"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 081"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 082"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 083"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 084"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 085"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 086"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 087"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 088"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 089"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 090"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 091"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 092"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 093"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 094"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 095"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 096"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 097"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 098"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 099"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 100"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 101"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 102"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 103"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 104"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 105"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 106"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 107"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 108"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 109"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 110"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 111"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 112"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 113"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 114"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 115"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 116"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 117"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 118"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 119"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 120"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 121"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 122"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 123"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 124"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 125"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 126"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 127"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 128"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 129"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 130"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 131"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 132"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 133"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 134"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 135"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 136"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 137"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 138"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 139"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 140"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 141"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 142"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 143"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 144"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 145"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 146"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 147"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 148"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 149"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 150"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 151"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 152"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 153"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 154"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 155"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 156"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 157"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 158"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.25,
+      "label": "frame 159"
+    }
+  ]
+}

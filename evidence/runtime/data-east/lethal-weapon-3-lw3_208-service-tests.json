@@ -1,0 +1,1634 @@
+{
+  "driver_ids": [
+    "lw3_208"
+  ],
+  "extractor": {
+    "id": "tools/build_lethal_weapon_3_runtime.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "data-east.lethal-weapon-3.1992"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/lethal_weapon_3_harness.py --library <pinned-native-DLL> --game lw3_208 --rom-path <authorized-read-only-ROM-root> --work-dir <new-isolated-state> --scenario tools/harness-scenarios/data-east/lw3-208-<switch-test|lamp-test|cycling-coils>.json --boot-wait 10 --dmd-dir <retained-DMD-folder> --output <retained-run.json>",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "lw3_208",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "PLUMB TILT | GRN-BRN WHT-BRN #01",
+          "label": "switches public 1; switch-test/dmd/004-switch-1-held-held-display-0.pgm",
+          "pixel_sha256": "5d8933be57d43efe0b9571aab47d97ddb5f92986fe5573c23ff56f1067815cd0"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "4TH COIN | GRN-BRN WHT-RED #02",
+          "label": "switches public 2; switch-test/dmd/006-switch-2-held-held-display-0.pgm",
+          "pixel_sha256": "90bcea13a10ae8bb883a7facb1fea26908f0004613836a69318caa3f2b8dc2db"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CREDIT BUTTON | GRN-BRN WHT-ORN #03",
+          "label": "switches public 3; switch-test/dmd/008-switch-3-held-held-display-0.pgm",
+          "pixel_sha256": "1d32be3a82dd13ecb8cf21c4a1afdcc0ce4fb207e18f2119bf1f243430f47f78"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT COIN | GRN-BRN WHT-YEL #04",
+          "label": "switches public 4; switch-test/dmd/010-switch-4-held-held-display-0.pgm",
+          "pixel_sha256": "2e7b75e7cd15502a1b085fc83aa8810a273a072a6764c9f9bed4695dca369000"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER COIN | GRN-BRN WHT-GRN #05",
+          "label": "switches public 5; switch-test/dmd/012-switch-5-held-held-display-0.pgm",
+          "pixel_sha256": "d5e1dd3f85518845eda5275885bb35c257b88b52457b5e013b994f335ad7625f"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT COIN | GRN-BRN WHT-BLU #06",
+          "label": "switches public 6; switch-test/dmd/014-switch-6-held-held-display-0.pgm",
+          "pixel_sha256": "0d02c894c60ac7a96802d208119a132b4a618fd74d753bfe223addb1e807f7c0"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "SLAM TILT | GRN-BRN WHT-VIO #07",
+          "label": "switches public 7; switch-test/dmd/016-switch-7-held-held-display-0.pgm",
+          "pixel_sha256": "b6e081085ad501fcc41697ccdc98df067f92abdbe4d146ae0c97de45a73899a6"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-BRN WHT-GRY #08",
+          "label": "switches public 8; switch-test/dmd/018-switch-8-held-held-display-0.pgm",
+          "pixel_sha256": "ed50cb1bd131991e7b4a50da8e955c62ada62b5bc4b0903172f70f0e02969684"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LAUNCH TRIGGER | GRN-RED WHT-BRN #09",
+          "label": "switches public 9; switch-test/dmd/020-switch-9-held-held-display-0.pgm",
+          "pixel_sha256": "bc8a855da96578861c87874d0cca9af13fd94448c1026c659d2e6b0e5cb2e37e"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "OUTHOLE | GRN-RED WHT-RED #10",
+          "label": "switches public 10; switch-test/dmd/022-switch-10-held-held-display-0.pgm",
+          "pixel_sha256": "d59655f36c0376d57a54c8399d61128474f7f4ab1dfcde7c9c33a39b465ba2ba"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "TROUGH #1 LEFT | GRN-RED WHT-ORN #11",
+          "label": "switches public 11; switch-test/dmd/024-switch-11-held-held-display-0.pgm",
+          "pixel_sha256": "653e66a46176d343185fad047033d22766a27938f1e38c1f5249d4037e4a5aad"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "TROUGH #2 CENTER | GRN-RED WHT-YEL #12",
+          "label": "switches public 12; switch-test/dmd/026-switch-12-held-held-display-0.pgm",
+          "pixel_sha256": "fd83345cfd01a97fc3d9402514a6b84ebe56d4939036757447e606ee3cc34cdb"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "TROUGH #3 RIGHT | GRN-RED WHT-GRN #13",
+          "label": "switches public 13; switch-test/dmd/028-switch-13-held-held-display-0.pgm",
+          "pixel_sha256": "1c3dd2bb8bb75e62cd2dd046c557086754670c25648afe11c77fba38e309a3e2"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "SHOOTER LANE | GRN-RED WHT-BLU #14",
+          "label": "switches public 14; switch-test/dmd/030-switch-14-held-held-display-0.pgm",
+          "pixel_sha256": "3bb888b76d0ea00b1bd9d2f2e966049c17a9a2967e81c02a546f85ff62e90dc7"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT FLIPPER EOS | GRN-RED WHT-VIO #15",
+          "label": "switches public 15; switch-test/dmd/032-switch-15-held-held-display-0.pgm",
+          "pixel_sha256": "076ded4f4ddf24164c7f1e330efe34789a956fce253fdc6b90b9aef1101def11"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT FLIPPER EOS | GRN-RED WHT-GRY #16",
+          "label": "switches public 16; switch-test/dmd/034-switch-16-held-held-display-0.pgm",
+          "pixel_sha256": "36756db586d4e62125b42aff09df4dec6aa52bae9dc5127ae684c993f6d6743e"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT 4 BANK #4, TOP | GRN-ORN WHT-BRN #17",
+          "label": "switches public 17; switch-test/dmd/036-switch-17-held-held-display-0.pgm",
+          "pixel_sha256": "9c133a5976bde071fee1b7c5bc29439b6937051d5ccb9bbd1455b3441d69dfa4"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT 4 BANK #3 | GRN-ORN WHT-RED #18",
+          "label": "switches public 18; switch-test/dmd/038-switch-18-held-held-display-0.pgm",
+          "pixel_sha256": "87ebe276f886bbbde457e88c85fdc803845020da3db71dc48a19a6b232cec9a0"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT 4 BANK #2 | GRN-ORN WHT-ORN #19",
+          "label": "switches public 19; switch-test/dmd/040-switch-19-held-held-display-0.pgm",
+          "pixel_sha256": "08391263939b56e02b00d1aa631df97f935aa17847093fac977a5028e668eda7"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT 4 BANK #1 BOT. | GRN-ORN WHT-YEL #20",
+          "label": "switches public 20; switch-test/dmd/042-switch-20-held-held-display-0.pgm",
+          "pixel_sha256": "76f65b97f3779cdb51d5cf21ecd8ee4f150fb23588694f69dba8a407f9e7aa56"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT ORBIT ROLLEROVER | GRN-ORN WHT-GRN #21",
+          "label": "switches public 21; switch-test/dmd/044-switch-21-held-held-display-0.pgm",
+          "pixel_sha256": "902663e7e35cd66db633f3dc6f78824179a86e612659c3621921bc00ae2c860e"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT ORBIT ROLLOVER | GRN-ORN WHT-BLU #22",
+          "label": "switches public 22; switch-test/dmd/046-switch-22-held-held-display-0.pgm",
+          "pixel_sha256": "a8e07e131ce7842b37bda043a7879bcd2a5c3fd195207b599038bd5b5ab582fc"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-ORN WHT-VIO #23",
+          "label": "switches public 23; switch-test/dmd/048-switch-23-held-held-display-0.pgm",
+          "pixel_sha256": "2cd62e7a8e9f1ba907950df8fc2b068128fcc4f22eddc10166bc19a521ee5a6a"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-ORN WHT-GRY #24",
+          "label": "switches public 24; switch-test/dmd/050-switch-24-held-held-display-0.pgm",
+          "pixel_sha256": "588c62b3c3c0baa27b6f26c2d0078f031982b26aec4de20ea4d378d206a0744d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER DROP TAR. LEFT | GRN-YEL WHT-BRN #25",
+          "label": "switches public 25; switch-test/dmd/052-switch-25-held-held-display-0.pgm",
+          "pixel_sha256": "7a33baf75f760759cabcac7bca2765b840fe75a4debc8c882f69f28919a3a499"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER DROP TAR. MID. | GRN-YEL WHT-RED #26",
+          "label": "switches public 26; switch-test/dmd/054-switch-26-held-held-display-0.pgm",
+          "pixel_sha256": "adc015309ef2bd8e5eabd44a061162b4188aba127dbb71122f1c8664c6aa65e4"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER DROP TAR. RIGHT | GRN-YEL WHT-ORN #27",
+          "label": "switches public 27; switch-test/dmd/056-switch-27-held-held-display-0.pgm",
+          "pixel_sha256": "877b75225fd3ff1a5f6d0e779e875bce470b879d7d9c4ee644a98e108fe62db9"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT OUTLANE | GRN-YEL WHT-YEL #28",
+          "label": "switches public 28; switch-test/dmd/058-switch-28-held-held-display-0.pgm",
+          "pixel_sha256": "f3ca77e3476f697c2f0db33a1c009332ddd49688a8ab53ba67e04dd5ff5d013d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT RETURN | GRN-YEL WHT-GRN #29",
+          "label": "switches public 29; switch-test/dmd/060-switch-29-held-held-display-0.pgm",
+          "pixel_sha256": "141b7e95da496a0ce7647cd7936d90e7358e976a6ff47fe9c62b199d5812cd02"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT SLINGSHOT | GRN-YEL WHT-BLU #30",
+          "label": "switches public 30; switch-test/dmd/062-switch-30-held-held-display-0.pgm",
+          "pixel_sha256": "86b44dd997e355362e400fbbf286c1eafeb97ac5609e07cbfe9cfa895917e549"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "VUK | GRN-YEL WHT-VIO #31",
+          "label": "switches public 31; switch-test/dmd/064-switch-31-held-held-display-0.pgm",
+          "pixel_sha256": "3f3b4bf6f5a54501af04d3de3c70c81a397ee36ba3e4d04cfc85d951e7e1ee9f"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT SAUCER | GRN-YEL WHT-GRY #32",
+          "label": "switches public 32; switch-test/dmd/066-switch-32-held-held-display-0.pgm",
+          "pixel_sha256": "fcbecffe8e0b558a5aee7114901da302a0e5502a2d3830a30413fffc5d129f8d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT DROP TAR. TOP | GRN-BLK WHT-BRN #33",
+          "label": "switches public 33; switch-test/dmd/068-switch-33-held-held-display-0.pgm",
+          "pixel_sha256": "cd9de1644d896988235d2c7e29ea527abc18248b3022f7c5a8eda197b1a6367f"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT DROP TAR. MID | GRN-BLK WHT-RED #34",
+          "label": "switches public 34; switch-test/dmd/070-switch-34-held-held-display-0.pgm",
+          "pixel_sha256": "d67987c02de5f811cba51ab603401fd26b688ef54ef9bc104f7555766662a89b"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT DROP TAR. BOT. | GRN-BLK WHT-ORN #35",
+          "label": "switches public 35; switch-test/dmd/072-switch-35-held-held-display-0.pgm",
+          "pixel_sha256": "8ce4b57ff2b936f8e7d8a9cbcf0c233da5bcec2b6ceb997ad8b063c87743fd41"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT OUTLANE | GRN-BLK WHT-YEL #36",
+          "label": "switches public 36; switch-test/dmd/074-switch-36-held-held-display-0.pgm",
+          "pixel_sha256": "99070abc5ab507c4c6ec5582f3cb8fd20556b1f39066be3b6455da2b403c1f8a"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT RETURN | GRN-BLK WHT-GRN #37",
+          "label": "switches public 37; switch-test/dmd/076-switch-37-held-held-display-0.pgm",
+          "pixel_sha256": "76c9fe123ed7f99faeb479f14112cd6bf29348d78cac03c269413b2de9170577"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT SLINGSHOT | GRN-BLK WHT-BLU #38",
+          "label": "switches public 38; switch-test/dmd/078-switch-38-held-held-display-0.pgm",
+          "pixel_sha256": "787995c9b7e86ab944900d50e5927c156ceaac2f3e22748d83e53b3195fff9c5"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT STAND-UP TARGET | GRN-BLK WHT-VIO #39",
+          "label": "switches public 39; switch-test/dmd/080-switch-39-held-held-display-0.pgm",
+          "pixel_sha256": "bfbe93d389566d7a9bed493ec02bb76d23886b24bb3ce30c0f400322f6d5492f"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT SAUCER | GRN-BLK WHT-GRY #40",
+          "label": "switches public 40; switch-test/dmd/082-switch-40-held-held-display-0.pgm",
+          "pixel_sha256": "867543b42ceca8728351b668ef74bcceb40e5444784e9dc4228052d6d46f273b"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT TOP LANE | GRN-BLU WHT-BRN #41",
+          "label": "switches public 41; switch-test/dmd/084-switch-41-held-held-display-0.pgm",
+          "pixel_sha256": "0879f2c63db86d4d06b51ad2ac20076651abebf3f5ad290216f343681659959e"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER TOP LANE | GRN-BLU WHT-RED #42",
+          "label": "switches public 42; switch-test/dmd/086-switch-42-held-held-display-0.pgm",
+          "pixel_sha256": "6992c5e60e1250ed4fb476a1ba43097b65dd40e721a39150f0733267ddcdf4a9"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT TOP LANE | GRN-BLU WHT-ORN #43",
+          "label": "switches public 43; switch-test/dmd/088-switch-43-held-held-display-0.pgm",
+          "pixel_sha256": "977dfcc6a837b0b3aaa526f7ed85ab4f834192094f862c81a455e4733e80361d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT TURBO BUMPER | GRN-BLU WHT-YEL #44",
+          "label": "switches public 44; switch-test/dmd/090-switch-44-held-held-display-0.pgm",
+          "pixel_sha256": "5620c31c4cf9f259f3fb1e68aa9cd34863c63cf3596bd37256da7fec9cc69c93"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER TURBO BUMPER | GRN-BLU WHT-GRN #45",
+          "label": "switches public 45; switch-test/dmd/092-switch-45-held-held-display-0.pgm",
+          "pixel_sha256": "b2823c07a36cc3bf6253145ec094ac7018ef6a740ae419ed755d0f63163d176d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT TURBO BUMPER | GRN-BLU WHT-BLU #46",
+          "label": "switches public 46; switch-test/dmd/094-switch-46-held-held-display-0.pgm",
+          "pixel_sha256": "27cd1191d40706c93ea1b248b0d3454fb39111f436f6c39b49ec20fafcd2b049"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT SPINNER | GRN-BLU WHT-VIO #47",
+          "label": "switches public 47; switch-test/dmd/096-switch-47-held-held-display-0.pgm",
+          "pixel_sha256": "fa33cb77efe5e0caaec4df8e67c81979d75c722351531e52b9679298b5fd5166"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT SPINNER | GRN-BLU WHT-GRY #48",
+          "label": "switches public 48; switch-test/dmd/098-switch-48-held-held-display-0.pgm",
+          "pixel_sha256": "863b05b9b26d078b60b6b442c63262364b6ba4a00c202fbf8a4e739c0f63de1d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RAMP ENTRANCE | GRN-VIO WHT-BRN #49",
+          "label": "switches public 49; switch-test/dmd/100-switch-49-held-held-display-0.pgm",
+          "pixel_sha256": "e76b5922dcf8fa95e44c4635f0be9fa590b397effe65ce9c87a0b4c3a69f0886"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RAMP EXIT | GRN-VIO WHT-RED #50",
+          "label": "switches public 50; switch-test/dmd/102-switch-50-held-held-display-0.pgm",
+          "pixel_sha256": "9775ae29e8584850f626fe936970cda2cde37cc0b5b73bca814e15fc5b55c5b6"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-VIO WHT-ORN #51",
+          "label": "switches public 51; switch-test/dmd/104-switch-51-held-held-display-0.pgm",
+          "pixel_sha256": "9b34cd84bcf130977e73c78b9772376100b1d9676254875a5ac42e6414697ed8"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT 10 POINT | GRN-VIO WHT-YEL #52",
+          "label": "switches public 52; switch-test/dmd/106-switch-52-held-held-display-0.pgm",
+          "pixel_sha256": "72a7cc292e9298da375b7212f37bb81a315262531dbb28436a23c68fdf00b208"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-VIO WHT-GRN #53",
+          "label": "switches public 53; switch-test/dmd/108-switch-53-held-held-display-0.pgm",
+          "pixel_sha256": "4d4a1b6fe61aa6a81f70278125ad197cbcee7aaad5046c9b5e13e3ab9bd650c9"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT ORBIT R.O. BACKUP | GRN-VIO WHT-BLU #54",
+          "label": "switches public 54; switch-test/dmd/110-switch-54-held-held-display-0.pgm",
+          "pixel_sha256": "3f608eae21448daed3bbf74412157834db020bfe30b6c7aa9c69f482e21c8eda"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT ORBIT R.O. BACKUP | GRN-VIO WHT-VIO #55",
+          "label": "switches public 55; switch-test/dmd/112-switch-55-held-held-display-0.pgm",
+          "pixel_sha256": "00264e9a730185e270044fa61fa1a160af773c8f81e5bd7df517ba0ca7e90780"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-VIO WHT-GRY #56",
+          "label": "switches public 56; switch-test/dmd/114-switch-56-held-held-display-0.pgm",
+          "pixel_sha256": "1bce1d4d357a229fb98c1eddb78771516dc455b60defc031c29d26f59d1f7ddb"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-BRN #57",
+          "label": "switches public 57; switch-test/dmd/116-switch-57-held-held-display-0.pgm",
+          "pixel_sha256": "a48c3818b7349e82fce3ec323c281ea0bb3da321607f72929e3299bb142a8fb3"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-RED #58",
+          "label": "switches public 58; switch-test/dmd/118-switch-58-held-held-display-0.pgm",
+          "pixel_sha256": "bd974604104e812730ff6bf89c35d80b401f0d1f29149e315e54cbe101500915"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-ORN #59",
+          "label": "switches public 59; switch-test/dmd/120-switch-59-held-held-display-0.pgm",
+          "pixel_sha256": "6624e8c061af3e24384eaec8daf60be7de06449970b20846fdb2266352f323e0"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-YEL #60",
+          "label": "switches public 60; switch-test/dmd/122-switch-60-held-held-display-0.pgm",
+          "pixel_sha256": "d3c3818726697f0e18b80bf4ec2204bf96375b2ba26da75f0a92747fa03b7c47"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-GRN #61",
+          "label": "switches public 61; switch-test/dmd/124-switch-61-held-held-display-0.pgm",
+          "pixel_sha256": "37c3719d0ee5c7d449094fba08b388786fcd9f205937d4284531a2094248c63c"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-BLU #62",
+          "label": "switches public 62; switch-test/dmd/126-switch-62-held-held-display-0.pgm",
+          "pixel_sha256": "ae17511df9117ba3ade6151b49feda1e89f856b5a5265c6ea7696b8ea0e4ab10"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-VIO #63",
+          "label": "switches public 63; switch-test/dmd/128-switch-63-held-held-display-0.pgm",
+          "pixel_sha256": "9a73367aa7795e04a589004c11ba77de84b24bf57c4ea1e4f687e16d116362cf"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-GRY #64",
+          "label": "switches public 64; switch-test/dmd/130-switch-64-held-held-display-0.pgm",
+          "pixel_sha256": "afd5a460c1c464106a35a2f6caa102ae20c7594e85c9a223ef17b729f5bd2e9e"
+        },
+        {
+          "active_solenoid_addresses": [
+            23,
+            45,
+            46
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT FLIPPER EOS | GRN-RED WHT-GRY #16",
+          "label": "switches public 82; switch-test/dmd/132-switch-82-held-held-display-0.pgm",
+          "pixel_sha256": "36756db586d4e62125b42aff09df4dec6aa52bae9dc5127ae684c993f6d6743e"
+        },
+        {
+          "active_solenoid_addresses": [
+            23,
+            47,
+            48
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT FLIPPER EOS | GRN-RED WHT-VIO #15",
+          "label": "switches public 84; switch-test/dmd/134-switch-84-held-held-display-0.pgm",
+          "pixel_sha256": "076ded4f4ddf24164c7f1e330efe34789a956fce253fdc6b90b9aef1101def11"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "UZI CLIP 1, BOTTOM | YEL-BRN RED-BRN #01",
+          "label": "lamps public 1; lamp-test/dmd/004-lamp-step-01-display-0.pgm",
+          "pixel_sha256": "e616dbd89a7bf851326f0dd67d6747c65bf2b19899ebe45c22a2358a6f22f7b2"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "UZI CLIP 2 | YEL-BRN RED-BLK #02",
+          "label": "lamps public 2; lamp-test/dmd/005-lamp-step-02-display-0.pgm",
+          "pixel_sha256": "082501297caaf761298aaae78c72aa46045ee402435ec391a6be450b0a7f04a5"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "UZI CLIP 3 | YEL-BRN RED-ORN #03",
+          "label": "lamps public 3; lamp-test/dmd/006-lamp-step-03-display-0.pgm",
+          "pixel_sha256": "68b7ad1432c551498a0dd0298bdd8377be61b6aa58ce8402e85a266bf74b4f5f"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "UZI CLIP 4 | YEL-BRN RED-YEL #04",
+          "label": "lamps public 4; lamp-test/dmd/007-lamp-step-04-display-0.pgm",
+          "pixel_sha256": "0c895b04918d643646d967728ac509775c129d496a73db63106a97b63a14489d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "UZI CLIP 5 | YEL-BRN RED-GRN #05",
+          "label": "lamps public 5; lamp-test/dmd/008-lamp-step-05-display-0.pgm",
+          "pixel_sha256": "7b3ee78758861d6fd498fc4c9d9d9152489f6ef03e1198427bdb7ea1ed7edb82"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "UZI CLIP 6, TOP | YEL-BRN RED-BLU #06",
+          "label": "lamps public 6; lamp-test/dmd/009-lamp-step-06-display-0.pgm",
+          "pixel_sha256": "11933ede91c7a133de1b1299e34510520e683a2d02750bbffababd127843cdcb"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "UZI FIRE | YEL-BRN RED-VIO #07",
+          "label": "lamps public 7; lamp-test/dmd/010-lamp-step-07-display-0.pgm",
+          "pixel_sha256": "bf2f86a9c5bc404a76454a45760503238b8c2ff8f7d40ba3378b0673930fd41b"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BULLET PROOF VEST | YEL-BRN RED-GRY #08",
+          "label": "lamps public 8; lamp-test/dmd/011-lamp-step-08-display-0.pgm",
+          "pixel_sha256": "d216c1a04b519210f78728f39bdcce413ef995df13daf51b21ceee95fd80d93f"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "START GETAWAY | YEL-RED RED-BRN #09",
+          "label": "lamps public 9; lamp-test/dmd/012-lamp-step-09-display-0.pgm",
+          "pixel_sha256": "83cdd8d09b84dbe696ecb4da72c7bd0eb83ec20e25ec1603a3b29eaec80e0598"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "3 MILLION | YEL-RED RED-BLK #10",
+          "label": "lamps public 10; lamp-test/dmd/013-lamp-step-10-display-0.pgm",
+          "pixel_sha256": "a874c84992470cb85438f9c642b7a64c69a66ba6dabea457247ca1e7d9296e4d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BONUS MULTIPLIER | YEL-RED RED-ORN #11",
+          "label": "lamps public 11; lamp-test/dmd/014-lamp-step-11-display-0.pgm",
+          "pixel_sha256": "17b5d61d794ef8f4c61effe171437d59c6db3e58c8730ee80aafb2499801eaac"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LITE SUPER LEO GETZ | YEL-RED RED-YEL #12",
+          "label": "lamps public 12; lamp-test/dmd/015-lamp-step-12-display-0.pgm",
+          "pixel_sha256": "ac4d07418c5677987eb2a744982db4672da0478aaa298c2703975562d6f4989d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LITE VIDEO | YEL-RED RED-GRN #13",
+          "label": "lamps public 13; lamp-test/dmd/016-lamp-step-13-display-0.pgm",
+          "pixel_sha256": "f37b91b88941dc4b2a767e5f1b2b3df9efda436162ac0731a6b393cad0cefb80"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "START CRAZY RIGGS | YEL-RED RED-BLU #14",
+          "label": "lamps public 14; lamp-test/dmd/017-lamp-step-14-display-0.pgm",
+          "pixel_sha256": "bc9f9bd5f8abc09515755b379ff63cb6869afe2f201156b022b1f908293c6c68"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "FREEWAY LOOPS | YEL-RED RED-VIO #15",
+          "label": "lamps public 15; lamp-test/dmd/018-lamp-step-15-display-0.pgm",
+          "pixel_sha256": "bc14c5198d73c4da3c20f3294fbc503937ab7b745e3081899633bb930ca485cf"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LETHAL 1-2-3, 10 MIL. | YEL-RED RED-GRY #16",
+          "label": "lamps public 16; lamp-test/dmd/019-lamp-step-16-display-0.pgm",
+          "pixel_sha256": "28a80d4d710a8a2aef493ea9fcf1d2a49207a25fe19247d5918ca20fddef4b6f"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "SHOOT AGAIN | YEL-ORN RED-BRN #17",
+          "label": "lamps public 17; lamp-test/dmd/020-lamp-step-17-display-0.pgm",
+          "pixel_sha256": "c935bf6b1c6997ae83dd29d6429b4d4290cacf57229fe6c6ad02f360eccf7636"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "MURTOUGH'S RETIREMENT | YEL-ORN RED-BLK #18",
+          "label": "lamps public 18; lamp-test/dmd/021-lamp-step-18-display-0.pgm",
+          "pixel_sha256": "6ae5d6a273be4c7b093def0a18052a087ba30df8acd958e25ae9935600a65bb8"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER DROP TAR. LEFT | YEL-ORN RED-ORN #19",
+          "label": "lamps public 19; lamp-test/dmd/022-lamp-step-19-display-0.pgm",
+          "pixel_sha256": "c7b58829d470c57c54110724667b7d90c40b85a042e5a0980bf1f3f50c993901"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER DROP TAR. MID. | YEL-ORN RED-YEL #20",
+          "label": "lamps public 20; lamp-test/dmd/023-lamp-step-20-display-0.pgm",
+          "pixel_sha256": "98340d98bfe971837f5d544e7895411a2dbf2218d157fd0ca0607f59840c8b7b"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER DROP TAR. RIGHT | YEL-ORN RED-GRN #21",
+          "label": "lamps public 21; lamp-test/dmd/025-lamp-step-22-display-0.pgm",
+          "pixel_sha256": "32fd044d8804d7a10c30a6430b54ffa4b224d0bd180233f22e656b69a0b4312c"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT DROP TAR. TOP | YEL-ORN RED-BLU #22",
+          "label": "lamps public 22; lamp-test/dmd/026-lamp-step-23-display-0.pgm",
+          "pixel_sha256": "a37e3d8aa61d8c45b4bc5358927f096c4232301cdf694e3b254e92301dfba508"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT DROP TAR. MID. | YEL-ORN RED-VIO #23",
+          "label": "lamps public 23; lamp-test/dmd/027-lamp-step-24-display-0.pgm",
+          "pixel_sha256": "781d01bbaf6827041b10e10fac37071d68e77fcc0b5a5e9115a30e6048359da5"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT DROP TAR. BOT. | YEL-ORN RED-GRY #24",
+          "label": "lamps public 24; lamp-test/dmd/028-lamp-step-25-display-0.pgm",
+          "pixel_sha256": "c8118d28788d512c08ceb2df697d7faf4fffeb6be7ef14f3edcef2296d4eb598"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LITE KARATE KICK | YEL-BLK RED-BRN #25",
+          "label": "lamps public 25; lamp-test/dmd/029-lamp-step-26-display-0.pgm",
+          "pixel_sha256": "5abc7dc823b631168fc47ae2f8360b379ea577b873d6d441ecdd5b6819469a89"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "MILLION PLUS | YEL-BLK RED-BLK #26",
+          "label": "lamps public 26; lamp-test/dmd/030-lamp-step-27-display-0.pgm",
+          "pixel_sha256": "c76e964ea0f3b73623af4aac1ba45223eea63d4dd3682daaaec097fd0b7ae303"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "SUBWAY | YEL-BLK RED-ORN #27",
+          "label": "lamps public 27; lamp-test/dmd/031-lamp-step-28-display-0.pgm",
+          "pixel_sha256": "e7a541bea1c24307cde77fffd29d890a52cc2fd71ebba4c9c69eec643e53d7fd"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "2X | YEL-BLK RED-YEL #28",
+          "label": "lamps public 28; lamp-test/dmd/032-lamp-step-29-display-0.pgm",
+          "pixel_sha256": "6691857843954ae2d5b40c40a48fdf6131a626739deca7940d35e503e3c36f5b"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "4X | YEL-BLK RED-GRN #29",
+          "label": "lamps public 29; lamp-test/dmd/033-lamp-step-30-display-0.pgm",
+          "pixel_sha256": "7ea2fa57d8bfa15818a34d95b0943cfd36511cf7013475dbcaa4e98b551f3b64"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "6X | YEL-BLK RED-BLU #30",
+          "label": "lamps public 30; lamp-test/dmd/034-lamp-step-31-display-0.pgm",
+          "pixel_sha256": "96048b393f0de9116790b61f266e9a39ed49ce720a93969cb8517ec0b6d26777"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "8X | YEL-BLK RED-VIO #31",
+          "label": "lamps public 31; lamp-test/dmd/035-lamp-step-32-display-0.pgm",
+          "pixel_sha256": "3ef79115758b66b711e4485b0fb8eab043834028ff5656f80c95d6b129490685"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BONUS MULTIPLIER & HOLD | YEL-BLK RED-GRY #32",
+          "label": "lamps public 32; lamp-test/dmd/036-lamp-step-33-display-0.pgm",
+          "pixel_sha256": "e25ca891b414514e2dd08ce80e094ab68f551df08d1c2c08f03328b51a961d98"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CABINET: START BUTTON | YEL-GRN RED-BRN #33",
+          "label": "lamps public 33; lamp-test/dmd/037-lamp-step-34-display-0.pgm",
+          "pixel_sha256": "cb2e718160d08ff1079dcb23a3f7bd7d2e38c0f6c4c2d4a202c002ddf123563e"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER TURBO BUMPER | YEL-GRN RED-BLK #34",
+          "label": "lamps public 34; lamp-test/dmd/038-lamp-step-35-display-0.pgm",
+          "pixel_sha256": "0e191a9208690301efef1f79ab5a270c318a99e8ecb301d85573f5789867c5fa"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "TOP LEFT LANE | YEL-GRN RED-ORN #35",
+          "label": "lamps public 35; lamp-test/dmd/039-lamp-step-36-display-0.pgm",
+          "pixel_sha256": "066f3bb8ebc50a16ce4f292f2832a9450925150a4fb11fcf558d27006b03a8f2"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "TOP MIDDLE LANE | YEL-GRN RED-YEL #36",
+          "label": "lamps public 36; lamp-test/dmd/040-lamp-step-37-display-0.pgm",
+          "pixel_sha256": "eced6f3c42a5dabf091a9ccdc48fbb713195d8c2dee12b98049f5bbacf222835"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "TOP RIGHT LANE | YEL-GRN RED-GRN #37",
+          "label": "lamps public 37; lamp-test/dmd/041-lamp-step-38-display-0.pgm",
+          "pixel_sha256": "6177df238a18d105d2530408029110fffa09b77ddecdf7542092d52fb64b4410"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COLLECT 1 L.W. 123 | YEL-GRN RED-BLU #38",
+          "label": "lamps public 38; lamp-test/dmd/042-lamp-step-39-display-0.pgm",
+          "pixel_sha256": "d629d4981cac8ebda0c3cc918072fd8535d2d2d45fde21657c213a92e1ccaf91"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LITE JACKPOT 1 | YEL-GRN RED-VIO #39",
+          "label": "lamps public 39; lamp-test/dmd/043-lamp-step-40-display-0.pgm",
+          "pixel_sha256": "d105390719c3e4aecc5b0c91fcb485c3a9df8d007e959aa0b5e36a477a3c0941"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "EXTRA BALL | YEL-GRN RED-GRY #40",
+          "label": "lamps public 40; lamp-test/dmd/044-lamp-step-41-display-0.pgm",
+          "pixel_sha256": "83f1e97c5f59588cd5861c2a85498a0782cdb228f491c2ff3d4d6f5d9dc33383"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RAMP LOOPING | YEL-BLU RED-BRN #41",
+          "label": "lamps public 41; lamp-test/dmd/045-lamp-step-42-display-0.pgm",
+          "pixel_sha256": "b942807d18bd0bf20a59d8ea4f1648e332201422e13862b64e7ae18fb201e54e"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "DOUBLE JACKPOT | YEL-BLU RED-BLK #42",
+          "label": "lamps public 42; lamp-test/dmd/046-lamp-step-43-display-0.pgm",
+          "pixel_sha256": "3a4e0affcb9f4437ccb63509b45e6b619459eaac3ce65e1ad0fdd48e661caa67"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "VICTORY LAP | YEL-BLU RED-ORN #43",
+          "label": "lamps public 43; lamp-test/dmd/047-lamp-step-44-display-0.pgm",
+          "pixel_sha256": "283ca0a8f89898b453b52dea47c629c121a3fdb761e29fef30acb17ef094d564"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "SILENT ALARM | YEL-BLU RED-YEL #44",
+          "label": "lamps public 44; lamp-test/dmd/048-lamp-step-45-display-0.pgm",
+          "pixel_sha256": "4b12e7c0f3db3e4ec9d4b8e9e959e8e24a97dcf863a5ad92ed8b7b134c4db0ef"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT BANK #1, TOP | YEL-BLU RED-GRN #45",
+          "label": "lamps public 45; lamp-test/dmd/049-lamp-step-46-display-0.pgm",
+          "pixel_sha256": "456bbb85a72735cce9f1b030c7c3364cc9c8226d39253599db0422b1c2d315a6"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT BANK #2 | YEL-BLU RED-BLU #46",
+          "label": "lamps public 46; lamp-test/dmd/050-lamp-step-47-display-0.pgm",
+          "pixel_sha256": "329f219dcfa550bc76a847335be92df42bda7a26c16db8b167cd29948b6613ac"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT BANK #3 | YEL-BLU RED-VIO #47",
+          "label": "lamps public 47; lamp-test/dmd/051-lamp-step-48-display-0.pgm",
+          "pixel_sha256": "6502950dc9d07338bc020ecde739c8d868025692fc6d0101bc6a7e1a878ce05a"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT BANK #4, BOT. | YEL-BLU RED-GRY #48",
+          "label": "lamps public 48; lamp-test/dmd/052-lamp-step-49-display-0.pgm",
+          "pixel_sha256": "13258db137854b45477950c5a6f7c45dd56af7a66f505c1687fc1f69fb7307e6"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "5 MILLION | YEL-VIO RED-BRN #49",
+          "label": "lamps public 49; lamp-test/dmd/053-lamp-step-50-display-0.pgm",
+          "pixel_sha256": "cb4d94536b7d86e09fe4c353f08e0a01b8fe0b96a522cf760722a0a602c0ddbc"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "10 MILLION | YEL-VIO RED-BLK #50",
+          "label": "lamps public 50; lamp-test/dmd/054-lamp-step-51-display-0.pgm",
+          "pixel_sha256": "4be116fdf8ebcf661493e93915882fa7f9c84361b3fb7ccc3e02210eca478660"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "15 MILLION | YEL-VIO RED-ORN #51",
+          "label": "lamps public 51; lamp-test/dmd/055-lamp-step-52-display-0.pgm",
+          "pixel_sha256": "44fc239b23ae23b9814aff7ea9364dc1d0c79c9fa0fd2e197cd76c02fb234252"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "20 MILLION | YEL-VIO RED-YEL #52",
+          "label": "lamps public 52; lamp-test/dmd/056-lamp-step-53-display-0.pgm",
+          "pixel_sha256": "1aaec5a2619ac76af809bf461bad84088e764b3663c17b8a5cd2c7c8a77d6889"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "25 MILLION | YEL-VIO RED-GRN #53",
+          "label": "lamps public 53; lamp-test/dmd/057-lamp-step-54-display-0.pgm",
+          "pixel_sha256": "af7eed3b0194ff0230eb23856910c91e363866f2ffdcfabc97d66a03a68736d5"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COLLECT 2 L.W. 123 | YEL-VIO RED-BLU #54",
+          "label": "lamps public 54; lamp-test/dmd/058-lamp-step-55-display-0.pgm",
+          "pixel_sha256": "2845c3ae78bea3323b45533f53f4b16f5162df58c3dcdc341be96a07da2ef9b4"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LITE JACKPOT 2 | YEL-VIO RED-VIO #55",
+          "label": "lamps public 55; lamp-test/dmd/059-lamp-step-56-display-0.pgm",
+          "pixel_sha256": "eb7c8959f09650a56f63d70cab65631ad39edfc3401221d9f42a28cc82d5042a"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "VIDEO MODE | YEL-VIO RED-GRY #56",
+          "label": "lamps public 56; lamp-test/dmd/060-lamp-step-57-display-0.pgm",
+          "pixel_sha256": "8dc1645d7bbf8d21ceeb9541ddf1204899fbe15887f11a15a2b889dfd5704b75"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "KARATE KICK | YEL-GRY RED-BRN #57",
+          "label": "lamps public 57; lamp-test/dmd/061-lamp-step-58-display-0.pgm",
+          "pixel_sha256": "6facb0967334e0d7b9b4702ad270d1dd9e3b08ab8cc7b78dfdb7e2ea16062d47"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COLLECT JACKPOT | YEL-GRY RED-BLK #58",
+          "label": "lamps public 58; lamp-test/dmd/062-lamp-step-59-display-0.pgm",
+          "pixel_sha256": "37ef13a17cd78d1a8fe0700a7daf9601647e37c6b4e4534b105dfa96ff458501"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "FREEWAY FOR EXTRA BALL | YEL-GRY RED-ORN #59",
+          "label": "lamps public 59; lamp-test/dmd/063-lamp-step-60-display-0.pgm",
+          "pixel_sha256": "842aee8c729c1cbca4994ec2a7b5bf5f2aca621708b421df2207e221f07e8f70"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT TURBO BUMPER | YEL-GRY RED-YEL #60",
+          "label": "lamps public 60; lamp-test/dmd/064-lamp-step-61-display-0.pgm",
+          "pixel_sha256": "3ba03400e327f6603f5e818b64bf35d7e5c331d665c04abcc52af5de3b3fcd32"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT TURBO BUMPER | YEL-GRY RED-GRN #61",
+          "label": "lamps public 61; lamp-test/dmd/065-lamp-step-62-display-0.pgm",
+          "pixel_sha256": "0d7d927494c359b16064cbd5bd95676e48d81aa15f99e78e0c4ccc813ebfe65f"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COLLECT 3 L.W. 123 | YEL-GRY RED-BLU #62",
+          "label": "lamps public 62; lamp-test/dmd/066-lamp-step-63-display-0.pgm",
+          "pixel_sha256": "d328736922a23ed3fcf619854d87b607475a6b2ecceb872411f89d006e452aed"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LITE JACKPOT 3 | YEL-GRY RED-VIO #63",
+          "label": "lamps public 63; lamp-test/dmd/067-lamp-step-64-display-0.pgm",
+          "pixel_sha256": "91162e4d2fae8a2b5122bd52d669a16936e6cf1cf2ff63a42781c2337c4a41ea"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEO GETZ | YEL-GRY RED-GRY #64",
+          "label": "lamps public 64; lamp-test/dmd/068-lamp-step-65-display-0.pgm",
+          "pixel_sha256": "65eb3c8a99e03fb7c683d806d766656fb8d6b489dd572a5ba5ae4bd0015c5924"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: OUTHOLE",
+          "label": "solenoids public 1; cycling-coils/dmd/003-settled-cycling-coils-display-0.pgm",
+          "pixel_sha256": "49e3e6444bca05f48f160d98ca32ebfec7de94902404ca37cb723de66518d5f9"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 2-INSERT 2-PLFD",
+          "label": "solenoids public 25; cycling-coils/dmd/006-frame-002-display-0.pgm",
+          "pixel_sha256": "fdbad8c160a105256861fcc3ace7625bdd2471f9ad97db30beeebca18cdc441d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: TROUGH EJECT",
+          "label": "solenoids public 2; cycling-coils/dmd/012-frame-008-display-0.pgm",
+          "pixel_sha256": "c8de790258eaf92d4a13ef17f1325dec0adeda2455c50087e0714a1eefb55753"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 3-PANEL 1-PLFD",
+          "label": "solenoids public 26; cycling-coils/dmd/017-frame-013-display-0.pgm",
+          "pixel_sha256": "58062401b91393f146aa6cb104ed29aad03114b1b54fdbf96e0dac425e083157"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: NOT USED",
+          "label": "solenoids public 3; cycling-coils/dmd/022-frame-018-display-0.pgm",
+          "pixel_sha256": "f790dbe47747bb2646e55ee438cf56641f5879f7a7b3ee605b08e808522936ce"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 1-INSERT 3-PLFD",
+          "label": "solenoids public 27; cycling-coils/dmd/027-frame-023-display-0.pgm",
+          "pixel_sha256": "b2378ea064aed81e1fc42dc29d6e5f5d8d7632e81505daf5c7bb487e147f80fc"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: LEFT SAUCER",
+          "label": "solenoids public 4; cycling-coils/dmd/032-frame-028-display-0.pgm",
+          "pixel_sha256": "98bc1727a55c4d9f4b801e7818af52a7c3b82c4c1296b0132ccc5cf58515279f"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 3-PLFD",
+          "label": "solenoids public 28; cycling-coils/dmd/037-frame-033-display-0.pgm",
+          "pixel_sha256": "4882f2b0dd0c3ee9390dfbab6abc1b2ba4cd4981c075858671c4ff0db2f13bcb"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: RIGHT SAUCER",
+          "label": "solenoids public 5; cycling-coils/dmd/042-frame-038-display-0.pgm",
+          "pixel_sha256": "7cd2c69ea33e333e2311e5a0d8f7bc796966a1b19336094f6933ef4dc9cc26a2"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 2-INSERT 2-PLFD",
+          "label": "solenoids public 29; cycling-coils/dmd/047-frame-043-display-0.pgm",
+          "pixel_sha256": "fdbad8c160a105256861fcc3ace7625bdd2471f9ad97db30beeebca18cdc441d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: CENTER DROP TARGT",
+          "label": "solenoids public 6; cycling-coils/dmd/052-frame-048-display-0.pgm",
+          "pixel_sha256": "a11f6659795e2a8510363227eb9f89424c650a309a12f6a1aeee703578be7af0"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 3-PLFD",
+          "label": "solenoids public 30; cycling-coils/dmd/057-frame-053-display-0.pgm",
+          "pixel_sha256": "4882f2b0dd0c3ee9390dfbab6abc1b2ba4cd4981c075858671c4ff0db2f13bcb"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: RIGHT DROP TARGET",
+          "label": "solenoids public 7; cycling-coils/dmd/062-frame-058-display-0.pgm",
+          "pixel_sha256": "09ca4efec535636af33c6b48a5703c47a92b9181126199f7b829d2914552271b"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 2-INSERT 2-PLFD",
+          "label": "solenoids public 31; cycling-coils/dmd/067-frame-063-display-0.pgm",
+          "pixel_sha256": "fdbad8c160a105256861fcc3ace7625bdd2471f9ad97db30beeebca18cdc441d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: KNOCKER",
+          "label": "solenoids public 8; cycling-coils/dmd/072-frame-068-display-0.pgm",
+          "pixel_sha256": "82ddfbef175a04f3aee536de6b1f0d06b87757bd46de592cc1fdb1a9b6d66a15"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 1-INSERT 3-PLFD",
+          "label": "solenoids public 32; cycling-coils/dmd/077-frame-073-display-0.pgm",
+          "pixel_sha256": "b2378ea064aed81e1fc42dc29d6e5f5d8d7632e81505daf5c7bb487e147f80fc"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: JOE'S JOINT",
+          "label": "solenoids public 9; cycling-coils/dmd/082-frame-078-display-0.pgm",
+          "pixel_sha256": "a999f60ce9c09bbcf0d0814c86b1597968785c13500740d15f39fdf393b3364f"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RELAY: G.I. RELAY",
+          "label": "solenoids public 11; cycling-coils/dmd/087-frame-083-display-0.pgm",
+          "pixel_sha256": "4fbae88ad482e13ce88166684e05af874ce1f005d34fe4ffe3cded6555b879bb"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: BALL LAUNCHER",
+          "label": "solenoids public 12; cycling-coils/dmd/091-frame-087-display-0.pgm",
+          "pixel_sha256": "ac8d573854761f470a60f64cc2058f639499009c99828b87bf829c670fbcb991"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: NOT USED",
+          "label": "solenoids public 13; cycling-coils/dmd/096-frame-092-display-0.pgm",
+          "pixel_sha256": "f790dbe47747bb2646e55ee438cf56641f5879f7a7b3ee605b08e808522936ce"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            14,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LIGHT: MARS",
+          "label": "solenoids public 14; cycling-coils/dmd/101-frame-097-display-0.pgm",
+          "pixel_sha256": "09e553141c347dd0741f5dfca5fab898447bf81ba597a33e3c4e9fb87e88967e"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: VUK",
+          "label": "solenoids public 15; cycling-coils/dmd/105-frame-101-display-0.pgm",
+          "pixel_sha256": "6a9c9acccfd99099e69b3611ce9f5db9ef8ee91cb22d62abafa697dccc52540a"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 1-INSERT 3-PLFD",
+          "label": "solenoids public 16; cycling-coils/dmd/109-frame-105-display-0.pgm",
+          "pixel_sha256": "b2378ea064aed81e1fc42dc29d6e5f5d8d7632e81505daf5c7bb487e147f80fc"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: LEFT BUMPER",
+          "label": "solenoids public 17; cycling-coils/dmd/114-frame-110-display-0.pgm",
+          "pixel_sha256": "b74ae8a80c86cc2ff89427294a53643e200a8ff9087e88cafc743afd5a659753"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: CENTER BUMPER",
+          "label": "solenoids public 18; cycling-coils/dmd/119-frame-115-display-0.pgm",
+          "pixel_sha256": "a3cf952c53b53aba17ab9dd18299caa8f4d802bd1a3303d5e877815fdb752703"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: RIGHT BUMPER",
+          "label": "solenoids public 19; cycling-coils/dmd/124-frame-120-display-0.pgm",
+          "pixel_sha256": "7b073773243daad2e747ee5d3970a01153922f86902338aa2cc53fbcff6b2301"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: LEFT SLING",
+          "label": "solenoids public 20; cycling-coils/dmd/129-frame-125-display-0.pgm",
+          "pixel_sha256": "0d667d26f026d7cf7a2fe0ca50bcdfd79b48a2ba7d3b87d238445487925aa489"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: RIGHT SLING",
+          "label": "solenoids public 21; cycling-coils/dmd/134-frame-130-display-0.pgm",
+          "pixel_sha256": "1a963919d3b6b7f58c7888443db6cc145995384c23a7acd03d1a8b5f026bd403"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL: LASERKICK",
+          "label": "solenoids public 22; cycling-coils/dmd/139-frame-135-display-0.pgm",
+          "pixel_sha256": "93477ad710a74fa0f684f5de30c239bab2da0ad92de129f9259c471b2249c434"
+        }
+      ],
+      "display_indices_seen": [
+        0
+      ],
+      "gi_addresses_seen": [],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "service_language": "English",
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "boot_wait_s": 10,
+        "name": "switch-test",
+        "nvram_initialization": "new empty isolated work directory; no inherited NVRAM",
+        "self_test_pulses": 9,
+        "sha256": "f7379670d6e102e07bc2141852ec1c9b8de7a2f8bf0963f5c2ed6e3844730dfe",
+        "snapshot_count": 136
+      },
+      {
+        "boot_wait_s": 10,
+        "name": "lamp-test",
+        "nvram_initialization": "new empty isolated work directory; no inherited NVRAM",
+        "self_test_pulses": 13,
+        "sha256": "83d6aee094569d300b93b5105611a83f8cbcfabd1690d29916ae1e4446419301",
+        "snapshot_count": 70
+      },
+      {
+        "boot_wait_s": 10,
+        "name": "cycling-coils",
+        "nvram_initialization": "new empty isolated work directory; no inherited NVRAM",
+        "self_test_pulses": 17,
+        "sha256": "20fdb9c000e162b2510ff989a037c55d226cd091c21a38fa7d6035f9d8509d4a",
+        "snapshot_count": 164
+      }
+    ],
+    "rom_archive_sha256": "b3733dca6aefc79c190feb577395431ee36fdc6800a14ef5d633d819f2a0835d"
+  },
+  "source": {
+    "attribution": "LibPinMAME runs on a contributor-authorized ROM; no ROM bytes redistributed",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "tools/lethal_weapon_3_runtime.json",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "31a017f07c22e5eb3f1726f760ba94f6aa7f14ac26042ebf078035495175e211"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}
