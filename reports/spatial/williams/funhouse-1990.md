@@ -1,6 +1,6 @@
 # FunHouse (Williams, 1990) spatial review
 
-Status: author_ready. The physical machine record lives at `machines/author-ready/williams/funhouse-1990.json`.
+Status: partial. The physical machine record lives at `machines/partial/williams/funhouse-1990.json`.
 
 The matching source is the retained known-working `Funhouse (Williams 1990)_1.3.vpx` at SHA-256 `69c37fa9a84e669a2934d6da0e5ee0277c4a0ef01e71eaa19e7271ba3396873e`. Its embedded script at SHA-256 `322fba2dec939b50e0730da8caca177545aa8f8bc055ba136360ae55deb4e863` is the runtime and causality authority. Exact playfield bounds are `left=0 top=0 right=964 bottom=2162`, and every canonical coordinate is x/964 and y/2162 rounded to at most six fractional places.
 
@@ -190,9 +190,13 @@ The bulb of `gi.string-4.emitter.5` stands in a socket on top of the wood, not i
 - Outputs with a controlled `cabinet_or_service` record: 5
 - Outputs with a controlled `virtual` record: 21
 
+## Open
+
+- `gi.string-1.emitter`: Rudy's spotlight: a lamp shade that can be turned on the screw that holds it. It stands differently on 3 machines, up to 0.040 apart; the limit is 0.025. The machines stand 0.030 (machine 204858), 0.008 (machine 224940), 0.011 (machine 225284) from the place (0.76868, 0.317499). It was read once on each photograph. On machine 204858 the shade hangs on the post of the clear plastic, on the two others on a screw of its own. No factory source shows how it is mounted: the parts pages of the operations manual (printed pages 2-17 to 2-35) show neither the shade nor its post. Its place is therefore observed only. The screw in its tab is at (0.831, 0.32), up to 0.005 apart on 2 machines. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting.
+
 ## Promotion decision
 
-author_ready: every used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled not-applicable record, every placement the factory drawings mark agrees with its callout, and the definition carries no conflict.
+partial: the shade of Rudy's spotlight can be turned, no factory source shows its mounting, and three machines have it 0.040 apart, so its place is observed only. Every other used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled not-applicable record, every placement the factory drawings mark agrees with its callout, and the definition carries no conflict.
 
 ## Retained evidence
 

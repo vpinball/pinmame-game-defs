@@ -26,6 +26,7 @@ from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
+import aimed_lamps
 import drawing_callouts
 import playfield_register
 
@@ -33,7 +34,8 @@ import playfield_register
 ROOT = Path(__file__).resolve().parents[1]
 PARTIAL_PATH = ROOT / "machines/partial/williams/funhouse-1990.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/funhouse-1990.json"
-DEFINITION_PATH = AUTHOR_READY_PATH
+DEFINITION_PATH = PARTIAL_PATH
+SPOTLIGHT = "tools/seeds/williams/funhouse-1990-aimed-lamps.json"
 SEED_PATH = ROOT / "tools/seeds/williams/funhouse-1990.json"
 CALLOUT_SEED_RELATIVE = "tools/seeds/williams/funhouse-1990-callouts.json"
 CALLOUT_SEED_PATH = ROOT / CALLOUT_SEED_RELATIVE
@@ -1128,6 +1130,7 @@ def source_records() -> list[dict[str, Any]]:
 			"license": "NOASSERTION",
 			"attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
 		},
+		aimed_lamps.source(SPOTLIGHT),
 		{
 			"id": PINSIDE_ORANGE_SOURCE,
 			"kind": "human_review",
@@ -1730,6 +1733,9 @@ def gi_outputs() -> list[dict[str, Any]]:
 			)
 			refs += (PINSIDE_ORANGE_SOURCE, SWAP_PHOTO_SOURCE, REGISTER_SOURCE)
 			extra["spatial"] = gi_placements(address)
+			turned = {"id": f"gi.string-{address}", "spatial": extra["spatial"], "physical": {}}
+			aimed_lamps.apply(turned, SPOTLIGHT)
+			notes += " " + turned["physical"]["notes"]
 		elif address == 2:
 			notes += (
 				" The script's Case 2 drives the GI_Upper collection, 19 render Lights of which only three sit on a bulb the "
@@ -2079,8 +2085,8 @@ def build_with_decisions() -> tuple[dict[str, Any], dict[str, Any]]:
 			"opdb_id": "G5Dz7-Mq139",
 		},
 		"coverage": {
-			"status": "author_ready",
-			"missing": [],
+			"status": "partial",
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
@@ -2089,7 +2095,7 @@ def build_with_decisions() -> tuple[dict[str, Any], dict[str, Any]]:
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "validated",
+				"spatial_placement": "observed",
 			},
 		},
 		"controller": {
@@ -2140,7 +2146,7 @@ def check_against_drawings(definition: dict[str, Any], seed: dict[str, Any]) -> 
 		device["id"] for device in definition["inputs"] + definition["outputs"]
 		if (device.get("spatial") or {}).get("status") not in {"validated", "not_applicable"}
 	)
-	if not_validated:
+	if not_validated != ["gi.string-1"]:  # Rudy's spotlight, which can be turned
 		raise RuntimeError(f"FunHouse devices without validated or not-applicable spatial records: {not_validated}")
 	return decisions
 
@@ -2230,10 +2236,10 @@ def build_spatial_report(definition: dict[str, Any], decisions: dict[str, Any]) 
 	gi = {device["binding"]["device"]: device for device in definition["outputs"] if device["binding"]["group"] == "pinmame.output.gi"}
 	register_seed = load_json(REGISTER_SEED_PATH)
 	return {
-		"format": "pinmame-spatial-audit",
+		"format": "pinmame-spatial-blockers",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
-		"status": "author_ready",
+		"status": "partial",
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": 964.0, "bottom": 2162.0},
@@ -2301,10 +2307,10 @@ def build_spatial_report(definition: dict[str, Any], decisions: dict[str, Any]) 
 			"retained_artifacts": register_seed["retained_artifacts"], **photo_register(),
 		},
 		"projections": PROJECTIONS,
-		"unresolved": [],
-		"blockers": [],
+		"unresolved_geometry": aimed_lamps.unresolved(SPOTLIGHT),
 		"promotion_decision": (
-			"author_ready: every used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled "
+			"partial: the shade of Rudy's spotlight can be turned, no factory source shows its mounting, and three machines have it 0.040 apart, "
+			"so its place is observed only. Every other used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled "
 			"not-applicable record, every placement the factory drawings mark agrees with its callout, and the definition carries "
 			"no conflict."
 		),
@@ -2317,7 +2323,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines = [
 		"# FunHouse (Williams, 1990) spatial review",
 		"",
-		f"Status: {report['status']}. The physical machine record lives at `machines/author-ready/williams/funhouse-1990.json`.",
+		f"Status: {report['status']}. The physical machine record lives at `machines/partial/williams/funhouse-1990.json`.",
 		"",
 		f"The matching source is the retained known-working `Funhouse (Williams 1990)_1.3.vpx` at SHA-256 `{TABLE_SHA256}`. Its embedded script at SHA-256 `{SCRIPT_SHA256}` is the runtime and causality authority. Exact playfield bounds are `{TABLE_BOUNDS}`, and every canonical coordinate is x/964 and y/2162 rounded to at most six fractional places.",
 		"",
@@ -2397,6 +2403,10 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		lines.append(f"- Outputs with a controlled `{reason}` record: {len(bindings)}")
 	lines += [
 		"",
+		"## Open",
+		"",
+		*(f"- `{item['id']}`: {item['reason']}" for item in report["unresolved_geometry"]),
+		"",
 		"## Promotion decision",
 		"",
 		report["promotion_decision"],
@@ -2424,18 +2434,18 @@ def generate(root: Path = ROOT) -> Path:
 	report = build_spatial_report(definition, decisions)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
-	stale_partial = root / PARTIAL_PATH.relative_to(ROOT)
-	if stale_partial.exists():
-		stale_partial.unlink()
+	stale_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
+	if stale_path.exists():
+		stale_path.unlink()
 	return root / DEFINITION_PATH.relative_to(ROOT)
 
 
 def check(root: Path = ROOT) -> None:
 	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
 	seed_path = root / SEED_PATH.relative_to(ROOT)
-	stale_partial_path = root / PARTIAL_PATH.relative_to(ROOT)
-	if stale_partial_path.exists():
-		raise RuntimeError(f"Stale FunHouse partial definition is still present: {stale_partial_path}")
+	stale_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
+	if stale_path.exists():
+		raise RuntimeError(f"Stale author-ready FunHouse definition is still present: {stale_path}")
 	if not definition_path.is_file():
 		raise RuntimeError(f"FunHouse definition is missing: {definition_path}")
 	if not seed_path.is_file():

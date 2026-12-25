@@ -13,11 +13,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -11651,7 +11653,7 @@
       "kind": "gi",
       "label": "Rudy / Backglass G.I.",
       "physical": {
-        "notes": "General-illumination string 2. The L-9 ROM's T.6 G.I. test changes public G.I. 1 alone while it shows RUDY / BACKGLASS, and on Start prints WHT-ORN ORN / P.F. J120-8 120-2 / B.B. J121-8 121-2 / F109 5 AMP S.B. / DRIVER Q10. The printed row of the same number reads 2-40 \"02 Front Playfield G.I.\" and handbook \"02 Front Playfield, White-Violet, J119-1, Q10\". The handbook keeps its transistor column in string order (Q18, Q10, Q14, Q16, Q12 for strings 1-5), but its rows 02, 04 and 05 carry their names, wires and pins one string out of place, and the 2-40 list, which prints only number, bulb and name, puts the same names in the same rows: on the power driver board Q10 drives orange (J120-2/J120-8), Q16 green (J120-5/J120-10) and Q12 violet (J120-6/J120-11 and the J119 cabinet branch), and the ROM's T.6 test prints exactly those wires, pins and fuses for public strings 1, 3 and 4. The name follows the wire: \"Front Playfield\" (white-violet, J119-1) is public 4, \"Center Backglass / Right Rear Playfield\" (white-orange, J120-8) is public 1, and \"Top Playfield\" (white-green, J120-10) stands where the ROM names public 3 BACKGLASS CENTER. This is a wiring-detail misprint of the kind Terminator 2's tables carry, not a disagreement about the machine. The retained script's runtime region is Rudy (Case 1). Insert-panel connector: J121-2. It feeds the spotlight that lights Rudy's face and the lower part of the backbox insert panel: an owner traced both to the orange/white-orange pair on J120-2/J120-8 and fuse F109 (Pinside). The spotlight is the retained table's RudyShade Light under its pShade1/pShade2 lamp-shade primitives at the front right of Rudy. The same orange and white-orange leads feed two bulbs that stand behind the upright sign panel at the rear, between its three flasher domes, which a photograph of the panel from behind shows lit. The table models no bulb there; its RudySign1 and RudySign2, which the script's Case 1 also drives, are the f_refl glows of those two on the panel. They are measured along the panel in the view from behind and projected onto it; their glow in a view from the front agrees within 0.01. The backbox branch is not placed, and no source counts its bulbs, so no quantity is asserted."
+        "notes": "General-illumination string 2. The L-9 ROM's T.6 G.I. test changes public G.I. 1 alone while it shows RUDY / BACKGLASS, and on Start prints WHT-ORN ORN / P.F. J120-8 120-2 / B.B. J121-8 121-2 / F109 5 AMP S.B. / DRIVER Q10. The printed row of the same number reads 2-40 \"02 Front Playfield G.I.\" and handbook \"02 Front Playfield, White-Violet, J119-1, Q10\". The handbook keeps its transistor column in string order (Q18, Q10, Q14, Q16, Q12 for strings 1-5), but its rows 02, 04 and 05 carry their names, wires and pins one string out of place, and the 2-40 list, which prints only number, bulb and name, puts the same names in the same rows: on the power driver board Q10 drives orange (J120-2/J120-8), Q16 green (J120-5/J120-10) and Q12 violet (J120-6/J120-11 and the J119 cabinet branch), and the ROM's T.6 test prints exactly those wires, pins and fuses for public strings 1, 3 and 4. The name follows the wire: \"Front Playfield\" (white-violet, J119-1) is public 4, \"Center Backglass / Right Rear Playfield\" (white-orange, J120-8) is public 1, and \"Top Playfield\" (white-green, J120-10) stands where the ROM names public 3 BACKGLASS CENTER. This is a wiring-detail misprint of the kind Terminator 2's tables carry, not a disagreement about the machine. The retained script's runtime region is Rudy (Case 1). Insert-panel connector: J121-2. It feeds the spotlight that lights Rudy's face and the lower part of the backbox insert panel: an owner traced both to the orange/white-orange pair on J120-2/J120-8 and fuse F109 (Pinside). The spotlight is the retained table's RudyShade Light under its pShade1/pShade2 lamp-shade primitives at the front right of Rudy. The same orange and white-orange leads feed two bulbs that stand behind the upright sign panel at the rear, between its three flasher domes, which a photograph of the panel from behind shows lit. The table models no bulb there; its RudySign1 and RudySign2, which the script's Case 1 also drives, are the f_refl glows of those two on the panel. They are measured along the panel in the view from behind and projected onto it; their glow in a view from the front agrees within 0.01. The backbox branch is not placed, and no source counts its bulbs, so no quantity is asserted. Rudy's spotlight: a lamp shade that can be turned on the screw that holds it. It stands differently on 3 machines, up to 0.040 apart; the limit is 0.025. The machines stand 0.030 (machine 204858), 0.008 (machine 224940), 0.011 (machine 225284) from the place (0.76868, 0.317499). It was read once on each photograph. On machine 204858 the shade hangs on the post of the clear plastic, on the two others on a screw of its own. No factory source shows how it is mounted: the parts pages of the operations manual (printed pages 2-17 to 2-35) show neither the shade nor its post. Its place is therefore observed only. The screw in its tab is at (0.831, 0.32), up to 0.005 apart on 2 machines."
       },
       "provenance": {
         "source_refs": [
@@ -11676,9 +11678,10 @@
                 "vpx-script.fh-1-3",
                 "runtime.funhouse.fh-l9.gi-test",
                 "forum.pinside.funhouse-gi-orange-string",
-                "photo.pinside.funhouse-playfield-swap-3"
+                "photo.pinside.funhouse-playfield-swap-3",
+                "photos.funhouse-spotlight.2026-12-25"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11718,7 +11721,7 @@
             "y": 0.097
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-Alpha power driver board",
@@ -12707,6 +12710,15 @@
       "locator": "One hash-pinned LibPinMAME harness run of fh_l9 from empty NVRAM (scenario tools/harness-scenarios/wpc-alpha/fh-gi-test.json) that steps T.6 GEN'L. ILLUM. through all illumination and then each circuit; every brightness step changes one public G.I. output alone while the ROM names it, and Start then Up show its wires, playfield and backbox pins, fuse and driver: public 0 BACKGLASS UPPER (WHT-BRN BRN, J120-7/120-1, J121-7/121-1, F110, Q18), 1 RUDY / BACKGLASS (WHT-ORN ORN, J120-8/120-2, J121-8/121-2, F109, Q10), 2 REAR PLAYFIELD (WHT-YEL YEL, J120-9/120-3, J121-9/121-3, F108, Q14), 3 BACKGLASS CENTER (WHT-GRN GRN, J120-10/120-5, J121-10/121-5, F107, Q16), 4 FRONT PLAYFIELD (WHT-VIO VIO, J120-11/120-6, J121-11/121-6, F106, Q12).",
       "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
       "uri": "internal:evidence/runtime/wpc-alpha/funhouse-fh_l9-gi-test.json"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "The owners and sellers who posted the photographs on Pinside",
+      "id": "photos.funhouse-spotlight.2026-12-25",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of three machines (Pinside market ads 204858, 224940 and 225284, https://pinside.com/pinball/market/classifieds/ad/<number>), retained under review-artifacts/funhouse-1990/photographs-spotlight/; sources.json there gives the address of each and manifest.json its SHA-256.",
+      "uri": "https://pinside.com/pinball/machine/funhouse"
     },
     {
       "acquired_at": "2026-10-23T00:00:00Z",

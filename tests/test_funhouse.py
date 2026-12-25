@@ -12,8 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-DEFINITION_PATH = ROOT / "machines" / "author-ready" / "williams" / "funhouse-1990.json"
-STALE_PARTIAL_PATH = ROOT / "machines" / "partial" / "williams" / "funhouse-1990.json"
+DEFINITION_PATH = ROOT / "machines" / "partial" / "williams" / "funhouse-1990.json"
+STALE_PATH = ROOT / "machines" / "author-ready" / "williams" / "funhouse-1990.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "funhouse-1990.json"
 CALLOUT_SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "funhouse-1990-callouts.json"
 REGISTER_SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "funhouse-1990-photo-register.json"
@@ -62,12 +62,12 @@ class FunHouseDefinitionTests(unittest.TestCase):
 		cls.lamps = bindings(cls.definition, "outputs", "pinmame.output.lamp")
 		cls.gi = bindings(cls.definition, "outputs", "pinmame.output.gi")
 
-	def test_author_ready_identity(self) -> None:
+	def test_identity_and_coverage(self) -> None:
 		self.assertEqual(2, self.definition["schema_version"])
-		self.assertEqual("author_ready", self.definition["coverage"]["status"])
-		self.assertEqual([], self.definition["coverage"]["missing"])
-		self.assertEqual({"validated"}, set(self.definition["coverage"]["dimensions"].values()))
-		self.assertFalse(STALE_PARTIAL_PATH.exists())
+		self.assertEqual("partial", self.definition["coverage"]["status"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual({"spatial_placement": "observed"}, {name: status for name, status in self.definition["coverage"]["dimensions"].items() if status != "validated"})
+		self.assertFalse(STALE_PATH.exists())
 		self.assertEqual("williams.funhouse.1990", self.definition["machine"]["id"])
 		self.assertEqual("Williams", self.definition["machine"]["manufacturer"])
 		self.assertEqual("physical_pinball", self.definition["machine"]["kind"])
@@ -265,7 +265,7 @@ class FunHouseDefinitionTests(unittest.TestCase):
 			self.assertEqual(["cabinet.backglass"], self.gi[address]["roles"])
 		self.assertIn("not a playfield branch", self.gi[3]["physical"]["notes"])
 		for address, count in ((1, 3), (2, 14), (4, 13)):
-			self.assertEqual("validated", self.gi[address]["spatial"]["status"])
+			self.assertEqual("observed" if address == 1 else "validated", self.gi[address]["spatial"]["status"])
 			self.assertEqual(count, len(self.gi[address]["spatial"]["placements"]), address)
 		# Rudy's spotlight is the RudyShade Light; the two others stand behind the rear sign panel, between its flasher domes.
 		spotlight, sign_left, sign_right = self.gi[1]["spatial"]["placements"]
@@ -558,13 +558,13 @@ class FunHouseDefinitionTests(unittest.TestCase):
 		self.assertEqual({0, 1}, {display["controller_index"] for display in self.definition["displays"]})
 		self.assertEqual({"mechanism.rudy-jaw", "mechanism.rudy-eyes", "mechanism.trap-door", "mechanism.step-gate", "mechanism.ramp-diverter", "mechanism.trough-and-shooters", "mechanism.tunnel-kickout", "mechanism.rudys-hideout", "mechanism.dummy-eject-hole", "mechanism.multiball-lock", "mechanism.jet-bumpers", "mechanism.slingshots", "mechanism.flippers"}, {mechanism["id"] for mechanism in self.definition["mechanisms"]})
 
-	def test_every_device_has_a_validated_or_controlled_spatial_record(self) -> None:
+	def test_every_device_but_the_spotlight_has_a_validated_or_controlled_spatial_record(self) -> None:
 		for collection in (self.switches, self.solenoids, self.lamps, self.gi):
 			for device in collection.values():
 				spatial = device["spatial"]
-				self.assertIn(spatial["status"], {"validated", "not_applicable"}, device["id"])
+				self.assertIn(spatial["status"], {"observed"} if device["id"] == self.gi[1]["id"] else {"validated", "not_applicable"}, device["id"])
 				for placement in spatial.get("placements", []):
-					self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
+					self.assertEqual("observed" if placement["id"] == "gi.string-1.emitter" else "validated", placement["provenance"]["status"], placement["id"])
 					for axis in ("x", "y"):
 						self.assertGreaterEqual(placement[axis], 0.0)
 						self.assertLessEqual(placement[axis], 1.0)
@@ -587,7 +587,7 @@ class FunHouseDefinitionTests(unittest.TestCase):
 
 	def test_seed_and_curator_are_deterministic(self) -> None:
 		self.assertEqual(DEFINITION_PATH.read_bytes(), SEED_PATH.read_bytes())
-		self.assertFalse(STALE_PARTIAL_PATH.exists())
+		self.assertFalse(STALE_PATH.exists())
 		import curate_funhouse as curator
 
 		curator.check(ROOT)
@@ -601,11 +601,10 @@ class FunHouseDefinitionTests(unittest.TestCase):
 
 		report = curator.build_spatial_report(*curator.build_with_decisions())
 		self.assertEqual(report, load_json(SPATIAL_REPORT_PATH))
-		self.assertEqual("pinmame-spatial-audit", report["format"])
-		self.assertEqual("author_ready", report["status"])
-		self.assertEqual([], report["blockers"])
+		self.assertEqual("pinmame-spatial-blockers", report["format"])
+		self.assertEqual("partial", report["status"])
+		self.assertEqual(["gi.string-1.emitter"], [item["id"] for item in report["unresolved_geometry"]])
 		self.assertEqual(hashlib.sha256(REGISTER_SEED_PATH.read_bytes()).hexdigest(), report["source_hashes"]["photo_register_seed_sha256"])
-		self.assertEqual([], report["unresolved"])
 		self.assertEqual(36, len(report["excluded_checks"]))
 		self.assertEqual(6, len(report["drawing_measurements"]))
 		self.assertEqual([0, 3], report["general_illumination"]["backbox_only"])
