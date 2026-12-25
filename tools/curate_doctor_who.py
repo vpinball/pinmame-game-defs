@@ -19,6 +19,7 @@ from typing import Any
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 import doctor_who_spatial
 import drawing_callouts
+import photo_camera_stability as stability
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1963,6 +1964,19 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	]
 	for group, item in cameras["groups"].items():
 		lines.append(f"- Pictures at an angle, {group}: {len(item['parts'])} parts on {len(item['photos'])} pictures, limit {item['limit']} ([seed](../../../{cameras['seed']})).")
+	lines += ["", "### Parts on pictures at an angle", "", f"| Part | Offset from its place | {stability.SPREAD_COLUMNS} | Read twice |", "| --- | ---: | ---: | ---: | --- |"]
+	for item in cameras["groups"].values():
+		for name, part in item["parts"].items():
+			move = item["spreads"]["parts"][name]
+			lines.append(f"| {name} | {part.get('offset', '-')} | {move['worst']} | {move['mixed']} | {'yes' if move['read_twice'] else 'no'} |")
+	escape = cameras["groups"]["escape targets"]
+	loose = [name.removeprefix("target ") for name, move in escape["spreads"]["parts"].items() if move["worst"] > escape["limit"]]
+	lines += [
+		"", stability.describe_spreads(), "",
+		f"The photographs alone do not settle ESCAPE targets {', '.join(loose)}: the first figure is beyond the limit of {escape['limit']}. All six keep the table's places. The callouts of the Switch Locations "
+		"drawing confirm targets 1 to 5 (switches 41 to 45). Target 6 (switch 46) has no callout that can be followed, so beside the table's object only the photographs show it.",
+	]
+	lines += [f"\n{group.capitalize()}: {stability.describe_ranges(item['spreads']['lenses'])}" for group, item in cameras["groups"].items()]
 	panel = photos["not_settled_by_photographs"]["back_panel"]
 	lines += ["", "### Bulbs at the panel behind the playfield", "", "| Photograph | Machine | Controls | rms, pixels | Edge beyond the controls | Worst held-out error |", "| --- | --- | ---: | ---: | ---: | --- |"]
 	for key, item in panel["photos"].items():

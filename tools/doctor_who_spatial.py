@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 import drawing_callouts as drawing
+import photo_camera_stability as stability
 import photo_cameras as cameras
 import playfield_register as register
 from build_external_evidence_manifest import check_manifest
@@ -26,7 +27,7 @@ GAME = "dw_l2"
 CALLOUTS = Path("tools/seeds/bally/doctor-who-1992-callouts.json")
 SEEDS = {
 	"register": (Path("tools/seeds/bally/doctor-who-1992-photo-register.json"), "db4fadeee4a0690f883b3bf92d88e63ea64813a68e4b760c5d880f818af14b68"),
-	"cameras": (Path("tools/seeds/bally/doctor-who-1992-cameras.json"), "5512ff73c3e77aa025503acbf4d45e34ef8075883bd6c113d813ce3e35525a2e"),
+	"cameras": (Path("tools/seeds/bally/doctor-who-1992-cameras.json"), "3bf28b221710471cd7a82796481aaa34718e59377c684bb71c28fac5fee2e84c"),
 }
 WIDTH, HEIGHT = 952.965, 2162.0
 # Retained folders under the review-artifacts root, with their manifest digests.
@@ -87,7 +88,7 @@ def resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, floa
 				row.update(x=table[name][0], y=table[name][1], object=check["object"], object_offset=check["offset"])
 		rows[name] = row
 	for group, seed in seeds["cameras"]["groups"].items():
-		located[group] = cameras.evaluate(seed, points)
+		located[group] = {**cameras.evaluate(seed, points), "spreads": stability.spreads(seed, points)}
 		cameras.check_placements(seed, located[group], table)
 		for part, item in seed["parts"].items():
 			if "placement" not in item:
@@ -260,8 +261,8 @@ def summary(definition: dict[str, Any], root: Path) -> dict[str, Any]:
 			"positions": results["register"]["positions"],
 		},
 		"photo_cameras": {
-			**entry("cameras"),
-			"groups": {group: {"limit": seed["limit"], "pixel_limit": seed["pixel_limit"], "photos": {key: {**results["cameras"][group]["photos"][key], "board": photo["board"], "locator": photo["locator"], "image_sha256": photo["image"]["sha256"]} for key, photo in seed["photos"].items()}, "parts": results["cameras"][group]["parts"]} for group, seed in views["groups"].items()},
+			**entry("cameras"), "second_reads_by": views["second_reads_by"],
+			"groups": {group: {"limit": seed["limit"], "pixel_limit": seed["pixel_limit"], "photos": {key: {**results["cameras"][group]["photos"][key], "board": photo["board"], "locator": photo["locator"], "image_sha256": photo["image"]["sha256"]} for key, photo in seed["photos"].items()}, "parts": results["cameras"][group]["parts"], "spreads": results["cameras"][group]["spreads"]} for group, seed in views["groups"].items()},
 		},
 		"not_settled_by_photographs": {"ramp_gate": ramp_gate(seeds), "back_panel": back_panel(seeds)},
 		"measured_parts": MEASURED_PART, "follows": FOLLOWS, "socket_without_table_light": ADDED,

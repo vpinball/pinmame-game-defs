@@ -313,6 +313,17 @@ class DoctorWhoTests(unittest.TestCase):
 		self.assertGreater(abs(left["A2"]["x"] - left["A4"]["x"]), 0.02)
 		self.assertGreater(spatial.ramp_gate(spatial.read_seeds(ROOT))["beyond_controls"], 0.05)
 
+	def test_the_report_says_which_escape_targets_the_photographs_do_not_settle(self) -> None:
+		groups = load(SPATIAL_REPORT_PATH)["photo_measurements"]["photo_cameras"]["groups"]
+		loose = {name: move for group in groups.values() for name, move in group["spreads"]["parts"].items() if move["worst"] > group["limit"]}
+		self.assertEqual({f"target {number}" for number in (1, 2, 3, 4, 6)}, set(loose))
+		self.assertEqual({"target 3", "target 6"}, {name for name, move in loose.items() if move["read_twice"]})
+		callouts = load(ROOT / spatial.CALLOUTS)
+		for number in range(41, 46):
+			self.assertIn(f"switch.matrix-{number}.sensor", callouts["checks"])
+		self.assertIn("switch.matrix-46.sensor", callouts["excluded_checks"])
+		self.assertIn("do not settle ESCAPE targets 1, 2, 3, 4, 6:", SPATIAL_REPORT_PATH.with_suffix(".md").read_text(encoding="utf-8"))
+
 	def test_a_moved_reading_or_table_object_is_refused(self) -> None:
 		seeds = spatial.read_seeds(ROOT)
 		table = drawing_callouts.placements_of(self.definition)

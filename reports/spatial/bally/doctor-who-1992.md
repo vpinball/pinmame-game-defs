@@ -30,6 +30,33 @@ A placement is validated when its own callout on the factory location drawing (e
 - Pictures at an angle, escape targets: 6 parts on 3 pictures, limit 0.025 ([seed](../../../tools/seeds/bally/doctor-who-1992-cameras.json)).
 - Pictures at an angle, mini-playfield: 8 parts on 2 pictures, limit 0.02 ([seed](../../../tools/seeds/bally/doctor-who-1992-cameras.json)).
 
+### Parts on pictures at an angle
+
+| Part | Offset from its place | Farthest from its place | With the readers' own points | Read twice |
+| --- | ---: | ---: | ---: | --- |
+| target 1 | 0.02 | 0.03 | 0.026 | no |
+| target 2 | 0.022 | 0.032 | 0.028 | no |
+| target 3 | 0.009 | 0.028 | 0.014 | yes |
+| target 4 | 0.021 | 0.029 | 0.025 | no |
+| target 5 | 0.018 | 0.024 | 0.021 | no |
+| target 6 | 0.012 | 0.035 | 0.015 | yes |
+| button 1 | 0.012 | 0.013 | 0.013 | no |
+| button 2 | 0.008 | 0.01 | 0.009 | no |
+| button 3 | 0.004 | 0.006 | 0.005 | no |
+| button 4 | 0.002 | 0.005 | 0.004 | no |
+| button 5 | 0.008 | 0.012 | 0.011 | no |
+| arch left | - | 0.002 | 0.001 | no |
+| arch middle | - | 0.002 | 0.001 | no |
+| arch right | - | 0.003 | 0.002 | no |
+
+The last two columns say how far a part can lie from its recorded place, which is the table's or the drawing's where the camera seed names one. Both try every lens. The first moves all reads the worst way at once, by the largest difference between two readers, or by one pixel where the part was read once; the second takes the readers' own points in every mixture, so a part that was read once only feels the lenses.
+
+The photographs alone do not settle ESCAPE targets 1, 2, 3, 4, 6: the first figure is beyond the limit of 0.025. All six keep the table's places. The callouts of the Switch Locations drawing confirm targets 1 to 5 (switches 41 to 45). Target 6 (switch 46) has no callout that can be followed, so beside the table's object only the photographs show it.
+
+Escape targets: The focal lengths tried, in lengths of each photograph's long side: `E1` 0.806 to 0.842; `E2` 0.804 to 0.831; `B3` 0.703 to 1.041. A range ends where the residual of the controls has grown by 10 %.
+
+Mini-playfield: The focal lengths tried, in lengths of each photograph's long side: `B1` 0.943 to 1.065; `B2` 1.078 to 1.236. A range ends where the residual of the controls has grown by 10 %.
+
 ### Bulbs at the panel behind the playfield
 
 | Photograph | Machine | Controls | rms, pixels | Edge beyond the controls | Worst held-out error |
