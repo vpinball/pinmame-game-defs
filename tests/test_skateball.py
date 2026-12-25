@@ -366,6 +366,23 @@ class SkateballTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             skateball_spatial_report.cameras(altered)
 
+    def test_the_spinner_holds_with_other_lenses_and_reads(self) -> None:
+        raised = skateball_spatial_report.cameras(self.definition)
+        self.assertEqual(["spinner-plate"], list(raised["stability"]))
+        plate = raised["stability"]["spinner-plate"]
+        self.assertEqual(8.0, plate["read_error_pixels"])
+        self.assertLessEqual(max(plate["worst"], plate["mixed"]), 0.01)
+        # Two of the three photographs do not hold it.
+        self.assertGreater(raised["stability_on_two_photographs"]["spinner-plate"]["worst"], raised["limit"])
+        seed = load(skateball_spatial_report.CAMERA_PATH)
+        self.assertEqual({"original-a-rear", "original-a-top", "original-b-rear"}, set(seed["parts"]["spinner-plate"]["reads"]))
+        del seed["parts"]["spinner-plate"]["reads"]["original-a-rear"]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "cameras.json"
+            path.write_text(json.dumps(seed), encoding="utf-8")
+            with mock.patch.object(skateball_spatial_report, "CAMERA_PATH", path), self.assertRaisesRegex(ValueError, "other lenses and reads"):
+                skateball_spatial_report.cameras(self.definition)
+
     def test_game_text_is_utf8_without_replacement_characters(self) -> None:
         def check(content: bytes) -> None:
             self.assertNotIn("\ufffd", content.decode("utf-8"))
@@ -533,6 +550,14 @@ class SkateballTests(unittest.TestCase):
         sources = {source["id"]: source for source in self.spatial["sources"]}
         for number in ("022", "026"):
             self.assertEqual(sources[f"human-review.skateball.photo-{number}"]["sha256"], sha(root / f"skateball-1980/photos/photo-{number}.jpg"))
+        reads = root / "skateball-1980/photo-reads-second"
+        content = manifest.canonical_bytes(manifest.build_manifest(reads, "skatebll")) + b"\n"
+        self.assertEqual(content, (reads / "manifest.json").read_bytes())
+        self.assertEqual(skateball_spatial_report.SECOND_READS_MANIFEST, hashlib.sha256(content).hexdigest())
+        photos = load(skateball_spatial_report.CAMERA_PATH)["photos"]
+        first, second = ({item["photo"]: item["pixel"] for item in load(reads / f"reader-{number}/reads.json").values()} for number in (1, 2))
+        self.assertEqual(second, {key: photo["second_reads"]["spinner-plate"] for key, photo in photos.items()})
+        self.assertEqual(first["original-a-rear"], photos["original-a-rear"]["reads"]["spinner-plate"])
         audit = self.spatial["supplemental_vpw_audit"]
         for stem in ("component_inventory", "component_map", "isolated_profiles"):
             relative = audit[f"{stem}_path"]

@@ -2,7 +2,7 @@
 
 Coverage: **author ready**. Promoted: photographs of real boards confirm or give every placement, and no used playfield device is unplaced.
 
-The retained VPX table SHA-256 is `ddbcae8cdc87ccdd7305f02ad853bd039d4b6489b25bcd2b82c0c8e03e07fb02`; script `79336a53246582251087cd3a0892fe0e228737ea9e626813e2010bdcd65928c7`; extraction manifest `974f9fa675b77a99956f9d048cf5e426abbbef56bf13590cfc03043de98bbc0b` (806 files, 30137552 bytes). The machine definition is `56a1d4feecb94f225e9ecf679e3aac20d8d288ad72ce71c510b84eadab5ea1d6` and spatial seed `2e11de47e49c6b49281b07abb3b4e346fb54416a9d51626498de4d3f9ce64304`.
+The retained VPX table SHA-256 is `ddbcae8cdc87ccdd7305f02ad853bd039d4b6489b25bcd2b82c0c8e03e07fb02`; script `79336a53246582251087cd3a0892fe0e228737ea9e626813e2010bdcd65928c7`; extraction manifest `974f9fa675b77a99956f9d048cf5e426abbbef56bf13590cfc03043de98bbc0b` (806 files, 30137552 bytes). The machine definition is `18438bd6f3d0b2bfddfb7ec90c08807915761bf53aacec16414b49ede69e2905` and spatial seed `2e11de47e49c6b49281b07abb3b4e346fb54416a9d51626498de4d3f9ce64304`.
 
 VPX player view: x = raw_x / 952, y = raw_y / 1974, rounded to six decimals. Wall points use the arithmetic mean of all drag points; reset-coil points use the arithmetic mean of raw target centers. These are the retained table's own points. skateball-1980-photo-register.json and skateball-1980-cameras.json confirm them on photographs of real boards or replace them with measured points.
 
@@ -32,7 +32,9 @@ These positions lie outside the controls of a photograph and are accepted by the
 
 ## The spinner, above the board
 
-`tools/seeds/bally/skateball-1980-cameras.json` solves the cameras of three photographs of two original boards from flat inserts and lane slots. The caps of the three bumpers, which also stand above the board, are the check: they land 0.005, 0.008, 0.007 from the bumpers. The middle of the spinner's plate lands at (0.855, 0.181), 57 table units above the wood and 0.004 from the table's Spinner object, whose place is kept.
+`tools/seeds/bally/skateball-1980-cameras.json` solves the cameras of three photographs of two original boards from flat inserts and lane slots. The caps of the three bumpers, which also stand above the board, are the check: they land 0.005, 0.008, 0.007 from the bumpers. The middle of the spinner's plate lands at (0.857, 0.18), 55 table units above the wood and 0.004 from the table's Spinner object, whose place is kept.
+
+Two photographs alone would not hold it: with the lenses named below and the reads off by one pixel they put the plate up to 0.04 from the object, over the limit of 0.02. So it was read on the third photograph too, and by a second reader on all three. With focal lengths up to 5 per cent shorter and longer, with and without distortion, and all reads off by the largest difference between the two readers, 8.0 pixels, in the worst directions, it stays within 0.009; over every mixture of the two readers' reads within 0.005.
 
 ## Decisions
 
@@ -56,4 +58,4 @@ These positions lie outside the controls of a photograph and are accepted by the
 - `wall-centroid`: `switch:36`, `switch:37`.
 - `wall-contact-projection`: `switch:17`.
 
-Retained evidence: `manuals/by-machine/bally.skateball.1980/` for the originals, rendered pages, OCR and the photographs in `pinside/`; `vpx-sources/bally/skateball-1980/` for the table and its extraction; `review-artifacts/skateball-1980/photo-reads/` for the complete readings of the photographs with the readers' instructions.
+Retained evidence: `manuals/by-machine/bally.skateball.1980/` for the originals, rendered pages, OCR and the photographs in `pinside/`; `vpx-sources/bally/skateball-1980/` for the table and its extraction; `review-artifacts/skateball-1980/photo-reads/` for the complete readings of the photographs with the readers' instructions, and `photo-reads-second/` beside it for the two later readings of the spinner's plate.

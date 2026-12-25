@@ -16,6 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 import bally_board_register as register  # noqa: E402
+import photo_camera_stability  # noqa: E402
 import photo_cameras  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256  # noqa: E402
 
@@ -28,6 +29,7 @@ GAME = "skateball-1980"
 REGISTER_SEED = "tools/seeds/bally/skateball-1980-photo-register.json"
 CAMERA_SEED = "tools/seeds/bally/skateball-1980-cameras.json"
 REGISTER_PATH, CAMERA_PATH = ROOT / REGISTER_SEED, ROOT / CAMERA_SEED
+SECOND_READS_MANIFEST = "bfee58dbce4c4ab86a4df45c96435cc8c470901eaf7563f028bc43daf42f9a31"
 
 
 def cameras(definition: dict) -> dict:
@@ -37,6 +39,16 @@ def cameras(definition: dict) -> dict:
     recorded = register.placements(definition)
     result = photo_cameras.evaluate(seed, {**ground, **recorded})
     photo_cameras.check_placements(seed, result, recorded)
+    # The caps only check the cameras. The spinner rests on them, so it also has to stay in place under other lenses and reads.
+    placed = {name: part for name, part in seed["parts"].items() if "placement" in part}
+    result["stability"] = photo_camera_stability.evaluate({**seed, "parts": placed}, {**ground, **recorded})
+    for name, item in result["stability"].items():
+        if max(item["worst"], item["mixed"]) > seed["limit"]:
+            raise ValueError(f"{name}: other lenses and reads put it up to {item['worst']} from its place")
+    # The same test on the two photographs that show the plate best, with the reads off by one pixel, says why the third is needed.
+    plate = {**placed["spinner-plate"], "reads": {key: placed["spinner-plate"]["reads"][key] for key in ("original-a-top", "original-b-rear")}}
+    photos = {key: {**photo, "second_reads": photo["reads"]} for key, photo in seed["photos"].items()}
+    result["stability_on_two_photographs"] = photo_camera_stability.evaluate({**seed, "photos": photos, "parts": {"spinner-plate": plate}}, {**ground, **recorded})
     return result
 
 
@@ -112,7 +124,8 @@ def build_report(definition: dict, seed: dict, definition_hash: str, seed_hash: 
                           "manual_sha256": "0758b23c3d33b28c06be006ba768151075b0f31ae9cddad6739e6c5ab7513a1a",
                           "schematic_sha256": "1a16295a490fb6b3b00c9a88e829dbe9ee0aa3577c3b050dd0159406e241c91c",
                           "photographs": {source["id"]: source["sha256"] for source in definition["sources"] if source["id"].startswith(("photo.", "human-review.skateball."))},
-                          "photo_register_seed_sha256": file_sha256(REGISTER_PATH), "camera_seed_sha256": file_sha256(CAMERA_PATH)},
+                          "photo_register_seed_sha256": file_sha256(REGISTER_PATH), "camera_seed_sha256": file_sha256(CAMERA_PATH),
+                          "spinner_reads_manifest_sha256": SECOND_READS_MANIFEST},
         "extraction": {"file_count": seed["extraction_file_count"], "total_bytes": seed["extraction_total_bytes"],
                        "vpxtool": "vpxtool git:v0.33.3", "bounds": seed["bounds"],
                        "external_path": "vpx-sources/bally/skateball-1980/extracted-vpxtool"},
@@ -136,6 +149,7 @@ def build_report(definition: dict, seed: dict, definition_hash: str, seed_hash: 
         "## The spinner, above the board", "",
         f"`{CAMERA_SEED}` solves the cameras of three photographs of two original boards from flat inserts and lane slots. The caps of the three bumpers, which also stand above the board, are the check: they land "
         + ", ".join(f"{raised['parts'][name]['offset']}" for name in ("cap-left", "cap-right", "cap-bottom")) + f" from the bumpers. The middle of the spinner's plate lands at ({raised['parts']['spinner-plate']['x']}, {raised['parts']['spinner-plate']['y']}), {raised['parts']['spinner-plate']['height']} table units above the wood and {raised['parts']['spinner-plate']['offset']} from the table's Spinner object, whose place is kept.", "",
+        f"Two photographs alone would not hold it: with the lenses named below and the reads off by one pixel they put the plate up to {raised['stability_on_two_photographs']['spinner-plate']['worst']} from the object, over the limit of {raised['limit']}. So it was read on the third photograph too, and by a second reader on all three. With focal lengths up to 5 per cent shorter and longer, with and without distortion, and all reads off by the largest difference between the two readers, {raised['stability']['spinner-plate']['read_error_pixels']} pixels, in the worst directions, it stays within {raised['stability']['spinner-plate']['worst']}; over every mixture of the two readers' reads within {raised['stability']['spinner-plate']['mixed']}.", "",
         "## Decisions", "",
         "- **Replaced table positions**: " + ", ".join(f"`{name}`" for name in sorted(replaced)) + ". The table has only the middle of a wall there. The three contacts of switch 17 at the drop-target banks stand in the stubs of the slots; the slingshot switches and kicker arms in their own slots and holes.",
         "- **Drop targets and bank resets**: the plates divide a bank's slot evenly. The register reads the two ends of each slot on the playfield picture and on both sides of the reproduction board and works out the middle of each plate; the feet of standing targets on two photographs from above agree. Each reset coil is under its bank and is placed at the bank's middle target.",
@@ -147,7 +161,7 @@ def build_report(definition: dict, seed: dict, definition_hash: str, seed_hash: 
         f"- The VPW 1.0 recreation (table SHA-256 `{seed['supplemental_vpw_audit']['table_sha256']}`) is based on a mod of the same table and is not used for any position.", "",
         "## Derivation of the table positions", "",
         *[f"- `{kind}`: {', '.join(f'`{key}`' for key in sorted(keys))}." for kind, keys in sorted(classes.items())], "",
-        "Retained evidence: `manuals/by-machine/bally.skateball.1980/` for the originals, rendered pages, OCR and the photographs in `pinside/`; `vpx-sources/bally/skateball-1980/` for the table and its extraction; `review-artifacts/skateball-1980/photo-reads/` for the complete readings of the photographs with the readers' instructions.", "",
+        "Retained evidence: `manuals/by-machine/bally.skateball.1980/` for the originals, rendered pages, OCR and the photographs in `pinside/`; `vpx-sources/bally/skateball-1980/` for the table and its extraction; `review-artifacts/skateball-1980/photo-reads/` for the complete readings of the photographs with the readers' instructions, and `photo-reads-second/` beside it for the two later readings of the spinner's plate.", "",
     ]
     return report, "\n".join(lines)
 

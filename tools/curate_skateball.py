@@ -153,7 +153,7 @@ def matrix_switch(number: int, evidence: dict) -> dict:
     if number == 8:
         notes += ["The placement is the outhole cut-out in the front edge of the board, measured on photographs of an original and a reproduction board. The table has only a helper that destroys the ball below it."]
     if number == 33:
-        notes += ["The spinner hangs between two posts above the board, so its place needs two views: three photographs put its plate 0.004 from the table's Spinner object, 57 table units above the wood. The linkage to the switch below runs through a hole beside its left post."]
+        notes += ["The spinner hangs between two posts above the board, so its place needs two views: three photographs of two boards put its plate 0.004 from the table's Spinner object, 55 table units above the wood, and it stays within 0.01 with other lenses and a second reader's reads. The linkage to the switch below runs through a hole beside its left post."]
     if number in (36, 37):
         notes += ["Two leaf switches in parallel, one behind each end of the rubber: the rear one in the first slot beside the kicker arm, the front one in a hole of its own. Both are measured on the board's openings and on undersides that show the switches."]
     if number in {2, 3, 4, 20, 21, 22, 23, 24, 26, 27, 28}:
