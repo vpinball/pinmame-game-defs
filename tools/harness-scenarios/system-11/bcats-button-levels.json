@@ -1,0 +1,67 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "bcats_l5",
+  "notes": "Bad Cats L-5 Switch Levels test. The host holds the cabinet buttons 82 and 84 at 1, one after the other, and records the name the ROM prints for the matrix position PinMAME copies each to.",
+  "watch_switches": [
+    57,
+    58,
+    82,
+    84
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "stabilize initialized ROM"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "manual down"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "enter diagnostic tests"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "auto up"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "SWITCH LEVELS"
+      ],
+      "max_pulses": 14,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "locate SWITCH LEVELS"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 400,
+      "settle_s": 0.5,
+      "label": "right button held",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 400,
+      "settle_s": 0.5,
+      "label": "left button held",
+      "snapshot_while_held": true
+    }
+  ]
+}

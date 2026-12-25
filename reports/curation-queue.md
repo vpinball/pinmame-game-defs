@@ -277,7 +277,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 271 | 1989 | Night Moves | International Concepts | partial | 13% |
 | 272 | 1989 | Mac Attack | Mr. Game (Italy) | partial | 13% |
 | 273 | 1989 | Motor Show | Mr. Game (Italy) | partial | 13% |
-| 274 | 1989 | Bad Cats | Williams | partial | 75% |
+| 274 | 1989 | Bad Cats | Williams | partial | 94% |
 | 275 | 1989 | Black Knight 2000 | Williams | author_ready | 100% |
 | 276 | 1989 | Earthshaker | Williams | author_ready | 100% |
 | 277 | 1989 | Earthshaker (Sinking Building) | Williams | partial | 75% |

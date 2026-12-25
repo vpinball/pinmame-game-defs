@@ -1,0 +1,558 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "bcats_l5",
+  "notes": "Bad Cats L-5 Switch Levels test. The host holds each matrix address 1-64 at 1 alone, one after another, and records the name the ROM prints for it. PinMAME copies output 12 to 2 and the cabinet buttons 82 and 84 to 57 and 58; here the host drives the matrix positions themselves.",
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "stabilize initialized ROM"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "manual down"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "enter diagnostic tests"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "auto up"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "SWITCH LEVELS"
+      ],
+      "max_pulses": 14,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "locate SWITCH LEVELS"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 1",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 2",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 3",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 4",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 5",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 6",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 7",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 8",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 9",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 10",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 11",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 12",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 13",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 14",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 15",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 16",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 17",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 18",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 19",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 20",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 21",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 22",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 23",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 24",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 25",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 26",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 27",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 28",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 29",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 30",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 31",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 32",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 33",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 34",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 35",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 36",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 37",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 38",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 39",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 40",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 41",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 42",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 43",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 44",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 45",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 46",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 47",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 48,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 48",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 49",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 50",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 51",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 52",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 53",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 54",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 55",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 56",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 57",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 58",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 59,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 59",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 60",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 61",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 62",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 63",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 1300,
+      "settle_s": 0.7,
+      "label": "hold 64",
+      "snapshot_while_held": true
+    }
+  ]
+}

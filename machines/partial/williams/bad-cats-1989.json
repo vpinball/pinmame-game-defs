@@ -8,17 +8,14 @@
     "dimensions": {
       "address_enumeration": "validated",
       "catalog_identity": "validated",
-      "mechanisms": "observed",
-      "physical_wiring": "observed",
-      "recreation_knowledge": "observed",
-      "semantic_naming": "observed",
+      "mechanisms": "validated",
+      "physical_wiring": "validated",
+      "recreation_knowledge": "validated",
+      "semantic_naming": "validated",
       "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
     "missing": [
-      "output_semantics",
-      "mechanism_behavior",
-      "polarity",
       "spatial_placement"
     ],
     "status": "partial"
@@ -369,6 +366,7 @@
       "id": "switch.plumb-bob-tilt",
       "kind": "switch",
       "label": "Plumb Bob Tilt",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet",
         "switch_type": "tilt"
@@ -376,7 +374,8 @@
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -431,6 +430,7 @@
       "id": "switch.c-side-power-a-c-relay-feedback",
       "kind": "switch",
       "label": "C-Side Power A/C Relay Feedback",
+      "normally_closed": false,
       "physical": {
         "location": "backbox",
         "notes": "S11_MUXSW2 overwrites the legacy Ball Roll Tilt address with the state of public solenoid 12.",
@@ -440,7 +440,8 @@
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -495,6 +496,7 @@
       "id": "switch.credit-button",
       "kind": "switch",
       "label": "Credit Button",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet",
         "part_number": "SW-1A-126",
@@ -503,7 +505,8 @@
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -558,6 +561,7 @@
       "id": "switch.right-coin-chute",
       "kind": "switch",
       "label": "Right Coin Chute",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet",
         "part_number": "27-1092",
@@ -566,7 +570,8 @@
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -621,6 +626,7 @@
       "id": "switch.center-coin-chute",
       "kind": "switch",
       "label": "Center Coin Chute",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet",
         "notes": "The switch matrix allocates a center coin chute. The US parts list specifies it as unfitted.",
@@ -629,7 +635,8 @@
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -684,6 +691,7 @@
       "id": "switch.left-coin-chute",
       "kind": "switch",
       "label": "Left Coin Chute",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet",
         "part_number": "27-1092",
@@ -692,7 +700,8 @@
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -747,6 +756,7 @@
       "id": "switch.slam-tilt",
       "kind": "switch",
       "label": "Slam Tilt",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet",
         "part_number": "27-1066",
@@ -755,7 +765,8 @@
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -810,6 +821,7 @@
       "id": "switch.high-score-reset",
       "kind": "switch",
       "label": "High Score Reset",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet",
         "part_number": "27-1008",
@@ -818,7 +830,8 @@
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -869,16 +882,37 @@
       "id": "switch.playfield-tilt",
       "kind": "switch",
       "label": "Playfield Tilt",
+      "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The factory parts list calls out B-8306-1. The local VPX script does not implement this contact.",
+        "notes": "The factory parts list calls out B-8306-1. The local VPX script does not implement this contact. Position: the tilt contact on the underside. Position extrapolated from photographs of two boards that agree within 0.0063 (under3: 0.1344 beyond its controls, 3 controls held out over 0.4169, worst error 0.0111; under4: 0.1344 beyond its controls, 3 controls held out over 0.4857, worst error 0.0195).",
         "part_number": "B-8306-1",
         "switch_type": "tilt"
       },
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.playfield-tilt.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.109,
+            "y": 0.897
+          }
         ],
         "status": "validated"
       },
@@ -918,7 +952,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The known-working script holds this switch closed with the single ball resting in the drain trough.",
+        "notes": "The known-working script holds this switch closed with the single ball resting in the drain trough. Position: the middle of the opening in which the outhole's switch and kicker sit. Position extrapolated from photographs of two boards that agree within 0.0029 (bare3: 0.0865 beyond its controls, 2 controls held out over 0.18, worst error 0.005; bare2: 0.0865 beyond its controls, 2 controls held out over 0.18, worst error 0.0041).",
         "part_number": "5647-12133-12",
         "switch_type": "other"
       },
@@ -926,7 +960,27 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.outhole.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.567,
+            "y": 0.944
+          }
         ],
         "status": "validated"
       },
@@ -965,6 +1019,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the slot of the rollover's wire.",
         "part_number": "5647-12073-19",
         "switch_type": "other"
       },
@@ -972,7 +1027,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -983,10 +1039,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -994,7 +1049,7 @@
             "y": 0.125764
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -1031,6 +1086,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the slot of the rollover's wire.",
         "part_number": "5647-12073-19",
         "switch_type": "other"
       },
@@ -1038,7 +1094,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -1049,10 +1106,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1060,7 +1116,7 @@
             "y": 0.126658
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -1097,6 +1153,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the slot of the rollover's wire.",
         "part_number": "5647-12073-19",
         "switch_type": "other"
       },
@@ -1104,7 +1161,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -1115,10 +1173,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1126,7 +1183,7 @@
             "y": 0.126712
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -1163,6 +1220,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the slot of the shooter lane's switch wire. Position extrapolated from photographs of two boards that agree within 0.0014 (bare3: 0.1846 beyond its controls, 30 controls held out over 0.4128, worst error 0.0061; bare2: 0.184 beyond its controls, 30 controls held out over 0.4225, worst error 0.0081).",
         "part_number": "5647-12073-04",
         "switch_type": "other"
       },
@@ -1170,7 +1228,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -1181,10 +1240,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1192,7 +1250,7 @@
             "y": 0.882185
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -1271,6 +1329,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the microswitch on the underside; its actuator comes up at the ramp's entrance, to the right of it.",
         "part_number": "5647-12133-08",
         "switch_type": "other"
       },
@@ -1278,7 +1337,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -1289,18 +1349,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.534686,
-            "y": 0.254646
+            "x": 0.507,
+            "y": 0.242
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -1418,16 +1477,18 @@
       "id": "switch.in-line-fish-target",
       "kind": "switch",
       "label": "In-Line Fish Target",
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "C-12935",
         "location": "playfield",
-        "notes": "A linear moving target operates an opto. The VPW script uses a virtual target to reproduce the opto response.",
+        "notes": "A linear moving target operates an opto. The VPW script uses a virtual target to reproduce the opto response. Position: the cut-out in which the opto board of the linear target stands.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -1438,18 +1499,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.288762,
-            "y": 0.160898
+            "x": 0.256,
+            "y": 0.067
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -1570,6 +1630,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the ball's place in the Doghouse pocket.",
         "part_number": "5647-12073-20",
         "switch_type": "other"
       },
@@ -1577,7 +1638,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -1588,10 +1650,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1599,7 +1660,7 @@
             "y": 0.41632
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -1636,6 +1697,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the microswitch on the underside; the gate that works it hangs in the ramp's entrance, in front and to the right of it.",
         "part_number": "5647-12133-08",
         "switch_type": "other"
       },
@@ -1643,7 +1705,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -1654,18 +1717,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.16319,
-            "y": 0.406624
+            "x": 0.09,
+            "y": 0.377
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -1702,6 +1764,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the ball's place in the garbage-can hole.",
         "part_number": "5647-12133-11",
         "switch_type": "other"
       },
@@ -1709,7 +1772,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -1720,10 +1784,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1731,7 +1794,7 @@
             "y": 0.219803
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -1765,15 +1828,18 @@
       "id": "switch.bird-target-1",
       "kind": "switch",
       "label": "Bird Target 1",
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "C-13239",
         "location": "playfield",
+        "notes": "Position not confirmed: the photographs show the bank as a raised frame below its slot and read the opto boards up to 0.05 from the table's targets, because the frame stands above the board's plane in them; the place is the table's target.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -1829,15 +1895,18 @@
       "id": "switch.bird-target-2",
       "kind": "switch",
       "label": "Bird Target 2",
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "C-13239",
         "location": "playfield",
+        "notes": "Position not confirmed: the photographs show the bank as a raised frame below its slot and read the opto boards up to 0.05 from the table's targets, because the frame stands above the board's plane in them; the place is the table's target.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -1893,15 +1962,18 @@
       "id": "switch.bird-target-3",
       "kind": "switch",
       "label": "Bird Target 3",
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "C-13239",
         "location": "playfield",
+        "notes": "Position not confirmed: the photographs show the bank as a raised frame below its slot and read the opto boards up to 0.05 from the table's targets, because the frame stands above the board's plane in them; the place is the table's target.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -1957,15 +2029,18 @@
       "id": "switch.bird-target-4",
       "kind": "switch",
       "label": "Bird Target 4",
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "C-13239",
         "location": "playfield",
+        "notes": "Position not confirmed: the photographs show the bank as a raised frame below its slot and read the opto boards up to 0.05 from the table's targets, because the frame stands above the board's plane in them; the place is the table's target.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2021,15 +2096,18 @@
       "id": "switch.bird-target-5",
       "kind": "switch",
       "label": "Bird Target 5",
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "C-13239",
         "location": "playfield",
+        "notes": "Position not confirmed: the photographs show the bank as a raised frame below its slot and read the opto boards up to 0.05 from the table's targets, because the frame stands above the board's plane in them; the place is the table's target.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2088,6 +2166,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the slot of the rollover's wire.",
         "part_number": "5647-12073-19",
         "switch_type": "other"
       },
@@ -2095,7 +2174,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2106,10 +2186,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2117,7 +2196,7 @@
             "y": 0.719735
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -2154,6 +2233,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the slot of the rollover's wire.",
         "part_number": "5647-12073-19",
         "switch_type": "other"
       },
@@ -2161,7 +2241,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2172,18 +2253,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.774404,
-            "y": 0.720152
+            "x": 0.773,
+            "y": 0.723
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -2262,6 +2342,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the drilled hole that lets the leaf switch below the board reach the rubber.",
         "part_number": "SW-1A-120",
         "switch_type": "other"
       },
@@ -2269,7 +2350,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2280,10 +2362,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2291,7 +2372,7 @@
             "y": 0.155118
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -2328,6 +2409,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the drilled hole that lets the leaf switch below the board reach the rubber.",
         "part_number": "SW-1A-120",
         "switch_type": "other"
       },
@@ -2335,7 +2417,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2346,18 +2429,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.45413,
-            "y": 0.319447
+            "x": 0.466,
+            "y": 0.319
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -2394,6 +2476,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the slot of the rollover's wire. Position extrapolated from photographs of two boards that agree within 0.0005 (bare3: 0.0366 beyond its controls, 6 controls held out over 0.0812, worst error 0.004; bare2: 0.037 beyond its controls, 6 controls held out over 0.0812, worst error 0.0029).",
         "part_number": "5647-12073-19",
         "switch_type": "other"
       },
@@ -2401,7 +2484,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2412,10 +2496,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2423,7 +2506,7 @@
             "y": 0.722657
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -2460,6 +2543,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the slot of the rollover's wire.",
         "part_number": "5647-12073-19",
         "switch_type": "other"
       },
@@ -2467,7 +2551,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2478,18 +2563,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.848441,
-            "y": 0.720017
+            "x": 0.848,
+            "y": 0.723
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -2523,15 +2607,18 @@
       "id": "switch.milk-target-1",
       "kind": "switch",
       "label": "Milk Target 1",
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "C-13205",
         "location": "playfield",
+        "notes": "Position not confirmed: the photographs show the bank as a raised frame below its slot and read the opto boards up to 0.05 from the table's targets, because the frame stands above the board's plane in them; the place is the table's target.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2587,15 +2674,18 @@
       "id": "switch.milk-target-2",
       "kind": "switch",
       "label": "Milk Target 2",
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "C-13205",
         "location": "playfield",
+        "notes": "Position not confirmed: the photographs show the bank as a raised frame below its slot and read the opto boards up to 0.05 from the table's targets, because the frame stands above the board's plane in them; the place is the table's target.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2651,15 +2741,18 @@
       "id": "switch.milk-target-3",
       "kind": "switch",
       "label": "Milk Target 3",
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "C-13205",
         "location": "playfield",
+        "notes": "Position not confirmed: the photographs show the bank as a raised frame below its slot and read the opto boards up to 0.05 from the table's targets, because the frame stands above the board's plane in them; the place is the table's target.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2718,6 +2811,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the drilled hole that lets the leaf switch below the board reach the rubber.",
         "part_number": "SW-1A-120",
         "switch_type": "other"
       },
@@ -2725,7 +2819,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2736,18 +2831,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.203761,
-            "y": 0.315286
+            "x": 0.19,
+            "y": 0.326
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -2784,6 +2878,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position not confirmed: the switch sits on the ramp above the board and no photograph found shows it from two sides; the place is the table's trigger.",
         "part_number": "5647-12073-21",
         "switch_type": "other"
       },
@@ -2791,7 +2886,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2892,6 +2988,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position not confirmed: the switch sits on the ramp above the board and no photograph found shows it from two sides; the place is the table's trigger.",
         "part_number": "5647-12073-21",
         "switch_type": "other"
       },
@@ -2899,7 +2996,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2955,10 +3053,11 @@
       "id": "switch.seafood-wheel-home",
       "kind": "switch",
       "label": "Seafood Wheel Home",
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "D-12046",
         "location": "playfield",
-        "notes": "In the uninverted matrix public 1 means closed, confirmed by Switch Levels. The factory Wheel Test displays H for an open matrix contact or interrupted opto. VPX simulates the sensor window at steps 0–99 of 200. The physical rest convention and flag width remain unmeasured.",
+        "notes": "The contact opens while the wheel's flag interrupts the opto, and the Wheel Test then shows H. The ROM restarts its count of 200 steps at the moment the contact closes again, so that edge is the wheel's zero and the flag's width does not matter to it. The retained table closes 44 for steps 0–99 of 200, which gives the same edge. Position: the wheel's axis; the opto sits beside the shaft on the motor control board.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -2966,7 +3065,8 @@
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
           "manual.bcats.stepper",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -2977,11 +3077,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations",
-                "manual.bcats.stepper"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2989,7 +3087,7 @@
             "y": 0.510012
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -3527,6 +3625,7 @@
       "id": "switch.right-flipper-lane-change",
       "kind": "switch",
       "label": "Right Flipper Lane Change",
+      "normally_closed": false,
       "physical": {
         "location": "backbox",
         "notes": "Factory parts list identifies a Backbox Interconnect Board optotransistor. PinMAME copies right flipper button 82 into switch 57 each update.",
@@ -3535,7 +3634,8 @@
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -3582,6 +3682,7 @@
       "id": "switch.left-flipper-lane-change",
       "kind": "switch",
       "label": "Left Flipper Lane Change",
+      "normally_closed": false,
       "physical": {
         "location": "backbox",
         "notes": "Factory parts list identifies a Backbox Interconnect Board optotransistor. PinMAME copies left flipper button 84 into switch 58 each update.",
@@ -3590,7 +3691,8 @@
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "pinmame.bcats.46e1a01a"
+          "pinmame.bcats.46e1a01a",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -3682,6 +3784,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the centre of the jet bumper.",
         "part_number": "B-12030-2",
         "switch_type": "other"
       },
@@ -3689,7 +3792,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -3700,10 +3804,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3711,7 +3814,7 @@
             "y": 0.233122
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -3748,6 +3851,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the centre of the jet bumper.",
         "part_number": "B-12030-2",
         "switch_type": "other"
       },
@@ -3755,7 +3859,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -3766,10 +3871,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3777,7 +3881,7 @@
             "y": 0.228766
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -3814,6 +3918,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the centre of the jet bumper.",
         "part_number": "B-12030-2",
         "switch_type": "other"
       },
@@ -3821,7 +3926,8 @@
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -3832,10 +3938,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3843,7 +3948,7 @@
             "y": 0.322176
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -3880,13 +3985,15 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the two drilled holes through which the slingshot's paired leaf switches reach the rubber, the rear one first; both contacts close this one address.",
         "switch_type": "other"
       },
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -3897,18 +4004,31 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.234025,
-            "y": 0.717041
+            "x": 0.21,
+            "y": 0.695
+          },
+          {
+            "id": "switch.left-slingshot.placement-2",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.239,
+            "y": 0.739
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -3945,13 +4065,15 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "Position: the two drilled holes through which the slingshot's paired leaf switches reach the rubber, the rear one first; both contacts close this one address.",
         "switch_type": "other"
       },
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -3962,18 +4084,31 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.672785,
-            "y": 0.717914
+            "x": 0.697,
+            "y": 0.694
+          },
+          {
+            "id": "switch.right-slingshot.placement-2",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.668,
+            "y": 0.739
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -4412,7 +4547,7 @@
   ],
   "knowledge": {
     "path": "knowledge/williams/bad-cats-1989.md",
-    "status": "partial"
+    "status": "complete"
   },
   "machine": {
     "id": "williams.bad-cats.1989",
@@ -4441,16 +4576,17 @@
         "device.outhole-kicker"
       ],
       "assembly_part_number": "B-8039-2",
-      "behavior": "The drain feeds the under-apron runway. A settled ball closes 10. Output 1 kicks it to the manual shooter lane, which has its own switch 14.",
+      "behavior": "A drained ball rolls down the runway under the apron and closes 10. The ROM pulses 1, which lifts it into the manual shooter lane, where it closes 14 until the player plunges it. With 10 still closed the ROM repeats the pulse.",
       "id": "mechanism.trough",
       "kind": "kicker",
       "label": "Outhole and Single-Ball Trough",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.outhole",
@@ -4462,16 +4598,17 @@
         "device.doghouse-kickbig"
       ],
       "assembly_part_number": "C-11987-1",
-      "behavior": "A ball settles in the molded Doghouse pocket and closes 22. The kick arm releases it back to the playfield when 3 pulses.",
+      "behavior": "A ball settles in the molded Doghouse pocket and closes 22. After the award the ROM pulses 3 and the kick arm throws the ball back onto the playfield. When the left return lane has lit the Doghouse the ROM spins the Seafood Wheel first.",
       "id": "mechanism.doghouse",
       "kind": "kicker",
       "label": "Doghouse Kickbig",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.doghouse-kickbig"
@@ -4482,16 +4619,17 @@
         "device.garbage-can-eject"
       ],
       "assembly_part_number": "B-9361-R-5",
-      "behavior": "A ball in the garbage-can eject hole closes Fish Collect 24. Coil 5 kicks the ball out toward the upper playfield.",
+      "behavior": "A ball in the garbage-can hole closes Fish Collect 24. After the award the ROM pulses 5 and the arm kicks the ball out toward the upper playfield.",
       "id": "mechanism.garbage-can",
       "kind": "kicker",
       "label": "Garbage Can Eject",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.fish-collect-eject-hole"
@@ -4502,16 +4640,17 @@
         "device.bird-cage-bank-reset"
       ],
       "assembly_part_number": "C-13116",
-      "behavior": "Five latching blades report their lowered states through C-13239. Reset coil 6 lifts the bank and clears the target states.",
+      "behavior": "Five latching blades report their lowered states through C-13239. A lowered target holds its switch closed. When all five are down the ROM pulses 6, which lifts the bank and opens the switches again. It also pulses 6 when it serves a ball.",
       "id": "mechanism.bird-bank",
       "kind": "drop_target_bank",
       "label": "Five-Bird Drop Target Bank",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.bird-target-1",
@@ -4526,16 +4665,17 @@
         "device.milk-bottle-bank-reset"
       ],
       "assembly_part_number": "C-11223-1",
-      "behavior": "Three latching blades report their lowered states through the C-12559 opto board. Reset coil 4 lifts the bank and clears the target states.",
+      "behavior": "Three latching blades report their lowered states through the C-12559 opto board. A lowered target holds its switch closed. When all three are down the ROM pulses 4, which lifts the bank and opens the switches again. It also pulses 4 when it serves a ball.",
       "id": "mechanism.milk-bank",
       "kind": "drop_target_bank",
       "label": "Three-Milk-Bottle Drop Target Bank",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.milk-target-1",
@@ -4546,16 +4686,17 @@
     {
       "actuators": [],
       "assembly_part_number": "B-13016",
-      "behavior": "The ball moves a sprung target arm through a sensing region. The ROM counts the opto's transitions, and the VPX uses a moving stand-in.",
+      "behavior": "The ball pushes a sprung target arm past an opto, and the spring brings it back. How far it goes reaches the ROM as edges on 19. In the scripted game the first edge lit 25K on the fishbone and the second 50K; slower edges after that lit nothing more but lit the garbage can for the collect.",
       "id": "mechanism.fish-target",
       "kind": "other",
       "label": "Fish Bone-Us Linear Target",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.in-line-fish-target"
@@ -4567,16 +4708,17 @@
         "device.seafood-wheel-winding-1"
       ],
       "assembly_part_number": "C-12036-2",
-      "behavior": "Two phases drive one stepper under an eight-position wheel. Test 08 reports a home opto and a nominal count of 1–200, and spins to the next counterclockwise position.",
+      "behavior": "15 and 16 drive the two windings of one stepper through the D-12046 board, 200 steps for a turn of the wheel with its eight awards. The wheel turns with the order of the two phases. A flag on the wheel interrupts the opto of 44 once a turn, and the ROM starts its count at the moment 44 closes again. Without that edge the count runs to 256 and the Wheel Test reports an error. In the scripted game, where 44 never closed, the ROM drove the wheel for about 0.7 s.",
       "id": "mechanism.wheel",
       "kind": "rotary",
       "label": "Seafood Wheel",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.seafood-wheel-home"
@@ -4588,31 +4730,33 @@
         "device.backbox-woman-motor"
       ],
       "assembly_part_number": "C-13180",
-      "behavior": "The insert-board feature has separate motors for the cat and woman. Test 09 exercises them independently.",
+      "behavior": "Two motors on the insert board move the figures, 9 the cat and 13 the woman with her broom. They run together for a moment after some awards and when the ball goes down an outlane, and test 09 runs them one at a time. Neither reports its position.",
       "id": "mechanism.backbox",
       "kind": "toy",
       "label": "Cat and Broom Animation",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": []
     },
     {
       "actuators": [],
-      "behavior": "The ramp entrance and exit each have a switch. The ramp guides the ball around the rear of the playfield.",
+      "behavior": "The ball swings the gate in the ramp's entrance, whose actuating wire closes 23, and rolls over 41 at the ramp's end. The display shows TIGER RAMP at 23, and the light show runs at 41. The ramp guides the ball around the rear of the playfield.",
       "id": "mechanism.tiger-ramp",
       "kind": "gate",
       "label": "Tiger Ramp Gates",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.enter-tiger-ramp",
@@ -4621,16 +4765,17 @@
     },
     {
       "actuators": [],
-      "behavior": "The Goldfish ramp has separate entrance and exit contacts. The ramp rises above the playfield and returns the ball on its wireform.",
+      "behavior": "The ball swings the gate in the ramp's entrance, whose actuating wire closes 16, and rolls over 43 at its end. The ramp rises above the playfield and returns the ball on its wireform.",
       "id": "mechanism.center-ramp",
       "kind": "gate",
       "label": "Center Ramp Gates",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.enter-center-ramp",
@@ -4642,16 +4787,17 @@
         "device.left-jet-bumper"
       ],
       "assembly_part_number": "B-13123",
-      "behavior": "The skirt closes the bumper contact and its coil snaps the bumper ring down.",
+      "behavior": "The ball tilts the skirt, which closes the contact, and the ROM fires the coil that pulls the ring down.",
       "id": "mechanism.left-jet",
       "kind": "kicker",
       "label": "Left Jet Bumper",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.left-jet-bumper"
@@ -4662,16 +4808,17 @@
         "device.right-jet-bumper"
       ],
       "assembly_part_number": "B-9414",
-      "behavior": "The skirt closes the bumper contact and its coil snaps the bumper ring down.",
+      "behavior": "The ball tilts the skirt, which closes the contact, and the ROM fires the coil that pulls the ring down.",
       "id": "mechanism.right-jet",
       "kind": "kicker",
       "label": "Right Jet Bumper",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.right-jet-bumper"
@@ -4682,16 +4829,17 @@
         "device.lower-jet-bumper"
       ],
       "assembly_part_number": "B-9414",
-      "behavior": "The skirt closes the bumper contact and its coil snaps the bumper ring down.",
+      "behavior": "The ball tilts the skirt, which closes the contact, and the ROM fires the coil that pulls the ring down.",
       "id": "mechanism.lower-jet",
       "kind": "kicker",
       "label": "Lower Jet Bumper",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.lower-jet-bumper"
@@ -4702,16 +4850,17 @@
         "device.left-slingshot"
       ],
       "assembly_part_number": "B-12665",
-      "behavior": "Rubber movement closes the paired switch assembly and the kick arm deforms the rubber outward.",
+      "behavior": "The ball bends the rubber against either of two leaf switches wired to this one address, and the ROM fires the arm that kicks the rubber outward.",
       "id": "mechanism.left-sling",
       "kind": "kicker",
       "label": "Left Slingshot",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.left-slingshot"
@@ -4722,16 +4871,17 @@
         "device.right-slingshot"
       ],
       "assembly_part_number": "B-12665",
-      "behavior": "Rubber movement closes the paired switch assembly and the kick arm deforms the rubber outward.",
+      "behavior": "The ball bends the rubber against either of two leaf switches wired to this one address, and the ROM fires the arm that kicks the rubber outward.",
       "id": "mechanism.right-sling",
       "kind": "kicker",
       "label": "Right Slingshot",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.right-slingshot"
@@ -4740,16 +4890,17 @@
     {
       "actuators": [],
       "assembly_part_number": "C-11626-L-1",
-      "behavior": "The cabinet button operates the power and hold coil circuit. Lane-change monitor 58 follows its actuation.",
+      "behavior": "The cabinet button works the power and hold windings directly while 23 is on. PinMAME copies the button to 58, which the ROM reads for lane change, and publishes 47 and 48 from it.",
       "id": "mechanism.left-flipper",
       "kind": "other",
       "label": "Lower Left Flipper",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.left-flipper-lane-change"
@@ -4758,16 +4909,17 @@
     {
       "actuators": [],
       "assembly_part_number": "C-11626-R-1",
-      "behavior": "The cabinet button operates the power and hold coil circuit. Lane-change monitor 57 follows its actuation.",
+      "behavior": "The cabinet button works the power and hold windings directly while 23 is on. PinMAME copies the button to 57, which the ROM reads for lane change, and publishes 45 and 46 from it.",
       "id": "mechanism.right-flipper",
       "kind": "other",
       "label": "Lower Right Flipper",
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
-          "vpx-script.bcats.unclewilly"
+          "vpx-script.bcats.unclewilly",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.right-flipper-lane-change"
@@ -4808,13 +4960,34 @@
       "label": "Outhole Kicker",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the middle of the opening in which the outhole's switch and kicker sit. Position extrapolated from photographs of two boards that agree within 0.0029 (bare3: 0.0865 beyond its controls, 2 controls held out over 0.18, worst error 0.005; bare2: 0.0865 beyond its controls, 2 controls held out over 0.18, worst error 0.0041).",
         "part_number": "AE-23-800"
       },
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.outhole-kicker.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.567,
+            "y": 0.944
+          }
         ],
         "status": "validated"
       },
@@ -4920,13 +5093,15 @@
       "label": "Doghouse Kickbig",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the Doghouse pocket from which the arm kicks the ball.",
         "part_number": "AE-23-800"
       },
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -4937,10 +5112,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -4948,7 +5122,7 @@
             "y": 0.41632
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Aux Power Driver Board",
@@ -4991,13 +5165,15 @@
       "label": "Milk Bottle Bank Reset",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the middle of the bank's slot; the reset coil lifts the three targets from below.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -5008,18 +5184,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.705048,
-            "y": 0.436739
+            "x": 0.708,
+            "y": 0.436
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Aux Power Driver Board",
@@ -5062,13 +5237,15 @@
       "label": "Garbage Can Eject",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the garbage-can hole from which the arm kicks the ball.",
         "part_number": "AE-23-800"
       },
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -5079,10 +5256,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5090,7 +5266,7 @@
             "y": 0.219803
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Aux Power Driver Board",
@@ -5133,13 +5309,15 @@
       "label": "Bird Cage Bank Reset",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the middle of the bank's slot; the reset coil lifts the five targets from below.",
         "part_number": "AE-24-900"
       },
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -5150,18 +5328,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.108401,
-            "y": 0.502432
+            "x": 0.109,
+            "y": 0.499
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Aux Power Driver Board",
@@ -5332,7 +5509,8 @@
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -5379,20 +5557,419 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "device.playfield-general-illumination-relay",
-      "kind": "relay",
+      "kind": "gi",
       "label": "Playfield General Illumination Relay",
       "physical": {
         "location": "playfield",
-        "notes": "A playfield-mounted C-11998-1 relay switches the playfield illumination. System 11 has no separate public GI-string group.",
-        "part_number": "5580-09555-01"
+        "notes": "This output drives the C-11998-1 relay board below the playfield, whose contacts switch all the general illumination of the playfield. The lights are on while the output is off. System 11 has no separate public group for it. The placements are the sockets found on photographs of two machines; bulbs above the board or in plastics may be missing. `device.playfield-general-illumination-relay.placement-1` is extrapolated from photographs of two boards that agree within 0.0072 (bare3: 0.0087 beyond its controls, 2 controls held out over 0.1167, worst error 0.004; under4: 0.0141 beyond its controls, 2 controls held out over 0.2135, worst error 0.0045). `device.playfield-general-illumination-relay.placement-2` is not confirmed: one photograph of machine IV shows a socket here, while machine III's shows the hole open before the last parts went in and mostly hidden afterwards. `device.playfield-general-illumination-relay.placement-19` is not confirmed: only the photographs of machine III show the socket in its hole; the target bank covers it on machine IV. `device.playfield-general-illumination-relay.placement-20` is not confirmed: only the photographs of machine III show the socket in its hole; the target bank covers it on machine IV. `device.playfield-general-illumination-relay.placement-23` is not confirmed: wires hide most of the socket on all three photographs that show it; the matching hole of the left slingshot holds one. `device.playfield-general-illumination-relay.placement-27` is not confirmed: one photograph of machine IV shows this bumper's cap lit with the general illumination; no other machine was seen lit. `device.playfield-general-illumination-relay.placement-28` is not confirmed: one photograph of machine IV shows this bumper's cap lit with the general illumination; no other machine was seen lit.",
+        "part_number": "5580-09555-01",
+        "quantity": 28
       },
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.playfield-general-illumination-relay.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.185,
+            "y": 0.058
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-2",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.402,
+            "y": 0.069
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-3",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.32,
+            "y": 0.088
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-4",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.197,
+            "y": 0.118
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-5",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.341,
+            "y": 0.13
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-6",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.514,
+            "y": 0.117
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-7",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.595,
+            "y": 0.126
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-8",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.682,
+            "y": 0.127
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-9",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.771,
+            "y": 0.127
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-10",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.861,
+            "y": 0.126
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-11",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.105,
+            "y": 0.254
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-12",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.136,
+            "y": 0.29
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-13",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.855,
+            "y": 0.29
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-14",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.05,
+            "y": 0.358
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-15",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.059,
+            "y": 0.486
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-16",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.059,
+            "y": 0.52
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-17",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.059,
+            "y": 0.549
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-18",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.073,
+            "y": 0.601
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-19",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.749,
+            "y": 0.408
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-20",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.749,
+            "y": 0.434
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-21",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.184,
+            "y": 0.688
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-22",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.213,
+            "y": 0.75
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-23",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.722,
+            "y": 0.688
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-24",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.695,
+            "y": 0.75
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-25",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.153,
+            "y": 0.792
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-26",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.749,
+            "y": 0.792
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-27",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.832319,
+            "y": 0.228766
+          },
+          {
+            "id": "device.playfield-general-illumination-relay.placement-28",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.768695,
+            "y": 0.322176
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "Aux Power Driver Board",
@@ -5427,18 +6004,19 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "device.backbox-general-illumination-relay",
-      "kind": "relay",
+      "kind": "gi",
       "label": "Backbox General Illumination Relay",
       "physical": {
         "location": "backbox",
-        "notes": "The second C-11998-1 relay is on the backbox insert board and switches backbox illumination.",
+        "notes": "This output drives the second C-11998-1 relay board, on the backbox insert board, which switches the backbox illumination. The lights are on while the output is off.",
         "part_number": "5580-09555-01"
       },
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -5496,7 +6074,8 @@
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -5553,7 +6132,8 @@
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -5612,7 +6192,8 @@
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -5663,7 +6244,7 @@
       "label": "Seafood Wheel Winding 2",
       "physical": {
         "location": "playfield",
-        "notes": "Coil 2 of the shared stepper. The brown-violet feed reaches D-12046 J1-5 Input B.",
+        "notes": "Coil 2 of the shared stepper. The brown-violet feed reaches D-12046 J1-5 Input B. Position: the wheel's axis, which the stepper turns.",
         "part_number": "14-7948"
       },
       "provenance": {
@@ -5671,7 +6252,8 @@
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
           "runtime.bcats.l5-service",
-          "manual.bcats.stepper"
+          "manual.bcats.stepper",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -5682,11 +6264,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations",
-                "manual.bcats.stepper"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5694,7 +6274,7 @@
             "y": 0.510012
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Aux Power Driver Board",
@@ -5733,7 +6313,7 @@
       "label": "Seafood Wheel Winding 1",
       "physical": {
         "location": "playfield",
-        "notes": "Coil 1 of the shared stepper. The brown-grey feed reaches D-12046 J1-4 Input A.",
+        "notes": "Coil 1 of the shared stepper. The brown-grey feed reaches D-12046 J1-4 Input A. Position: the wheel's axis, which the stepper turns.",
         "part_number": "14-7948"
       },
       "provenance": {
@@ -5741,7 +6321,8 @@
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
           "runtime.bcats.l5-service",
-          "manual.bcats.stepper"
+          "manual.bcats.stepper",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -5752,11 +6333,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations",
-                "manual.bcats.stepper"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5764,7 +6343,7 @@
             "y": 0.510012
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Aux Power Driver Board",
@@ -5803,13 +6382,15 @@
       "label": "Left Jet Bumper",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the centre of the jet bumper.",
         "part_number": "AE-23-800"
       },
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -5820,10 +6401,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5831,7 +6411,7 @@
             "y": 0.233122
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Aux Power Driver Board",
@@ -5870,13 +6450,15 @@
       "label": "Left Slingshot",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the slot of the slingshot's kick arm.",
         "part_number": "AE-26-1500"
       },
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -5887,18 +6469,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.234025,
-            "y": 0.717041
+            "x": 0.217,
+            "y": 0.717
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Aux Power Driver Board",
@@ -5937,13 +6518,15 @@
       "label": "Right Jet Bumper",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the centre of the jet bumper.",
         "part_number": "AE-23-800"
       },
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -5954,10 +6537,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5965,7 +6547,7 @@
             "y": 0.228766
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Aux Power Driver Board",
@@ -6004,13 +6586,15 @@
       "label": "Right Slingshot",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the slot of the slingshot's kick arm.",
         "part_number": "AE-26-1500"
       },
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -6021,18 +6605,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.672785,
-            "y": 0.717914
+            "x": 0.69,
+            "y": 0.718
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Aux Power Driver Board",
@@ -6071,13 +6654,15 @@
       "label": "Lower Jet Bumper",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the centre of the jet bumper.",
         "part_number": "AE-23-800"
       },
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -6088,10 +6673,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6099,7 +6683,7 @@
             "y": 0.322176
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Aux Power Driver Board",
@@ -6199,7 +6783,8 @@
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
-          "manual.bcats.operations"
+          "manual.bcats.operations",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -6285,6 +6870,7 @@
       "label": "Fish and Trash Flashers",
       "physical": {
         "location": "playfield and backbox",
+        "notes": "Position: the insert of the playfield bulb; the second bulb of the circuit is in the backbox.",
         "part_number": "#906/#89",
         "quantity": 2
       },
@@ -6292,7 +6878,27 @@
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.fish-and-trash-flashers.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx.bcats.unclewilly",
+                "pinside.bcats.undersides"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.278,
+            "y": 0.139
+          }
         ],
         "status": "validated"
       },
@@ -6333,6 +6939,7 @@
       "label": "Tiger Flashers",
       "physical": {
         "location": "playfield and backbox",
+        "notes": "Position not confirmed: the photographs show a dome here, but its height keeps a fit in the board's plane from placing it; the place is the table's light.",
         "part_number": "#906/#89",
         "quantity": 2
       },
@@ -6340,7 +6947,8 @@
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -6402,6 +7010,7 @@
       "label": "Bird Bank Flashers",
       "physical": {
         "location": "playfield and backbox",
+        "notes": "Position not confirmed: the photographs show a dome here, but its height keeps a fit in the board's plane from placing it; the place is the table's light.",
         "part_number": "#906/#89",
         "quantity": 2
       },
@@ -6409,7 +7018,8 @@
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -6471,6 +7081,7 @@
       "label": "Left Tiger Flashers",
       "physical": {
         "location": "playfield and backbox",
+        "notes": "Position not confirmed: the photographs show a dome here, but its height keeps a fit in the board's plane from placing it; the place is the table's light.",
         "part_number": "#906/#89",
         "quantity": 2
       },
@@ -6478,7 +7089,8 @@
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -6540,6 +7152,7 @@
       "label": "Jackpot Flashers",
       "physical": {
         "location": "playfield and backbox",
+        "notes": "No position is recorded: the wiring table gives one #906 on the playfield; no photograph found shows where its bulb stands.",
         "part_number": "#906/#89",
         "quantity": 2
       },
@@ -6547,7 +7160,8 @@
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -6588,6 +7202,7 @@
       "label": "Seafood Flashers",
       "physical": {
         "location": "playfield",
+        "notes": "No position is recorded: the wiring table gives three #906 bulbs near the wheel; the photographs show wedge sockets there that no wire color ties to this circuit for certain.",
         "part_number": "#906",
         "quantity": 3
       },
@@ -6595,7 +7210,8 @@
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -6636,7 +7252,7 @@
       "label": "Doghouse Flashers",
       "physical": {
         "location": "playfield and backbox",
-        "notes": "The factory drawing calls out 7A at the right-side flasher. Its adjacent parts table and the test table agree on 7C for this device.",
+        "notes": "The factory drawing calls out 7A at the right-side flasher. Its adjacent parts table and the test table agree on 7C for this device. Position not confirmed: the photographs show a dome here, but its height keeps a fit in the board's plane from placing it; the place is the table's light.",
         "part_number": "#906/#89",
         "quantity": 2
       },
@@ -6644,7 +7260,8 @@
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -6706,6 +7323,7 @@
       "label": "Barbecue Flashers",
       "physical": {
         "location": "playfield and backbox",
+        "notes": "No position is recorded: the wiring table gives one #906 on the playfield; no photograph found shows its socket.",
         "part_number": "#906/#89",
         "quantity": 2
       },
@@ -6713,7 +7331,8 @@
         "source_refs": [
           "pinmame.bcats.46e1a01a",
           "manual.bcats.operations",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -7266,7 +7885,8 @@
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
-          "manual.bcats.operations"
+          "manual.bcats.operations",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -7314,7 +7934,8 @@
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
-          "manual.bcats.operations"
+          "manual.bcats.operations",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -7358,7 +7979,8 @@
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
-          "manual.bcats.operations"
+          "manual.bcats.operations",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -7406,7 +8028,8 @@
       "provenance": {
         "source_refs": [
           "pinmame.bcats.46e1a01a",
-          "manual.bcats.operations"
+          "manual.bcats.operations",
+          "runtime.bcats.l5-switches-wheel-and-gameplay"
         ],
         "status": "validated"
       },
@@ -7533,7 +8156,8 @@
       "kind": "lamp",
       "label": "Meow Again",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -7549,10 +8173,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7560,7 +8183,7 @@
             "y": 0.856032
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -7600,7 +8223,8 @@
       "kind": "lamp",
       "label": "2X",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -7616,10 +8240,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7627,7 +8250,7 @@
             "y": 0.774603
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -7667,7 +8290,8 @@
       "kind": "lamp",
       "label": "3X",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -7683,10 +8307,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7694,7 +8317,7 @@
             "y": 0.774269
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -7734,7 +8357,8 @@
       "kind": "lamp",
       "label": "4X",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -7750,10 +8374,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7761,7 +8384,7 @@
             "y": 0.808812
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -7801,7 +8424,8 @@
       "kind": "lamp",
       "label": "5X",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -7817,10 +8441,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7828,7 +8451,7 @@
             "y": 0.809017
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -7868,7 +8491,8 @@
       "kind": "lamp",
       "label": "6X",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -7884,10 +8508,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7895,7 +8518,7 @@
             "y": 0.774694
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -7935,7 +8558,8 @@
       "kind": "lamp",
       "label": "7X",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -7951,10 +8575,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7962,7 +8585,7 @@
             "y": 0.773883
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8002,7 +8625,8 @@
       "kind": "lamp",
       "label": "Collect Fish",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -8018,10 +8642,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8029,7 +8652,7 @@
             "y": 0.158341
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8069,7 +8692,8 @@
       "kind": "lamp",
       "label": "50K (Tiger Ramp)",
       "physical": {
-        "location": "Tiger Ramp"
+        "location": "rear playfield panel",
+        "notes": "Position: on the upright panel at the board's rear edge; x runs along the panel, and machines III and IV put it at 0.0969 and 0.0998, 0.0029 apart. Position not confirmed: photographs of two machines put it at the same place along the panel, but each photograph is fitted by the panel's four corners alone, and some of these are partly hidden."
       },
       "provenance": {
         "source_refs": [
@@ -8077,6 +8701,25 @@
           "pinmame.bcats.46e1a01a"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.50k-tiger-ramp.placement-1",
+            "provenance": {
+              "source_refs": [
+                "pinside.bcats.undersides",
+                "manual.bcats.operations"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.098,
+            "y": 0.0
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8112,7 +8755,8 @@
       "kind": "lamp",
       "label": "100K (Tiger Ramp)",
       "physical": {
-        "location": "Tiger Ramp"
+        "location": "rear playfield panel",
+        "notes": "Position: on the upright panel at the board's rear edge; x runs along the panel, and machines III and IV put it at 0.1605 and 0.1631, 0.0026 apart. Position not confirmed: photographs of two machines put it at the same place along the panel, but each photograph is fitted by the panel's four corners alone, and some of these are partly hidden."
       },
       "provenance": {
         "source_refs": [
@@ -8120,6 +8764,25 @@
           "pinmame.bcats.46e1a01a"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.100k-tiger-ramp.placement-1",
+            "provenance": {
+              "source_refs": [
+                "pinside.bcats.undersides",
+                "manual.bcats.operations"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.162,
+            "y": 0.0
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8155,7 +8818,8 @@
       "kind": "lamp",
       "label": "200K (Tiger Ramp)",
       "physical": {
-        "location": "Tiger Ramp"
+        "location": "rear playfield panel",
+        "notes": "Position: on the upright panel at the board's rear edge; x runs along the panel, and machines III and IV put it at 0.2238 and 0.2249, 0.0011 apart. Position not confirmed: photographs of two machines put it at the same place along the panel, but each photograph is fitted by the panel's four corners alone, and some of these are partly hidden."
       },
       "provenance": {
         "source_refs": [
@@ -8163,6 +8827,25 @@
           "pinmame.bcats.46e1a01a"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.200k-tiger-ramp.placement-1",
+            "provenance": {
+              "source_refs": [
+                "pinside.bcats.undersides",
+                "manual.bcats.operations"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.224,
+            "y": 0.0
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8198,7 +8881,8 @@
       "kind": "lamp",
       "label": "Unlimited Million (Tiger Ramp)",
       "physical": {
-        "location": "Tiger Ramp"
+        "location": "rear playfield panel",
+        "notes": "Position: on the upright panel at the board's rear edge; x runs along the panel, and machines III and IV put it at 0.2873 and 0.2895, 0.0022 apart. Position not confirmed: photographs of two machines put it at the same place along the panel, but each photograph is fitted by the panel's four corners alone, and some of these are partly hidden."
       },
       "provenance": {
         "source_refs": [
@@ -8206,6 +8890,25 @@
           "pinmame.bcats.46e1a01a"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.unlimited-million-tiger-ramp.placement-1",
+            "provenance": {
+              "source_refs": [
+                "pinside.bcats.undersides",
+                "manual.bcats.operations"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.288,
+            "y": 0.0
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8241,7 +8944,8 @@
       "kind": "lamp",
       "label": "20,000,000 (Tiger Ramp)",
       "physical": {
-        "location": "Tiger Ramp"
+        "location": "rear playfield panel",
+        "notes": "Position: on the upright panel at the board's rear edge; x runs along the panel, and machines III and IV put it at 0.351 and 0.3554, 0.0044 apart. Position not confirmed: photographs of two machines put it at the same place along the panel, but each photograph is fitted by the panel's four corners alone, and some of these are partly hidden."
       },
       "provenance": {
         "source_refs": [
@@ -8249,6 +8953,25 @@
           "pinmame.bcats.46e1a01a"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.20-000-000-tiger-ramp.placement-1",
+            "provenance": {
+              "source_refs": [
+                "pinside.bcats.undersides",
+                "manual.bcats.operations"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.353,
+            "y": 0.0
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8284,7 +9007,8 @@
       "kind": "lamp",
       "label": "T (Playfield)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -8300,18 +9024,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.636576,
-            "y": 0.169904
+            "x": 0.637,
+            "y": 0.165
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8347,7 +9070,8 @@
       "kind": "lamp",
       "label": "O (Playfield)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -8363,10 +9087,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8374,7 +9097,7 @@
             "y": 0.201499
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8410,7 +9133,8 @@
       "kind": "lamp",
       "label": "Y (Playfield)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -8426,10 +9150,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8437,7 +9160,7 @@
             "y": 0.169876
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8473,7 +9196,8 @@
       "kind": "lamp",
       "label": "T (Rear Playfield Panel)",
       "physical": {
-        "location": "rear playfield panel"
+        "location": "rear playfield panel",
+        "notes": "Position: on the upright panel at the board's rear edge; x runs along the panel, and machines III and IV put it at 0.6495 and 0.6401, 0.0094 apart. Position not confirmed: photographs of two machines put it at the same place along the panel, but each photograph is fitted by the panel's four corners alone, and some of these are partly hidden."
       },
       "provenance": {
         "source_refs": [
@@ -8481,6 +9205,25 @@
           "pinmame.bcats.46e1a01a"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.t-rear-playfield-panel.placement-1",
+            "provenance": {
+              "source_refs": [
+                "pinside.bcats.undersides",
+                "manual.bcats.operations"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.645,
+            "y": 0.0
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8516,7 +9259,8 @@
       "kind": "lamp",
       "label": "O (Rear Playfield Panel)",
       "physical": {
-        "location": "rear playfield panel"
+        "location": "rear playfield panel",
+        "notes": "Position: on the upright panel at the board's rear edge; x runs along the panel, and machines III and IV put it at 0.7406 and 0.7311, 0.0095 apart. Position not confirmed: photographs of two machines put it at the same place along the panel, but each photograph is fitted by the panel's four corners alone, and some of these are partly hidden."
       },
       "provenance": {
         "source_refs": [
@@ -8524,6 +9268,25 @@
           "pinmame.bcats.46e1a01a"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.o-rear-playfield-panel.placement-1",
+            "provenance": {
+              "source_refs": [
+                "pinside.bcats.undersides",
+                "manual.bcats.operations"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.736,
+            "y": 0.0
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8559,7 +9322,8 @@
       "kind": "lamp",
       "label": "Y (Rear Playfield Panel)",
       "physical": {
-        "location": "rear playfield panel"
+        "location": "rear playfield panel",
+        "notes": "Position: on the upright panel at the board's rear edge; x runs along the panel, and machines III and IV put it at 0.8304 and 0.8233, 0.0071 apart. Position not confirmed: photographs of two machines put it at the same place along the panel, but each photograph is fitted by the panel's four corners alone, and some of these are partly hidden."
       },
       "provenance": {
         "source_refs": [
@@ -8567,6 +9331,25 @@
           "pinmame.bcats.46e1a01a"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.y-rear-playfield-panel.placement-1",
+            "provenance": {
+              "source_refs": [
+                "pinside.bcats.undersides",
+                "manual.bcats.operations"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.827,
+            "y": 0.0
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8602,7 +9385,8 @@
       "kind": "lamp",
       "label": "JACKPOT (Cntr Ramp)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "No position is recorded: the lamp list puts JACKPOT on the center ramp; no photograph found shows its socket."
       },
       "provenance": {
         "source_refs": [
@@ -8645,7 +9429,8 @@
       "kind": "lamp",
       "label": "30K (Cntr Ramp)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -8661,10 +9446,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8672,7 +9456,7 @@
             "y": 0.334953
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8708,7 +9492,8 @@
       "kind": "lamp",
       "label": "50K (Cntr Ramp)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -8724,10 +9509,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8735,7 +9519,7 @@
             "y": 0.334892
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8771,7 +9555,8 @@
       "kind": "lamp",
       "label": "100K (Cntr Ramp)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -8787,10 +9572,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8798,7 +9582,7 @@
             "y": 0.311932
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8834,7 +9618,8 @@
       "kind": "lamp",
       "label": "EX. BALL (Cntr Ramp)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -8850,10 +9635,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8861,7 +9645,7 @@
             "y": 0.312067
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8897,7 +9681,8 @@
       "kind": "lamp",
       "label": "5,000 (Jet Bumpers)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -8913,10 +9698,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8924,7 +9708,7 @@
             "y": 0.298205
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8960,7 +9744,8 @@
       "kind": "lamp",
       "label": "Left Return Lane",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -8976,10 +9761,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8987,7 +9771,7 @@
             "y": 0.782892
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9023,7 +9807,8 @@
       "kind": "lamp",
       "label": "SPECIAL (Left Outlane)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -9039,10 +9824,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9050,7 +9834,7 @@
             "y": 0.665111
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9086,7 +9870,8 @@
       "kind": "lamp",
       "label": "SPECIAL (Right Outlane)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -9102,10 +9887,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9113,7 +9897,7 @@
             "y": 0.667044
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9149,7 +9933,8 @@
       "kind": "lamp",
       "label": "Right Return Lane",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -9165,10 +9950,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9176,7 +9960,7 @@
             "y": 0.784609
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9212,7 +9996,8 @@
       "kind": "lamp",
       "label": "SPIN (Seafood Wheel)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -9228,18 +10013,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.769724,
-            "y": 0.518999
+            "x": 0.779,
+            "y": 0.509
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9276,7 +10060,7 @@
       "label": "Doghouse",
       "physical": {
         "location": "playfield",
-        "notes": "PDF 46 gives DOGHOUSE and points to its lamp assembly. The matrix calls this Seafood Arrow 1."
+        "notes": "PDF 46 gives DOGHOUSE and points to its lamp assembly. The matrix calls this Seafood Arrow 1. Position not confirmed: the bulb stands in the Doghouse above the board and no photograph found shows its socket; the place is the table's light."
       },
       "provenance": {
         "source_refs": [
@@ -9331,24 +10115,37 @@
           "value": "032"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 32,
         "group": "pinmame.output.lamp"
       },
       "id": "lamp.seafood-arrow-2-fitment-unconfirmed",
       "kind": "lamp",
-      "label": "Seafood Arrow 2 (Fitment Unconfirmed)",
+      "label": "Unused Lamp 32",
       "physical": {
-        "notes": "The matrix names Seafood Arrow 2. The location list leaves 32 blank and the local VPX omits it. L-5 blinks the address under a blank name."
+        "notes": "No bulb is fitted. The matrix names the position Seafood Arrow 2 and the one before it, 31, Seafood Arrow 1, but the factory's location list gives 31 to the Doghouse and leaves 32 blank. On photographs of two machines every socket with matrix wires belongs to another lamp, and the wires to the Doghouse carry lamp 31's stripes only. The ROM still drives 32: it blinks in Single Lamps under a blank name, and in the scripted game it lights only together or in alternation with 31."
       },
       "provenance": {
         "source_refs": [
           "manual.bcats.operations",
           "pinmame.bcats.46e1a01a",
-          "runtime.bcats.l5-service"
+          "runtime.bcats.l5-service",
+          "runtime.bcats.l5-switches-wheel-and-gameplay",
+          "pinside.bcats.undersides"
         ],
-        "status": "candidate"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.bcats.operations",
+            "pinside.bcats.undersides"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9384,7 +10181,8 @@
       "kind": "lamp",
       "label": "BAD CATS Letter 1 (B)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -9400,10 +10198,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9411,7 +10208,7 @@
             "y": 0.687419
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9447,7 +10244,8 @@
       "kind": "lamp",
       "label": "BAD CATS Letter 2 (A)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -9463,10 +10261,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9474,7 +10271,7 @@
             "y": 0.686437
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9510,7 +10307,8 @@
       "kind": "lamp",
       "label": "BAD CATS Letter 3 (D)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -9526,10 +10324,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9537,7 +10334,7 @@
             "y": 0.687846
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9573,7 +10370,8 @@
       "kind": "lamp",
       "label": "BAD CATS Letter 4 (C)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -9589,10 +10387,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9600,7 +10397,7 @@
             "y": 0.722141
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9636,7 +10433,8 @@
       "kind": "lamp",
       "label": "BAD CATS Letter 5 (A)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -9652,10 +10450,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9663,7 +10460,7 @@
             "y": 0.71776
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9699,7 +10496,8 @@
       "kind": "lamp",
       "label": "BAD CATS Letter 6 (T)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -9715,10 +10513,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9726,7 +10523,7 @@
             "y": 0.71784
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9762,7 +10559,8 @@
       "kind": "lamp",
       "label": "BAD CATS Letter 7 (S)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -9778,10 +10576,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9789,7 +10586,7 @@
             "y": 0.72259
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9825,7 +10622,8 @@
       "kind": "lamp",
       "label": "Collect 10X (Fish)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -9841,18 +10639,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.261927,
-            "y": 0.295575
+            "x": 0.257,
+            "y": 0.288
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9888,7 +10685,8 @@
       "kind": "lamp",
       "label": "Seafood Wheel 1",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -9904,10 +10702,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9915,7 +10712,7 @@
             "y": 0.421324
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9951,7 +10748,8 @@
       "kind": "lamp",
       "label": "Seafood Wheel 2",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -9967,10 +10765,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9978,7 +10775,7 @@
             "y": 0.477525
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -10014,7 +10811,8 @@
       "kind": "lamp",
       "label": "Seafood Wheel 3",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -10030,18 +10828,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.651349,
-            "y": 0.554617
+            "x": 0.65,
+            "y": 0.551
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -10077,7 +10874,8 @@
       "kind": "lamp",
       "label": "Seafood Wheel 4",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -10093,10 +10891,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10104,7 +10901,7 @@
             "y": 0.607957
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -10140,7 +10937,8 @@
       "kind": "lamp",
       "label": "Seafood Wheel 5",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -10156,10 +10954,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10167,7 +10964,7 @@
             "y": 0.606523
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -10203,7 +11000,8 @@
       "kind": "lamp",
       "label": "Seafood Wheel 6",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -10219,10 +11017,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10230,7 +11027,7 @@
             "y": 0.550136
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -10266,7 +11063,8 @@
       "kind": "lamp",
       "label": "Seafood Wheel 7",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -10282,18 +11080,17 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.254982,
-            "y": 0.472514
+            "x": 0.256,
+            "y": 0.469
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -10329,7 +11126,8 @@
       "kind": "lamp",
       "label": "Seafood Wheel 8",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -10345,10 +11143,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10356,7 +11153,7 @@
             "y": 0.419541
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -10392,7 +11189,8 @@
       "kind": "lamp",
       "label": "25K (Fishbone)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -10408,10 +11206,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10419,7 +11216,7 @@
             "y": 0.324575
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -10455,7 +11252,8 @@
       "kind": "lamp",
       "label": "50K (Fishbone)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -10471,10 +11269,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10482,7 +11279,7 @@
             "y": 0.294567
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -10518,7 +11315,8 @@
       "kind": "lamp",
       "label": "75K (Fishbone)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -10534,10 +11332,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10545,7 +11342,7 @@
             "y": 0.266837
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -10581,7 +11378,8 @@
       "kind": "lamp",
       "label": "100K (Fishbone)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -10597,10 +11395,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10608,7 +11405,7 @@
             "y": 0.238625
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -10644,7 +11441,8 @@
       "kind": "lamp",
       "label": "500K (Fishbone)",
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the insert; its bulb stands below it."
       },
       "provenance": {
         "source_refs": [
@@ -10660,10 +11458,9 @@
             "provenance": {
               "source_refs": [
                 "vpx.bcats.unclewilly",
-                "vpx-script.bcats.unclewilly",
-                "manual.bcats.operations"
+                "pinside.bcats.undersides"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10671,7 +11468,7 @@
             "y": 0.200221
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -11365,7 +12162,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.bad-cats.1989/factory-mechanisms.md",
           "reviewed": true,
-          "sha256": "abfaf95f75e48816d064acfccaada5dfc0c0a1d821075f3b6ca9e42246b381f8",
+          "sha256": "f43b4fa12af6fe20ca2324a8f12d645ef5a80bd601ee3eed2fc7318e8318a3fc",
           "transcribed_by": "curator"
         }
       ],
@@ -11470,6 +12267,45 @@
       "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
       "sha256": "3f4d842c1919a93d08a994855925452d4a2ee45ed562dbe54b4d93e4e8725d79",
       "uri": "evidence/runtime/system-11/bcats_l5-service.json"
+    },
+    {
+      "attribution": "pinmame-game-defs contributors",
+      "id": "runtime.bcats.l5-switches-wheel-and-gameplay",
+      "kind": "runtime_scenario",
+      "locator": "Bad Cats L-5 on pinned LibPinMAME: every matrix address held alone in Switch Levels, three Wheel Spin Tests with the home contact open, closed and pulsed, and a scripted one-player game to a tilt on its second ball.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "2f5cb61adf9063aec2d2c3317a73a3499d98f67961a2599aa938481ea26d64e2",
+      "uri": "evidence/runtime/system-11/bcats_l5-switches-wheel-and-gameplay.json"
+    },
+    {
+      "acquired_at": "2026-12-25T05:45:13Z",
+      "attribution": "The posting restorer via Pinside",
+      "excerpts": [
+        {
+          "id": "excerpt.bcats.owner-photographs",
+          "locator": "The twelve photographs and what they show",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.bad-cats.1989/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "9309465ec6824c2d7b97f092d95236cdaba0d2e20930c05ccb482bf7768b9843",
+          "transcribed_by": "curator"
+        },
+        {
+          "id": "excerpt.bcats.placement-method",
+          "locator": "Pages, controls and checks of the photo register",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.bad-cats.1989/placement-method.md",
+          "reviewed": true,
+          "sha256": "a24dbf596ace4739f9e48a59e6916bc2b2641da132b25f0cb4b62821b92a8102",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "pinside.bcats.undersides",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Twelve photographs from three Pinside threads, retained under review-artifacts/bad-cats-1989/pinside-photographs-2026-12-25, whose manifest has this record's sha256; sources.json there lists every file.",
+      "sha256": "9581533f2ad25e9109977fafc200c05eb66326decee9456e80a65013cc6bc52c",
+      "uri": "https://pinside.com/pinball/forum/topic/bad-cats-refresh-meow-meow-meow"
     },
     {
       "acquired_at": "2026-11-20T08:41:00Z",

@@ -1,0 +1,869 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "bcats_l5",
+  "notes": "Bad Cats L-5 one-player game with host-made ball positions. The host serves, plays every playfield switch group, holds drop targets down until the ROM pulses the bank reset, holds a ball in the Doghouse and the garbage can until the ROM kicks it, and tilts on ball 2. The wheel home switch 44 stays at 0, so the ROM drives the wheel without a home signal.",
+  "initial_switches": [
+    {
+      "switch": 44,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    14,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    37,
+    38,
+    39,
+    44,
+    57,
+    58,
+    82,
+    84
+  ],
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball rests in the outhole"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "attract mode"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 0.2,
+      "label": "start game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "outhole kicker serves the ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "O lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 250,
+      "settle_s": 0.6,
+      "label": "right flipper button",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 250,
+      "settle_s": 0.6,
+      "label": "left flipper button",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "left jet"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right jet"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "lower jet"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "left sling"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right sling"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "rubber 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "rubber 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "rubber 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball in the Doghouse unlit"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 40,
+      "label": "Doghouse kicker unlit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 4,
+      "label": "ball leaves the Doghouse unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "left return lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball in the Doghouse after the left return lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 40,
+      "label": "Doghouse kicker after the left return lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 4,
+      "label": "ball leaves the Doghouse after the left return lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "fish target edge"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "fish target edge"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "fish target edge"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "fish target edge"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after the fish target"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball in the garbage can 1"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "active_only": true,
+      "timeout_s": 30,
+      "label": "garbage can eject 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball leaves the garbage can 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "right return lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "fish target edge"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "fish target edge"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "fish target edge"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "fish target edge"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 40,
+      "settle_s": 0.15,
+      "label": "fish target edge"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after the fish target"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball in the garbage can after the right return lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "active_only": true,
+      "timeout_s": 30,
+      "label": "garbage can eject after the right return lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball leaves the garbage can after the right return lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "Tiger ramp entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "Tiger ramp exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "centre ramp entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "centre ramp exit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 1,
+      "label": "milk target 1 down 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 1,
+      "label": "milk target 2 down 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 1,
+      "label": "milk target 3 down 1"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "milk bank reset 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "milk target 1 up 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "milk target 2 up 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "milk target 3 up 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after the milk bank reset 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball in the Doghouse after the milk bank"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 40,
+      "label": "Doghouse kicker after the milk bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 4,
+      "label": "ball leaves the Doghouse after the milk bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 1,
+      "label": "bird target 1 down 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 1,
+      "label": "bird target 2 down 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 1,
+      "label": "bird target 3 down 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1,
+      "label": "bird target 4 down 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 1,
+      "label": "bird target 5 down 1"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        6
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "bird bank reset 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "bird target 1 up 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "bird target 2 up 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "bird target 3 up 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "bird target 4 up 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "bird target 5 up 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after the bird bank reset 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "T lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "Y lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "centre ramp entrance 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "centre ramp exit 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "Tiger ramp entrance 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "Tiger ramp exit 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 1,
+      "label": "bird target 1 down 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 1,
+      "label": "bird target 2 down 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 1,
+      "label": "bird target 3 down 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1,
+      "label": "bird target 4 down 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 1,
+      "label": "bird target 5 down 2"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        6
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "bird bank reset 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "bird target 1 up 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "bird target 2 up 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "bird target 3 up 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "bird target 4 up 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "bird target 5 up 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after the bird bank reset 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball in the Doghouse 2"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 40,
+      "label": "Doghouse kicker 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 4,
+      "label": "ball leaves the Doghouse 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 1,
+      "label": "milk target 1 down 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 1,
+      "label": "milk target 2 down 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 1,
+      "label": "milk target 3 down 2"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "milk bank reset 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "milk target 1 up 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "milk target 2 up 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "milk target 3 up 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after the milk bank reset 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball in the Doghouse 3"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 40,
+      "label": "Doghouse kicker 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 4,
+      "label": "ball leaves the Doghouse 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "left outlane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball drains"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 30,
+      "label": "outhole kicker serves ball 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "O lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "plumb bob 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "plumb bob 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "plumb bob 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 12,
+      "label": "tilted ball drains"
+    }
+  ]
+}

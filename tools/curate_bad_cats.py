@@ -14,6 +14,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256, load_json
 from pinmame_game_defs.spatial import extract_spatial_candidates
 
+import bad_cats_runtime
+import bad_cats_spatial
 from build_external_evidence_manifest import check_manifest
 from pinmame_flipper_column import flipper_column_inputs, flipper_column_relationships
 
@@ -30,6 +32,8 @@ SCRIPT = "vpx-script.bcats.unclewilly"
 IPDB = "ipdb.bcats.127"
 TCM = "home-rom.bcats.cats-meow"
 RUNTIME = "runtime.bcats.l5-service"
+PLAY = "runtime.bcats.l5-switches-wheel-and-gameplay"
+PHOTOS = bad_cats_spatial.PHOTOS
 STEPPER = "manual.bcats.stepper"
 REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
 SEED = ROOT / "tools/seeds/williams"
@@ -37,6 +41,7 @@ EXCERPTS = Path("evidence/excerpts") / MACHINE
 DEFINITION = Path("machines/partial/williams") / f"{SLUG}.json"
 KNOWLEDGE = Path("knowledge/williams") / f"{SLUG}.md"
 REPORT = Path("reports/spatial/williams") / f"{SLUG}.md"
+REPORT_JSON = REPORT.with_suffix(".json")
 RUNTIME_PATH = Path("evidence/runtime/system-11/bcats_l5-service.json")
 MANUAL_FILE = "operation-and-parts-nov-1989.pdf"
 MANUAL_HASH = "79306ef2f40e5c67c6e8ea3693562525934a348fd0659858a8e1ef9bdd921274"
@@ -68,6 +73,8 @@ SWITCH_ALIASES = {
     81: "s_flipper_upper_right", 82: "s_flipper_lower_right",
     83: "s_flipper_upper_left", 84: "s_flipper_lower_left",
 }
+# Outputs that the ROM drives in the scripted game.
+PLAYED = {1, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 25, 26, 27, 28, 29, 30, 31, 32, 45, 46, 47, 48}
 COIL_ALIASES = {
     23: "c_game_on", 34: "c_flipper_upper_right", 36: "c_flipper_upper_left",
     46: "c_flipper_lower_right", 48: "c_flipper_lower_left",
@@ -91,13 +98,13 @@ SWITCH_NOTES = {
     9: "The factory parts list calls out B-8306-1. The local VPX script does not implement this contact.",
     10: "The known-working script holds this switch closed with the single ball resting in the drain trough.",
     19: "A linear moving target operates an opto. The VPW script uses a virtual target to reproduce the opto response.",
-    44: "In the uninverted matrix public 1 means closed, confirmed by Switch Levels. The factory Wheel Test displays H for an open matrix contact or interrupted opto. VPX simulates the sensor window at steps 0–99 of 200. The physical rest convention and flag width remain unmeasured.",
+    44: "The contact opens while the wheel's flag interrupts the opto, and the Wheel Test then shows H. The ROM restarts its count of 200 steps at the moment the contact closes again, so that edge is the wheel's zero and the flag's width does not matter to it. The retained table closes 44 for steps 0–99 of 200, which gives the same edge.",
     57: "Factory parts list identifies a Backbox Interconnect Board optotransistor. PinMAME copies right flipper button 82 into switch 57 each update.",
     58: "Factory parts list identifies a Backbox Interconnect Board optotransistor. PinMAME copies left flipper button 84 into switch 58 each update.",
 }
 OUTPUT_NOTES = {
-    10: "A playfield-mounted C-11998-1 relay switches the playfield illumination. System 11 has no separate public GI-string group.",
-    11: "The second C-11998-1 relay is on the backbox insert board and switches backbox illumination.",
+    10: "This output drives the C-11998-1 relay board below the playfield, whose contacts switch all the general illumination of the playfield. The lights are on while the output is off. System 11 has no separate public group for it. The placements are the sockets found on photographs of two machines; bulbs above the board or in plastics may be missing.",
+    11: "This output drives the second C-11998-1 relay board, on the backbox insert board, which switches the backbox illumination. The lights are on while the output is off.",
     12: "D-12247 carries this relay. It selects the C side and PinMAME reports its state back at switch 2.",
     14: "The wiring table prints four #89 backbox lamps. The abbreviated location list prints #906.",
     15: "Coil 2 of the shared stepper. The brown-violet feed reaches D-12046 J1-5 Input B.",
@@ -193,6 +200,21 @@ def source_records(seed: dict) -> list[dict]:
             "locator": "Bad Cats L-5 Coil Test, Single Lamps and Switch Levels on pinned LibPinMAME.",
             "attribution": "pinmame-game-defs contributors",
         },
+        {
+            "id": PLAY, "kind": "runtime_scenario", "uri": bad_cats_runtime.PATH.as_posix(),
+            "sha256": file_sha256(ROOT / bad_cats_runtime.PATH), "revision": REVISION,
+            "locator": "Bad Cats L-5 on pinned LibPinMAME: every matrix address held alone in Switch Levels, three Wheel Spin Tests with the home contact open, closed and pulsed, and a scripted one-player game to a tilt on its second ball.",
+            "attribution": "pinmame-game-defs contributors",
+        },
+        {
+            "id": PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/bad-cats-refresh-meow-meow-meow",
+            "sha256": bad_cats_spatial.PHOTO_MANIFEST, "acquired_at": "2026-12-25T05:45:13Z", "license": "NOASSERTION", "attribution": "The posting restorer via Pinside",
+            "locator": f"Twelve photographs from three Pinside threads, retained under review-artifacts/{bad_cats_spatial.PHOTO_FOLDER}, whose manifest has this record's sha256; sources.json there lists every file.",
+            "excerpts": [
+                excerpt("owner-photographs", "The twelve photographs and what they show"),
+                excerpt("placement-method", "Pages, controls and checks of the photo register"),
+            ],
+        },
     ] + seed.get("extra_sources", [])
 
 
@@ -276,6 +298,8 @@ def inputs(seed: dict) -> list[dict]:
         refs = (MANUAL, CORE, STEPPER, RUNTIME) if address == 44 else (MANUAL, CORE)
         if address in seed["normally_open"]:
             refs += (SCRIPT,)
+        if address in SWITCH_LABELS:
+            refs += (PLAY,)
         item = device(SWITCH, address, "switch", label, availability, *refs)
         if availability == "unused":
             item["spatial"] = not_applicable("unused", MANUAL, CORE)
@@ -300,9 +324,8 @@ def inputs(seed: dict) -> list[dict]:
             if address in SWITCH_NOTES:
                 item["physical"]["notes"] = SWITCH_NOTES[address]
             item["wiring"] = wiring
-            # No per-game input inversion. Limit contact claims to proven entries.
-            if address in seed["normally_open"]:
-                item["normally_closed"] = False
+            # System 11 reads the matrix uninverted and the ROM names every one of these addresses at public 1.
+            item["normally_closed"] = False
             if address == 10:
                 item["initial_active"] = True
             if location != "playfield":
@@ -344,7 +367,9 @@ def solenoids() -> list[dict]:
             kind = "virtual"
         elif address in {9, 13, 15, 16}:
             kind = "motor"
-        elif address in {10, 11, 12}:
+        elif address in {10, 11}:
+            kind = "gi"
+        elif address == 12:
             kind = "relay"
         elif address == 14 or 25 <= address <= 32:
             kind = "flasher"
@@ -355,6 +380,8 @@ def solenoids() -> list[dict]:
             refs.append(RUNTIME)
         if address in {15, 16}:
             refs.append(STEPPER)
+        if address in PLAYED:
+            refs.append(PLAY)
         item = device(COIL, address, kind, label, availability, *refs)
         if address in rows:
             printed, color, cpu, field, transistor, part = rows[address]
@@ -388,6 +415,8 @@ def solenoids() -> list[dict]:
                     item["physical"]["quantity"] = 4 if address == 14 else 3 if address == 30 else 2
                     item["physical"]["part_number"] = "#89" if address == 14 else "#906" if address == 30 else "#906/#89"
                 else:
+                    if address == 10:
+                        item["physical"]["quantity"] = len(bad_cats_spatial.SOCKETS)
                     item["physical"]["part_number"] = part.split(" p/n")[-1].split()[0]
                 if address in OUTPUT_NOTES:
                     item["physical"]["notes"] = OUTPUT_NOTES[address]
@@ -401,12 +430,12 @@ def lamps() -> list[dict]:
     result = []
     overrides = {
         17: "T (Rear Playfield Panel)", 18: "O (Rear Playfield Panel)", 19: "Y (Rear Playfield Panel)",
-        31: "Doghouse", 32: "Seafood Arrow 2 (Fitment Unconfirmed)", 55: "Barbecue (Backglass)",
+        31: "Doghouse", 55: "Barbecue (Backglass)",
         64: "8,000,000 JACKPOT (Backglass)",
     }
     notes = {
         31: "PDF 46 gives DOGHOUSE and points to its lamp assembly. The matrix calls this Seafood Arrow 1.",
-        32: "The matrix names Seafood Arrow 2. The location list leaves 32 blank and the local VPX omits it. L-5 blinks the address under a blank name.",
+        32: "No bulb is fitted. The matrix names the position Seafood Arrow 2 and the one before it, 31, Seafood Arrow 1, but the factory's location list gives 31 to the Doghouse and leaves 32 blank. On photographs of two machines every socket with matrix wires belongs to another lamp, and the wires to the Doghouse carry lamp 31's stripes only. The ROM still drives 32: it blinks in Single Lamps under a blank name, and in the scripted game it lights only together or in alternation with 31.",
         55: "The matrix calls this backglass lamp JACKPOT. The PDF 46 location list and L-5 Single Lamps diagnostic both identify Barbecue.",
     }
     for address, (label, wiring) in sorted(matrix_rows("lamp-matrix").items()):
@@ -414,16 +443,20 @@ def lamps() -> list[dict]:
         if address in range(33, 40):
             label = f"BAD CATS Letter {address - 32} ({label})"
         refs = (MANUAL, CORE, RUNTIME) if address in {31, 32, 55} else (MANUAL, CORE)
-        item = device(LAMP, address, "lamp", label, "unknown" if address == 32 else "used", *refs)
+        if address == 32:
+            # The published id keeps the words of an earlier label.
+            item = device(LAMP, address, "lamp", "Seafood Arrow 2 (Fitment Unconfirmed)", "unused", *refs, PLAY, PHOTOS)
+            item.update(label="Unused Lamp 32", wiring=wiring, physical={"notes": notes[address]}, spatial=not_applicable("unused", MANUAL, PHOTOS))
+            result.append(item)
+            continue
+        item = device(LAMP, address, "lamp", label, "used", *refs)
         item["wiring"] = wiring
         location = "playfield"
         if address >= 54:
             location = "backbox"
-        elif 17 <= address <= 19:
+        elif 9 <= address <= 13 or 17 <= address <= 19:
             location = "rear playfield panel"
-        elif 9 <= address <= 13:
-            location = "Tiger Ramp"
-        item["physical"] = {"location": location} if address != 32 else {}
+        item["physical"] = {"location": location}
         if address in notes:
             item["physical"]["notes"] = notes[address]
         if location == "backbox":
@@ -447,50 +480,54 @@ def displays() -> list[dict]:
 def mechanisms(switches: dict[int, dict], coils: dict[int, dict]) -> list[dict]:
     items = [
         ("trough", "Outhole and Single-Ball Trough", "kicker", [1], [10, 14], "B-8039-2",
-         "The drain feeds the under-apron runway. A settled ball closes 10. Output 1 kicks it to the manual shooter lane, which has its own switch 14."),
+         "A drained ball rolls down the runway under the apron and closes 10. The ROM pulses 1, which lifts it into the manual shooter lane, where it closes 14 until the player plunges it. With 10 still closed the ROM repeats the pulse."),
         ("doghouse", "Doghouse Kickbig", "kicker", [3], [22], "C-11987-1",
-         "A ball settles in the molded Doghouse pocket and closes 22. The kick arm releases it back to the playfield when 3 pulses."),
+         "A ball settles in the molded Doghouse pocket and closes 22. After the award the ROM pulses 3 and the kick arm throws the ball back onto the playfield. When the left return lane has lit the Doghouse the ROM spins the Seafood Wheel first."),
         ("garbage-can", "Garbage Can Eject", "kicker", [5], [24], "B-9361-R-5",
-         "A ball in the garbage-can eject hole closes Fish Collect 24. Coil 5 kicks the ball out toward the upper playfield."),
+         "A ball in the garbage-can hole closes Fish Collect 24. After the award the ROM pulses 5 and the arm kicks the ball out toward the upper playfield."),
         ("bird-bank", "Five-Bird Drop Target Bank", "drop_target_bank", [6], list(range(25, 30)), "C-13116",
-         "Five latching blades report their lowered states through C-13239. Reset coil 6 lifts the bank and clears the target states."),
+         "Five latching blades report their lowered states through C-13239. A lowered target holds its switch closed. When all five are down the ROM pulses 6, which lifts the bank and opens the switches again. It also pulses 6 when it serves a ball."),
         ("milk-bank", "Three-Milk-Bottle Drop Target Bank", "drop_target_bank", [4], [37, 38, 39], "C-11223-1",
-         "Three latching blades report their lowered states through the C-12559 opto board. Reset coil 4 lifts the bank and clears the target states."),
+         "Three latching blades report their lowered states through the C-12559 opto board. A lowered target holds its switch closed. When all three are down the ROM pulses 4, which lifts the bank and opens the switches again. It also pulses 4 when it serves a ball."),
         ("fish-target", "Fish Bone-Us Linear Target", "other", [], [19], "B-13016",
-         "The ball moves a sprung target arm through a sensing region. The ROM counts the opto's transitions, and the VPX uses a moving stand-in."),
+         "The ball pushes a sprung target arm past an opto, and the spring brings it back. How far it goes reaches the ROM as edges on 19. In the scripted game the first edge lit 25K on the fishbone and the second 50K; slower edges after that lit nothing more but lit the garbage can for the collect."),
         ("wheel", "Seafood Wheel", "rotary", [15, 16], [44], "C-12036-2",
-         "Two phases drive one stepper under an eight-position wheel. Test 08 reports a home opto and a nominal count of 1–200, and spins to the next counterclockwise position."),
+         "15 and 16 drive the two windings of one stepper through the D-12046 board, 200 steps for a turn of the wheel with its eight awards. The wheel turns with the order of the two phases. A flag on the wheel interrupts the opto of 44 once a turn, and the ROM starts its count at the moment 44 closes again. Without that edge the count runs to 256 and the Wheel Test reports an error. In the scripted game, where 44 never closed, the ROM drove the wheel for about 0.7 s."),
         ("backbox", "Cat and Broom Animation", "toy", [9, 13], [], "C-13180",
-         "The insert-board feature has separate motors for the cat and woman. Test 09 exercises them independently."),
+         "Two motors on the insert board move the figures, 9 the cat and 13 the woman with her broom. They run together for a moment after some awards and when the ball goes down an outlane, and test 09 runs them one at a time. Neither reports its position."),
         ("tiger-ramp", "Tiger Ramp Gates", "gate", [], [23, 41], None,
-         "The ramp entrance and exit each have a switch. The ramp guides the ball around the rear of the playfield."),
+         "The ball swings the gate in the ramp's entrance, whose actuating wire closes 23, and rolls over 41 at the ramp's end. The display shows TIGER RAMP at 23, and the light show runs at 41. The ramp guides the ball around the rear of the playfield."),
         ("center-ramp", "Center Ramp Gates", "gate", [], [16, 43], None,
-         "The Goldfish ramp has separate entrance and exit contacts. The ramp rises above the playfield and returns the ball on its wireform."),
+         "The ball swings the gate in the ramp's entrance, whose actuating wire closes 16, and rolls over 43 at its end. The ramp rises above the playfield and returns the ball on its wireform."),
         ("left-jet", "Left Jet Bumper", "kicker", [17], [60], "B-13123",
-         "The skirt closes the bumper contact and its coil snaps the bumper ring down."),
+         "The ball tilts the skirt, which closes the contact, and the ROM fires the coil that pulls the ring down."),
         ("right-jet", "Right Jet Bumper", "kicker", [19], [61], "B-9414",
-         "The skirt closes the bumper contact and its coil snaps the bumper ring down."),
+         "The ball tilts the skirt, which closes the contact, and the ROM fires the coil that pulls the ring down."),
         ("lower-jet", "Lower Jet Bumper", "kicker", [21], [62], "B-9414",
-         "The skirt closes the bumper contact and its coil snaps the bumper ring down."),
+         "The ball tilts the skirt, which closes the contact, and the ROM fires the coil that pulls the ring down."),
         ("left-sling", "Left Slingshot", "kicker", [18], [63], "B-12665",
-         "Rubber movement closes the paired switch assembly and the kick arm deforms the rubber outward."),
+         "The ball bends the rubber against either of two leaf switches wired to this one address, and the ROM fires the arm that kicks the rubber outward."),
         ("right-sling", "Right Slingshot", "kicker", [20], [64], "B-12665",
-         "Rubber movement closes the paired switch assembly and the kick arm deforms the rubber outward."),
+         "The ball bends the rubber against either of two leaf switches wired to this one address, and the ROM fires the arm that kicks the rubber outward."),
         ("left-flipper", "Lower Left Flipper", "other", [], [58], "C-11626-L-1",
-         "The cabinet button operates the power and hold coil circuit. Lane-change monitor 58 follows its actuation."),
+         "The cabinet button works the power and hold windings directly while 23 is on. PinMAME copies the button to 58, which the ROM reads for lane change, and publishes 47 and 48 from it."),
         ("right-flipper", "Lower Right Flipper", "other", [], [57], "C-11626-R-1",
-         "The cabinet button operates the power and hold coil circuit. Lane-change monitor 57 follows its actuation."),
+         "The cabinet button works the power and hold windings directly while 23 is on. PinMAME copies the button to 57, which the ROM reads for lane change, and publishes 45 and 46 from it."),
     ]
     return [
         {
             "id": f"mechanism.{identifier}", "label": label, "kind": kind,
             "actuators": [coils[address]["id"] for address in actuators],
             "sensors": [switches[address]["id"] for address in sensors],
-            "behavior": behavior, "provenance": provenance(MANUAL, SCRIPT, status="observed"),
+            "behavior": behavior, "provenance": provenance(MANUAL, SCRIPT, PLAY),
             **({"assembly_part_number": assembly} if assembly else {}),
         }
         for identifier, label, kind, actuators, sensors, assembly, behavior in items
     ]
+
+
+def table_objects(seed: dict) -> dict[str, tuple[float, float]]:
+    return {item["anchor"]: (item["x"], item["y"]) for item in seed["placements"]}
 
 
 def build(seed: dict) -> dict:
@@ -509,6 +546,8 @@ def build(seed: dict) -> dict:
             "x": coordinate["x"], "y": coordinate["y"],
             "provenance": provenance(*coordinate["source_refs"], status="observed"),
         })
+    definition_devices = {"inputs": switch_list, "outputs": output_list}
+    bad_cats_spatial.apply(definition_devices, table_objects(seed), ROOT)
     switches = {d["binding"]["device"]: d for d in switch_list if d["binding"]["group"] == SWITCH}
     coils = {d["binding"]["device"]: d for d in coil_list}
     relays = [{
@@ -536,45 +575,46 @@ def build(seed: dict) -> dict:
             },
         },
         "coverage": {
-            "status": "partial", "missing": seed["missing"],
+            "status": "partial", "missing": ["spatial_placement"],
             "dimensions": {
-                "catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "observed",
-                "physical_wiring": "observed", "mechanisms": "observed", "variant_coverage": "validated",
-                "recreation_knowledge": "observed", "spatial_placement": "observed",
+                "catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
+                "physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated",
+                "recreation_knowledge": "validated", "spatial_placement": "observed",
             },
         },
         "controller": {"platform": "pinmame.system-11", "hardware_generation": "0x100", "inversion_applied_by_emulator": True},
         "drivers": drivers, "inputs": switch_list, "outputs": output_list, "displays": displays(),
         "mechanisms": mechanisms(switches, coils), "relationships": relays + flippers,
-        "sources": source_records(seed), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "partial"},
+        "sources": source_records(seed), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"},
     }
 
 
-def spatial_report(definition: dict, seed: dict) -> str:
-    missing = [
-        d for d in definition["inputs"] + definition["outputs"]
-        if d["availability"] != "unused" and "spatial" not in d
-    ]
+def spatial_reports(definition: dict, seed: dict) -> tuple[dict, str]:
+    objects = table_objects(seed)
+    measured = bad_cats_spatial.report(definition, bad_cats_spatial.rows(definition, objects, ROOT), objects, ROOT)
+    data = {
+        "format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE, "status": f"partial at {DEFINITION.as_posix()}",
+        "coordinate_convention": {"space": "playfield", "x": "0=left, 1=right", "y": "0=rear/backglass, 1=apron/player", "source_bounds": seed["bounds"], "precision": "table objects six decimals, register measurements three"},
+        "table": {"path": f"williams/{SLUG}/{seed['table']}", "sha256": seed["table_sha256"], "script_sha256": seed["script_sha256"], "extraction_manifest_sha256": seed["manifest_sha256"], "file_count": seed["file_count"], "byte_count": seed["total_bytes"]},
+        "manual_sha256": MANUAL_HASH, **measured,
+        "not_applicable": {d["id"]: d["spatial"]["reason"] for d in definition["inputs"] + definition["outputs"] if d.get("spatial", {}).get("status") == "not_applicable"},
+    }
+    kept = [p for p in seed["placements"] if (bad_cats_spatial.GROUPS[p["group"]], p["address"]) in bad_cats_spatial.TABLE_PLACES]
     lines = [
-        "# Bad Cats spatial audit", "", "Coverage is partial. Positions use x=0 at left and y=0 at the rear.",
+        "# Bad Cats spatial audit", "", "Coverage is partial. Positions use x=0 at left and y=0 at the rear. The JSON report lists every position with its checks.",
         "", f"VPX `{seed['table']}` SHA-256 `{seed['table_sha256']}`.",
         f"Embedded script SHA-256 `{seed['script_sha256']}`.",
         f"Factory operations manual SHA-256 `{MANUAL_HASH}`.",
         f"vpxtool git:v0.33.3 extracted {seed['file_count']} files and {seed['total_bytes']} bytes.",
         f"Full manifest SHA-256 `{seed['manifest_sha256']}`. The manifest uses case-sensitive relative POSIX paths, file sizes and SHA-256, serialized as compact sorted-key JSON plus a final LF.",
         "", "VPX bounds are (0, 0) to (952, 2042). The normalization subtracts the left/top bounds and divides by width/height, rounded to six places.",
-        "", *seed["spatial_notes"],
-        "", f"## Observed placements ({len(seed['placements'])})", "",
+        "", *seed["spatial_notes"], "", *bad_cats_spatial.markdown(measured),
+        "", f"## Places kept from the table ({len(kept)})", "",
         "| Group | Address | VPX item | Raw x, y | Normalized x, y | Evidence role |",
         "| --- | --- | --- | --- | --- | --- |",
+        *(f"| {p['group']} | {p['address']} | `{p['file']}` | {p['raw_x']}, {p['raw_y']} | {p['x']}, {p['y']} | {p['note']} |" for p in kept),
     ]
-    lines.extend(
-        f"| {p['group']} | {p['address']} | `{p['file']}` | {p['raw_x']}, {p['raw_y']} | {p['x']}, {p['y']} | {p['note']} |"
-        for p in seed["placements"]
-    )
-    lines.extend(["", "## Used or unresolved addresses without a placement", ""])
-    lines.extend(f"- {d['binding']['group']} {d['binding']['device']} · {d['label']}" for d in missing)
-    return "\n".join(lines) + "\n"
+    return data, "\n".join(lines) + "\n"
 
 
 def verify_retained(seed: dict) -> None:
@@ -616,7 +656,12 @@ def verify_retained(seed: dict) -> None:
             if file_sha256(base / "runtime" / f"l5-{run['name']}-20261120.json") != run["sha256"]:
                 raise ValueError(f"Retained Bad Cats diagnostic drift: {run['name']}")
 
-    for run in load_json(ROOT / RUNTIME_PATH)["runtime"]["raw_runs"]:
+    if directory := os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"):
+        if canonical_bytes(bad_cats_runtime.evidence(ROOT, Path(directory))) != (ROOT / bad_cats_runtime.PATH).read_bytes():
+            raise ValueError("Bad Cats runtime evidence differs from its raw runs")
+    bad_cats_spatial.verify_external(ROOT, os.environ.get)
+
+    for run in [*load_json(ROOT / RUNTIME_PATH)["runtime"]["raw_runs"], *load_json(ROOT / bad_cats_runtime.PATH)["runtime"]["raw_runs"]]:
         if file_sha256(ROOT / run["scenario_path"]) != run["scenario_sha256"]:
             raise ValueError(f"Bad Cats diagnostic scenario drift: {run['scenario_path']}")
 
@@ -632,10 +677,12 @@ def main() -> None:
     seed = load_json(SEED / f"{SLUG}-geometry.json")
     verify_retained(seed)
     definition = build(seed)
+    report, report_text = spatial_reports(definition, seed)
     outputs = {
         DEFINITION: canonical_bytes(definition),
         KNOWLEDGE: (SEED / f"{SLUG}-knowledge.md").read_bytes(),
-        REPORT: spatial_report(definition, seed).encode("utf-8"),
+        REPORT: report_text.encode("utf-8"),
+        REPORT_JSON: canonical_bytes(report),
     }
     for relative, payload in outputs.items():
         path = ROOT / relative
@@ -645,7 +692,7 @@ def main() -> None:
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(payload)
-    print(f"{MACHINE}: partial, {len(seed['placements'])} observed placements")
+    print(f"{MACHINE}: partial, {len(report['placements'])} measured placements")
 
 
 if __name__ == "__main__":

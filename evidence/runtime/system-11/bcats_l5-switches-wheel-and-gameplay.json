@@ -1,0 +1,1210 @@
+{
+  "driver_ids": [
+    "bcats_l5"
+  ],
+  "extractor": {
+    "id": "bad-cats-switches-wheel-and-gameplay",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "williams.bad-cats.1989"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library ../../builds/pinmame-46e1a01a/Release/pinmame64.dll --game bcats_l5 --rom-path <legal-user-rom-root> --work-dir <new-state-directory> --scenario <scenario> --boot-wait 0 --ready-timeout 30 --handle-mechanics 0 --output <run>.json",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "bcats_l5",
+    "observations": {
+      "runs": {
+        "button-levels": {
+          "limitation": "Host writes are stimulus. Only ROM-driven outputs and displays are responses, and none of them proves a part's place, quantity or construction.",
+          "note": "Cabinet button 84 held at 1 displayed LEFT FLIPPER, the name of matrix address 58."
+        },
+        "gameplay": {
+          "limitation": "Host writes are stimulus. Only ROM-driven outputs and displays are responses, and none of them proves a part's place, quantity or construction.",
+          "named_action_observations": [
+            {
+              "active_solenoid_addresses": [],
+              "host_stimulus_switch_addresses": [
+                10
+              ],
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "ball rests in the outhole",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9,
+                10,
+                11,
+                13,
+                14,
+                15,
+                16
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                3
+              ],
+              "input_address": 3,
+              "input_kind": "switch",
+              "label": "start game",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                23
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                1,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                3
+              ],
+              "input_address": 3,
+              "input_kind": "switch",
+              "label": "outhole kicker serves the ball",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1,
+                4,
+                6
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                10,
+                11,
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                14
+              ],
+              "input_address": 14,
+              "input_kind": "switch",
+              "label": "ball plunged",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                10,
+                11
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                82
+              ],
+              "input_address": 82,
+              "input_kind": "switch",
+              "label": "right flipper button",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                45,
+                46
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                84
+              ],
+              "input_address": 84,
+              "input_kind": "switch",
+              "label": "left flipper button",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                47,
+                48
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                60
+              ],
+              "input_address": 60,
+              "input_kind": "switch",
+              "label": "left jet",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                17
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                61
+              ],
+              "input_address": 61,
+              "input_kind": "switch",
+              "label": "right jet",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                19
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                62
+              ],
+              "input_address": 62,
+              "input_kind": "switch",
+              "label": "lower jet",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                21
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                63
+              ],
+              "input_address": 63,
+              "input_kind": "switch",
+              "label": "left sling",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                14,
+                18
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                64
+              ],
+              "input_address": 64,
+              "input_kind": "switch",
+              "label": "right sling",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                14,
+                20
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                22
+              ],
+              "input_address": 22,
+              "input_kind": "switch",
+              "label": "Doghouse kicker unlit",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                22
+              ],
+              "input_address": 22,
+              "input_kind": "switch",
+              "label": "Doghouse kicker after the left return lane",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3,
+                10,
+                11,
+                15,
+                16,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                19
+              ],
+              "input_address": 19,
+              "input_kind": "switch",
+              "label": "fish target edge",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                25
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                19
+              ],
+              "input_address": 19,
+              "input_kind": "switch",
+              "label": "fish target edge",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                25
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                5,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                24
+              ],
+              "input_address": 24,
+              "input_kind": "switch",
+              "label": "garbage can eject 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                5,
+                9,
+                10,
+                11,
+                13,
+                25,
+                26,
+                27,
+                28,
+                31
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                19
+              ],
+              "input_address": 19,
+              "input_kind": "switch",
+              "label": "fish target edge",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                25
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                19
+              ],
+              "input_address": 19,
+              "input_kind": "switch",
+              "label": "fish target edge",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                25
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                5,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                24
+              ],
+              "input_address": 24,
+              "input_kind": "switch",
+              "label": "garbage can eject after the right return lane",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                5,
+                10,
+                11,
+                26,
+                27,
+                28,
+                29,
+                31
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                41
+              ],
+              "input_address": 41,
+              "input_kind": "switch",
+              "label": "Tiger ramp exit",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                10,
+                11,
+                26,
+                27,
+                28,
+                29,
+                31
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                39
+              ],
+              "input_address": 39,
+              "input_kind": "switch",
+              "label": "milk target 3 down 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                4,
+                11,
+                14
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                4,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                39
+              ],
+              "input_address": 39,
+              "input_kind": "switch",
+              "label": "milk bank reset 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                4
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                22
+              ],
+              "input_address": 22,
+              "input_kind": "switch",
+              "label": "Doghouse kicker after the milk bank",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23,
+                32
+              ],
+              "host_stimulus_switch_addresses": [
+                22
+              ],
+              "input_address": 22,
+              "input_kind": "switch",
+              "label": "ball leaves the Doghouse after the milk bank",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                32
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                25
+              ],
+              "input_address": 25,
+              "input_kind": "switch",
+              "label": "bird target 1 down 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                27,
+                32
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                26
+              ],
+              "input_address": 26,
+              "input_kind": "switch",
+              "label": "bird target 2 down 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                27,
+                32
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                27
+              ],
+              "input_address": 27,
+              "input_kind": "switch",
+              "label": "bird target 3 down 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                27,
+                32
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23,
+                32
+              ],
+              "host_stimulus_switch_addresses": [
+                28
+              ],
+              "input_address": 28,
+              "input_kind": "switch",
+              "label": "bird target 4 down 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                27,
+                32
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                29
+              ],
+              "input_address": 29,
+              "input_kind": "switch",
+              "label": "bird target 5 down 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                6,
+                11,
+                14,
+                27
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                6,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                29
+              ],
+              "input_address": 29,
+              "input_kind": "switch",
+              "label": "bird bank reset 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                6,
+                27
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                13
+              ],
+              "input_address": 13,
+              "input_kind": "switch",
+              "label": "Y lane",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9,
+                13
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                41
+              ],
+              "input_address": 41,
+              "input_kind": "switch",
+              "label": "Tiger ramp exit 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                10,
+                11,
+                26,
+                27,
+                28,
+                29,
+                31
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                25
+              ],
+              "input_address": 25,
+              "input_kind": "switch",
+              "label": "bird target 1 down 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                27
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                26
+              ],
+              "input_address": 26,
+              "input_kind": "switch",
+              "label": "bird target 2 down 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                27
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                27
+              ],
+              "input_address": 27,
+              "input_kind": "switch",
+              "label": "bird target 3 down 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                27
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                28
+              ],
+              "input_address": 28,
+              "input_kind": "switch",
+              "label": "bird target 4 down 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                27
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                29
+              ],
+              "input_address": 29,
+              "input_kind": "switch",
+              "label": "bird target 5 down 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                6,
+                11,
+                14,
+                27
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                6,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                29
+              ],
+              "input_address": 29,
+              "input_kind": "switch",
+              "label": "bird bank reset 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                6,
+                27
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                22
+              ],
+              "input_address": 22,
+              "input_kind": "switch",
+              "label": "Doghouse kicker 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                39
+              ],
+              "input_address": 39,
+              "input_kind": "switch",
+              "label": "milk target 3 down 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                4,
+                11,
+                14
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                4,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                39
+              ],
+              "input_address": 39,
+              "input_kind": "switch",
+              "label": "milk bank reset 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                4
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                22
+              ],
+              "input_address": 22,
+              "input_kind": "switch",
+              "label": "Doghouse kicker 3",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3,
+                10,
+                11,
+                15,
+                16,
+                30,
+                31,
+                32
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                22
+              ],
+              "input_address": 22,
+              "input_kind": "switch",
+              "label": "ball leaves the Doghouse 3",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                32
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                35
+              ],
+              "input_address": 35,
+              "input_kind": "switch",
+              "label": "left outlane",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9,
+                10,
+                11,
+                13
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                1,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                10
+              ],
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "outhole kicker serves ball 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1,
+                4,
+                6
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                10,
+                11,
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                14
+              ],
+              "input_address": 14,
+              "input_kind": "switch",
+              "label": "ball plunged",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                10,
+                11
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                1
+              ],
+              "input_address": 1,
+              "input_kind": "switch",
+              "label": "plumb bob 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                10,
+                11
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                1
+              ],
+              "input_address": 1,
+              "input_kind": "switch",
+              "label": "plumb bob 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                10,
+                11
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                10,
+                11,
+                12
+              ],
+              "host_stimulus_switch_addresses": [
+                1
+              ],
+              "input_address": 1,
+              "input_kind": "switch",
+              "label": "plumb bob 3",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                10,
+                11
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                12,
+                23
+              ],
+              "host_stimulus_switch_addresses": [
+                10
+              ],
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "tilted ball drains",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1,
+                4,
+                6,
+                23
+              ]
+            }
+          ],
+          "note": "Lamp 31 lit in play at 45.27-45.53, 68.15-68.22, 68.25-68.32, 68.39-68.45, 68.49-68.59, 68.62-68.69, 68.73-68.83, 68.85-68.92, 68.95-69.05 s and lamp 32 at 45.27-45.53, 68.18-68.28, 68.32-68.39, 68.42-68.53, 68.56-68.62, 68.69-68.76, 68.79-68.85, 68.92-68.99, 69.02-69.1 s, both only while the garbage can or the Doghouse paid an award. The outhole kicker is 1, the Doghouse kicker 3, the garbage can 5; 4 lifts the milk bank and 6 the bird bank after the last target. The third plumb-bob pulse turns 10 and 11 on, which puts out both general illuminations, and drops 23."
+        },
+        "switch-levels": {
+          "limitation": "Host writes are stimulus. Only ROM-driven outputs and displays are responses, and none of them proves a part's place, quantity or construction.",
+          "note": "Each matrix address held at 1 alone, with the name displayed (folded characters show as ?): 1 PLUMB TILT; 2 A/C RELAY C-SIDE; 3 CREDIT BUTTON; 4 RIGHT COIN S?; 5 CENTER COIN S?; 6 LEFT COIN S?; 7 SLAM TILT; 8 H? SCORE RESET; 9 PLAYFIELD TILT; 10 OUTHOLE; 11 LANE T; 12 LANE O; 13 LANE Y; 14 SHOOTER LANE; 15 NOT USED; 16 CENT? RAMP ENTER; 17 NOT USED; 18 NOT USED; 19 FISH TARGET; 20 NOT USED; 21 NOT USED; 22 DOGHOUSE KICKER; 23 TIGER RAMP ENTRY; 24 FISH COLLECT; 25 BIRD TARGET 1; 26 BIRD TARGET 2; 27 BIRD TARGET 3; 28 BIRD TARGET 4; 29 BIRD TARGET S; 30 LEFT RETURN; 31 RIGHT RETURN; 32 NOT USED; 33 RUBBER 1; 34 RUBBER 2; 35 LEFT DRAIN LANE; 36 RIGHT DRAIN LANE; 37 MILK TARGET 1; 38 MILK TARGET 2; 39 MILK TARGET 3; 40 RUBBER 3; 41 TIGER RAMP EXIT; 42 NOT USED; 43 CENTER RAMP EXIT; 44 SEAFOOD WHEEL; 45 NOT USED; 46 NOT USED; 47 NOT USED; 48 NOT USED; 49 NOT USED; 50 NOT USED; 51 NOT USED; 52 NOT USED; 53 NOT USED; 54 NOT USED; 55 NOT USED; 56 NOT USED; 57 RIGHT FLIPPER; 58 LEFT FLIPPER; 59 NOT USED; 60 TOP LEFT JET; 61 TOP RIGHT JET; 62 BOTTOM JET; 63 LEFT SLING; 64 RIGHT SLING."
+        },
+        "wheel-test-44-0": {
+          "limitation": "Host writes are stimulus. Only ROM-driven outputs and displays are responses, and none of them proves a part's place, quantity or construction.",
+          "note": "Last display: SEAFOOD ENTRE S / O8 E?? H 2S6. H shows while 44 is 0 and not while it is 1. The test drives 15 and 16, counts to 256 and shows E when no home edge comes. In the third run the count restarts at 0 at the moment 44 goes from 0 to 1, not when it goes back, so the closing edge is the wheel's zero."
+        },
+        "wheel-test-44-1": {
+          "limitation": "Host writes are stimulus. Only ROM-driven outputs and displays are responses, and none of them proves a part's place, quantity or construction.",
+          "note": "Last display: SEAFOOD ENTRE S / O8 E?? 2S6. H shows while 44 is 0 and not while it is 1. The test drives 15 and 16, counts to 256 and shows E when no home edge comes. In the third run the count restarts at 0 at the moment 44 goes from 0 to 1, not when it goes back, so the closing edge is the wheel's zero."
+        },
+        "wheel-test-reactive": {
+          "limitation": "Host writes are stimulus. Only ROM-driven outputs and displays are responses, and none of them proves a part's place, quantity or construction.",
+          "note": "Last display: SEAFOOD ENTRE S / O8 E?? H 2S6. H shows while 44 is 0 and not while it is 1. The test drives 15 and 16, counts to 256 and shows E when no home edge comes. In the third run the count restarts at 0 at the moment 44 goes from 0 to 1, not when it goes back, so the closing edge is the wheel's zero."
+        }
+      },
+      "service_language": "English"
+    },
+    "raw_runs": [
+      {
+        "action_count": 69,
+        "boot_wait_s": 0,
+        "name": "switch-levels",
+        "nvram_initialization": "New isolated directory seeded only with init NVRAM SHA-256 594028e64abac201f8ad826785e900f09638de16c19054f8a40126cea90f155c.",
+        "scenario_path": "tools/harness-scenarios/system-11/bcats-switch-levels.json",
+        "scenario_sha256": "f12d85cce0bc4f5688129aab2f06e6c807efd53310e6ef37b3fa21726f321149",
+        "self_test_pulses": 0,
+        "sha256": "eceb410c758bee0048fea36a6277325d3b1fddf88946b296068955a84d79a732",
+        "snapshot_count": 134,
+        "watch_switches": [
+          -7,
+          -6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ]
+      },
+      {
+        "action_count": 7,
+        "boot_wait_s": 0,
+        "name": "button-levels",
+        "nvram_initialization": "New isolated directory seeded only with init NVRAM SHA-256 594028e64abac201f8ad826785e900f09638de16c19054f8a40126cea90f155c.",
+        "scenario_path": "tools/harness-scenarios/system-11/bcats-button-levels.json",
+        "scenario_sha256": "dccf8b99e7e2cad4dde460e1aeaafec658314ffb2ee6926159d8b35c2308cb92",
+        "self_test_pulses": 0,
+        "sha256": "fea5a01794df7887294809dbe207ad44d95ac014588af835aaf6c31664bf86cc",
+        "snapshot_count": 10,
+        "watch_switches": [
+          -7,
+          -6,
+          57,
+          58,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 6,
+        "boot_wait_s": 0,
+        "name": "wheel-test-44-0",
+        "nvram_initialization": "New isolated directory seeded only with init NVRAM SHA-256 594028e64abac201f8ad826785e900f09638de16c19054f8a40126cea90f155c.",
+        "scenario_path": "tools/harness-scenarios/system-11/bcats-wheel-test-44-0.json",
+        "scenario_sha256": "8b7b27ff34190315e1c24465aed05b780222f89a111b6832d388b9a0ee0d3960",
+        "self_test_pulses": 0,
+        "sha256": "262f130bfed8023c9d097d7744c64e90ab3bbf84a366f875e6b718b769b241e0",
+        "snapshot_count": 7,
+        "watch_switches": [
+          -7,
+          -6,
+          44
+        ]
+      },
+      {
+        "action_count": 7,
+        "boot_wait_s": 0,
+        "name": "wheel-test-44-1",
+        "nvram_initialization": "New isolated directory seeded only with init NVRAM SHA-256 594028e64abac201f8ad826785e900f09638de16c19054f8a40126cea90f155c.",
+        "scenario_path": "tools/harness-scenarios/system-11/bcats-wheel-test-44-1.json",
+        "scenario_sha256": "a56496a4e748b1b84fc9d9aa472095b325f493650258f03df75e4a0e598cd0c6",
+        "self_test_pulses": 0,
+        "sha256": "30e305620039332cb22d483c7ebfe84b4b42b4b6b08fff99f4debe8cc6b41c95",
+        "snapshot_count": 8,
+        "watch_switches": [
+          -7,
+          -6,
+          44
+        ]
+      },
+      {
+        "action_count": 10,
+        "boot_wait_s": 0,
+        "name": "wheel-test-reactive",
+        "nvram_initialization": "New isolated directory seeded only with init NVRAM SHA-256 594028e64abac201f8ad826785e900f09638de16c19054f8a40126cea90f155c.",
+        "scenario_path": "tools/harness-scenarios/system-11/bcats-wheel-test-reactive.json",
+        "scenario_sha256": "a7e1b17fc79f72d9cec454ffbd47674bd5ced01d4508c35508608e56dfba8e6f",
+        "self_test_pulses": 0,
+        "sha256": "86f38de52458eb1cdda909d5989333ba2e096840bb34d4044b86f0c63f6dd0ec",
+        "snapshot_count": 11,
+        "watch_switches": [
+          -7,
+          -6,
+          44
+        ]
+      },
+      {
+        "action_count": 115,
+        "boot_wait_s": 0,
+        "name": "gameplay",
+        "nvram_initialization": "New isolated directory seeded only with init NVRAM SHA-256 594028e64abac201f8ad826785e900f09638de16c19054f8a40126cea90f155c.",
+        "scenario_path": "tools/harness-scenarios/system-11/bcats-gameplay.json",
+        "scenario_sha256": "485c8850a5f258c8244d0b21c7202d1dc8ed5b85c0e2923991f300c08e3ddfec",
+        "self_test_pulses": 0,
+        "sha256": "94713be4d4084467fc88c3129a5b16aaaa12f36d679764f060374ad47c539990",
+        "snapshot_count": 118,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          19,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          33,
+          34,
+          35,
+          37,
+          38,
+          39,
+          40,
+          41,
+          43,
+          44,
+          57,
+          58,
+          60,
+          61,
+          62,
+          63,
+          64,
+          82,
+          84
+        ]
+      }
+    ],
+    "rom_archive_sha256": "a863e1e9d07fdbf195f6b9a94edf35e730443fa2c0872f7c23fbc269c6245e0d"
+  },
+  "source": {
+    "kind": "runtime_scenario",
+    "license": "Derived observations; ROM bytes excluded",
+    "path": "external:pinmame-review-artifacts/bad-cats-1989/runtime-2026-12-25/manifest.json",
+    "quality": "observed",
+    "repository": "local authorized LibPinMAME run",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "f788573a1d3137facd3c6f442788c6620c550b9f32b3b894e3dc75f33efa2a12"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

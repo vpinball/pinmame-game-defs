@@ -1,0 +1,61 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "bcats_l5",
+  "notes": "Bad Cats L-5 Seafood Wheel test (test 08) with the home switch (public 44) held at 0. The run records the ROM's drive of 15 and 16 and the display.",
+  "initial_switches": [
+    {
+      "switch": 44,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    -7,
+    -6,
+    44
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "stabilize initialized ROM"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "manual down"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "enter diagnostic tests"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "auto up"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "WHEEL"
+      ],
+      "max_pulses": 14,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "locate WHEEL"
+    },
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "wheel test"
+    }
+  ]
+}
