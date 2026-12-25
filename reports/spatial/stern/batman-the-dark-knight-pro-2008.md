@@ -6,7 +6,40 @@ Table 1.0.5 of the Pro (SHA-256 `7bcb72629dea94436275bcd9f9de2a882e39fb9aae62d9f
 
 - Board scan: 26 slots, inserts and sockets of the table; each is predicted within 0.0057 when it is left out. All 70 inserts of the scan lie within 0.0074 of the table's light for that lamp (limit 0.012).
 - Lighting drawing, PDF page 121: 21 controls, 0.0248 at most when one is left out.
-- Photograph of the underside: 27 controls, 0.0166 at most when one is left out.
+- Photograph of the underside: 30 controls, 0.016 at most when one is left out.
+- Photograph of the underside of the Home Edition's prototype: 19 drilled holes, 0.0055 at most when one is left out.
+
+## Open positions
+
+- `gi.master.emitter.g1`: Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `gi.master.emitter.g2`: Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `gi.master.emitter.g3`: Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `gi.master.emitter.g4`: Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `gi.master.emitter.g5`: Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `gi.master.emitter.g6`: Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `gi.master.emitter.g7`: Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `gi.master.emitter.g8`: Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `gi.master.emitter.g9`: The raised ramps hide the lower row on every photograph. Its place is carried over from the upper row by the lighting drawing, which alone shows it. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `gi.master.emitter.g10`: The raised ramps hide the lower row on every photograph. Its place is carried over from the upper row by the lighting drawing, which alone shows it. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `gi.master.emitter.g11`: The raised ramps hide the lower row on every photograph. Its place is carried over from the upper row by the lighting drawing, which alone shows it. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `gi.master.emitter.g12`: The raised ramps hide the lower row on every photograph. Its place is carried over from the upper row by the lighting drawing, which alone shows it. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `gi.master.emitter.g13`: The raised ramps hide the lower row on every photograph. Its place is carried over from the upper row by the lighting drawing, which alone shows it. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `gi.master.emitter.g14`: The raised ramps hide the lower row on every photograph. Its place is carried over from the upper row by the lighting drawing, which alone shows it. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `gi.master.emitter.v12`: With other lenses and the read error its place moves beyond the limit from the table's light. Needed: Sharp photographs of one machine from two sides that show the part.
+- `gi.master.emitter.b14`: The second reader could not make out the reflector on either photograph. Needed: Sharp photographs of one machine from two sides that show the part.
+- `gi.master.emitter.b15`: The second reader could not make out the reflector on one of the two photographs. Needed: Sharp photographs of one machine from two sides that show the part.
+- `lamp.59-mini-playfield-bottom-left.emitter`: Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `lamp.62-mini-playfield-top-left.emitter`: Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `lamp.68-mini-playfield-bottom-right.emitter`: Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `lamp.75-mini-playfield-top-right.emitter`: Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `device.21-back-panel-flasher.emitter`: Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there. Needed: The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.
+- `lamp.78-batmobile-illumination.emitter`: With other lenses and the read error its place moves beyond the limit from the table's light. Needed: Sharp photographs of one machine from two sides that show the part.
+- `lamp.79-joker-illumination.emitter`: With other lenses and the read error its place moves beyond the limit from the table's light. Needed: Sharp photographs of one machine from two sides that show the part.
+- `lamp.80-scarecrow-illumination.emitter`: With other lenses and the read error its place moves beyond the limit from the table's light. Needed: Sharp photographs of one machine from two sides that show the part.
+- `switch.d16-scarecrow-crane-hit.sensor`: With other lenses and the read error the front of the arm moves beyond the limit from the table's crane. Needed: Sharp photographs of one machine from two sides that show the part.
+- `device.25-pop-bumpers-flasher-x3.emitter.left`: One photograph shows the three bulbs, and on the underside of the Home Edition's prototype, whose board has the same holes. Wires hide them on the photographs of the Pro. Needed: A photograph of a Pro's underside between the three pop bumpers with the wires held aside.
+- `device.25-pop-bumpers-flasher-x3.emitter.rear`: One photograph shows the three bulbs, and on the underside of the Home Edition's prototype, whose board has the same holes. Wires hide them on the photographs of the Pro. Needed: A photograph of a Pro's underside between the three pop bumpers with the wires held aside.
+- `device.25-pop-bumpers-flasher-x3.emitter.right`: One photograph shows the three bulbs, and on the underside of the Home Edition's prototype, whose board has the same holes. Wires hide them on the photographs of the Pro. Needed: A photograph of a Pro's underside between the three pop bumpers with the wires held aside.
 
 ## Drawing callout check
 
@@ -42,29 +75,32 @@ A label in a box, or one that stands clear of any part, confirms nothing by itse
 | `switch.54-mini-playfield-top-right.sensor` | Its label marks no part; a second source shows the part itself. | place | drawn mini-slot-rear-right | 0.002 |
 | `switch.55-mini-playfield-bottom-left.sensor` | Its label marks no part; a second source shows the part itself. | place | drawn mini-slot-front-left | 0.001 |
 | `switch.63-mini-playfield-bottom-right.sensor` | Its label marks no part; a second source shows the part itself. | place | drawn mini-slot-front-right | 0.002 |
-| `switch.26-left-slingshot.sensor.upper` | Its label marks no part; a second source shows the part itself. | place | board opening.sling-left-upper | 0.032 |
-| `switch.26-left-slingshot.sensor.lower` | Its label marks no part; a second source shows the part itself. | place | board opening.sling-left-lower | 0.017 |
-| `switch.27-right-slingshot.sensor.upper` | Its label marks no part; a second source shows the part itself. | place | board opening.sling-right-upper | 0.009 |
-| `switch.27-right-slingshot.sensor.lower` | Its label marks no part; a second source shows the part itself. | place | board opening.sling-right-lower | 0.018 |
-| `switch.50-joker-position-1-home.sensor` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p7 label 50 | 0.034 |
-| `switch.51-joker-position-2-middle.sensor` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p7 label 51 | 0.031 |
+| `switch.26-left-slingshot.sensor.upper` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p7 label 26 | 0.032 |
+| `switch.26-left-slingshot.sensor.lower` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p7 label 26 | 0.018 |
+| `switch.27-right-slingshot.sensor.upper` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p7 label 27 | 0.009 |
+| `switch.27-right-slingshot.sensor.lower` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p7 label 27 | 0.018 |
+| `switch.50-joker-position-1-home.sensor` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p7 label 50 | 0.036 |
+| `switch.51-joker-position-2-middle.sensor` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p7 label 51 | 0.029 |
 | `switch.64-batmobile-ramp-eject.sensor` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p7 label 64 | 0.007 |
 | `switch.14-right-standup-target.sensor` | Its label is a box in free space or beside another part. | photographs | sw14, 7 photographs | 0.014 |
 | `switch.34-left-loop-spinner.sensor` | Its label is a box in free space or beside another part. | photographs | sw34, 6 photographs | 0.007 |
 | `switch.39-pop-bumper-spinner.sensor` | Its label is a box in free space or beside another part. | photographs | sw39, 6 photographs | 0.006 |
 | `switch.45-joker-drop-target.sensor` | Its label is a box in free space or beside another part. | photographs | psw45, 5 photographs | 0.009 |
 | `switch.49-left-standup-target.sensor` | Its label is a box in free space or beside another part. | photographs | tsw49, 6 photographs | 0.01 |
-| `switch.d16-scarecrow-crane-hit.sensor` | Its label is a box in free space or beside another part. | photographs | wallcrane1, 3 photographs | 0.032 |
-| `device.21-back-panel-flasher.emitter` | Its label is a box in free space or beside another part. | photographs | 2 photographs |  |
 | `device.27-left-slingshot-flasher.emitter` | Its label is a box in free space or beside another part. | photographs | Flasherbase1, 4 photographs | 0.005 |
 | `device.29-right-slingshot-flasher.emitter` | Its label is a box in free space or beside another part. | photographs | Flasherbase2, 5 photographs | 0.009 |
-| `lamp.59-mini-playfield-bottom-left.emitter` | Its label is a box in free space or beside another part. | photographs | 2 photographs |  |
-| `lamp.62-mini-playfield-top-left.emitter` | Its label is a box in free space or beside another part. | photographs | 2 photographs |  |
-| `lamp.68-mini-playfield-bottom-right.emitter` | Its label is a box in free space or beside another part. | photographs | 2 photographs |  |
-| `lamp.75-mini-playfield-top-right.emitter` | Its label is a box in free space or beside another part. | photographs | 2 photographs |  |
-| `lamp.78-batmobile-illumination.emitter` | Its label is a box in free space or beside another part. | photographs | L78a, 3 photographs | 0.027 |
-| `lamp.79-joker-illumination.emitter` | Its label is a box in free space or beside another part. | photographs | L79a, 3 photographs | 0.025 |
-| `lamp.80-scarecrow-illumination.emitter` | Its label is a box in free space or beside another part. | photographs | L80a, 2 photographs | 0.044 |
+| `switch.d16-scarecrow-crane-hit.sensor` | No source holds the place within the limit. | open |  |  |
+| `device.21-back-panel-flasher.emitter` | No source holds the place within the limit. | open |  |  |
+| `device.25-pop-bumpers-flasher-x3.emitter.left` | No source holds the place within the limit. | open |  |  |
+| `device.25-pop-bumpers-flasher-x3.emitter.rear` | No source holds the place within the limit. | open |  |  |
+| `device.25-pop-bumpers-flasher-x3.emitter.right` | No source holds the place within the limit. | open |  |  |
+| `lamp.59-mini-playfield-bottom-left.emitter` | No source holds the place within the limit. | open |  |  |
+| `lamp.62-mini-playfield-top-left.emitter` | No source holds the place within the limit. | open |  |  |
+| `lamp.68-mini-playfield-bottom-right.emitter` | No source holds the place within the limit. | open |  |  |
+| `lamp.75-mini-playfield-top-right.emitter` | No source holds the place within the limit. | open |  |  |
+| `lamp.78-batmobile-illumination.emitter` | No source holds the place within the limit. | open |  |  |
+| `lamp.79-joker-illumination.emitter` | No source holds the place within the limit. | open |  |  |
+| `lamp.80-scarecrow-illumination.emitter` | No source holds the place within the limit. | open |  |  |
 | `switch.56-crane-position-6-away.sensor` | One box serves the six optos of the crane's board; the board's own layout places them. | crane | board 520-5290-00 under the inserts of lamps 86 to 88 | 0.005 |
 | `switch.57-crane-position-5.sensor` | One box serves the six optos of the crane's board; the board's own layout places them. | crane | board 520-5290-00 under the inserts of lamps 86 to 88 | 0.005 |
 | `switch.58-crane-position-4.sensor` | One box serves the six optos of the crane's board; the board's own layout places them. | crane | board 520-5290-00 under the inserts of lamps 86 to 88 | 0.005 |
@@ -81,25 +117,22 @@ A label in a box, or one that stands clear of any part, confirms nothing by itse
 | `switch.d12-right-flipper-end-of-stroke.sensor` | No source gives the exact place of the part; the note of its device discloses the projection. | projection |  |  |
 | `device.15-left-flipper.effect` | No source gives the exact place of the part; the note of its device discloses the projection. | projection |  |  |
 | `device.16-right-flipper.effect` | No source gives the exact place of the part; the note of its device discloses the projection. | projection |  |  |
-| `device.2-auto-launch.effect` | Its label marks no part; a second source shows the part itself. | place | point drawn.auto-launch | 0.011 |
+| `device.2-auto-launch.effect` | Its label marks no part. The factory drawing of the playfield bottom draws the part itself; nothing else confirms it. | drawing |  |  |
 | `device.3-top-right-eject.effect` | Its label marks no part; a second source shows the part itself. | place | board opening.rear-right-opening | 0.022 |
 | `device.9-left-pop-bumper.effect` | Its label marks no part; a second source shows the part itself. | place | table sw30 | 0.004 |
 | `device.12-left-control-gate.effect` | Its callout stands on the part, but the view of the top has only three of those, too few for a fit of their own; its distance is taken by the view's controls. | callout | p11-top label 12 | 0.022 |
 | `device.14-batmobile-ramp-control-gate.effect` | Its callout stands on the part, but the view of the top has only three of those, too few for a fit of their own; its distance is taken by the view's controls. | callout | p11-top label 14 | 0.016 |
 | `device.23-scarecrow-flasher.emitter` | Its callout stands on the part, but the view of the top has only three of those, too few for a fit of their own; its distance is taken by the view's controls. | callout | p11-top label 23 | 0.004 |
-| `device.17-left-slingshot.effect` | Its label marks no part; a second source shows the part itself. | place | point drawn.left-slingshot-coil | 0.032 |
-| `device.18-right-slingshot.effect` | Its label marks no part; a second source shows the part itself. | place | point drawn.right-slingshot-coil | 0.033 |
+| `device.17-left-slingshot.effect` | Its label marks no part; a second source shows the part itself. | place | point underside.left-slingshot-coil | 0.028 |
+| `device.18-right-slingshot.effect` | Its label marks no part; a second source shows the part itself. | place | point underside.right-slingshot-coil | 0.028 |
 | `device.19-scarecrow-home-flasher.emitter` | Its label marks no part; a second source shows the part itself. | place | table F19a | 0.006 |
 | `device.22-joker-flasher-x3.emitter.left` | Its label marks no part; a second source shows the part itself. | place | table F22c | 0.003 |
 | `device.22-joker-flasher-x3.emitter.right` | Its label marks no part; a second source shows the part itself. | place | table F22b | 0.002 |
 | `device.22-joker-flasher-x3.emitter.front` | Its label marks no part; a second source shows the part itself. | place | table F22a | 0.008 |
-| `device.25-pop-bumpers-flasher-x3.emitter.left` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p11-top label 25 | 0.013 |
-| `device.25-pop-bumpers-flasher-x3.emitter.rear` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p11-top label 25 | 0.025 |
-| `device.25-pop-bumpers-flasher-x3.emitter.right` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p11-top label 25 | 0.016 |
 | `device.32-batmobile-crash-flasher-x2.emitter.rear` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p11-bottom label 32 | 0.004 |
 | `device.32-batmobile-crash-flasher-x2.emitter.front` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p11-bottom label 32 | 0.012 |
 | `lamp.76-bat-symbol.emitter.left` | Its label marks no part; a second source shows the part itself. | place | table L76 | 0.045 |
-| `lamp.76-bat-symbol.emitter.right` | Its label marks no part; a second source shows the part itself. | place | table L76 | 0.047 |
+| `lamp.76-bat-symbol.emitter.right` | Its label marks no part; a second source shows the part itself. | place | table L76 | 0.048 |
 | `lamp.3-shoot-again.emitter` | Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows. | insert | p9 label 3, light l3 | 0.002 |
 | `lamp.4-left-outlane.emitter` | Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows. | insert | p9 label 4, light l4 | 0.002 |
 | `lamp.5-left-return-lane.emitter` | Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows. | insert | p9 label 5, light l5 | 0.004 |
@@ -204,6 +237,38 @@ The controls of each camera are points of the playfield artwork that the photogr
 | right-slingshot-reflector | 0.694, 0.665 | 123 | 5 | 13.5 | L80a1 | 0.03 |
 | right-standup-target | 0.675, 0.338 | 34 | 7 | 8.2 | sw14 | 0.014 |
 
+Two readers read the parts, each without the other's reads. The next table moves each part with every focal length within five per cent of the best, with and without lens distortion: `worst` with all its reads moved by the largest distance between the two readers at once, `mixed` with every mixture of their reads. A part counts only if `worst` stays within 0.05, and one on the back panel only if it moves no more than 0.02 along the panel. The second reader could not make out bumper-reflector and corner-post-reflector-lower.
+
+| Part | Read error in pixels | Worst | Mixed | Worst along the panel | Depth, y | Lowest and highest |
+| --- | --- | --- | --- | --- | --- | --- |
+| back-panel-bulb-1 | 14.0 | 0.518 | 0.433 | 0.223 | -0.465 to 0.188 | 234 to 409 |
+| back-panel-bulb-2 | 10.0 | 0.423 | 0.366 | 0.146 | -0.395 to 0.17 | 248 to 405 |
+| back-panel-bulb-3 | 11.0 | 0.381 | 0.326 | 0.097 | -0.36 to 0.172 | 259 to 406 |
+| back-panel-bulb-4 | 11.2 | 0.368 | 0.308 | 0.058 | -0.359 to 0.167 | 261 to 403 |
+| back-panel-bulb-5 | 10.0 | 0.341 | 0.293 | 0.021 | -0.333 to 0.163 | 268 to 404 |
+| back-panel-bulb-6 | 12.0 | 0.36 | 0.295 | 0.035 | -0.358 to 0.163 | 263 to 402 |
+| back-panel-bulb-7 | 12.0 | 0.357 | 0.29 | 0.069 | -0.341 to 0.168 | 269 to 403 |
+| back-panel-bulb-8 | 11.2 | 0.371 | 0.313 | 0.107 | -0.351 to 0.165 | 263 to 404 |
+| back-panel-lamp-59 | 12.2 | 0.407 | 0.285 | 0.148 | -0.397 to 0.153 | 172 to 334 |
+| back-panel-lamp-62 | 15.0 | 0.433 | 0.291 | 0.158 | -0.411 to 0.168 | 233 to 375 |
+| back-panel-lamp-68 | 6.3 | 0.363 | 0.301 | 0.158 | -0.336 to 0.146 | 176 to 339 |
+| back-panel-lamp-75 | 9.5 | 0.416 | 0.322 | 0.181 | -0.387 to 0.155 | 226 to 376 |
+| back-panel-window | 6.3 | 0.316 | 0.276 | 0.081 | -0.314 to 0.141 | 193 to 347 |
+| bumper-spinner | 4.2 | 0.023 | 0.016 |  |  | 50 to 76 |
+| corner-post-reflector-upper | 21.0 | 0.11 | 0.062 |  |  | 274 to 308 |
+| crane-front | 6.4 | 0.054 | 0.038 |  |  | 195 to 217 |
+| joker-drop-target | 9.1 | 0.035 | 0.022 |  |  | 14 to 58 |
+| left-dome | 31.0 | 0.031 | 0.011 |  |  | 117 to 164 |
+| left-drum-reflector | 5.4 | 0.078 | 0.066 |  |  | 116 to 174 |
+| left-loop-spinner | 5.0 | 0.031 | 0.025 |  |  | 50 to 93 |
+| left-slingshot-reflector-inner | 13.4 | 0.028 | 0.016 |  |  | 89 to 110 |
+| left-slingshot-reflector-outer | 16.4 | 0.038 | 0.023 |  |  | 143 to 170 |
+| left-standup-target | 3.0 | 0.021 | 0.018 |  |  | 21 to 43 |
+| right-dome | 25.5 | 0.049 | 0.02 |  |  | 106 to 150 |
+| right-drum-reflector | 12.4 | 0.07 | 0.045 |  |  | 121 to 163 |
+| right-slingshot-reflector | 22.8 | 0.061 | 0.034 |  |  | 105 to 148 |
+| right-standup-target | 2.8 | 0.023 | 0.019 |  |  | 29 to 37 |
+
 P2 and P3 show one machine; P1, P5 and P6 show three more, and the photographs I3, I7, I8 and I9 from IPDB another. The chrome reflectors stand on brackets that are bent by hand, so the same reflector can lie up to about 0.03 apart on two machines. Reads that the reader called uncertain place nothing: the two drum reflectors on I3, and the left one on P1, where a lit bulb behind it was read, and on P3. The front of the crane was also read on P3, up to 20 pixels, or 0.01, from the place that the three others give; it is left out.
 
 ## The crane's board
@@ -227,9 +292,9 @@ The limit is 0.04. The drilled holes of the board place the sockets, or the tabl
 | b5 | 0.569, 0.083 | board hole | 0.006 | 0.003 |  |  |
 | b6 | 0.658, 0.093 | board hole | 0.006 | 0.003 |  |  |
 | b7 | 0.745, 0.103 | board hole | 0.006 | 0.0 |  |  |
-| b8 | 0.834, 0.113 | board hole | 0.006 | 0.002 | 0.025 | underside 0.031 |
+| b8 | 0.834, 0.113 | board hole | 0.006 | 0.002 | 0.026 | underside 0.031 |
 | b9 | 0.24, 0.1 | board hole | 0.007 | 0.005 |  |  |
-| b10 | 0.073, 0.057 | board hole | 0.009 |  | 0.008 | board 0.013, underside 0.014 |
+| b10 | 0.073, 0.057 | board hole | 0.009 |  | 0.006 | board 0.013, underside 0.014 |
 | b11 | 0.133, 0.054 | board hole | 0.006 | 0.001 |  |  |
 | b12 | 0.093, 0.013 | board hole | 0.007 |  |  |  |
 | b13 | 0.926, 0.034 | board hole | 0.007 |  |  |  |
@@ -242,10 +307,10 @@ The limit is 0.04. The drilled holes of the board place the sockets, or the tabl
 | y7 | 0.069, 0.244 | board hole | 0.006 |  |  | board 0.002 |
 | y8 | 0.069, 0.197 | board hole | 0.006 | 0.004 |  | board 0.005 |
 | v1 | 0.756, 0.798 | board hole | 0.016 | 0.001 |  | board 0.019 |
-| v2 | 0.893, 0.757 | board hole | 0.012 | 0.002 | 0.011 | board 0.037, underside 0.174 |
+| v2 | 0.893, 0.757 | board hole | 0.012 | 0.002 | 0.008 | board 0.037 |
 | v3 | 0.698, 0.756 | table object Light7 | 0.01 |  |  |  |
 | v4 | 0.72, 0.719 | table object Light8 | 0.007 |  |  |  |
-| v5 | 0.892, 0.711 | board hole | 0.003 | 0.001 | 0.011 | board 0.015, underside 0.135 |
+| v5 | 0.892, 0.711 | board hole | 0.003 | 0.001 | 0.008 | board 0.015 |
 | v6 | 0.892, 0.663 | board hole | 0.003 | 0.0 |  |  |
 | v7 | 0.891, 0.616 | board hole | 0.005 | 0.002 |  |  |
 | v8 | 0.89, 0.582 | board hole | 0.007 | 0.003 |  |  |
@@ -270,18 +335,18 @@ The limit is 0.04. The drilled holes of the board place the sockets, or the tabl
 | `switch.12-scarecrow-vuk.sensor` | table sw12 |
 | `switch.13-center-ramp-entrance.sensor` | table sw13 |
 | `switch.14-right-standup-target.sensor` | photo right-standup-target |
-| `switch.18-trough-4-left.sensor` | measured switch.18-trough-4-left.sensor |
-| `switch.19-trough-3.sensor` | measured switch.19-trough-3.sensor |
-| `switch.20-trough-2.sensor` | measured switch.20-trough-2.sensor |
-| `switch.21-trough-1-right.sensor` | measured switch.21-trough-1-right.sensor |
-| `switch.22-trough-jam.sensor` | measured switch.22-trough-jam.sensor |
+| `switch.18-trough-4-left.sensor` | point trough-4 |
+| `switch.19-trough-3.sensor` | point trough-3 |
+| `switch.20-trough-2.sensor` | point trough-2 |
+| `switch.21-trough-1-right.sensor` | point trough-1 |
+| `switch.22-trough-jam.sensor` | table sw21 |
 | `switch.23-shooter-lane.sensor` | table sw23 |
 | `switch.24-left-outlane.sensor` | board slot-24 |
 | `switch.25-left-return-lane.sensor` | board slot-25 |
-| `switch.26-left-slingshot.sensor.upper` | measured switch.26-left-slingshot.sensor.upper |
-| `switch.26-left-slingshot.sensor.lower` | measured switch.26-left-slingshot.sensor.lower |
-| `switch.27-right-slingshot.sensor.upper` | measured switch.27-right-slingshot.sensor.upper |
-| `switch.27-right-slingshot.sensor.lower` | measured switch.27-right-slingshot.sensor.lower |
+| `switch.26-left-slingshot.sensor.upper` | board opening.sling-left-upper |
+| `switch.26-left-slingshot.sensor.lower` | board opening.sling-left-lower |
+| `switch.27-right-slingshot.sensor.upper` | board opening.sling-right-upper |
+| `switch.27-right-slingshot.sensor.lower` | board opening.sling-right-lower |
 | `switch.28-right-return-lane.sensor` | board slot-28 |
 | `switch.29-right-outlane.sensor` | board slot-29 |
 | `switch.30-left-pop-bumper.sensor` | board opening.pop-left |
@@ -304,7 +369,7 @@ The limit is 0.04. The drilled holes of the board place the sockets, or the tabl
 | `switch.49-left-standup-target.sensor` | photo left-standup-target |
 | `switch.50-joker-position-1-home.sensor` | point joker-opto-50 |
 | `switch.51-joker-position-2-middle.sensor` | point joker-opto-51 |
-| `switch.52-joker-position-3-away.sensor` | measured switch.52-joker-position-3-away.sensor |
+| `switch.52-joker-position-3-away.sensor` | point joker-shaft |
 | `switch.53-mini-playfield-top-left.sensor` | table Sw53 |
 | `switch.54-mini-playfield-top-right.sensor` | table Sw54 |
 | `switch.55-mini-playfield-bottom-left.sensor` | table Sw55 |
@@ -320,7 +385,7 @@ The limit is 0.04. The drilled holes of the board place the sockets, or the tabl
 | `switch.d12-right-flipper-end-of-stroke.sensor` | board opening.flipper-hole-right |
 | `switch.d16-scarecrow-crane-hit.sensor` | photo crane-front |
 | `device.1-trough-up-kicker.effect` | table sw21 |
-| `device.2-auto-launch.effect` | measured device.2-auto-launch.effect |
+| `device.2-auto-launch.effect` | point drawn.auto-launch |
 | `device.3-top-right-eject.effect` | table sw44 |
 | `device.4-joker-lockup.effect` | board opening.lock-opening |
 | `device.5-joker-drop-target-up.effect` | board opening.joker-opening-front |
@@ -334,17 +399,17 @@ The limit is 0.04. The drilled holes of the board place the sockets, or the tabl
 | `device.14-batmobile-ramp-control-gate.effect` | table RGate |
 | `device.15-left-flipper.effect` | board opening.flipper-hole-left |
 | `device.16-right-flipper.effect` | board opening.flipper-hole-right |
-| `device.17-left-slingshot.effect` | measured device.17-left-slingshot.effect |
-| `device.18-right-slingshot.effect` | measured device.18-right-slingshot.effect |
+| `device.17-left-slingshot.effect` | point drawn.left-slingshot-coil |
+| `device.18-right-slingshot.effect` | point drawn.right-slingshot-coil |
 | `device.19-scarecrow-home-flasher.emitter` | board arc-end |
 | `device.21-back-panel-flasher.emitter` | photo back-panel-window |
 | `device.22-joker-flasher-x3.emitter.left` | board hole-11 |
 | `device.22-joker-flasher-x3.emitter.right` | board hole-12 |
 | `device.22-joker-flasher-x3.emitter.front` | board joker-round |
 | `device.23-scarecrow-flasher.emitter` | table F23 |
-| `device.25-pop-bumpers-flasher-x3.emitter.left` | measured device.25-pop-bumpers-flasher-x3.emitter.left |
-| `device.25-pop-bumpers-flasher-x3.emitter.rear` | measured device.25-pop-bumpers-flasher-x3.emitter.rear |
-| `device.25-pop-bumpers-flasher-x3.emitter.right` | measured device.25-pop-bumpers-flasher-x3.emitter.right |
+| `device.25-pop-bumpers-flasher-x3.emitter.left` | point pop-bumper-bulb-front |
+| `device.25-pop-bumpers-flasher-x3.emitter.rear` | point pop-bumper-bulb-rear-left |
+| `device.25-pop-bumpers-flasher-x3.emitter.right` | point pop-bumper-bulb-rear-right |
 | `device.26-joker-motor.effect` | point joker-motor |
 | `device.27-left-slingshot-flasher.emitter` | photo left-dome |
 | `device.28-scarecrow-motor-relay.effect` | point crane-motor |
@@ -438,20 +503,19 @@ The limit is 0.04. The drilled holes of the board place the sockets, or the tabl
 
 The published position of each of these devices stands for something else than the part itself:
 
-- `switch.18-trough-4-left`: The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The position is the switch drawing's own box beside the trough: a projection, since the trough hangs under the apron and no drawing or photograph shows its contacts; uncertainty about 0.03.
-- `switch.19-trough-3`: The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The position is the switch drawing's own box beside the trough: a projection, since the trough hangs under the apron and no drawing or photograph shows its contacts; uncertainty about 0.03.
-- `switch.20-trough-2`: The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The position is the switch drawing's own box beside the trough: a projection, since the trough hangs under the apron and no drawing or photograph shows its contacts; uncertainty about 0.03.
-- `switch.21-trough-1-right`: The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The switch drawing prints this number twice, once on each side of the trough, for the transmitter and the receiver of the beam. The position is the middle between the two: a projection, with an uncertainty of about 0.03.
-- `switch.22-trough-jam`: The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The switch drawing prints this number twice, once on each side of the trough, for the transmitter and the receiver of the beam. The position is the middle between the two: a projection, with an uncertainty of about 0.03.
-- `switch.52-joker-position-3-away`: The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The opto sits on the idler-disc board 520-5292-00 (PDF page 160), beside the Joker's other disc. The position is the switch drawing's own label: a projection, with an uncertainty of about 0.04.
+- `switch.18-trough-4-left`: The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The four balls lie along the trough, which the lighting drawing (PDF page 121) shows from below. No source shows the contact itself, so this position is a projection: the ball that rests there, one ball diameter from the next along the drawn trough, with an uncertainty of about 0.03.
+- `switch.19-trough-3`: The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The four balls lie along the trough, which the lighting drawing (PDF page 121) shows from below. No source shows the contact itself, so this position is a projection: the ball that rests there, one ball diameter from the next along the drawn trough, with an uncertainty of about 0.03.
+- `switch.20-trough-2`: The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The four balls lie along the trough, which the lighting drawing (PDF page 121) shows from below. No source shows the contact itself, so this position is a projection: the ball that rests there, one ball diameter from the next along the drawn trough, with an uncertainty of about 0.03.
+- `switch.21-trough-1-right`: The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The four balls lie along the trough, which the lighting drawing (PDF page 121) shows from below. No source shows the contact itself, so this position is a projection: the ball that rests there, one ball diameter from the next along the drawn trough, with an uncertainty of about 0.03.
+- `switch.22-trough-jam`: The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The opto of this number looks across the exit of the trough, where the switch drawing prints it once on each side. No source shows the part itself, so the position is a projection onto the exit, where the table releases the ball; the uncertainty is about 0.04.
+- `switch.52-joker-position-3-away`: The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The opto sits on the idler-disc board 520-5292-00 (PDF page 160). The assembly drawing (PDF page 94) shows both of the Joker's discs on one shaft, and no source shows where the board stands beside it. The position is a projection onto that shaft, on a photograph of the underside, with an uncertainty of about 0.05.
 - `switch.d10-left-flipper-end-of-stroke`: The contact sits on the flipper mechanism; the position is a projection onto the bat's pivot.
 - `switch.d12-right-flipper-end-of-stroke`: The contact sits on the flipper mechanism; the position is a projection onto the bat's pivot.
 - `device.15-left-flipper`: The position is a projection onto the bat's pivot, where the coil acts. The coil drawing shows the coil assembly under the playfield beside it, at about 0.15, 0.84.
 - `device.16-right-flipper`: The position is a projection onto the bat's pivot, where the coil acts. The coil drawing shows the coil assembly under the playfield beside it, at about 0.71, 0.81.
-- `device.25-pop-bumpers-flasher-x3`: Three flashers under the round lens between the pop bumpers share the output. Both views of the coil drawing print the number three times around the lens, within 0.02 of each other, and no source shows the bulbs. The positions are the labels of the bottom view: a projection, with an uncertainty of about 0.03.
 - `device.28-scarecrow-motor-relay`: The coil drawing prints one box for the crane's motor and its relay. The position is a projection onto the motor, on a photograph of the underside.
 - `device.30-joker-motor-relay`: The coil drawing prints one box for the Joker's motor and its relay. The position is a projection onto the motor, on a photograph of the underside.
 
 ## Promotion decision
 
-author_ready: every used or optional playfield device has a position from the Pro's own table, board, drawings or photographs that a second source checks, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.
+partial: 29 positions stay observed (see unresolved_geometry). Every other used or optional playfield device has a position from the Pro's own table, board, drawings or photographs that a second source checks, or a disclosed projection onto its own assembly; the launcher alone rests on one drawing. Every other device has a controlled not-applicable record.

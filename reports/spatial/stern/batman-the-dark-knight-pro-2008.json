@@ -83,7 +83,7 @@
     "pages": {
       "p11-bottom": {
         "callout_fit_pairs": 12,
-        "callout_loo_max": 0.0543,
+        "callout_loo_max": 0.0508,
         "callout_pairs": 12,
         "control_loo_max": 0.0091,
         "control_rms": 0.0017,
@@ -163,10 +163,10 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/stern/batman-the-dark-knight-pro-2008-callouts.json",
-    "seed_sha256": "4d6319e0e9d6264a7a0498d239ee1b6cf3b3d1dbdb6bc786ce842b2030760716",
+    "seed_sha256": "715f8b350d20a81e8909e5354d305011f6c2eccdd132b6f048bbe01c3ac1fd30",
     "validated": 39
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "inserts": {
     "count": 70,
     "largest_offset": 0.0074,
@@ -184,60 +184,109 @@
         "leave_one_out_max": 0.0248
       },
       "underside": {
-        "controls": 27,
-        "leave_one_out_max": 0.0166
+        "controls": 30,
+        "leave_one_out_max": 0.016
+      },
+      "underside-2": {
+        "controls": 19,
+        "leave_one_out_max": 0.0055
       }
     },
     "points": {
       "bat-symbol-left": {
         "page": "underside",
-        "x": 0.421,
+        "x": 0.422,
         "y": 0.693
       },
       "bat-symbol-right": {
         "page": "underside",
-        "x": 0.483,
+        "x": 0.484,
         "y": 0.625
       },
       "crane-motor": {
         "page": "underside",
-        "x": 0.55,
+        "x": 0.549,
         "y": 0.32
       },
       "drawn.auto-launch": {
         "page": "bottom",
-        "x": 0.953,
-        "y": 0.837
+        "x": 0.97,
+        "y": 0.847
       },
       "drawn.left-slingshot-coil": {
         "page": "bottom",
-        "x": 0.343,
-        "y": 0.708
+        "x": 0.3,
+        "y": 0.711
       },
       "drawn.right-slingshot-coil": {
         "page": "bottom",
-        "x": 0.564,
-        "y": 0.712
+        "x": 0.605,
+        "y": 0.716
       },
       "joker-motor": {
         "page": "underside",
-        "x": 0.377,
-        "y": 0.069
+        "x": 0.375,
+        "y": 0.07
       },
       "joker-opto-50": {
         "page": "underside",
-        "x": 0.42,
+        "x": 0.418,
         "y": 0.1
       },
       "joker-opto-51": {
         "page": "underside",
-        "x": 0.33,
-        "y": 0.099
+        "x": 0.328,
+        "y": 0.1
       },
       "joker-shaft": {
         "page": "underside",
-        "x": 0.376,
-        "y": 0.1
+        "x": 0.374,
+        "y": 0.101
+      },
+      "pop-bumper-bulb-front": {
+        "page": "underside-2",
+        "x": 0.721,
+        "y": 0.215
+      },
+      "pop-bumper-bulb-rear-left": {
+        "page": "underside-2",
+        "x": 0.713,
+        "y": 0.198
+      },
+      "pop-bumper-bulb-rear-right": {
+        "page": "underside-2",
+        "x": 0.743,
+        "y": 0.194
+      },
+      "trough-1": {
+        "page": "bottom",
+        "x": 0.83,
+        "y": 0.879
+      },
+      "trough-2": {
+        "page": "bottom",
+        "x": 0.784,
+        "y": 0.891
+      },
+      "trough-3": {
+        "page": "bottom",
+        "x": 0.738,
+        "y": 0.902
+      },
+      "trough-4": {
+        "page": "bottom",
+        "x": 0.691,
+        "y": 0.914
+      },
+      "underside.left-slingshot-coil": {
+        "page": "underside",
+        "x": 0.295,
+        "y": 0.739
+      },
+      "underside.right-slingshot-coil": {
+        "page": "underside",
+        "x": 0.608,
+        "y": 0.744
       }
     },
     "sockets": {
@@ -257,7 +306,7 @@
         },
         "bottom_offset": 0.009,
         "placed_by": "board hole",
-        "underside_offset": 0.008,
+        "underside_offset": 0.006,
         "x": 0.073,
         "y": 0.057
       },
@@ -346,7 +395,7 @@
         "bottom_offset": 0.006,
         "placed_by": "board hole",
         "table_offset": 0.002,
-        "underside_offset": 0.025,
+        "underside_offset": 0.026,
         "x": 0.834,
         "y": 0.113
       },
@@ -390,13 +439,12 @@
       },
       "v2": {
         "beyond_controls": {
-          "board": 0.037,
-          "underside": 0.174
+          "board": 0.037
         },
         "bottom_offset": 0.012,
         "placed_by": "board hole",
         "table_offset": 0.002,
-        "underside_offset": 0.011,
+        "underside_offset": 0.008,
         "x": 0.893,
         "y": 0.757
       },
@@ -418,13 +466,12 @@
       },
       "v5": {
         "beyond_controls": {
-          "board": 0.015,
-          "underside": 0.135
+          "board": 0.015
         },
         "bottom_offset": 0.003,
         "placed_by": "board hole",
         "table_offset": 0.001,
-        "underside_offset": 0.011,
+        "underside_offset": 0.008,
         "x": 0.892,
         "y": 0.711
       },
@@ -565,15 +612,15 @@
       "reason": "No source gives the exact place of the part; the note of its device discloses the projection."
     },
     "device.17-left-slingshot.effect": {
-      "against": "point drawn.left-slingshot-coil",
+      "against": "point underside.left-slingshot-coil",
       "check": "place",
-      "offset": 0.032,
+      "offset": 0.028,
       "reason": "Its label marks no part; a second source shows the part itself."
     },
     "device.18-right-slingshot.effect": {
-      "against": "point drawn.right-slingshot-coil",
+      "against": "point underside.right-slingshot-coil",
       "check": "place",
-      "offset": 0.033,
+      "offset": 0.028,
       "reason": "Its label marks no part; a second source shows the part itself."
     },
     "device.19-scarecrow-home-flasher.emitter": {
@@ -583,17 +630,12 @@
       "reason": "Its label marks no part; a second source shows the part itself."
     },
     "device.2-auto-launch.effect": {
-      "against": "point drawn.auto-launch",
-      "check": "place",
-      "offset": 0.011,
-      "reason": "Its label marks no part; a second source shows the part itself."
+      "check": "drawing",
+      "reason": "Its label marks no part. The factory drawing of the playfield bottom draws the part itself; nothing else confirms it."
     },
     "device.21-back-panel-flasher.emitter": {
-      "check": "photographs",
-      "largest_pixels": 4.7,
-      "offset": 0.0,
-      "photographs": 2,
-      "reason": "Its label is a box in free space or beside another part."
+      "check": "open",
+      "reason": "No source holds the place within the limit."
     },
     "device.22-joker-flasher-x3.emitter.front": {
       "against": "table F22a",
@@ -620,22 +662,16 @@
       "reason": "Its callout stands on the part, but the view of the top has only three of those, too few for a fit of their own; its distance is taken by the view's controls."
     },
     "device.25-pop-bumpers-flasher-x3.emitter.left": {
-      "against": "p11-top label 25",
-      "check": "label",
-      "offset": 0.013,
-      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+      "check": "open",
+      "reason": "No source holds the place within the limit."
     },
     "device.25-pop-bumpers-flasher-x3.emitter.rear": {
-      "against": "p11-top label 25",
-      "check": "label",
-      "offset": 0.025,
-      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+      "check": "open",
+      "reason": "No source holds the place within the limit."
     },
     "device.25-pop-bumpers-flasher-x3.emitter.right": {
-      "against": "p11-top label 25",
-      "check": "label",
-      "offset": 0.016,
-      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+      "check": "open",
+      "reason": "No source holds the place within the limit."
     },
     "device.27-left-slingshot-flasher.emitter": {
       "against": "Flasherbase1",
@@ -643,7 +679,8 @@
       "largest_pixels": 9.8,
       "offset": 0.005,
       "photographs": 4,
-      "reason": "Its label is a box in free space or beside another part."
+      "reason": "Its label is a box in free space or beside another part.",
+      "worst_offset": 0.031
     },
     "device.29-right-slingshot-flasher.emitter": {
       "against": "Flasherbase2",
@@ -651,7 +688,8 @@
       "largest_pixels": 8.2,
       "offset": 0.009,
       "photographs": 5,
-      "reason": "Its label is a box in free space or beside another part."
+      "reason": "Its label is a box in free space or beside another part.",
+      "worst_offset": 0.049
     },
     "device.3-top-right-eject.effect": {
       "against": "board opening.rear-right-opening",
@@ -918,18 +956,12 @@
       "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
     },
     "lamp.59-mini-playfield-bottom-left.emitter": {
-      "check": "photographs",
-      "largest_pixels": 6.5,
-      "offset": 0.0,
-      "photographs": 2,
-      "reason": "Its label is a box in free space or beside another part."
+      "check": "open",
+      "reason": "No source holds the place within the limit."
     },
     "lamp.62-mini-playfield-top-left.emitter": {
-      "check": "photographs",
-      "largest_pixels": 6.1,
-      "offset": 0.0,
-      "photographs": 2,
-      "reason": "Its label is a box in free space or beside another part."
+      "check": "open",
+      "reason": "No source holds the place within the limit."
     },
     "lamp.63-right-loop-arrow.emitter": {
       "against": "p9 label 63, light L63",
@@ -962,11 +994,8 @@
       "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
     },
     "lamp.68-mini-playfield-bottom-right.emitter": {
-      "check": "photographs",
-      "largest_pixels": 1.9,
-      "offset": 0.0,
-      "photographs": 2,
-      "reason": "Its label is a box in free space or beside another part."
+      "check": "open",
+      "reason": "No source holds the place within the limit."
     },
     "lamp.69-scarecrow-skill-shot.emitter": {
       "against": "p9 label 69, light L69",
@@ -1005,11 +1034,8 @@
       "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
     },
     "lamp.75-mini-playfield-top-right.emitter": {
-      "check": "photographs",
-      "largest_pixels": 5.1,
-      "offset": 0.0,
-      "photographs": 2,
-      "reason": "Its label is a box in free space or beside another part."
+      "check": "open",
+      "reason": "No source holds the place within the limit."
     },
     "lamp.76-bat-symbol.emitter.left": {
       "against": "table L76",
@@ -1020,32 +1046,20 @@
     "lamp.76-bat-symbol.emitter.right": {
       "against": "table L76",
       "check": "place",
-      "offset": 0.047,
+      "offset": 0.048,
       "reason": "Its label marks no part; a second source shows the part itself."
     },
     "lamp.78-batmobile-illumination.emitter": {
-      "against": "L78a",
-      "check": "photographs",
-      "largest_pixels": 11.7,
-      "offset": 0.027,
-      "photographs": 3,
-      "reason": "Its label is a box in free space or beside another part."
+      "check": "open",
+      "reason": "No source holds the place within the limit."
     },
     "lamp.79-joker-illumination.emitter": {
-      "against": "L79a",
-      "check": "photographs",
-      "largest_pixels": 4.4,
-      "offset": 0.025,
-      "photographs": 3,
-      "reason": "Its label is a box in free space or beside another part."
+      "check": "open",
+      "reason": "No source holds the place within the limit."
     },
     "lamp.80-scarecrow-illumination.emitter": {
-      "against": "L80a",
-      "check": "photographs",
-      "largest_pixels": 1.8,
-      "offset": 0.044,
-      "photographs": 2,
-      "reason": "Its label is a box in free space or beside another part."
+      "check": "open",
+      "reason": "No source holds the place within the limit."
     },
     "lamp.87-scarecrow-crane-board-white-led-1.emitter": {
       "against": "p9 label 87, light L87",
@@ -1089,7 +1103,8 @@
       "largest_pixels": 8.2,
       "offset": 0.014,
       "photographs": 7,
-      "reason": "Its label is a box in free space or beside another part."
+      "reason": "Its label is a box in free space or beside another part.",
+      "worst_offset": 0.023
     },
     "switch.18-trough-4-left.sensor": {
       "check": "projection",
@@ -1118,28 +1133,28 @@
       "reason": "No source gives the exact place of the part; the note of its device discloses the projection."
     },
     "switch.26-left-slingshot.sensor.lower": {
-      "against": "board opening.sling-left-lower",
-      "check": "place",
-      "offset": 0.017,
-      "reason": "Its label marks no part; a second source shows the part itself."
+      "against": "p7 label 26",
+      "check": "label",
+      "offset": 0.018,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
     },
     "switch.26-left-slingshot.sensor.upper": {
-      "against": "board opening.sling-left-upper",
-      "check": "place",
+      "against": "p7 label 26",
+      "check": "label",
       "offset": 0.032,
-      "reason": "Its label marks no part; a second source shows the part itself."
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
     },
     "switch.27-right-slingshot.sensor.lower": {
-      "against": "board opening.sling-right-lower",
-      "check": "place",
+      "against": "p7 label 27",
+      "check": "label",
       "offset": 0.018,
-      "reason": "Its label marks no part; a second source shows the part itself."
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
     },
     "switch.27-right-slingshot.sensor.upper": {
-      "against": "board opening.sling-right-upper",
-      "check": "place",
+      "against": "p7 label 27",
+      "check": "label",
       "offset": 0.009,
-      "reason": "Its label marks no part; a second source shows the part itself."
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
     },
     "switch.3-batman-t-target.sensor": {
       "against": "p7 label 3",
@@ -1153,7 +1168,8 @@
       "largest_pixels": 6.1,
       "offset": 0.007,
       "photographs": 6,
-      "reason": "Its label is a box in free space or beside another part."
+      "reason": "Its label is a box in free space or beside another part.",
+      "worst_offset": 0.031
     },
     "switch.35-left-loop.sensor": {
       "against": "drawn left-loop-gate",
@@ -1185,7 +1201,8 @@
       "largest_pixels": 3.4,
       "offset": 0.006,
       "photographs": 6,
-      "reason": "Its label is a box in free space or beside another part."
+      "reason": "Its label is a box in free space or beside another part.",
+      "worst_offset": 0.023
     },
     "switch.4-batman-m-target.sensor": {
       "against": "p7 label 4",
@@ -1217,7 +1234,8 @@
       "largest_pixels": 6.7,
       "offset": 0.009,
       "photographs": 5,
-      "reason": "Its label is a box in free space or beside another part."
+      "reason": "Its label is a box in free space or beside another part.",
+      "worst_offset": 0.035
     },
     "switch.46-joker-lockup.sensor": {
       "against": "board opening.lock-opening",
@@ -1243,7 +1261,8 @@
       "largest_pixels": 9.5,
       "offset": 0.01,
       "photographs": 6,
-      "reason": "Its label is a box in free space or beside another part."
+      "reason": "Its label is a box in free space or beside another part.",
+      "worst_offset": 0.021
     },
     "switch.5-batman-a2-target.sensor": {
       "against": "p7 label 5",
@@ -1254,13 +1273,13 @@
     "switch.50-joker-position-1-home.sensor": {
       "against": "p7 label 50",
       "check": "label",
-      "offset": 0.034,
+      "offset": 0.036,
       "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
     },
     "switch.51-joker-position-2-middle.sensor": {
       "against": "p7 label 51",
       "check": "label",
-      "offset": 0.031,
+      "offset": 0.029,
       "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
     },
     "switch.52-joker-position-3-away.sensor": {
@@ -1366,12 +1385,8 @@
       "reason": "No source gives the exact place of the part; the note of its device discloses the projection."
     },
     "switch.d16-scarecrow-crane-hit.sensor": {
-      "against": "wallcrane1",
-      "check": "photographs",
-      "largest_pixels": 8.2,
-      "offset": 0.032,
-      "photographs": 3,
-      "reason": "Its label is a box in free space or beside another part."
+      "check": "open",
+      "reason": "No source holds the place within the limit."
     }
   },
   "photo_cameras": {
@@ -1674,6 +1689,275 @@
       }
     }
   },
+  "photograph_stability": {
+    "back-panel-bulb-1": {
+      "depth": [
+        -0.465,
+        0.188
+      ],
+      "highest": 409,
+      "lowest": 234,
+      "mixed": 0.433,
+      "mixed_along": 0.185,
+      "read_error_pixels": 14.0,
+      "worst": 0.518,
+      "worst_along": 0.223
+    },
+    "back-panel-bulb-2": {
+      "depth": [
+        -0.395,
+        0.17
+      ],
+      "highest": 405,
+      "lowest": 248,
+      "mixed": 0.366,
+      "mixed_along": 0.125,
+      "read_error_pixels": 10.0,
+      "worst": 0.423,
+      "worst_along": 0.146
+    },
+    "back-panel-bulb-3": {
+      "depth": [
+        -0.36,
+        0.172
+      ],
+      "highest": 406,
+      "lowest": 259,
+      "mixed": 0.326,
+      "mixed_along": 0.081,
+      "read_error_pixels": 11.0,
+      "worst": 0.381,
+      "worst_along": 0.097
+    },
+    "back-panel-bulb-4": {
+      "depth": [
+        -0.359,
+        0.167
+      ],
+      "highest": 403,
+      "lowest": 261,
+      "mixed": 0.308,
+      "mixed_along": 0.044,
+      "read_error_pixels": 11.2,
+      "worst": 0.368,
+      "worst_along": 0.058
+    },
+    "back-panel-bulb-5": {
+      "depth": [
+        -0.333,
+        0.163
+      ],
+      "highest": 404,
+      "lowest": 268,
+      "mixed": 0.293,
+      "mixed_along": 0.011,
+      "read_error_pixels": 10.0,
+      "worst": 0.341,
+      "worst_along": 0.021
+    },
+    "back-panel-bulb-6": {
+      "depth": [
+        -0.358,
+        0.163
+      ],
+      "highest": 402,
+      "lowest": 263,
+      "mixed": 0.295,
+      "mixed_along": 0.021,
+      "read_error_pixels": 12.0,
+      "worst": 0.36,
+      "worst_along": 0.035
+    },
+    "back-panel-bulb-7": {
+      "depth": [
+        -0.341,
+        0.168
+      ],
+      "highest": 403,
+      "lowest": 269,
+      "mixed": 0.29,
+      "mixed_along": 0.053,
+      "read_error_pixels": 12.0,
+      "worst": 0.357,
+      "worst_along": 0.069
+    },
+    "back-panel-bulb-8": {
+      "depth": [
+        -0.351,
+        0.165
+      ],
+      "highest": 404,
+      "lowest": 263,
+      "mixed": 0.313,
+      "mixed_along": 0.088,
+      "read_error_pixels": 11.2,
+      "worst": 0.371,
+      "worst_along": 0.107
+    },
+    "back-panel-lamp-59": {
+      "depth": [
+        -0.397,
+        0.153
+      ],
+      "highest": 334,
+      "lowest": 172,
+      "mixed": 0.285,
+      "mixed_along": 0.102,
+      "read_error_pixels": 12.2,
+      "worst": 0.407,
+      "worst_along": 0.148
+    },
+    "back-panel-lamp-62": {
+      "depth": [
+        -0.411,
+        0.168
+      ],
+      "highest": 375,
+      "lowest": 233,
+      "mixed": 0.291,
+      "mixed_along": 0.104,
+      "read_error_pixels": 15.0,
+      "worst": 0.433,
+      "worst_along": 0.158
+    },
+    "back-panel-lamp-68": {
+      "depth": [
+        -0.336,
+        0.146
+      ],
+      "highest": 339,
+      "lowest": 176,
+      "mixed": 0.301,
+      "mixed_along": 0.129,
+      "read_error_pixels": 6.3,
+      "worst": 0.363,
+      "worst_along": 0.158
+    },
+    "back-panel-lamp-75": {
+      "depth": [
+        -0.387,
+        0.155
+      ],
+      "highest": 376,
+      "lowest": 226,
+      "mixed": 0.322,
+      "mixed_along": 0.139,
+      "read_error_pixels": 9.5,
+      "worst": 0.416,
+      "worst_along": 0.181
+    },
+    "back-panel-window": {
+      "depth": [
+        -0.314,
+        0.141
+      ],
+      "highest": 347,
+      "lowest": 193,
+      "mixed": 0.276,
+      "mixed_along": 0.068,
+      "read_error_pixels": 6.3,
+      "worst": 0.316,
+      "worst_along": 0.081
+    },
+    "bumper-spinner": {
+      "highest": 76,
+      "lowest": 50,
+      "mixed": 0.016,
+      "read_error_pixels": 4.2,
+      "worst": 0.023
+    },
+    "corner-post-reflector-upper": {
+      "highest": 308,
+      "lowest": 274,
+      "mixed": 0.062,
+      "read_error_pixels": 21.0,
+      "worst": 0.11
+    },
+    "crane-front": {
+      "highest": 217,
+      "lowest": 195,
+      "mixed": 0.038,
+      "read_error_pixels": 6.4,
+      "worst": 0.054
+    },
+    "joker-drop-target": {
+      "highest": 58,
+      "lowest": 14,
+      "mixed": 0.022,
+      "read_error_pixels": 9.1,
+      "worst": 0.035
+    },
+    "left-dome": {
+      "highest": 164,
+      "lowest": 117,
+      "mixed": 0.011,
+      "read_error_pixels": 31.0,
+      "worst": 0.031
+    },
+    "left-drum-reflector": {
+      "highest": 174,
+      "lowest": 116,
+      "mixed": 0.066,
+      "read_error_pixels": 5.4,
+      "worst": 0.078
+    },
+    "left-loop-spinner": {
+      "highest": 93,
+      "lowest": 50,
+      "mixed": 0.025,
+      "read_error_pixels": 5.0,
+      "worst": 0.031
+    },
+    "left-slingshot-reflector-inner": {
+      "highest": 110,
+      "lowest": 89,
+      "mixed": 0.016,
+      "read_error_pixels": 13.4,
+      "worst": 0.028
+    },
+    "left-slingshot-reflector-outer": {
+      "highest": 170,
+      "lowest": 143,
+      "mixed": 0.023,
+      "read_error_pixels": 16.4,
+      "worst": 0.038
+    },
+    "left-standup-target": {
+      "highest": 43,
+      "lowest": 21,
+      "mixed": 0.018,
+      "read_error_pixels": 3.0,
+      "worst": 0.021
+    },
+    "right-dome": {
+      "highest": 150,
+      "lowest": 106,
+      "mixed": 0.02,
+      "read_error_pixels": 25.5,
+      "worst": 0.049
+    },
+    "right-drum-reflector": {
+      "highest": 163,
+      "lowest": 121,
+      "mixed": 0.045,
+      "read_error_pixels": 12.4,
+      "worst": 0.07
+    },
+    "right-slingshot-reflector": {
+      "highest": 148,
+      "lowest": 105,
+      "mixed": 0.034,
+      "read_error_pixels": 22.8,
+      "worst": 0.061
+    },
+    "right-standup-target": {
+      "highest": 37,
+      "lowest": 29,
+      "mixed": 0.019,
+      "read_error_pixels": 2.8,
+      "worst": 0.023
+    }
+  },
   "placed_by": {
     "device.1-trough-up-kicker.effect": "table sw21",
     "device.10-right-pop-bumper.effect": "board opening.pop-right",
@@ -1683,18 +1967,18 @@
     "device.14-batmobile-ramp-control-gate.effect": "table RGate",
     "device.15-left-flipper.effect": "board opening.flipper-hole-left",
     "device.16-right-flipper.effect": "board opening.flipper-hole-right",
-    "device.17-left-slingshot.effect": "measured device.17-left-slingshot.effect",
-    "device.18-right-slingshot.effect": "measured device.18-right-slingshot.effect",
+    "device.17-left-slingshot.effect": "point drawn.left-slingshot-coil",
+    "device.18-right-slingshot.effect": "point drawn.right-slingshot-coil",
     "device.19-scarecrow-home-flasher.emitter": "board arc-end",
-    "device.2-auto-launch.effect": "measured device.2-auto-launch.effect",
+    "device.2-auto-launch.effect": "point drawn.auto-launch",
     "device.21-back-panel-flasher.emitter": "photo back-panel-window",
     "device.22-joker-flasher-x3.emitter.front": "board joker-round",
     "device.22-joker-flasher-x3.emitter.left": "board hole-11",
     "device.22-joker-flasher-x3.emitter.right": "board hole-12",
     "device.23-scarecrow-flasher.emitter": "table F23",
-    "device.25-pop-bumpers-flasher-x3.emitter.left": "measured device.25-pop-bumpers-flasher-x3.emitter.left",
-    "device.25-pop-bumpers-flasher-x3.emitter.rear": "measured device.25-pop-bumpers-flasher-x3.emitter.rear",
-    "device.25-pop-bumpers-flasher-x3.emitter.right": "measured device.25-pop-bumpers-flasher-x3.emitter.right",
+    "device.25-pop-bumpers-flasher-x3.emitter.left": "point pop-bumper-bulb-front",
+    "device.25-pop-bumpers-flasher-x3.emitter.rear": "point pop-bumper-bulb-rear-left",
+    "device.25-pop-bumpers-flasher-x3.emitter.right": "point pop-bumper-bulb-rear-right",
     "device.26-joker-motor.effect": "point joker-motor",
     "device.27-left-slingshot-flasher.emitter": "photo left-dome",
     "device.28-scarecrow-motor-relay.effect": "point crane-motor",
@@ -1794,19 +2078,19 @@
     "switch.12-scarecrow-vuk.sensor": "table sw12",
     "switch.13-center-ramp-entrance.sensor": "table sw13",
     "switch.14-right-standup-target.sensor": "photo right-standup-target",
-    "switch.18-trough-4-left.sensor": "measured switch.18-trough-4-left.sensor",
-    "switch.19-trough-3.sensor": "measured switch.19-trough-3.sensor",
+    "switch.18-trough-4-left.sensor": "point trough-4",
+    "switch.19-trough-3.sensor": "point trough-3",
     "switch.2-batman-a-target.sensor": "table tsw2",
-    "switch.20-trough-2.sensor": "measured switch.20-trough-2.sensor",
-    "switch.21-trough-1-right.sensor": "measured switch.21-trough-1-right.sensor",
-    "switch.22-trough-jam.sensor": "measured switch.22-trough-jam.sensor",
+    "switch.20-trough-2.sensor": "point trough-2",
+    "switch.21-trough-1-right.sensor": "point trough-1",
+    "switch.22-trough-jam.sensor": "table sw21",
     "switch.23-shooter-lane.sensor": "table sw23",
     "switch.24-left-outlane.sensor": "board slot-24",
     "switch.25-left-return-lane.sensor": "board slot-25",
-    "switch.26-left-slingshot.sensor.lower": "measured switch.26-left-slingshot.sensor.lower",
-    "switch.26-left-slingshot.sensor.upper": "measured switch.26-left-slingshot.sensor.upper",
-    "switch.27-right-slingshot.sensor.lower": "measured switch.27-right-slingshot.sensor.lower",
-    "switch.27-right-slingshot.sensor.upper": "measured switch.27-right-slingshot.sensor.upper",
+    "switch.26-left-slingshot.sensor.lower": "board opening.sling-left-lower",
+    "switch.26-left-slingshot.sensor.upper": "board opening.sling-left-upper",
+    "switch.27-right-slingshot.sensor.lower": "board opening.sling-right-lower",
+    "switch.27-right-slingshot.sensor.upper": "board opening.sling-right-upper",
     "switch.28-right-return-lane.sensor": "board slot-28",
     "switch.29-right-outlane.sensor": "board slot-29",
     "switch.3-batman-t-target.sensor": "table tsw3",
@@ -1832,7 +2116,7 @@
     "switch.5-batman-a2-target.sensor": "table tsw5",
     "switch.50-joker-position-1-home.sensor": "point joker-opto-50",
     "switch.51-joker-position-2-middle.sensor": "point joker-opto-51",
-    "switch.52-joker-position-3-away.sensor": "measured switch.52-joker-position-3-away.sensor",
+    "switch.52-joker-position-3-away.sensor": "point joker-shaft",
     "switch.53-mini-playfield-top-left.sensor": "table Sw53",
     "switch.54-mini-playfield-top-right.sensor": "table Sw54",
     "switch.55-mini-playfield-bottom-left.sensor": "table Sw55",
@@ -1857,34 +2141,180 @@
   "projections": {
     "device.15-left-flipper": "The position is a projection onto the bat's pivot, where the coil acts. The coil drawing shows the coil assembly under the playfield beside it, at about 0.15, 0.84.",
     "device.16-right-flipper": "The position is a projection onto the bat's pivot, where the coil acts. The coil drawing shows the coil assembly under the playfield beside it, at about 0.71, 0.81.",
-    "device.25-pop-bumpers-flasher-x3": "Three flashers under the round lens between the pop bumpers share the output. Both views of the coil drawing print the number three times around the lens, within 0.02 of each other, and no source shows the bulbs. The positions are the labels of the bottom view: a projection, with an uncertainty of about 0.03.",
     "device.28-scarecrow-motor-relay": "The coil drawing prints one box for the crane's motor and its relay. The position is a projection onto the motor, on a photograph of the underside.",
     "device.30-joker-motor-relay": "The coil drawing prints one box for the Joker's motor and its relay. The position is a projection onto the motor, on a photograph of the underside.",
-    "switch.18-trough-4-left": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The position is the switch drawing's own box beside the trough: a projection, since the trough hangs under the apron and no drawing or photograph shows its contacts; uncertainty about 0.03.",
-    "switch.19-trough-3": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The position is the switch drawing's own box beside the trough: a projection, since the trough hangs under the apron and no drawing or photograph shows its contacts; uncertainty about 0.03.",
-    "switch.20-trough-2": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The position is the switch drawing's own box beside the trough: a projection, since the trough hangs under the apron and no drawing or photograph shows its contacts; uncertainty about 0.03.",
-    "switch.21-trough-1-right": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The switch drawing prints this number twice, once on each side of the trough, for the transmitter and the receiver of the beam. The position is the middle between the two: a projection, with an uncertainty of about 0.03.",
-    "switch.22-trough-jam": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The switch drawing prints this number twice, once on each side of the trough, for the transmitter and the receiver of the beam. The position is the middle between the two: a projection, with an uncertainty of about 0.03.",
-    "switch.52-joker-position-3-away": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The opto sits on the idler-disc board 520-5292-00 (PDF page 160), beside the Joker's other disc. The position is the switch drawing's own label: a projection, with an uncertainty of about 0.04.",
+    "switch.18-trough-4-left": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The four balls lie along the trough, which the lighting drawing (PDF page 121) shows from below. No source shows the contact itself, so this position is a projection: the ball that rests there, one ball diameter from the next along the drawn trough, with an uncertainty of about 0.03.",
+    "switch.19-trough-3": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The four balls lie along the trough, which the lighting drawing (PDF page 121) shows from below. No source shows the contact itself, so this position is a projection: the ball that rests there, one ball diameter from the next along the drawn trough, with an uncertainty of about 0.03.",
+    "switch.20-trough-2": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The four balls lie along the trough, which the lighting drawing (PDF page 121) shows from below. No source shows the contact itself, so this position is a projection: the ball that rests there, one ball diameter from the next along the drawn trough, with an uncertainty of about 0.03.",
+    "switch.21-trough-1-right": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The four balls lie along the trough, which the lighting drawing (PDF page 121) shows from below. No source shows the contact itself, so this position is a projection: the ball that rests there, one ball diameter from the next along the drawn trough, with an uncertainty of about 0.03.",
+    "switch.22-trough-jam": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The opto of this number looks across the exit of the trough, where the switch drawing prints it once on each side. No source shows the part itself, so the position is a projection onto the exit, where the table releases the ball; the uncertainty is about 0.04.",
+    "switch.52-joker-position-3-away": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The opto sits on the idler-disc board 520-5292-00 (PDF page 160). The assembly drawing (PDF page 94) shows both of the Joker's discs on one shaft, and no source shows where the board stands beside it. The position is a projection onto that shaft, on a photograph of the underside, with an uncertainty of about 0.05.",
     "switch.d10-left-flipper-end-of-stroke": "The contact sits on the flipper mechanism; the position is a projection onto the bat's pivot.",
     "switch.d12-right-flipper-end-of-stroke": "The contact sits on the flipper mechanism; the position is a projection onto the bat's pivot."
   },
-  "promotion_decision": "author_ready: every used or optional playfield device has a position from the Pro's own table, board, drawings or photographs that a second source checks, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.",
+  "promotion_decision": "partial: 29 positions stay observed (see unresolved_geometry). Every other used or optional playfield device has a position from the Pro's own table, board, drawings or photographs that a second source checks, or a disclosed projection onto its own assembly; the launcher alone rests on one drawing. Every other device has a controlled not-applicable record.",
   "retained_manifests": {
+    "review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads": "d910ecfb7f174fffa31140f8770c161c3cd705b81e22ffa2f7b124c202430ea9",
     "review-artifacts/stern.batman-the-dark-knight-pro.2008/callout-check": "5e0d03df037bad85ece47b877486488a78f1d915b7ebf0dd80f773dea372b647",
     "review-artifacts/stern.batman-the-dark-knight-pro.2008/photo-reads": "b0bd37db78e1143b46c3b9c9ed60c3c0ed918ce0669ac855f7bf7966adbbd596",
     "review-artifacts/stern.batman-the-dark-knight-pro.2008/photos": "ff5f91da9fabc1aa46a2e00b9fb179145e0922ba76ff9019ecf50a1ad75118f5",
     "review-artifacts/stern.batman-the-dark-knight-pro.2008/scan": "18507132c41af6b5fa4f6cc85a6e7ba22e5fe05897f947ec8d71eef47cd5e5cf"
   },
   "source_hashes": {
-    "callouts_seed_sha256": "4d6319e0e9d6264a7a0498d239ee1b6cf3b3d1dbdb6bc786ce842b2030760716",
-    "cameras_seed_sha256": "eb8be24793f8b3a29df0422da31e9e3888dc32ad803a7016a6d90f8eb98d4ebe",
+    "callouts_seed_sha256": "715f8b350d20a81e8909e5354d305011f6c2eccdd132b6f048bbe01c3ac1fd30",
+    "cameras_seed_sha256": "865c7af265a13bf0870851a98a5fd58061aae58153cc90d47b2b8c5392ece1b3",
     "embedded_script_sha256": "b3b24e70ffcb3c96d4eebeaec39c1efe3517a019a66c70c5fff4319f891806ad",
     "extraction_manifest_sha256": "c6678baa84ea15da6436d7d00d44fdf7f32f8946a79f6e8e087c8444dcd03eb7",
-    "sockets_seed_sha256": "2ecb8971461407ab190efae696c4909a795ce5f904d4951ab40fd25088cb3a2c",
+    "sockets_seed_sha256": "d33de965c5931e7a046d5947252b570141649e6ebd2937eced17f962139ec4db",
     "spatial_seed_sha256": "6471d14fc3097b60c20bf2714cf9cb8e905578395e9b5660ca40f39ee11fe897",
     "table_sha256": "7bcb72629dea94436275bcd9f9de2a882e39fb9aae62d9f3c0f29c51a16513de"
   },
-  "unresolved_geometry": [],
+  "unresolved_geometry": [
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "gi.master.emitter.g1",
+      "reason": "Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "gi.master.emitter.g2",
+      "reason": "Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "gi.master.emitter.g3",
+      "reason": "Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "gi.master.emitter.g4",
+      "reason": "Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "gi.master.emitter.g5",
+      "reason": "Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "gi.master.emitter.g6",
+      "reason": "Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "gi.master.emitter.g7",
+      "reason": "Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "gi.master.emitter.g8",
+      "reason": "Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "gi.master.emitter.g9",
+      "reason": "The raised ramps hide the lower row on every photograph. Its place is carried over from the upper row by the lighting drawing, which alone shows it."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "gi.master.emitter.g10",
+      "reason": "The raised ramps hide the lower row on every photograph. Its place is carried over from the upper row by the lighting drawing, which alone shows it."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "gi.master.emitter.g11",
+      "reason": "The raised ramps hide the lower row on every photograph. Its place is carried over from the upper row by the lighting drawing, which alone shows it."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "gi.master.emitter.g12",
+      "reason": "The raised ramps hide the lower row on every photograph. Its place is carried over from the upper row by the lighting drawing, which alone shows it."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "gi.master.emitter.g13",
+      "reason": "The raised ramps hide the lower row on every photograph. Its place is carried over from the upper row by the lighting drawing, which alone shows it."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "gi.master.emitter.g14",
+      "reason": "The raised ramps hide the lower row on every photograph. Its place is carried over from the upper row by the lighting drawing, which alone shows it."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the part.",
+      "placement": "gi.master.emitter.v12",
+      "reason": "With other lenses and the read error its place moves beyond the limit from the table's light."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the part.",
+      "placement": "gi.master.emitter.b14",
+      "reason": "The second reader could not make out the reflector on either photograph."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the part.",
+      "placement": "gi.master.emitter.b15",
+      "reason": "The second reader could not make out the reflector on one of the two photographs."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "lamp.59-mini-playfield-bottom-left.emitter",
+      "reason": "Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "lamp.62-mini-playfield-top-left.emitter",
+      "reason": "Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "lamp.68-mini-playfield-bottom-right.emitter",
+      "reason": "Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "lamp.75-mini-playfield-top-right.emitter",
+      "reason": "Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there."
+    },
+    {
+      "needed": "The bare back panel photographed square on with a ruler, or a camera that is fixed better: photographs of one machine from clearly different heights that show the panel together with the inserts of the whole playfield. Photographs of one more machine under review-artifacts/stern.batman-the-dark-knight-pro.2008-second-reads show the upper row from three places, but only the rear of the board with it, which leaves their lens too loose.",
+      "placement": "device.21-back-panel-flasher.emitter",
+      "reason": "Photographs of two machines place it together. With other lenses and the read error the place moves along the back panel by more than the 0.02 that is allowed there."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the part.",
+      "placement": "lamp.78-batmobile-illumination.emitter",
+      "reason": "With other lenses and the read error its place moves beyond the limit from the table's light."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the part.",
+      "placement": "lamp.79-joker-illumination.emitter",
+      "reason": "With other lenses and the read error its place moves beyond the limit from the table's light."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the part.",
+      "placement": "lamp.80-scarecrow-illumination.emitter",
+      "reason": "With other lenses and the read error its place moves beyond the limit from the table's light."
+    },
+    {
+      "needed": "Sharp photographs of one machine from two sides that show the part.",
+      "placement": "switch.d16-scarecrow-crane-hit.sensor",
+      "reason": "With other lenses and the read error the front of the arm moves beyond the limit from the table's crane."
+    },
+    {
+      "needed": "A photograph of a Pro's underside between the three pop bumpers with the wires held aside.",
+      "placement": "device.25-pop-bumpers-flasher-x3.emitter.left",
+      "reason": "One photograph shows the three bulbs, and on the underside of the Home Edition's prototype, whose board has the same holes. Wires hide them on the photographs of the Pro."
+    },
+    {
+      "needed": "A photograph of a Pro's underside between the three pop bumpers with the wires held aside.",
+      "placement": "device.25-pop-bumpers-flasher-x3.emitter.rear",
+      "reason": "One photograph shows the three bulbs, and on the underside of the Home Edition's prototype, whose board has the same holes. Wires hide them on the photographs of the Pro."
+    },
+    {
+      "needed": "A photograph of a Pro's underside between the three pop bumpers with the wires held aside.",
+      "placement": "device.25-pop-bumpers-flasher-x3.emitter.right",
+      "reason": "One photograph shows the three bulbs, and on the underside of the Home Edition's prototype, whose board has the same holes. Wires hide them on the photographs of the Pro."
+    }
+  ],
   "version": 1
 }

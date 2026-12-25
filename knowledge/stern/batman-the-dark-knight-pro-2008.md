@@ -1,6 +1,6 @@
 # Batman: The Dark Knight Pro (Stern, 2008)
 
-Coverage: **author-ready - complete public I/O inventory, factory wiring and lamp parts, custom mechanisms, firmware family, recreation behavior, and spatial placements validated**
+Coverage: **partial - complete public I/O inventory, factory wiring and lamp parts, custom mechanisms, firmware family, and recreation behavior validated; 29 of the playfield positions are open**
 
 ## Identity and evidence precedence
 
@@ -31,11 +31,13 @@ Flippers are Q15/Q16 with public button/EOS pairs 84/83 and 82/81; both EOS cont
 Positions are normalized: x 0 is left and 1 right, y 0 the rear and 1 the apron. Four kinds of evidence of this edition place the devices and check each other: a table of the Pro, a scan of its bare playfield, its factory drawings and photographs of five machines.
 
 - Inserts, slots, openings, bumpers and drilled sockets: the scan of the board. Every insert lies within 0.008 of the table's light for it, and the callouts of the three location drawings check them.
-- Targets, spinners, flasher domes, reflectors, the crane's arm and the back panel: nine photographs, with cameras fitted to artwork that each photograph shares with the scan. The table's objects check every part that it models.
+- Targets, spinners, flasher domes, reflectors, the crane's arm and the back panel: nine photographs, with cameras fitted to artwork that each photograph shares with the scan. The table's objects check every part that it models. Two readers read each part, and a place counts only if it holds with other lenses and with the distance between their reads.
 - Gates, saucers and the contacts of the mini-playfield: the table, checked by the openings of the board or by the parts on the coil drawing.
-- Motors and the Joker's optos: a photograph of the underside. The crane's six position optos follow from the layout of its board, whose three light-emitting diodes stand under the inserts of lamps 86 to 88.
+- Motors and the Joker's optos: a photograph of the underside. It also confirms the slingshot coils, which the factory drawing of the playfield bottom shows. The launcher rests on that drawing alone. The crane's six position optos follow from the layout of its board, whose three light-emitting diodes stand under the inserts of lamps 86 to 88.
 
-Several positions are projections, and each device's note says so: the trough contacts, the Joker's third opto, the three flashers between the pop bumpers, the two motor relays, the flipper coils and the end-of-stroke contacts.
+Several positions are projections, and each device's note says so: the trough contacts, the Joker's third opto, the two motor relays, the flipper coils and the end-of-stroke contacts.
+
+29 positions are open and keep the record partial: the 14 bulbs, the four lamps and the flasher of the back panel; the reflectors of lamps 78, 79 and 80 and three of the general illumination (.v12, .b14 and .b15); the crane's contact; and the three flashers between the pop bumpers. They keep the best place at hand.
 
 `reports/spatial/stern/batman-the-dark-knight-pro-2008.md` lists every offset and every reason.
 
@@ -56,7 +58,7 @@ The four lamps that the matrix chart calls Mini-playfield (59, 62, 68, 75) stand
 - `manual.stern-batman-the-dark-knight.2008`: official 207-page manual SHA-256 `c09621893c439a966d2c48436b482fdf6326bc99ed5acd45a5634d5ae39c3219`, organized under the external manual cache with native-text extraction and rendered grid review.
 - `vpx.batman-the-dark-knight-pro-1.16`: exact working script SHA-256 `1c6bc48c74e7bb8e48293152ee226318a9a8dce230bd6b63554f9c92075dbff0`.
 - `vpx-table.batman-the-dark-knight-pro-1.0.5`: table 1.0.5 of the Pro, SHA-256 `7bcb72629dea94436275bcd9f9de2a882e39fb9aae62d9f3c0f29c51a16513de`, retained outside the repository.
-- `scan.batman-the-dark-knight.playfield` and `photo.batman-the-dark-knight-pro.owners`: a scan of the bare playfield and photographs of the machine, retained outside the repository with their addresses and hashes.
+- `scan.batman-the-dark-knight.playfield`, `photo.batman-the-dark-knight-pro.owners` and `photo.batman-the-dark-knight-home.prototype`: a scan of the bare playfield, photographs of the machine and one of the underside of the Home Edition's prototype, retained outside the repository with their addresses and hashes.
 - `evidence.batman-the-dark-knight-pro-drawing-callouts`, `evidence.batman-the-dark-knight-pro-photo-cameras` and `evidence.batman-the-dark-knight-pro-lamp-sockets`: the reads and checks behind the positions, under `tools/seeds/stern/`.
 - `rom.stern-batman-the-dark-knight.bdk-294`: exact archive SHA-256 `b82a4b996c6561b273a7eda6bcf2a540cb67b3b8947bf439b8e9a8928ace3f49`; ROM bytes remain external.
 - `runtime.batman-the-dark-knight-pro.boot-start`: exact boot/start trace SHA-256 `e54ff7c90c52a3305e10961f5e5833a20506e04f373b58d955f47a40b8780bb4`.

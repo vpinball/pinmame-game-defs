@@ -38,7 +38,7 @@ DEFINITION_PATH = ROOT / f"machines/partial/stern/{SLUG}.json"
 KNOWLEDGE_PATH = ROOT / f"knowledge/stern/{SLUG}.md"
 REPORT_PATH = ROOT / f"reports/spatial/stern/{SLUG}.json"
 REPORT_MARKDOWN_PATH = REPORT_PATH.with_suffix(".md")
-PRO_PATH = ROOT / "machines/author-ready/stern/batman-the-dark-knight-pro-2008.json"
+PRO_PATH = ROOT / "machines/partial/stern/batman-the-dark-knight-pro-2008.json"
 BOUNDS = (952.0, 2115.0)
 
 PHOTO_SOURCE = "photo.batman-the-dark-knight-home.machines"
@@ -46,7 +46,7 @@ PROTOTYPE_SOURCE = "photo.batman-the-dark-knight-home.prototype"
 READ_SOURCE = "evidence.batman-the-dark-knight-home-photo-comparison"
 SCAN_SOURCE = "scan.batman-the-dark-knight.playfield"
 
-REVIEWED_SEED = "1b4a10f7277b63b0a388bf957c5d60fd258b52f798af8a53fba01931e5276d12"
+REVIEWED_SEED = "6a8fcbfce2398ab726d5c52fe05fccd63fe90f9a2de68e91b50c866005f327af"
 RETAINED_MANIFESTS = {
 	"photos": "35de29ef9752c856e4e2a01abecadd68ad662f6eeced33b5ee6abae44983cac6",
 	"reads": "d2888a29e2432bcc423ec085d9b5476a69c39d3f64509c2672fb053c44b91882",
@@ -81,6 +81,7 @@ NOTES = {
 	"insert-one": "One photograph of a production machine finds this insert where the Pro has it; a second is missing, so the position stays observed.",
 	"insert-prototype": "Only a photograph of the factory prototype finds this insert where the Pro has it, so the position stays observed.",
 	"underside": "The position is the Pro's. A photograph of the factory prototype's underside shows the part there; no photograph shows a production machine's, so the position stays observed.",
+	"underside-own": "The position is the bracket of the lamp socket on a photograph of the factory prototype's underside. The mouth of the socket, with the bulb, stands about 0.04 further left, under the lens between the pop bumpers. No photograph shows a production machine's, so the position stays observed.",
 	"bulbs": "Only bulbs that the photographs identify have a position; the flasher may have more.",
 	"raised": "The position is measured on photographs of a production machine, but lies outside the artwork that fits them, so it stays observed.",
 	"raised-pro": "The position is the Pro's. Photographs of a production machine show the part there, but outside the artwork that fits them, so it stays observed.",
@@ -252,7 +253,7 @@ def positions(evidence: Evidence) -> dict[tuple[str, int], dict[str, Any]]:
 		if found.get(key, {}).get("result", "").startswith(("validated", "insert")):
 			continue
 		role = "sensor" if read["kind"] == "switch" else "effect" if read["pro"] is not None and read["pro"].endswith(".effect") else "emitter"
-		entry = found.setdefault(key, {"role": role, "placements": [], "result": "gi" if read["kind"] == "gi" else "underside", "refs": (READ_SOURCE, PROTOTYPE_SOURCE)})
+		entry = found.setdefault(key, {"role": role, "placements": [], "result": "gi" if read["kind"] == "gi" else "underside-own" if read["pro"] is None else "underside", "refs": (READ_SOURCE, PROTOTYPE_SOURCE)})
 		entry["placements"].append((read["suffix"], read["x"], read["y"]))
 	found["solenoid", 21] = {"role": "emitter", "placements": [("", evidence.seed["bat_window"]["x"], 0.0)], "result": "window", "refs": (READ_SOURCE, PHOTO_SOURCE)}
 	return found

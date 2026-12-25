@@ -25,7 +25,7 @@ No table or manual of this edition exists, so photographs of it are laid over th
 
 ## Inserts
 
-Computed: the shape of each insert on the board scan is searched for within 0.025 of its place on each photograph, mapped with shared artwork that lies more than 0.03 from the insert. A row gives the best correlation, the second best elsewhere, and the offset in x and y. An insert counts as found with a correlation of 0.35 or more, 0.15 above the second best, and within 0.005 of the Pro's position. Two photographs of a production machine validate it.
+Computed: the shape of each insert on the board scan is searched for within 0.025 of its place on each photograph, mapped with shared artwork that lies more than 0.03 from the insert. A row gives the best correlation, the second best elsewhere, and the offset in x and y. The two bulbs of lamp 48 were searched at 0.421, 0.693 and 0.483, 0.625; their offsets are restated from the Pro's present positions, 0.001 further right. An insert counts as found with a correlation of 0.35 or more, 0.15 above the second best, and within 0.005 of the Pro's position. Two photographs of a production machine validate it.
 
 | Lamp | x, y | Found on the production machine | Found on the prototype | Largest offset | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -72,8 +72,8 @@ Computed: the shape of each insert on the board scan is searched for within 0.02
 | 44 | 0.675, 0.448 | H4, H5 | X13 | 0.0007 | validated |
 | 45 | 0.646, 0.48 | H2, H4, H5, N3 | T28, T29, X13 | 0.0027 | validated |
 | 46 | 0.614, 0.515 | H2, H5, N3 | T28, X13 | 0.0014 | validated |
-| 48 | 0.421, 0.693 | H2, H5, H6, N3, N4 | T28, X13 | 0.0014 | validated |
-| 48 | 0.483, 0.625 | H2, H5, H6, N3, N4 | T28, T29, X13 | 0.0007 | validated |
+| 48 | 0.422, 0.693 | H2, H5, H6, N3, N4 | T28, X13 | 0.001 | validated |
+| 48 | 0.484, 0.625 | H2, H5, H6, N3, N4 | T28, T29, X13 | 0.0017 | validated |
 | 49 | 0.399, 0.311 | H3, H4, H5, N8 | T29 | 0.0014 | validated |
 | 50 | 0.412, 0.356 | H3, H4, H5, N8 | T29, T30, X13 | 0.002 | validated |
 | 51 | 0.409, 0.4 | H2, H3, H4, H5, N3 | T29, T30, X13 | 0.002 | validated |
@@ -126,11 +126,11 @@ The five inserts of `under03` leave little to check that fit with; its slots and
 | switch 17  | stand-up target bracket; wires green, violet | under04 16 | 0.392, 0.166 | `switch.37-center-joker-target.sensor` | 0.017 |
 | switch 18  | stand-up target, leaf blades on bracket; wires green, white/red | under04 15 | 0.468, 0.185 | `switch.48-right-joker-target.sensor` | 0.017 |
 | solenoid 6  | coil/solenoid in green-labelled bracket; wires brown, yellow | under04 6 | 0.823, 0.312 | `device.6-scarecrow-vuk.effect` | 0.025 |
-| solenoid 18  | coil with plunger (top edge); wires red | under05 2 | 0.607, 0.726 | `device.18-right-slingshot.effect` | 0.016 |
+| solenoid 18  | coil with plunger (top edge); wires red | under05 2 | 0.607, 0.726 | `device.18-right-slingshot.effect` | 0.023 |
 | solenoid 19  | bracket-mounted lamp socket; wires orange + purple | under05 32 | 0.839, 0.507 | `device.19-scarecrow-home-flasher.emitter` | 0.009 |
 | solenoid 22 left | bracket-mounted lamp socket; wires mostly hidden (orange/violet cross it) | under03 27 | 0.302, 0.16 | `device.22-joker-flasher-x3.emitter.left` | 0.006 |
 | solenoid 22 front | bracket-mounted lamp socket; wires orange + purple | under03 33 | 0.373, 0.204 | `device.22-joker-flasher-x3.emitter.front` | 0.018 |
-| solenoid 25 right | bracket-mounted lamp socket; wires orange + red | under03 35 | 0.779, 0.204 | `device.25-pop-bumpers-flasher-x3.emitter.right` | 0.027 |
+| solenoid 25 right | bracket-mounted lamp socket; wires orange + red | under03 35 | 0.779, 0.204 | none |  |
 | solenoid 32 rear | bracket-mounted lamp socket; wires orange | under05 17 | 0.092, 0.581 | `device.32-batmobile-crash-flasher-x2.emitter.rear` | 0.015 |
 | lamp 57  | insert under holder, partly hidden | under05 83 | 0.843, 0.374 | `lamp.64-bat-pod.emitter` | 0.003 |
 | lamp 58  | insert under holder, blue | under05 82 | 0.812, 0.407 | `lamp.65-grappling-hook.emitter` | 0.009 |

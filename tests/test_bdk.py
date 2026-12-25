@@ -19,7 +19,7 @@ import curate_bdk_home_spatial as home_spatial  # noqa: E402
 import curate_bdk_pro_spatial as pro_spatial  # noqa: E402
 import drawing_callouts  # noqa: E402
 
-PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "batman-the-dark-knight-pro-2008.json"
+PRO_PATH = ROOT / "machines" / "partial" / "stern" / "batman-the-dark-knight-pro-2008.json"
 HOME_PATH = ROOT / "machines" / "partial" / "stern" / "batman-the-dark-knight-standard-home-edition-2010.json"
 PRO_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "batman-the-dark-knight-pro-boot-start.json"
 HOME_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "batman-the-dark-knight-home-boot-start-and-diagnostics.json"
@@ -47,7 +47,7 @@ class BatmanDarkKnightDefinitionTests(unittest.TestCase):
 	def test_two_physical_products_keep_their_own_identity_and_status(self) -> None:
 		self.assertEqual(("stern.batman-the-dark-knight-pro.2008", 5307, 2008), (self.pro["machine"]["id"], self.pro["machine"]["ipdb_id"], self.pro["machine"]["year"]))
 		self.assertEqual(("stern.batman-the-dark-knight-standard-home-edition.2010", 5583, 2010), (self.home["machine"]["id"], self.home["machine"]["ipdb_id"], self.home["machine"]["year"]))
-		self.assertEqual(("author_ready", []), (self.pro["coverage"]["status"], self.pro["coverage"]["missing"]))
+		self.assertEqual(("partial", ["spatial_placement"]), (self.pro["coverage"]["status"], self.pro["coverage"]["missing"]))
 		self.assertEqual(("partial", ["spatial_placement"]), (self.home["coverage"]["status"], self.home["coverage"]["missing"]))
 		for definition in (self.pro, self.home):
 			self.assertEqual(2, definition["schema_version"])
@@ -226,15 +226,20 @@ class BatmanDarkKnightProSpatialTests(unittest.TestCase):
 				with self.assertRaisesRegex((ValueError, RuntimeError), message):
 					pro_spatial.build_definition()
 
-	def test_pro_is_author_ready_and_reproduces(self) -> None:
+	def test_pro_is_partial_and_reproduces(self) -> None:
 		self.assertEqual([], validate_machine(self.pro, ROOT))
+		self.assertEqual(("partial", ["spatial_placement"]), (self.pro["coverage"]["status"], self.pro["coverage"]["missing"]))
 		self.assertNotIn(pro_spatial.MACHINE_ID, SPATIAL_RETROFIT_PENDING_MACHINE_IDS)
-		self.assertFalse(pro_spatial.STALE_PARTIAL_PATH.exists())
+		self.assertFalse(pro_spatial.STALE_AUTHOR_READY_PATH.exists())
 		note = (ROOT / self.pro["knowledge"]["path"]).read_text(encoding="utf-8")
-		self.assertNotIn("Coverage: **partial", note)
+		self.assertIn("Coverage: **partial", note)
 		pro_spatial.check()
 
-	def test_every_device_has_a_validated_position_or_a_reason(self) -> None:
+	def test_every_position_is_validated_or_named_as_open(self) -> None:
+		observed = {name for name, placement in self.places.items() if placement["provenance"]["status"] == "observed"}
+		self.assertEqual(set(pro_spatial.UNRESOLVED), observed)
+		self.assertEqual(29, len(observed))
+		self.assertEqual(observed, {entry["placement"] for entry in load_json(pro_spatial.REPORT_PATH)["unresolved_geometry"]})
 		for device in self.pro["inputs"] + self.pro["outputs"] + self.pro["displays"]:
 			spatial = device["spatial"]
 			with self.subTest(device=device["id"]):
@@ -242,14 +247,20 @@ class BatmanDarkKnightProSpatialTests(unittest.TestCase):
 					if device.get("availability") == "used":
 						self.assertIn(spatial["reason"], {"cabinet_or_service", "dip_switch", "virtual"})
 				else:
-					self.assertEqual("validated", spatial["status"])
+					loose = any(placement["id"] in observed for placement in spatial["placements"])
+					self.assertEqual("observed" if loose else "validated", spatial["status"])
 					self.assertIn(device["availability"], {"used", "optional"})
-					self.assertTrue(all(placement["provenance"]["status"] == "validated" for placement in spatial["placements"]))
+					self.assertLessEqual({placement["provenance"]["status"] for placement in spatial["placements"]}, {"validated", "observed"})
 
 	def test_positions(self) -> None:
 		self.assertEqual((0.841, 0.538), self.at("switch.d16-scarecrow-crane-hit.sensor"))
 		self.assertEqual((0.909, 0.349), self.at("lamp.80-scarecrow-illumination.emitter"))
 		self.assertEqual((0.165, 0.59), self.at("switch.1-batman-b-target.sensor"))
+		self.assertEqual([(0.184, 0.713), (0.226, 0.755)], [self.at(f"switch.26-left-slingshot.sensor.{end}") for end in ("upper", "lower")])
+		self.assertEqual([(0.701, 0.712), (0.685, 0.755)], [self.at(f"switch.27-right-slingshot.sensor.{end}") for end in ("upper", "lower")])
+		self.assertEqual([(0.3, 0.711), (0.605, 0.716)], [self.at(f"device.{name}-slingshot.effect") for name in ("17-left", "18-right")])
+		trough = [self.at(f"switch.{name}.sensor") for name in ("18-trough-4-left", "19-trough-3", "20-trough-2", "21-trough-1-right", "22-trough-jam")]
+		self.assertEqual(sorted(trough), trough)
 		targets = [self.at(f"switch.{address}-batman-{letter}-target.sensor")[1] for address, letter in ((1, "b"), (2, "a"), (3, "t"), (4, "m"), (5, "a2"), (6, "n"))]
 		self.assertEqual(sorted(targets, reverse=True), targets)
 		self.assertEqual({0.0}, {self.at(f"lamp.{name}.emitter")[1] for name in ("59-mini-playfield-bottom-left", "62-mini-playfield-top-left", "68-mini-playfield-bottom-right", "75-mini-playfield-top-right")})
@@ -284,6 +295,30 @@ class BatmanDarkKnightProSpatialTests(unittest.TestCase):
 		with mock.patch.dict(pro_spatial.SWITCH_NOTES, {52: "Beside the Joker."}):
 			with self.assertRaisesRegex(ValueError, "joker-position-3-away.*projection"):
 				pro_spatial.build_definition()
+
+	def test_a_part_of_one_drawing_must_say_so(self) -> None:
+		self.assertEqual(["device.2-auto-launch.effect"], [name for name, (kind, _) in pro_spatial.OTHER_CHECKS.items() if kind == "drawing"])
+		with mock.patch.dict(pro_spatial.OUTPUT_NOTES, {2: "The housing of the launcher."}):
+			with self.assertRaisesRegex(ValueError, "auto-launch.*drawing"):
+				pro_spatial.build_definition()
+
+	def test_a_part_that_other_reads_move_too_far_is_not_validated(self) -> None:
+		identifier = "lamp.78-batmobile-illumination.emitter"
+		with mock.patch.dict(pro_spatial.OTHER_CHECKS, {identifier: ("photographs", None)}):
+			with self.assertRaisesRegex(ValueError, "batmobile-illumination.*other lenses"):
+				pro_spatial.build_definition()
+		unresolved = {name: entry for name, entry in pro_spatial.UNRESOLVED.items() if name != "gi.master.emitter.v12"}
+		with mock.patch.object(pro_spatial, "UNRESOLVED", unresolved):
+			with self.assertRaisesRegex(ValueError, "other parts open.*right-slingshot-reflector"):
+				pro_spatial.build_definition()
+
+	def test_a_second_read_elsewhere_opens_a_part(self) -> None:
+		seed = self.seed("cameras")
+		seed["photos"]["P2"]["second_reads"]["left-loop-spinner"][0] += 60
+		self.refuse(pro_spatial.CAMERA_SEED_PATH, seed, "left-loop-spinner.*other lenses")
+		seed = self.seed("cameras")
+		del seed["photos"]["P2"]["second_reads"]["left-loop-spinner"]
+		self.refuse(pro_spatial.CAMERA_SEED_PATH, seed, "left-loop-spinner.*other lenses")
 
 	def test_a_changed_seed_is_refused(self) -> None:
 		for name, path in (("spatial", pro_spatial.SPATIAL_SEED_PATH), ("callouts", pro_spatial.CALLOUT_SEED_PATH), ("cameras", pro_spatial.CAMERA_SEED_PATH), ("sockets", pro_spatial.SOCKET_SEED_PATH)):
