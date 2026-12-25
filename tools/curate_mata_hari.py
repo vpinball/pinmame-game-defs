@@ -11,6 +11,7 @@ from pinmame_game_defs.jsonio import canonical_bytes, file_sha256, load_json, wr
 from pinmame_game_defs.spatial import _round_point
 
 import drawing_callouts
+import photo_camera_stability
 import photo_cameras
 import playfield_register
 
@@ -250,7 +251,12 @@ COILS = {
 EFFECT_SENSORS = {1: 32, 7: 8, 8: 38, 9: 40, 10: 39, 11: 37, 12: 36, 14: 35}
 COIL_OBJECTS = {coil: INPUT_OBJECTS[switch] for coil, switch in EFFECT_SENSORS.items()}
 COIL_OBJECTS.update({12: ("opening:kicker-left-slingshot",), 14: ("opening:kicker-right-slingshot",),
-                     13: ("raised:reset-coil-left",), 15: ("raised:reset-coil-right",)})
+                     13: ("opening:slot-left-targets",), 15: ("opening:slot-right-targets",)})
+# The coils themselves hang below the board; the photographs do not settle where.
+RESET_COILS = {13: ("reset-coil-left", "left"), 15: ("reset-coil-right", "right")}
+# Readings of the banks' openings and second readings of the coils, under the review-artifacts root.
+DROP_BANK_READS = "bally.mata-hari.1977/drop-bank-reads"
+DROP_BANK_READS_MANIFEST = "838dbc8fb533e9328c2c8be12c31d61dc6577c67afe256cfc9f0659838f5eada"
 COIL_OBJECTS.update({46: ("Flipper.RightFlipper",), 48: ("Flipper.LeftFlipper",)})
 BACKBOX_LAMPS = {
     11: "Backbox shoot again", 13: "Ball in play legend", 14: "Can play 1", 15: "Player up 1",
@@ -587,9 +593,29 @@ class Board:
         size = page["image"]["width"], page["image"]["height"]
         picture = {f"picture:{name}": (read["pixel"][0] / size[0], read["pixel"][1] / size[1]) for name, read in page["reads"].items()}
         self.raised = photo_cameras.evaluate(self.cameras, picture)
+        self.coils = self.coil_readings(picture)
         self.of_object = {check["object"]: name for name, position in self.register["positions"].items()
                           for check in position["checks"] if "object" in check}
         self.checks: dict[str, list[str]] = {}
+
+    def coil_readings(self, picture: dict[str, tuple[float, float]]) -> dict[str, dict]:
+        """What the photographs and the drawing say of the two reset coils, whose own positions stay unconfirmed."""
+        drawing = load_json(CALLOUTS)
+        for page in drawing["pages"].values():
+            for control in page["controls"]:
+                control["xy"] = normalize(self.geometry, control["object"])
+        found = photo_camera_stability.measure(self.cameras, picture, [name for name, _ in RESET_COILS.values()])
+        result = {}
+        for name, side in RESET_COILS.values():
+            seen, bank = self.raised["parts"][name], self.openings["positions"][f"slot-{side}-targets"]
+            here, drawn = (seen["x"], seen["y"]), drawing_callouts.measured(drawing, name)
+            result[name] = {
+                "x": seen["x"], "y": seen["y"], "read_error_pixels": found[name]["read_error_pixels"],
+                "worst": found[name]["worst"], "mixed": found[name]["mixed"], "limit": self.cameras["limit"],
+                "drawn_symbol": list(drawn), "from_drawn_symbol": round(playfield_register.distance(here, drawn), 3),
+                "from_bank_middle": round(playfield_register.distance(here, (bank["x"], bank["y"])), 3),
+            }
+        return result
 
     def opening_sources(self, name: str) -> list[str]:
         position = self.register["positions"][name]
@@ -628,6 +654,14 @@ def place(device: dict, specs: tuple[str, ...], role: str, board: Board, *refs: 
                            "provenance": provenance(*dict.fromkeys((*sources, *refs)), status="validated" if checks else "observed")})
     status = "validated" if all(item["provenance"]["status"] == "validated" for item in placements) else "observed"
     return {"status": status, "placements": placements}
+
+
+def coil_reading(coil: dict) -> str:
+    """Why a reset coil is not placed at itself."""
+    return (f"Three photographs of two machines show it near ({coil['x']}, {coil['y']}), {coil['from_bank_middle']} from the middle of the bank. That place is not confirmed: "
+            f"with focal lengths up to 5 percent shorter and longer it moves up to {coil['mixed']} over every mixture of two readers' reads, and up to {coil['worst']} "
+            f"with all reads off by the readers' largest difference of {coil['read_error_pixels']} pixels, where the limit is {coil['limit']}. The coil's symbol on the factory drawing "
+            f"lies {coil['from_drawn_symbol']} from it.")
 
 
 def build_inputs(board: Board) -> dict[int, dict]:
@@ -791,7 +825,8 @@ def build_coils(board: Board) -> dict[int, dict]:
             device["physical"]["notes"] = "The placement is the opening through which the kicker arm strikes the rubber."
         elif number in (13, 15):
             device["physical"].update(quantity=1, assembly_part_number="AS-2795-45" if number == 13 else "AS-2795-44",
-                                      notes="One side-mounted coil lifts the shared reset arm. A6 draws two symbols on the branch. The factory parts count and the photographed assemblies establish one fitted coil per bank. The placement is the coil itself, which hangs below the front end of the bank, located from three photographs of two machines.")
+                                      notes="One side-mounted coil lifts the shared reset arm. A6 draws two symbols on the branch. The factory parts count and the photographed assemblies establish one fitted coil per bank. The placement is a projection onto the bank that the coil lifts: the middle of the bank's opening, measured on bare boards. "
+                                            f"The coil itself hangs elsewhere below the board, near the front end of the bank. {coil_reading(board.coils[RESET_COILS[number][0]])}")
             device["provenance"]["source_refs"].extend((CATALOG_1979, CHARLTON, UNDERSIDE))
         if number not in COIL_OBJECTS:
             device["roles"] = [{6: "cabinet.knocker", 18: "cabinet.coin-door", 19: "cabinet.relay"}.get(number, "cabinet.chime")]
@@ -1074,6 +1109,10 @@ def build() -> tuple[dict, dict]:
                            "read_by": board.register["read_by"], **board.openings},
         "photo_cameras": {"seed": CAMERAS.relative_to(ROOT).as_posix(), "sha256": file_sha256(CAMERAS),
                           "read_by": board.cameras["read_by"], **board.raised},
+        "projections": [{"devices": [f"device.{side}-drop-bank-reset"], "onto": f"slot-{side}-targets",
+                         "disclosure": "The reset coil is placed at the middle of the bank it lifts; the coil itself hangs elsewhere below the board."}
+                        for _, side in RESET_COILS.values()],
+        "unconfirmed_readings": {"parts": board.coils, "retained": DROP_BANK_READS, "manifest_sha256": DROP_BANK_READS_MANIFEST},
         "general_illumination": {"device": "gi.general-illumination", "sockets": GI_SOCKETS},
         "unresolved": [],
         "photo_and_manual_sources": [record for record in source_records if record["id"] in
@@ -1104,6 +1143,8 @@ def markdown(report: dict) -> bytes:
         "| Part | x | y | Height (table units) | Photographs | Largest miss (pixels) |", "| --- | ---: | ---: | ---: | ---: | ---: |",
         *(f"| {name} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {part['largest_pixels']} |" for name, part in cameras["parts"].items()), "",
     ]
+    lines += ["## Unconfirmed places of the reset coils", "",
+              *(f"- {name}: {coil_reading(coil)}" for name, coil in report["unconfirmed_readings"]["parts"].items()), ""]
     return (SEEDS / f"{SLUG}-spatial.md").read_bytes() + b"\n" + "\n".join(lines).encode("utf-8")
 
 

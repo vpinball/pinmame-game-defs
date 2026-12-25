@@ -1618,6 +1618,20 @@
 						34.0
 					],
 					"confidence": "medium"
+				},
+				"slot-right-targets": {
+					"pixel": [
+						2452.2,
+						2971.8
+					],
+					"confidence": "medium"
+				},
+				"slot-left-targets": {
+					"pixel": [
+						789.2,
+						2977.0
+					],
+					"confidence": "high"
 				}
 			}
 		},
@@ -2203,6 +2217,20 @@
 					"pixel": [
 						1457.0,
 						1572.0
+					],
+					"confidence": "high"
+				},
+				"slot-left-targets": {
+					"pixel": [
+						448.5,
+						1619.5
+					],
+					"confidence": "high"
+				},
+				"slot-right-targets": {
+					"pixel": [
+						1395.2,
+						1620.5
 					],
 					"confidence": "high"
 				}
@@ -2834,6 +2862,20 @@
 						958.0
 					],
 					"confidence": "medium"
+				},
+				"slot-right-targets": {
+					"pixel": [
+						772.8,
+						982.0
+					],
+					"confidence": "medium"
+				},
+				"slot-left-targets": {
+					"pixel": [
+						293.3,
+						981.8
+					],
+					"confidence": "high"
 				}
 			},
 			"controls": [
@@ -5093,6 +5135,20 @@
 						761.0
 					],
 					"confidence": "medium"
+				},
+				"slot-left-targets": {
+					"pixel": [
+						511.0,
+						784.5
+					],
+					"confidence": "low"
+				},
+				"slot-right-targets": {
+					"pixel": [
+						989.0,
+						786.0
+					],
+					"confidence": "low"
 				}
 			},
 			"controls": [
@@ -7300,6 +7356,20 @@
 						775.0
 					],
 					"confidence": "medium"
+				},
+				"slot-left-targets": {
+					"pixel": [
+						260.5,
+						796.8
+					],
+					"confidence": "medium"
+				},
+				"slot-right-targets": {
+					"pixel": [
+						651.9,
+						797.1
+					],
+					"confidence": "medium"
 				}
 			},
 			"controls": [
@@ -9491,6 +9561,20 @@
 						1228.0
 					],
 					"confidence": "high"
+				},
+				"slot-left-targets": {
+					"pixel": [
+						468.0,
+						1193.1
+					],
+					"confidence": "medium"
+				},
+				"slot-right-targets": {
+					"pixel": [
+						911.0,
+						1197.7
+					],
+					"confidence": "high"
 				}
 			},
 			"controls": [
@@ -10636,6 +10720,20 @@
 					"pixel": [
 						1135.0,
 						617.0
+					],
+					"confidence": "medium"
+				},
+				"slot-left-targets": {
+					"pixel": [
+						1125.6,
+						1088.3
+					],
+					"confidence": "high"
+				},
+				"slot-right-targets": {
+					"pixel": [
+						1115.3,
+						640.0
 					],
 					"confidence": "medium"
 				}
@@ -16468,6 +16566,66 @@
 					"read": "stem-right-targets"
 				}
 			]
+		},
+		"slot-left-targets": {
+			"page": "scan-2",
+			"read": "slot-left-targets",
+			"checks": [
+				{
+					"page": "scan-1",
+					"read": "slot-left-targets"
+				},
+				{
+					"page": "a-top",
+					"read": "slot-left-targets"
+				},
+				{
+					"page": "d-top",
+					"read": "slot-left-targets"
+				},
+				{
+					"page": "f-top",
+					"read": "slot-left-targets"
+				},
+				{
+					"page": "a-underside",
+					"read": "slot-left-targets"
+				},
+				{
+					"page": "a-underside-sockets",
+					"read": "slot-left-targets"
+				}
+			]
+		},
+		"slot-right-targets": {
+			"page": "scan-2",
+			"read": "slot-right-targets",
+			"checks": [
+				{
+					"page": "scan-1",
+					"read": "slot-right-targets"
+				},
+				{
+					"page": "a-top",
+					"read": "slot-right-targets"
+				},
+				{
+					"page": "d-top",
+					"read": "slot-right-targets"
+				},
+				{
+					"page": "f-top",
+					"read": "slot-right-targets"
+				},
+				{
+					"page": "a-underside",
+					"read": "slot-right-targets"
+				},
+				{
+					"page": "a-underside-sockets",
+					"read": "slot-right-targets"
+				}
+			]
 		}
 	},
 	"open_holes": [
@@ -16925,7 +17083,7 @@
 				794.0,
 				2971.4
 			],
-			"part": "The long opening of the left drop target bank"
+			"position": "slot-left-targets"
 		},
 		{
 			"page": "scan-2",
@@ -16933,7 +17091,7 @@
 				2455.0,
 				2972.4
 			],
-			"part": "The long opening of the right drop target bank"
+			"position": "slot-right-targets"
 		}
 	]
 }

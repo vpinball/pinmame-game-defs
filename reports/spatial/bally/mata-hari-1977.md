@@ -28,11 +28,12 @@ of all three tables. [VPX binding evidence](../../../evidence/excerpts/bally.mat
   photograph is fitted to the scan over the openings and screws seen on
   both. A position counts when each photograph and the table object, where
   there is one, agree within 0.02 normalized, and when controls surround
-  it on the scan and on at least one photograph. All 87 openings pass.
+  it on the scan and on at least one photograph. All 89 openings pass.
 - **Parts below the board.** The tilt weight and the two reset coils hang
   below the wood, where a flat fit shifts them. Each was read on three
   undersides of two machines and located from the crossing sight lines.
-  The largest miss is 6.8 pixels.
+  The largest miss is 6.8 pixels. The coils can move by more than 0.02
+  when the lenses and the reads are varied, so no position rests on them.
 - **Factory drawing.** The numbered drawing on printed page 18 of FO 579
   confirms the sixteen lane and drop target switches within 0.07
   normalized. Seven controls fit it: the four bumper rims, the saucer and
@@ -56,8 +57,11 @@ of all three tables. [VPX binding evidence](../../../evidence/excerpts/bally.mat
   above shows the contact standing there. The left opening mirrors it.
 - **Tilt.** The placement is the weight of the panel contact. The other two
   contacts of address 7 are in the cabinet.
-- **Reset coils.** Each hangs below the front end of its bank and is placed
-  at the middle of the coil.
+- **Reset coils.** Each is placed at the middle of the bank it lifts. That
+  is a projection: the coil itself hangs elsewhere below the board, near
+  the front end of the bank. The middle of each bank's opening was read on
+  the scan and on six other views of bare boards. The last section gives
+  what the photographs and the factory drawing say of the coils.
 - **Lamps.** Each controlled lamp is placed at its insert, and the lamps of
   the A and B lanes at two inserts each. The caps of the two lower bumpers
   belong to 41 and 57. The credit lamp is placed at its hole under the
@@ -101,8 +105,6 @@ A reader listed the open holes and slots of the bare board that are not inserts,
 
 - (0.134, 0.97): The large round hole at the front left: no part and no socket stands in it on any underside.
 - (0.455, 0.131): The cut-out of the saucer cup, around the saucer itself.
-- (0.222, 0.4): The long opening of the left drop target bank.
-- (0.685, 0.4): The long opening of the right drop target bank.
 
 | Opening | x | y | Offsets of the checks |
 | --- | ---: | ---: | --- |
@@ -193,6 +195,8 @@ A reader listed the open holes and slots of the bare board that are not inserts,
 | slot-front-left | 0.236 | 0.953 | a-top 0.0014, f-top 0.0039, a-underside 0.0013, e-underside 0.0029 |
 | stem-left-targets | 0.191 | 0.388 | scan-1 0.0041, a-top 0.0032, d-top 0.0037, f-top 0.0022, a-underside 0.0018, a-underside-sockets 0.0046, a-underside-wired 0.0024 |
 | stem-right-targets | 0.713 | 0.387 | scan-1 0.0037, a-top 0.0036, d-top 0.0047, f-top 0.0014, a-underside 0.0021, a-underside-sockets 0.0104, a-underside-wired 0.0091 |
+| slot-left-targets | 0.22 | 0.401 | scan-1 0.0053, a-top 0.0054, d-top 0.0022, f-top 0.0017, a-underside 0.0051, a-underside-sockets 0.0023 |
+| slot-right-targets | 0.684 | 0.4 | scan-1 0.0051, a-top 0.0054, d-top 0.0032, f-top 0.0028, a-underside 0.0032, a-underside-sockets 0.0095 |
 
 ## Parts below the board
 
@@ -207,3 +211,8 @@ A reader listed the open holes and slots of the bare board that are not inserts,
 | panel-tilt | 0.228 | 0.641 | -21 | 3 | 6.8 |
 | reset-coil-left | 0.154 | 0.485 | -71 | 3 | 4.9 |
 | reset-coil-right | 0.733 | 0.502 | -121 | 3 | 3.9 |
+
+## Unconfirmed places of the reset coils
+
+- reset-coil-left: Three photographs of two machines show it near (0.154, 0.485), 0.107 from the middle of the bank. That place is not confirmed: with focal lengths up to 5 percent shorter and longer it moves up to 0.01 over every mixture of two readers' reads, and up to 0.03 with all reads off by the readers' largest difference of 12.0 pixels, where the limit is 0.02. The coil's symbol on the factory drawing lies 0.045 from it.
+- reset-coil-right: Three photographs of two machines show it near (0.733, 0.502), 0.113 from the middle of the bank. That place is not confirmed: with focal lengths up to 5 percent shorter and longer it moves up to 0.023 over every mixture of two readers' reads, and up to 0.036 with all reads off by the readers' largest difference of 9.6 pixels, where the limit is 0.02. The coil's symbol on the factory drawing lies 0.078 from it.

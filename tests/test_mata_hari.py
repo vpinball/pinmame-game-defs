@@ -196,10 +196,17 @@ class MataHariTests(unittest.TestCase):
             self.assertEqual(1, self.coils[n]["physical"]["quantity"])
             placement, = self.coils[n]["spatial"]["placements"]
             self.assertEqual("effect", placement["role"])
-            # The coil hangs below the front end of its own bank.
-            front = self.switches[21 if side == "left" else 17]["spatial"]["placements"][0]
-            self.assertLess(abs(placement["x"] - front["x"]), 0.05)
-            self.assertTrue(front["y"] < placement["y"] < front["y"] + 0.1)
+            # The coil is placed at the middle of the bank it lifts, which is also the middle of the bank's four targets.
+            targets = [self.switches[number]["spatial"]["placements"][0] for number in (range(21, 25) if side == "left" else range(17, 21))]
+            for axis in ("x", "y"):
+                self.assertAlmostEqual(sum(target[axis] for target in targets) / 4, placement[axis], delta=0.012)
+            coil = self.report["unconfirmed_readings"]["parts"][f"reset-coil-{side}"]
+            self.assertGreater(coil["worst"], coil["limit"])
+            self.assertGreater(coil["from_bank_middle"], 0.09)
+            notes = self.coils[n]["physical"]["notes"]
+            self.assertIn("The placement is a projection onto the bank that the coil lifts", notes)
+            self.assertIn(curator.coil_reading(coil), notes)
+            self.assertIn(curator.coil_reading(coil), curator.markdown(self.report).decode("utf-8"))
             mechanism = next(m for m in self.record["mechanisms"] if m["id"] == f"mech.{side}-four-drop-bank")
             self.assertEqual([self.coils[n]["id"]], mechanism["actuators"])
             self.assertEqual(4, len(mechanism["sensors"]))
@@ -275,6 +282,20 @@ class MataHariTests(unittest.TestCase):
         self.assertTrue(checked)
         for image in checked:
             self.assertEqual(image["sha256"], file_sha256(root / image["path"]), image["path"])
+
+    @unittest.skipUnless(os.getenv("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review artifacts unavailable")
+    def test_retained_readings_of_the_banks_and_their_coils(self):
+        folder = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]) / curator.DROP_BANK_READS
+        self.assertEqual(curator.DROP_BANK_READS_MANIFEST, check_manifest(folder, "matahari"))
+        pages, photos = load_json(curator.PHOTO_REGISTER)["pages"], load_json(curator.CAMERAS)["photos"]
+        slots = load_json(folder / "slots/reads.json").values()
+        self.assertEqual(14, len(slots))
+        for read in slots:
+            seed = pages[read["photo"]]["reads"][f"slot-{read['bank']}-targets"]["pixel"]
+            for axis in (0, 1):
+                self.assertAlmostEqual((read["a"][axis] + read["b"][axis]) / 2, seed[axis], delta=0.051)
+        coils = {(read["photo"], read["read"]): read["pixel"] for read in load_json(folder / "coils/reads.json").values()}
+        self.assertEqual(coils, {(photo, name): pixel for photo, page in photos.items() for name, pixel in page["second_reads"].items()})
 
     @unittest.skipUnless(os.getenv("PINMAME_VPX_SOURCES_ROOT"), "retained VPX root unavailable")
     def test_extraction_and_exact_geometry(self):

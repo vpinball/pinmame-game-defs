@@ -28,11 +28,12 @@ of all three tables. [VPX binding evidence](../../../evidence/excerpts/bally.mat
   photograph is fitted to the scan over the openings and screws seen on
   both. A position counts when each photograph and the table object, where
   there is one, agree within 0.02 normalized, and when controls surround
-  it on the scan and on at least one photograph. All 87 openings pass.
+  it on the scan and on at least one photograph. All 89 openings pass.
 - **Parts below the board.** The tilt weight and the two reset coils hang
   below the wood, where a flat fit shifts them. Each was read on three
   undersides of two machines and located from the crossing sight lines.
-  The largest miss is 6.8 pixels.
+  The largest miss is 6.8 pixels. The coils can move by more than 0.02
+  when the lenses and the reads are varied, so no position rests on them.
 - **Factory drawing.** The numbered drawing on printed page 18 of FO 579
   confirms the sixteen lane and drop target switches within 0.07
   normalized. Seven controls fit it: the four bumper rims, the saucer and
@@ -56,8 +57,11 @@ of all three tables. [VPX binding evidence](../../../evidence/excerpts/bally.mat
   above shows the contact standing there. The left opening mirrors it.
 - **Tilt.** The placement is the weight of the panel contact. The other two
   contacts of address 7 are in the cabinet.
-- **Reset coils.** Each hangs below the front end of its bank and is placed
-  at the middle of the coil.
+- **Reset coils.** Each is placed at the middle of the bank it lifts. That
+  is a projection: the coil itself hangs elsewhere below the board, near
+  the front end of the bank. The middle of each bank's opening was read on
+  the scan and on six other views of bare boards. The last section gives
+  what the photographs and the factory drawing say of the coils.
 - **Lamps.** Each controlled lamp is placed at its insert, and the lamps of
   the A and B lanes at two inserts each. The caps of the two lower bumpers
   belong to 41 and 57. The credit lamp is placed at its hole under the
