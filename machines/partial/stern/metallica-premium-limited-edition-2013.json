@@ -12,11 +12,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -14471,8 +14473,8 @@
       "kind": "gi",
       "label": "White upper GI",
       "physical": {
-        "notes": "Driver-board CN22 feeds five front spot lamps and six back-panel lamps. The five exact GIWU spot centers are in playfield space; the manual-proven six back-panel fixtures remain in the quantity but intentionally have no playfield coordinate.",
-        "quantity": 11
+        "notes": "Driver-board CN22 feeds three G.I. reflectors above the playfield and six back-panel lamps; the white G.I. map draws both. The back-panel lamps have no playfield coordinate. Left slingshot reflector: held by a bracket on top of a post, so it can be turned. It stands differently on 4 machines, up to 0.079 apart; the limit is 0.025. The place (0.248, 0.706) is the middle of these machines, and they stand 0.038 (machine 212113), 0.042 (machine 221638), 0.004 (machine 223308), 0.002 (machine 226195) from it. Its place is therefore observed only. The top of the post is at (0.241, 0.741), up to 0.007 apart on 3 machines. It was read once on each machine. Right slingshot reflector: held by a bracket on top of a post, so it can be turned. It stands differently on 4 machines, up to 0.031 apart by the second reader and 0.024 by the first; the limit is 0.025. The place (0.708, 0.71) is the middle of these machines, and they stand 0.008 (machine 212113), 0.007 (machine 221638), 0.001 (machine 223308), 0.016 (machine 226195) from it. Its place is therefore observed only. The top of the post is at (0.747, 0.741), up to 0.004 apart on 4 machines. It was read once on each machine. Upper right reflector: held by a bracket on top of a post, so it can be turned. It stands differently on 4 machines, up to 0.053 apart; the limit is 0.025. The place (0.835, 0.388) is the middle of these machines, and they stand 0.027 (machine 212113), 0.002 (machine 221638), 0.026 (machine 223308), 0.004 (machine 226195) from it. Its place is therefore observed only. The top of the post is at (0.886, 0.42), up to 0.019 apart on 4 machines. It was read once on each machine, and its height is measured on one machine only. The exact table also has the light objects gispotl1 and gispotr1 at the front corners. No lamp stands there: the map draws none, and photographs show the bare edge of the apron, on both sides of one Premium and two Limited Edition machines and on the right side of a second Premium. Their placement IDs gi.white-upper-gi.emitter.vpx.gispotl1 and gi.white-upper-gi.emitter.vpx.gispotr1 are retired.",
+        "quantity": 9
       },
       "provenance": {
         "source_refs": [
@@ -14486,82 +14488,49 @@
       "spatial": {
         "placements": [
           {
-            "id": "gi.white-upper-gi.emitter.vpx.gispotl1",
-            "provenance": {
-              "source_refs": [
-                "manual.metallica-pro-premium",
-                "vpx.metallica-premium-monsters-vpw-2.0.2",
-                "vpx-table.metallica-premium-monsters-vpw-2.0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.159651,
-            "y": 0.858123
-          },
-          {
             "id": "gi.white-upper-gi.emitter.vpx.gispotl2",
             "provenance": {
               "source_refs": [
                 "manual.metallica-pro-premium",
-                "vpx.metallica-premium-monsters-vpw-2.0.2",
-                "vpx-table.metallica-premium-monsters-vpw-2.0"
+                "photos.metallica-premium.2026-12-25"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.27797,
-            "y": 0.719929
-          },
-          {
-            "id": "gi.white-upper-gi.emitter.vpx.gispotr1",
-            "provenance": {
-              "source_refs": [
-                "manual.metallica-pro-premium",
-                "vpx.metallica-premium-monsters-vpw-2.0.2",
-                "vpx-table.metallica-premium-monsters-vpw-2.0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.76263,
-            "y": 0.846998
+            "x": 0.248,
+            "y": 0.706
           },
           {
             "id": "gi.white-upper-gi.emitter.vpx.gispotr2",
             "provenance": {
               "source_refs": [
                 "manual.metallica-pro-premium",
-                "vpx.metallica-premium-monsters-vpw-2.0.2",
-                "vpx-table.metallica-premium-monsters-vpw-2.0"
+                "photos.metallica-premium.2026-12-25"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.710782,
-            "y": 0.720769
+            "x": 0.708,
+            "y": 0.71
           },
           {
             "id": "gi.white-upper-gi.emitter.vpx.gispotr3",
             "provenance": {
               "source_refs": [
                 "manual.metallica-pro-premium",
-                "vpx.metallica-premium-monsters-vpw-2.0.2",
-                "vpx-table.metallica-premium-monsters-vpw-2.0"
+                "photos.metallica-premium.2026-12-25"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.89107,
-            "y": 0.424445
+            "x": 0.835,
+            "y": 0.388
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "520-5331-00 RGB/GI driver board",
@@ -15132,6 +15101,15 @@
           "reviewed": true,
           "sha256": "7e2aa4c6a4f73c754accc798fa3f742a0170d18e8ccd583cd2312a7a53f6e268",
           "transcribed_by": "curator, read from the rendered source crop"
+        },
+        {
+          "id": "excerpt.metallica.premium-white-gi",
+          "locator": "MTLAB1-compressed.pdf PDF page 50; white G.I. lighting map of the playfield, bottom arch and back panel.",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.metallica-pro-premium.2013/premium-white-gi.md",
+          "reviewed": true,
+          "sha256": "c95dbe675b9399fdc3b92c7456449d8d9c10e57afabb526549e419fdddea8387",
+          "transcribed_by": "curator, read from the rendered page"
         }
       ],
       "id": "manual.metallica-pro-premium",
@@ -15192,6 +15170,15 @@
       "revision": "4ec52ff0ac133ac251681518aed2249e19fe26eb",
       "sha256": "a9a266a66859c8c4374a2e798f90100bb15c229275ea2b58cc9f653bd48d6510",
       "uri": "external:pinmame-game-code/mtl_180h/harness/boot-start-premium.json"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "The sellers who posted the Pinside ads",
+      "id": "photos.metallica-premium.2026-12-25",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of two Premium machines (Pinside market ads 212113 and 226195) and four Limited Edition machines (ads 211451, 221638, 222757 and 223308; https://pinside.com/pinball/market/classifieds/ad/<number>), retained under review-artifacts/metallica-premium-limited-edition-2013/photographs-spotlights/; sources.json there gives the address of each and manifest.json its SHA-256.",
+      "uri": "https://pinside.com/pinball/machine/metallica-premium"
     }
   ]
 }

@@ -13,11 +13,19 @@ for import_root in (ROOT / "src", TOOLS):
 
 from pinmame_game_defs.jsonio import write_json, write_text
 
+import aimed_lamps  # noqa: E402
 from curate_metallica import CORE_SOURCE, MANUAL_SOURCE, PREMIUM_KNOWLEDGE, VPX_SOURCE, VPX_TABLE_SOURCE, build_premium
 
 
 PARTIAL_PATH = ROOT / "machines/partial/stern/metallica-premium-limited-edition-2013.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/stern/metallica-premium-limited-edition-2013.json"
+
+REFLECTORS = "tools/seeds/stern/metallica-premium-limited-edition-2013-aimed-lamps.json"
+WHITE_GI_EXCERPT = {
+	"id": "excerpt.metallica.premium-white-gi", "locator": "MTLAB1-compressed.pdf PDF page 50; white G.I. lighting map of the playfield, bottom arch and back panel.",
+	"path": "evidence/excerpts/stern.metallica-pro-premium.2013/premium-white-gi.md", "sha256": "c95dbe675b9399fdc3b92c7456449d8d9c10e57afabb526549e419fdddea8387",
+	"method": "manual", "transcribed_by": "curator, read from the rendered page", "reviewed": True,
+}
 
 DIRECT_SOURCES = (MANUAL_SOURCE, VPX_SOURCE, VPX_TABLE_SOURCE)
 
@@ -118,12 +126,6 @@ BLUE_GI_POSITIONS: list[tuple[str, float, float]] = [
 	("vpx.gib11", 0.931184, 0.050836),
 ]
 
-WHITE_UPPER_POSITIONS: list[tuple[str, float, float]] = [
-	("vpx.gispotl1", 0.159651, 0.858123), ("vpx.gispotl2", 0.277970, 0.719929),
-	("vpx.gispotr1", 0.762630, 0.846998), ("vpx.gispotr2", 0.710782, 0.720769),
-	("vpx.gispotr3", 0.891070, 0.424445),
-]
-
 WHITE_PLAYFIELD_POSITIONS: list[tuple[str, float, float]] = [
 	("vpx.giw1", 0.236111, 0.809389), ("vpx.giw2", 0.265494, 0.760278),
 	("vpx.giw3", 0.728622, 0.816944), ("vpx.giw4", 0.712532, 0.760907),
@@ -197,9 +199,13 @@ def _apply_gi(device: dict[str, object], address: int) -> None:
 		device.setdefault("physical", {})["quantity"] = 11
 		_append_note(device, "The official blue-GI map proves nine wedge-base and two bayonet fixtures, matching the exact table's 11 GIB centers.")
 	elif address == 134:
-		_located(device, "emitter", WHITE_UPPER_POSITIONS, DIRECT_SOURCES)
-		device.setdefault("physical", {})["quantity"] = 11
-		_append_note(device, "Driver-board CN22 feeds five front spot lamps and six back-panel lamps. The five exact GIWU spot centers are in playfield space; the manual-proven six back-panel fixtures remain in the quantity but intentionally have no playfield coordinate.")
+		places = aimed_lamps.places(REFLECTORS)
+		device["spatial"] = {"status": "observed", "placements": [
+			{"id": identifier, "role": "emitter", "space": "playfield", "x": place["x"], "y": place["y"], "provenance": {"status": place["status"], "source_refs": [MANUAL_SOURCE, aimed_lamps.source(REFLECTORS)["id"]]}}
+			for identifier, place in places.items()
+		]}
+		device.setdefault("physical", {})["quantity"] = 9
+		_append_note(device, "Driver-board CN22 feeds three G.I. reflectors above the playfield and six back-panel lamps; the white G.I. map draws both. The back-panel lamps have no playfield coordinate. " + " ".join(place["text"] for place in places.values()) + " The exact table also has the light objects gispotl1 and gispotr1 at the front corners. No lamp stands there: the map draws none, and photographs show the bare edge of the apron, on both sides of one Premium and two Limited Edition machines and on the right side of a second Premium. Their placement IDs gi.white-upper-gi.emitter.vpx.gispotl1 and gi.white-upper-gi.emitter.vpx.gispotr1 are retired.")
 	elif address == 136:
 		_located(device, "emitter", WHITE_PLAYFIELD_POSITIONS, DIRECT_SOURCES)
 		device.setdefault("physical", {})["quantity"] = 28
@@ -307,7 +313,7 @@ def _replace_once(value: str, anchor: str, replacement: str) -> str:
 SPATIAL_KNOWLEDGE = _replace_once(
 	PREMIUM_KNOWLEDGE,
 	"Coverage: **author-ready - complete physical inventory, public PinMAME bindings, custom mechanisms, and recreation behavior validated**",
-	"Coverage: **author-ready - complete physical inventory, public PinMAME bindings, custom mechanisms, recreation behavior, and spatial placements validated**",
+	"Coverage: **partial - complete physical inventory, public PinMAME bindings, custom mechanisms and recreation behavior validated; the places of the three G.I. reflectors above the playfield are observed only**",
 )
 SPATIAL_KNOWLEDGE = _replace_once(
 	SPATIAL_KNOWLEDGE,
@@ -317,7 +323,11 @@ SPATIAL_KNOWLEDGE = _replace_once(
 SPATIAL_KNOWLEDGE = _replace_once(
 	SPATIAL_KNOWLEDGE,
 	"## Sources\n",
-	"## Spatial coordinate model\n\nEvery physical playfield sensor, actuator, controlled lamp, and GI authoring anchor uses one normalized player-view frame from the exact 952.941 by 2117.647 VPW table: x=0 left, x=1 right, y=0 rear/backglass end, and y=1 apron. Exact object centers are accepted only after the proven script establishes controller semantics and the official manual confirms the physical assembly. Cabinet, service, back-panel, virtual, DIP, unused, and compatibility-only records never receive fake playfield points. The trough-jam opto, moving-assembly contacts, slingshot contacts/coils, EOS contacts, and bank reset are explicitly identified as regional or assembly projections rather than fabricated internal component centers.\n\nThe grave marker is one moving assembly with separate magnet output 3, motor output 20, down/up switches 33/34, ball opto 52, and flasher 19. The electric-chair/Sparky area keeps magnet 4, standup 35, ball opto 53, step-up 18, and its flashers separate. The coffin mechanism likewise separates three lock optos 57-59 and lock release 51 from magnet position/detection switches 64/63, lowering output 52, and virtual processor bits 57/58. Snake eject 5, latch release 12, jaw close 56, ball switch 54, jaw-open 55, and latch 56 remain distinct controller devices even where only one defensible rest-state assembly pivot exists.\n\nPhysical lighting multiplicity follows the manual, not the render-object count. Standard lamps 25 (Mystery) and 53 (Shoot Again) each drive two physical bulbs while the exact table supplies one composite anchor, so their quantities remain two without invented bulb separation. Red GI is nine wedge plus two bayonet fixtures; the table supplies ten calibrated GIR anchors and the manual retains the eleventh without invented precision. Blue GI is nine wedge plus two bayonet and matches 11 GIB anchors. CN22 drives five exact front spot-lamp anchors plus six back-panel fixtures outside playfield space. CN23 drives 22 wedge and two bayonet playfield fixtures plus four bottom-arch fixtures; the exact table supplies 22 GIW anchors, while the remaining six are retained in physical quantity and located by the cited manual map rather than guessed. Public `pinmame.output.gi/0` is only an aggregate compatibility callback and creates no additional bulbs. Back-panel flashers 21/22 each have three physical bulbs outside playfield space. Coffin flasher 31 has two physical bulbs but one defensible composite F31 anchor.\n\n## Sources\n",
+	"## Spatial coordinate model\n\nEvery physical playfield sensor, actuator, controlled lamp, and GI authoring anchor uses one normalized player-view frame from the exact 952.941 by 2117.647 VPW table: x=0 left, x=1 right, y=0 rear/backglass end, and y=1 apron. Exact object centers are accepted only after the proven script establishes controller semantics and the official manual confirms the physical assembly. Cabinet, service, back-panel, virtual, DIP, unused, and compatibility-only records never receive fake playfield points. The trough-jam opto, moving-assembly contacts, slingshot contacts/coils, EOS contacts, and bank reset are explicitly identified as regional or assembly projections rather than fabricated internal component centers.\n\nThe grave marker is one moving assembly with separate magnet output 3, motor output 20, down/up switches 33/34, ball opto 52, and flasher 19. The electric-chair/Sparky area keeps magnet 4, standup 35, ball opto 53, step-up 18, and its flashers separate. The coffin mechanism likewise separates three lock optos 57-59 and lock release 51 from magnet position/detection switches 64/63, lowering output 52, and virtual processor bits 57/58. Snake eject 5, latch release 12, jaw close 56, ball switch 54, jaw-open 55, and latch 56 remain distinct controller devices even where only one defensible rest-state assembly pivot exists.\n\nPhysical lighting multiplicity follows the manual, not the render-object count. Standard lamps 25 (Mystery) and 53 (Shoot Again) each drive two physical bulbs while the exact table supplies one composite anchor, so their quantities remain two without invented bulb separation. Red GI is nine wedge plus two bayonet fixtures; the table supplies ten calibrated GIR anchors and the manual retains the eleventh without invented precision. Blue GI is nine wedge plus two bayonet and matches 11 GIB anchors. CN22 drives three G.I. reflectors above the playfield, one at each slingshot and one at the upper right, plus six back-panel fixtures outside playfield space. CN23 drives 22 wedge and two bayonet playfield fixtures plus four bottom-arch fixtures; the exact table supplies 22 GIW anchors, while the remaining six are retained in physical quantity and located by the cited manual map rather than guessed. Public `pinmame.output.gi/0` is only an aggregate compatibility callback and creates no additional bulbs. Back-panel flashers 21/22 each have three physical bulbs outside playfield space. Coffin flasher 31 has two physical bulbs but one defensible composite F31 anchor.\n\n"
+	"The three reflectors stand on posts and can be turned, so they were measured on photographs of two Premium and two Limited Edition machines (`tools/aimed_lamps.py`):\n\n"
+	+ "".join(f"- {place['text']}\n" for place in aimed_lamps.places(REFLECTORS).values())
+	+ "\nThe table has two more light objects, `gispotl1` and `gispotr1`, at the front corners of the playfield. The white G.I. map draws three reflectors and none there, and photographs of the apron's edge show no lamp, on both sides of one Premium and two Limited Edition machines and on the right side of a second Premium. The placement IDs `gi.white-upper-gi.emitter.vpx.gispotl1` and `gi.white-upper-gi.emitter.vpx.gispotr1` are retired. "
+	"A Stern picture that shows how the factory turned the reflectors, or a rule that places a lamp that can be turned at its fixed mounting, would settle the three places.\n\n## Sources\n",
 )
 SPATIAL_KNOWLEDGE = _replace_once(
 	SPATIAL_KNOWLEDGE,
@@ -327,7 +337,7 @@ SPATIAL_KNOWLEDGE = _replace_once(
 SPATIAL_KNOWLEDGE = _replace_once(
 	SPATIAL_KNOWLEDGE,
 	"- `vpx-table.metallica-premium-monsters-vpw-2.0`: exact local table, SHA-256 `afc1f1b300b2b2226db6edc5986007c05ac714db5ce69a582730e2a346ecb17f`; used read-only to resolve RGB timer addresses and physical object positions.",
-	"- `vpx-table.metallica-premium-monsters-vpw-2.0`: exact known-working `Metallica Premium Monsters (Stern 2013) VPW 2.0.vpx`, 424,071,168 bytes, SHA-256 `afc1f1b300b2b2226db6edc5986007c05ac714db5ce69a582730e2a346ecb17f`; retained externally under `pinmame-vpx-sources/stern/metallica-premium-limited-edition-2013/source` and extracted read-only with vpxtool git:v0.33.3 for the sole normalized geometry frame.",
+	"- `vpx-table.metallica-premium-monsters-vpw-2.0`: exact known-working `Metallica Premium Monsters (Stern 2013) VPW 2.0.vpx`, 424,071,168 bytes, SHA-256 `afc1f1b300b2b2226db6edc5986007c05ac714db5ce69a582730e2a346ecb17f`; retained externally under `pinmame-vpx-sources/stern/metallica-premium-limited-edition-2013/source` and extracted read-only with vpxtool git:v0.33.3 for the sole normalized geometry frame.\n- `" + aimed_lamps.source(REFLECTORS)["id"] + "`: " + aimed_lamps.source(REFLECTORS)["locator"],
 )
 
 
@@ -341,14 +351,15 @@ def promote() -> None:
 	manual_source["locator"] = "MTLAB1-compressed.pdf: RGB/GI board and lighting maps on PDF pages 45-50 (pages 47-50 are LE-titled sheets applied to the combined Premium/LE record because the editions share the playfield); Premium switch/lamp/coil location maps on pages 104, 106, 108, and 110; related service tables on pages 103-109"
 	definition["schema_version"] = 2
 	definition["machine"]["kind"] = "physical_pinball"
-	definition["coverage"]["status"] = "author_ready"
-	definition["coverage"]["missing"] = []
-	definition["coverage"]["dimensions"]["spatial_placement"] = "validated"
+	manual_source["excerpts"] = [*manual_source["excerpts"], WHITE_GI_EXCERPT]
+	definition["sources"].append(aimed_lamps.source(REFLECTORS))
+	definition["coverage"]["status"] = "partial"
+	definition["coverage"]["missing"] = ["spatial_placement"]
+	definition["coverage"]["dimensions"]["spatial_placement"] = "observed"
 	apply_spatial(definition)
-	write_json(AUTHOR_READY_PATH, definition)
+	write_json(PARTIAL_PATH, definition)
 	write_text(ROOT / "knowledge/stern/metallica-premium-limited-edition-2013.md", SPATIAL_KNOWLEDGE)
-	if PARTIAL_PATH.exists():
-		PARTIAL_PATH.unlink()
+	AUTHOR_READY_PATH.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

@@ -113,14 +113,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Silverball Mania moved from partial to author_ready.
 		# Star Trek Pro went back to partial.
 		# Future Spa moved from partial to author_ready.
+		# Metallica Premium / Limited Edition went back to partial: its three G.I. reflectors are observed only.
 		self.assertEqual(
 			{
-				"author_ready_count": 101,
+				"author_ready_count": 100,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
-				"partial_count": 718,
+				"partial_count": 719,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

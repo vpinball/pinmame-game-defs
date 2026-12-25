@@ -14,7 +14,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 16 | Twilight Zone | `bally.twilight-zone.1993` | 100% |
 | 24 | Cactus Canyon | `bally.cactus-canyon.1998` | 94% |
 | 25 | Indiana Jones: The Pinball Adventure | `williams.indiana-jones-the-pinball-adventure.1993` | 100% |
-| 26 | Metallica | `stern.metallica-premium-limited-edition.2013` | 100% |
+| 26 | Metallica | `stern.metallica-premium-limited-edition.2013` | 94% |
 | 26 | Metallica | `stern.metallica-pro.2013` | 100% |
 | 27 | Star Trek | `stern.star-trek-premium-limited-edition.2013` | 100% |
 | 27 | Star Trek | `stern.star-trek-pro.2013` | 88% |

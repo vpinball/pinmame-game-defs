@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PREMIUM_PATH = ROOT / "machines" / "author-ready" / "stern" / "metallica-premium-limited-edition-2013.json"
+PREMIUM_PATH = ROOT / "machines" / "partial" / "stern" / "metallica-premium-limited-edition-2013.json"
 PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "metallica-pro-2013.json"
 EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "metallica-premium-boot-start.json"
 PRO_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "metallica-pro-boot-start.json"
@@ -32,12 +32,12 @@ class MetallicaDefinitionTests(unittest.TestCase):
 		cls.evidence = load_json(EVIDENCE_PATH)
 		cls.pro_evidence = load_json(PRO_EVIDENCE_PATH)
 
-	def test_both_physical_editions_are_author_ready(self) -> None:
+	def test_coverage_of_both_physical_editions(self) -> None:
 		self.assertEqual(2, self.premium["schema_version"])
 		self.assertEqual("physical_pinball", self.premium["machine"]["kind"])
-		self.assertEqual("author_ready", self.premium["coverage"]["status"])
-		self.assertEqual([], self.premium["coverage"]["missing"])
-		self.assertEqual("validated", self.premium["coverage"]["dimensions"]["spatial_placement"])
+		self.assertEqual("partial", self.premium["coverage"]["status"])
+		self.assertEqual(["spatial_placement"], self.premium["coverage"]["missing"])
+		self.assertEqual("observed", self.premium["coverage"]["dimensions"]["spatial_placement"])
 		self.assertEqual("complete", self.premium["knowledge"]["status"])
 		self.assertEqual(2, self.pro["schema_version"])
 		self.assertEqual("physical_pinball", self.pro["machine"]["kind"])
@@ -46,7 +46,7 @@ class MetallicaDefinitionTests(unittest.TestCase):
 		self.assertEqual("validated", self.pro["coverage"]["dimensions"]["spatial_placement"])
 		self.assertEqual("complete", self.pro["knowledge"]["status"])
 		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "metallica-pro-2013.json").exists())
-		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "metallica-premium-limited-edition-2013.json").exists())
+		self.assertFalse((ROOT / "machines" / "author-ready" / "stern" / "metallica-premium-limited-edition-2013.json").exists())
 
 	def test_pro_spatial_inventory_disposes_every_device(self) -> None:
 		devices = [*self.pro["inputs"], *self.pro["outputs"]]
@@ -100,7 +100,7 @@ class MetallicaDefinitionTests(unittest.TestCase):
 
 	def test_premium_spatial_inventory_disposes_every_device(self) -> None:
 		devices = [*self.premium["inputs"], *self.premium["outputs"]]
-		self.assertTrue(all(device["spatial"]["status"] in {"validated", "not_applicable"} for device in devices))
+		self.assertEqual(["gi.white-upper-gi"], [device["id"] for device in devices if device["spatial"]["status"] not in {"validated", "not_applicable"}])
 		for device in devices:
 			for placement in device["spatial"].get("placements", []):
 				self.assertGreaterEqual(placement["x"], 0)
@@ -125,12 +125,22 @@ class MetallicaDefinitionTests(unittest.TestCase):
 			self.assertIn("one composite light anchor", lamps[address]["physical"]["notes"])
 		self.assertEqual((11, 10), (lamps[130]["physical"]["quantity"], len(lamps[130]["spatial"]["placements"])))
 		self.assertEqual((11, 11), (lamps[132]["physical"]["quantity"], len(lamps[132]["spatial"]["placements"])))
-		self.assertEqual((11, 5), (lamps[134]["physical"]["quantity"], len(lamps[134]["spatial"]["placements"])))
+		self.assertEqual((9, 3), (lamps[134]["physical"]["quantity"], len(lamps[134]["spatial"]["placements"])))
 		self.assertEqual((28, 22), (lamps[136]["physical"]["quantity"], len(lamps[136]["spatial"]["placements"])))
 		self.assertTrue(all(lamps[address]["spatial"]["reason"] == "cabinet_or_service" for address in (72, 76)))
 		aggregate = bindings(self.premium, "outputs", "pinmame.output.gi")[0]
 		self.assertEqual(("not_applicable", "internal_nonvisual"), (aggregate["spatial"]["status"], aggregate["spatial"]["reason"]))
 		self.assertIn("not another physical GI circuit", aggregate["physical"]["notes"])
+
+	def test_premium_reflectors_are_observed_and_the_two_without_a_lamp_are_retired(self) -> None:
+		placements = [(place["id"], place["provenance"]["status"]) for item in self.premium["outputs"] for place in item["spatial"].get("placements", [])]
+		self.assertEqual({f"gi.white-upper-gi.emitter.vpx.gispot{name}" for name in ("l2", "r2", "r3")}, {identifier for identifier, status in placements if status != "validated"})
+		note = bindings(self.premium, "outputs", "pinmame.output.lamp")[134]["physical"]["notes"]
+		knowledge = (ROOT / self.premium["knowledge"]["path"]).read_text(encoding="utf-8")
+		for retired in ("gi.white-upper-gi.emitter.vpx.gispotl1", "gi.white-upper-gi.emitter.vpx.gispotr1"):
+			self.assertNotIn(retired, [identifier for identifier, _ in placements])
+			self.assertIn(retired, note)
+			self.assertIn(retired, knowledge)
 
 	def test_premium_spatial_flashers_keep_manual_quantities(self) -> None:
 		solenoids = bindings(self.premium, "outputs", "pinmame.output.solenoid")
