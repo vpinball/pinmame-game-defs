@@ -1,67 +1,101 @@
 # Pirates of the Caribbean (Stern, 2006) spatial review
 
-Status: partial. The physical machine record is `partial` at `machines/partial/stern/pirates-of-the-caribbean-2006.json`. Two output addresses carry no spatial record at all and are named below; four unresolved conflicts and incomplete recreation knowledge are recorded in the definition itself.
+Partial: four of the 55 G.I. lamps stay observed, the ship's two spot lights (emitters 12 and 13), the chest's spot light (26) and the LED of the ramp's island (39). Every other used or optional device has a placement that a second source confirms, or a disclosed projection onto such a part, or a controlled not-applicable record. The ROM's service tests name every switch, coil and lamp and settle the bumpers' order; the drilled board and the coil location drawing settle where the bulbs of flash lamps 22 and 30 sit. No conflict is open.
 
-The matching source is the retained known-working `Pirates of the Caribbean (Stern 2006).vpx` at SHA-256 `d69fea24ad8d1dd4fc49c84214e71b448d6a602b6ef768a329a55a94f15aad59`. The retained extraction produced the embedded script at SHA-256 `fb6cec754fc907f1fbb41f1f71273d6585db73365073b3a18cfe2c12d90c39e3`; that embedded stream is the runtime and causality authority. Exact playfield bounds from the table's own `gamedata.json` are `left=0 top=0 right=952 bottom=2155`, so every canonical coordinate is x/952.0 and y/2155.0 rounded to at most six fractional places. Note the y divisor: this table is 2155 units tall, not the 2162 most WPC-era tables in this project use.
+- Placed devices: 154, placements: 216, validated: 212
+- Devices with a controlled not-applicable record: 93
+- Coordinates: x/952.0 and y/2155.0 of the retained table (SHA-256 `d69fea24ad8d1dd4fc49c84214e71b448d6a602b6ef768a329a55a94f15aad59`)
+- Table objects confirmed by the manual's location drawings: 115 of 115 (`tools/seeds/stern/pirates-of-the-caribbean-2006-callouts.json`)
+- Measured places: `tools/seeds/stern/pirates-of-the-caribbean-2006-register.json` and `tools/seeds/stern/pirates-of-the-caribbean-2006-cameras.json`, checked by `tools/pirates_of_the_caribbean_register.py`
 
-## Evidence decisions
+## What the places stand for
 
-- The embedded script is the runtime address and causality authority; the Stern service manual is the physical inventory, quantity, wiring and location authority; pinned PinMAME owns controller topology; the retained table supplies geometry.
-- This is a thin recreation by this project's standards: 1,229 extracted files and a 32,543-byte script, against the 240-290 kB VPW-authored scripts several other games in this run used. It is judged on what it actually models rather than promoted for being present. Where it models an address with a plausibly placed object, that object is used; where it does not, no coordinate is invented.
-- Lamps 33-39 and 78-80 are back-panel devices per printed page 91 and the Lamp Locations page's own back-panel inset, so all ten carry a controlled `cabinet_or_service` record even though the retained table models a Light object for each at the extreme rear edge of the playfield (normalized y 0.020 to 0.022). Those rear-edge coordinates are recorded in the retained geometry dump and deliberately not promoted.
-- Lamps 1 and 2 are cabinet button lamps: neither is drawn on the Lamp Locations playfield plan and neither has an object in the retained table's `AllLamps` collection.
-- The three pop bumpers are placed from the manual's own left/right/bottom naming and the retained table's own geometry, which admit exactly one coherent bijection, rather than from the retained script's naive numeric object ordering. See `conflict.pop-bumper-position-naming`.
-- Public solenoid 22 (`FLASH: REAR CENTER (X2)`) is a backbox device: printed page 91 lists two `#89` sockets on the back panel and labels both `Q22 FLASH`. It carries a controlled `cabinet_or_service` record with quantity 2.
-- Public solenoids 33 to 66 are enumerated because `hw.custSol` is hardcoded 16 for every Stern S.A.M. game, but nothing on this machine drives any of them; 33 is PinMAME's synthetic game-on state and the rest are dead address space. All carry a controlled `virtual` or `unused` record.
+- trough switches (18-20) and up-kicker (coil 1, switches 21 and 22): The centre of the ball that rests at the switch, on the line of the trough's slot in the board. Both opto beams of the up-kicker watch the same ball's place, one above the other.
+- autoplunger (coil 2): Shooter-lane switch 23, where the ball it strikes rests.
+- flipper end-of-stroke switches (81, 83): The flipper's shaft; the contacts sit on the flipper assembly below the board.
+- ship motor and limit switches (coil 21, switches 62 and 63): The middle of the motor frame below the ship; no single point on the frame is claimed for any of the three.
+- sails (coils 5 and 28): The ship's outline, whose middle stands for the two coils in the hull.
+- chest lid (coil 4): The lid's hinge edge, which the coil moves from below.
+- slingshots (25, 26), bumpers (9-11), flippers (15, 16), eject hole (18): The part the coil moves or clears, not the coil body.
+- back panel (lamps 33-39 and 78-80, G.I. emitters 27-36, one bulb each of flash lamps 22 and 30): The position along the panel, at the rear edge (y = 0).
+- raised G.I. lamps (emitters 12, 13, 26, 37, 38 and 39): The lamp above the playfield, seen from straight above.
 
-## Explicit projections
+## Disclosures
 
-- pinmame.input.switch address 18: Trough position #4; the four trough position switches and the trough jam opto have no individual objects in the retained table, which models the whole 4-ball trough through one cvpmBallStack instance. Projected onto the trough's own ball-release kicker (BallRelease), the object bsTROUGH.InitKick names.
-- pinmame.input.switch address 19: Trough position #3; projected onto the trough's own ball-release kicker for the same reason as address 18.
-- pinmame.input.switch address 20: Trough position #2; projected onto the trough's own ball-release kicker for the same reason as address 18.
-- pinmame.input.switch address 21: Trough position #1; projected onto the trough's own ball-release kicker for the same reason as address 18.
-- pinmame.input.switch address 22: Trough jam / stack opto, which sits in the trough's own exit path; the retained script asserts it with vpmTimer.PulseSw 22 from inside SolTrough rather than through an object. Projected onto the trough's own ball-release kicker.
-- pinmame.input.switch address 62: Ship Fully Sunk; the retained script derives it from the ship mechanism's own software position counter (ShipTimer_Timer, ShipPos 0-3) with no sensor object anywhere in the table. Projected onto the ship assembly's own Primitive.
-- pinmame.input.switch address 63: Ship Home; derived from the same software position counter. Projected onto the ship assembly's own Primitive.
-- pinmame.input.switch address 81: Right flipper end-of-stroke switch, part 180-5149-00 on the Flipper Asm.; projected onto the right flipper assembly's own object, which is also where public solenoid 16 is placed.
-- pinmame.input.switch address 83: Left flipper end-of-stroke switch, part 180-5149-00 on the Flipper Asm.; projected onto the left flipper assembly's own object, which is also where public solenoid 15 is placed.
-- pinmame.output.solenoid address 5: Raise Sails; the sails latch has no separate visible object, so this is projected onto the ship's own SailsUp state Wall, which SolSailsUp is the sub that drops.
-- pinmame.output.solenoid address 21: Ship Motor; a motor has no single point of action, so this is projected onto the ship assembly's own Primitive, the object SolShipMotor translates.
-- pinmame.output.solenoid address 27: Ship Motor Relay; a Relay PCB (511-5024-03) with no point of action on the playfield at all. Projected onto the ship assembly it reverses, the mechanism it belongs to. The Coil & Flash Lamp Locations page draws its callout on the playfield beside the ship motor's own callout.
-- pinmame.output.solenoid address 28: Lower Sails Latch; projected onto the ship's own SailsDown state Wall, which SolSailsDown is the sub that drops.
+- The drawings are pages of one manual and count as one source, so none of them checks another.
+- Six G.I. lamps stand above the playfield, where no drawing or bare board shows their place. Photographs of two machines, each with its own cameras, place the part that holds each of them: a hood's front screw, the rear screw of the ramp's island, or the plate at a reflector's neck. register.lamp_offsets gives the way from there to the lamp and how far the lamp can stand from that place, with its basis.
+- Two measures of the cameras' uncertainty are given, and a place counts as validated only on the stricter one. On the less strict one, mixed, all six agree between the two machines within the limit. On the stricter one, worst, the rear island screw behind the ramp's third lamp (emitter 39) and the plate of the chest's spot light (emitter 26) differ by 0.026, just beyond the limit of 0.025, and for the chest's spot light the cameras' uncertainty on one machine and the lamp's play add up to 0.0251. These two placements therefore stay observed.
+- The ramp's third lamp (emitter 39) lies under an opaque decal and shows on no photograph. Its place comes from the screw that holds its socket and from the manual's drawing of the socket.
+- The three reflectors can be turned on their brackets. Their plates stand 0.005 to 0.008 apart on the two photographed machines. Two independent readers read the rim of the chest's reflector (26) on both machines, but could not make out the rims of the ship's two (12 and 13), except for one uncertain read. Their direction is a single reading made with the plates' places known, so these two placements stay observed.
+- The back panel stands upright at the rear edge, so its lamps differ in height rather than in y. Their x is measured on the G.I. page's drawing, and photographs of one machine put every one of them within 0.02 along the panel; register.panel gives both positions and the difference for each.
+- The three upper trough switches rest on the size of a ball, the slot in the board and the manual's side view of the trough; no photograph shows them.
+- The relay board of the ship motor (27) is measured on the drawing of the underside; one photograph of an underside confirms it.
+- The coin door's G.I. bulbs are counted, not placed.
 
-## Counts
+## Unresolved geometry
 
-- Placements: 144
-- Located input addresses: 50
-- Located output bindings: 91
-- Inputs with a controlled `cabinet_or_service` record: 18
-- Inputs with a controlled `dip_switch` record: 8
-- Inputs with a controlled `unused` record: 20
-- Outputs with a controlled `cabinet_or_service` record: 14
-- Outputs with a controlled `unused` record: 22
-- Outputs with a controlled `virtual` record: 18
-- Devices with no `spatial` key at all: 2
+- `gi.0.emitter.12`, `gi.0.emitter.13`: the lamp can be turned on its bracket, and no second reader could make out which way its reflector points. Resolution path: Find photographs of two machines without the right ramp over the ship's spot lights, or taken from their open side, on which two readers can read the reflectors' rims, and place the lamps from them.
+- `gi.0.emitter.26`, `gi.0.emitter.39`: the place passes only the less strict of the two tests of the cameras' uncertainty. Resolution path: Add photographs of a third machine that show the chest's reflector and the rear screw of the ramp's island among enough printed features, or measure both parts on a machine.
 
-## Named spatial gaps
+The holders of these lamps on the two machines, and both tests:
 
-- outputs[binding.device=30] (pinmame.output.solenoid, FLASH: BACK RIGHT [X3]) has no spatial key: the manual disagrees with itself about how its three #89 bulbs split between the playfield and the back panel, so no placement set can match the printed quantity without picking a side. See conflict.flasher-back-panel-bulb-count.
-- outputs[binding.device=0] (pinmame.output.gi, General Illumination Relay) has no spatial key: this manual prints no general-illumination bulb table, so neither a bulb quantity nor a placement set can be asserted. The ten back-panel G.I. sockets and the three right-ramp LED modules are the only G.I. inventory it states; the playfield G.I. bulbs are spread across the Section 4 assembly pages and were not exhaustively enumerated in this pass.
+| Emitter | Holder | First machine | Second machine | Apart | Stricter test, one machine / between machines | Less strict test |
+| --- | --- | --- | --- | --- | --- | --- |
+| 12 | the plate at the reflector's neck | x 0.265, y 0.293 (3 photographs) | x 0.260, y 0.294 (2 photographs) | 0.005 | 0.0214 / 0.013 | 0.0164 / 0.008 |
+| 13 | the plate at the reflector's neck | x 0.551, y 0.241 (3 photographs) | x 0.544, y 0.238 (2 photographs) | 0.007 | 0.0164 / 0.013 | 0.0154 / 0.010 |
+| 26 | the plate at the reflector's neck | x 0.851, y 0.460 (2 photographs) | x 0.857, y 0.456 (3 photographs) | 0.008 | 0.0251 / 0.026 | 0.0171 / 0.016 |
+| 39 | the rear screw of the narrow island at the ramp's right | x 0.877, y 0.170 (3 photographs) | x 0.871, y 0.184 (3 photographs) | 0.015 | 0.0195 / 0.026 | 0.0175 / 0.020 |
 
-## Excluded retained objects
+## Lamps above the playfield
+
+Distances are in shares of the playfield's width and length. The limit is 0.025. "Apart" compares the holding part's place on the two machines; "own" is the cameras' uncertainty on one machine plus the lamp's play around its place.
+
+| Emitter | Lamp | Way from the holder | Lamp's play | Own, strict / less strict | Apart, strict / less strict |
+| --- | --- | --- | --- | --- | --- |
+| 12 | spot-ship-left | +0.013, -0.007 | 0.014 | 0.021 / 0.016 | 0.013 / 0.008 |
+| 13 | spot-ship-right | -0.010, -0.007 | 0.012 | 0.016 / 0.015 | 0.013 / 0.010 |
+| 26 | spot-chest | -0.008, -0.006 | 0.010 | 0.025 / 0.017 | 0.026 / 0.016 |
+| 37 | hood-left | +0.000, -0.015 | 0.006 | 0.011 / 0.010 | 0.020 / 0.017 |
+| 38 | hood-right | +0.000, -0.015 | 0.006 | 0.011 / 0.010 | 0.023 / 0.019 |
+| 39 | ramp-screw | -0.001, +0.013 | 0.011 | 0.019 / 0.018 | 0.026 / 0.020 |
+
+- hood-left: the LED stands in the ramp's light hole, .4 of the way from the front screw of the hood to its rear one, on a photograph of the bare ramp and on the manual's drawing (PDF 113) alike; the two screws are 1.65 inches apart on the photographs of both machines.
+- hood-right: the LED stands in the ramp's light hole, .4 of the way from the front screw of the hood to its rear one, on a photograph of the bare ramp and on the manual's drawing (PDF 113) alike; the two screws are 1.65 inches apart on the photographs of both machines.
+- ramp-screw: the lay-down socket hangs from the other screw of the island, whose square tab shows on photographs of six machines, 2.2 inches nearer the player on the machine whose three photographs give this place; the manual's drawing (PDF 113) points the bulb to the rear and puts its middle about 1.6 inches from that screw, which is under the rear end of the island's opaque decal. The allowance covers the length of the bulb and the reading of that drawing.
+- spot-chest: the bulb stands somewhere between the plate and the reflector's rim, which two readers put .8 inches further along the reflector's axis on both machines; the place is the middle of that way.
+- spot-ship-left: the bulb stands somewhere between the plate and the reflector's rim, .8 inches along its axis as on the chest's reflector of the same kind; the place is the middle of that way; the reflector's direction is one reading made with the plate's place known, because two readers who did not know it could not make out the rim behind the ramp's plastic.
+- spot-ship-right: the bulb stands somewhere between the plate and the reflector's rim, .8 inches along its axis as on the chest's reflector of the same kind; the place is the middle of that way; the reflector's direction is one reading made with the plate's place known, because two readers who did not know it could not make out the rim behind the ramp's plastic.
+
+## Back panel
+
+| Part | x on the drawing | x on photographs | Difference |
+| --- | --- | --- | --- |
+| flash-22-panel | 0.383 | 0.387 | 0.004 |
+| flash-30-panel | 0.921 | 0.920 | 0.001 |
+| lamp-33 | 0.064 | 0.072 | 0.008 |
+| lamp-34 | 0.113 | 0.121 | 0.008 |
+| lamp-35 | 0.163 | 0.166 | 0.003 |
+| lamp-36 | 0.212 | 0.216 | 0.004 |
+| lamp-37 | 0.261 | 0.267 | 0.006 |
+| lamp-38 | 0.311 | 0.316 | 0.005 |
+| lamp-39 | 0.360 | 0.364 | 0.004 |
+| lamp-78 | 0.645 | 0.645 | 0.000 |
+| lamp-79 | 0.734 | 0.730 | 0.004 |
+| lamp-80 | 0.824 | 0.818 | 0.006 |
+| panel-gi-1 | 0.094 | 0.092 | 0.002 |
+| panel-gi-10 | 0.896 | 0.890 | 0.006 |
+| panel-gi-2 | 0.183 | 0.182 | 0.001 |
+| panel-gi-3 | 0.272 | 0.270 | 0.002 |
+| panel-gi-4 | 0.361 | 0.360 | 0.001 |
+| panel-gi-5 | 0.450 | 0.450 | 0.000 |
+| panel-gi-6 | 0.539 | 0.536 | 0.003 |
+| panel-gi-7 | 0.628 | 0.628 | 0.001 |
+| panel-gi-8 | 0.718 | 0.718 | 0.000 |
+| panel-gi-9 | 0.807 | 0.804 | 0.003 |
+
+## Table objects that were left out
 
 - l27D, l27e, l27f -- second Light object at each of the three pop-bumper positions already placed from l27c, l27b and l27a; the manual prints POP BUMPER (X3), so three placements, not six.
 - l24B, l32b, l40b, l48b, l56b -- Flasher objects the retained script drives from the matching Light's own state (MiscTimer_Timer sets l24B.visible = L24.state and so on). Render doubles of the 520-5258-00 HEART LED PCB, not additional bulbs.
 - GISpot1b, GISpot2b, GISpot3b -- Flasher render doubles the same timer drives from GISpot1-3's own state; general-illumination effects, not matrix lamps.
 - GISpot1b3 -- a fourth spot-flasher parked at raw (-1295.169, 3806.534), far outside the playfield bounds; a table modelling leftover, excluded rather than clamped.
-
-## Promotion decision
-
-Promotion to `author_ready` is refused. Two output addresses have no spatial record, two conflicts remain unresolved (`conflict.flasher-back-panel-bulb-count`, `conflict.pop-bumper-position-naming`; the `conflict.coin-door-adjust-button-order` naming defect is recorded as ignored), and contact polarity is asserted only for the seven manual-identified optos, which the ROM's own switch test settled; every other switch still lacks it. Recreation knowledge remains observed until the missing placements, polarity and conflicts are reconciled. The record therefore stays `partial` with `coverage.missing = ["polarity", "recreation_notes", "spatial_placement", "unresolved_conflicts"]` and `coverage.dimensions.physical_wiring = "conflicted"`.
-
-## Retained evidence
-
-- Extraction manifest `external:pinmame-vpx-sources/stern/pirates-of-the-caribbean-2006/extracted-vpxtool.manifest.json`, SHA-256 `b462146e7b641f57fdb08a032c9298ce921675e63798ba245bcca0e3904fe799`, 1229 files, 85415058 bytes.
-- Curation record of which manual pages were rendered and read, SHA-256 `e440218cd68c47b1a21a1643f53cb82a7a2f5bb3530b59035045d9a0eb199314`.
-- Full per-object geometry dump of the retained extraction, SHA-256 `12f88a9f9a2a76a13a6c71cf3491bf96d4480842663bdf5dc8b388733d6c3dfe`.
-- Committed, digest-verified manual transcriptions under `evidence/excerpts/stern.pirates-of-the-caribbean.2006/`.

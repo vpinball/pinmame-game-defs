@@ -1,0 +1,402 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "notes": "Boot a Pirates of the Caribbean S.A.M. ROM from an empty NVRAM with four balls on the trough switches and the ship at home, insert coins, start a game and move one ball by direct switch writes: shooter lane, bumpers, slingshots, flipper buttons, bumper eject hole, top center up-kicker, spinning disc, treasure chest and one ship shot. The host never answers the ship motor (public 63 stays at 1), so the ship's moves after the last shot are no evidence.",
+ "actions": [
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 1,
+   "label": "ball on trough switch 18"
+  },
+  {
+   "type": "set_switch",
+   "switch": 19,
+   "state": 1,
+   "label": "ball on trough switch 19"
+  },
+  {
+   "type": "set_switch",
+   "switch": 20,
+   "state": 1,
+   "label": "ball on trough switch 20"
+  },
+  {
+   "type": "set_switch",
+   "switch": 21,
+   "state": 1,
+   "label": "ball on trough switch 21"
+  },
+  {
+   "type": "set_switch",
+   "switch": 63,
+   "state": 1,
+   "label": "ship at home"
+  },
+  {
+   "type": "wait",
+   "seconds": 30,
+   "label": "boot stabilization"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 1"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 2"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 3"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "coin 4"
+  },
+  {
+   "type": "pulse",
+   "switch": 16,
+   "hold_ms": 200,
+   "settle_s": 0.5,
+   "label": "Start"
+  },
+  {
+   "type": "set_switch",
+   "switch": 21,
+   "state": 0,
+   "label": "the served ball leaves the trough"
+  },
+  {
+   "type": "set_switch",
+   "switch": 23,
+   "state": 1,
+   "label": "the served ball rests in the shooter lane"
+  },
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 0,
+   "label": "three balls remain: 18 opens"
+  },
+  {
+   "type": "set_switch",
+   "switch": 21,
+   "state": 1,
+   "label": "the next ball rolls onto 21"
+  },
+  {
+   "type": "wait",
+   "seconds": 3,
+   "label": "ball in the shooter lane"
+  },
+  {
+   "type": "set_switch",
+   "switch": 23,
+   "state": 0,
+   "label": "the ball leaves the shooter lane"
+  },
+  {
+   "type": "pulse",
+   "switch": 58,
+   "hold_ms": 100,
+   "settle_s": 2,
+   "label": "right orbit"
+  },
+  {
+   "type": "pulse",
+   "switch": 30,
+   "hold_ms": 60,
+   "settle_s": 1,
+   "label": "left bumper"
+  },
+  {
+   "type": "pulse",
+   "switch": 31,
+   "hold_ms": 60,
+   "settle_s": 1,
+   "label": "right bumper"
+  },
+  {
+   "type": "pulse",
+   "switch": 32,
+   "hold_ms": 60,
+   "settle_s": 1,
+   "label": "bottom bumper"
+  },
+  {
+   "type": "pulse",
+   "switch": 26,
+   "hold_ms": 60,
+   "settle_s": 1,
+   "label": "left slingshot"
+  },
+  {
+   "type": "pulse",
+   "switch": 27,
+   "hold_ms": 60,
+   "settle_s": 1,
+   "label": "right slingshot"
+  },
+  {
+   "type": "set_switch",
+   "switch": 82,
+   "state": 1,
+   "label": "right flipper button pressed"
+  },
+  {
+   "type": "wait",
+   "seconds": 1,
+   "label": "right flipper held"
+  },
+  {
+   "type": "set_switch",
+   "switch": 82,
+   "state": 0,
+   "label": "right flipper button released"
+  },
+  {
+   "type": "wait",
+   "seconds": 1,
+   "label": "right flipper at rest"
+  },
+  {
+   "type": "set_switch",
+   "switch": 84,
+   "state": 1,
+   "label": "left flipper button pressed"
+  },
+  {
+   "type": "wait",
+   "seconds": 1,
+   "label": "left flipper held"
+  },
+  {
+   "type": "set_switch",
+   "switch": 84,
+   "state": 0,
+   "label": "left flipper button released"
+  },
+  {
+   "type": "wait",
+   "seconds": 1,
+   "label": "left flipper at rest"
+  },
+  {
+   "type": "set_switch",
+   "switch": 56,
+   "state": 1,
+   "label": "ball in the bumper eject hole"
+  },
+  {
+   "type": "wait",
+   "seconds": 1.5,
+   "label": "ball held in the eject hole"
+  },
+  {
+   "type": "set_switch",
+   "switch": 56,
+   "state": 0,
+   "label": "ball leaves the eject hole"
+  },
+  {
+   "type": "wait",
+   "seconds": 1,
+   "label": "after the eject hole"
+  },
+  {
+   "type": "pulse",
+   "switch": 1,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "left lane"
+  },
+  {
+   "type": "set_switch",
+   "switch": 9,
+   "state": 1,
+   "label": "ball in the top center up-kicker"
+  },
+  {
+   "type": "wait",
+   "seconds": 4,
+   "label": "ball held in the up-kicker"
+  },
+  {
+   "type": "set_switch",
+   "switch": 9,
+   "state": 0,
+   "label": "ball leaves the up-kicker"
+  },
+  {
+   "type": "wait",
+   "seconds": 1,
+   "label": "after the up-kicker"
+  },
+  {
+   "type": "pulse",
+   "switch": 2,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "right lane"
+  },
+  {
+   "type": "pulse",
+   "switch": 10,
+   "hold_ms": 100,
+   "settle_s": 0.7,
+   "label": "left ramp gate"
+  },
+  {
+   "type": "pulse",
+   "switch": 11,
+   "hold_ms": 100,
+   "settle_s": 2.5,
+   "label": "ball enters the disc"
+  },
+  {
+   "type": "pulse",
+   "switch": 42,
+   "hold_ms": 60,
+   "settle_s": 1.4,
+   "label": "disc target 42"
+  },
+  {
+   "type": "pulse",
+   "switch": 43,
+   "hold_ms": 60,
+   "settle_s": 1.4,
+   "label": "disc target 43"
+  },
+  {
+   "type": "pulse",
+   "switch": 44,
+   "hold_ms": 60,
+   "settle_s": 1.4,
+   "label": "disc target 44"
+  },
+  {
+   "type": "pulse",
+   "switch": 45,
+   "hold_ms": 60,
+   "settle_s": 1.4,
+   "label": "disc target 45"
+  },
+  {
+   "type": "pulse",
+   "switch": 46,
+   "hold_ms": 60,
+   "settle_s": 1.4,
+   "label": "disc target 46"
+  },
+  {
+   "type": "pulse",
+   "switch": 47,
+   "hold_ms": 60,
+   "settle_s": 1.4,
+   "label": "disc target 47"
+  },
+  {
+   "type": "pulse",
+   "switch": 4,
+   "hold_ms": 100,
+   "settle_s": 3,
+   "label": "ball leaves the disc"
+  },
+  {
+   "type": "pulse",
+   "switch": 1,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "left lane again"
+  },
+  {
+   "type": "pulse",
+   "switch": 3,
+   "hold_ms": 80,
+   "settle_s": 2,
+   "label": "chest hit 1"
+  },
+  {
+   "type": "pulse",
+   "switch": 3,
+   "hold_ms": 80,
+   "settle_s": 2,
+   "label": "chest hit 2"
+  },
+  {
+   "type": "pulse",
+   "switch": 3,
+   "hold_ms": 80,
+   "settle_s": 2,
+   "label": "chest hit 3"
+  },
+  {
+   "type": "pulse",
+   "switch": 3,
+   "hold_ms": 80,
+   "settle_s": 2,
+   "label": "chest hit 4"
+  },
+  {
+   "type": "pulse",
+   "switch": 3,
+   "hold_ms": 80,
+   "settle_s": 2,
+   "label": "chest hit 5"
+  },
+  {
+   "type": "set_switch",
+   "switch": 6,
+   "state": 1,
+   "label": "ball rests at the chest lock"
+  },
+  {
+   "type": "wait",
+   "seconds": 4,
+   "label": "ball held in the chest"
+  },
+  {
+   "type": "set_switch",
+   "switch": 6,
+   "state": 0,
+   "label": "ball leaves the chest"
+  },
+  {
+   "type": "wait",
+   "seconds": 3,
+   "label": "after the chest"
+  },
+  {
+   "type": "pulse",
+   "switch": 2,
+   "hold_ms": 120,
+   "settle_s": 1.5,
+   "label": "right lane again"
+  },
+  {
+   "type": "pulse",
+   "switch": 61,
+   "hold_ms": 100,
+   "settle_s": 2.5,
+   "label": "ship shot"
+  },
+  {
+   "type": "wait",
+   "seconds": 2,
+   "label": "after the ship shot"
+  }
+ ]
+}

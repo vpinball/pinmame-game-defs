@@ -9,15 +9,20 @@ feature on both sides of the machine, that the lamp and the switch agree with ea
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+
+import drawing_callouts  # noqa: E402
+import pirates_of_the_caribbean_register as register  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "pirates-of-the-caribbean-2006.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "stern" / "pirates-of-the-caribbean-2006.json"
@@ -29,6 +34,12 @@ CONTROLLER_PATH = ROOT / "controllers" / "pinmame" / "sam.json"
 SPATIAL_REPORT_PATH = ROOT / "reports" / "spatial" / "stern" / "pirates-of-the-caribbean-2006.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports" / "spatial" / "stern" / "pirates-of-the-caribbean-2006.md"
 EXCERPT_ROOT = ROOT / "evidence" / "excerpts" / "stern.pirates-of-the-caribbean.2006"
+CALLOUTS = ROOT / "tools" / "seeds" / "stern" / "pirates-of-the-caribbean-2006-callouts.json"
+FRAME_READINGS = ROOT / "tools" / "seeds" / "stern" / "pirates-of-the-caribbean-2006-frame-readings.json"
+RUNTIME_ROOT = ROOT / "evidence" / "runtime" / "sam"
+# The G.I. lamps above the playfield whose places are not validated.
+HELD_LAMPS = {"gi.0.emitter.12", "gi.0.emitter.13", "gi.0.emitter.26", "gi.0.emitter.39"}
+RUNS = ("switch-test-sweep", "coil-test-sweep", "lamp-test-sweep", "ship-test", "gameplay-probe")
 
 MACHINE_ID = "stern.pirates-of-the-caribbean.2006"
 PARENT_DRIVER = "potc_600af"
@@ -56,11 +67,8 @@ LAMP_ADDRESSES = set(range(1, 81))
 BACK_PANEL_LAMPS = {33, 34, 35, 36, 37, 38, 39, 78, 79, 80}
 CABINET_LAMPS = {1, 2}
 
-EXPECTED_CONFLICT_IDS = {
-	"conflict.coin-door-adjust-button-order",
-	"conflict.flasher-back-panel-bulb-count",
-	"conflict.pop-bumper-position-naming",
-}
+EXPECTED_CONFLICT_IDS = {"conflict.coin-door-adjust-button-order"}
+TICKET_OUTPUTS = {33: ("WHT", "Q1", "J2-P3", "White"), 34: ("RED", "Q2", "J2-P4", "Brown"), 35: ("ORG", "Q3", "J2-P7", "Black-White")}
 PINNED_LIBRARY_SHA256 = "deb2c99f44af3ae669a716943e737aca4b6b5126d5a786544206d0e7bd77e83c"
 SWITCH_TEST_SCENARIO = ROOT / "tools" / "harness-scenarios" / "stern" / "potc-switch-test-optos.json"
 CONTROL_SCENARIO = ROOT / "tools" / "harness-scenarios" / "stern" / "avs-switch-test-loki-control.json"
@@ -168,7 +176,7 @@ class IdentityTests(unittest.TestCase):
 
 	def test_knowledge_note_exists_and_is_referenced(self) -> None:
 		self.assertEqual("knowledge/stern/pirates-of-the-caribbean-2006.md", self.definition["knowledge"]["path"])
-		self.assertEqual("partial", self.definition["knowledge"]["status"])
+		self.assertEqual("complete", self.definition["knowledge"]["status"])
 		self.assertTrue(KNOWLEDGE_PATH.is_file())
 
 
@@ -177,35 +185,28 @@ class CoverageTests(unittest.TestCase):
 	def setUpClass(cls) -> None:
 		cls.definition = load_json(DEFINITION_PATH)
 
-	def test_coverage_is_honestly_partial(self) -> None:
+	def test_only_the_places_of_four_lamps_keep_the_record_partial(self) -> None:
 		coverage = self.definition["coverage"]
 		self.assertEqual("partial", coverage["status"])
-		self.assertEqual(
-			["polarity", "recreation_notes", "spatial_placement", "unresolved_conflicts"],
-			coverage["missing"],
-		)
-		self.assertEqual("conflicted", coverage["dimensions"]["physical_wiring"])
-		self.assertEqual("observed", coverage["dimensions"]["recreation_knowledge"])
+		self.assertEqual(["spatial_placement"], coverage["missing"])
+		self.assertEqual({"spatial_placement"}, {name for name, status in coverage["dimensions"].items() if status != "validated"})
 		self.assertEqual(2, self.definition["schema_version"])
+		for device in self.definition["inputs"] + self.definition["outputs"] + self.definition["displays"] + self.definition["mechanisms"]:
+			self.assertEqual("validated", device["provenance"]["status"], device["id"])
+			for placement in (device.get("spatial") or {}).get("placements", []):
+				self.assertEqual("observed" if placement["id"] in HELD_LAMPS else "validated", placement["provenance"]["status"], placement["id"])
 
-	def test_unresolved_conflicts_are_declared_and_non_empty(self) -> None:
+	def test_the_only_conflict_is_the_ignored_naming_defect_of_the_source(self) -> None:
 		conflicts = self.definition["conflicts"]
 		self.assertEqual(EXPECTED_CONFLICT_IDS, {conflict["id"] for conflict in conflicts})
 		for conflict in conflicts:
 			self.assertGreaterEqual(len(conflict["source_refs"]), 2, conflict["id"])
 			self.assertGreater(len(conflict["description"]), 400, conflict["id"])
-			# Only the sam.c comment-block naming defect is settled by higher-authority sources.
-			expected = "ignored" if conflict["id"] == "conflict.coin-door-adjust-button-order" else "unresolved"
-			self.assertEqual(expected, conflict.get("status", "unresolved"), conflict["id"])
+			self.assertEqual("ignored", conflict["status"], conflict["id"])
+			self.assertTrue(conflict["rationale"], conflict["id"])
 		for device in self.definition["inputs"]:
 			if device["binding"]["device"] in (-2, -1):
-				self.assertEqual("validated", device["provenance"]["status"])
 				self.assertIn("conflict.coin-door-adjust-button-order is ignored", device["physical"]["notes"])
-
-	def test_promotion_gate_refuses_author_ready_while_conflicts_remain(self) -> None:
-		self.assertNotEqual("author_ready", self.definition["coverage"]["status"])
-		self.assertTrue(self.definition["conflicts"])
-		self.assertIn("unresolved_conflicts", self.definition["coverage"]["missing"])
 
 
 class AddressEnumerationTests(unittest.TestCase):
@@ -290,6 +291,20 @@ class AddressEnumerationTests(unittest.TestCase):
 			self.assertEqual("virtual", self.solenoids[address]["kind"], address)
 			self.assertEqual("unused", self.solenoids[address]["availability"], address)
 
+	def test_optional_ticket_outputs_are_physical_and_not_transported(self) -> None:
+		tickets = bindings(self.definition, "outputs", "physical.output.ticket")
+		self.assertEqual(set(TICKET_OUTPUTS), set(tickets))
+		for number, (colour, transistor, pin, wire) in TICKET_OUTPUTS.items():
+			device = tickets[number]
+			self.assertEqual("optional", device["availability"], number)
+			self.assertEqual(["service.ticket"], device["roles"], number)
+			self.assertEqual("cabinet_or_service", device["spatial"]["reason"], number)
+			self.assertEqual((transistor, pin, wire), tuple(device["wiring"][key] for key in ("driver_transistor", "control_connection", "control_wire")), number)
+			self.assertIn(f"BRN / {colour}.", device["physical"]["notes"], number)
+			# PinMAME's own public 33-35 are other things.
+			self.assertNotIn("Ticket", self.solenoids[number]["label"], number)
+		self.assertEqual({33: "control_signal", 34: "coil", 35: "control_signal"}, {number: device["kind"] for number, device in tickets.items()})
+
 	def test_auxiliary_solenoid_range_is_enumerated_but_unfitted(self) -> None:
 		for address in AUX_SOLENOID_ADDRESSES:
 			device = self.solenoids[address]
@@ -309,6 +324,13 @@ class AddressEnumerationTests(unittest.TestCase):
 		for address in CABINET_MATRIX_ADDRESSES:
 			self.assertEqual("cabinet_or_service", self.switches[address]["spatial"]["reason"], address)
 
+	def test_the_illumination_channel_counts_its_bulbs_by_circuit(self) -> None:
+		device = self.gi[0]
+		self.assertEqual(55, device["physical"]["quantity"])
+		self.assertEqual(55, len(device["spatial"]["placements"]))
+		for circuit in ("emitters 1-13", "emitters 14-26", "emitters 27-36", "emitters 37-39", "emitters 40-55"):
+			self.assertIn(circuit, device["physical"]["notes"])
+
 
 class PolarityTests(unittest.TestCase):
 	@classmethod
@@ -323,13 +345,23 @@ class PolarityTests(unittest.TestCase):
 		}
 		self.assertEqual(MANUAL_OPTO_ADDRESSES, actual)
 
-	def test_only_the_rom_verified_optos_claim_a_contact_polarity(self) -> None:
-		"""The ROM's switch test settles the seven optos; every other switch stays unasserted."""
+	def test_every_contact_rests_open_but_the_end_of_stroke_ones(self) -> None:
 		for address, device in self.switches.items():
-			if address in MANUAL_OPTO_ADDRESSES:
-				self.assertIs(False, device["normally_closed"], address)
-			else:
+			if device["availability"] == "unused":
 				self.assertNotIn("normally_closed", device, address)
+			else:
+				self.assertIs(address in (81, 83), device["normally_closed"], address)
+		for address in (81, 83):
+			self.assertIn("draws the contact N.C.", self.switches[address]["physical"]["notes"], address)
+
+	def test_switch_types_follow_the_assembly_pages(self) -> None:
+		text = (EXCERPT_ROOT / "assemblies.md").read_text(encoding="utf-8")
+		found = {kind: {address for address, device in self.switches.items() if device.get("physical", {}).get("switch_type") == kind and address < 65 and address > 0} for kind in ("microswitch", "leaf", "button")}
+		self.assertEqual({6, 8, 10, 13, 18, 19, 20, 56, 57, 58, 62, 63}, found["microswitch"])
+		self.assertEqual({26, 27, 30, 31, 32}, found["leaf"])
+		self.assertEqual({15, 16}, found["button"])
+		for address in found["microswitch"]:
+			self.assertIn(self.switches[address]["physical"]["part_number"], text, address)
 
 	def test_every_opto_cites_the_roms_switch_test_and_its_control(self) -> None:
 		refs = set(SWITCH_TEST_SOURCES.values()) | {CONTROL_SOURCE}
@@ -343,9 +375,6 @@ class PolarityTests(unittest.TestCase):
 		for address in set(self.switches) - MANUAL_OPTO_ADDRESSES:
 			self.assertFalse(refs & set(self.switches[address]["provenance"]["source_refs"]), address)
 		self.assertIn("trough eject", self.switches[22]["physical"]["notes"])
-
-	def test_polarity_is_named_in_coverage_missing(self) -> None:
-		self.assertIn("polarity", self.definition["coverage"]["missing"])
 
 
 class SpatialTests(unittest.TestCase):
@@ -393,57 +422,63 @@ class SpatialTests(unittest.TestCase):
 			quantity = device["physical"].get("quantity", 1)
 			self.assertEqual(quantity, len(spatial["placements"]), f"lamp {address}")
 
-	def test_back_panel_and_cabinet_lamps_get_no_playfield_coordinate(self) -> None:
-		for address in BACK_PANEL_LAMPS | CABINET_LAMPS:
-			spatial = self.lamps[address]["spatial"]
-			self.assertEqual("not_applicable", spatial["status"], address)
-			self.assertEqual("cabinet_or_service", spatial["reason"], address)
-		for address in LAMP_ADDRESSES - BACK_PANEL_LAMPS - CABINET_LAMPS:
-			self.assertEqual("validated", self.lamps[address]["spatial"]["status"], address)
+	def test_back_panel_parts_sit_at_the_rear_edge_in_their_printed_order(self) -> None:
+		for address in CABINET_LAMPS:
+			self.assertEqual("cabinet_or_service", self.lamps[address]["spatial"]["reason"], address)
+		for addresses in ((33, 34, 35, 36, 37, 38, 39), (78, 79, 80)):
+			places = [only_placement(self.lamps[address]) for address in addresses]
+			self.assertEqual([place["x"] for place in places], sorted(place["x"] for place in places))
+			self.assertEqual({0.0}, {place["y"] for place in places})
+		panel = [place for place in self.gi[0]["spatial"]["placements"] if place["y"] == 0]
+		self.assertEqual([f"gi.0.emitter.{number}" for number in range(27, 37)], [place["id"] for place in panel])
 
-	def test_rear_center_flasher_is_a_backbox_device_with_two_bulbs(self) -> None:
-		device = self.solenoids[22]
-		self.assertEqual(2, device["physical"]["quantity"])
-		self.assertEqual("not_applicable", device["spatial"]["status"])
-		self.assertEqual("cabinet_or_service", device["spatial"]["reason"])
+	def test_flash_lamps_22_and_30_have_one_bulb_each_on_the_back_panel(self) -> None:
+		"""PDF 115 labels both panel sockets Q22; the coil location drawing, the printed quantities and the drilled board say 22 and 30."""
+		for address, quantity in ((22, 2), (30, 3)):
+			device = self.solenoids[address]
+			places = device["spatial"]["placements"]
+			self.assertEqual((quantity, quantity), (device["physical"]["quantity"], len(places)), address)
+			self.assertEqual(1, sum(place["y"] == 0 for place in places), address)
+			self.assertIn("misprint", device["physical"]["notes"], address)
+		self.assertLess(self.solenoids[22]["spatial"]["placements"][-1]["x"], self.solenoids[30]["spatial"]["placements"][-1]["x"])
 
-	def test_the_two_unresolved_addresses_omit_spatial_entirely(self) -> None:
-		"""The schema has no 'unresolved' spatial status, so omitting the key is the honest form."""
-		self.assertNotIn("spatial", self.solenoids[30])
-		self.assertNotIn("spatial", self.gi[0])
-		self.assertEqual(3, self.solenoids[30]["physical"]["quantity"])
-		self.assertEqual(
-			[
-				{"address": 30, "group": "pinmame.output.solenoid"},
-				{"address": 0, "group": "pinmame.output.gi"},
-			],
-			self.report["unresolved"],
-		)
-
-	def test_every_other_device_has_a_spatial_disposition(self) -> None:
-		allowed_without = {("pinmame.output.solenoid", 30), ("pinmame.output.gi", 0)}
-		for device in self.definition["inputs"] + self.definition["outputs"]:
-			key = (device["binding"]["group"], device["binding"]["device"])
-			if key in allowed_without:
-				continue
+	def test_every_device_has_a_spatial_disposition(self) -> None:
+		for device in self.definition["inputs"] + self.definition["outputs"] + self.definition["displays"]:
 			self.assertIn("spatial", device, device["id"])
 
 	def test_spatial_report_matches_the_definition(self) -> None:
+		places = [place for device in self.definition["inputs"] + self.definition["outputs"] for place in device["spatial"].get("placements", [])]
+		self.assertEqual("pinmame-spatial-blockers", self.report["format"])
 		self.assertEqual(MACHINE_ID, self.report["machine_id"])
-		self.assertEqual("partial", self.report["status"])
-		self.assertTrue(self.report["blockers"])
+		self.assertEqual((len(places), len(places) - len(HELD_LAMPS)), (self.report["placement_count"], self.report["validated_placement_count"]))
 		bounds = self.report["coordinate_convention"]["source_bounds"]
 		self.assertEqual({"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT}, bounds)
 		self.assertTrue(SPATIAL_REPORT_MARKDOWN_PATH.is_file())
 
-	def test_every_projection_is_declared_in_the_report(self) -> None:
-		projections = {(entry["group"], entry["address"]) for entry in self.report["projections"]}
-		for address in (18, 19, 20, 21, 22, 62, 63, 81, 83):
-			self.assertIn(("pinmame.input.switch", address), projections, address)
-		for address in (5, 21, 27, 28):
-			self.assertIn(("pinmame.output.solenoid", address), projections, address)
-		for entry in self.report["projections"]:
-			self.assertGreater(len(entry["reason"]), 60, entry)
+	def test_the_report_names_the_lamps_that_stay_observed_and_why(self) -> None:
+		seed, views = load_json(ROOT / register.REGISTER_SEED), load_json(ROOT / register.CAMERA_SEED)
+		stability = self.report["register"]["stability"]
+		self.assertEqual(["ramp-screw-2", "spot-chest", "spot-chest-2"], sorted(register.strict_failures(stability)))
+		self.assertTrue(set(stability) <= set(views["parts"]) and seed["lamp_offsets"])
+		aimed, loose = self.report["unresolved_geometry"]
+		self.assertEqual((["gi.0.emitter.12", "gi.0.emitter.13"], ["gi.0.emitter.26", "gi.0.emitter.39"]), (aimed["placements"], loose["placements"]))
+		notes = self.gi[0]["physical"]["notes"]
+		for item in (aimed, loose):
+			self.assertTrue(item["resolution_path"])
+			self.assertEqual(2, notes.count(f"The place stays observed: {item['reason']}"))
+		self.assertEqual("observed", self.gi[0]["spatial"]["status"])
+		held = self.report["register"]["held_lamps"]
+		self.assertEqual({*register.AIMED, "spot-chest", "ramp-screw"}, set(held))
+		for name, item in held.items():
+			self.assertEqual(2, len(item["holder_places"]), name)
+			self.assertLessEqual(max(item["less_strict"].values()), item["limit"], name)
+			self.assertEqual(name in register.AIMED, max(item["stricter"].values()) <= item["limit"], name)
+
+	def test_the_location_drawings_confirm_every_checked_object(self) -> None:
+		seed = load_json(CALLOUTS)
+		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.definition), seed["limit"])["placements"]
+		self.assertEqual(115, len(decisions))
+		self.assertTrue(all(item["agrees"] for item in decisions.values()))
 
 
 class GeometricOrderingTests(unittest.TestCase):
@@ -468,11 +503,13 @@ class GeometricOrderingTests(unittest.TestCase):
 			(8, 58, "Left Orbit / Right Orbit"),
 			(24, 29, "Left Outlane / Right Outlane"),
 			(25, 28, "Left Inlane / Right Inlane"),
-			(26, 27, "Left Sling / Right Sling"),
 			(37, 39, "L. Bonus Treasure / R. Bonus Treasure"),
 		)
 		for left, right, label in pairs:
 			self.assertLess(self._x(self.switches, left), self._x(self.switches, right), label)
+		slings = [[place["x"] for place in self.switches[address]["spatial"]["placements"]] for address in (26, 27)]
+		self.assertEqual([2, 2], [len(places) for places in slings], "two blade switches per slingshot")
+		self.assertLess(max(slings[0]), min(slings[1]), "Left Sling / Right Sling")
 
 	def test_outlanes_sit_outboard_of_their_inlanes(self) -> None:
 		self.assertLess(self._x(self.switches, 24), self._x(self.switches, 25), "left outlane outboard of left inlane")
@@ -563,8 +600,13 @@ class MechanismTests(unittest.TestCase):
 				"mech.auto-launch",
 				"mech.ball-trough",
 				"mech.black-pearl-ship",
+				"mech.flippers",
+				"mech.optional-devices",
 				"mech.plunder-disc",
 				"mech.pop-bumper-eject",
+				"mech.pop-bumpers",
+				"mech.ramps",
+				"mech.slingshots",
 				"mech.top-center-vuk",
 				"mech.treasure-chest",
 			},
@@ -604,8 +646,22 @@ class MechanismTests(unittest.TestCase):
 		disc = self.mechanisms["mech.plunder-disc"]
 		self.assertEqual("rotary", disc["kind"])
 		self.assertIn("solenoid.6", disc["actuators"])
-		self.assertIn("no position sensor", disc["behavior"])
+		self.assertIn("No switch reports the disc's angle", disc["behavior"])
 		self.assertEqual([], disc.get("positions", []))
+
+	def test_the_chest_post_rests_up_and_the_others_down(self) -> None:
+		self.assertIn("A spring below the plunger's retaining ring holds that post up; coil 19 pulls it down", self.mechanisms["mech.treasure-chest"]["behavior"])
+		self.assertIn("the post is down", self.mechanisms["mech.plunder-disc"]["behavior"])
+		self.assertIn("its spring brings it down again", self.mechanisms["mech.black-pearl-ship"]["behavior"])
+
+	def test_the_relay_is_on_only_while_the_ship_sinks(self) -> None:
+		actions = load_json(RUNTIME_ROOT / "pirates-of-the-caribbean-potc_600af-ship-test.json")["runtime"]["observations"]["named_action_observations"]
+		sinking = [item for item in actions if "sink" in item["label"].lower() or "SELECT with the ship at home" in item["label"]]
+		raising = [item for item in actions if "SELECT with the ship sunk" in item["label"]]
+		self.assertEqual((2, 2), (len([item for item in sinking if 27 in item["transitioned_solenoid_addresses"] and 28 in item["transitioned_solenoid_addresses"]]), len(raising)))
+		for item in raising:
+			self.assertEqual([21], item["transitioned_solenoid_addresses"])
+		self.assertIn("on, the ship sinks; off, it rises", self.mechanisms["mech.black-pearl-ship"]["behavior"])
 
 	def test_no_mechanism_claims_a_coil_actuates_a_switch_directly(self) -> None:
 		"""Only the ship's direction relay is a declared causal relationship; the rest is ball-mediated."""
@@ -663,20 +719,25 @@ class ProvenanceTests(unittest.TestCase):
 				"excerpt.potc.coils-detailed-chart",
 				"excerpt.potc.back-panel-lamp-locations",
 				"excerpt.potc.back-panel-assembly",
+				"excerpt.potc.gi-flipper-and-cabinet-wiring",
+				"excerpt.potc.assemblies",
+				"excerpt.potc.service-tests-and-ticket-wiring",
 			},
 			excerpts,
 		)
 
 	def test_every_excerpt_transcription_lives_under_this_machine_s_directory(self) -> None:
-		for excerpt in self.sources["manual.stern.pirates-of-the-caribbean.2006"]["excerpts"]:
+		excerpts = [excerpt for source in self.sources.values() for excerpt in source.get("excerpts", [])]
+		self.assertEqual(10, len(excerpts))
+		for excerpt in excerpts:
 			self.assertTrue(excerpt["path"].startswith("evidence/excerpts/stern.pirates-of-the-caribbean.2006/"), excerpt["id"])
 			self.assertTrue((ROOT / excerpt["path"]).is_file(), excerpt["path"])
 			self.assertEqual("manual", excerpt["method"], excerpt["id"])
-			self.assertTrue(excerpt["reviewed"], excerpt["id"])
+			self.assertIs(excerpt["transcribed_by"] != "curator, 2026-12-25", excerpt["reviewed"], excerpt["id"])
 
 	def test_the_excerpt_directory_has_no_uncited_files(self) -> None:
 		cited = set()
-		for excerpt in self.sources["manual.stern.pirates-of-the-caribbean.2006"]["excerpts"]:
+		for excerpt in (excerpt for source in self.sources.values() for excerpt in source.get("excerpts", [])):
 			for field in ("path", "image"):
 				if excerpt.get(field):
 					cited.add((ROOT / excerpt[field]).resolve())
@@ -728,6 +789,119 @@ class CuratorDeterminismTests(unittest.TestCase):
 		self.assertEqual(MANUAL_OPTO_ADDRESSES, set(curator.OPTO_SWITCHES))
 		self.assertEqual(FLASHER_ADDRESSES, set(curator.FLASHER_ADDRESSES))
 		self.assertEqual(BACK_PANEL_LAMPS, set(curator.BACK_PANEL_LAMPS))
+
+
+class RegisterTests(unittest.TestCase):
+	"""The measured places: a changed read, a swapped part or a looser camera has to stop the build."""
+
+	@classmethod
+	def setUpClass(cls) -> None:
+		import curate_pirates_of_the_caribbean as curator
+
+		cls.objects = curator.table_objects()
+		cls.seed = load_json(ROOT / register.REGISTER_SEED)
+		cls.views = load_json(ROOT / register.CAMERA_SEED)
+
+	def refused(self, seed: dict, views: dict) -> None:
+		load = register.load_json
+		names = {Path(register.REGISTER_SEED).name: seed, Path(register.CAMERA_SEED).name: views}
+		register._stability.cache_clear()
+		with mock.patch.object(register, "load_json", side_effect=lambda path: names.get(Path(path).name) or load(path)):
+			with self.assertRaises(ValueError):
+				register.measure(self.objects)
+		register._stability.cache_clear()
+
+	def test_a_moved_read_stops_the_build(self) -> None:
+		def swap_panel(seed: dict) -> None:
+			parts = seed["panel"]["parts"]
+			parts["flash-22-panel"], parts["flash-30-panel"] = parts["flash-30-panel"], parts["flash-22-panel"]
+
+		def moved(page: str, read: str):
+			def change(seed: dict) -> None:
+				seed["pages"][page]["reads"][read]["pixel"][0] += 150
+			return change
+
+		def loose_lamp(seed: dict) -> None:
+			seed["lamp_offsets"]["parts"]["hood-left"]["allowance"] = [0.5, 0.5]
+
+		changes = {"the panel's flash lamps": swap_panel, "a panel lamp": moved("wiring", "lamp-36"), "a lamp that can stand anywhere": loose_lamp}
+		for name, change in changes.items():
+			with self.subTest(change=name):
+				seed = copy.deepcopy(self.seed)
+				change(seed)
+				self.assertNotEqual(self.seed, seed)
+				self.refused(seed, self.views)
+
+	def test_a_part_that_stands_elsewhere_on_the_second_machine_stops_the_build(self) -> None:
+		"""Only the second machine's reads move, so the build has to compare the two machines."""
+		views = copy.deepcopy(self.views)
+		for photo, read in views["parts"]["spot-chest-2"]["reads"].items():
+			for reads in ("reads", "second_reads"):
+				if read in views["photos"][photo].get(reads, {}):
+					views["photos"][photo][reads][read][0] += 120
+		self.assertNotEqual(self.views, views)
+		self.refused(self.seed, views)
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review artifacts not configured")
+	def test_the_retained_pictures_match_the_register(self) -> None:
+		register.verify_external()
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT") and os.environ.get("PINMAME_MANUALS_ROOT"), "retained drawing renders not configured")
+	def test_the_retained_drawing_renders_match_the_callout_seed(self) -> None:
+		seed = load_json(CALLOUTS)
+		self.assertTrue(drawing_callouts.verify_retained(seed, ROOT, Path(os.environ["PINMAME_MANUALS_ROOT"]), Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])))
+
+
+class ServiceRunTests(unittest.TestCase):
+	"""The five potc_600af runs: every cited frame is pinned, and the coils answer as the definition says."""
+
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.definition = load_json(DEFINITION_PATH)
+		cls.sources = {source["id"]: source for source in cls.definition["sources"]}
+		cls.summaries = {name: load_json(RUNTIME_ROOT / f"pirates-of-the-caribbean-potc_600af-{name}.json") for name in RUNS}
+
+	def actions(self, name: str) -> list[dict]:
+		return self.summaries[name]["runtime"]["observations"]["named_action_observations"]
+
+	def test_every_run_source_cites_its_summary_and_raw_run(self) -> None:
+		for name, summary in self.summaries.items():
+			source = self.sources[f"runtime.pirates-of-the-caribbean.potc-600af.{name}"]
+			self.assertEqual(f"internal:evidence/runtime/sam/pirates-of-the-caribbean-potc_600af-{name}.json", source["uri"])
+			self.assertEqual(summary["runtime"]["raw_runs"][0]["sha256"], source["sha256"], name)
+
+	def test_every_cited_frame_is_pinned_with_its_reading(self) -> None:
+		pins = load_json(FRAME_READINGS)
+		self.assertEqual(MACHINE_ID, pins["machine_id"])
+		pinned = sorted((pin["pixel_sha256"], pin["reading"]) for run in pins["runs"].values() for pin in run.values())
+		cited = sorted((frame["pixel_sha256"], frame["interpreted_text"]) for summary in self.summaries.values() for frame in summary["runtime"]["observations"]["diagnostic_snapshots"])
+		self.assertEqual(pinned, cited)
+
+	def test_the_coil_test_fires_the_number_it_shows(self) -> None:
+		fired = {tuple(item["transitioned_solenoid_addresses"]) for item in self.actions("coil-test-sweep")}
+		used = {address for address, device in bindings(self.definition, "outputs", "pinmame.output.solenoid").items() if device["availability"] == "used" and address <= 32}
+		self.assertEqual({()} | {(address,) for address in used}, fired)
+
+	def test_the_bumpers_and_slingshots_answer_in_the_factory_order(self) -> None:
+		answers = {item["input_address"]: item["transitioned_solenoid_addresses"] for item in self.actions("gameplay-probe") if item.get("input_address") in (26, 27, 30, 31, 32)}
+		self.assertEqual({26: [25], 27: [26], 30: [9], 31: [10], 32: [11]}, answers)
+
+	def test_the_switch_test_names_every_used_switch(self) -> None:
+		named = {item["input_address"] for item in self.actions("switch-test-sweep")}
+		self.assertEqual(MATRIX_ADDRESSES | DEDICATED_SWITCH_ADDRESSES | FLIPPER_SWITCH_ADDRESSES | {-7, -6, -5, -4}, named)
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained harness runs are not available")
+	def test_the_summaries_rebuild_from_the_retained_runs(self) -> None:
+		import pirates_of_the_caribbean_runtime as runtime
+
+		root = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
+		documents = runtime.build_all(root)
+		self.assertEqual({f"pirates-of-the-caribbean-potc_600af-{name}.json" for name in RUNS}, set(documents))
+		for name, document in documents.items():
+			self.assertEqual((RUNTIME_ROOT / name).read_bytes(), runtime.document_bytes(document), name)
+		with mock.patch.dict(runtime.RUN_MANIFESTS, {name: "0" * 63 + "1" for name in runtime.RUN_MANIFESTS}):
+			with self.assertRaisesRegex(RuntimeError, "is not the pinned"):
+				runtime.build_all(root)
 
 
 class RetainedExtractionTests(unittest.TestCase):

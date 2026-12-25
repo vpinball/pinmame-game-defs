@@ -1,0 +1,280 @@
+{
+  "driver_ids": [
+    "potc_600af"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.pirates-of-the-caribbean.2006"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game potc_600af --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/potc-ship-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. The host holds public 63 (Ship Home) at 1 from the power-up, enters the ROM's Ship Test with counted presses, and answers each move by writing 63 and 62 as the ship would leave one end and reach the other. In the frames the number of a closed switch is lit. The run shows the ROM's own coil sequence; how the ship moves meanwhile is the manual's account (PDF page 41).",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "potc_600af",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            21
+          ],
+          "display_index": 0,
+          "interpreted_text": "PIRATES / U.S.A. V6.0 / ENGLISH, FRANCAIS",
+          "label": "power-up version screen",
+          "nonzero_pixels": 448,
+          "pixel_sha256": "de51729bd20db75dee397fda13b3e120f1f4134960f42c917ba9f62851eff5a0"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SHIP TEST / 63 SHIP HOME (lit) / 62 SHIP SUNK / SELECT: SINK SHIP",
+          "label": "Select 4: ship test",
+          "nonzero_pixels": 556,
+          "pixel_sha256": "d12ea1351a2faedf2e4a0f94f946acfb9185a97a94b46e4c223d852c4b2b6491"
+        },
+        {
+          "active_solenoid_addresses": [
+            21,
+            27
+          ],
+          "display_index": 0,
+          "interpreted_text": "SHIP TEST / 63 SHIP HOME / 62 SHIP SUNK / SELECT: RAISE SHIP",
+          "label": "cycle 1: sinking, both switches at 0",
+          "nonzero_pixels": 534,
+          "pixel_sha256": "59cf94d93b2091e6699503a335e76c05bfaaacc981e49352945833f0dd4b44d3"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SHIP TEST / 63 SHIP HOME / 62 SHIP SUNK (lit) / SELECT: RAISE SHIP",
+          "label": "cycle 1: sunk, public 62 at 1",
+          "nonzero_pixels": 569,
+          "pixel_sha256": "79d0e714143caaa54a5e4feecaec703b02b05a8b412165bbd18633466dda4bb7"
+        },
+        {
+          "active_solenoid_addresses": [
+            21
+          ],
+          "display_index": 0,
+          "interpreted_text": "SHIP TEST / 63 SHIP HOME / 62 SHIP SUNK / SELECT: RAISE SHIP",
+          "label": "cycle 1: raising, both switches at 0",
+          "nonzero_pixels": 534,
+          "pixel_sha256": "59cf94d93b2091e6699503a335e76c05bfaaacc981e49352945833f0dd4b44d3"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SHIP TEST / 63 SHIP HOME (lit) / 62 SHIP SUNK / SELECT: SINK SHIP",
+          "label": "cycle 1: home, public 63 at 1",
+          "nonzero_pixels": 556,
+          "pixel_sha256": "d12ea1351a2faedf2e4a0f94f946acfb9185a97a94b46e4c223d852c4b2b6491"
+        },
+        {
+          "active_solenoid_addresses": [
+            21,
+            27
+          ],
+          "display_index": 0,
+          "interpreted_text": "SHIP TEST / 63 SHIP HOME / 62 SHIP SUNK / SELECT: RAISE SHIP",
+          "label": "cycle 2: sinking, both switches at 0",
+          "nonzero_pixels": 534,
+          "pixel_sha256": "59cf94d93b2091e6699503a335e76c05bfaaacc981e49352945833f0dd4b44d3"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SHIP TEST / 63 SHIP HOME / 62 SHIP SUNK (lit) / SELECT: RAISE SHIP",
+          "label": "cycle 2: sunk, public 62 at 1",
+          "nonzero_pixels": 569,
+          "pixel_sha256": "79d0e714143caaa54a5e4feecaec703b02b05a8b412165bbd18633466dda4bb7"
+        },
+        {
+          "active_solenoid_addresses": [
+            21
+          ],
+          "display_index": 0,
+          "interpreted_text": "SHIP TEST / 63 SHIP HOME / 62 SHIP SUNK / SELECT: RAISE SHIP",
+          "label": "cycle 2: raising, both switches at 0",
+          "nonzero_pixels": 534,
+          "pixel_sha256": "59cf94d93b2091e6699503a335e76c05bfaaacc981e49352945833f0dd4b44d3"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SHIP TEST / 63 SHIP HOME (lit) / 62 SHIP SUNK / SELECT: SINK SHIP",
+          "label": "cycle 2: home, public 63 at 1",
+          "nonzero_pixels": 556,
+          "pixel_sha256": "d12ea1351a2faedf2e4a0f94f946acfb9185a97a94b46e4c223d852c4b2b6491"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            63
+          ],
+          "input_address": 63,
+          "input_kind": "switch",
+          "label": "public 63 set to 1 during the power-up: the ship motor (21), which runs without its relay (27) since the start, stops, and coil 5 pulses",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            21
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "cycle 1, SELECT with the ship at home: coil 5 (raise sails) comes on together with the motor (21) and its relay (27), and coil 28 (lower sails latch) comes on while 5 is on and goes off after it",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            21,
+            27,
+            28
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            62
+          ],
+          "input_address": 62,
+          "input_kind": "switch",
+          "label": "cycle 1, public 62 set to 1: the motor (21) and the relay (27) go off",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21,
+            27
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "cycle 1, SELECT with the ship sunk: the motor (21) comes on alone, without the relay (27)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            63
+          ],
+          "input_address": 63,
+          "input_kind": "switch",
+          "label": "cycle 1, public 63 set to 1: the motor (21) goes off and coil 5 (raise sails) pulses",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            21
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "cycle 2, SELECT with the ship at home: coil 5 (raise sails) comes on together with the motor (21) and its relay (27), and coil 28 (lower sails latch) comes on while 5 is on and goes off after it",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            21,
+            27,
+            28
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            62
+          ],
+          "input_address": 62,
+          "input_kind": "switch",
+          "label": "cycle 2, public 62 set to 1: the motor (21) and the relay (27) go off",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21,
+            27
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_select",
+          "label": "cycle 2, SELECT with the ship sunk: the motor (21) comes on alone, without the relay (27)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            63
+          ],
+          "input_address": 63,
+          "input_kind": "switch",
+          "label": "cycle 2, public 63 set to 1: the motor (21) goes off and coil 5 (raise sails) pulses",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            21
+          ]
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 31,
+        "initial_switches": [],
+        "name": "ship-test-potc_600af",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and the ROM reached attract mode without a factory-reset message to dismiss",
+        "retained_from": "external:pinmame-review-artifacts/stern/pirates-of-the-caribbean-2006/harness-2026-12-25/ship-test/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/potc-ship-test.json",
+        "scenario_sha256": "24e1c3c276eeee5bd80b4c79822f0073bde4340f2b74c28466060ba502602947",
+        "self_test_pulses": 0,
+        "sha256": "e979606f37492b540462c23ee21eb9b32d335f9b415bdd0b44eb5cd62aaa5354",
+        "snapshot_count": 32
+      }
+    ],
+    "rom_archive_sha256": "21f522d4ba50185c035aaa28ac24f085e734cab30635e5e6552defdccff050b1"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The service menu is reached by counted key pulses; every retained DMD frame cited here was read visually, and each diagnostic snapshot's interpreted_text is that reading of its pixel SHA-256. Exact external directory manifest ship-test/manifest.json SHA-256 0a6c147374dd6b40dd158ccf27a87dabedc6d456a659fb43364e7e33aa018615 (built by tools/build_external_evidence_manifest.py); it lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. The raw trace records the ROM library directory it booted from, not an archive digest; rom_archive_sha256 is the digest of potc_600af.zip in that read-only library (member potc0600af.bin, 28126016 bytes, CRC 39a51873, SHA-1 9597d356a3283c5a4e488a399196a51bf5ed16ca, the image pinned sam.c lists), hashed on 2026-12-25 after the run; the archive's file time is 2016-03-20T11:03:36Z.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/stern/pirates-of-the-caribbean-2006/harness-2026-12-25/ship-test",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "e979606f37492b540462c23ee21eb9b32d335f9b415bdd0b44eb5cd62aaa5354"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

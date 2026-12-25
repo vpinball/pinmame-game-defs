@@ -1,10 +1,11 @@
 """Curate the physical Stern Pirates of the Caribbean (2006) machine definition.
 
 The builder is side-effect free and deterministic: every reviewed label, wiring
-detail, and normalized coordinate is embedded as a literal, so regeneration
-reproduces the canonical artifact byte-for-byte without reading the external
-evidence roots.  ``--check`` refuses drift, and ``--regenerate`` is the only path
-that writes the canonical definition and its pinned seed.
+detail, and table coordinate is embedded as a literal, and the measured places come
+from the committed register, camera and callout seeds, so regeneration reproduces
+the canonical artifact byte-for-byte without reading the external evidence roots.
+``--check`` refuses drift, and ``--regenerate`` is the only path that writes the
+canonical definition and its pinned seed.
 
 Identity note.  PinMAME's clone-tree parent is ``potc_600af``, the 2008 V6.0
 firmware, and the superseded generated stub therefore recorded the machine year
@@ -22,25 +23,27 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
+import sys
 from pathlib import Path
 from typing import Any
 
-from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
-
-
 ROOT = Path(__file__).resolve().parents[1]
+for _path in (ROOT / "src", ROOT / "tools"):
+	if str(_path) not in sys.path:
+		sys.path.insert(0, str(_path))
+
+import drawing_callouts  # noqa: E402
+import pirates_of_the_caribbean_register as register  # noqa: E402
+from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text  # noqa: E402
+
+
 DEFINITION_PATH = ROOT / "machines/partial/stern/pirates-of-the-caribbean-2006.json"
-AUTHOR_READY_PATH = ROOT / "machines/author-ready/stern/pirates-of-the-caribbean-2006.json"
+STALE_AUTHOR_READY_PATH = ROOT / "machines/author-ready/stern/pirates-of-the-caribbean-2006.json"
 SEED_PATH = ROOT / "tools/seeds/stern/pirates-of-the-caribbean-2006.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/stern/pirates-of-the-caribbean-2006.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/stern/pirates-of-the-caribbean-2006.md"
-# The generated stub this definition supersedes. It is deliberately left on disk by this
-# worktree: pruning it here would leave the shared catalog (which this branch must not
-# regenerate) pointing at a missing file and would break tests/test_classification.py. The
-# integrator's rebuild_catalog call prunes both the stub definition and its knowledge note
-# through _prune_generated_stubs once this definition claims the potc_* clone-tree root.
-SUPERSEDED_STUB_PATH = ROOT / "machines/stubs/potc_600af.json"
-SUPERSEDED_STUB_KNOWLEDGE_PATH = ROOT / "knowledge/stubs/potc_600af.md"
+CALLOUT_PATH = ROOT / "tools/seeds/stern/pirates-of-the-caribbean-2006-callouts.json"
+RUNTIME_ROOT = ROOT / "evidence/runtime/sam"
 
 MACHINE_ID = "stern.pirates-of-the-caribbean.2006"
 KNOWLEDGE_PATH = "knowledge/stern/pirates-of-the-caribbean-2006.md"
@@ -54,6 +57,12 @@ MANUAL_SUPPORT_SOURCE = "manual-support.stern.pirates-of-the-caribbean.2006"
 VPX_TABLE_SOURCE = "vpx-table.potc-stern-2006"
 VPX_SCRIPT_SOURCE = "vpx-script.potc-stern-2006"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.potc-stern-2006"
+CALLOUT_SOURCE = "review.potc-drawing-callouts-2026-12-25"
+RT_SWITCH = "runtime.pirates-of-the-caribbean.potc-600af.switch-test-sweep"
+RT_COIL = "runtime.pirates-of-the-caribbean.potc-600af.coil-test-sweep"
+RT_LAMP = "runtime.pirates-of-the-caribbean.potc-600af.lamp-test-sweep"
+RT_SHIP = "runtime.pirates-of-the-caribbean.potc-600af.ship-test"
+RT_PLAY = "runtime.pirates-of-the-caribbean.potc-600af.gameplay-probe"
 
 TABLE_SHA256 = "d69fea24ad8d1dd4fc49c84214e71b448d6a602b6ef768a329a55a94f15aad59"
 SCRIPT_SHA256 = "fb6cec754fc907f1fbb41f1f71273d6585db73365073b3a18cfe2c12d90c39e3"
@@ -532,9 +541,8 @@ SWITCH_POSITIONS: dict[int, tuple[float, float]] = {
 	83: (0.28719, 0.844229),
 }
 
-# The retained table object each switch placement was taken from, and, where the placement is a
-# documented projection onto the switch's own mechanism assembly rather than the switch's own
-# object, why.
+# The retained table's object for each switch. The register (``register.PLAN``) replaces the ones that
+# model no contact of their own, and the callout check confirms the others.
 SWITCH_OBJECTS = {
 	1: "sw1 (Trigger)",
 	2: "sw2 (Trigger)",
@@ -588,18 +596,6 @@ SWITCH_OBJECTS = {
 	83: "LeftFlipper (Flipper)",
 }
 
-SWITCH_PROJECTIONS = {
-	18: "Trough position #4; the four trough position switches and the trough jam opto have no individual objects in the retained table, which models the whole 4-ball trough through one cvpmBallStack instance. Projected onto the trough's own ball-release kicker (BallRelease), the object bsTROUGH.InitKick names.",
-	19: "Trough position #3; projected onto the trough's own ball-release kicker for the same reason as address 18.",
-	20: "Trough position #2; projected onto the trough's own ball-release kicker for the same reason as address 18.",
-	21: "Trough position #1; projected onto the trough's own ball-release kicker for the same reason as address 18.",
-	22: "Trough jam / stack opto, which sits in the trough's own exit path; the retained script asserts it with vpmTimer.PulseSw 22 from inside SolTrough rather than through an object. Projected onto the trough's own ball-release kicker.",
-	62: "Ship Fully Sunk; the retained script derives it from the ship mechanism's own software position counter (ShipTimer_Timer, ShipPos 0-3) with no sensor object anywhere in the table. Projected onto the ship assembly's own Primitive.",
-	63: "Ship Home; derived from the same software position counter. Projected onto the ship assembly's own Primitive.",
-	81: "Right flipper end-of-stroke switch, part 180-5149-00 on the Flipper Asm.; projected onto the right flipper assembly's own object, which is also where public solenoid 16 is placed.",
-	83: "Left flipper end-of-stroke switch, part 180-5149-00 on the Flipper Asm.; projected onto the left flipper assembly's own object, which is also where public solenoid 15 is placed.",
-}
-
 SOLENOID_POSITIONS: dict[int, tuple[float, float]] = {
 	1: (0.878522, 0.867797),
 	2: (0.940617, 0.982041),
@@ -650,13 +646,6 @@ SOLENOID_OBJECTS = {
 	29: "ShipPin (Wall)",
 	31: "F31 (Light)",
 	32: "F32 (Light)",
-}
-
-SOLENOID_PROJECTIONS = {
-	5: "Raise Sails; the sails latch has no separate visible object, so this is projected onto the ship's own SailsUp state Wall, which SolSailsUp is the sub that drops.",
-	21: "Ship Motor; a motor has no single point of action, so this is projected onto the ship assembly's own Primitive, the object SolShipMotor translates.",
-	27: "Ship Motor Relay; a Relay PCB (511-5024-03) with no point of action on the playfield at all. Projected onto the ship assembly it reverses, the mechanism it belongs to. The Coil & Flash Lamp Locations page draws its callout on the playfield beside the ship motor's own callout.",
-	28: "Lower Sails Latch; projected onto the ship's own SailsDown state Wall, which SolSailsDown is the sub that drops.",
 }
 
 # Lamp placements. Every entry is the deduplicated set of distinct emitter positions; where the
@@ -821,6 +810,7 @@ def provenance(*source_refs: str, status: str = "validated") -> dict[str, Any]:
 
 
 def located(identifier: str, role: str, positions: tuple[tuple[float, float], ...], *source_refs: str) -> dict[str, Any]:
+	"""Placements at table objects: ``observed`` until the callout check of ``build`` confirms each."""
 	placements = []
 	for index, (x, y) in enumerate(positions, start=1):
 		suffix = f".{index}" if len(positions) > 1 else ""
@@ -831,10 +821,29 @@ def located(identifier: str, role: str, positions: tuple[tuple[float, float], ..
 				"space": "playfield",
 				"x": x,
 				"y": y,
-				"provenance": provenance(*source_refs),
+				"provenance": provenance(*source_refs, status="observed"),
 			}
 		)
-	return {"status": "validated", "placements": placements}
+	return {"status": "observed", "placements": placements}
+
+
+def measured_elsewhere(category: str, address: int) -> bool:
+	"""Whether the register places this device."""
+	return (category, address) in register.PLAN or (category == "solenoid" and address in register.SHARED)
+
+
+def table_objects() -> dict[str, tuple[float, float]]:
+	"""The retained table's object of each device under its placement ID, for the register's controls."""
+	found = {f"switch.{'flipper' if address > 80 else 'matrix'}-{address}.sensor": point for address, point in SWITCH_POSITIONS.items()}
+	found.update({f"solenoid.{address}.{'emitter' if address in FLASHER_ADDRESSES else 'effect'}": point for address, point in SOLENOID_POSITIONS.items()})
+	for address, points in LAMP_POSITIONS.items():
+		found.update({f"lamp.{address}.emitter" + (f".{index}" if len(points) > 1 else ""): point for index, point in enumerate(points, start=1)})
+	return found
+
+
+def excerpt(identifier: str, filename: str, locator: str, transcribed_by: str = "curator, 2026-12-25") -> dict[str, Any]:
+	path = f"{EXCERPT_ROOT}/{filename}"
+	return {"id": identifier, "locator": locator, "path": path, "sha256": _file_sha256(ROOT / path), "method": "manual", "transcribed_by": transcribed_by, "reviewed": False}
 
 
 def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
@@ -997,6 +1006,9 @@ def source_records() -> list[dict[str, Any]]:
 					"transcribed_by": "curator, read from the 250 dpi rendered page",
 					"reviewed": True,
 				},
+				excerpt("excerpt.potc.gi-flipper-and-cabinet-wiring", "gi-flipper-and-cabinet-wiring.md", "PDF pages 121, 123, 127, 130 and 131: the four G.I. circuits, the ship motor relay, the flipper circuit and the cabinet and coin-door switches"),
+				excerpt("excerpt.potc.assemblies", "assemblies.md", "PDF pages 91-117: the playfield assemblies with their coils, switches and printed function"),
+				excerpt("excerpt.potc.service-tests-and-ticket-wiring", "service-tests-and-ticket-wiring.md", "PDF pages 41, 43, 165 and 166: the ship, ball trough and knocker tests, and the coin meter and ticket dispenser wiring"),
 			],
 		},
 		{
@@ -1107,7 +1119,95 @@ def source_records() -> list[dict[str, Any]]:
 				"test reports the ROM's logical reading, not the raw public level.",
 			),
 		)
-	]
+	] + [
+		{
+			"id": register.REGISTER_SOURCE,
+			"kind": "human_review",
+			"uri": f"internal:{register.REGISTER_SEED}",
+			"sha256": _file_sha256(ROOT / register.REGISTER_SEED),
+			"locator": (
+				"2026-12-25 register of the playfield: the table's picture of the drilled playfield, the drawings of PDF pages 7, 91, 113, 123 and 126, the back panel drawing of "
+				"PDF page 115 and a photograph of the underside of one offered machine. "
+				f"{register.CAMERA_SEED} (SHA-256 {_file_sha256(ROOT / register.CAMERA_SEED)}) adds photographs of machines from above, which place the lamps above the playfield "
+				"and check the parts on the back panel. tools/pirates_of_the_caribbean_register.py fits every page and refuses a position that no page of other art, table object or "
+				"photograph confirms. The pictures and the raw reads are retained under review-artifacts/stern/pirates-of-the-caribbean-2006/placement-2026-12-25 and "
+				"lamp-offsets-2026-12-25, each with a pinned manifest."
+			),
+			"license": "NOASSERTION",
+			"attribution": "PinMAME game definitions contributors",
+		},
+		{
+			"id": register.PHOTO_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/machine/pirates-of-the-caribbean",
+			"acquired_at": "2026-12-24T00:00:00Z",
+			"locator": (
+				"Photographs of offered machines and of single parts from the Pinside market and forum, retained under "
+				"review-artifacts/stern/pirates-of-the-caribbean-2006/placement-2026-12-25/pictures/ and lamp-offsets-2026-12-25/pictures/; sources.json in each directory gives the "
+				"page and address of every picture and manifest.json its SHA-256."
+			),
+			"license": "NOASSERTION",
+			"attribution": "The sellers and members who posted the pictures on Pinside",
+		},
+		{
+			"id": CALLOUT_SOURCE,
+			"kind": "human_review",
+			"uri": "internal:" + CALLOUT_PATH.relative_to(ROOT).as_posix(),
+			"sha256": _file_sha256(CALLOUT_PATH),
+			"locator": (
+				"2026-12-25 factory location-drawing callout check of DR. 5 (switches), DR. 7 (lamps) and DR. 9 (coils and flash lamps), PDF pages 7, 9 and 11: every numbered box "
+				"was read independently on enlarged tiles, each page is fitted on its own controls, and a table object whose own box lands within the limit under both fits is "
+				"validated (tools/drawing_callouts.py). The renders and reads are retained under review-artifacts with a pinned manifest."
+			),
+			"license": "NOASSERTION",
+			"attribution": "PinMAME game definitions contributors",
+		},
+	] + [runtime_source(source_id, filename, locator) for source_id, (filename, locator) in RUNTIME_SOURCES.items()]
+
+
+def runtime_source(source_id: str, filename: str, locator: str) -> dict[str, Any]:
+	source = {
+		"id": source_id,
+		"kind": "runtime_scenario",
+		"uri": f"internal:evidence/runtime/sam/{filename}",
+		"revision": SWEEP_PINMAME_REVISION,
+		"sha256": load_json(RUNTIME_ROOT / filename)["runtime"]["raw_runs"][0]["sha256"],
+		"locator": locator,
+		"license": "NOASSERTION",
+		"attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+	}
+	if source_id == RT_SWITCH:
+		source["excerpts"] = [excerpt("excerpt.potc.rom-service-tests", "rom-service-tests.md", "The names, numbers and wire colours that the ROM's switch, coil and lamp tests print, and the frames of its ship test")]
+	return source
+
+
+SWEEP_PINMAME_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
+# source ID -> (summary file, what the run did)
+RUNTIME_SOURCES = {
+	RT_SWITCH: (
+		"pirates-of-the-caribbean-potc_600af-switch-test-sweep.json",
+		"Fresh-NVRAM potc_600af switch test: every matrix switch 1-64, the dedicated switches 65-72 and 81-88 and -7 to -4 held at 1 in turn. The ROM prints its own name, number and wire "
+		"colours for the address it reads closed. The names are transcribed in the ROM service-test excerpt.",
+	),
+	RT_COIL: (
+		"pirates-of-the-caribbean-potc_600af-coil-test-sweep.json",
+		"Fresh-NVRAM potc_600af Single Coil Test: 40 selector positions, with SELECT pressed at each. Every position fires the public solenoid whose number it shows and no other; the three "
+		"auxiliary positions #33-#35 change no public solenoid.",
+	),
+	RT_LAMP: (
+		"pirates-of-the-caribbean-potc_600af-lamp-test-sweep.json",
+		"Fresh-NVRAM potc_600af Single Lamp Test: 82 selector positions, each paired with the public lamp that turns on.",
+	),
+	RT_SHIP: (
+		"pirates-of-the-caribbean-potc_600af-ship-test.json",
+		"Fresh-NVRAM potc_600af ship test, two full cycles: SELECT, the host setting the limit switches 62 and 63 as the ship would, and the coils 5, 21, 27 and 28 the ROM drives at each step.",
+	),
+	RT_PLAY: (
+		"pirates-of-the-caribbean-potc_600af-gameplay-probe.json",
+		"Fresh-NVRAM potc_600af game with four balls in the trough: coins, Start, bumpers, slingshots, flipper buttons, the eject hole, the up-kicker, the ramp and disc, the chest and the ship, "
+		"each with the coils that answer.",
+	),
+}
 
 # The ROM's own switch test settles the seven optos' polarity. It names a switch and marks it in its grid
 # only while the ROM reads it as active, and the Avengers LE control run shows that this is the ROM's
@@ -1125,6 +1225,19 @@ OPTO_RUNTIME_REFS = (*SWITCH_TEST_SOURCES.values(), SWITCH_TEST_CONTROL_SOURCE)
 MANUAL_REFS = (MANUAL_SOURCE, CORE_SOURCE)
 SCRIPT_REFS = (MANUAL_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE)
 GEOMETRY_REFS = (VPX_TABLE_SOURCE, MANUAL_SOURCE)
+
+OPEN_CONTACT_NOTE = (
+	"normally_closed is false: the ROM's switch test names this switch only while its public address is held at 1, and sam.c's inputs read a closed contact as public 1, so the contact "
+	"rests open."
+)
+# public address -> (switch type, what says so)
+SWITCH_TYPES = {
+	**{address: ("microswitch", f"The assembly page (PDF {page}) shows a micro switch 180-{part}.") for address, page, part in (
+		(6, 116, "5119-02"), (8, 116, "5087-00"), (10, "110, 116", "5087-00"), (13, "113, 116", "5087-00"), (18, 91, "5119-02"), (19, 91, "5119-02"), (20, 91, "5119-02"),
+		(56, 99, "5186-01"), (57, 111, "5210-00"), (58, 116, "5087-00"), (62, 105, "5189-00"), (63, 105, "5189-00"),
+	)},
+	**{address: ("leaf", f"The assembly page (PDF {page}) calls it a stack (blade) switch.") for address, page in ((26, 94), (27, 94), (30, 95), (31, 95), (32, 95))},
+}
 
 OPTO_POLARITY_NOTE = (
 	"Identified as opto construction by this manual's own in-cell annotation; the switch-matrix page "
@@ -1171,7 +1284,7 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 			{"namespace": "pinmame.switch", "value": str(address)},
 			{"namespace": "manual.address", "value": f"SW. #{address}"},
 		],
-		"provenance": provenance(*(SCRIPT_REFS if address in SWITCH_POSITIONS else MANUAL_REFS)),
+		"provenance": provenance(*(SCRIPT_REFS if address in SWITCH_POSITIONS else MANUAL_REFS), RT_SWITCH),
 	}
 	notes = [f"Printed switch-matrix drive row {drive_index} (transistor {SWITCH_DRIVES[drive_index][0]}), return column {return_index}."]
 	physical: dict[str, Any] = {}
@@ -1182,6 +1295,8 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 			"this matrix position are the shared column and row harness lines, so nothing on the page is "
 			"specific to it."
 		)
+		if address == 49:
+			notes.append("The ROM's switch test still names it KRAKEN MADE; the manual prints NOT USED and no part, and no drawing shows one.")
 		device["spatial"] = not_applicable("unused", MANUAL_SOURCE)
 	else:
 		device["availability"] = "used"
@@ -1192,7 +1307,7 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 		if address in OPTO_SWITCHES:
 			physical["switch_type"] = "opto"
 			device["normally_closed"] = False
-			device["provenance"] = provenance(*(SCRIPT_REFS if address in SWITCH_POSITIONS else MANUAL_REFS), *OPTO_RUNTIME_REFS)
+			device["provenance"] = provenance(*(SCRIPT_REFS if address in SWITCH_POSITIONS else MANUAL_REFS), RT_SWITCH, *OPTO_RUNTIME_REFS)
 			notes.append(f"Printed in-cell annotation: {annotation}.")
 			notes.append(OPTO_POLARITY_NOTE)
 			if address == 22:
@@ -1203,15 +1318,19 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 		elif address in (15, 16):
 			physical["switch_type"] = "button"
 			notes.append("Printed CABINET; a cabinet button rather than a playfield switch.")
+			device["roles"] = ["cabinet.tournament-start" if address == 15 else "cabinet.start"]
 		elif annotation:
 			notes.append(f"Printed in-cell annotation: {annotation}.")
-		if address not in OPTO_SWITCHES and address not in (15, 16):
-			notes.append(
-				"The manual states no construction type for this address beyond its part number, and its "
-				"switch-wiring schematic inset labels normally-open, common and normally-closed terminals "
-				"generically without saying which any individual switch uses, so switch_type is omitted "
-				"rather than inferred from the part-number family."
-			)
+		if address not in OPTO_SWITCHES:
+			device["normally_closed"] = False
+			if address in (15, 16):
+				notes.append("The cabinet wiring diagram (PDF 130) draws the contact normally open (N.O.).")
+			elif address in SWITCH_TYPES:
+				physical["switch_type"], text = SWITCH_TYPES[address]
+				notes.append(text)
+			else:
+				notes.append("The manual states no construction type beyond the part number, so switch_type is left out.")
+			notes.append(OPEN_CONTACT_NOTE)
 		if address in (21, 22):
 			notes.append(
 				"The manual leaves this row's location cell blank because the transmitter and receiver part "
@@ -1220,8 +1339,6 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 			)
 		if address in LAMP_MATRIX_MIRROR_NOTES:
 			notes.append(LAMP_MATRIX_MIRROR_NOTES[address])
-		if address in (30, 31, 32):
-			notes.append(POP_BUMPER_POSITION_NOTE)
 		if address == 42:
 			notes.append(
 				"The retained known-working script does not assert this address: it defines Sub sw43_Hit "
@@ -1235,9 +1352,12 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 			device["initial_active"] = True
 			notes.append(
 				"The retained script sets Controller.Switch(63) = 1 in Table1_Init, so the ship rests at its "
-				"home position with this switch made before the game controller starts."
+				"home position with this switch made before the game controller starts. In the retained runs the ROM "
+				"runs the ship motor at power-up until this switch closes."
 			)
-		if address in SWITCH_POSITIONS:
+		if measured_elsewhere("switch", address):
+			pass  # register.apply places it
+		elif address in SWITCH_POSITIONS:
 			device["spatial"] = located(f"switch.matrix-{address}", "sensor", (SWITCH_POSITIONS[address],), *GEOMETRY_REFS)
 		else:
 			device["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
@@ -1248,21 +1368,10 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 
 
 LAMP_MATRIX_MIRROR_NOTES = {
-	12: "The matching indicator lamp for this lane, LP. #78 (Left Top Lane), is a back-panel device rather than a playfield insert; see the lamp record for address 78.",
-	13: "The matching indicator lamp for this lane, LP. #79 (Middle Top Lane), is a back-panel device rather than a playfield insert; see the lamp record for address 79.",
-	14: "The matching indicator lamp for this lane, LP. #80 (Right Top Lane), is a back-panel device rather than a playfield insert; see the lamp record for address 80.",
+	12: "The matching indicator lamp for this lane, LP. #78 (Left Top Lane), is on the back panel rather than an insert of the playfield; see the lamp record for address 78.",
+	13: "The matching indicator lamp for this lane, LP. #79 (Middle Top Lane), is on the back panel rather than an insert of the playfield; see the lamp record for address 79.",
+	14: "The matching indicator lamp for this lane, LP. #80 (Right Top Lane), is on the back panel rather than an insert of the playfield; see the lamp record for address 80.",
 }
-
-POP_BUMPER_POSITION_NOTE = (
-	"The manual names the three pop bumpers LEFT, RIGHT and BOTTOM on both its switch page (SW. #30/#31/"
-	"#32) and its coil page (#9/#10/#11), and its Coil & Flash Lamp Locations plan draws the three coil "
-	"callouts at the cluster's left, right and player-nearest positions in that order. The retained "
-	"table's three Bumper objects sit at normalized (0.634, 0.219), (0.843, 0.205) and (0.764, 0.290), "
-	"which admits exactly one bijection consistent with those three names. The retained script instead "
-	"binds them in naive numeric order (Bumper1 -> 30, Bumper2 -> 31, Bumper3 -> 32), which puts LEFT on "
-	"the player-nearest bumper; this record follows the manual and the table's own geometry for "
-	"placement and records the disagreement as conflict.pop-bumper-position-naming."
-)
 
 
 def _dedicated_switch(address: int) -> dict[str, Any]:
@@ -1291,7 +1400,7 @@ def _dedicated_switch(address: int) -> dict[str, Any]:
 			{"namespace": "manual.address", "value": f"SW. {d_number}"},
 		],
 		"availability": availability,
-		"provenance": provenance(*MANUAL_REFS),
+		"provenance": provenance(*MANUAL_REFS, *((RT_SWITCH,) if not -3 <= address <= 0 else ())),
 	}
 	notes = [f"Printed dedicated switch {d_number}.", board_note]
 	physical: dict[str, Any] = {}
@@ -1315,6 +1424,18 @@ def _dedicated_switch(address: int) -> dict[str, Any]:
 			"take place, and the ROM reports technician errors'), so a recreation does not need to drive "
 			"this address independently even though the physical switch exists."
 		)
+		notes.append(
+			"Normally closed: the manual's flipper circuit page draws the contact N.C. and says it opens about 1/16 in. when the flipper is energized. PinMAME synthesizes this public "
+			"bit, so it rests at 0 in the emulator whatever the contact does; never infer the physical rest state from the public level."
+		)
+	if availability != "unused":
+		device["normally_closed"] = address in (81, 83)
+		if address in (82, 84, -7, -5):
+			notes.append("The cabinet wiring diagram (PDF 130) draws the contact normally open (N.O.).")
+		elif address in (65, 66, 67, 68, 69, -6, -3, -2, -1, 0):
+			notes.append("The contact rests open: the coin door wiring diagram (PDF 131) draws it so, without printing N.O. or N.C.; public 1 is a closed contact." if address != 66 else "The contact rests open: public 1 is a closed contact, and the ROM's switch test names the slot only while it is held there.")
+		elif address in (71, 72):
+			notes.append("The contact rests open: public 1 is a closed contact, and the ROM's switch test names the button only while it is held there.")
 	if address == -7:
 		notes.append(
 			"The retained known-working script confirms the public address directly: vpmNudge.TiltSwitch = -7."
@@ -1330,8 +1451,8 @@ def _dedicated_switch(address: int) -> dict[str, Any]:
 		)
 	if availability == "unused":
 		device["spatial"] = not_applicable("unused", MANUAL_SOURCE)
-	elif address in SWITCH_POSITIONS:
-		device["spatial"] = located(identifier, "sensor", (SWITCH_POSITIONS[address],), *GEOMETRY_REFS)
+	elif measured_elsewhere("switch", address):
+		pass  # register.apply places it
 	else:
 		device["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 	physical["notes"] = " ".join(notes)
@@ -1388,18 +1509,30 @@ SOLENOID_ROLES = {
 	2: ("shooter.autolaunch",),
 	15: ("flipper.left.coil",),
 	16: ("flipper.right.coil",),
+	24: ("cabinet.coin-meter",),
 }
 
 SOLENOID_EXTRA_NOTES = {
-	4: "SolChest in the retained script drops the ChestOpen wall and raises ChestClosed, and a companion timer rotates the chest Primitive from RotX 0 to 66 degrees, so the lid is a hinged flap rather than a translating cover.",
-	6: "Drives the motorised Plunder disc. The retained script registers it as a cvpmTurnTable (mDISC.InitTurnTable Plunder, 20) and gates the disc's own rotation with SolSpinner, so this is a continuous motor output, not a pulsed coil.",
-	19: "Kicks the ball back out of the treasure chest. The retained script's SolChestExit raises and lowers the ChestPin wall rather than firing a kicker object, so the placement is that pin's own position at the chest exit.",
-	21: "The ship's traverse motor. Direction comes from solenoid 27, not from this output: the retained script's SolShipMotor only enables the position timer, and SolMotorDir sets the sign the timer steps by.",
-	22: "Printed FLASH: REAR CENTER (X2), two #89 bulbs. Printed page 91 (Back Panel Assembly) lists exactly two #89 sockets on the back panel and labels both of them Q22 FLASH, so both bulbs are backbox devices with no playfield coordinate. The retained table models three F22 Light objects, two of them at the playfield's own rear edge and one further onto the playfield; the third is an extra render light, not a third bulb.",
-	24: "Printed OPTIONAL COIL, the only 5 volt output on the board and the only one wired to J16 rather than J6/J7/J8/J9. The manual's own note reads: 'Coil Q24 is Optional. If either a Coin Meter, Token Dispenser or Knocker (all optional equipment) is required, call Technical Support.' The retained script's own SolCallback(24) = FastFlips.TiltSol line is commented out.",
-	27: "A relay PCB rather than a coil: it reverses the ship motor's direction. See relationship rel.ship-motor-direction-relay.",
-	30: "Printed FLASH: BACK RIGHT [X3], three #89 bulbs. The Coil & Flash Lamp Locations page draws two of the three callouts on the playfield and one in its back-panel inset, and the retained table independently models two F30 Light objects on the playfield plus a co-located pair at the playfield's own rear edge -- but printed page 91 lists no Q30 socket on the back panel at all. Because the split between playfield and backbox bulbs cannot be settled, no placement set can be produced whose count matches the printed quantity, so this record carries no spatial key; see conflict.flasher-back-panel-bulb-count.",
+	3: "In the retained gameplay probe the ROM fires it about 1.5 s after switch 9 closes, and again while the switch stays closed.",
+	4: "Pulls the hinged lid of the chest open through a link (PDF 100-101). In the retained gameplay probe, after five hits on switch 3, the ROM turns it on about 0.8 s after switch 6 closes and holds it for about 5 s.",
+	5: "The coil sits in the ship's hull; its plunger works the sails' reset link (PDF 106). In the ship test the ROM fires it together with the motor before it sinks the ship and again when switch 63 reports the ship home.",
+	6: "Drives the spinning Plunder disc, a continuous motor output, not a pulsed coil. In the retained gameplay probe it runs from the moment the left ramp's gate 10 is passed.",
+	18: "In the retained gameplay probe the ROM fires it about 2.4 s after switch 56 closes.",
+	19: "Pulls down the up/down post that holds a ball under the chest (PDF 98); the spring below the plunger's retaining ring holds the post up at rest. In the retained gameplay probe the ROM fires it about 1 s after switch 6 opens again.",
+	20: "One bulb at the chest. The ROM's coil test prints the control wire as VIO-GRN, which is also coil 21's; the manual's chart prints VIO-WHT and the structured wiring follows the chart, a wiring-detail difference.",
+	21: "The gear motor (24 V, 12 RPM, PDF 104) that sinks and raises the ship. It only runs; relay 27 sets the direction.",
+	22: "Printed FLASH: REAR CENTER (X2), two #89 bulbs: one under the playfield near its rear edge and one on the back panel. The coil location drawing (PDF 11) puts one box 22 on the playfield and one in its back-panel inset, the drilled playfield has the hole, and the G.I. page's drawing shows the socket. The back panel page (PDF 115) labels both of its two #89 sockets Q22 FLASH; the right one is Q30's, as the coil location drawing's inset and the two printed quantities, two and three, say, so the second label is a misprint.",
+	23: "The up/down post of the spinning disc (PDF 109). Energized, it keeps the ball in the disc; it drops when the coil goes off and lets the ball out. In the retained gameplay probe it comes on when the entrance optos 11 are crossed and stays on for about 3.3 s.",
+	24: "Printed OPTIONAL COIL, the only 5 volt output on the board and the only one wired to J16. The manual's own note reads: 'Coil Q24 is Optional. If either a Coin Meter, Token Dispenser or Knocker (all optional equipment) is required, call Technical Support.' PDF 165 wires a coin meter to it. In the retained gameplay probe the ROM pulses it once per coin. The game's knocker is a sound; no knocker coil is fitted (PDF 43).",
+	27: "A relay board, not a coil. It reverses the ship motor: on, the motor sinks the ship, and off, it raises it. The manual's ship test text says the relay is energized in both directions, but in the retained ship test the ROM drives it only while the ship sinks, and the retained script's SolMotorDir reads it the same way.",
+	28: "A mini coil on the latch that holds the sails up (PDF 106). In the ship test the ROM fires it while coil 5 is still on and releases it afterwards, so that the sails fold before the ship goes down.",
+	29: "A post that rises in the ship lane past the gate and stops the ball there (PDF 97); its spring brings it down again.",
+	30: "Printed FLASH: BACK RIGHT [X3], three #89 bulbs: two under the playfield and one on the back panel. The coil location drawing (PDF 11) puts two boxes 30 on the playfield and one in its back-panel inset, the drilled playfield has both holes, and the G.I. page's drawing shows both sockets. The back panel page (PDF 115) labels the panel's right #89 socket Q22 FLASH, a misprint.",
 }
+
+
+# The coils that answered in the retained gameplay probe.
+PLAY_COILS = (1, 3, 4, 5, 6, 9, 10, 11, 15, 16, 18, 19, 21, 23, 24, 25, 26, 27, 29)
 
 
 def _solenoid(address: int) -> dict[str, Any]:
@@ -1414,7 +1547,10 @@ def _solenoid(address: int) -> dict[str, Any]:
 			{"namespace": "manual.address", "value": f"#{address}"},
 		],
 		"availability": availability,
-		"provenance": provenance(*(SCRIPT_REFS if address in SOLENOID_POSITIONS else MANUAL_REFS)),
+		"provenance": provenance(
+			*(SCRIPT_REFS if address in SOLENOID_POSITIONS else MANUAL_REFS), *((RT_COIL,) if availability == "used" else ()),
+			*((RT_SHIP,) if address in (5, 21, 27, 28) else ()), *((RT_PLAY,) if address in PLAY_COILS else ()),
+		),
 	}
 	group = "High Current Coils Group 1" if address <= 8 else "High Current Coils Group 2" if address <= 16 else "Low Current Coils Group 1" if address <= 24 else "Low Current Coils Group 2"
 	notes = [f"Printed in the Coils Detailed Chart Table under {group}, drive transistor {transistor} on the I/O Power Driver board."]
@@ -1437,8 +1573,8 @@ def _solenoid(address: int) -> dict[str, Any]:
 		)
 	if address in SOLENOID_EXTRA_NOTES:
 		notes.append(SOLENOID_EXTRA_NOTES[address])
-	if address in (9, 10, 11):
-		notes.append(POP_BUMPER_POSITION_NOTE)
+	if address in (25, 26):
+		notes.append("The assembly page (PDF 94) prints the generic drivers Q17 and Q18 on its drawing; this game's coil chart and the ROM's coil test name Q25 and Q26.")
 	if address in (15, 16):
 		notes.append(
 			"S.A.M. flippers are fully CPU-controlled through a single ordinary numbered solenoid each, not "
@@ -1466,11 +1602,11 @@ def _solenoid(address: int) -> dict[str, Any]:
 	device["wiring"] = wiring
 	if address in SOLENOID_ROLES:
 		device["roles"] = list(SOLENOID_ROLES[address])
-	if address == 30:
-		pass  # deliberately no spatial key; see conflict.flasher-back-panel-bulb-count
+	if measured_elsewhere("solenoid", address):
+		pass  # register.apply or register.share places it
 	elif availability == "unused":
 		device["spatial"] = not_applicable("unused", MANUAL_SOURCE)
-	elif address in (22, 24):
+	elif address == 24:
 		device["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 	elif address in SOLENOID_POSITIONS:
 		role = "emitter" if kind == "flasher" else "effect"
@@ -1541,11 +1677,11 @@ VIRTUAL_SOLENOID_GROUP_NOTES = {
 AUX_SOLENOID_NOTE = (
 	"Enumerated because sam.c's INITGAME macro hardcodes hw.custSol = 16 for every Stern S.A.M. game, so "
 	"coreGlobals.nSolenoids is always CORE_FIRSTCUSTSOL - 1 + 16 = 66 and LibPinMAME's ChangedSolenoids "
-	"contract always covers 51-66. No auxiliary driver board is fitted to this machine: potcGameData "
+	"contract always covers 51-66. PinMAME drives no auxiliary board on this machine: potcGameData "
 	"declares SAM_NO_AUX, so none of sam.c's auxiliary-board write paths (SAM_GAME_AUXSOL8_CSTB, "
 	"SAM_GAME_AUXSOL8_DSTB, SAM_GAME_AUXSOL6, SAM_GAME_AUXSOL12, SAM_GAME_METALLICA_MAGNET, SAM_GAME_IJ4) "
-	"is enabled and nothing ever writes these sixteen outputs. The manual prints no auxiliary coil table "
-	"and its Coils Detailed Chart Table stops at #32."
+	"is enabled and nothing ever writes these sixteen outputs. The manual's Coils Detailed Chart Table stops at "
+	"#32; its only further outputs are the optional ticket outputs #33-#35, which are kept as physical service outputs."
 )
 
 
@@ -1573,7 +1709,7 @@ def _virtual_solenoid(address: int) -> dict[str, Any]:
 def _aux_solenoid(address: int) -> dict[str, Any]:
 	return {
 		"id": f"solenoid.{address}",
-		"label": f"Auxiliary driver output {address - 50} (no auxiliary board fitted)",
+		"label": f"Auxiliary driver output {address - 50} (not used by this game)",
 		"kind": "coil",
 		"binding": {"group": "pinmame.output.solenoid", "device": address},
 		"aliases": [{"namespace": "pinmame.solenoid", "value": str(address)}],
@@ -1584,10 +1720,44 @@ def _aux_solenoid(address: int) -> dict[str, Any]:
 	}
 
 
+TICKET_TAIL = (
+	"The board's schematic (PDF 166) takes the drains of Q1, Q2 and Q3 to J2-3 (WHT), J2-4 (RED) and J2-7 (ORG); the colours the ROM's coil test prints for #33, #34 and #35 are the same three, "
+	"which pairs the numbers with the transistors. The harness colour follows the wiring diagram (PDF 165). The retained sweep presses SELECT at this position and records no public "
+	"solenoid change. This is a physical service identity: PinMAME publishes nothing for it (public solenoid 33 is the synthetic game-on state), so a consumer has no runtime state for it."
+)
+# number -> (ID suffix, label, kind, transistor, connector pin, wire, note)
+TICKET_OUTPUTS = {
+	33: ("ticket-advance", "Ticket Advance (optional ticket dispenser)", "control_signal", "Q1", "J2-P3", "White",
+	     "The ROM's coil test lists it as AUX 1: TICKET ADVANCE / BRN / WHT. PDF 165 runs J2-3 through the cabinet terminal strip, where a 1K resistor to 5 V is labelled \"(TIX. ENABLE)\", to the \"Drive Signal (Tix. Enable)\" of a Deltronics DL-1275 or compatible dispenser."),
+	34: ("ticket-meter", "Ticket Meter (optional ticket meter)", "coil", "Q2", "J2-P4", "Brown",
+	     "The ROM's coil test lists it as AUX 2: TICKET METER / BRN / RED. PDF 165 runs J2-4 to the ticket meter, an electromechanical counter."),
+	35: ("ticket-enable", "Ticket Enable (optional ticket dispenser)", "control_signal", "Q3", "J2-P7", "Black-White",
+	     "The ROM's coil test lists it as AUX 3: TICKET ENABLE / BRN / ORG. PDF 165 runs J2-7 to the dispenser's \"Switched Ground\"."),
+}
+
+
+def _ticket_output(number: int) -> dict[str, Any]:
+	suffix, label, kind, transistor, pin, wire, note = TICKET_OUTPUTS[number]
+	return {
+		"id": f"output.ticket.{number}.{suffix}",
+		"label": label,
+		"kind": kind,
+		"binding": {"group": "physical.output.ticket", "device": number},
+		"aliases": [{"namespace": "manual.service-output", "value": str(number)}, {"namespace": "manual.address", "value": f"#{number}"}],
+		"availability": "optional",
+		"physical": {"notes": f"Output of the auxiliary driver board in the backbox for optional equipment. {note} {TICKET_TAIL}"},
+		"wiring": {"board": "Auxiliary (3X transistor) driver PCB 520-5068-01", "driver_transistor": transistor, "control_connection": pin, "control_wire": wire},
+		"roles": ["service.ticket"],
+		"spatial": not_applicable("cabinet_or_service", MANUAL_SOURCE),
+		"provenance": provenance(MANUAL_SOURCE, RT_COIL),
+	}
+
+
 def solenoid_outputs() -> list[dict[str, Any]]:
 	devices = [_solenoid(address) for address in sorted(SOLENOIDS)]
 	devices += [_virtual_solenoid(address) for address in sorted(VIRTUAL_SOLENOIDS)]
 	devices += [_aux_solenoid(address) for address in range(51, 67)]
+	devices += [_ticket_output(number) for number in sorted(TICKET_OUTPUTS)]
 	return devices
 
 
@@ -1607,7 +1777,7 @@ def _lamp(address: int) -> dict[str, Any]:
 			{"namespace": "manual.address", "value": f"LP. #{address}"},
 		],
 		"availability": "used",
-		"provenance": provenance(*(SCRIPT_REFS if address in LAMP_POSITIONS else MANUAL_REFS)),
+		"provenance": provenance(*(SCRIPT_REFS if address in LAMP_POSITIONS else MANUAL_REFS), RT_LAMP),
 	}
 	notes = [
 		f"Printed lamp-matrix row {row} (ground transistor {transistor}), column {column} ({ic}). "
@@ -1630,19 +1800,15 @@ def _lamp(address: int) -> dict[str, Any]:
 			"retained table's AllLamps collection contains no object for it."
 		)
 		device["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
+		device["roles"] = ["cabinet.start" if address == 1 else "cabinet.tournament"]
 	elif address in BACK_PANEL_LAMPS:
 		physical["location"] = "back panel"
 		notes.append(
-			"A back-panel device, not a playfield insert. Printed page 91 (Back Panel Assembly) lists it "
+			"On the back panel behind the playfield, not an insert. Printed page 91 (Back Panel Assembly) lists it "
 			"among ITEM 3 (seven #44 Red sockets labelled LP. 33 to LP. 39) or ITEM 4 (three #44 Green "
-			"sockets labelled LAMP 78 to LAMP 80), and the Lamp Locations page's own back-panel inset draws "
-			"all ten with the grey 'Lamps on Back Panel' shading and counts them in its own note: 'THERE ARE "
-			"10 LAMPS (7 RED / 3 GREEN) LOCATED ON THE BACK PANEL.' The retained table does model a Light "
-			"object for each at the extreme rear edge of the playfield (normalized y between 0.020 and "
-			"0.022) as a visual proxy; those coordinates are recorded in the retained geometry dump and are "
-			"deliberately not promoted to playfield placements."
+			"sockets labelled LAMP 78 to LAMP 80), and the Lamp Locations page counts them in its own note: 'THERE ARE "
+			"10 LAMPS (7 RED / 3 GREEN) LOCATED ON THE BACK PANEL.'"
 		)
-		device["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 	else:
 		if address in (24, 32, 40, 48, 56, 64, 72):
 			notes.append(
@@ -1668,7 +1834,8 @@ def _lamp(address: int) -> dict[str, Any]:
 				"verbatim in the excerpt; the disagreement is about a bulb type, not an address, and is not "
 				"resolved here."
 			)
-		device["spatial"] = located(f"lamp.{address}", "emitter", LAMP_POSITIONS[address], *GEOMETRY_REFS)
+		if not measured_elsewhere("lamp", address):
+			device["spatial"] = located(f"lamp.{address}", "emitter", LAMP_POSITIONS[address], *GEOMETRY_REFS)
 	physical["notes"] = " ".join(notes)
 	device["physical"] = physical
 	device["wiring"] = {
@@ -1699,23 +1866,22 @@ def gi_outputs() -> list[dict[str, Any]]:
 			"aliases": [{"namespace": "pinmame.gi", "value": "0"}],
 			"availability": "used",
 			"physical": {
+				"quantity": 55,
+				"location": "Playfield, right ramp and back panel; two more bulbs in the coin door",
 				"notes": (
 					"Stern S.A.M. has exactly one general-illumination channel: sam.c sets coreGlobals.nGI = 1 "
 					"and drives coreGlobals.gi[0] from bit 0 of the latch at I/O address 0x0240002B with its "
-					"own comment 'Bit 0 drives GI relay'. There is no per-string channel, so every physical "
-					"illumination string behind the relay switches together. The retained known-working script "
-					"matches that shape: its UpdateGI ignores the string number entirely and switches one GI "
-					"collection of 85 members plus an empty GI2 collection. This manual prints no general-"
-					"illumination bulb table anywhere. What it does state is that ten clear #44 sockets on the "
-					"back panel are G.I. rather than matrix lamps (printed page 91 ITEM 2, QTY. 10, plus the "
-					"Lamp Locations note 'THE TOP TEN CLEAR BULBS ARE G.I.s; NOT CONTROL LAMPS') and that the "
-					"three LED modules on the right ramp are also G.I. ('THE 3 LEDS MODULES ON THE RIGHT RAMP "
-					"ARE G.I.s; NOT CONTROL LAMPS'). The playfield G.I. bulb inventory is spread across the "
-					"Section 4 assembly pages and was not exhaustively enumerated in this pass, so no bulb "
-					"quantity and no placement set is asserted and this record carries no spatial key."
+					"own comment 'Bit 0 drives GI relay'. The relay, RLY1 on the I/O power driver board, feeds four fused circuits "
+					"of 5.7 V AC (PDF 123), so all of them switch together. "
+					"Circuit 1 (F1, J15-P6 BRN-WHT to J15-P1 WHT-BRN): 11 bulbs at the playfield's upper left and the 2 ship spot lights, emitters 1-13. "
+					"Circuit 2 (F2, J15-P7 YELLOW to J15-P2 WHT-YEL): 12 bulbs at the right and the chest's spot light, emitters 14-26. "
+					"Circuit 3 (F3, J15-P8 GREEN to J15-P3 WHT-GRN): 10 bulbs on the back panel, emitters 27-36, the 3 LED modules of the right ramp, emitters 37-39, and the coin door's "
+					"bulbs, two on US doors and three on European ones, which are counted, not placed. "
+					"Circuit 4 (F4, J15-P9 VIOLET to J15-P4 WHT-VIO): 16 bulbs at the middle left and the lower playfield, emitters 40-55. "
+					"The bulbs are #44; the page says that those above the playfield are #555, and the ramp's are LED modules 112-5026-00 (PDF 112-113)."
 				)
 			},
-			"provenance": provenance(CORE_SOURCE, MANUAL_SOURCE, VPX_SCRIPT_SOURCE, status="observed"),
+			"provenance": provenance(CORE_SOURCE, MANUAL_SOURCE, VPX_SCRIPT_SOURCE),
 		}
 	]
 
@@ -1737,188 +1903,140 @@ def displays() -> list[dict[str, Any]]:
 # --- Mechanisms, relationships and conflicts -----------------------------------------------------
 
 
+def _switches(*addresses: int) -> list[str]:
+	return [f"switch.{'flipper' if address > 80 else 'matrix'}-{address}" for address in addresses]
+
+
+def _coils(*addresses: int) -> list[str]:
+	return [f"solenoid.{address}" for address in addresses]
+
+
+def _mechanism(identifier: str, label: str, kind: str, coils: tuple[int, ...], switches: tuple[int, ...], behavior: str, *sources: str, positions: list[dict[str, Any]] | None = None, assembly: str = "") -> dict[str, Any]:
+	item: dict[str, Any] = {
+		"id": identifier, "label": label, "kind": kind, "actuators": _coils(*coils), "sensors": _switches(*switches), "behavior": behavior,
+		"provenance": provenance(MANUAL_SOURCE, CORE_SOURCE, *sources),
+	}
+	if positions:
+		item["positions"] = positions
+	if assembly:
+		item["assembly_part_number"] = assembly
+	return item
+
+
 def mechanisms() -> list[dict[str, Any]]:
+	optional = _mechanism(
+		"mech.optional-devices", "Optional coin meter, ticket dispenser and ticket meter", "other", (24,), (),
+		"Coil Q24 (5 V) is wired to an optional coin meter in the coin door (PDF 165); in the retained gameplay probe the ROM pulses it once per coin. The optional ticket dispenser and ticket "
+		"meter hang on the auxiliary driver board 520-5068-01 in the backbox: #33 is the dispenser's drive signal, #35 its switched ground and #34 the ticket meter, and the dispenser reports "
+		"the notch between two tickets on dedicated switch D-19. PinMAME publishes no state for these three outputs. The game's knocker is a sound; no knocker coil is fitted (PDF 43).",
+		RT_COIL, RT_PLAY,
+	)
+	optional["actuators"] += [f"output.ticket.{number}.{item[0]}" for number, item in sorted(TICKET_OUTPUTS.items())]
+	optional["sensors"] = ["switch.service-d19"]
 	return [
-		{
-			"id": "mech.ball-trough",
-			"label": "Four-Ball Trough",
-			"kind": "kicker",
-			"actuators": ["solenoid.1"],
-			"sensors": [
-				"switch.matrix-18",
-				"switch.matrix-19",
-				"switch.matrix-20",
-				"switch.matrix-21",
-				"switch.matrix-22",
-			],
-			"behavior": (
-				"A four-ball trough below the playfield. The manual prints its four position switches as "
-				"TROUGH #4 (L), #3, #2 and #1 (R) at public 18, 19, 20 and 21, and prints them as two "
-				"different constructions on the same page: #4, #3 and #2 are mechanical switches "
-				"(180-5119-02) while #1 is an opto pair annotated (VUK OPTO) with transmitter and receiver "
-				"parts 515-0173-00 and 515-0174-00. A fifth address, public 22, is a second opto pair "
-				"annotated (STACK OPTO) and named TROUGH JAM in italics; it sits in the trough's own exit "
-				"path rather than at a ball rest position. Solenoid 1 (Trough Up-Kicker, 26-1200) lifts one "
-				"ball out to the shooter lane. The retained known-working script models the whole assembly as "
-				"one cvpmBallStack (bsTROUGH.InitSw 0,21,20,19,18,0,0,0 with InitKick BallRelease and "
-				"Balls = 4) and asserts the jam opto as a pulse from inside SolTrough (vpmTimer.PulseSw 22), "
-				"which is the ball crossing that opto as it leaves rather than the coil actuating the switch. "
-				"None of the five switches has its own object in the retained table, so all five placements "
-				"are documented projections onto the trough's own ball-release kicker. Default state at rest "
-				"with a full trough is all four position switches made; solenoid 1 is a single pulse per "
-				"ball, not a hold."
-			),
-			"positions": [
+		_mechanism(
+			"mech.ball-trough", "Four-Ball Trough", "kicker", (1,), (18, 19, 20, 21, 22),
+			"A trough below the apron holds the game's four balls in a row that slopes down to the right (PDF 91). The three upper balls rest on roller micro switches 18, 19 and 20. The lowest ball "
+			"rests in the up-kicker, where the opto pair 21 sees it; the opto pair 22 above it sees a second ball that is stacked there. Coil 1 lifts the lowest ball into the shooter lane, "
+			"and the others roll down one place, so that 18 opens. With all four balls home 18, 19, 20 and 21 are closed and 22 is open. The ball works the switches, never the coil. In the switch "
+			"test the ROM pulses coil 1 twice while 22 is held closed, as it does to clear a jam. The retained script models the trough as one ball stack and pulses 22 as each ball leaves.",
+			VPX_SCRIPT_SOURCE, RT_PLAY, *SWITCH_TEST_SOURCES.values(), assembly="500-6318-14-ND",
+			positions=[
 				{"id": "trough.ball-4", "label": "Trough #4 (left, furthest from the kicker)", "sensors": ["switch.matrix-18"]},
 				{"id": "trough.ball-3", "label": "Trough #3", "sensors": ["switch.matrix-19"]},
 				{"id": "trough.ball-2", "label": "Trough #2", "sensors": ["switch.matrix-20"]},
-				{"id": "trough.ball-1", "label": "Trough #1 (right, at the kicker)", "sensors": ["switch.matrix-21"]},
-				{"id": "trough.jam", "label": "Trough Jam / stack opto in the exit path", "sensors": ["switch.matrix-22"]},
+				{"id": "trough.ball-1", "label": "Trough #1 (right, in the up-kicker)", "sensors": ["switch.matrix-21"]},
+				{"id": "trough.jam", "label": "Trough Jam (a ball stacked above the up-kicker's)", "sensors": ["switch.matrix-22"]},
 			],
-			"provenance": provenance(*SCRIPT_REFS),
-		},
-		{
-			"id": "mech.auto-launch",
-			"label": "Auto Launch",
-			"kind": "kicker",
-			"actuators": ["solenoid.2"],
-			"sensors": ["switch.matrix-23"],
-			"behavior": (
-				"A 23-800 auto-launch coil in the shooter lane, fired by the ROM to put a served ball into "
-				"play without the player pulling the plunger. Public switch 23 (Shooter Lane, 180-5157-00) "
-				"reports the ball waiting in the lane. The retained script wires solenoid 2 to a "
-				"cvpmImpulseP plunger (PlungerIM.AutoFire) at the plunger's own position. The coil does not "
-				"actuate the switch: the ball resting on the lane switch is what closes it, and launching "
-				"releases it."
-			),
-			"provenance": provenance(*SCRIPT_REFS),
-		},
-		{
-			"id": "mech.top-center-vuk",
-			"label": "Top Center Vertical Up-Kicker",
-			"kind": "kicker",
-			"actuators": ["solenoid.3"],
-			"sensors": ["switch.matrix-9"],
-			"behavior": (
-				"A vertical up-kicker at the top centre of the playfield, coil 26-1200 on public solenoid 3, "
-				"with public switch 9 (Top Center VUK, 180-5119-02-family part 180-5209-00) reporting a ball "
-				"held in the kicker's own cup. The switch cell carries the manual's D.O.T.S. annotation, "
-				"which the Lamp Locations page defines as 'Diode On Terminal Strip' -- a wiring note, not a "
-				"construction type. The retained script models it as a cvpmBallStack kicker (bsL.InitSw 0, 9 "
-				"with InitKick sw9, 89, 20), so the ball is captured, held on the switch, and then kicked "
-				"upward at a steep angle."
-			),
-			"provenance": provenance(*SCRIPT_REFS),
-		},
-		{
-			"id": "mech.pop-bumper-eject",
-			"label": "Pop Bumper Eject Hole",
-			"kind": "kicker",
-			"actuators": ["solenoid.18"],
-			"sensors": ["switch.matrix-56"],
-			"behavior": (
-				"An eject hole in the pop-bumper area: public switch 56 (Pop Eject, 180-5186-01) reports a "
-				"ball in the hole and public solenoid 18 (Pop Bumper Eject, 26-1200) ejects it. The retained "
-				"script models it as a saucer (bsPOP.InitSaucer sw56, 56, 75, 8), so the ball is held on the "
-				"switch until the ROM fires the coil. This is the ejector for the hole beside the three pop "
-				"bumpers, not the pop bumpers themselves, whose own coils are public 9, 10 and 11."
-			),
-			"provenance": provenance(*SCRIPT_REFS),
-		},
-		{
-			"id": "mech.treasure-chest",
-			"label": "Treasure Chest",
-			"kind": "toy",
-			"actuators": ["solenoid.4", "solenoid.19", "solenoid.20"],
-			"sensors": ["switch.matrix-3", "switch.matrix-6"],
-			"behavior": (
-				"A hinged treasure chest on the right side of the playfield that opens its lid to accept a "
-				"ball and locks it. Public solenoid 4 (Chest Lid, 27-1400) opens and closes the lid; the "
-				"retained script's SolChest drops the ChestOpen wall while raising ChestClosed and a "
-				"companion timer rotates the chest Primitive from RotX 0 to 66 degrees in 3-degree steps, so "
-				"the lid is a flap that swings up rather than a cover that slides. Public solenoid 19 (Chest "
-				"Kicker, 26-1200) releases a locked ball: the script's SolChestExit raises and lowers the "
-				"ChestPin wall at the chest exit. Public switch 3 (Hit Chest) is an opto pair in front of the "
-				"chest that registers a shot at it; public switch 6 (Chest Lock, 180-5119-02, above "
-				"playfield) registers a ball actually captured inside. Public solenoid 20 (Flash: Chest, one "
-				"#89 bulb) is the chest's own flasher. Neither coil actuates either switch: the ball does. "
-				"Default state is lid closed with the release pin up."
-			),
-			"positions": [
-				{"id": "chest.closed", "label": "Lid closed", "sensors": []},
-				{"id": "chest.open", "label": "Lid open", "sensors": []},
-				{"id": "chest.locked", "label": "Ball captured inside", "sensors": ["switch.matrix-6"]},
+		),
+		_mechanism(
+			"mech.auto-launch", "Auto Launch", "kicker", (2,), (23,),
+			"Coil 2 (23-800) strikes the ball that waits on shooter-lane switch 23 and shoots it into play; the player can also plunge it by hand. The ball resting in the lane closes the switch, "
+			"and the shot opens it.",
+			VPX_SCRIPT_SOURCE,
+		),
+		_mechanism(
+			"mech.top-center-vuk", "Top Center Vertical Up-Kicker", "kicker", (3,), (9,),
+			"A hole at the rear centre of the playfield. A ball in it closes switch 9, and coil 3 (26-1200) kicks it up into the tube of a wire ramp (PDF 114). In the retained gameplay probe the ROM "
+			"fires the coil about 1.5 s after the switch closes and tries again about 1.7 s later while it stays closed.",
+			VPX_SCRIPT_SOURCE, RT_PLAY,
+		),
+		_mechanism(
+			"mech.pop-bumper-eject", "Pop Bumper Eject Hole", "kicker", (18,), (56,),
+			"An eject hole beside the pop bumpers: \"Ball is stopped in the Eject Hole and kicked out into the three Bumpers\" (PDF 99). The ball closes switch 56; in the retained gameplay probe the "
+			"ROM fires coil 18 (26-1200) about 2.4 s later.",
+			VPX_SCRIPT_SOURCE, RT_PLAY, assembly="500-6511-01-ND",
+		),
+		_mechanism(
+			"mech.treasure-chest", "Treasure Chest", "toy", (4, 19, 20), (3, 6),
+			"A chest on the right side of the playfield with a hinged lid. The opto pair 3 in its front plastic counts the balls that hit it. A ball can also come to rest under it, where it closes "
+			"micro switch 6 and is stopped by an up/down post: \"Ball can be stopped (locked) under ('in') the Treasure Chest awaiting Display Effects\" (PDF 98). A spring below the plunger's "
+			"retaining ring holds that post up; coil 19 pulls it down and lets the ball roll out, and the retained script drops its post wall the same way. Coil 4 pulls the lid open through a "
+			"link, and the lid falls shut when the coil goes off (PDF 100-101). In the retained gameplay probe, after five hits on 3, the ROM opened the lid about 0.8 s after 6 closed and held "
+			"it for about 5 s, and it pulled the post down about 1 s after 6 opened. Coil 20 is the chest's flash lamp, and the seven HEART LEDs (lamps 24, 32, 40, 48, 56, 64 and 72) sit on a "
+			"board in the chest behind a light pipe. At rest the lid is shut and the post is up.",
+			VPX_SCRIPT_SOURCE, RT_PLAY, assembly="500-7003-00",
+			positions=[
+				{"id": "chest.closed", "label": "Lid closed (coil 4 off)", "sensors": []},
+				{"id": "chest.open", "label": "Lid open (coil 4 on)", "sensors": []},
+				{"id": "chest.locked", "label": "Ball held under the chest", "sensors": ["switch.matrix-6"]},
 			],
-			"provenance": provenance(*SCRIPT_REFS),
-		},
-		{
-			"id": "mech.plunder-disc",
-			"label": "Plunder Spinning Disc",
-			"kind": "rotary",
-			"actuators": ["solenoid.6", "solenoid.23"],
-			"sensors": [
-				"switch.matrix-4",
-				"switch.matrix-11",
-				"switch.matrix-42",
-				"switch.matrix-43",
-				"switch.matrix-44",
-				"switch.matrix-45",
-				"switch.matrix-46",
-				"switch.matrix-47",
+		),
+		_mechanism(
+			"mech.plunder-disc", "Plunder Spinning Disc", "rotary", (6, 23), (4, 11, 42, 43, 44, 45, 46, 47),
+			"A motor-driven disc at the rear left, at the end of the left ramp, with six stand-up targets 42-47 around it (PDF 108). Coil 6 is its 12 V motor and runs it for as long as the output is "
+			"on. No switch reports the disc's angle. The ball enters through the opto pair 11 and leaves through the opto pair 4. Post 23 keeps it in: \"the Up/Down Post is energized to prevent the "
+			"ball from exiting for a predetermined time period then drops back down to allow the ball to exit\" (PDF 109). In the retained gameplay probe the ROM starts the motor when the left "
+			"ramp's gate 10 is passed, raises the post the moment 11 is crossed, holds it for about 3.3 s and pulses the motor meanwhile. At rest the disc stands still and the post is down.",
+			VPX_SCRIPT_SOURCE, RT_PLAY,
+		),
+		_mechanism(
+			"mech.black-pearl-ship", "Sinking Ship", "motorized", (5, 21, 27, 28, 29, 32), (61, 62, 63),
+			"A model ship at the rear left that a 24 V, 12 RPM gear motor under the playfield lowers into a hole and raises again through a linkage and a clutch (PDF 103-106). Coil 21 runs the motor and "
+			"relay 27 sets the direction: on, the ship sinks; off, it rises. The manual's ship test says that the relay is on in both directions, but the ROM's own ship test drives it "
+			"only for sinking, twice in the retained run, and the retained script reads it the same way. Micro switch 63 is closed while the ship is up (home) and 62 while it is fully sunk; "
+			"between them neither is closed. The ROM stops the motor when the switch of the end it runs to closes. "
+			"The two masts fold. Coil 5 in the hull raises the sails, which a latch then holds up, and the small coil 28 releases the latch so that they drop. To sink the ship the ROM fires 5 together "
+			"with the motor, which takes the load off the latch, fires 28 while 5 is still on and lets it go after 5, so the sails fold while the ship goes down. Once the ship is home "
+			"again and 63 closes, the ROM fires 5 to raise the sails. A ship that sinks with its sails up gets stuck, and the clutch keeps the motor from burning out (PDF 41). "
+			"At power-up the ROM runs the motor upwards until 63 closes and then raises the sails. When the ship is sunk a spring post, which is no output, rises in the hole so that the shot at the "
+			"Kraken counts (PDF 103). The opto pair 61 sees a ball in the lane under the ship. Post 29 rises in that lane past the gate and stops the ball (PDF 97); its spring brings it down again. "
+			"Lamp output 32 flashes at the ship.",
+			VPX_SCRIPT_SOURCE, RT_SHIP, RT_PLAY,
+			positions=[
+				{"id": "ship.home", "label": "Home (up, sails raised)", "sensors": ["switch.matrix-63"], "description": "Rest position. The ROM raises the sails here with coil 5."},
+				{"id": "ship.travelling", "label": "Travelling between the ends", "sensors": [], "description": "Neither limit switch is closed. Relay 27 is on while the ship sinks and off while it rises."},
+				{"id": "ship.fully-sunk", "label": "Fully sunk (down, sails folded)", "sensors": ["switch.matrix-62"], "description": "The lower end of the travel."},
 			],
-			"behavior": (
-				"A motorised disc at the rear left of the playfield, ringed by six stand-up targets. Public "
-				"solenoid 6 (Plunder Disk Motor, 'Motor 12V', part 511-5024-04) spins the disc "
-				"continuously while asserted; it is a motor output, not a pulsed coil, and the manual prints "
-				"it in the High Current group alongside the coils. The disc has no position sensor of any "
-				"kind: no printed switch reports its angle and the retained script drives it as a "
-				"cvpmTurnTable (mDISC.InitTurnTable Plunder, 20, SpinUp 1000, SpinDown 10) whose visible "
-				"rotation is a free-running timer stepping RotatingPlatform.RotZ by 7 degrees, so a "
-				"recreation gets speed but not phase. Public switch 11 (Plunder Enter) and public switch 4 "
-				"(Plunder Exit) are both opto pairs at the entrance and exit and are how the ROM knows a "
-				"ball is on the disc; the retained script keeps its own BallinSpin counter off exactly those "
-				"two. Public switches 42 to 47 (Plunder 1 to Plunder 6, 180-5133-02, above playfield) are "
-				"the six stand-up targets around the disc. Public solenoid 23 (Plunder Pin, 22-900) is a "
-				"retractable post at the disc; the retained script raises and lowers its TortugaPost wall. "
-				"None of the coils actuates any of the switches."
-			),
-			"provenance": provenance(*SCRIPT_REFS),
-		},
-		{
-			"id": "mech.black-pearl-ship",
-			"label": "Sinking Ship",
-			"kind": "motorized",
-			"actuators": ["solenoid.5", "solenoid.21", "solenoid.27", "solenoid.28", "solenoid.29", "solenoid.32"],
-			"sensors": ["switch.matrix-61", "switch.matrix-62", "switch.matrix-63"],
-			"behavior": (
-				"The machine's headline mechanism: a model ship at the rear left that rotates about its "
-				"beam to dive bow-down through a series of positions as the player sinks it, with its masts "
-				"folding forward as it goes. It is driven by a 24 volt motor (public solenoid 21, Ship "
-				"Motor, part 041-5101-00) whose direction is set by a separate relay PCB (public solenoid "
-				"27, Ship Motor Relay, part 511-5024-03) rather than by reversing the motor output itself: "
-				"the retained script's SolShipMotor only enables the position timer while SolMotorDir sets "
-				"the sign the timer steps by, so a recreation must read 27 to know which way 21 will travel. "
-				"Two limit switches report the ends of travel, both 180-5189-00 below the playfield: public "
-				"switch 63 (Ship Home) at the upright rest position and public switch 62 (Ship Fully Sunk) "
-				"at the far end. Between the two ends neither switch is made, so the mechanism reports three "
-				"distinguishable states, not a continuous position. Public switch 61 (Ship Made) is a "
-				"separate opto pair in the ship's own shot path, not a position sensor. Two more coils act "
-				"on the sails rather than the hull: public solenoid 5 (Raise Sails, 26-1200) and public "
-				"solenoid 28 (Lower Sails Latch, 29-1400) set the mast attitude, and the retained script "
-				"only accepts either while the hull is at home (both subs test If ShipPos = 0). Public "
-				"solenoid 29 (Ship Pin, printed 'UP POST', 26-1200) is a retractable post in front of the "
-				"ship, and public solenoid 32 (Flash: Ship, one #89 bulb) is its flasher. Startup and reset "
-				"behavior: the retained script sets Controller.Switch(63) = 1 at load, so the ship rests at "
-				"home with the home switch made and the sails latched down. The motor does not actuate "
-				"either limit switch through the coil; the hull reaching the end of travel closes it."
-			),
-			"positions": [
-				{"id": "ship.home", "label": "Home (upright, sails down)", "sensors": ["switch.matrix-63"], "description": "Rest position. The retained script's own position counter reads 0 here and both sails coils are only accepted in this state."},
-				{"id": "ship.travelling", "label": "Travelling between the ends", "sensors": [], "description": "Neither limit switch is made. The retained script steps an internal counter through two intermediate sink attitudes here, which is table modelling rather than reported hardware state."},
-				{"id": "ship.fully-sunk", "label": "Fully sunk", "sensors": ["switch.matrix-62"], "description": "Far end of travel, reported by the Ship Fully Sunk limit switch."},
-			],
-			"provenance": provenance(*SCRIPT_REFS),
-		},
+		),
+		_mechanism(
+			"mech.flippers", "Two Flippers", "other", (15, 16), (81, 82, 83, 84),
+			"Two flippers with one coil each (23-1100). The CPU reads the cabinet buttons 84 (left) and 82 (right) and drives coils 15 and 16 itself; in the retained gameplay probe each coil is on for "
+			"as long as its button is held. The end-of-stroke switches 83 and 81 are normally closed and open about 1/16 in. when the flipper is energized (PDF 127). PinMAME derives their public "
+			"state from the buttons.",
+			VPX_SCRIPT_SOURCE, RT_PLAY,
+		),
+		_mechanism(
+			"mech.pop-bumpers", "Three Pop Bumpers", "other", (9, 10, 11), (30, 31, 32),
+			"Three pop bumpers at the rear right: coil 9 with switch 30 at the left, 10 with 31 at the right, and 11 with 32 at the bottom, nearest the player (PDF 11 and 95). In the retained gameplay "
+			"probe the ROM fires each coil the moment its switch closes. The retained script pulses 30 from the bottom bumper, 31 from the left and 32 from the right one, "
+			"a defect of the table; the ROM's names and three pages of the manual agree on the factory order. Lamp 27 lights an LED module in each cap.",
+			VPX_SCRIPT_SOURCE, RT_SWITCH, RT_COIL, RT_PLAY,
+		),
+		_mechanism(
+			"mech.slingshots", "Slingshots", "other", (25, 26), (26, 27),
+			"Left slingshot: coil 25 with switch 26; right slingshot: coil 26 with switch 27. Each has two blade switches behind the rubber, wired as one, with a diode on one of them (PDF 94). In the "
+			"retained gameplay probe the ROM fires each coil the moment its switch closes.",
+			VPX_SCRIPT_SOURCE, RT_PLAY, assembly="500-5849-00-ND",
+		),
+		_mechanism(
+			"mech.ramps", "Left Ramp, Jack Scoop and Right Ramp", "other", (), (10, 12, 13, 14, 57, 60),
+			"The left ramp starts with gate switch 10 and ends at the spinning disc; a one-way gate keeps the ball from rolling back (PDF 110). The Jack scoop turns the ball around and sends it over "
+			"the right wire ramp, where it passes switch 57 (PDF 111). The right plastic ramp carries the three top lanes with switches 12, 13 and 14 and, in its "
+			"middle, the skill-shot hole marked PARLAY, below which the opto pair 60 sees the ball (PDF 112-113 and 117).",
+			RT_SWITCH,
+		),
+		optional,
 	]
 
 
@@ -1929,61 +2047,13 @@ def relationships() -> list[dict[str, Any]]:
 			"kind": "relay_gated",
 			"source": "solenoid.27",
 			"destination": "solenoid.21",
-			"provenance": provenance(*SCRIPT_REFS),
+			"provenance": provenance(*SCRIPT_REFS, RT_SHIP),
 		}
 	]
 
 
 def conflicts() -> list[dict[str, Any]]:
 	return [
-		{
-			"id": "conflict.flasher-back-panel-bulb-count",
-			"path": "outputs[binding.device=22,30]",
-			"description": (
-				"The manual disagrees with itself about how its five flasher bulbs are split between the "
-				"playfield and the back panel. The Coils Detailed Chart Table prints public solenoid 22 as "
-				"FLASH: REAR CENTER (X2) and public solenoid 30 as FLASH: BACK RIGHT [X3], both #89 bulbs. "
-				"The Coil & Flash Lamp Locations page draws one 22 callout and one 30 callout inside its "
-				"back-panel inset with the grey 'Coils / Flash Lamps on Back Panel' shading, plus one 22 and "
-				"two 30 callouts on the playfield plan -- which adds up to both printed quantities. But "
-				"printed page 91 (Back Panel Assembly, Individual Parts Only) lists exactly two #89 sockets "
-				"on the back panel as its ITEM 5 (QTY. 2) and labels both of them Q22 FLASH, with no Q30 "
-				"socket drawn or listed anywhere on the page. The two pages cannot both be right. The "
-				"retained known-working table is consistent with page 91 for address 22 (two co-located F22 "
-				"Light objects at the playfield's own rear edge, normalized y 0.019 and 0.020) but also adds "
-				"a third F22 light further onto the playfield, and for address 30 it models two playfield "
-				"lights plus a co-located pair at the rear edge -- so it reproduces both readings at once and "
-				"settles nothing. This record follows page 91's explicit parts list for address 22 and gives "
-				"it a controlled cabinet_or_service spatial record with quantity 2. For address 30 no "
-				"placement set can be produced whose count matches the printed quantity of three without "
-				"choosing a side, so that record carries no spatial key at all. Resolution path: a "
-				"photograph or lamp test of an unrestored machine's back panel showing how many #89 sockets "
-				"are fitted and which driver each is wired to. Unresolved."
-			),
-			"source_refs": [MANUAL_SOURCE, VPX_TABLE_SOURCE],
-		},
-		{
-			"id": "conflict.pop-bumper-position-naming",
-			"path": "inputs[binding.device=30,31,32]; outputs[binding.device=9,10,11]",
-			"description": (
-				"The manual names the three pop bumpers LEFT, RIGHT and BOTTOM consistently on both of its "
-				"own pages -- SW. #30/#31/#32 on the Switch Matrix Grid and #9/#10/#11 in the Coils Detailed "
-				"Chart Table -- and its Coil & Flash Lamp Locations plan draws the three coil callouts at the "
-				"bumper cluster's left, right and player-nearest positions in that order. The retained "
-				"known-working script binds them the other way: its three Bumper objects pulse switches 30, "
-				"31 and 32 in naive numeric order (Bumper1 -> 30, Bumper2 -> 31, Bumper3 -> 32), and those "
-				"objects sit at normalized (0.764, 0.290), (0.634, 0.219) and (0.843, 0.205), which makes the "
-				"script's LEFT bumper the player-nearest one and its BOTTOM bumper the rightmost. Only one "
-				"bijection between three names and three positions is geometrically coherent, and the "
-				"manual's two pages plus the table's own geometry agree on it against the script's identifier "
-				"ordering alone, so this record uses the manual's reading for all six placements. The "
-				"disagreement is recorded rather than silently resolved because the runtime script is "
-				"normally this project's authority for address semantics and it is the source being "
-				"overruled. Resolution path: a photograph of the physical playfield with the bumper harness "
-				"visible, or a coil test on real hardware. Unresolved."
-			),
-			"source_refs": [MANUAL_SOURCE, VPX_SCRIPT_SOURCE, VPX_TABLE_SOURCE],
-		},
 		{
 			"id": "conflict.coin-door-adjust-button-order",
 			"path": "inputs[binding.device=-2,-1]",
@@ -2036,20 +2106,7 @@ def drivers() -> list[dict[str, Any]]:
 
 # --- Definition ----------------------------------------------------------------------------------
 
-SPATIAL_GAPS = (
-	"outputs[binding.device=30] (pinmame.output.solenoid, FLASH: BACK RIGHT [X3]) has no spatial key: "
-	"the manual disagrees with itself about how its three #89 bulbs split between the playfield and the "
-	"back panel, so no placement set can match the printed quantity without picking a side. See "
-	"conflict.flasher-back-panel-bulb-count.",
-	"outputs[binding.device=0] (pinmame.output.gi, General Illumination Relay) has no spatial key: this "
-	"manual prints no general-illumination bulb table, so neither a bulb quantity nor a placement set "
-	"can be asserted. The ten back-panel G.I. sockets and the three right-ramp LED modules are the only "
-	"G.I. inventory it states; the playfield G.I. bulbs are spread across the Section 4 assembly pages "
-	"and were not exhaustively enumerated in this pass.",
-)
-
-
-def build() -> dict[str, Any]:
+def build(measured: dict[str, Any] | None = None) -> dict[str, Any]:
 	definition = {
 		"format": "pinmame-machine-definition",
 		"schema_version": 2,
@@ -2065,16 +2122,12 @@ def build() -> dict[str, Any]:
 		},
 		"coverage": {
 			"status": "partial",
-			"missing": ["polarity", "recreation_notes", "spatial_placement", "unresolved_conflicts"],
+			"missing": ["spatial_placement"],
 			"dimensions": {
-				"catalog_identity": "validated",
-				"address_enumeration": "validated",
-				"semantic_naming": "validated",
-				"physical_wiring": "conflicted",
-				"mechanisms": "validated",
-				"variant_coverage": "validated",
-				"recreation_knowledge": "observed",
-				"spatial_placement": "observed",
+				name: "observed" if name == "spatial_placement" else "validated"
+				for name in (
+					"address_enumeration", "catalog_identity", "mechanisms", "physical_wiring", "recreation_knowledge", "semantic_naming", "spatial_placement", "variant_coverage",
+				)
 			},
 		},
 		"controller": {
@@ -2089,9 +2142,12 @@ def build() -> dict[str, Any]:
 		"mechanisms": mechanisms(),
 		"relationships": relationships(),
 		"sources": source_records(),
-		"knowledge": {"path": KNOWLEDGE_PATH, "status": "partial"},
+		"knowledge": {"path": KNOWLEDGE_PATH, "status": "complete"},
 		"conflicts": conflicts(),
 	}
+	register.apply(definition, measured or register.measure(table_objects()))
+	drawing_callouts.apply_to_definition(definition, load_json(CALLOUT_PATH), CALLOUT_SOURCE)
+	register.share(definition)
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
@@ -2107,250 +2163,175 @@ def build() -> dict[str, Any]:
 	return definition
 
 
-def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
-	"""Summarize every spatial disposition so the promotion decision is auditable."""
-	located_inputs: list[int] = []
-	not_applicable_inputs: dict[str, list[int]] = {}
-	missing_inputs: list[int] = []
-	placement_count = 0
-	for device in definition["inputs"]:
-		address = int(device["binding"]["device"])
-		spatial = device.get("spatial")
-		if spatial is None:
-			missing_inputs.append(address)
-		elif spatial["status"] == "not_applicable":
-			not_applicable_inputs.setdefault(spatial["reason"], []).append(address)
-		else:
-			located_inputs.append(address)
-			placement_count += len(spatial["placements"])
-	located_outputs: list[dict[str, Any]] = []
-	not_applicable_outputs: dict[str, list[dict[str, Any]]] = {}
-	missing_outputs: list[dict[str, Any]] = []
-	for device in definition["outputs"]:
-		binding = {"group": device["binding"]["group"], "address": int(device["binding"]["device"])}
-		spatial = device.get("spatial")
-		if spatial is None:
-			missing_outputs.append(binding)
-		elif spatial["status"] == "not_applicable":
-			not_applicable_outputs.setdefault(spatial["reason"], []).append(binding)
-		else:
-			placement_count += len(spatial["placements"])
-			located_outputs.append(binding)
+def build_spatial_report(definition: dict[str, Any], measured: dict[str, Any]) -> dict[str, Any]:
+	"""The spatial audit: every count, every check and what rests on what."""
+	devices = [*definition["inputs"], *definition["outputs"], *definition["displays"]]
+	placed = [device for device in devices if (device.get("spatial") or {}).get("placements")]
+	placements = [place for device in placed for place in device["spatial"]["placements"]]
+	seed = load_json(CALLOUT_PATH)
+	callouts = drawing_callouts.summary(seed, drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed["limit"]), CALLOUT_PATH.relative_to(ROOT).as_posix(), _file_sha256(CALLOUT_PATH))
+	kept_back = register.held(measured["figures"])
+	numbers = {name: number for number, name in register.GI.items()}
 	return {
 		"format": "pinmame-spatial-blockers",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
-		"status": "partial",
-		"blockers": list(SPATIAL_GAPS),
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
 			"x": f"x/{PLAYFIELD_WIDTH}; 0=left, 1=right",
 			"y": f"y/{PLAYFIELD_HEIGHT}; 0=rear/backglass, 1=apron/player",
 		},
-		"extraction": {
-			"fail_closed": True,
-			"file_count": EXTRACTION_FILE_COUNT,
-			"manifest_algorithm": "Canonical JSON containing format/version and every extracted file as sorted relative POSIX path, byte size, and SHA-256.",
-			"manifest_sha256": EXTRACTION_MANIFEST_SHA256,
-			"manifest_uri": "external:pinmame-vpx-sources/stern/pirates-of-the-caribbean-2006/extracted-vpxtool.manifest.json",
-			"source_ref": VPX_EXTRACTION_SOURCE,
-			"total_bytes": EXTRACTION_TOTAL_BYTES,
-			"vpxtool_version": "vpxtool",
-		},
 		"source_hashes": {
 			"embedded_script_sha256": SCRIPT_SHA256,
 			"manual_sha256": MANUAL_SHA256,
 			"table_sha256": TABLE_SHA256,
+			"extraction_manifest_sha256": EXTRACTION_MANIFEST_SHA256,
+			"geometry_dump_sha256": VPX_GEOMETRY_SHA256,
+			"callout_seed_sha256": _file_sha256(CALLOUT_PATH),
 		},
-		"placement_count": placement_count,
-		"resolved_input_addresses": sorted(located_inputs),
-		"resolved_output_bindings": sorted(located_outputs, key=lambda item: (item["group"], item["address"])),
-		"not_applicable_inputs": {reason: sorted(addresses) for reason, addresses in sorted(not_applicable_inputs.items())},
-		"not_applicable_outputs": {
-			reason: sorted(bindings, key=lambda item: (item["group"], item["address"]))
-			for reason, bindings in sorted(not_applicable_outputs.items())
+		"placed_device_count": len(placed),
+		"placement_count": len(placements),
+		"validated_placement_count": sum(place["provenance"]["status"] == "validated" for place in placements),
+		"not_applicable_device_count": sum((device.get("spatial") or {}).get("status") == "not_applicable" for device in devices),
+		"drawing_callout_check": callouts,
+		"register": register.report(measured),
+		"projections": {
+			"trough switches (18-20) and up-kicker (coil 1, switches 21 and 22)": "The centre of the ball that rests at the switch, on the line of the trough's slot in the board. Both opto beams of the up-kicker watch the same ball's place, one above the other.",
+			"autoplunger (coil 2)": "Shooter-lane switch 23, where the ball it strikes rests.",
+			"flipper end-of-stroke switches (81, 83)": "The flipper's shaft; the contacts sit on the flipper assembly below the board.",
+			"ship motor and limit switches (coil 21, switches 62 and 63)": "The middle of the motor frame below the ship; no single point on the frame is claimed for any of the three.",
+			"sails (coils 5 and 28)": "The ship's outline, whose middle stands for the two coils in the hull.",
+			"chest lid (coil 4)": "The lid's hinge edge, which the coil moves from below.",
+			"slingshots (25, 26), bumpers (9-11), flippers (15, 16), eject hole (18)": "The part the coil moves or clears, not the coil body.",
+			"back panel (lamps 33-39 and 78-80, G.I. emitters 27-36, one bulb each of flash lamps 22 and 30)": "The position along the panel, at the rear edge (y = 0).",
+			"raised G.I. lamps (emitters 12, 13, 26, 37, 38 and 39)": "The lamp above the playfield, seen from straight above.",
 		},
-		"projections": [
-			{"group": "pinmame.input.switch", "address": address, "reason": reason}
-			for address, reason in sorted(SWITCH_PROJECTIONS.items())
-		]
-		+ [
-			{"group": "pinmame.output.solenoid", "address": address, "reason": reason}
-			for address, reason in sorted(SOLENOID_PROJECTIONS.items())
+		"disclosures": [
+			"The drawings are pages of one manual and count as one source, so none of them checks another.",
+			"Six G.I. lamps stand above the playfield, where no drawing or bare board shows their place. Photographs of two machines, each with its own cameras, place the part that holds each of them: a hood's front screw, the rear screw "
+			"of the ramp's island, or the plate at a reflector's neck. register.lamp_offsets gives the way from there to the lamp and how far the lamp can stand from that place, with its basis.",
+			"Two measures of the cameras' uncertainty are given, and a place counts as validated only on the stricter one. On the less strict one, mixed, all six agree between the two machines within the limit. On the stricter one, worst, the rear island screw behind "
+			"the ramp's third lamp (emitter 39) and the plate of the chest's spot light (emitter 26) differ by 0.026, just beyond the limit of 0.025, and for the chest's spot light the cameras' uncertainty on one machine and the lamp's play add up to 0.0251. These two placements therefore stay observed.",
+			"The ramp's third lamp (emitter 39) lies under an opaque decal and shows on no photograph. Its place comes from the screw that holds its socket and from the manual's drawing of the socket.",
+			"The three reflectors can be turned on their brackets. Their plates stand 0.005 to 0.008 apart on the two photographed machines. Two independent readers read the rim of the chest's reflector (26) on both machines, but could not make out "
+			"the rims of the ship's two (12 and 13), except for one uncertain read. Their direction is a single reading made with the plates' places known, so these two placements stay observed.",
+			"The back panel stands upright at the rear edge, so its lamps differ in height rather than in y. Their x is measured on the G.I. page's drawing, and photographs of one machine put every one of them within 0.02 along the panel; "
+			"register.panel gives both positions and the difference for each.",
+			"The three upper trough switches rest on the size of a ball, the slot in the board and the manual's side view of the trough; no photograph shows them.",
+			"The relay board of the ship motor (27) is measured on the drawing of the underside; one photograph of an underside confirms it.",
+			"The coin door's G.I. bulbs are counted, not placed.",
 		],
-		"visual_review_cache": {
-			"root": "external:pinmame-manuals/rendered/stern.pirates-of-the-caribbean.2006/",
-			"transcription": {
-				"path": "external:pinmame-review-artifacts/pirates-of-the-caribbean-2006/manual-transcription.md",
-				"sha256": MANUAL_TRANSCRIPTION_SHA256,
-			},
-			"geometry": {
-				"path": "external:pinmame-review-artifacts/pirates-of-the-caribbean-2006/vpx-geometry.txt",
-				"sha256": VPX_GEOMETRY_SHA256,
-			},
-		},
-		"excluded_object_classes": list(EXCLUDED_LAMP_OBJECTS),
-		"unresolved": [
-			{"group": "pinmame.output.solenoid", "address": binding["address"]}
-			for binding in missing_outputs
-			if binding["group"] == "pinmame.output.solenoid"
-		]
-		+ [
-			{"group": "pinmame.output.gi", "address": binding["address"]}
-			for binding in missing_outputs
-			if binding["group"] == "pinmame.output.gi"
-		]
-		+ [{"group": "pinmame.input.switch", "address": address} for address in sorted(missing_inputs)],
+		"excluded_objects": list(EXCLUDED_LAMP_OBJECTS),
+		"unresolved_geometry": [
+			{"placements": [f"gi.0.emitter.{numbers[name]}" for name in sorted(names, key=numbers.get)], "reason": reason, "resolution_path": path}
+			for reason, path in (
+				(kept_back.get("spot-ship-left"), "Find photographs of two machines without the right ramp over the ship's spot lights, or taken from their open side, on which two readers can read the reflectors' rims, and place the lamps from them."),
+				(kept_back.get("spot-chest"), "Add photographs of a third machine that show the chest's reflector and the rear screw of the ramp's island among enough printed features, or measure both parts on a machine."),
+			)
+			if (names := [name for name in kept_back if kept_back[name] == reason])
+		],
+		"promotion_decision": (
+			"Partial: four of the 55 G.I. lamps stay observed, the ship's two spot lights (emitters 12 and 13), the chest's spot light (26) and the LED of the ramp's island (39). Every other used or optional device has a placement that a second "
+			"source confirms, or a disclosed projection onto such a part, or a controlled not-applicable record. The ROM's service tests name every switch, coil and "
+			"lamp and settle the bumpers' order; the drilled board and the coil location drawing settle where the bulbs of flash lamps 22 and 30 sit. No conflict is open."
+		),
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
+	figures = report["register"]
+	stability = figures["stability"]
+
+	def table(header: tuple[str, ...], rows: list[tuple[Any, ...]]) -> list[str]:
+		return ["| " + " | ".join(header) + " |", "| " + " | ".join("---" for _ in header) + " |", *("| " + " | ".join(str(cell) for cell in row) + " |" for row in rows), ""]
+
+	callouts = report["drawing_callout_check"]
 	lines = [
 		"# Pirates of the Caribbean (Stern, 2006) spatial review",
 		"",
-		f"Status: {report['status']}. The physical machine record is `partial` at "
-		"`machines/partial/stern/pirates-of-the-caribbean-2006.json`. Two output addresses carry no "
-		"spatial record at all and are named below; four unresolved conflicts and incomplete "
-		"recreation knowledge are recorded in the definition itself.",
+		f"{report['promotion_decision']}",
 		"",
-		"The matching source is the retained known-working `Pirates of the Caribbean (Stern 2006).vpx` at "
-		f"SHA-256 `{TABLE_SHA256}`. The retained extraction produced the embedded script at SHA-256 "
-		f"`{SCRIPT_SHA256}`; that embedded stream is the runtime and causality authority. Exact playfield "
-		f"bounds from the table's own `gamedata.json` are `{TABLE_BOUNDS}`, so every canonical coordinate "
-		f"is x/{PLAYFIELD_WIDTH} and y/{PLAYFIELD_HEIGHT} rounded to at most six fractional places. Note "
-		"the y divisor: this table is 2155 units tall, not the 2162 most WPC-era tables in this project "
-		"use.",
+		f"- Placed devices: {report['placed_device_count']}, placements: {report['placement_count']}, validated: {report['validated_placement_count']}",
+		f"- Devices with a controlled not-applicable record: {report['not_applicable_device_count']}",
+		f"- Coordinates: x/{PLAYFIELD_WIDTH} and y/{PLAYFIELD_HEIGHT} of the retained table (SHA-256 `{TABLE_SHA256}`)",
+		f"- Table objects confirmed by the manual's location drawings: {callouts['validated']} of {callouts['checked']} (`{callouts['seed']}`)",
+		f"- Measured places: `{figures['seed']}` and `{figures['camera_seed']}`, checked by `tools/pirates_of_the_caribbean_register.py`",
 		"",
-		"## Evidence decisions",
+		"## What the places stand for",
 		"",
-		"- The embedded script is the runtime address and causality authority; the Stern service manual is "
-		"the physical inventory, quantity, wiring and location authority; pinned PinMAME owns controller "
-		"topology; the retained table supplies geometry.",
-		"- This is a thin recreation by this project's standards: 1,229 extracted files and a 32,543-byte "
-		"script, against the 240-290 kB VPW-authored scripts several other games in this run used. It is "
-		"judged on what it actually models rather than promoted for being present. Where it models an "
-		"address with a plausibly placed object, that object is used; where it does not, no coordinate is "
-		"invented.",
-		"- Lamps 33-39 and 78-80 are back-panel devices per printed page 91 and the Lamp Locations page's "
-		"own back-panel inset, so all ten carry a controlled `cabinet_or_service` record even though the "
-		"retained table models a Light object for each at the extreme rear edge of the playfield "
-		"(normalized y 0.020 to 0.022). Those rear-edge coordinates are recorded in the retained geometry "
-		"dump and deliberately not promoted.",
-		"- Lamps 1 and 2 are cabinet button lamps: neither is drawn on the Lamp Locations playfield plan "
-		"and neither has an object in the retained table's `AllLamps` collection.",
-		"- The three pop bumpers are placed from the manual's own left/right/bottom naming and the "
-		"retained table's own geometry, which admit exactly one coherent bijection, rather than from the "
-		"retained script's naive numeric object ordering. See "
-		"`conflict.pop-bumper-position-naming`.",
-		"- Public solenoid 22 (`FLASH: REAR CENTER (X2)`) is a backbox device: printed page 91 lists two "
-		"`#89` sockets on the back panel and labels both `Q22 FLASH`. It carries a controlled "
-		"`cabinet_or_service` record with quantity 2.",
-		"- Public solenoids 33 to 66 are enumerated because `hw.custSol` is hardcoded 16 for every Stern "
-		"S.A.M. game, but nothing on this machine drives any of them; 33 is PinMAME's synthetic game-on "
-		"state and the rest are dead address space. All carry a controlled `virtual` or `unused` record.",
+		*(f"- {name}: {text}" for name, text in report["projections"].items()),
 		"",
-		"## Explicit projections",
+		"## Disclosures",
 		"",
-	]
-	for entry in report["projections"]:
-		lines.append(f"- {entry['group']} address {entry['address']}: {entry['reason']}")
-	lines += [
+		*(f"- {text}" for text in report["disclosures"]),
 		"",
-		"## Counts",
+		"## Unresolved geometry",
 		"",
-		f"- Placements: {report['placement_count']}",
-		f"- Located input addresses: {len(report['resolved_input_addresses'])}",
-		f"- Located output bindings: {len(report['resolved_output_bindings'])}",
-	]
-	for reason, addresses in report["not_applicable_inputs"].items():
-		lines.append(f"- Inputs with a controlled `{reason}` record: {len(addresses)}")
-	for reason, bindings in report["not_applicable_outputs"].items():
-		lines.append(f"- Outputs with a controlled `{reason}` record: {len(bindings)}")
-	lines += [
-		f"- Devices with no `spatial` key at all: {len(report['unresolved'])}",
+		*(f"- {', '.join(f'`{name}`' for name in item['placements'])}: {item['reason']}. Resolution path: {item['resolution_path']}" for item in report["unresolved_geometry"]),
 		"",
-		"## Named spatial gaps",
+		"The holders of these lamps on the two machines, and both tests:",
 		"",
-	]
-	for blocker in report["blockers"]:
-		lines.append(f"- {blocker}")
-	lines += [
+		*table(
+			("Emitter", "Holder", "First machine", "Second machine", "Apart", "Stricter test, one machine / between machines", "Less strict test"),
+			[
+				(number, held["holder"], *(f"x {place['x']:.3f}, y {place['y']:.3f} ({place['photographs']} photographs)" for place in held["holder_places"]), f"{held['holders_apart']:.3f}",
+				 *(f"{held[key]['one_machine']:.4f} / {held[key]['between_machines']:.3f}" for key in ("stricter", "less_strict")))
+				for number, name in figures["emitters"].items() if (held := figures["held_lamps"].get(name))
+			],
+		),
+		"## Lamps above the playfield",
 		"",
-		"## Excluded retained objects",
+		"Distances are in shares of the playfield's width and length. The limit is "
+		f"{figures['limit']}. \"Apart\" compares the holding part's place on the two machines; \"own\" is the cameras' uncertainty on one machine plus the lamp's play around its place.",
 		"",
-	]
-	for entry in report["excluded_object_classes"]:
-		lines.append(f"- {entry}")
-	lines += [
+		*table(
+			("Emitter", "Lamp", "Way from the holder", "Lamp's play", "Own, strict / less strict", "Apart, strict / less strict"),
+			[
+				(number, name, f"{lamp['dx']:+.3f}, {lamp['dy']:+.3f}", f"{lamp['allowance']:.3f}",
+				 " / ".join(f"{stability[name][key] + lamp['allowance']:.3f}" for key in ("worst", "mixed")), " / ".join(f"{stability[name + '-2'][key]:.3f}" for key in ("apart_worst", "apart_mixed")))
+				for number, name in figures["emitters"].items() if (lamp := figures["lamp_offsets"].get(name))
+			],
+		),
+		*(f"- {name}: {lamp['basis']}." for name, lamp in figures["lamp_offsets"].items()),
 		"",
-		"## Promotion decision",
+		"## Back panel",
 		"",
-		"Promotion to `author_ready` is refused. Two output addresses have no spatial record, two "
-		"conflicts remain unresolved (`conflict.flasher-back-panel-bulb-count`, "
-		"`conflict.pop-bumper-position-naming`; the `conflict.coin-door-adjust-button-order` naming defect is "
-		"recorded as ignored), and contact polarity is asserted only for the seven manual-identified optos, "
-		"which the ROM's own switch test settled; every other switch still lacks it. Recreation knowledge "
-		"remains observed until the missing placements, polarity and conflicts are reconciled. The record "
-		"therefore stays `partial` "
-		"with `coverage.missing = [\"polarity\", \"recreation_notes\", \"spatial_placement\", \"unresolved_conflicts\"]` and "
-		"`coverage.dimensions.physical_wiring = \"conflicted\"`.",
+		*table(("Part", "x on the drawing", "x on photographs", "Difference"), [(name, f"{item['x']:.3f}", f"{item['photographs_x']:.3f}", f"{item['difference']:.3f}") for name, item in figures["panel"].items()]),
+		"## Table objects that were left out",
 		"",
-		"## Retained evidence",
-		"",
-		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, SHA-256 "
-		f"`{EXTRACTION_MANIFEST_SHA256}`, {EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
-		f"- Curation record of which manual pages were rendered and read, SHA-256 "
-		f"`{MANUAL_TRANSCRIPTION_SHA256}`.",
-		f"- Full per-object geometry dump of the retained extraction, SHA-256 `{VPX_GEOMETRY_SHA256}`.",
-		f"- Committed, digest-verified manual transcriptions under `{EXCERPT_ROOT}/`.",
+		*(f"- {text}" for text in report["excluded_objects"]),
 		"",
 	]
 	return "\n".join(lines)
 
 
 def generate(root: Path = ROOT) -> Path:
-	definition = build()
+	measured = register.measure(table_objects())
+	definition = build(measured)
 	write_json(root / DEFINITION_PATH.relative_to(ROOT), definition)
 	write_json(root / SEED_PATH.relative_to(ROOT), definition)
-	report = build_spatial_report(definition)
+	report = build_spatial_report(definition, measured)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
-	stale_author_ready = root / AUTHOR_READY_PATH.relative_to(ROOT)
-	if stale_author_ready.exists():
-		stale_author_ready.unlink()
 	return root / DEFINITION_PATH.relative_to(ROOT)
 
 
 def check(root: Path = ROOT) -> None:
-	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
-	seed_path = root / SEED_PATH.relative_to(ROOT)
-	stale_author_ready_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
-	if stale_author_ready_path.exists():
-		raise RuntimeError(f"Stale Pirates of the Caribbean author-ready definition is still present: {stale_author_ready_path}")
-	for superseded in (SUPERSEDED_STUB_PATH, SUPERSEDED_STUB_KNOWLEDGE_PATH):
-		superseded_path = root / superseded.relative_to(ROOT)
-		if superseded_path.is_file():
-			stub = load_json(superseded_path) if superseded_path.suffix == ".json" else None
-			if stub is not None and stub["machine"]["id"] != "stub.pinmame.potc_600af":
-				raise RuntimeError(f"Unexpected content at the superseded stub path: {superseded_path}")
-	if not definition_path.is_file():
-		raise RuntimeError(f"Pirates of the Caribbean definition is missing: {definition_path}")
-	if not seed_path.is_file():
-		raise RuntimeError(f"Pirates of the Caribbean seed is missing: {seed_path}")
-	definition = build()
-	expected = canonical_bytes(definition)
-	if definition_path.read_bytes() != expected:
-		raise RuntimeError(f"Pirates of the Caribbean definition drifted from its deterministic curator: {definition_path}")
-	if seed_path.read_bytes() != expected:
-		raise RuntimeError(f"Pirates of the Caribbean seed is not byte-identical to the promoted definition: {seed_path}")
-	report = build_spatial_report(definition)
-	report_path = root / SPATIAL_REPORT_PATH.relative_to(ROOT)
-	markdown_path = root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT)
-	if not report_path.is_file() or report_path.read_bytes() != canonical_bytes(report):
-		raise RuntimeError(f"Pirates of the Caribbean spatial audit drifted from its deterministic curator: {report_path}")
-	if not markdown_path.is_file() or markdown_path.read_text(encoding="utf-8") != render_spatial_report(report):
-		raise RuntimeError(f"Pirates of the Caribbean spatial review drifted from its deterministic curator: {markdown_path}")
+	register.verify_external(ROOT)
+	drawing_callouts.verify_retained(load_json(CALLOUT_PATH), ROOT, *(Path(value) if (value := os.environ.get(name)) else None for name in ("PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")))
+	if (root / STALE_AUTHOR_READY_PATH.relative_to(ROOT)).exists():
+		raise RuntimeError(f"a stale author-ready Pirates of the Caribbean definition is present: {STALE_AUTHOR_READY_PATH}")
+	measured = register.measure(table_objects())
+	definition = build(measured)
+	report = build_spatial_report(definition, measured)
+	for path, expected in (
+		(DEFINITION_PATH, canonical_bytes(definition)), (SEED_PATH, canonical_bytes(definition)), (SPATIAL_REPORT_PATH, canonical_bytes(report)),
+		(SPATIAL_REPORT_MARKDOWN_PATH, render_spatial_report(report).encode("utf-8")),
+	):
+		actual = root / path.relative_to(ROOT)
+		if not actual.is_file() or actual.read_bytes() != expected:
+			raise RuntimeError(f"Pirates of the Caribbean artifact is missing or drifted from its deterministic curator: {actual}")
 	print("Pirates of the Caribbean definition, seed, and spatial audit match the deterministic curator.")
 
 

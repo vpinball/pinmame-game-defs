@@ -812,7 +812,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Jurassic Park's settled raptor pit flash bank conflict removes one.
 		# Elvira and the Party Monsters' three settled conflicts remove one.
 		# Judge Dredd's settled G.I. order and left-ramp opto remove one.
-		self.assertEqual(32, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# Pirates of the Caribbean's settled conflicts remove one.
+		self.assertEqual(31, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.

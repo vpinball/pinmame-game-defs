@@ -1,0 +1,5044 @@
+{
+	"bounds": [
+		952,
+		2155
+	],
+	"confirmed": {
+		"bumper-bottom": {
+			"object": "solenoid.11.effect",
+			"reads": [
+				{
+					"page": "wiring",
+					"read": "bumper bottom"
+				}
+			]
+		},
+		"bumper-left": {
+			"object": "solenoid.9.effect",
+			"reads": [
+				{
+					"page": "wiring",
+					"read": "bumper left"
+				}
+			]
+		},
+		"bumper-right": {
+			"object": "solenoid.10.effect",
+			"reads": [
+				{
+					"page": "wiring",
+					"read": "bumper right"
+				}
+			]
+		},
+		"chest-lid": {
+			"object": "solenoid.4.effect",
+			"reads": [
+				{
+					"page": "plan",
+					"read": "chest lid rear edge middle"
+				}
+			]
+		},
+		"left-flipper": {
+			"object": "solenoid.15.effect",
+			"reads": [
+				{
+					"page": "wiring",
+					"read": "left flipper shaft"
+				}
+			]
+		},
+		"right-flipper": {
+			"object": "solenoid.16.effect",
+			"reads": [
+				{
+					"page": "wiring",
+					"read": "right flipper shaft"
+				}
+			]
+		},
+		"ship": {
+			"object": "solenoid.21.effect",
+			"reads": [
+				{
+					"page": "plan",
+					"read": "ship outline middle"
+				}
+			]
+		}
+	},
+	"format": "pinmame-playfield-register",
+	"lamp_offsets": {
+		"hood_holes": {
+			"bare-ramp left": [
+				[
+					519.4,
+					484.4,
+					430.3
+				],
+				[
+					519.5,
+					483.6,
+					430.4
+				]
+			],
+			"bare-ramp right": [
+				[
+					516.4,
+					481.3,
+					430.0
+				],
+				[
+					516.6,
+					481.2,
+					430.3
+				]
+			],
+			"drawing left": [
+				[
+					274,
+					353,
+					466
+				]
+			],
+			"drawing right": [
+				[
+					717,
+					796,
+					908
+				]
+			],
+			"what": "Front screw, light hole or lamp axis, and rear screw of each hood, along the hood. bare-ramp: pixels on a photograph of the ramp without its lamps, by two readers (y). drawing: pixels on a 600 dpi render of PDF page 113 (x)."
+		},
+		"hood_length": 1.65,
+		"notes": "The photographs give the place of the part that holds each raised lamp: the front screw of a hood, the rear screw of the ramp's island, or the plate at a reflector's neck. shift takes that place to the lamp, in inches to the right and toward the player; allowance is how far the lamp can stand from there. Both are measured, not assumed; basis says on what.",
+		"parts": {
+			"hood-left": {
+				"allowance": [
+					0.1,
+					0.15
+				],
+				"basis": "the LED stands in the ramp's light hole, .4 of the way from the front screw of the hood to its rear one, on a photograph of the bare ramp and on the manual's drawing (PDF 113) alike; the two screws are 1.65 inches apart on the photographs of both machines",
+				"shift": [
+					0.0,
+					-0.66
+				]
+			},
+			"hood-right": {
+				"allowance": [
+					0.1,
+					0.15
+				],
+				"basis": "the LED stands in the ramp's light hole, .4 of the way from the front screw of the hood to its rear one, on a photograph of the bare ramp and on the manual's drawing (PDF 113) alike; the two screws are 1.65 inches apart on the photographs of both machines",
+				"shift": [
+					0.0,
+					-0.66
+				]
+			},
+			"ramp-screw": {
+				"allowance": [
+					0.15,
+					0.4
+				],
+				"basis": "the lay-down socket hangs from the other screw of the island, whose square tab shows on photographs of six machines, 2.2 inches nearer the player on the machine whose three photographs give this place; the manual's drawing (PDF 113) points the bulb to the rear and puts its middle about 1.6 inches from that screw, which is under the rear end of the island's opaque decal. The allowance covers the length of the bulb and the reading of that drawing",
+				"shift": [
+					-0.01,
+					0.6
+				]
+			},
+			"spot-chest": {
+				"allowance": [
+					0.16,
+					0.29
+				],
+				"basis": "the bulb stands somewhere between the plate and the reflector's rim, which two readers put .8 inches further along the reflector's axis on both machines; the place is the middle of that way",
+				"shift": [
+					-0.16,
+					-0.29
+				]
+			},
+			"spot-ship-left": {
+				"allowance": [
+					0.26,
+					0.3
+				],
+				"basis": "the bulb stands somewhere between the plate and the reflector's rim, .8 inches along its axis as on the chest's reflector of the same kind; the place is the middle of that way; the reflector's direction is one reading made with the plate's place known, because two readers who did not know it could not make out the rim behind the ramp's plastic",
+				"shift": [
+					0.26,
+					-0.3
+				]
+			},
+			"spot-ship-right": {
+				"allowance": [
+					0.2,
+					0.34
+				],
+				"basis": "the bulb stands somewhere between the plate and the reflector's rim, .8 inches along its axis as on the chest's reflector of the same kind; the place is the middle of that way; the reflector's direction is one reading made with the plate's place known, because two readers who did not know it could not make out the rim behind the ramp's plastic",
+				"shift": [
+					-0.2,
+					-0.34
+				]
+			}
+		},
+		"playfield_inches": [
+			20.25,
+			45.53
+		],
+		"retained_artifacts": {
+			"directory": "stern/pirates-of-the-caribbean-2006/lamp-offsets-2026-12-25",
+			"manifest_sha256": "688be200b7afc1d02e5049752b859781c3aebd75d4f0dc54a8560f60b159211c"
+		}
+	},
+	"limit": 0.025,
+	"machine_id": "stern.pirates-of-the-caribbean.2006",
+	"pages": {
+		"board": {
+			"art": "table playfield picture",
+			"frame": "table",
+			"image": {
+				"height": 4173,
+				"path": "stern/pirates-of-the-caribbean-2006/extracted-vpxtool/images/Playfield2.png",
+				"root": "vpx-sources",
+				"sha256": "ade441a3d0c61c406989f6593300f0b62f8062252275af1b45bdc204538911e4",
+				"width": 1844
+			},
+			"locator": "playfield picture Playfield2 of the retained table, a photograph of a drilled board without parts, drawn over the table's whole length",
+			"reads": {
+				"board corner front left": {
+					"pixel": [
+						12,
+						3900
+					]
+				},
+				"board corner front right": {
+					"pixel": [
+						1833,
+						3898
+					]
+				},
+				"board corner rear right": {
+					"pixel": [
+						1833,
+						52
+					]
+				},
+				"flash-22-playfield": {
+					"pixel": [
+						942.0,
+						327.5
+					]
+				},
+				"flash-30-left": {
+					"pixel": [
+						1275.6,
+						439.4
+					]
+				},
+				"flash-30-right": {
+					"pixel": [
+						1376.0,
+						979.8
+					]
+				},
+				"flash-31": {
+					"pixel": [
+						111.5,
+						683.0
+					]
+				},
+				"flash-32": {
+					"pixel": [
+						296.2,
+						912.5
+					]
+				},
+				"hole 0": {
+					"pixel": [
+						550.5,
+						160.0
+					]
+				},
+				"hole 100": {
+					"pixel": [
+						609.0,
+						510.0
+					]
+				},
+				"hole 101": {
+					"pixel": [
+						1521.0,
+						549.2
+					]
+				},
+				"hole 102": {
+					"pixel": [
+						626.8,
+						680.5
+					]
+				},
+				"hole 103": {
+					"pixel": [
+						1551.0,
+						777.0
+					]
+				},
+				"hole 104": {
+					"pixel": [
+						793.0,
+						939.8
+					]
+				},
+				"hole 105": {
+					"pixel": [
+						589.0,
+						971.0
+					]
+				},
+				"hole 106": {
+					"pixel": [
+						461.5,
+						1031.5
+					]
+				},
+				"hole 107": {
+					"pixel": [
+						28.0,
+						1044.5
+					]
+				},
+				"hole 108": {
+					"pixel": [
+						1116.5,
+						1175.0
+					]
+				},
+				"hole 11": {
+					"pixel": [
+						1804.0,
+						921.5
+					]
+				},
+				"hole 110": {
+					"pixel": [
+						207.5,
+						2378.0
+					]
+				},
+				"hole 111": {
+					"pixel": [
+						1588.0,
+						2442.0
+					]
+				},
+				"hole 113": {
+					"pixel": [
+						228.0,
+						3301.5
+					]
+				},
+				"hole 115": {
+					"pixel": [
+						441.5,
+						4010.0
+					]
+				},
+				"hole 116": {
+					"pixel": [
+						441.5,
+						4101.5
+					]
+				},
+				"hole 117": {
+					"pixel": [
+						1208.0,
+						4104.0
+					]
+				},
+				"hole 118": {
+					"pixel": [
+						1068.0,
+						810.0
+					]
+				},
+				"hole 12": {
+					"pixel": [
+						1635.0,
+						961.5
+					]
+				},
+				"hole 120": {
+					"pixel": [
+						206.0,
+						1319.8
+					]
+				},
+				"hole 121": {
+					"pixel": [
+						969.0,
+						1578.0
+					]
+				},
+				"hole 122": {
+					"pixel": [
+						1731.5,
+						1796.5
+					]
+				},
+				"hole 123": {
+					"pixel": [
+						204.0,
+						2129.8
+					]
+				},
+				"hole 124": {
+					"pixel": [
+						119.0,
+						2530.0
+					]
+				},
+				"hole 125": {
+					"pixel": [
+						87.0,
+						2681.0
+					]
+				},
+				"hole 126": {
+					"pixel": [
+						338.0,
+						3160.5
+					]
+				},
+				"hole 127": {
+					"pixel": [
+						534.0,
+						3526.0
+					]
+				},
+				"hole 128": {
+					"pixel": [
+						1207.5,
+						4013.5
+					]
+				},
+				"hole 129": {
+					"pixel": [
+						1036.0,
+						1004.8
+					]
+				},
+				"hole 13": {
+					"pixel": [
+						1108.5,
+						1019.5
+					]
+				},
+				"hole 132": {
+					"pixel": [
+						118.0,
+						1958.5
+					]
+				},
+				"hole 133": {
+					"pixel": [
+						1561.8,
+						2204.5
+					]
+				},
+				"hole 134": {
+					"pixel": [
+						124.5,
+						2590.5
+					]
+				},
+				"hole 137": {
+					"pixel": [
+						1209.2,
+						3473.5
+					]
+				},
+				"hole 138": {
+					"pixel": [
+						724.2,
+						1049.0
+					]
+				},
+				"hole 14": {
+					"pixel": [
+						1804.0,
+						1036.5
+					]
+				},
+				"hole 141": {
+					"pixel": [
+						1075.5,
+						932.5
+					]
+				},
+				"hole 142": {
+					"pixel": [
+						1591.5,
+						934.0
+					]
+				},
+				"hole 143": {
+					"pixel": [
+						1260.5,
+						940.5
+					]
+				},
+				"hole 144": {
+					"pixel": [
+						149.5,
+						1930.0
+					]
+				},
+				"hole 145": {
+					"pixel": [
+						1448.0,
+						4059.5
+					]
+				},
+				"hole 15": {
+					"pixel": [
+						1628.0,
+						1065.5
+					]
+				},
+				"hole 18": {
+					"pixel": [
+						708.0,
+						1211.5
+					]
+				},
+				"hole 20": {
+					"pixel": [
+						1282.5,
+						1258.0
+					]
+				},
+				"hole 22": {
+					"pixel": [
+						1186.8,
+						1313.5
+					]
+				},
+				"hole 23": {
+					"pixel": [
+						1429.0,
+						1343.5
+					]
+				},
+				"hole 24": {
+					"pixel": [
+						472.0,
+						1357.5
+					]
+				},
+				"hole 25": {
+					"pixel": [
+						1226.5,
+						1390.5
+					]
+				},
+				"hole 27": {
+					"pixel": [
+						221.5,
+						1474.2
+					]
+				},
+				"hole 28": {
+					"pixel": [
+						1039.5,
+						1463.5
+					]
+				},
+				"hole 29": {
+					"pixel": [
+						1122.0,
+						1485.5
+					]
+				},
+				"hole 30": {
+					"pixel": [
+						1506.0,
+						1488.5
+					]
+				},
+				"hole 31": {
+					"pixel": [
+						1528.0,
+						1547.5
+					]
+				},
+				"hole 32": {
+					"pixel": [
+						1280.0,
+						1607.0
+					]
+				},
+				"hole 33": {
+					"pixel": [
+						1228.0,
+						1675.5
+					]
+				},
+				"hole 34": {
+					"pixel": [
+						1410.5,
+						1745.5
+					]
+				},
+				"hole 35": {
+					"pixel": [
+						1458.0,
+						1746.5
+					]
+				},
+				"hole 36": {
+					"pixel": [
+						1522.0,
+						1759.5
+					]
+				},
+				"hole 37": {
+					"pixel": [
+						1709.8,
+						1849.0
+					]
+				},
+				"hole 38": {
+					"pixel": [
+						679.5,
+						1878.8
+					]
+				},
+				"hole 39": {
+					"pixel": [
+						503.5,
+						1892.0
+					]
+				},
+				"hole 4": {
+					"pixel": [
+						560.5,
+						346.0
+					]
+				},
+				"hole 40": {
+					"pixel": [
+						998.2,
+						1967.5
+					]
+				},
+				"hole 41": {
+					"pixel": [
+						680.5,
+						2011.5
+					]
+				},
+				"hole 42": {
+					"pixel": [
+						504.2,
+						2027.2
+					]
+				},
+				"hole 43": {
+					"pixel": [
+						986.0,
+						2067.5
+					]
+				},
+				"hole 44": {
+					"pixel": [
+						680.5,
+						2145.0
+					]
+				},
+				"hole 45": {
+					"pixel": [
+						504.2,
+						2161.2
+					]
+				},
+				"hole 46": {
+					"pixel": [
+						974.5,
+						2166.5
+					]
+				},
+				"hole 47": {
+					"pixel": [
+						1082.5,
+						2170.0
+					]
+				},
+				"hole 48": {
+					"pixel": [
+						346.0,
+						2250.5
+					]
+				},
+				"hole 49": {
+					"pixel": [
+						962.5,
+						2267.0
+					]
+				},
+				"hole 5": {
+					"pixel": [
+						105.0,
+						469.5
+					]
+				},
+				"hole 50": {
+					"pixel": [
+						681.0,
+						2278.0
+					]
+				},
+				"hole 51": {
+					"pixel": [
+						1436.0,
+						2343.0
+					]
+				},
+				"hole 54": {
+					"pixel": [
+						1597.0,
+						2620.0
+					]
+				},
+				"hole 55": {
+					"pixel": [
+						1590.8,
+						2680.8
+					]
+				},
+				"hole 56": {
+					"pixel": [
+						1641.0,
+						2705.5
+					]
+				},
+				"hole 57": {
+					"pixel": [
+						1038.0,
+						2767.0
+					]
+				},
+				"hole 58": {
+					"pixel": [
+						179.0,
+						2827.0
+					]
+				},
+				"hole 59": {
+					"pixel": [
+						1497.5,
+						2827.0
+					]
+				},
+				"hole 60": {
+					"pixel": [
+						179.0,
+						2870.0
+					]
+				},
+				"hole 61": {
+					"pixel": [
+						1497.5,
+						2871.2
+					]
+				},
+				"hole 62": {
+					"pixel": [
+						1646.5,
+						2899.0
+					]
+				},
+				"hole 63": {
+					"pixel": [
+						1338.5,
+						2874.5
+					]
+				},
+				"hole 65": {
+					"pixel": [
+						1038.0,
+						3003.0
+					]
+				},
+				"hole 66": {
+					"pixel": [
+						1646.5,
+						3091.0
+					]
+				},
+				"hole 67": {
+					"pixel": [
+						721.5,
+						3087.5
+					]
+				},
+				"hole 68": {
+					"pixel": [
+						953.5,
+						3088.0
+					]
+				},
+				"hole 69": {
+					"pixel": [
+						1206.5,
+						3256.0
+					]
+				},
+				"hole 7": {
+					"pixel": [
+						336.5,
+						545.5
+					]
+				},
+				"hole 70": {
+					"pixel": [
+						1642.0,
+						3279.5
+					]
+				},
+				"hole 71": {
+					"pixel": [
+						467.2,
+						3473.0
+					]
+				},
+				"hole 72": {
+					"pixel": [
+						1641.5,
+						3469.5
+					]
+				},
+				"hole 73": {
+					"pixel": [
+						1143.0,
+						3529.5
+					]
+				},
+				"hole 75": {
+					"pixel": [
+						75.5,
+						105.5
+					]
+				},
+				"hole 76": {
+					"pixel": [
+						941.0,
+						533.0
+					]
+				},
+				"hole 77": {
+					"pixel": [
+						1347.0,
+						550.0
+					]
+				},
+				"hole 78": {
+					"pixel": [
+						784.0,
+						607.0
+					]
+				},
+				"hole 79": {
+					"pixel": [
+						1249.0,
+						641.5
+					]
+				},
+				"hole 8": {
+					"pixel": [
+						786.0,
+						538.0
+					]
+				},
+				"hole 80": {
+					"pixel": [
+						1627.5,
+						711.0
+					]
+				},
+				"hole 81": {
+					"pixel": [
+						1124.0,
+						769.5
+					]
+				},
+				"hole 82": {
+					"pixel": [
+						27.0,
+						931.0
+					]
+				},
+				"hole 83": {
+					"pixel": [
+						656.0,
+						1004.0
+					]
+				},
+				"hole 84": {
+					"pixel": [
+						1063.0,
+						1042.5
+					]
+				},
+				"hole 85": {
+					"pixel": [
+						927.0,
+						1045.0
+					]
+				},
+				"hole 86": {
+					"pixel": [
+						964.5,
+						1256.5
+					]
+				},
+				"hole 87": {
+					"pixel": [
+						1532.5,
+						1275.5
+					]
+				},
+				"hole 88": {
+					"pixel": [
+						1648.5,
+						1434.0
+					]
+				},
+				"hole 89": {
+					"pixel": [
+						1264.0,
+						1699.5
+					]
+				},
+				"hole 90": {
+					"pixel": [
+						1111.0,
+						1848.5
+					]
+				},
+				"hole 91": {
+					"pixel": [
+						1635.5,
+						1985.5
+					]
+				},
+				"hole 92": {
+					"pixel": [
+						1591.0,
+						2703.5
+					]
+				},
+				"hole 93": {
+					"pixel": [
+						337.0,
+						2874.0
+					]
+				},
+				"hole 95": {
+					"pixel": [
+						1337.5,
+						3163.5
+					]
+				},
+				"hole 96": {
+					"pixel": [
+						471.0,
+						3253.5
+					]
+				},
+				"hole 97": {
+					"pixel": [
+						1449.0,
+						3306.5
+					]
+				},
+				"hole 99": {
+					"pixel": [
+						248.0,
+						4055.5
+					]
+				},
+				"hole a133": {
+					"pixel": [
+						508.0,
+						1384.2
+					]
+				},
+				"hole u108": {
+					"pixel": [
+						1428.5,
+						1794.5
+					]
+				},
+				"hole u112": {
+					"pixel": [
+						87.0,
+						2703.5
+					]
+				},
+				"hole u120": {
+					"pixel": [
+						1104.5,
+						894.5
+					]
+				},
+				"hole u121": {
+					"pixel": [
+						1229.8,
+						899.5
+					]
+				},
+				"hole u127": {
+					"pixel": [
+						87.0,
+						2658.0
+					]
+				},
+				"hole u133": {
+					"pixel": [
+						1384.0,
+						1265.0
+					]
+				},
+				"hole u143": {
+					"pixel": [
+						352.8,
+						1136.2
+					]
+				},
+				"hole u82": {
+					"pixel": [
+						1551.5,
+						904.0
+					]
+				},
+				"hole u9": {
+					"pixel": [
+						165.5,
+						592.5
+					]
+				},
+				"hole u99": {
+					"pixel": [
+						1539.5,
+						3979.5
+					]
+				},
+				"left-sling-front": {
+					"pixel": [
+						442.1,
+						3146.2
+					]
+				},
+				"left-sling-rear": {
+					"pixel": [
+						379.8,
+						2969.2
+					]
+				},
+				"left-slingshot": {
+					"pixel": [
+						400.6,
+						3058.0
+					]
+				},
+				"right-sling-front": {
+					"pixel": [
+						1233.3,
+						3149.0
+					]
+				},
+				"right-sling-rear": {
+					"pixel": [
+						1293.5,
+						2971.7
+					]
+				},
+				"right-slingshot": {
+					"pixel": [
+						1277.5,
+						3059.0
+					]
+				},
+				"ship-frame": {
+					"pixel": [
+						798.5,
+						768.5
+					]
+				},
+				"socket-b1": {
+					"pixel": [
+						439.5,
+						1232.5
+					]
+				},
+				"socket-b10": {
+					"pixel": [
+						651.0,
+						279.5
+					]
+				},
+				"socket-b11": {
+					"pixel": [
+						1067.5,
+						113.0
+					]
+				},
+				"socket-b2": {
+					"pixel": [
+						748.5,
+						1141.5
+					]
+				},
+				"socket-b3": {
+					"pixel": [
+						252.0,
+						1133.5
+					]
+				},
+				"socket-b4": {
+					"pixel": [
+						667.0,
+						1087.5
+					]
+				},
+				"socket-b5": {
+					"pixel": [
+						380.2,
+						1066.5
+					]
+				},
+				"socket-b6": {
+					"pixel": [
+						345.8,
+						867.3
+					]
+				},
+				"socket-b7": {
+					"pixel": [
+						93.0,
+						769.0
+					]
+				},
+				"socket-b8": {
+					"pixel": [
+						92.5,
+						538.5
+					]
+				},
+				"socket-b9": {
+					"pixel": [
+						846.0,
+						335.0
+					]
+				},
+				"socket-v1": {
+					"pixel": [
+						1272.0,
+						3433.0
+					]
+				},
+				"socket-v10": {
+					"pixel": [
+						350.5,
+						3019.0
+					]
+				},
+				"socket-v11": {
+					"pixel": [
+						1646.5,
+						2994.5
+					]
+				},
+				"socket-v12": {
+					"pixel": [
+						1646.0,
+						2802.0
+					]
+				},
+				"socket-v13": {
+					"pixel": [
+						73.5,
+						2555.5
+					]
+				},
+				"socket-v14": {
+					"pixel": [
+						79.2,
+						1929.2
+					]
+				},
+				"socket-v15": {
+					"pixel": [
+						96.5,
+						1815.2
+					]
+				},
+				"socket-v16": {
+					"pixel": [
+						208.0,
+						1419.5
+					]
+				},
+				"socket-v2": {
+					"pixel": [
+						408.3,
+						3428.8
+					]
+				},
+				"socket-v3": {
+					"pixel": [
+						1645.5,
+						3375.2
+					]
+				},
+				"socket-v4": {
+					"pixel": [
+						1391.85,
+						3349.3
+					]
+				},
+				"socket-v5": {
+					"pixel": [
+						288.45,
+						3344.45
+					]
+				},
+				"socket-v6": {
+					"pixel": [
+						1645.4,
+						3184.8
+					]
+				},
+				"socket-v7": {
+					"pixel": [
+						1287.0,
+						3172.5
+					]
+				},
+				"socket-v8": {
+					"pixel": [
+						391.0,
+						3169.0
+					]
+				},
+				"socket-v9": {
+					"pixel": [
+						1327.0,
+						3021.0
+					]
+				},
+				"socket-y1": {
+					"pixel": [
+						1728.5,
+						2564.0
+					]
+				},
+				"socket-y10": {
+					"pixel": [
+						1577.1,
+						626.7
+					]
+				},
+				"socket-y11": {
+					"pixel": [
+						1300.4,
+						592.9
+					]
+				},
+				"socket-y12": {
+					"pixel": [
+						1750.0,
+						226.7
+					]
+				},
+				"socket-y2": {
+					"pixel": [
+						1636.9,
+						2356.9
+					]
+				},
+				"socket-y3": {
+					"pixel": [
+						1617.1,
+						2257.3
+					]
+				},
+				"socket-y4": {
+					"pixel": [
+						1753.5,
+						2041.5
+					]
+				},
+				"socket-y5": {
+					"pixel": [
+						1687.8,
+						1894.0
+					]
+				},
+				"socket-y6": {
+					"pixel": [
+						1408.0,
+						1853.0
+					]
+				},
+				"socket-y7": {
+					"pixel": [
+						1752.5,
+						1742.5
+					]
+				},
+				"socket-y8": {
+					"pixel": [
+						1177.2,
+						1720.0
+					]
+				},
+				"socket-y9": {
+					"pixel": [
+						1273.0,
+						1319.5
+					]
+				},
+				"trough slot left end": {
+					"pixel": [
+						949.6,
+						3985.6
+					]
+				},
+				"trough slot right end": {
+					"pixel": [
+						1635.0,
+						3592.3
+					]
+				}
+			}
+		},
+		"plan": {
+			"art": "manual playfield drawing",
+			"controls": [
+				{
+					"object": "lamp.4.emitter",
+					"pixel": [
+						376.5,
+						2163.5
+					]
+				},
+				{
+					"object": "lamp.10.emitter",
+					"pixel": [
+						811.5,
+						2127.5
+					]
+				},
+				{
+					"object": "lamp.11.emitter",
+					"pixel": [
+						855.5,
+						2173.5
+					]
+				},
+				{
+					"object": "lamp.14.emitter",
+					"pixel": [
+						811.5,
+						2340.5
+					]
+				},
+				{
+					"object": "lamp.16.emitter",
+					"pixel": [
+						688.5,
+						2340.5
+					]
+				},
+				{
+					"object": "lamp.19.emitter",
+					"pixel": [
+						643.5,
+						2172.5
+					]
+				},
+				{
+					"object": "lamp.20.emitter",
+					"pixel": [
+						688.5,
+						2127.5
+					]
+				},
+				{
+					"object": "lamp.23.emitter",
+					"pixel": [
+						666.5,
+						1631.5
+					]
+				},
+				{
+					"object": "lamp.25.emitter",
+					"pixel": [
+						666.5,
+						2007.5
+					]
+				},
+				{
+					"object": "lamp.26.emitter",
+					"pixel": [
+						572.5,
+						1852.5
+					]
+				},
+				{
+					"object": "lamp.30.emitter",
+					"pixel": [
+						1142.5,
+						1684.5
+					]
+				},
+				{
+					"object": "lamp.46.emitter",
+					"pixel": [
+						572.5,
+						1710.5
+					]
+				},
+				{
+					"object": "lamp.47.emitter",
+					"pixel": [
+						572.5,
+						1781.5
+					]
+				},
+				{
+					"object": "lamp.54.emitter",
+					"pixel": [
+						889.5,
+						2000.5
+					]
+				},
+				{
+					"object": "lamp.55.emitter",
+					"pixel": [
+						981.5,
+						1893.5
+					]
+				},
+				{
+					"object": "lamp.59.emitter",
+					"pixel": [
+						829.5,
+						1803.5
+					]
+				},
+				{
+					"object": "lamp.60.emitter",
+					"pixel": [
+						823.5,
+						1857.5
+					]
+				},
+				{
+					"object": "lamp.61.emitter",
+					"pixel": [
+						816.5,
+						1910.5
+					]
+				},
+				{
+					"object": "lamp.62.emitter",
+					"pixel": [
+						881.5,
+						1860.5
+					]
+				},
+				{
+					"object": "lamp.63.emitter",
+					"pixel": [
+						931.5,
+						1877.5
+					]
+				},
+				{
+					"object": "lamp.66.emitter",
+					"pixel": [
+						666.5,
+						1702.5
+					]
+				},
+				{
+					"object": "lamp.67.emitter",
+					"pixel": [
+						666.5,
+						1772.5
+					]
+				},
+				{
+					"object": "lamp.68.emitter",
+					"pixel": [
+						666.5,
+						1843.5
+					]
+				},
+				{
+					"object": "lamp.69.emitter",
+					"pixel": [
+						666.5,
+						1914.5
+					]
+				},
+				{
+					"object": "lamp.70.emitter",
+					"pixel": [
+						736.5,
+						1805.5
+					]
+				},
+				{
+					"object": "lamp.75.emitter",
+					"pixel": [
+						736.5,
+						1589.5
+					]
+				},
+				{
+					"object": "lamp.76.emitter",
+					"pixel": [
+						737.5,
+						1661.5
+					]
+				},
+				{
+					"object": "lamp.77.emitter",
+					"pixel": [
+						737.5,
+						1733.5
+					]
+				},
+				{
+					"page": "board",
+					"pixel": [
+						981.9,
+						955.6
+					],
+					"read": "flash-30-left"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1035.4,
+						1235.1
+					],
+					"read": "flash-30-right"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1021.9,
+						1011.1
+					],
+					"read": "hole 77"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						492.4,
+						1006.7
+					],
+					"read": "hole 7"
+				}
+			],
+			"image": {
+				"height": 3168,
+				"path": "stern/pirates-of-the-caribbean-2006/placement-2026-12-25/pictures/pdf007.png",
+				"root": "review-artifacts",
+				"sha256": "8bd9fbd50b28cfc5920773706cd07bcd39f23d602a088b13df53b43e0c16d300",
+				"width": 2448
+			},
+			"locator": "service manual PDF 7, the playfield drawing of the switch location page, rendered at 288 dpi; PDF 9 and 11 print the same drawing at the same place",
+			"pdf_page": 7,
+			"reads": {
+				"chest lid rear edge middle": {
+					"pixel": [
+						1071.5,
+						1456.0
+					]
+				},
+				"ship outline middle": {
+					"pixel": [
+						653.8,
+						1159.8
+					]
+				}
+			}
+		},
+		"underside": {
+			"art": "manual underside drawing",
+			"controls": [
+				{
+					"page": "board",
+					"pixel": [
+						503.04,
+						2787.4
+					],
+					"read": "hole 0"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						565.8,
+						2714.2
+					],
+					"read": "socket-b10"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						749.76,
+						2683.64
+					],
+					"read": "flash-22-playfield"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						688.68,
+						2679.36
+					],
+					"read": "socket-b9"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						508.2,
+						2673.44
+					],
+					"read": "hole 4"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						219.48,
+						2597.68
+					],
+					"read": "hole 5"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						211.04,
+						2554.92
+					],
+					"read": "socket-b8"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						365.6,
+						2550.12
+					],
+					"read": "hole 7"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						650.12,
+						2554.52
+					],
+					"read": "hole 8"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						256.92,
+						2521.28
+					],
+					"read": "hole u9"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						222.16,
+						2464.88
+					],
+					"read": "flash-31"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						210.08,
+						2411.36
+					],
+					"read": "socket-b7"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1294.92,
+						2311.8
+					],
+					"read": "hole 11"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1186.32,
+						2284.16
+					],
+					"read": "hole 12"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						853.6,
+						2251.6
+					],
+					"read": "hole 13"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1294.92,
+						2239.6
+					],
+					"read": "hole 14"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1182.56,
+						2220.96
+					],
+					"read": "hole 15"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						309.64,
+						2181.44
+					],
+					"read": "socket-b3"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						625.08,
+						2175.24
+					],
+					"read": "socket-b2"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						599.0,
+						2131.64
+					],
+					"read": "hole 18"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						428.28,
+						2118.68
+					],
+					"read": "socket-b1"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						964.0,
+						2100.88
+					],
+					"read": "hole 20"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						957.8,
+						2062.48
+					],
+					"read": "socket-y9"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						903.92,
+						2068.32
+					],
+					"read": "hole 22"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1057.8,
+						2048.4
+					],
+					"read": "hole 23"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						447.76,
+						2040.56
+					],
+					"read": "hole 24"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						929.36,
+						2020.0
+					],
+					"read": "hole 25"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						280.04,
+						2001.52
+					],
+					"read": "socket-v16"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						288.08,
+						1967.04
+					],
+					"read": "hole 27"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						810.04,
+						1975.44
+					],
+					"read": "hole 28"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						863.0,
+						1961.24
+					],
+					"read": "hole 29"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1107.12,
+						1957.0
+					],
+					"read": "hole 30"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1121.24,
+						1919.56
+					],
+					"read": "hole 31"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						964.44,
+						1883.76
+					],
+					"read": "hole 32"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						930.48,
+						1839.4
+					],
+					"read": "hole 33"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1047.8,
+						1795.4
+					],
+					"read": "hole 34"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1076.72,
+						1792.92
+					],
+					"read": "hole 35"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1118.36,
+						1786.2
+					],
+					"read": "hole 36"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1236.72,
+						1727.72
+					],
+					"read": "hole 37"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						577.0,
+						1711.04
+					],
+					"read": "hole 38"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						464.04,
+						1701.72
+					],
+					"read": "hole 39"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						782.44,
+						1653.6
+					],
+					"read": "hole 40"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						577.0,
+						1625.36
+					],
+					"read": "hole 41"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						463.96,
+						1615.12
+					],
+					"read": "hole 42"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						774.44,
+						1589.08
+					],
+					"read": "hole 43"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						577.0,
+						1539.84
+					],
+					"read": "hole 44"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						463.88,
+						1528.52
+					],
+					"read": "hole 45"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						766.44,
+						1524.72
+					],
+					"read": "hole 46"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						837.76,
+						1520.12
+					],
+					"read": "hole 47"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						363.08,
+						1473.04
+					],
+					"read": "hole 48"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						758.4,
+						1460.56
+					],
+					"read": "hole 49"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						577.0,
+						1454.52
+					],
+					"read": "hole 50"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1061.92,
+						1412.48
+					],
+					"read": "hole 51"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						190.52,
+						1279.56
+					],
+					"read": "socket-v13"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1245.84,
+						1273.28
+					],
+					"read": "socket-y1"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1164.04,
+						1238.84
+					],
+					"read": "hole 54"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1159.6,
+						1200.76
+					],
+					"read": "hole 55"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1192.52,
+						1184.24
+					],
+					"read": "hole 56"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						806.04,
+						1143.2
+					],
+					"read": "hole 57"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						257.12,
+						1106.68
+					],
+					"read": "hole 58"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1098.72,
+						1106.68
+					],
+					"read": "hole 59"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						257.12,
+						1079.24
+					],
+					"read": "hole 60"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1098.72,
+						1079.24
+					],
+					"read": "hole 61"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1192.48,
+						1062.52
+					],
+					"read": "hole 62"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						997.56,
+						1076.72
+					],
+					"read": "hole 63"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1192.52,
+						1001.64
+					],
+					"read": "socket-v11"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						806.04,
+						995.28
+					],
+					"read": "hole 65"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1192.52,
+						940.8
+					],
+					"read": "hole 66"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						603.96,
+						941.12
+					],
+					"read": "hole 67"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						751.88,
+						941.12
+					],
+					"read": "hole 68"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						912.72,
+						835.12
+					],
+					"read": "hole 69"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1192.48,
+						819.04
+					],
+					"read": "hole 70"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						439.92,
+						693.8
+					],
+					"read": "hole 71"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1192.48,
+						697.32
+					],
+					"read": "hole 72"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						872.76,
+						660.12
+					],
+					"read": "hole 73"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						829.16,
+						2814.2
+					],
+					"read": "socket-b11"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						748.84,
+						2558.52
+					],
+					"read": "hole 76"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1005.72,
+						2544.76
+					],
+					"read": "hole 77"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						648.84,
+						2512.6
+					],
+					"read": "hole 78"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						942.88,
+						2487.72
+					],
+					"read": "hole 79"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1182.44,
+						2443.6
+					],
+					"read": "hole 80"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						863.52,
+						2407.84
+					],
+					"read": "hole 81"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1134.2,
+						2322.0
+					],
+					"read": "hole u82"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						165.48,
+						2311.76
+					],
+					"read": "hole 82"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						566.64,
+						2263.4
+					],
+					"read": "hole 83"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						825.0,
+						2237.48
+					],
+					"read": "hole 84"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						738.72,
+						2236.28
+					],
+					"read": "hole 85"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						762.32,
+						2104.68
+					],
+					"read": "hole 86"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1122.8,
+						2090.04
+					],
+					"read": "hole 87"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						954.4,
+						1825.36
+					],
+					"read": "hole 89"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						855.84,
+						1730.56
+					],
+					"read": "hole 90"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1190.48,
+						1641.6
+					],
+					"read": "hole 91"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1159.6,
+						1186.36
+					],
+					"read": "hole 92"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						358.32,
+						1076.72
+					],
+					"read": "hole 93"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						964.36,
+						887.32
+					],
+					"read": "socket-v7"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						997.52,
+						894.52
+					],
+					"read": "hole 95"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						443.16,
+						835.16
+					],
+					"read": "hole 96"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1069.64,
+						801.4
+					],
+					"read": "hole 97"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1192.52,
+						758.2
+					],
+					"read": "socket-v3"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1125.32,
+						374.16
+					],
+					"read": "hole u99"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						299.2,
+						323.8
+					],
+					"read": "hole 99"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						538.12,
+						2572.52
+					],
+					"read": "hole 100"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1115.44,
+						2544.72
+					],
+					"read": "hole 101"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						548.8,
+						2466.68
+					],
+					"read": "hole 102"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						654.08,
+						2303.52
+					],
+					"read": "hole 104"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						524.32,
+						2283.08
+					],
+					"read": "hole 105"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						165.48,
+						2239.6
+					],
+					"read": "hole 107"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						858.96,
+						2155.16
+					],
+					"read": "hole 108"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1059.0,
+						1763.24
+					],
+					"read": "hole u108"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1045.52,
+						1724.16
+					],
+					"read": "socket-y6"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						275.12,
+						1393.04
+					],
+					"read": "hole 110"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1159.0,
+						1351.52
+					],
+					"read": "hole 111"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						198.52,
+						1186.36
+					],
+					"read": "hole u112"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						990.12,
+						983.28
+					],
+					"read": "socket-v9"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						286.2,
+						801.4
+					],
+					"read": "hole 113"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						954.36,
+						720.72
+					],
+					"read": "socket-v1"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						423.24,
+						352.64
+					],
+					"read": "hole 115"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						423.32,
+						294.92
+					],
+					"read": "hole 116"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						914.0,
+						294.92
+					],
+					"read": "hole 117"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						828.96,
+						2383.76
+					],
+					"read": "hole 118"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						851.52,
+						2328.96
+					],
+					"read": "hole u120"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						930.8,
+						2325.24
+					],
+					"read": "hole u121"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						572.08,
+						2208.88
+					],
+					"read": "socket-b4"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						764.72,
+						1903.72
+					],
+					"read": "hole 121"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1250.2,
+						1761.24
+					],
+					"read": "hole 122"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						273.12,
+						1551.36
+					],
+					"read": "hole 123"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						218.64,
+						1296.6
+					],
+					"read": "hole 124"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						198.52,
+						1215.2
+					],
+					"read": "hole u127"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						198.52,
+						1200.76
+					],
+					"read": "hole 125"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						358.32,
+						894.52
+					],
+					"read": "hole 126"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						483.08,
+						660.16
+					],
+					"read": "hole 127"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						913.96,
+						352.68
+					],
+					"read": "hole 128"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						807.84,
+						2261.04
+					],
+					"read": "hole 129"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1028.92,
+						2096.76
+					],
+					"read": "hole u133"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						898.12,
+						1811.32
+					],
+					"read": "socket-y8"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1262.08,
+						1793.16
+					],
+					"read": "socket-y7"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						219.2,
+						1660.44
+					],
+					"read": "hole 132"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1143.84,
+						1501.92
+					],
+					"read": "hole 133"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						222.52,
+						1257.96
+					],
+					"read": "hole 134"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						365.72,
+						983.28
+					],
+					"read": "socket-v10"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						391.48,
+						887.32
+					],
+					"read": "socket-v8"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						915.92,
+						693.76
+					],
+					"read": "hole 137"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						608.68,
+						2232.12
+					],
+					"read": "hole 138"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						372.12,
+						2178.12
+					],
+					"read": "hole u143"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1262.64,
+						1604.84
+					],
+					"read": "socket-y4"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1192.52,
+						1123.4
+					],
+					"read": "socket-v12"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						831.48,
+						2305.28
+					],
+					"read": "hole 141"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1158.84,
+						2303.2
+					],
+					"read": "hole 142"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						948.56,
+						2299.84
+					],
+					"read": "hole 143"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						238.96,
+						1678.6
+					],
+					"read": "hole 144"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1067.24,
+						323.8
+					],
+					"read": "hole 145"
+				}
+			],
+			"image": {
+				"height": 3168,
+				"path": "stern/pirates-of-the-caribbean-2006/placement-2026-12-25/pictures/pdf126.png",
+				"root": "review-artifacts",
+				"sha256": "b03d056f81197f6b418931d842298973e05ac3bb756f1ff63dae08f3906d59ff",
+				"width": 2448
+			},
+			"locator": "service manual PDF 126, playfield terminal strips, fuses and miscellaneous wiring, the same drawing of the underside, rendered at 288 dpi",
+			"pdf_page": 126,
+			"reads": {
+				"relay board": {
+					"pixel": [
+						499.84,
+						2191.84
+					]
+				}
+			}
+		},
+		"underside-photo": {
+			"art": "photograph of an assembled playfield's underside",
+			"controls": [
+				{
+					"page": "board",
+					"pixel": [
+						973.85,
+						1936.0
+					],
+					"read": "hole 18"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1030.95,
+						2114.7
+					],
+					"read": "hole 104"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1284.0,
+						1874.0
+					],
+					"read": "socket-y9"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1346.35,
+						1908.8
+					],
+					"read": "hole u133"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						847.0,
+						1831.0
+					],
+					"read": "hole a133"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						824.75,
+						2052.25
+					],
+					"read": "hole 106"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						914.0,
+						2385.0
+					],
+					"read": "hole 100"
+				},
+				{
+					"object": "lamp.26.emitter",
+					"pixel": [
+						837,
+						1325
+					]
+				},
+				{
+					"object": "lamp.47.emitter",
+					"pixel": [
+						833,
+						1408
+					]
+				},
+				{
+					"object": "lamp.46.emitter",
+					"pixel": [
+						838,
+						1503
+					]
+				},
+				{
+					"object": "lamp.69.emitter",
+					"pixel": [
+						940,
+						1250
+					]
+				},
+				{
+					"object": "lamp.68.emitter",
+					"pixel": [
+						942,
+						1340
+					]
+				},
+				{
+					"object": "lamp.67.emitter",
+					"pixel": [
+						942,
+						1430
+					]
+				},
+				{
+					"object": "lamp.66.emitter",
+					"pixel": [
+						945,
+						1522
+					]
+				},
+				{
+					"object": "lamp.23.emitter",
+					"pixel": [
+						942,
+						1608
+					]
+				},
+				{
+					"object": "lamp.28.emitter",
+					"pixel": [
+						600,
+						1690
+					]
+				},
+				{
+					"object": "lamp.45.emitter",
+					"pixel": [
+						797,
+						1615
+					]
+				},
+				{
+					"object": "lamp.65.emitter",
+					"pixel": [
+						928,
+						1712
+					]
+				}
+			],
+			"image": {
+				"height": 3000,
+				"path": "stern/pirates-of-the-caribbean-2006/placement-2026-12-25/pictures/225299-11-17549aa78700.jpg",
+				"root": "review-artifacts",
+				"sha256": "d0f6e83c13d4b09c665dd32f254d17ba0b2ae880d810c75a7a61f6a74bcc2c3b",
+				"width": 2244
+			},
+			"locator": "photograph of the underside of one offered machine, https://pinside.com/pinball/market/classifieds/ad/225299",
+			"photograph": true,
+			"reads": {
+				"relay board": {
+					"pixel": [
+						864.58,
+						2012.75
+					]
+				}
+			}
+		},
+		"wiring": {
+			"art": "manual underside drawing",
+			"controls": [
+				{
+					"page": "board",
+					"pixel": [
+						543.84,
+						2346.92
+					],
+					"read": "hole 0"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						547.64,
+						2263.12
+					],
+					"read": "hole 4"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						335.56,
+						2207.48
+					],
+					"read": "hole 5"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						442.92,
+						2172.56
+					],
+					"read": "hole 7"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						651.88,
+						2175.8
+					],
+					"read": "hole 8"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1125.48,
+						1997.52
+					],
+					"read": "hole 11"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1045.68,
+						1977.12
+					],
+					"read": "hole 12"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						801.32,
+						1953.32
+					],
+					"read": "hole 13"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1125.48,
+						1944.52
+					],
+					"read": "hole 14"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1042.92,
+						1930.8
+					],
+					"read": "hole 15"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						614.32,
+						1865.2
+					],
+					"read": "hole 18"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						882.4,
+						1842.6
+					],
+					"read": "hole 20"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						838.28,
+						1818.68
+					],
+					"read": "hole 22"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						951.28,
+						1804.04
+					],
+					"read": "hole 23"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						503.24,
+						1798.24
+					],
+					"read": "hole 24"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						857.0,
+						1783.2
+					],
+					"read": "hole 25"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						385.96,
+						1744.2
+					],
+					"read": "hole 27"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						769.32,
+						1750.48
+					],
+					"read": "hole 28"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						808.2,
+						1740.04
+					],
+					"read": "hole 29"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						987.52,
+						1736.92
+					],
+					"read": "hole 30"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						997.88,
+						1709.48
+					],
+					"read": "hole 31"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						882.76,
+						1683.16
+					],
+					"read": "hole 32"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						857.8,
+						1650.56
+					],
+					"read": "hole 33"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						943.96,
+						1618.24
+					],
+					"read": "hole 34"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						965.2,
+						1616.36
+					],
+					"read": "hole 35"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						995.8,
+						1611.48
+					],
+					"read": "hole 36"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1082.72,
+						1568.52
+					],
+					"read": "hole 37"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						598.16,
+						1556.24
+					],
+					"read": "hole 38"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						515.2,
+						1549.44
+					],
+					"read": "hole 39"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						749.08,
+						1514.08
+					],
+					"read": "hole 40"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						598.16,
+						1493.36
+					],
+					"read": "hole 41"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						515.12,
+						1485.84
+					],
+					"read": "hole 42"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						743.16,
+						1466.68
+					],
+					"read": "hole 43"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						598.16,
+						1430.52
+					],
+					"read": "hole 44"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						515.08,
+						1422.24
+					],
+					"read": "hole 45"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						737.32,
+						1419.4
+					],
+					"read": "hole 46"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						789.68,
+						1416.04
+					],
+					"read": "hole 47"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						441.04,
+						1381.48
+					],
+					"read": "hole 48"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						731.4,
+						1372.28
+					],
+					"read": "hole 49"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						598.16,
+						1367.88
+					],
+					"read": "hole 50"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						954.32,
+						1336.96
+					],
+					"read": "hole 51"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1029.36,
+						1209.44
+					],
+					"read": "hole 54"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1026.08,
+						1181.48
+					],
+					"read": "hole 55"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1050.24,
+						1169.24
+					],
+					"read": "hole 56"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						766.4,
+						1139.2
+					],
+					"read": "hole 57"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						363.24,
+						1112.4
+					],
+					"read": "hole 58"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						981.36,
+						1112.4
+					],
+					"read": "hole 59"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						363.24,
+						1092.24
+					],
+					"read": "hole 60"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						981.36,
+						1092.24
+					],
+					"read": "hole 61"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1050.24,
+						1079.8
+					],
+					"read": "hole 62"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						907.04,
+						1090.36
+					],
+					"read": "hole 63"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						766.4,
+						1030.56
+					],
+					"read": "hole 65"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1050.24,
+						990.4
+					],
+					"read": "hole 66"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						617.96,
+						990.8
+					],
+					"read": "hole 67"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						726.68,
+						990.8
+					],
+					"read": "hole 68"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						844.76,
+						912.92
+					],
+					"read": "hole 69"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1050.24,
+						901.0
+					],
+					"read": "hole 70"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						497.52,
+						809.04
+					],
+					"read": "hole 71"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1050.24,
+						811.6
+					],
+					"read": "hole 72"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						815.4,
+						784.4
+					],
+					"read": "hole 73"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						324.8,
+						2370.72
+					],
+					"read": "hole 75"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						724.4,
+						2178.8
+					],
+					"read": "hole 76"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						913.04,
+						2168.6
+					],
+					"read": "hole 77"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						650.92,
+						2145.0
+					],
+					"read": "hole 78"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						866.92,
+						2126.64
+					],
+					"read": "hole 79"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1042.84,
+						2094.32
+					],
+					"read": "hole 80"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						808.6,
+						2068.08
+					],
+					"read": "hole 81"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						295.92,
+						1997.52
+					],
+					"read": "hole 82"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						590.56,
+						1962.04
+					],
+					"read": "hole 83"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						780.32,
+						1942.96
+					],
+					"read": "hole 84"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						716.92,
+						1942.04
+					],
+					"read": "hole 85"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						734.2,
+						1845.4
+					],
+					"read": "hole 86"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						999.0,
+						1834.64
+					],
+					"read": "hole 87"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1053.4,
+						1761.48
+					],
+					"read": "hole 88"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						875.36,
+						1640.28
+					],
+					"read": "hole 89"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						802.96,
+						1570.6
+					],
+					"read": "hole 90"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1048.76,
+						1505.28
+					],
+					"read": "hole 91"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1026.08,
+						1170.88
+					],
+					"read": "hole 92"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						437.56,
+						1090.28
+					],
+					"read": "hole 93"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						907.04,
+						956.44
+					],
+					"read": "hole 95"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						499.84,
+						912.8
+					],
+					"read": "hole 96"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						960.0,
+						888.16
+					],
+					"read": "hole 97"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						394.24,
+						537.36
+					],
+					"read": "hole 99"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						569.6,
+						2189.0
+					],
+					"read": "hole 100"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						993.64,
+						2168.6
+					],
+					"read": "hole 101"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						577.44,
+						2111.36
+					],
+					"read": "hole 102"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1007.2,
+						2063.32
+					],
+					"read": "hole 103"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						654.8,
+						1991.44
+					],
+					"read": "hole 104"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						559.44,
+						1976.44
+					],
+					"read": "hole 105"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						499.72,
+						1948.88
+					],
+					"read": "hole 106"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						295.92,
+						1944.48
+					],
+					"read": "hole 107"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						805.28,
+						1882.48
+					],
+					"read": "hole 108"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						376.44,
+						1322.72
+					],
+					"read": "hole 110"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1025.64,
+						1292.2
+					],
+					"read": "hole 111"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						384.6,
+						888.16
+					],
+					"read": "hole 113"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						485.24,
+						558.56
+					],
+					"read": "hole 115"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						485.28,
+						516.16
+					],
+					"read": "hole 116"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						845.68,
+						516.16
+					],
+					"read": "hole 117"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						783.2,
+						2050.4
+					],
+					"read": "hole 118"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						378.36,
+						1814.84
+					],
+					"read": "hole 120"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						736.04,
+						1697.8
+					],
+					"read": "hole 121"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1092.6,
+						1593.12
+					],
+					"read": "hole 122"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						374.96,
+						1439.0
+					],
+					"read": "hole 123"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						334.96,
+						1251.88
+					],
+					"read": "hole 124"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						320.16,
+						1181.48
+					],
+					"read": "hole 125"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						437.56,
+						956.44
+					],
+					"read": "hole 126"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						529.2,
+						784.44
+					],
+					"read": "hole 127"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						845.64,
+						558.56
+					],
+					"read": "hole 128"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						767.68,
+						1960.24
+					],
+					"read": "hole 129"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						335.36,
+						1519.12
+					],
+					"read": "hole 132"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1014.52,
+						1402.68
+					],
+					"read": "hole 133"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						337.76,
+						1223.36
+					],
+					"read": "hole 134"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						847.08,
+						809.0
+					],
+					"read": "hole 137"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						621.44,
+						1939.0
+					],
+					"read": "hole 138"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						785.12,
+						1992.64
+					],
+					"read": "hole 141"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1025.52,
+						1991.2
+					],
+					"read": "hole 142"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						871.08,
+						1988.8
+					],
+					"read": "hole 143"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						349.88,
+						1532.44
+					],
+					"read": "hole 144"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						958.24,
+						537.36
+					],
+					"read": "hole 145"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						281.2,
+						608.0
+					],
+					"read": "board corner front left"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1138.8,
+						2394.8
+					],
+					"read": "board corner rear right"
+				},
+				{
+					"page": "board",
+					"pixel": [
+						1139.2,
+						615.2
+					],
+					"read": "board corner front right"
+				}
+			],
+			"image": {
+				"height": 3168,
+				"path": "stern/pirates-of-the-caribbean-2006/placement-2026-12-25/pictures/pdf123.png",
+				"root": "review-artifacts",
+				"sha256": "65acb31071015c0952a66cd86ab41197ea73170b6c71fe8d3e0c65209dc7fafd",
+				"width": 2448
+			},
+			"locator": "service manual PDF 123, general illumination circuit, the playfield and the back panel drawn from below, rendered at 288 dpi",
+			"pdf_page": 123,
+			"reads": {
+				"bumper bottom": {
+					"pixel": [
+						940.12,
+						1866.96
+					]
+				},
+				"bumper left": {
+					"pixel": [
+						828.92,
+						2008.76
+					]
+				},
+				"bumper right": {
+					"pixel": [
+						1007.32,
+						2034.16
+					]
+				},
+				"flash-22-panel": {
+					"pixel": [
+						615.6,
+						2554.0
+					]
+				},
+				"flash-22-playfield": {
+					"pixel": [
+						725.04,
+						2270.64
+					]
+				},
+				"flash-30-left": {
+					"pixel": [
+						877.72,
+						2218.28
+					]
+				},
+				"flash-30-panel": {
+					"pixel": [
+						1076.28,
+						2573.64
+					]
+				},
+				"flash-30-right": {
+					"pixel": [
+						923.92,
+						1987.92
+					]
+				},
+				"flash-31": {
+					"pixel": [
+						337.56,
+						2109.96
+					]
+				},
+				"flash-32": {
+					"pixel": [
+						422.04,
+						2003.48
+					]
+				},
+				"lamp-33": {
+					"pixel": [
+						342.6,
+						2698.6
+					]
+				},
+				"lamp-34": {
+					"pixel": [
+						385.0,
+						2698.6
+					]
+				},
+				"lamp-35": {
+					"pixel": [
+						427.4,
+						2698.6
+					]
+				},
+				"lamp-36": {
+					"pixel": [
+						469.8,
+						2698.6
+					]
+				},
+				"lamp-37": {
+					"pixel": [
+						512.2,
+						2698.6
+					]
+				},
+				"lamp-38": {
+					"pixel": [
+						554.6,
+						2698.6
+					]
+				},
+				"lamp-39": {
+					"pixel": [
+						597.0,
+						2698.6
+					]
+				},
+				"lamp-78": {
+					"pixel": [
+						840.36,
+						2719.8
+					]
+				},
+				"lamp-79": {
+					"pixel": [
+						917.2,
+						2719.8
+					]
+				},
+				"lamp-80": {
+					"pixel": [
+						994.04,
+						2719.8
+					]
+				},
+				"left flipper shaft": {
+					"pixel": [
+						529.2,
+						784.44
+					]
+				},
+				"left-sling-front": {
+					"pixel": [
+						485.72,
+						961.4
+					]
+				},
+				"left-sling-rear": {
+					"pixel": [
+						456.36,
+						1043.6
+					]
+				},
+				"left-slingshot": {
+					"pixel": [
+						464.56,
+						1002.56
+					]
+				},
+				"panel-gi-1": {
+					"pixel": [
+						368.84,
+						2782.44
+					]
+				},
+				"panel-gi-10": {
+					"pixel": [
+						1055.64,
+						2782.44
+					]
+				},
+				"panel-gi-2": {
+					"pixel": [
+						445.16,
+						2782.44
+					]
+				},
+				"panel-gi-3": {
+					"pixel": [
+						521.48,
+						2782.44
+					]
+				},
+				"panel-gi-4": {
+					"pixel": [
+						597.76,
+						2782.44
+					]
+				},
+				"panel-gi-5": {
+					"pixel": [
+						674.08,
+						2782.44
+					]
+				},
+				"panel-gi-6": {
+					"pixel": [
+						750.4,
+						2782.44
+					]
+				},
+				"panel-gi-7": {
+					"pixel": [
+						826.72,
+						2782.44
+					]
+				},
+				"panel-gi-8": {
+					"pixel": [
+						903.04,
+						2782.44
+					]
+				},
+				"panel-gi-9": {
+					"pixel": [
+						979.32,
+						2782.44
+					]
+				},
+				"relay board": {
+					"pixel": [
+						541.8,
+						1909.4
+					]
+				},
+				"right flipper shaft": {
+					"pixel": [
+						815.4,
+						784.4
+					]
+				},
+				"right-sling-front": {
+					"pixel": [
+						859.04,
+						961.88
+					]
+				},
+				"right-sling-rear": {
+					"pixel": [
+						888.48,
+						1043.76
+					]
+				},
+				"right-slingshot": {
+					"pixel": [
+						878.4,
+						1002.56
+					]
+				},
+				"ship-frame": {
+					"pixel": [
+						657.48,
+						2070.4
+					]
+				},
+				"socket-b1": {
+					"pixel": [
+						488.92,
+						1855.68
+					]
+				},
+				"socket-b10": {
+					"pixel": [
+						589.92,
+						2293.08
+					]
+				},
+				"socket-b11": {
+					"pixel": [
+						783.4,
+						2366.52
+					]
+				},
+				"socket-b2": {
+					"pixel": [
+						633.48,
+						1897.2
+					]
+				},
+				"socket-b3": {
+					"pixel": [
+						401.8,
+						1901.76
+					]
+				},
+				"socket-b4": {
+					"pixel": [
+						594.4,
+						1917.92
+					]
+				},
+				"socket-b5": {
+					"pixel": [
+						460.36,
+						1932.08
+					]
+				},
+				"socket-b6": {
+					"pixel": [
+						445.12,
+						2023.84
+					]
+				},
+				"socket-b7": {
+					"pixel": [
+						328.68,
+						2070.64
+					]
+				},
+				"socket-b8": {
+					"pixel": [
+						329.4,
+						2176.08
+					]
+				},
+				"socket-b9": {
+					"pixel": [
+						680.48,
+						2264.6
+					]
+				},
+				"socket-v1": {
+					"pixel": [
+						871.0,
+						829.12
+					]
+				},
+				"socket-v10": {
+					"pixel": [
+						443.0,
+						1021.76
+					]
+				},
+				"socket-v11": {
+					"pixel": [
+						1050.28,
+						1035.24
+					]
+				},
+				"socket-v12": {
+					"pixel": [
+						1050.28,
+						1124.64
+					]
+				},
+				"socket-v13": {
+					"pixel": [
+						314.28,
+						1239.4
+					]
+				},
+				"socket-v14": {
+					"pixel": [
+						317.36,
+						1534.2
+					]
+				},
+				"socket-v15": {
+					"pixel": [
+						324.84,
+						1585.2
+					]
+				},
+				"socket-v16": {
+					"pixel": [
+						380.08,
+						1769.64
+					]
+				},
+				"socket-v2": {
+					"pixel": [
+						471.6,
+						830.76
+					]
+				},
+				"socket-v3": {
+					"pixel": [
+						1050.28,
+						856.44
+					]
+				},
+				"socket-v4": {
+					"pixel": [
+						931.8,
+						868.4
+					]
+				},
+				"socket-v5": {
+					"pixel": [
+						412.8,
+						868.4
+					]
+				},
+				"socket-v6": {
+					"pixel": [
+						1050.28,
+						945.84
+					]
+				},
+				"socket-v7": {
+					"pixel": [
+						882.68,
+						951.24
+					]
+				},
+				"socket-v8": {
+					"pixel": [
+						461.88,
+						951.24
+					]
+				},
+				"socket-v9": {
+					"pixel": [
+						901.6,
+						1021.76
+					]
+				},
+				"socket-y1": {
+					"pixel": [
+						1089.44,
+						1234.72
+					]
+				},
+				"socket-y10": {
+					"pixel": [
+						1018.2,
+						2131.48
+					]
+				},
+				"socket-y11": {
+					"pixel": [
+						890.0,
+						2147.68
+					]
+				},
+				"socket-y12": {
+					"pixel": [
+						1094.16,
+						2323.4
+					]
+				},
+				"socket-y2": {
+					"pixel": [
+						1046.24,
+						1328.48
+					]
+				},
+				"socket-y3": {
+					"pixel": [
+						1038.72,
+						1377.4
+					]
+				},
+				"socket-y4": {
+					"pixel": [
+						1101.76,
+						1478.28
+					]
+				},
+				"socket-y5": {
+					"pixel": [
+						1076.16,
+						1550.2
+					]
+				},
+				"socket-y6": {
+					"pixel": [
+						942.28,
+						1565.88
+					]
+				},
+				"socket-y7": {
+					"pixel": [
+						1099.84,
+						1618.72
+					]
+				},
+				"socket-y8": {
+					"pixel": [
+						834.0,
+						1629.92
+					]
+				},
+				"socket-y9": {
+					"pixel": [
+						876.56,
+						1811.12
+					]
+				},
+				"trough end box centre": {
+					"pixel": [
+						1025.6,
+						741.6
+					]
+				}
+			}
+		}
+	},
+	"panel": {
+		"limit": 0.02,
+		"page": "wiring",
+		"parts": {
+			"flash-22-panel": "flash-22-panel",
+			"flash-30-panel": "flash-30-panel",
+			"lamp-33": "lamp-33",
+			"lamp-34": "lamp-34",
+			"lamp-35": "lamp-35",
+			"lamp-36": "lamp-36",
+			"lamp-37": "lamp-37",
+			"lamp-38": "lamp-38",
+			"lamp-39": "lamp-39",
+			"lamp-78": "lamp-78",
+			"lamp-79": "lamp-79",
+			"lamp-80": "lamp-80",
+			"panel-gi-1": "panel-gi-1",
+			"panel-gi-10": "panel-gi-10",
+			"panel-gi-2": "panel-gi-2",
+			"panel-gi-3": "panel-gi-3",
+			"panel-gi-4": "panel-gi-4",
+			"panel-gi-5": "panel-gi-5",
+			"panel-gi-6": "panel-gi-6",
+			"panel-gi-7": "panel-gi-7",
+			"panel-gi-8": "panel-gi-8",
+			"panel-gi-9": "panel-gi-9"
+		}
+	},
+	"positions": {
+		"flash-22-playfield": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "flash-22-playfield"
+				}
+			],
+			"page": "board",
+			"read": "flash-22-playfield"
+		},
+		"flash-30-left": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "flash-30-left"
+				}
+			],
+			"page": "board",
+			"read": "flash-30-left"
+		},
+		"flash-30-right": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "flash-30-right"
+				}
+			],
+			"page": "board",
+			"read": "flash-30-right"
+		},
+		"flash-31": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "flash-31"
+				}
+			],
+			"page": "board",
+			"read": "flash-31"
+		},
+		"flash-32": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "flash-32"
+				}
+			],
+			"page": "board",
+			"read": "flash-32"
+		},
+		"left-sling-front": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "left-sling-front"
+				}
+			],
+			"page": "board",
+			"read": "left-sling-front"
+		},
+		"left-sling-rear": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "left-sling-rear"
+				}
+			],
+			"page": "board",
+			"read": "left-sling-rear"
+		},
+		"left-slingshot": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "left-slingshot"
+				}
+			],
+			"page": "board",
+			"read": "left-slingshot"
+		},
+		"right-sling-front": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "right-sling-front"
+				}
+			],
+			"page": "board",
+			"read": "right-sling-front"
+		},
+		"right-sling-rear": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "right-sling-rear"
+				}
+			],
+			"page": "board",
+			"read": "right-sling-rear"
+		},
+		"right-slingshot": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "right-slingshot"
+				}
+			],
+			"page": "board",
+			"read": "right-slingshot"
+		},
+		"ship-frame": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "ship-frame"
+				}
+			],
+			"page": "board",
+			"read": "ship-frame"
+		},
+		"ship-relay": {
+			"checks": [
+				{
+					"page": "underside-photo",
+					"read": "relay board"
+				},
+				{
+					"page": "underside",
+					"read": "relay board"
+				}
+			],
+			"page": "wiring",
+			"read": "relay board"
+		},
+		"socket-b1": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-b1"
+				}
+			],
+			"page": "board",
+			"read": "socket-b1"
+		},
+		"socket-b10": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-b10"
+				}
+			],
+			"page": "board",
+			"read": "socket-b10"
+		},
+		"socket-b11": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-b11"
+				}
+			],
+			"page": "board",
+			"read": "socket-b11"
+		},
+		"socket-b2": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-b2"
+				}
+			],
+			"page": "board",
+			"read": "socket-b2"
+		},
+		"socket-b3": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-b3"
+				}
+			],
+			"page": "board",
+			"read": "socket-b3"
+		},
+		"socket-b4": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-b4"
+				}
+			],
+			"page": "board",
+			"read": "socket-b4"
+		},
+		"socket-b5": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-b5"
+				}
+			],
+			"page": "board",
+			"read": "socket-b5"
+		},
+		"socket-b6": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-b6"
+				}
+			],
+			"page": "board",
+			"read": "socket-b6"
+		},
+		"socket-b7": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-b7"
+				}
+			],
+			"page": "board",
+			"read": "socket-b7"
+		},
+		"socket-b8": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-b8"
+				}
+			],
+			"page": "board",
+			"read": "socket-b8"
+		},
+		"socket-b9": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-b9"
+				}
+			],
+			"page": "board",
+			"read": "socket-b9"
+		},
+		"socket-v1": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v1"
+				}
+			],
+			"page": "board",
+			"read": "socket-v1"
+		},
+		"socket-v10": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v10"
+				}
+			],
+			"page": "board",
+			"read": "socket-v10"
+		},
+		"socket-v11": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v11"
+				}
+			],
+			"page": "board",
+			"read": "socket-v11"
+		},
+		"socket-v12": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v12"
+				}
+			],
+			"page": "board",
+			"read": "socket-v12"
+		},
+		"socket-v13": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v13"
+				}
+			],
+			"page": "board",
+			"read": "socket-v13"
+		},
+		"socket-v14": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v14"
+				}
+			],
+			"page": "board",
+			"read": "socket-v14"
+		},
+		"socket-v15": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v15"
+				}
+			],
+			"page": "board",
+			"read": "socket-v15"
+		},
+		"socket-v16": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v16"
+				}
+			],
+			"page": "board",
+			"read": "socket-v16"
+		},
+		"socket-v2": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v2"
+				}
+			],
+			"page": "board",
+			"read": "socket-v2"
+		},
+		"socket-v3": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v3"
+				}
+			],
+			"page": "board",
+			"read": "socket-v3"
+		},
+		"socket-v4": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v4"
+				}
+			],
+			"page": "board",
+			"read": "socket-v4"
+		},
+		"socket-v5": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v5"
+				}
+			],
+			"page": "board",
+			"read": "socket-v5"
+		},
+		"socket-v6": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v6"
+				}
+			],
+			"page": "board",
+			"read": "socket-v6"
+		},
+		"socket-v7": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v7"
+				}
+			],
+			"page": "board",
+			"read": "socket-v7"
+		},
+		"socket-v8": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v8"
+				}
+			],
+			"page": "board",
+			"read": "socket-v8"
+		},
+		"socket-v9": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-v9"
+				}
+			],
+			"page": "board",
+			"read": "socket-v9"
+		},
+		"socket-y1": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-y1"
+				}
+			],
+			"page": "board",
+			"read": "socket-y1"
+		},
+		"socket-y10": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-y10"
+				}
+			],
+			"page": "board",
+			"read": "socket-y10"
+		},
+		"socket-y11": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-y11"
+				}
+			],
+			"page": "board",
+			"read": "socket-y11"
+		},
+		"socket-y12": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-y12"
+				}
+			],
+			"page": "board",
+			"read": "socket-y12"
+		},
+		"socket-y2": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-y2"
+				}
+			],
+			"page": "board",
+			"read": "socket-y2"
+		},
+		"socket-y3": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-y3"
+				}
+			],
+			"page": "board",
+			"read": "socket-y3"
+		},
+		"socket-y4": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-y4"
+				}
+			],
+			"page": "board",
+			"read": "socket-y4"
+		},
+		"socket-y5": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-y5"
+				}
+			],
+			"page": "board",
+			"read": "socket-y5"
+		},
+		"socket-y6": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-y6"
+				}
+			],
+			"page": "board",
+			"read": "socket-y6"
+		},
+		"socket-y7": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-y7"
+				}
+			],
+			"page": "board",
+			"read": "socket-y7"
+		},
+		"socket-y8": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-y8"
+				}
+			],
+			"page": "board",
+			"read": "socket-y8"
+		},
+		"socket-y9": {
+			"checks": [
+				{
+					"page": "wiring",
+					"read": "socket-y9"
+				}
+			],
+			"page": "board",
+			"read": "socket-y9"
+		}
+	},
+	"read_by": {
+		"controls": "The controls of the underside drawing are its circles, whose centres come from the PDF's own paths, paired with the drilled holes of the board picture that a circle search found, and two corners of the board. The controls of the playfield drawing are its insert circles, paired with the table's lamps, and four holes of the board.",
+		"date": "2026-12-25",
+		"transcription": "Two independent readers marked the holes of the sockets on enlarged crops without seeing the drawing's places; the circle search settles the holes it found. The curator read the ends of the slingshots' slots, partly from outlines that the picture's black edge covers, the trough slot's ends, the chest lid's rear edge, the middle of the ship's outline and the rollers of the trough's side view."
+	},
+	"retained_artifacts": {
+		"directory": "stern/pirates-of-the-caribbean-2006/placement-2026-12-25",
+		"manifest_sha256": "e2743ab0cbed2f6459412272bf49bfe992cbf6c6bebb7f4d880fb7944f332be8"
+	},
+	"trough": {
+		"ball_radius": 25,
+		"ends": [
+			"trough slot left end",
+			"trough slot right end"
+		],
+		"limit": 0.015,
+		"page": "wiring",
+		"read": "trough end box centre",
+		"side_view": {
+			"image": {
+				"height": 3168,
+				"path": "stern/pirates-of-the-caribbean-2006/placement-2026-12-25/pictures/pdf091.png",
+				"root": "review-artifacts",
+				"sha256": "5c015a6c2b30c896a6fc3c393a6768a9925d97916e3a148163d9f305c6e32b7e",
+				"width": 2448
+			},
+			"locator": "service manual PDF 91, the 4-ball trough assembly 500-6318-14-ND from the side, rendered at 288 dpi",
+			"pdf_page": 91,
+			"rollers": {
+				"trough-2": [
+					1549,
+					2095
+				],
+				"trough-3": [
+					1353,
+					2059
+				],
+				"trough-4": [
+					1155,
+					2023
+				]
+			},
+			"up_kicker": [
+				1786,
+				2170
+			]
+		},
+		"slot_page": "board"
+	},
+	"version": 1
+}

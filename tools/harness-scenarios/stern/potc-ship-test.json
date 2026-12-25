@@ -1,0 +1,197 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "notes": "Boot a Pirates of the Caribbean S.A.M. ROM from an empty NVRAM with public 63 (Ship Home) held at 1 and enter the ROM's own Ship Test with the named service keys. SELECT sinks the ship and SELECT raises it again; the host answers each move by writing the two limit switches in the order in which the ship leaves one end and reaches the other. Two cycles.",
+ "actions": [
+  {
+   "type": "set_switch",
+   "switch": 63,
+   "state": 1,
+   "label": "public 63 (Ship Home) set to 1 before the boot"
+  },
+  {
+   "type": "wait",
+   "seconds": 30,
+   "label": "boot stabilization"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_green",
+   "hold_ms": 400,
+   "settle_s": 3,
+   "label": "Back"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3,
+   "label": "Select 1: SERVICE MENU splash"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3,
+   "label": "Select 2: icon menu, DIAG highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 5,
+   "label": "Select 3: diagnostics menu, SW highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 1: COIL icon highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 2: FLASH icon highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 3: LAMP icon highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 4: GAME icon highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 4,
+   "label": "Select 4: ship test"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 2,
+   "label": "cycle 1: Select, sink the ship"
+  },
+  {
+   "type": "set_switch",
+   "switch": 63,
+   "state": 0,
+   "label": "cycle 1: public 63 set to 0, the ship leaves home"
+  },
+  {
+   "type": "wait",
+   "seconds": 2,
+   "label": "cycle 1: sinking, both switches at 0"
+  },
+  {
+   "type": "set_switch",
+   "switch": 62,
+   "state": 1,
+   "label": "cycle 1: public 62 (Ship Fully Sunk) set to 1"
+  },
+  {
+   "type": "wait",
+   "seconds": 3,
+   "label": "cycle 1: sunk, public 62 at 1"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 2,
+   "label": "cycle 1: Select, raise the ship"
+  },
+  {
+   "type": "set_switch",
+   "switch": 62,
+   "state": 0,
+   "label": "cycle 1: public 62 set to 0, the ship leaves the bottom"
+  },
+  {
+   "type": "wait",
+   "seconds": 2,
+   "label": "cycle 1: raising, both switches at 0"
+  },
+  {
+   "type": "set_switch",
+   "switch": 63,
+   "state": 1,
+   "label": "cycle 1: public 63 set to 1"
+  },
+  {
+   "type": "wait",
+   "seconds": 3,
+   "label": "cycle 1: home, public 63 at 1"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 2,
+   "label": "cycle 2: Select, sink the ship"
+  },
+  {
+   "type": "set_switch",
+   "switch": 63,
+   "state": 0,
+   "label": "cycle 2: public 63 set to 0, the ship leaves home"
+  },
+  {
+   "type": "wait",
+   "seconds": 2,
+   "label": "cycle 2: sinking, both switches at 0"
+  },
+  {
+   "type": "set_switch",
+   "switch": 62,
+   "state": 1,
+   "label": "cycle 2: public 62 (Ship Fully Sunk) set to 1"
+  },
+  {
+   "type": "wait",
+   "seconds": 3,
+   "label": "cycle 2: sunk, public 62 at 1"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 2,
+   "label": "cycle 2: Select, raise the ship"
+  },
+  {
+   "type": "set_switch",
+   "switch": 62,
+   "state": 0,
+   "label": "cycle 2: public 62 set to 0, the ship leaves the bottom"
+  },
+  {
+   "type": "wait",
+   "seconds": 2,
+   "label": "cycle 2: raising, both switches at 0"
+  },
+  {
+   "type": "set_switch",
+   "switch": 63,
+   "state": 1,
+   "label": "cycle 2: public 63 set to 1"
+  },
+  {
+   "type": "wait",
+   "seconds": 3,
+   "label": "cycle 2: home, public 63 at 1"
+  }
+ ]
+}

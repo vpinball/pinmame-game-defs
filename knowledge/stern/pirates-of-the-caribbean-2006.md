@@ -5,10 +5,9 @@ Canonical definition: `machines/partial/stern/pirates-of-the-caribbean-2006.json
 `reports/spatial/stern/pirates-of-the-caribbean-2006.json`. Manual transcriptions:
 `evidence/excerpts/stern.pirates-of-the-caribbean.2006/`.
 
-This record is deliberately `partial`. Read the "What is not settled" section before
-authoring anything that depends on the polarity of a switch other than the seven optos, on the
-flasher bulb split between the playfield and the back panel, or on general-illumination bulb
-positions.
+The record is `partial` for one reason: the places of four general-illumination lamps above the
+playfield are observed, not validated. "How sure the places are" at the end names them and says what
+would settle them.
 
 ## Identity, and the year trap
 
@@ -34,24 +33,12 @@ controller address, switch polarity, lamp, solenoid or playfield fact differs be
 
 ## Platform: Stern S.A.M., with every profile rule re-derived from source
 
-The task brief that seeded this curation described Pirates of the Caribbean as the project's
-first Stern S.A.M. machine and `controllers/pinmame/sam.json` as unproven scaffolding. That
-is wrong, and the correction is recorded here rather than reproduced: **thirty-one other
-definitions already bind `pinmame.sam`, twenty of them `author_ready`** (Spider-Man 2007
-and its Vault Edition, Iron Man 2010 and its Vault Edition, the four AC/DC builds, Avengers Pro, both Metallica
-builds, both Mustang builds, both Star Trek builds, both Rolling Stones builds, both Walking
-Dead builds and TRON Legacy LE), plus eleven partials. The profile is well exercised.
+Every address rule of `controllers/pinmame/sam.json` was derived again from pinned source for this
+game (`src/wpc/sam.c`, `src/wpc/core.c`, `src/wpc/core.h`, `src/wpc/vpintf.c` and
+`src/libpinmame/libpinmame.h`), and every rule matched, so the profile is used unchanged.
 
-What is true is narrower and worth stating precisely: every address rule in that profile was
-re-derived from pinned source for this curation rather than trusted -- `src/wpc/sam.c`,
-`src/wpc/core.c`, `src/wpc/core.h`, `src/wpc/vpintf.c` and `src/libpinmame/libpinmame.h` --
-and every rule matched, so the profile is reused unchanged. This is also the first S.A.M.
-machine in the repository to carry a committed set of manual excerpts under
-`evidence/excerpts/`.
-
-Two of the profile's prose notes are imprecise and were left alone rather than edited from
-inside one game's curation; both are recorded in the definition's controller-profile source
-record and neither affects an address rule.
+Two of the profile's prose notes are imprecise; both are recorded in the definition's
+controller-profile source record and neither affects an address rule.
 
 The rules that matter, all confirmed from pinned source rather than by analogy with any WPC
 or Whitestar profile:
@@ -103,7 +90,8 @@ or Whitestar profile:
   which `sam.c` never writes. 49-50 are PinMAME's own ball simulator. 51-66 belong to an
   auxiliary driver board: `potcGameData` declares `SAM_NO_AUX`, so none of `sam.c`'s six
   auxiliary-board write paths is enabled and nothing ever writes them. The manual's Coils
-  Detailed Chart Table stops at `#32`, matching.
+  Detailed Chart Table stops at `#32`; the ROM's coil test goes on to `#33`-`#35`, the optional
+  ticket outputs described below, for which PinMAME publishes nothing.
 - **One general-illumination channel, not five.** `coreGlobals.nGI = 1` and `sam.c` drives
   `coreGlobals.gi[0]` from bit 0 of the latch at 0x0240002B with its own comment
   `Bit 0 drives GI relay`. Every physical illumination string behind that relay switches
@@ -123,76 +111,91 @@ or Whitestar profile:
 
 ## Machine layout in one paragraph
 
-Two flippers, three pop bumpers in a triangular cluster in the rear right, two slingshots,
-three top lanes, left and right orbits, a left ramp, a treasure chest on the right that
-captures and locks a ball, a motorised spinning "Plunder" disc at the rear left ringed by six
-stand-up targets, a six-target "Pirate" bank across the middle of the playfield, an eject
-hole beside the pop bumpers, a Jack scoop, a skill hole at the top, and the headline toy: a
-model ship at the rear left that rotates about its beam to dive bow-down as the player sinks
-it, with its masts folding forward. The compass ring of twelve inserts around a two-bulb
-"Four Winds" centre, the five HEART letters and two Heart Chest dots on LED board
-`520-5258-00`, and the JACK and KEY letter sets are the main insert groups.
+Two flippers, three pop bumpers at the rear right, two slingshots, three top lanes on the right
+ramp, left and right orbits, a left ramp that ends at a motor-driven "Plunder" disc with six
+stand-up targets around it at the rear left, a six-target "Pirate" bank, an eject hole beside the
+pop bumpers, a Jack scoop that feeds the right wire ramp, a skill-shot hole in the right ramp, a
+treasure chest on the right that holds a ball under its lid, and the main toy: a model ship at the
+rear left that sinks into the playfield and folds its masts. The compass ring of twelve inserts
+around a two-bulb "Four Winds" centre, the five HEART letters and two Heart Chest dots on LED
+board `520-5258-00`, and the JACK and KEY letter sets are the main insert groups.
 
 ## Mechanisms
 
-Full topology, marks, ranges and causality are in the definition's `mechanisms` array. What
-is worth reading here is the reasoning behind the two that are easy to get wrong.
+The definition's `mechanisms` array has every assembly. This section explains the ones that are easy
+to get wrong. The coil timing comes from two runs of the V6.0 ROM (`potc_600af`): its own ship test, and
+a game played by switch pulses (`evidence/runtime/sam/pirates-of-the-caribbean-potc_600af-ship-test.json`
+and `...-gameplay-probe.json`).
 
 ### The sinking ship
 
-Driven by a 24 V motor on public solenoid 21 whose **direction comes from a separate relay
-PCB** on public solenoid 27 (`Relay PCB / 511-5024-03`), not from reversing the motor
-output. The retained script makes the split explicit: `SolShipMotor` only enables the
-position timer, and `SolMotorDir` sets the sign the timer steps by. A recreation must read
-27 to know which way 21 will travel.
+A 24 V gear motor on public solenoid 21 moves the ship through a linkage and a clutch. Its direction
+comes from a relay board on public solenoid 27 (`511-5024-03`):
 
-Two limit switches report the ends of travel, both `180-5189-00` below the playfield: public
-63 (Ship Home) at the upright rest position and public 62 (Ship Fully Sunk) at the far end.
-**Between the two ends neither switch is made**, so the hardware reports three
-distinguishable states, not a continuous position. The retained script steps an internal
-0-3 counter through two intermediate sink attitudes, which is table modelling rather than
-reported hardware state, and neither intermediate attitude has a switch behind it.
+| Motor 21 | Relay 27 | Ship |
+| --- | --- | --- |
+| on | on | sinks |
+| on | off | rises |
+| off | any | stands still |
 
-Public 61 (Ship Made) is a separate opto pair in the ship's own shot path. It is not a
-position sensor and must not be treated as one.
+The manual's ship test text says that the relay is on in both directions. The ROM does not do that: in
+its ship test it drives 27 only while the ship sinks, and the retained script's `SolMotorDir` agrees.
 
-Two more coils act on the sails rather than the hull - public 5 (Raise Sails, 26-1200) and
-public 28 (Lower Sails Latch, 29-1400) - and the retained script only accepts either while
-the hull is at home (both subs test `If ShipPos = 0`). Public 29 (Ship Pin, printed
-`UP POST`) is a retractable post in front of the ship and public 32 (Flash: Ship) is its
-flasher.
+Two micro switches (`180-5189-00`) report the ends: public 63 (Ship Home) while the ship is up and
+public 62 (Ship Fully Sunk) while it is down. Between them neither is closed. The motor does not work
+either switch; the ship does when it arrives. The two attitudes in between that the retained script
+steps through are its own modelling.
 
-Startup and reset: the retained script sets `Controller.Switch(63) = 1` in `Table1_Init`, so
-the ship rests at home with the home switch made and the sails latched down. That is recorded
-as `initial_active` on the switch record. The motor does not actuate either limit switch;
-the hull reaching the end of travel closes it.
+The masts fold. Coil 5 in the hull raises the sails and a latch then holds them; coil 28 releases the
+latch. The ROM's order is:
+
+1. **Power-up:** 21 runs alone until 63 closes, then 5 pulses. The ship starts at home with its sails up.
+2. **Sinking:** 5, 21 and 27 come on together, which takes the load off the latch. 28 comes on while 5 is
+   still on and goes off after it, so the sails fold. 21 and 27 go off when 62 closes.
+3. **Rising:** 21 runs alone. When 63 closes it stops, and 5 pulses to raise the sails.
+
+A ship that sinks with its sails up gets stuck; the clutch then keeps the motor from burning out (PDF
+41). When the ship is down, a spring post, which is no output, rises in the hole so that a shot at the
+Kraken still counts (PDF 103).
+
+Public 61 (Ship Made) is an opto pair in the lane under the ship. It sees the ball, not the ship's
+position. Public 29 (Ship Pin) is a post that rises in that lane past the gate and stops the ball; it
+rests down. Public 32 is the ship's flash lamp.
 
 ### The Plunder disc
 
-Public solenoid 6 is a 12 V motor (`511-5024-04`) that spins the disc continuously while
-asserted. **The disc has no position sensor of any kind.** No printed switch reports its
-angle, and the retained script drives it as a `cvpmTurnTable` whose visible rotation is a
-free-running timer stepping `RotatingPlatform.RotZ` by 7 degrees, so a recreation gets speed
-but not phase. What the ROM actually knows is only whether a ball is on the disc, from the
-two opto pairs at its entrance and exit: public 11 (Plunder Enter) and public 4 (Plunder
-Exit). The retained script keeps its own `BallinSpin` counter off exactly those two.
+Public solenoid 6 is a 12 V motor (`511-5024-04`) that turns the disc for as long as it is on. **No
+switch reports the disc's angle.** The ROM only knows whether a ball came in, from the opto pair 11, and
+whether it left, from the opto pair 4. Post 23 keeps the ball in the disc: it rises when the coil is on
+and drops when it goes off. In the retained run the motor starts when the left ramp's gate 10 is passed,
+and the post comes on the moment 11 is crossed and stays on for about 3.3 s. The six stand-up targets
+around the disc are public 42-47 (`180-5133-02`).
 
-The six stand-up targets around the disc are public 42-47 (`180-5133-02`, above playfield),
-and public solenoid 23 (Plunder Pin, 22-900) is a retractable post at the disc.
+### The treasure chest
+
+Coil 4 pulls the lid open through a link, and the lid falls shut when the coil goes off. The opto pair 3
+counts the balls that hit the chest. A ball that rolls under it closes micro switch 6 and stops at a post. That
+post rests **up**, held by a spring; coil 19 pulls it **down** to let the ball out, so it works the
+other way round from posts 23 and 29. In the retained run, after five hits on 3, the lid opened about
+0.8 s after 6 closed and stayed open for about 5 s, and coil 19 fired about 1 s after 6 opened.
 
 ### The trough carries two different switch constructions
 
-The four-ball trough's position switches are printed as two families on one page: `TROUGH #4
-(L)`, `#3` and `#2` at public 18, 19 and 20 are mechanical switches (`180-5119-02`), while
-`TROUGH #1 (R)` at public 21 is an opto pair annotated `(VUK OPTO)` with transmitter and
-receiver parts `515-0173-00` and `515-0174-00`. A fifth address, public 22, is a second opto
-pair annotated `(STACK OPTO)` and named `TROUGH JAM` in italics; it sits in the exit path
-rather than at a ball rest position. Construction must be checked per switch even inside one
-assembly - the same lesson Williams Bram Stoker's Dracula's Mist Magnet already established.
+The game needs four balls. The three upper ones rest on roller micro switches (`180-5119-02`, public 18,
+19 and 20). The lowest rests in the up-kicker, where an opto pair (public 21, annotated `(VUK OPTO)`)
+sees it. A second opto pair above it (public 22, `(STACK OPTO)`, named `TROUGH JAM`) sees a ball that is
+stacked on the first. With four balls home, 18-21 are closed and 22 is open. Solenoid 1 lifts one ball
+into the shooter lane. It works no switch itself: the retained script pulses 22 for the ball that passes
+that opto on its way out.
 
-Solenoid 1 lifts one ball out to the shooter lane. It does **not** actuate the jam opto: the
-retained script's `vpmTimer.PulseSw 22` from inside `SolTrough` is the ball crossing that
-opto as it leaves.
+### Optional equipment
+
+Coil 24 is the board's only 5 V output. PDF 165 wires a coin meter to it, and the ROM pulses it once per
+coin. An auxiliary driver board in the backbox (`520-5068-01`) drives an optional ticket dispenser and
+ticket meter. The ROM's coil test lists its outputs as `#33` Ticket Advance, `#34` Ticket Meter and `#35`
+Ticket Enable. PinMAME publishes no state for them: its public solenoid 33 is the synthetic game-on
+state. The dispenser reports back on dedicated switch D-19. The knocker is a sound; there is no knocker
+coil (PDF 43).
 
 ## What the retained table is and is not good for
 
@@ -212,47 +215,53 @@ Three specific things about it are worth knowing before trusting it:
    The table does contain a correctly positioned `sw42` HitTarget object, which is what this
    record's placement uses. This is a defect in the recreation, not evidence about the
    physical machine.
-2. **Its pop-bumper switch bindings are rotated against the manual.** See the conflict
-   below. The placements in this record follow the manual and the table's own geometry, not
-   the script's object ordering.
+2. **Its pop-bumper switch bindings are rotated.** The factory order is 30 left, 31 right and 32 bottom,
+   nearest the player; the ROM's switch and coil tests, the manual's switch and coil pages and the coil
+   location drawing agree on it. The script pulses 30 from the bottom bumper, 31 from the left one and 32
+   from the right one. A recreation should follow the factory order.
 3. **It duplicates several emitters as co-located render doubles**, and its flasher light
    counts exceed the manual's printed bulb quantities. The excluded objects are enumerated in
-   the spatial audit's `excluded_object_classes`.
+   the spatial audit's `excluded_objects`.
 
-## Back panel: ten lamps and ten G.I. bulbs that are not on the playfield
+## Back panel
 
-Printed page 91 (`Back Panel Assembly, Individual Parts Only`) is the page the lamp-matrix
-footnote points at, and it is decisive. The back panel carries:
+A panel stands upright behind the rear edge of the playfield. Printed page 91 (`Back Panel Assembly`,
+PDF 115) and the G.I. page (PDF 123) show what it carries, from left to right:
 
-- `ITEM 2`: ten 2-lug sockets with `#44` clear heavy-filament bulbs, each labelled `G.I.` on
-  the drawing. The Lamp Locations page says the same thing independently: "THE TOP TEN CLEAR
-  BULBS ARE G.I.s; NOT CONTROL LAMPS."
-- `ITEM 3`: seven 3-lug sockets with `#44` red bulbs, labelled `LP. 33` to `LP. 39` - the
-  matrix's `BACKPANEL #1 (L)` to `#7 (R)`.
-- `ITEM 4`: three 3-lug sockets with `#44` green bulbs, labelled `LAMP 78`, `LAMP 79`,
-  `LAMP 80` - the matrix's `LEFT`, `MIDDLE` and `RIGHT TOP LANE`.
-- `ITEM 5`: two 2-lug stand-up sockets with `#89` clear bulbs, both labelled `Q22 FLASH`.
+- ten clear `#44` G.I. bulbs ("THE TOP TEN CLEAR BULBS ARE G.I.s; NOT CONTROL LAMPS");
+- seven red `#44` lamps, public 33 to 39, the matrix's `BACKPANEL #1 (L)` to `#7 (R)`;
+- three green `#44` lamps, public 78 to 80, named after the three top lanes in front of them;
+- two clear `#89` flash bulbs, one of flash lamp 22 and one of flash lamp 30.
 
-So **ten matrix lamp addresses are backbox devices**, and three of them (78-80) are named
-after playfield lanes whose switches (public 12, 13, 14) really are on the playfield. The
-retained table does model a Light object for each of the ten at the extreme rear edge of the
-playfield, normalized y between 0.020 and 0.022; those coordinates are recorded in the
-retained geometry dump and deliberately not promoted to playfield placements. This is the
-same pattern Williams Fish Tales's backbox 3-lamp board already established.
+They are placed at the rear edge, `y = 0`, with their position along the panel. Two of them at the same
+`x` sit at different heights.
 
 ## Flashers
 
-This game fits five, and three sources agree exactly on which: the manual's own Test Flash
-Lamps note ("This Game: Q20, Q22, Q30, Q31 & Q32"), the Coils Detailed Chart Table's `#89
-Bulb` rows, and pinned `sam.c`'s own `potc` block, which declares
-`CORE_MODOUT_BULB_89_20V_DC_WPC` at solenoid indices 20, 22 and a run of three from 30. Zero
-disagreement.
+The game fits five flash-lamp outputs, and three sources agree on which: the manual's Test Flash Lamps
+note ("This Game: Q20, Q22, Q30, Q31 & Q32"), the coil chart's `#89 Bulb` rows and pinned `sam.c`'s own
+`potc` block.
 
-Quantities are printed on two of them: `#22 FLASH: REAR CENTER (X2)` and `#30 FLASH: BACK
-RIGHT [X3]`. Where those bulbs physically sit is the one thing this manual contradicts itself
-about; see the conflict below.
+Output 22 has two bulbs, one under the playfield near the rear edge and one on the back panel. Output 30
+has three, two under the playfield and one on the back panel. Page 91 labels both of the panel's `#89`
+sockets `Q22 FLASH`. The right one is output 30's: the coil location drawing (PDF 11) puts one `22` and
+one `30` on the panel, the printed quantities two and three only add up that way, and the drilled
+playfield has the holes for the other three bulbs. The second label is a misprint.
 
-## Opto polarity: settled by the ROM's switch test
+## General illumination
+
+One relay (public G.I. 0) switches 55 placed bulbs on four fused circuits, and it is on from power-up:
+
+| Circuit | Emitters | Bulbs |
+| --- | --- | --- |
+| 1 | 1-13 | 11 at the playfield's upper left and the 2 ship spot lights |
+| 2 | 14-26 | 12 at the right and the chest's spot light |
+| 3 | 27-39 | 10 on the back panel and the 3 LED modules of the right ramp |
+| 4 | 40-55 | 16 at the middle left and the lower playfield |
+
+Circuit 3 also feeds the coin door, two bulbs on US doors and three on European ones, which are not placed.
+
+## Contact polarity: settled by the ROM's switch test
 
 Pinned Stern S.A.M. source populates no inverted-switch mask: `INITGAME`'s positional
 initializer leaves `wpc.invSw` at its C zero default, and no S.A.M. game in `sam.c` assigns it.
@@ -277,66 +286,48 @@ therefore rests open: the seven optos record `normally_closed: false`. Evidence:
 `...potc_110af-switch-test-optos.json` and the control
 `evidence/runtime/sam/avengers-limited-edition-switch-test-loki-control.json`.
 
-Every other switch on this record still has no contact polarity asserted, so `polarity` stays
-in `coverage.missing`. Check opto polarity this way on every future S.A.M. curation rather than
-assuming it: S.A.M. games differ, and the Avengers LE's Loki optos read active at 0.
+The same test was then run over every other switch address of `potc_600af`. The ROM names each switch only
+while its public address is held at 1, so every ordinary contact rests open too (`normally_closed: false`).
+Where the manual's cabinet wiring prints the contact, it prints N.O. The two end-of-stroke switches are
+the exception: the flipper circuit page draws them normally closed, opening when the flipper is
+energized. PinMAME derives their public state from the buttons, so it does not show this. Check opto
+polarity this way on every S.A.M. game rather than assuming it: the Avengers LE's Loki optos read active
+at 0.
 
-## What is not settled
+## Coin-door adjustment buttons
 
-Two unresolved conflicts, both recorded as first-class `conflicts` entries, and one ignored
-naming defect kept beside them.
+`sam.c` disagrees with itself about which red adjustment button is public -2 and which is -1. Its
+comment block says that D21 is Plus and D22 is Minus, while its keyboard input-port table puts Minus on
+the bit that becomes -2. This manual agrees with the input-port table, so -2 is Minus and -1 is Plus. The
+record keeps this as the ignored conflict `conflict.coin-door-adjust-button-order`.
 
-1. **`conflict.flasher-back-panel-bulb-count`** - the Coil & Flash Lamp Locations page draws
-   one `22` and one `30` callout in its back-panel inset, which makes both printed quantities
-   add up, while printed page 91 lists exactly two `#89` sockets on the back panel and labels
-   **both** of them `Q22 FLASH` with no `Q30` socket anywhere. This record follows page 91's
-   explicit parts list for address 22 and gives it a `cabinet_or_service` record with
-   quantity 2; address 30 carries no spatial key at all, because no placement set can match
-   its printed quantity of three without choosing a side.
-2. **`conflict.pop-bumper-position-naming`** - the manual names the three bumpers LEFT, RIGHT
-   and BOTTOM on both its switch page and its coil page, and its locations plan draws the
-   three coil callouts at the cluster's left, right and player-nearest positions in that
-   order. The retained script binds them in naive numeric order instead, which makes its LEFT
-   bumper the player-nearest one. Only one bijection between three names and three positions
-   is geometrically coherent; the manual's two pages plus the table's own geometry agree on it
-   against the script's identifier ordering alone, so this record uses the manual's reading
-   for all six placements (switches 30/31/32 and coils 9/10/11) and records the disagreement
-   rather than resolving it silently, because the runtime script is normally this project's
-   authority for address semantics and it is the source being overruled.
-3. **`conflict.coin-door-adjust-button-order`** (ignored, not blocking) - `sam.c` disagrees
-   with itself about which red coin-door adjustment button is public -2 and which is -1: its
-   descriptive comment block says D21 is Plus and D22 is Minus, while its own keyboard
-   input-port table puts Minus on the bit that becomes -2. This manual agrees with the
-   input-port table, so two sources against one resolve it that way. A naming defect in a
-   source comment that higher-authority sources settle is a device note, not a conflict, so
-   the record is kept as ignored and both device notes state it.
+## How sure the places are
 
-Two output addresses carry no spatial record at all:
+Every place but four has a second source that confirms it. Most are objects of the retained table that the manual's location
+drawings confirm; the rest are measured on the drilled playfield, the drawings and photographs, as the
+spatial report lists.
 
-- **Public solenoid 30**, for the reason in conflict 1.
-- **G.I. address 0**. This manual prints no general-illumination bulb table anywhere. The
-  only G.I. inventory it states is the ten back-panel `#44` sockets on printed page 91 and
-  the three right-ramp LED modules the Lamp Locations page calls out ("THE 3 LEDS MODULES ON
-  THE RIGHT RAMP ARE G.I.s; NOT CONTROL LAMPS"). The playfield G.I. bulb inventory is spread
-  across the Section 4 assembly pages and was not exhaustively enumerated in this pass, so
-  neither a bulb quantity nor a placement set is asserted. The retained table's own `GI`
-  collection has 85 members, but many are co-located render doubles and ten are back-panel
-  proxies, so it cannot substitute for the missing table.
+Six G.I. lamps stand above the playfield, where no drawing or bare board shows their place: the two
+LEDs under the blue hoods (37 and 38), the LED of the ramp's narrow island (39), the two ship spot lights
+(12 and 13) and the chest's spot light (26). Photographs of two machines place the part that holds each
+lamp, and the way from there to the lamp is measured separately.
 
-The recreation knowledge remains candidate until the remaining switch polarity, the conflicts and the unresolved spatial placements above are reconciled.
+Four of the six stay observed:
+
+- **26 and 39** pass only the less strict of the two measures of the cameras' uncertainty. On the stricter
+  one they miss the limit of 0.025 by about 0.001. Emitter 39 also lies under an opaque decal and shows on
+  no photograph. Photographs of a third machine, or a measurement on a machine, would settle both.
+- **12 and 13** can be turned on their brackets. Their plates agree on two machines within 0.007, but two
+  readers could not make out which way the reflectors point, so the bulbs' places rest on one reading.
+  Clear photographs of the two reflectors on two machines would settle them.
 
 ## Two things worth carrying to the next Stern S.A.M. game
 
-1. **Re-derive the lamp axis order from the game's own printed grid.** Stern's switch matrix
-   and lamp matrix do not share an axis convention across platform generations: Whitestar's
-   switch matrix is column-major and its lamp matrix row-major, and S.A.M.'s lamp matrix is
-   row-major over ten rows by eight columns while its printed switch matrix is four drive rows
-   by sixteen returns. Confirming the lamp mapping against `sam.c`'s own per-game
-   `strncasecmp(gn, ...)` block - which names specific addresses on specific boards - is the
-   cheapest independent check available, and on this game it agreed on all seven addresses it
-   covers.
-2. **`hw.custSol = 16` is a macro constant, not a per-game decision.** Every Stern S.A.M.
-   game enumerates public solenoids 51-66 whether or not an auxiliary driver board is fitted.
-   What differs between games is `gameSpecific1`: it selects which, if any, of `sam.c`'s six
-   auxiliary write paths is enabled. Read that field before deciding whether 51-66 mean
-   anything on a given machine.
+1. **Derive the lamp axis order from the game's own printed grid.** S.A.M.'s lamp matrix is row-major
+   over ten rows by eight columns, while its printed switch matrix is four drive rows by sixteen returns.
+   `sam.c`'s own per-game block names lamp addresses on specific boards and is a cheap independent check;
+   here it agreed on all seven.
+2. **`hw.custSol = 16` is a macro constant, not a per-game decision.** Every Stern S.A.M. game
+   enumerates public solenoids 51-66 whether or not PinMAME drives an auxiliary board. `gameSpecific1`
+   selects which, if any, of `sam.c`'s six auxiliary write paths is enabled. Read that field before
+   deciding whether 51-66 mean anything on a given machine.

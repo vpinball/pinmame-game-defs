@@ -62,7 +62,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 100 | High Speed | `williams.high-speed.1986` | 100% |
 | 101 | Ripley's Believe It or Not! | `stern.ripley-s-believe-it-or-not.2004` | 94% |
 | 102 | Indianapolis 500 | `bally.indianapolis-500.1995` | 94% |
-| 103 | Pirates of the Caribbean | `stern.pirates-of-the-caribbean.2006` | 75% |
+| 103 | Pirates of the Caribbean | `stern.pirates-of-the-caribbean.2006` | 94% |
 | 104 | Centaur | `bally.centaur.1981` | 100% |
 | 106 | Elvira and the Party Monsters | `bally.elvira-and-the-party-monsters.1989` | 94% |
 | 107 | Champion Pub | `bally.champion-pub.1998` | 94% |
