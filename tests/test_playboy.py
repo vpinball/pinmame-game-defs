@@ -558,11 +558,11 @@ class PlayboyDefinitionTests(unittest.TestCase):
 		report, text = curator.build_report(self.definition)
 		coil = report["unconfirmed_readings"]["parts"]["drop-bank-reset-coil"]
 		self.assertGreater(coil["two_boards"]["worst"], coil["limit"])
-		self.assertGreater(coil["third_board"]["mixed"], coil["limit"])
+		self.assertGreater(coil["third_board"]["apart_mixed"], coil["limit"])
 		self.assertGreater(coil["from_bank_middle"], 0.1)
 		# No focal length fits both close-ups of the third board, so they are not taken as pictures of one lens setting.
 		front, bank = (coil["focal_lengths_in_long_sides"][name] for name in ("i-underside-front", "i-underside-bank"))
-		self.assertLess(front[1], bank[0])
+		self.assertLess(front["longest"], bank["shortest"])
 		notes = self.solenoids[13]["physical"]["notes"]
 		self.assertIn("The placement is a projection onto the bank that the coil lifts", notes)
 		self.assertIn(curator.coil_reading(coil), notes)

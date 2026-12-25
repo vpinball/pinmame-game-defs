@@ -42,6 +42,7 @@ from pinmame_flipper_column import (  # noqa: E402
 )
 import cyclone_data as data  # noqa: E402
 import cyclone_spatial as spatial_evidence  # noqa: E402
+import photo_camera_stability  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = data.MACHINE_ID
@@ -1465,6 +1466,7 @@ def render_report(report: dict[str, Any]) -> str:
 			f"pixel off, it lands up to {item['other_lenses']} from there. {_held(item['other_lenses'], measured)}"
 			for name, item in measured["photo_cameras"]["parts"].items() if "other_lenses" in item
 		),
+		f"  - {photo_camera_stability.describe_ranges(measured['photo_cameras']['lenses'])}",
 		"- Retired placements: " + ", ".join(f"`{name}` ({light})" for name, light in measured["retired_placements"].items()) + ": no photographed board has a socket there.",
 	]
 	lines += ["", "## Placed devices", "", "| Device | Binding | Placements |", "| --- | --- | --- |"]

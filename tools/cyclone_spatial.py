@@ -156,6 +156,7 @@ def resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, floa
 	located = cameras.evaluate(seeds["cameras"], objects)
 	for name, reach in lens_reach(seeds["cameras"], objects).items():
 		located["parts"][name]["other_lenses"] = reach
+	located["lenses"] = photo_camera_stability.lens_ranges(seeds["cameras"], objects)
 	rows: dict[str, dict[str, Any]] = {}
 
 	def take_table(row: dict[str, Any], name: str, item: str, offset: float) -> None:
@@ -316,7 +317,7 @@ def summary(definition: dict[str, Any], root: Path) -> dict[str, Any]:
 		"photo_cameras": {
 			**entry("cameras"), "limit": views["limit"], "pixel_limit": views["pixel_limit"],
 			"photos": {key: {**value, "locator": views["photos"][key]["locator"], "image_sha256": views["photos"][key]["image"]["sha256"]} for key, value in results["cameras"]["photos"].items()},
-			"parts": results["cameras"]["parts"],
+			"parts": results["cameras"]["parts"], "lenses": results["cameras"]["lenses"],
 		},
 		"measured_parts": MEASURED_PART, "follows": FOLLOWS, "retired_placements": REMOVED,
 		"retained_folders": {f"{MACHINE_ID}/{name}": digest for name, digest in FOLDERS.items()},

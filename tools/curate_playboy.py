@@ -211,18 +211,13 @@ class Board:
 		name, other = "drop-bank-reset-coil", "drop-bank-reset-coil-third-board"
 		found = photo_camera_stability.measure(self.cameras, picture, (name, other), lens_range="controls")
 		seen, bank = self.raised["parts"][name], self.openings["positions"]["slot-drop-targets"]
-		focal = {}
-		for photo, item in self.cameras["photos"].items():
-			size = max(item["image"]["width"], item["image"]["height"]) / 1000
-			lengths = [lens[0] / size for lens in photo_camera_stability.lenses(item, self.cameras.get("levels", {}), tuple(self.cameras["bounds"]), picture, "controls")]
-			focal[photo] = [round(min(lengths), 3), round(max(lengths), 3)]
 		return {
 			"x": seen["x"], "y": seen["y"], "limit": self.cameras["limit"],
 			"from_bank_middle": round(playfield_register.distance((seen["x"], seen["y"]), (bank["x"], bank["y"])), 3),
 			"lens_range": f"every focal length, with and without distortion, at which the residual of the controls is at most {photo_camera_stability.RESIDUAL_GROWTH} times the smallest one, each photograph by itself",
-			"focal_lengths_in_long_sides": focal,
+			"focal_lengths_in_long_sides": photo_camera_stability.lens_ranges(self.cameras, picture),
 			"two_boards": {key: found[name][key] for key in ("read_error_pixels", "worst", "mixed")},
-			"third_board": {"offset": self.raised["parts"][other]["offset"], **{key: found[other][key] for key in ("read_error_pixels", "worst", "mixed")}},
+			"third_board": {"offset": self.raised["parts"][other]["offset"], **{key: found[other][key] for key in ("read_error_pixels", "worst", "mixed", "apart_worst", "apart_mixed")}},
 		}
 
 	def pages_of(self, name: str) -> list[str]:
@@ -293,7 +288,8 @@ def coil_reading(coil: dict) -> str:
 	return (
 		f"Photographs of two boards from below show it near ({coil['x']}, {coil['y']}), {coil['from_bank_middle']} from the middle of the bank, and two photographs of a third board {third['offset']} from there. "
 		f"That place is not confirmed. With the lenses that the controls allow, the coil moves up to {two['worst']} with all reads off by the two readers' largest difference of {two['read_error_pixels']} pixels, "
-		f"and the third board's check moves up to {third['mixed']} over every mixture of the two readers' reads and up to {third['worst']} with all reads off by {third['read_error_pixels']} pixels, where the limit is {coil['limit']}."
+		f"and the third board's place, with its own reads off by up to {third['read_error_pixels']} pixels, up to {third['worst']}. When both move, the two places stand up to {third['apart_mixed']} apart over every mixture of the two readers' reads "
+		f"and up to {third['apart_worst']} with all reads off, where the limit is {coil['limit']}."
 	)
 
 
@@ -1707,11 +1703,7 @@ def build_report(definition: dict) -> tuple[dict, str]:
 		"| --- | ---: | ---: | ---: | ---: | ---: |",
 		*(f"| {name} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {part['largest_pixels']} |" for name, part in cameras["parts"].items()),
 		"",
-		"The focal lengths that the controls of each photograph allow, in lengths of its long side:",
-		"",
-		"| Photograph | Shortest | Longest |",
-		"| --- | ---: | ---: |",
-		*(f"| {name} | {low} | {high} |" for name, (low, high) in BOARD.coil["focal_lengths_in_long_sides"].items()),
+		photo_camera_stability.describe_ranges(BOARD.coil["focal_lengths_in_long_sides"]),
 		"",
 		"## Objects not used",
 		"",

@@ -14,10 +14,12 @@ photograph, and at least one pixel. ``evaluate`` returns, for each part,
 - ``mixed``: the largest distance over every mixture of the two sets of reads, and ``lowest`` and ``highest``, the
   heights that come out of these mixtures.
 
-The recorded place of a part that ``agrees_with`` another is the other part's, which moves too: its distances are those between
-the two, each with its own lenses and reads. A part on the back ``panel`` has ``worst_along`` and ``mixed_along`` besides, the
-same two measured along the panel only, and ``depth``, the smallest and largest y with the reads moved by the error. A part
-``level_with`` another moves with the other's height, and one with two ``ends`` as their middle does.
+A part that ``agrees_with`` another is measured against its own place like any other, and has ``apart_worst`` and ``apart_mixed``
+besides: the largest distance between the two places when both move, each with its own lenses and reads. The first pair tells
+how far one source is to be trusted, the second whether two sources agree for every lens and read. A part on the back ``panel``
+has all of them again, named ``..._along``, measured along the panel only, and ``depth``, the smallest and largest y with the
+reads moved by the error. A part ``level_with`` another moves with the other's height, and one with two ``ends`` as their
+middle does.
 
 What the lenses may do is the caller's choice, and a stricter one than the default has to be named in the report:
 
@@ -25,8 +27,11 @@ What the lenses may do is the caller's choice, and a stricter one than the defau
   of the long side, and one distortion, fitted to all their controls together, and change them together.
 - ``together`` gives all photographs of a part the same change at once instead of every combination.
 - ``lens_range="controls"`` goes as far as the controls allow instead of a fixed change: out to where their residual is
-  ``RESIDUAL_GROWTH`` times that of the best lens, and at most ``FOCAL_REACH``. A lens without distortion counts only if it
-  fits as well.
+  ``RESIDUAL_GROWTH`` times that of the best of the ``ORDINARY_LENSES``. Controls that never say so leave the range open,
+  which then ends at the edge of those. A lens without distortion counts only if it fits as well. ``lens_ranges`` returns the
+  range of each photograph and what ended it.
+
+A given ``focal`` length that the photograph's own controls contradict is refused, as in ``photo_cameras``.
 
 A fit that has not converged gives a wrong lens and, through it, a wrong answer. Every fit of a lens value is started again from its own result
 with other lens values and has to come back to the same residual.
@@ -45,8 +50,10 @@ from typing import Any, Callable, Iterable
 import photo_cameras
 
 FOCAL_CHANGE = 0.05
-FOCAL_REACH = 0.15
-RESIDUAL_GROWTH = 1.1
+# How much shorter and longer the focal length gets at a time on the way to the end of the range.
+FOCAL_STEP = 0.15
+RESIDUAL_GROWTH = photo_cameras.RESIDUAL_GROWTH
+ORDINARY_LENSES = photo_cameras.ORDINARY_LENSES
 # A fit started again has to reach the same sum of squares within this share, or, for an exact one, within this many square pixels.
 CONVERGED = 1e-3
 CONVERGED_PIXELS = 1e-3
@@ -116,58 +123,106 @@ def _fit(photo: dict[str, Any], controls: Controls, start: Vector, fixed: dict[i
 	))
 
 
-def _lens_states(solve: Callable[[float | None, float | None], Any], focal_of: Callable[[Any], float], cost: Callable[[Any], float], given: float | None, lens_range: str) -> list[Any]:
-	"""The solutions for every lens to be tried; ``solve`` takes a focal length and a distortion, or None for a fitted one."""
-	if lens_range not in ("change", "controls"):
-		raise ValueError(f"unknown lens range {lens_range}")
-	result = []
-	# A given focal length belongs to a lens without distortion, which is then the one to start from.
-	kinds: tuple[float | None, ...] = (None, 0.0) if given is None else (0.0, None)
-	allowed = RESIDUAL_GROWTH ** 2 * cost(solve(None, None)) if lens_range == "controls" else math.inf
-	for distortion in kinds:
-		best = solve(given, distortion)
-		if result and cost(best) > allowed:
-			continue
-		result.append(best)
-		focal = focal_of(best)
-		for side in (-1, 1):
-			if lens_range == "change":
-				result.append(solve(focal * (1 + side * FOCAL_CHANGE), distortion))
+class _Lenses:
+	"""Every lens to be tried for one photograph, or for the photographs of one camera.
+
+	``solve`` takes a focal length and a distortion, or None for a fitted one, and the solution to start from. ``states`` holds
+	the solutions, the recorded lens first, and ``ends`` the shortest and the longest focal length with what ended the range.
+	"""
+
+	def __init__(self, solve: Callable[..., Any], focal_of: Callable[[Any], float], cost: Callable[[Any], float], unit: float, near: float, given: float | None, lens_range: str) -> None:
+		if lens_range not in ("change", "controls"):
+			raise ValueError(f"unknown lens range {lens_range}")
+		self.solve, self.focal_of, self.cost, self.unit = solve, focal_of, cost, unit
+		self.states: list[Any] = []
+		self.ends: dict[int, list[tuple[float, str]]] = {-1: [], 1: []}
+		if lens_range == "change":
+			# A given focal length belongs to a lens without distortion, which is then the one to start from.
+			for distortion in (None, 0.0) if given is None else (0.0, None):
+				best = solve(given, distortion)
+				self.states += [best, *(solve(focal_of(best) * (1 + side * FOCAL_CHANGE), distortion) for side in (-1, 1))]
+			self.ends = {side: [(focal_of(state) / unit, "change") for state in self.states] for side in (-1, 1)}
+			return
+		if given is not None:
+			self.states.append(solve(given, 0.0))
+		own = {distortion: photo_cameras.best_ordinary_lens(
+			lambda focal, start=None, distortion=distortion: solve(None if focal is None else focal * unit, distortion, start), lambda state: focal_of(state) / unit, cost, near,
+		) for distortion in (None, 0.0)}
+		self.allowed = RESIDUAL_GROWTH ** 2 * min(cost(state) for state in own.values())
+		for distortion, best in own.items():
+			if cost(best) <= self.allowed:
+				self.states.append(best)
+				for side in (-1, 1):
+					self._walk(best, distortion, side)
+
+	def _walk(self, best: Any, distortion: float | None, side: int) -> None:
+		"""From the best lens to the one where the controls or the edge of the ordinary lenses end the range."""
+		edge = ORDINARY_LENSES[side > 0] * self.unit
+		inside, focal = best, self.focal_of(best)
+		while (edge - focal) * side > 0:
+			step = focal * (1 + side * FOCAL_STEP)
+			outside = step if (edge - step) * side > 0 else edge
+			tried = self.solve(outside, distortion, inside)
+			if self.cost(tried) <= self.allowed:
+				# A part need not lie farthest out at an end of a long range, so the steps in between are tried too.
+				if inside is not best:
+					self.states.append(inside)
+				inside, focal = tried, outside
 				continue
-			inside, outside, found = 0.0, FOCAL_REACH, None
-			for step in range(8):
-				middle = outside if step == 0 else (inside + outside) / 2
-				tried = solve(focal * (1 + side * middle), distortion)
-				if cost(tried) <= allowed:
-					inside, found = middle, tried
-					if step == 0:
-						break
+			for _ in range(7):
+				middle = (focal + outside) / 2
+				tried = self.solve(middle, distortion, inside)
+				if self.cost(tried) <= self.allowed:
+					inside, focal = tried, middle
 				else:
 					outside = middle
-			if found is not None:
-				result.append(found)
-	return result
+			self._end(inside, side, "controls", best)
+			return
+		self._end(inside, side, "edge", best)
+
+	def _end(self, state: Any, side: int, by: str, best: Any) -> None:
+		if state is not best:
+			self.states.append(state)
+		self.ends[side].append((self.focal_of(state) / self.unit, by))
+
+	def range(self) -> dict[str, Any]:
+		"""The focal lengths, in lengths of the long side."""
+		(shortest, first), (longest, last) = min(self.ends[-1], key=lambda end: end[0]), max(self.ends[1], key=lambda end: end[0])
+		return {"shortest": round(shortest, 3), "longest": round(longest, 3), "ended_by": [first, last]}
+
+
+def _lenses(photo: dict[str, Any], levels: dict[str, float], bounds: tuple[float, float], objects: Objects, lens_range: str) -> _Lenses:
+	size, controls = _size(photo), _controls(photo, levels, bounds, objects)
+	if "focal" in photo:
+		photo_cameras.refuse_contradicted_focal(photo["start"], size, controls, photo["focal"])
+
+	def solve(focal: float | None, distortion: float | None, start: Vector | None = None) -> Vector:
+		start = list(start or photo["start"])
+		if focal is not None:
+			# A longer lens sees the same from farther away.
+			start[7] *= focal / start[0]
+		return _fit(photo, controls, start, {**({} if focal is None else {0: focal}), **({} if distortion is None else {1: distortion})})
+	unit = max(size) / 1000
+	return _Lenses(solve, lambda camera: camera[0], lambda camera: _squares(_misses(camera, size, controls)), unit, photo["start"][0] / unit, photo["focal"] * unit if "focal" in photo else None, lens_range)
 
 
 def lenses(photo: dict[str, Any], levels: dict[str, float], bounds: tuple[float, float], objects: Objects, lens_range: str = "change") -> list[Vector]:
-	"""The photograph's camera at three focal lengths, each with and without distortion; the first is its best or given one."""
-	size, controls = _size(photo), _controls(photo, levels, bounds, objects)
-
-	def solve(focal: float | None, distortion: float | None) -> Vector:
-		return _fit(photo, controls, photo["start"], {**({} if focal is None else {0: focal}), **({} if distortion is None else {1: distortion})})
-	given = photo["focal"] * max(size) / 1000 if "focal" in photo else None
-	return _lens_states(solve, lambda camera: camera[0], lambda camera: _squares(_misses(camera, size, controls)), given, lens_range)
+	"""The photograph's camera with every lens to be tried; the first is its best or given one."""
+	return _lenses(photo, levels, bounds, objects, lens_range).states
 
 
-def shared_lenses(photos: dict[str, dict[str, Any]], levels: dict[str, float], bounds: tuple[float, float], objects: Objects, lens_range: str = "change") -> list[dict[str, Vector]]:
-	"""As ``lenses``, for photographs of one camera: every state holds the camera of each, all with one lens."""
+def _shared(photos: dict[str, dict[str, Any]], levels: dict[str, float], bounds: tuple[float, float], objects: Objects, lens_range: str) -> _Lenses:
 	if any("focal" in photo for photo in photos.values()):
 		raise ValueError("photographs of one camera have their focal length fitted, not given")
 	controls = {key: _controls(photo, levels, bounds, objects) for key, photo in photos.items()}
 	long_side = {key: max(_size(photo)) / 1000 for key, photo in photos.items()}
 
-	def solve(focal: float | None, distortion: float | None) -> dict[str, Vector]:
-		poses = {key: list(photo["start"][2:]) for key, photo in photos.items()}
+	def solve(focal: float | None, distortion: float | None, start: dict[str, Vector] | None = None) -> dict[str, Vector]:
+		known = start or {key: photo["start"] for key, photo in photos.items()}
+		poses = {key: list(camera[2:]) for key, camera in known.items()}
+		if focal is not None:
+			for key, camera in known.items():
+				poses[key][5] *= focal * long_side[key] / camera[0]
 		fixed = {i: value for i, value in enumerate((focal, distortion)) if value is not None}
 		free = [i for i in (0, 1) if i not in fixed]
 
@@ -183,16 +238,22 @@ def shared_lenses(photos: dict[str, dict[str, Any]], levels: dict[str, float], b
 
 		def residuals(values: Vector) -> Vector:
 			return [miss for key, camera in cameras(values).items() for miss in _misses(camera, _size(photos[key]), controls[key])]
-		start = [sum(photo["start"][0] / long_side[key] for key, photo in photos.items()) / len(photos), sum(photo["start"][1] for photo in photos.values()) / len(photos)]
+		first = [sum(camera[0] / long_side[key] for key, camera in known.items()) / len(known), sum(camera[1] for camera in known.values()) / len(known)]
 		values = _converged(
 			lambda values: photo_cameras.least_squares(residuals, values, [1e-3] * len(free)),
-			lambda values: _squares(residuals(values)), [start[i] for i in free], [0.02] * len(free),
+			lambda values: _squares(residuals(values)), [first[i] for i in free], [0.02] * len(free),
 		) if free else []
 		return cameras(values)
-	return _lens_states(
+	return _Lenses(
 		solve, lambda state: next(camera[0] / long_side[key] for key, camera in state.items()),
-		lambda state: sum(_squares(_misses(camera, _size(photos[key]), controls[key])) for key, camera in state.items()), None, lens_range,
+		lambda state: sum(_squares(_misses(camera, _size(photos[key]), controls[key])) for key, camera in state.items()), 1.0,
+		sum(photo["start"][0] / long_side[key] for key, photo in photos.items()) / len(photos), None, lens_range,
 	)
+
+
+def shared_lenses(photos: dict[str, dict[str, Any]], levels: dict[str, float], bounds: tuple[float, float], objects: Objects, lens_range: str = "change") -> list[dict[str, Vector]]:
+	"""As ``lenses``, for photographs of one camera: every state holds the camera of each, all with one lens."""
+	return _shared(photos, levels, bounds, objects, lens_range).states
 
 
 def _meet(views: list[tuple[Vector, tuple[float, float], Vector]]) -> Vector:
@@ -300,6 +361,7 @@ class _Seed:
 		self.seed, self.objects, self.together, self.lens_range = seed, objects, together, lens_range
 		self.bounds = tuple(seed["bounds"])
 		self.units: dict[str, list[dict[str, Vector]]] = {}
+		self.ranges: dict[str, dict[str, Any]] = {}
 		self.reaches: dict[str, _Reach] = {}
 
 	def unit(self, key: str) -> str:
@@ -312,9 +374,15 @@ class _Seed:
 			members = {key: photo for key, photo in photos.items() if self.unit(key) == unit}
 			if len(members) == 1:
 				[(key, photo)] = members.items()
-				self.units[unit] = [{key: camera} for camera in lenses(photo, levels, self.bounds, self.objects, self.lens_range)]
+				try:
+					found = _lenses(photo, levels, self.bounds, self.objects, self.lens_range)
+				except ValueError as error:
+					raise ValueError(f"{key}: {error}") from None
+				self.units[unit] = [{key: camera} for camera in found.states]
 			else:
-				self.units[unit] = shared_lenses(members, levels, self.bounds, self.objects, self.lens_range)
+				found = _shared(members, levels, self.bounds, self.objects, self.lens_range)
+				self.units[unit] = found.states
+			self.ranges.update({key: found.range() for key in members})
 		return self.units[unit]
 
 	def views(self, reads: dict[str, str], cameras: dict[str, Vector]) -> list[tuple[Vector, tuple[float, float], Vector]]:
@@ -420,25 +488,26 @@ def _up(value: float) -> float:
 
 
 def _entry(work: _Seed, name: str, place: tuple[float, float] | None, starts: list[Vector] | None = None) -> dict[str, Any]:
-	"""``place`` is the recorded one; None takes the part's own best place, or the other part that it ``agrees_with``."""
+	"""``place`` is the recorded one; None takes the part's own best place."""
 	part = work.seed["parts"][name]
 	error = read_error(work.seed, name)
 	reach = work.reach(name, starts)
-	target: tuple[float, float] | _Reach
-	if "agrees_with" in part:
-		target = work.reach(part["agrees_with"])
-	elif place is not None:
-		target = place
-	else:
+	target = place
+	if target is None:
 		point, _ = work.place(name, work.best(name), starts or work.start(name))
 		target = (point[0] / work.bounds[0], point[1] / work.bounds[1])
+	other = work.reach(part["agrees_with"]) if "agrees_with" in part else None
 	result = {
 		"read_error_pixels": round(error, 1), "worst": _up(reach.against(target, DIRECTIONS, "worst")), "mixed": _up(reach.mixed_distance(target)),
 		"lowest": round(reach.lowest), "highest": round(reach.highest),
 	}
+	if other is not None:
+		result.update(apart_worst=_up(reach.against(other, DIRECTIONS, "worst")), apart_mixed=_up(reach.mixed_distance(other)))
 	if part.get("panel") or work.seed["parts"].get(part.get("agrees_with"), {}).get("panel"):
 		result["worst_along"] = _up(reach.against(target, ALONG, "worst"))
 		result["mixed_along"] = _up(reach.against(target, ALONG, "mixed"))
+		if other is not None:
+			result.update(apart_worst_along=_up(reach.against(other, ALONG, "worst")), apart_mixed_along=_up(reach.against(other, ALONG, "mixed")))
 		result["depth"] = [-_up(reach.worst[ACROSS[0]]), _up(reach.worst[ACROSS[1]])]
 	return result
 
@@ -468,3 +537,21 @@ def measure(seed: dict[str, Any], objects: Objects, names: Iterable[str], *, tog
 			**_entry(work, name, objects[part["object"]] if "object" in part else None),
 		}
 	return result
+
+
+def lens_ranges(seed: dict[str, Any], objects: Objects, lens_range: str = "controls") -> dict[str, dict[str, Any]]:
+	"""The shortest and longest focal length tried for every photograph, in lengths of its long side, and what ended the range: its ``controls`` or the ``edge``."""
+	work = _Seed(seed, objects, False, lens_range)
+	for key in seed["photos"]:
+		work.states(work.unit(key))
+	return {key: work.ranges[key] for key in seed["photos"]}
+
+
+def describe_ranges(ranges: dict[str, dict[str, Any]]) -> str:
+	"""What a report has to say about the lenses that were tried."""
+	edges = [f"the {name} end of `{key}`" for key, item in ranges.items() for name, by in zip(("short", "long"), item["ended_by"]) if by == "edge"]
+	return (
+		"The focal lengths tried, in lengths of each photograph's long side: " + "; ".join(f"`{key}` {item['shortest']} to {item['longest']}" for key, item in ranges.items())
+		+ f". A range ends where the residual of the controls has grown by {round(100 * (RESIDUAL_GROWTH - 1))} %"
+		+ (f", but for {' and '.join(edges)}: there the controls allow every ordinary lens on that side and the range ends at {ORDINARY_LENSES[0]} or {ORDINARY_LENSES[1]}." if edges else ".")
+	)

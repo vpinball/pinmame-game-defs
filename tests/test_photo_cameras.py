@@ -177,10 +177,14 @@ class StabilityTests(unittest.TestCase):
 	def test_two_sources_that_agree_are_both_moved(self) -> None:
 		seed, objects = self.seed({"one": {"reads": self.on("ab", "post")}, "two": {"reads": self.on("cd", "post"), "agrees_with": "one"}})
 		result = photo_camera_stability.evaluate(seed, objects)
-		self.assertGreater(result["two"]["worst"], result["one"]["worst"])
+		self.assertGreater(result["two"]["apart_worst"], max(result["one"]["worst"], result["two"]["worst"]))
+		self.assertGreaterEqual(result["two"]["apart_worst"], result["two"]["apart_mixed"])
+		self.assertNotIn("apart_worst", result["one"])
+		alone = photo_camera_stability.evaluate({**seed, "parts": {"two": {"reads": self.on("cd", "post")}}}, objects)["two"]
+		self.assertEqual({key: result["two"][key] for key in ("worst", "mixed")}, {key: alone[key] for key in ("worst", "mixed")})
 		moves = {("a", "post"): (0, 2), ("b", "post"): (0, -2)}
 		apart = math.dist(self.moved(seed, objects, "one", moves), self.moved(seed, objects, "two", {("c", "post"): (0, -2), ("d", "post"): (0, 2)}))
-		self.assertLessEqual(apart, result["two"]["worst"] + 0.001)
+		self.assertLessEqual(apart, result["two"]["apart_worst"] + 0.001)
 
 	def test_a_borrowed_height_carries_its_error(self) -> None:
 		seed, objects = self.seed({"post": {"reads": self.on("ab", "post")}, "low": {"reads": {"b": "low"}, "level_with": "post"}})
@@ -232,9 +236,45 @@ class StabilityTests(unittest.TestCase):
 		self.assertGreater(len(tried), 1)
 		for camera in tried:
 			self.assertLessEqual(residual(camera), 1.1 * residual(tried[0]) + 1e-6)
-			self.assertLessEqual(abs(camera[0] / tried[0][0] - 1), 0.2)
+		found = photo_camera_stability.lens_ranges(seed, objects)["b"]
+		self.assertEqual(["controls", "controls"], found["ended_by"])
+		self.assertLess(found["shortest"], FOCAL)
+		self.assertGreater(found["longest"], FOCAL)
 		with self.assertRaisesRegex(ValueError, "unknown lens range"):
 			photo_camera_stability.lenses(photo, {}, SHAPE, objects, "any")
+
+	def test_a_range_that_the_controls_leave_open_goes_to_the_edge(self) -> None:
+		"""A view square on cannot tell the focal length from the distance."""
+		seed, objects = self.seed({"post": {"reads": self.on("ab", "post")}})
+		square = [2.25, 0.0, 0.0, 0.0, 0.0, -0.5, -1.0, 2.8]
+		photo = seed["photos"]["a"]
+		photo["start"] = square
+		for i, (name, (x, y)) in enumerate(objects.items()):
+			u, v = photo_cameras.image_of(square, SIZE, [x * SHAPE[0], y * SHAPE[1], 0.0])
+			photo["reads"][name] = [u + 3 * math.sin(7 * i), v + 3 * math.cos(5 * i)]
+		found = photo_camera_stability.lens_ranges(seed, objects)["a"]
+		self.assertEqual("edge", found["ended_by"][1])
+		self.assertEqual(photo_camera_stability.ORDINARY_LENSES[1], found["longest"])
+		self.assertGreaterEqual(found["shortest"], photo_camera_stability.ORDINARY_LENSES[0])
+		self.assertIn("but for the long end of `a`: there", photo_camera_stability.describe_ranges({"a": {**found, "ended_by": ["controls", "edge"]}}))
+		self.assertTrue(photo_camera_stability.describe_ranges({"a": {**found, "ended_by": ["controls", "controls"]}}).endswith("grown by 10 %."))
+
+	def test_a_lens_that_no_camera_has_is_not_the_best_one(self) -> None:
+		seed, objects = self.seed({"post": {"reads": self.on("ab", "post")}})
+		photo = seed["photos"]["a"]
+		with mock.patch.object(photo_cameras, "ORDINARY_LENSES", (0.8, 3.0)), mock.patch.object(photo_camera_stability, "ORDINARY_LENSES", (0.8, 3.0)):
+			tried = photo_camera_stability.lenses(photo, {}, SHAPE, objects, "controls")
+		self.assertAlmostEqual(0.8 * 3, tried[0][0], delta=0.002)
+		self.assertGreaterEqual(min(camera[0] for camera in tried), 0.8 * 3 - 1e-9)
+
+	def test_a_given_focal_length_that_the_controls_contradict_is_refused(self) -> None:
+		seed, objects = self.seed({"post": {"reads": self.on("ab", "post")}})
+		seed["photos"]["a"]["focal"] = FOCAL
+		photo_camera_stability.lens_ranges(seed, objects)
+		seed["photos"]["a"]["focal"] = FOCAL * 1.6
+		for measured in (photo_camera_stability.lens_ranges, lambda *given: photo_camera_stability.measure(*given, ["post"])):
+			with self.assertRaisesRegex(ValueError, "^a: the controls contradict the given focal length"):
+				measured(seed, objects)
 
 	def test_a_fit_that_has_not_converged_is_refused(self) -> None:
 		seed, objects = self.seed({"post": {"reads": self.on("ab", "post")}})

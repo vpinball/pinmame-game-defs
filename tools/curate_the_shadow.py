@@ -799,22 +799,25 @@ def unsettled_places() -> dict[str, dict[str, Any]]:
 	objects = {**{name: tuple(point) for name, point in seed["frame_points"].items()}, "Trigger sw58": SWITCH_POSITIONS[58], **mini_playfield_objects()}
 	domes = {name for name in seed["unsettled"] if "panel dome" in name}
 	parts = {**{name: seed["parts"][name] for name in MOVING_PARTS}, **seed["unsettled"]}
-	alone = {name: {key: value for key, value in part.items() if key != "agrees_with"} | ({"panel": True} if name in domes else {}) for name, part in parts.items()}
-	pairs = {f"{name}, apart": {**alone[name], "agrees_with": part["agrees_with"]} for name, part in parts.items() if "agrees_with" in part}
-	seed["parts"] = {**alone, **pairs}
+	seed["parts"] = {name: part | ({"panel": True} if name in domes else {}) for name, part in parts.items()}
 	for photo in seed["photos"].values():
 		photo["second_reads"] = {**photo["reads"], **photo.get("second_reads", {})}
 	result: dict[str, dict[str, Any]] = {}
-	found = photo_camera_stability.measure(seed, objects, seed["parts"], lens_range="controls")
-	for name in parts:
-		item = found[name]
+	for name, item in photo_camera_stability.measure(seed, objects, parts, lens_range="controls").items():
 		along = "_along" if name in domes else ""
 		result[name] = {"x": item["x"], "y": item["y"], "height": item["height"], "read_error_pixels": item["read_error_pixels"], "worst": item["worst" + along], "mixed": item["mixed" + along]}
 		if "object" in parts[name]:
 			result[name]["offset"] = round(math.dist((item["x"], item["y"]), objects[parts[name]["object"]]), 3)
-		if f"{name}, apart" in found:
-			result[name].update(apart=found[f"{name}, apart"]["worst" + along], apart_mixed=found[f"{name}, apart"]["mixed" + along])
+		if "agrees_with" in parts[name]:
+			result[name].update(apart=item["apart_worst" + along], apart_mixed=item["apart_mixed" + along])
 	return result
+
+
+@functools.lru_cache(maxsize=1)
+def lenses_tried() -> dict[str, dict[str, Any]]:
+	"""The focal lengths that the controls of each photograph allow."""
+	seed = load_json(ROOT / CAMERA_SEED_RELATIVE)
+	return photo_camera_stability.lens_ranges(seed, {name: tuple(point) for name, point in seed["frame_points"].items()})
 
 
 @functools.lru_cache(maxsize=1)
@@ -2135,6 +2138,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 				"as two readers differ, at least one pixel, in the worst directions; mixed: the same with every mixture of the two readers' reads. Apart: how far the places of two groups of machines stand from each other when both move so. For the domes all are along the panel."
 			),
 			"parts": unsettled_places(),
+			"lenses": lenses_tried(),
 		},
 		"second_measurements": {
 			"openings_of_the_bare_boards": checks["openings"],
@@ -2248,7 +2252,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	]
 	for group in report["second_measurements"].values():
 		lines += [f"- {name}: {offset}" for name, offset in group.items()]
-	lines += ["", "## Parts that the photographs do not settle", "", loose["rule"], "", "| part | x | y | height | read error, pixels | worst | mixed | from its object | apart, worst | apart, mixed |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+	lines += ["", "## Parts that the photographs do not settle", "", loose["rule"], "", photo_camera_stability.describe_ranges(loose["lenses"]), "", "| part | x | y | height | read error, pixels | worst | mixed | from its object | apart, worst | apart, mixed |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
 	lines += [f"| {name} | {item['x']} | {item['y']} | {item['height']} | {item['read_error_pixels']} | {item['worst']} | {item['mixed']} | {item.get('offset', '-')} | {item.get('apart', '-')} | {item.get('apart_mixed', '-')} |" for name, item in loose["parts"].items()]
 	lines += ["", "## Callouts that were not checked", ""]
 	lines += [f"- `{name}`: {reason}" for name, reason in sorted(load_json(ROOT / CALLOUT_SEED_RELATIVE)["not_checked"].items())]

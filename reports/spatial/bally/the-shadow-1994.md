@@ -115,6 +115,8 @@ Distance between each published place and an opening of the bare boards, an inte
 
 The place with the best lenses; worst: how far it moves with every photograph at a lens that raises the residual of its controls by at most a tenth, and with the reads as far off as two readers differ, at least one pixel, in the worst directions; mixed: the same with every mixture of the two readers' reads. Apart: how far the places of two groups of machines stand from each other when both move so. For the domes all are along the panel.
 
+The focal lengths tried, in lengths of each photograph's long side: `A` 1.046 to 1.103; `B` 1.051 to 1.088; `C` 1.073 to 1.107; `D` 1.079 to 1.146; `F` 0.988 to 1.084; `G` 1.432 to 1.499; `I` 0.684 to 0.742; `J` 0.64 to 0.708; `M` 0.626 to 0.701. A range ends where the residual of the controls has grown by 10 %.
+
 | part | x | y | height | read error, pixels | worst | mixed | from its object | apart, worst | apart, mixed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ring 83 | 0.629 | 0.149 | 271 | 2.0 | 0.032 | 0.02 | - | - | - |

@@ -31,7 +31,7 @@ Photographs of real boards, bare and with their parts, are registered to that fr
 - Each slingshot has two leaf switches, in the inner round openings beside the kicker's arm. The outer round openings hold bulbs of the general illumination.
 - The Grotto opening has a narrow rear part, in which the leaf switch 32 stands, and a wide front part above the bracket of the kicker 8.
 - The rebound switch 33 is the blade behind the drop targets; it stands through the stem of the T-shaped opening behind the bank.
-- The reset coil is placed at the middle of the drop target bank it lifts, read on five views of bare boards. That is a projection: the coil itself hangs elsewhere below the board. Photographs of two boards from below show it near (0.715, 0.476), 0.11 from the middle of the bank, and two photographs of a third board 0.014 from there. That place is not confirmed. With the lenses that the controls allow, the coil moves up to 0.026 with all reads off by the two readers' largest difference of 20.9 pixels, and the third board's check moves up to 0.025 over every mixture of the two readers' reads and up to 0.063 with all reads off by 5.6 pixels, where the limit is 0.02.
+- The reset coil is placed at the middle of the drop target bank it lifts, read on five views of bare boards. That is a projection: the coil itself hangs elsewhere below the board. Photographs of two boards from below show it near (0.715, 0.476), 0.11 from the middle of the bank, and two photographs of a third board 0.014 from there. That place is not confirmed. With the lenses that the controls allow, the coil moves up to 0.028 with all reads off by the two readers' largest difference of 20.9 pixels, and the third board's place, with its own reads off by up to 5.6 pixels, up to 0.024. When both move, the two places stand up to 0.025 apart over every mixture of the two readers' reads and up to 0.062 with all reads off, where the limit is 0.02.
 - Of the three contacts on public 7 only the panel tilt is on the playfield assembly. Its weighted leaf switch hangs from a bracket to the right of the outhole; the placement is the bracket's front screw, because the weight itself lies outside the controls of the camera views.
 - The outhole switch and the outhole kicker share the middle of the outhole cut-out.
 - The general illumination has 26 bulbs on the playfield: nineteen in round openings, four beside the slingshots and three in the bumpers.
@@ -186,14 +186,7 @@ A reader listed the open holes and slots of the bare board that are not inserts,
 | drop-bank-reset-coil | 0.715 | 0.476 | -48 | 2 | 4.7 |
 | drop-bank-reset-coil-third-board | 0.702 | 0.478 | -77 | 2 | 8.1 |
 
-The focal lengths that the controls of each photograph allow, in lengths of its long side:
-
-| Photograph | Shortest | Longest |
-| --- | ---: | ---: |
-| g-underside | 0.501 | 1.04 |
-| h-underside | 0.726 | 0.875 |
-| i-underside-front | 0.474 | 0.638 |
-| i-underside-bank | 0.653 | 0.715 |
+The focal lengths tried, in lengths of each photograph's long side: `g-underside` 0.5 to 1.598; `h-underside` 0.726 to 0.875; `i-underside-front` 0.5 to 0.638; `i-underside-bank` 0.653 to 0.715. A range ends where the residual of the controls has grown by 10 %, but for the short end of `g-underside` and the short end of `i-underside-front`: there the controls allow every ordinary lens on that side and the range ends at 0.5 or 3.0.
 
 ## Objects not used
 

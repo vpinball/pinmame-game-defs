@@ -14,6 +14,8 @@ the table's: x and y normalized, height in table units above the playfield.
 bounds: its circles are not round, and cameras fitted with them put every raised part in the wrong place although the
 controls still fit. A view nearly square on to the playfield cannot tell the focal length from the distance; such a photograph
 carries a ``focal`` length, in lengths of its long side, which is kept while the rest is fitted without distortion.
+``photo_camera_stability`` refuses it where the controls contradict it: where their residual is more than ``RESIDUAL_GROWTH`` times that of the photograph's
+own best lens among the ``ORDINARY_LENSES``, both with the distortion fitted.
 
 A machine with raised or sunken playing levels has controls on those too: ``levels`` of a photograph names the level of
 such a control and ``levels`` of the seed gives each level's height. The height is a measured number like any other, and the
@@ -43,7 +45,7 @@ from __future__ import annotations
 
 import math
 import re
-from typing import Any
+from typing import Any, Callable
 
 from playfield_register import hull, inside
 
@@ -51,6 +53,10 @@ FORMAT = "pinmame-photo-cameras"
 REJECTED_RADIUS = 25
 PANEL_DEPTH = 0.03
 MIN_CONTROLS = 12
+# A lens that raises the residual of a photograph's controls by more than this factor is not that photograph's lens.
+RESIDUAL_GROWTH = 1.1
+# The focal lengths that ordinary cameras and phones have, in lengths of the picture's long side.
+ORDINARY_LENSES = (0.5, 3.0)
 
 Vector = list[float]
 
@@ -138,6 +144,61 @@ def solve_camera(start: Vector, size: tuple[float, float], controls: list[tuple[
 			result += [seen[0] - pixel[0], seen[1] - pixel[1]]
 		return result
 	return lens + least_squares(residuals, start[len(lens):], CAMERA_STEPS[len(lens):])
+
+
+def best_ordinary_lens(solve: Callable[..., Any], focal_of: Callable[[Any], float], cost: Callable[[Any], float], near: float) -> Any:
+	"""The best solution among the ``ORDINARY_LENSES``.
+
+	``solve`` takes a focal length in lengths of the long side, or None for a fitted one, and a solution to start from. Controls
+	that hardly tell the lens can fit best with one that no camera has; then the ordinary ones are searched from ``near``.
+	"""
+	low, high = ORDINARY_LENSES
+	try:
+		found = solve(None)
+		if low <= focal_of(found) <= high:
+			return found
+	except ValueError:
+		pass
+	steps = 12
+	grid = [low * (high / low) ** (i / steps) for i in range(steps + 1)]
+	first = min(range(steps + 1), key=lambda i: abs(math.log(grid[i] / near)))
+	states = {first: solve(grid[first])}
+	for side in (-1, 1):
+		at = first
+		while at + side in range(steps + 1):
+			states[at + side] = solve(grid[at + side], states[at])
+			at += side
+	best = min(states, key=lambda i: cost(states[i]))
+	state, below, above = states[best], grid[max(best - 1, 0)], grid[min(best + 1, steps)]
+	for _ in range(12):
+		tried = [solve(below + (above - below) * part, state) for part in (0.382, 0.618)]
+		if cost(tried[0]) < cost(tried[1]):
+			above = below + (above - below) * 0.618
+		else:
+			below = below + (above - below) * 0.382
+		state = min(state, *tried, key=cost)
+	return state
+
+
+def refuse_contradicted_focal(start: Vector, size: tuple[float, float], controls: list[tuple[tuple[float, float], Vector]], focal: float) -> None:
+	"""Refuse a given focal length that the photograph's own controls contradict."""
+	unit = max(size) / 1000
+
+	def residuals(camera: Vector) -> Vector:
+		return [seen - read for pixel, point in controls for seen, read in zip(image_of(camera, size, point), pixel)]
+
+	def solve(length: float | None, near: Vector | None = None) -> Vector:
+		near = near or solve_camera(start, size, controls, focal)
+		if length is None:
+			return solve_camera(near, size, controls)
+		lens = length * unit
+		return [lens] + least_squares(lambda free: residuals([lens, *free]), [*near[1:7], near[7] * lens / near[0]], CAMERA_STEPS[1:])
+
+	def cost(camera: Vector) -> float:
+		return sum(r * r for r in residuals(camera))
+	given, own = cost(solve(focal)), cost(best_ordinary_lens(solve, lambda camera: camera[0] / unit, cost, focal))
+	if given > RESIDUAL_GROWTH ** 2 * own + 1e-9:
+		raise ValueError(f"the controls contradict the given focal length: their residual is {math.sqrt(given / own) if own else math.inf:.2f} times that of their own lens")
 
 
 def locate(views: list[tuple[Vector, tuple[float, float], tuple[float, float]]], bounds: tuple[float, float]) -> tuple[Vector, float]:

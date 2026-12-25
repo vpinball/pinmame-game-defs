@@ -89,7 +89,7 @@
     "missing": [],
     "status": "author_ready"
   },
-  "definition_sha256": "54a132b521d33a8ccaae2cc68aaf3badc916d9c277940b341b2c2ccafd1da608",
+  "definition_sha256": "ebf8eedfa37e3467381d2f58b181346cc71bd13db8ef4cdc9adf60c75ea89c08",
   "format": "pinmame-spatial-audit",
   "general_illumination": {
     "device": "gi.general-illumination",
@@ -6248,36 +6248,54 @@
     "parts": {
       "drop-bank-reset-coil": {
         "focal_lengths_in_long_sides": {
-          "g-underside": [
-            0.501,
-            1.04
-          ],
-          "h-underside": [
-            0.726,
-            0.875
-          ],
-          "i-underside-bank": [
-            0.653,
-            0.715
-          ],
-          "i-underside-front": [
-            0.474,
-            0.638
-          ]
+          "g-underside": {
+            "ended_by": [
+              "edge",
+              "controls"
+            ],
+            "longest": 1.598,
+            "shortest": 0.5
+          },
+          "h-underside": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.875,
+            "shortest": 0.726
+          },
+          "i-underside-bank": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.715,
+            "shortest": 0.653
+          },
+          "i-underside-front": {
+            "ended_by": [
+              "edge",
+              "controls"
+            ],
+            "longest": 0.638,
+            "shortest": 0.5
+          }
         },
         "from_bank_middle": 0.11,
         "lens_range": "every focal length, with and without distortion, at which the residual of the controls is at most 1.1 times the smallest one, each photograph by itself",
         "limit": 0.02,
         "third_board": {
-          "mixed": 0.025,
+          "apart_mixed": 0.025,
+          "apart_worst": 0.062,
+          "mixed": 0.013,
           "offset": 0.014,
           "read_error_pixels": 5.6,
-          "worst": 0.063
+          "worst": 0.024
         },
         "two_boards": {
-          "mixed": 0.007,
+          "mixed": 0.008,
           "read_error_pixels": 20.9,
-          "worst": 0.026
+          "worst": 0.028
         },
         "x": 0.715,
         "y": 0.476

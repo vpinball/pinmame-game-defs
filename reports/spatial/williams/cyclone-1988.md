@@ -23,6 +23,7 @@ Three checks settle the placements. The photo register finds each hole, window o
 - Cameras: 13 parts on 6 photographs.
   - COMET ramp switch wire: 0.034 from the end of its callout. With any other lens that fits the controls within a tenth of the best residual, and each read a pixel off, it lands up to 0.069 from there. That is more than the photographs' limit of 0.035, so they do not hold the position; the callout does, within 0.07.
   - CYCLONE ramp switch wire: 0.027 from the end of its callout. With any other lens that fits the controls within a tenth of the best residual, and each read a pixel off, it lands up to 0.029 from there. That is within the photographs' limit of 0.035.
+  - The focal lengths tried, in lengths of each photograph's long side: `view 1` 0.699 to 0.711; `view 2` 0.71 to 0.716; `second machine` 0.829 to 0.842; `third machine` 0.822 to 0.835; `view 3` 0.71 to 0.731; `view 4` 0.729 to 0.745. A range ends where the residual of the controls has grown by 10 %.
 - Retired placements: `device.playfield-g-i-relay.emitter.10` (GILight10), `device.playfield-g-i-relay.emitter.32` (GILight35): no photographed board has a socket there.
 
 ## Placed devices
