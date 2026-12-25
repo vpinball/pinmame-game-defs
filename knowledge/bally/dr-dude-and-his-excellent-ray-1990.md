@@ -1,6 +1,6 @@
 # Dr. Dude And His Excellent Ray (Bally, 1990)
 
-Coverage: **partial**. Production semantics and hardware have been curated; the places of some raised parts, of the ball trough and of the back-panel lamps remain open.
+Coverage: **partial**. Production semantics and hardware have been curated; the places of the middle trough switch, of some raised parts and of the back-panel lamps remain open.
 
 The production machine is model 2016, released on August 29, 1990 under the Bally name by Midway. IPDB 737 and the factory manuals agree. This record contains the four System 11C firmware sets: `dd_l2`, `dd_lu1`, `dd_l3c` and `dd_p6`. The `dd_p06` and `dd_p7` drivers belong to the separate WPC hardware record. WPC was a documented small physical production batch; its firmware requires different hardware from a System 11C CPU. OPDB `GRVEJ-MDq1w` remains the production identity. The WPC record does not duplicate that resolved claimant.
 
@@ -34,11 +34,14 @@ The lamp drawing repeats labels 22/23/24 near Big Shot. The retained middle and 
 
 ## Spatial limits and completion work
 
-Coordinates use the retained table bounds `(0,0,952,2100)`: x runs from 0 at the left to 1 at the right; y runs from 0 at the rear to 1 at the apron. A photo register measures 83 placements on the picture of the playfield and on a flat scan of a bare board and checks them on photographs of further boards; the spatial report lists every one. The table agrees with all of them within .02.
+Coordinates use the retained table bounds `(0,0,952,2100)`: x runs from 0 at the left to 1 at the right; y runs from 0 at the rear to 1 at the apron. A photo register measures 87 placements on the picture of the playfield, on a flat scan of a bare board and on wired undersides and checks them on further photographs; the spatial report lists every one. The table agrees with them within .02, except that its drain lies .058 from the real outhole.
 
 - General illumination has 35 sockets on the playfield: the 32 that the table models, and one bulb in each jet bumper. Placements 20 to 24 sit in the notches of the slot behind the Reflex targets, and 11 to 13 behind the drop targets.
 - Flashers 28, 30 and 31 are bulbs under the board. 28 lies beside the magnet, 30 beside the left ramp in front of the clearance hole of lamp 37, and 31 at the right rail, at the rear end of the drop targets.
 - Each slingshot has two leaf contacts, one before and one behind the arm.
-- Still open: the ball trough with switches 10 to 13 and coils 1 and 2; the domes, flashlamps and motor of the Mixmaster (lamps 33 to 35, flashers 25 to 27, coil 16); the raised flashlamps at Big Shot (15) and Gift of Gab (29); and the nine lamps behind the windows of the back panel (1 to 5 and 9 to 12).
+- The drained ball lies over a round hole in the ball trough's plate at (.536, .938). Outhole switch 10 and coil 1 act there. The trough's slot runs from there up to the right; the ball that coil 2 feeds lies at its round right-hand end.
+- The wires of the trough switches reach into that slot from below: 13 at (.794, .872), 12 at (.841, .861) and 11 at the right-hand end. The places of 13 and 12 come from one factory drawing.
+- The Mixmaster's mini-playfield is fastened over three holes in the main board, at (.642, .111), (.897, .233) and (.561, .279). Its disc turns about (.709, .204). Lamps 33 to 35 are the upright bulbs in its three domes; the #906 flash bulb of each corner lies beside them.
+- Still open: trough switch 12, which lies just outside the points that tie the drawing to the board; the flashlamps 25 to 27, whose #906 bulbs rest on the drawing alone and whose #89 bulbs under the disc cannot be told apart; the raised flashlamps at Big Shot (15) and Gift of Gab (29); and the nine lamps behind the windows of the back panel (1 to 5 and 9 to 12).
 
 Completion requires photographs or drawings of these parts, as the spatial report states for each group. ROMs, complete manuals, community tables and original photos remain outside Git.

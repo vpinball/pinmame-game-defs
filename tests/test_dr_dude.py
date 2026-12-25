@@ -298,7 +298,7 @@ class CuratedSeedTests(unittest.TestCase):
 		for n in (25, 26, 27):
 			device = by_binding(self.prod, "outputs", curator.SOLENOID_GROUP, n)
 			self.assertEqual(2, device["physical"]["quantity"])
-			self.assertFalse(device.get("spatial", {}).get("placements", []))
+			self.assertEqual(["observed"], [p["provenance"]["status"] for p in device["spatial"]["placements"]])
 			self.assertFalse(any(r["binding"] == device["binding"] for r in self.report["records"]))
 		gi = by_binding(self.prod, "outputs", curator.SOLENOID_GROUP, 10)
 		self.assertEqual(35, gi["physical"]["quantity"])
@@ -325,12 +325,14 @@ class CuratedSeedTests(unittest.TestCase):
 
 	def test_measured_placements_follow_the_register(self) -> None:
 		spatial = curator.spatial
-		rows = spatial.measurements(spatial.read_seed(ROOT), spatial.table_points(self.report))
-		self.assertEqual(83, len(rows))
-		self.assertEqual({"validated"}, {row["status"] for row in rows.values()})
-		self.assertLess(max(row["largest_offset"] for row in rows.values()), 0.01)
-		self.assertLess(max(row.get("table_offset", 0) for row in rows.values()), spatial.TABLE_AGREEMENT)
-		self.assertEqual({f"gi.playfield.placement-{n}" for n in (2, 6, 10, 14, 25, 29, 30)} | {"switch.left-outlane.placement-1"},
+		rows = spatial.measurements(spatial.read_seed(ROOT), spatial.table_points(self.report), spatial.width_ratio(self.report))
+		seen = {name: row for name, row in rows.items() if "largest_offset" in row}
+		self.assertEqual((93, 87), (len(rows), len(seen)))
+		self.assertEqual({"validated"}, {row["status"] for row in seen.values()})
+		self.assertLess(max(row["largest_offset"] for row in seen.values()), 0.01)
+		self.assertEqual({"switch.out-hole.placement-1", "coil.out-hole.placement-1", "switch.l-trough.placement-1", "switch.c-trough.placement-1"},
+			{name for name, row in rows.items() if row.get("table_offset", 0) > spatial.TABLE_AGREEMENT})
+		self.assertEqual({f"gi.playfield.placement-{n}" for n in (2, 6, 10, 14, 25, 29, 30)} | {"switch.left-outlane.placement-1", "coil.trough.placement-1"},
 			{name for name, row in rows.items() if "extrapolation" in row})
 		spatial.verify(self.prod, self.report, ROOT)
 		moved = copy.deepcopy(self.prod)
@@ -346,14 +348,52 @@ class CuratedSeedTests(unittest.TestCase):
 		with self.assertRaisesRegex(RuntimeError, "measurements"):
 			spatial.verify(self.prod, stale, ROOT)
 
+	def test_drawings_are_tied_to_landmarks(self) -> None:
+		spatial = curator.spatial
+		seed, ratio = spatial.read_seed(ROOT), spatial.width_ratio(self.report)
+		points = spatial.landmarks(seed)
+		placed = spatial.drawings(seed, points, ratio)
+		enclosed = {part: item["enclosed"] for drawing in placed.values() for part, item in drawing["parts"].items()}
+		self.assertEqual({"switch.l-trough.placement-1", "coil.motor.placement-1"}, {part for part, inside in enclosed.items() if inside})
+		self.assertEqual({"switch.c-trough.placement-1"} | {f"flasher.mixmaster-{name}.placement-1" for name in ("heart", "gab", "magnet")}, {part for part, inside in enclosed.items() if not inside})
+		self.assertLess(max(drawing["leave_one_out_max"] for drawing in placed.values()), seed["limit"])
+		misread = copy.deepcopy(seed)
+		misread["drawings"]["mini-playfield drawing"]["controls"][0]["pixel"][0] += 120
+		with self.assertRaisesRegex(ValueError, "mini-playfield"):
+			spatial.drawings(misread, points, ratio)
+		twice = copy.deepcopy(seed)
+		twice["drawings"]["trough drawing"]["parts"]["switch.out-hole.placement-1"] = "wire 13"
+		with self.assertRaisesRegex(ValueError, "measured twice"):
+			spatial.measurements(twice, spatial.table_points(self.report), ratio)
+
+	def test_trough_runs_from_the_outhole_to_the_shooter_lane(self) -> None:
+		places = [by_binding(self.prod, "inputs", curator.SWITCH_GROUP, n)["spatial"]["placements"][0] for n in (10, 13, 12, 11)]
+		self.assertEqual([(0.536, 0.938), (0.794, 0.872), (0.841, 0.861), (0.871943, 0.85374)], [(p["x"], p["y"]) for p in places])
+		for coil, switch in ((1, 10), (2, 11)):
+			effect = by_binding(self.prod, "outputs", curator.SOLENOID_GROUP, coil)["spatial"]["placements"][0]
+			contact = by_binding(self.prod, "inputs", curator.SWITCH_GROUP, switch)["spatial"]["placements"][0]
+			self.assertEqual((contact["x"], contact["y"]), (effect["x"], effect["y"]))
+
+	def test_lamp_drawing_confirms_the_domes(self) -> None:
+		spatial = curator.spatial
+		table = spatial.table_points(self.report)
+		rows = spatial.measurements(spatial.read_seed(ROOT), table, spatial.width_ratio(self.report))
+		checked = spatial.callouts(ROOT, table, rows)
+		self.assertEqual((27, 27), tuple(checked["pages"]["lamp drawing"][key] for key in ("callout_pairs", "callout_fit_pairs")))
+		self.assertTrue(all(checked["placements"][name]["agrees"] for name in spatial.CALLOUT_PLACEMENTS))
+		moved = copy.deepcopy(self.prod)
+		by_binding(moved, "outputs", curator.LAMP_GROUP, 34)["spatial"]["placements"][0]["y"] += 0.001
+		with self.assertRaisesRegex(RuntimeError, "lamp.34"):
+			spatial.verify(moved, self.report, ROOT)
+
 	def test_open_places_stay_open(self) -> None:
 		placed = {number: by_binding(self.prod, "outputs", curator.LAMP_GROUP, number).get("spatial", {}).get("status") for number in (1, 2, 3, 4, 5, 9, 10, 11, 12, 33, 34, 35)}
-		self.assertEqual({"observed"}, {placed.pop(number) for number in (33, 34, 35)})
+		self.assertEqual({"validated"}, {placed.pop(number) for number in (33, 34, 35)})
 		self.assertEqual({None}, set(placed.values()))
-		for number in (15, 25, 26, 27, 29):
+		for number in (15, 29):
 			self.assertNotIn("spatial", by_binding(self.prod, "outputs", curator.SOLENOID_GROUP, number))
-		for number in (10, 11, 12, 13):
-			self.assertEqual("observed", by_binding(self.prod, "inputs", curator.SWITCH_GROUP, number)["spatial"]["status"])
+		for number, status in ((10, "validated"), (11, "validated"), (12, "observed"), (13, "validated")):
+			self.assertEqual(status, by_binding(self.prod, "inputs", curator.SWITCH_GROUP, number)["spatial"]["status"])
 
 	def test_retained_evidence_and_coordinate_recomputation(self) -> None:
 		names = ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")

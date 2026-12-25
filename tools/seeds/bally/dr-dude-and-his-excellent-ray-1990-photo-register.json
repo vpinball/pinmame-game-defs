@@ -1,5 +1,388 @@
 {
+  "drawings": {
+    "mini-playfield drawing": {
+      "compared": {
+        "lamp.33.placement-1": "#44 heart",
+        "lamp.34.placement-1": "#44 magnet",
+        "lamp.35.placement-1": "#44 gab"
+      },
+      "controls": [
+        {
+          "object": "landmark.mixmaster_mount_top",
+          "pixel": [
+            1374,
+            523
+          ]
+        },
+        {
+          "object": "landmark.mixmaster_mount_right",
+          "pixel": [
+            2181,
+            1405
+          ]
+        },
+        {
+          "object": "landmark.mixmaster_mount_left",
+          "pixel": [
+            1128,
+            1729
+          ]
+        }
+      ],
+      "image": {
+        "height": 3937,
+        "path": "bally.dr-dude-and-his-excellent-ray.1990/trough-and-mixmaster/manual-pdf-page-87-mini-playfield.png",
+        "sha256": "21d8fcb1566f8a1f283aa7f3a306ebe1e40b118858b04e8d805e5972e69cad06",
+        "width": 3078
+      },
+      "locator": "PDF 87 of the paginated manual scan, the assembled mini-playfield A-12336-1 from above",
+      "mirrored": false,
+      "parts": {
+        "coil.motor.placement-1": "disc",
+        "flasher.mixmaster-gab.placement-1": "#906 gab",
+        "flasher.mixmaster-heart.placement-1": "#906 heart",
+        "flasher.mixmaster-magnet.placement-1": "#906 magnet"
+      },
+      "reads": {
+        "#44 gab": {
+          "pixel": [
+            2238,
+            1633
+          ]
+        },
+        "#44 heart": {
+          "pixel": [
+            1594,
+            416
+          ]
+        },
+        "#44 magnet": {
+          "pixel": [
+            868,
+            1586
+          ]
+        },
+        "#906 gab": {
+          "pixel": [
+            2195,
+            1502
+          ]
+        },
+        "#906 heart": {
+          "pixel": [
+            1502,
+            523
+          ]
+        },
+        "#906 magnet": {
+          "pixel": [
+            1003,
+            1612
+          ]
+        },
+        "disc": {
+          "pixel": [
+            1563,
+            1219
+          ]
+        }
+      }
+    },
+    "trough drawing": {
+      "controls": [
+        {
+          "object": "landmark.plate_front",
+          "pixel": [
+            1116,
+            1098
+          ]
+        },
+        {
+          "object": "landmark.plate_rear",
+          "pixel": [
+            1115,
+            1418
+          ]
+        },
+        {
+          "object": "landmark.plate_slot",
+          "pixel": [
+            1422,
+            1306
+          ]
+        },
+        {
+          "object": "landmark.plate_oblong",
+          "pixel": [
+            1733,
+            1142
+          ]
+        },
+        {
+          "object": "landmark.wire_11",
+          "pixel": [
+            1866,
+            1264
+          ]
+        }
+      ],
+      "image": {
+        "height": 3937,
+        "path": "bally.dr-dude-and-his-excellent-ray.1990/trough-and-mixmaster/manual-pdf-page-79-trough.png",
+        "sha256": "037b200b9c8cbeedacc15ac83146d8a28d8fbb50ac91b77b5fc81bcaa55e6abe",
+        "width": 3078
+      },
+      "locator": "PDF 79 of the paginated manual scan, \"Ball Trough Switches (viewed from underside)\"",
+      "mirrored": true,
+      "parts": {
+        "switch.c-trough.placement-1": "wire 12",
+        "switch.l-trough.placement-1": "wire 13"
+      },
+      "reads": {
+        "wire 12": {
+          "pixel": [
+            1795,
+            1312
+          ]
+        },
+        "wire 13": {
+          "pixel": [
+            1606,
+            1309
+          ]
+        }
+      }
+    }
+  },
   "format": "pinmame-playfield-register",
+  "landmarks": {
+    "landmark.cable_hole": {
+      "checks": [
+        {
+          "page": "bare underside",
+          "read": "cable_hole"
+        }
+      ],
+      "extrapolation": [
+        "board scan",
+        "bare underside"
+      ],
+      "page": "board scan",
+      "read": "cable_hole"
+    },
+    "landmark.left_brace_front_bolt": {
+      "checks": [
+        {
+          "page": "bare underside",
+          "read": "left_brace_front_bolt"
+        }
+      ],
+      "extrapolation": [
+        "board scan",
+        "bare underside"
+      ],
+      "page": "board scan",
+      "read": "left_brace_front_bolt"
+    },
+    "landmark.left_brace_rear_bolt": {
+      "checks": [
+        {
+          "page": "bare underside",
+          "read": "left_brace_rear_bolt"
+        }
+      ],
+      "extrapolation": [
+        "board scan",
+        "bare underside"
+      ],
+      "page": "board scan",
+      "read": "left_brace_rear_bolt"
+    },
+    "landmark.left_step": {
+      "checks": [
+        {
+          "page": "bare underside",
+          "read": "left_step"
+        }
+      ],
+      "extrapolation": [
+        "board scan",
+        "bare underside"
+      ],
+      "page": "board scan",
+      "read": "left_step"
+    },
+    "landmark.mixmaster_mount_left": {
+      "checks": [
+        {
+          "page": "stripped top",
+          "read": "mixmaster_mount_left"
+        },
+        {
+          "page": "bare underside",
+          "read": "mixmaster_mount_left"
+        },
+        {
+          "page": "third board top",
+          "read": "mixmaster_mount_left"
+        },
+        {
+          "page": "fifth board top",
+          "read": "mixmaster_mount_left"
+        }
+      ],
+      "page": "board scan",
+      "read": "mixmaster_mount_left"
+    },
+    "landmark.mixmaster_mount_right": {
+      "checks": [
+        {
+          "page": "stripped top",
+          "read": "mixmaster_mount_right"
+        },
+        {
+          "page": "bare underside",
+          "read": "mixmaster_mount_right"
+        },
+        {
+          "page": "third board top",
+          "read": "mixmaster_mount_right"
+        },
+        {
+          "page": "fifth board top",
+          "read": "mixmaster_mount_right"
+        }
+      ],
+      "page": "board scan",
+      "read": "mixmaster_mount_right"
+    },
+    "landmark.mixmaster_mount_top": {
+      "checks": [
+        {
+          "page": "stripped top",
+          "read": "mixmaster_mount_top"
+        },
+        {
+          "page": "bare underside",
+          "read": "mixmaster_mount_top"
+        },
+        {
+          "page": "third board top",
+          "read": "mixmaster_mount_top"
+        },
+        {
+          "page": "fifth board top",
+          "read": "mixmaster_mount_top"
+        }
+      ],
+      "page": "board scan",
+      "read": "mixmaster_mount_top"
+    },
+    "landmark.plate_front": {
+      "checks": [
+        {
+          "page": "second wired underside",
+          "read": "plate_front"
+        },
+        {
+          "page": "third wired underside",
+          "read": "plate_front"
+        }
+      ],
+      "page": "first wired underside",
+      "read": "plate_front"
+    },
+    "landmark.plate_oblong": {
+      "checks": [
+        {
+          "page": "second wired underside",
+          "read": "plate_oblong"
+        }
+      ],
+      "page": "first wired underside",
+      "read": "plate_oblong"
+    },
+    "landmark.plate_rear": {
+      "checks": [
+        {
+          "page": "second wired underside",
+          "read": "plate_rear"
+        },
+        {
+          "page": "third wired underside",
+          "read": "plate_rear"
+        }
+      ],
+      "page": "first wired underside",
+      "read": "plate_rear"
+    },
+    "landmark.plate_slot": {
+      "checks": [
+        {
+          "page": "second wired underside",
+          "read": "plate_slot"
+        },
+        {
+          "page": "third wired underside",
+          "read": "plate_slot"
+        }
+      ],
+      "page": "first wired underside",
+      "read": "plate_slot"
+    },
+    "landmark.right_brace_front_bolt": {
+      "checks": [
+        {
+          "page": "bare underside",
+          "read": "right_brace_front_bolt"
+        }
+      ],
+      "extrapolation": [
+        "board scan",
+        "bare underside"
+      ],
+      "page": "board scan",
+      "read": "right_brace_front_bolt"
+    },
+    "landmark.right_brace_rear_bolt": {
+      "checks": [
+        {
+          "page": "bare underside",
+          "read": "right_brace_rear_bolt"
+        }
+      ],
+      "extrapolation": [
+        "board scan",
+        "bare underside"
+      ],
+      "page": "board scan",
+      "read": "right_brace_rear_bolt"
+    },
+    "landmark.right_step": {
+      "checks": [
+        {
+          "page": "bare underside",
+          "read": "right_step"
+        }
+      ],
+      "extrapolation": [
+        "board scan",
+        "bare underside"
+      ],
+      "page": "board scan",
+      "read": "right_step"
+    },
+    "landmark.wire_11": {
+      "checks": [
+        {
+          "page": "second wired underside",
+          "read": "wire_11"
+        }
+      ],
+      "page": "first wired underside",
+      "read": "wire_11"
+    }
+  },
   "limit": 0.02,
   "machine_id": "bally.dr-dude-and-his-excellent-ray.1990",
   "pages": {
@@ -415,6 +798,12 @@
       },
       "locator": "Pinside post 5740144: underside of the third board, bare",
       "reads": {
+        "cable_hole": {
+          "pixel": [
+            1926,
+            817.5
+          ]
+        },
         "h10": {
           "pixel": [
             272.5,
@@ -751,6 +1140,42 @@
             426.6
           ]
         },
+        "left_brace_front_bolt": {
+          "pixel": [
+            1738,
+            311
+          ]
+        },
+        "left_brace_rear_bolt": {
+          "pixel": [
+            1682,
+            314
+          ]
+        },
+        "left_step": {
+          "pixel": [
+            1640,
+            292
+          ]
+        },
+        "mixmaster_mount_left": {
+          "pixel": [
+            519.3,
+            708.7
+          ]
+        },
+        "mixmaster_mount_right": {
+          "pixel": [
+            383.6,
+            1015.7
+          ]
+        },
+        "mixmaster_mount_top": {
+          "pixel": [
+            157.4,
+            798.1
+          ]
+        },
         "n1": {
           "pixel": [
             703.1,
@@ -779,6 +1204,30 @@
           "pixel": [
             509.5,
             684.5
+          ]
+        },
+        "right_brace_front_bolt": {
+          "pixel": [
+            1984.8,
+            883.5
+          ]
+        },
+        "right_brace_rear_bolt": {
+          "pixel": [
+            1913,
+            888
+          ]
+        },
+        "right_step": {
+          "pixel": [
+            1862.5,
+            922
+          ]
+        },
+        "trough_end": {
+          "pixel": [
+            1764,
+            888
           ]
         }
       }
@@ -1605,6 +2054,12 @@
             2103.6
           ]
         },
+        "cable_hole": {
+          "pixel": [
+            2424,
+            5964
+          ]
+        },
         "h1": {
           "pixel": [
             825.2,
@@ -1971,6 +2426,42 @@
             4647.3
           ]
         },
+        "left_brace_front_bolt": {
+          "pixel": [
+            297,
+            6062
+          ]
+        },
+        "left_brace_rear_bolt": {
+          "pixel": [
+            291,
+            5859
+          ]
+        },
+        "left_step": {
+          "pixel": [
+            164,
+            5745
+          ]
+        },
+        "mixmaster_mount_left": {
+          "pixel": [
+            1692.5,
+            1461.3
+          ]
+        },
+        "mixmaster_mount_right": {
+          "pixel": [
+            2711.8,
+            1149.9
+          ]
+        },
+        "mixmaster_mount_top": {
+          "pixel": [
+            1936.4,
+            321.2
+          ]
+        },
         "n1": {
           "pixel": [
             1790.2,
@@ -1999,6 +2490,30 @@
           "pixel": [
             1599.1,
             1425.7
+          ]
+        },
+        "right_brace_front_bolt": {
+          "pixel": [
+            2646,
+            6050
+          ]
+        },
+        "right_brace_rear_bolt": {
+          "pixel": [
+            2645,
+            5834
+          ]
+        },
+        "right_step": {
+          "pixel": [
+            2741,
+            5635
+          ]
+        },
+        "trough_end": {
+          "pixel": [
+            2630,
+            5388
           ]
         }
       }
@@ -2985,6 +3500,147 @@
           "pixel": [
             423.4,
             1424.8
+          ]
+        },
+        "mixmaster_mount_left": {
+          "pixel": [
+            782.6,
+            386.1
+          ]
+        },
+        "mixmaster_mount_right": {
+          "pixel": [
+            1102.8,
+            299.5
+          ]
+        },
+        "mixmaster_mount_top": {
+          "pixel": [
+            842.6,
+            124.8
+          ]
+        }
+      }
+    },
+    "first wired underside": {
+      "board": "sixth board",
+      "controls": [
+        {
+          "page": "picture",
+          "pixel": [
+            50.4,
+            270.9
+          ],
+          "read": "left_outlane_front"
+        },
+        {
+          "page": "picture",
+          "pixel": [
+            413.6,
+            266.5
+          ],
+          "read": "right_inlane_front"
+        },
+        {
+          "page": "picture",
+          "pixel": [
+            454.2,
+            257.3
+          ],
+          "read": "right_outlane_front"
+        },
+        {
+          "object": "landmark.left_step",
+          "pixel": [
+            36.1,
+            87.9
+          ]
+        },
+        {
+          "object": "landmark.right_step",
+          "pixel": [
+            482.8,
+            100.2
+          ]
+        },
+        {
+          "object": "landmark.cable_hole",
+          "pixel": [
+            431,
+            42.4
+          ]
+        },
+        {
+          "object": "landmark.left_brace_rear_bolt",
+          "pixel": [
+            56.3,
+            66.9
+          ]
+        },
+        {
+          "object": "landmark.left_brace_front_bolt",
+          "pixel": [
+            54.7,
+            25.7
+          ]
+        },
+        {
+          "object": "landmark.right_brace_rear_bolt",
+          "pixel": [
+            469.4,
+            65
+          ]
+        },
+        {
+          "object": "landmark.right_brace_front_bolt",
+          "pixel": [
+            469.1,
+            26.3
+          ]
+        }
+      ],
+      "image": {
+        "height": 413,
+        "path": "bally.dr-dude-and-his-excellent-ray.1990/photos/dd-elkimg9207-0.jpg",
+        "sha256": "a54a6d7d33d22dd2d14d51fbe1001cc0f95df3701dde5acb543653edb6036bdd",
+        "width": 550
+      },
+      "locator": "elkhartpinball.com, Dr.Dude page, img_9207: front part of a wired underside",
+      "reads": {
+        "outhole_hole": {
+          "pixel": [
+            293.6,
+            45.2
+          ]
+        },
+        "plate_front": {
+          "pixel": [
+            376.5,
+            73.5
+          ]
+        },
+        "plate_oblong": {
+          "pixel": [
+            454.0,
+            109.0
+          ]
+        },
+        "plate_rear": {
+          "pixel": [
+            359.5,
+            104.0
+          ]
+        },
+        "plate_slot": {
+          "pixel": [
+            401.0,
+            107.0
+          ]
+        },
+        "wire_11": {
+          "pixel": [
+            467.4,
+            136.5
           ]
         }
       }
@@ -4481,6 +5137,147 @@
             986.8,
             6580.0
           ]
+        },
+        "left_outlane_front": {
+          "pixel": [
+            227,
+            6641
+          ]
+        },
+        "right_inlane_front": {
+          "pixel": [
+            3048.5,
+            6594
+          ]
+        },
+        "right_outlane_front": {
+          "pixel": [
+            3389,
+            6655
+          ]
+        }
+      }
+    },
+    "second wired underside": {
+      "board": "sixth board",
+      "controls": [
+        {
+          "page": "picture",
+          "pixel": [
+            111.7,
+            220.9
+          ],
+          "read": "left_outlane_front"
+        },
+        {
+          "page": "picture",
+          "pixel": [
+            390,
+            228.7
+          ],
+          "read": "right_inlane_front"
+        },
+        {
+          "page": "picture",
+          "pixel": [
+            426,
+            222.5
+          ],
+          "read": "right_outlane_front"
+        },
+        {
+          "object": "landmark.left_step",
+          "pixel": [
+            106.1,
+            88.6
+          ]
+        },
+        {
+          "object": "landmark.right_step",
+          "pixel": [
+            454.6,
+            89.6
+          ]
+        },
+        {
+          "object": "landmark.cable_hole",
+          "pixel": [
+            407.9,
+            43.7
+          ]
+        },
+        {
+          "object": "landmark.left_brace_rear_bolt",
+          "pixel": [
+            119.4,
+            70.6
+          ]
+        },
+        {
+          "object": "landmark.left_brace_front_bolt",
+          "pixel": [
+            118.5,
+            40.2
+          ]
+        },
+        {
+          "object": "landmark.right_brace_rear_bolt",
+          "pixel": [
+            442.7,
+            61.4
+          ]
+        },
+        {
+          "object": "landmark.right_brace_front_bolt",
+          "pixel": [
+            443.1,
+            29
+          ]
+        }
+      ],
+      "image": {
+        "height": 413,
+        "path": "bally.dr-dude-and-his-excellent-ray.1990/photos/dd-elkimg8953000-0.jpg",
+        "sha256": "f85bb6a27ec7aa32ca8f6d39c103140dcf9c4c2d435af75dbf1838935548136d",
+        "width": 550
+      },
+      "locator": "elkhartpinball.com, Dr.Dude page, img_8953_000: front part of the same machine's underside at another time, as the inspection sticker and the pencil marks show",
+      "reads": {
+        "outhole_hole": {
+          "pixel": [
+            295.7,
+            50.2
+          ]
+        },
+        "plate_front": {
+          "pixel": [
+            361.5,
+            70.5
+          ]
+        },
+        "plate_oblong": {
+          "pixel": [
+            427.5,
+            98
+          ]
+        },
+        "plate_rear": {
+          "pixel": [
+            346.5,
+            95.0
+          ]
+        },
+        "plate_slot": {
+          "pixel": [
+            382,
+            96.5
+          ]
+        },
+        "wire_11": {
+          "pixel": [
+            440.3,
+            120
+          ]
         }
       }
     },
@@ -5346,6 +6143,24 @@
           "pixel": [
             532.5,
             1629.6
+          ]
+        },
+        "mixmaster_mount_left": {
+          "pixel": [
+            855.0,
+            560.2
+          ]
+        },
+        "mixmaster_mount_right": {
+          "pixel": [
+            1213.2,
+            446.2
+          ]
+        },
+        "mixmaster_mount_top": {
+          "pixel": [
+            945.8,
+            141.4
           ]
         }
       }
@@ -6241,6 +7056,133 @@
             719.5,
             258.2
           ]
+        },
+        "mixmaster_mount_left": {
+          "pixel": [
+            1737.4,
+            568.9
+          ]
+        },
+        "mixmaster_mount_right": {
+          "pixel": [
+            1796.1,
+            863.8
+          ]
+        },
+        "mixmaster_mount_top": {
+          "pixel": [
+            2018.5,
+            624.8
+          ]
+        },
+        "trough_end": {
+          "pixel": [
+            466,
+            967
+          ]
+        }
+      }
+    },
+    "third wired underside": {
+      "board": "seventh board",
+      "controls": [
+        {
+          "page": "picture",
+          "pixel": [
+            416.2,
+            165.2
+          ],
+          "read": "left_outlane_front"
+        },
+        {
+          "page": "picture",
+          "pixel": [
+            147.6,
+            168
+          ],
+          "read": "right_outlane_front"
+        },
+        {
+          "object": "landmark.left_step",
+          "pixel": [
+            421.9,
+            280.4
+          ]
+        },
+        {
+          "object": "landmark.right_step",
+          "pixel": [
+            127.5,
+            273
+          ]
+        },
+        {
+          "object": "landmark.cable_hole",
+          "pixel": [
+            164.6,
+            311.4
+          ]
+        },
+        {
+          "object": "landmark.left_brace_rear_bolt",
+          "pixel": [
+            406.2,
+            294.4
+          ]
+        },
+        {
+          "object": "landmark.left_brace_front_bolt",
+          "pixel": [
+            407.1,
+            321
+          ]
+        },
+        {
+          "object": "landmark.right_brace_rear_bolt",
+          "pixel": [
+            138.6,
+            296
+          ]
+        },
+        {
+          "object": "landmark.right_brace_front_bolt",
+          "pixel": [
+            138.7,
+            322.9
+          ]
+        }
+      ],
+      "image": {
+        "height": 375,
+        "path": "bally.dr-dude-and-his-excellent-ray.1990/photos/dd-elkimg3196000-0.jpg",
+        "sha256": "afb0ebd77c69c040e1843ba3c9b9f094ef357a7f24da330bbd149a7653ad4ad2",
+        "width": 500
+      },
+      "locator": "elkhartpinball.com, DrDude page, IMG_3196_000: front part of another machine's wired underside, turned by 180 degrees",
+      "reads": {
+        "outhole_hole": {
+          "pixel": [
+            255,
+            309.1
+          ]
+        },
+        "plate_front": {
+          "pixel": [
+            201.5,
+            292.5
+          ]
+        },
+        "plate_rear": {
+          "pixel": [
+            212.0,
+            272.5
+          ]
+        },
+        "plate_slot": {
+          "pixel": [
+            183.5,
+            268.5
+          ]
         }
       }
     }
@@ -6326,6 +7268,20 @@
       "page": "picture",
       "read": "h67"
     },
+    "coil.out-hole.placement-1": {
+      "checks": [
+        {
+          "page": "second wired underside",
+          "read": "outhole_hole"
+        },
+        {
+          "page": "third wired underside",
+          "read": "outhole_hole"
+        }
+      ],
+      "page": "first wired underside",
+      "read": "outhole_hole"
+    },
     "coil.r-drop.placement-1": {
       "checks": [
         {
@@ -6375,6 +7331,24 @@
       ],
       "page": "picture",
       "read": "h94"
+    },
+    "coil.trough.placement-1": {
+      "checks": [
+        {
+          "page": "bare underside",
+          "read": "trough_end"
+        },
+        {
+          "page": "third board top",
+          "read": "trough_end"
+        }
+      ],
+      "extrapolation": [
+        "board scan",
+        "bare underside"
+      ],
+      "page": "board scan",
+      "read": "trough_end"
     },
     "flasher.drop-targets.placement-1": {
       "checks": [
@@ -8162,6 +9136,20 @@
       "page": "picture",
       "read": "h31"
     },
+    "switch.out-hole.placement-1": {
+      "checks": [
+        {
+          "page": "second wired underside",
+          "read": "outhole_hole"
+        },
+        {
+          "page": "third wired underside",
+          "read": "outhole_hole"
+        }
+      ],
+      "page": "first wired underside",
+      "read": "outhole_hole"
+    },
     "switch.r-popper.placement-1": {
       "checks": [
         {
@@ -8183,6 +9171,16 @@
       ],
       "page": "picture",
       "read": "h32"
+    },
+    "switch.r-trough.placement-1": {
+      "checks": [
+        {
+          "page": "second wired underside",
+          "read": "wire_11"
+        }
+      ],
+      "page": "first wired underside",
+      "read": "wire_11"
     },
     "switch.right-inlane.placement-1": {
       "checks": [
@@ -8289,6 +9287,6 @@
       "read": "h19"
     }
   },
-  "read_by": "Outlines traced by program on each image: circles fitted to the edges of inserts and openings, centroids of slots. The numbers printed on the location drawings and the wires in the photographs name the openings.",
+  "read_by": "Outlines traced by program on each image: circles fitted to the edges of inserts and openings, centroids of slots. The numbers printed on the location drawings and the wires in the photographs name the openings. The landmarks and the parts of the trough were read by the curator and, without knowledge of those reads or of any coordinate, by a second reader on gridded tiles; the drawings were read by that second reader. Both sets are retained in trough-and-mixmaster/reads.json.",
   "version": 1
 }
