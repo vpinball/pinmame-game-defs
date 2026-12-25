@@ -1,0 +1,244 @@
+{
+  "driver_ids": [
+    "corv_px4"
+  ],
+  "extractor": {
+    "id": "tools/corvette_px4_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.corvette.1994"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game corv_px4 --rom-path <completed-corv_px4-set> --work-dir <new-isolated-state> --handle-mechanics 7 --scenario tools/harness-scenarios/wpc-security/cv-flipper-coil-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. The test walks the parent firmware's six items and drives the same public addresses; it prints other wire colours for all six.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "sha256": "dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead"
+    },
+    "game": "corv_px4",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CORVETTE / 50036 REV. PX-4",
+          "label": "Enter 1 (game identification)",
+          "nonzero_pixels": 291,
+          "pixel_sha256": "08bba96f6edf42735d0eaf15c2922d4621950d1c4c33b8878996aebe1e8985cd"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. FLIP. POWER / T.12 01 REPEAT / BLU-VIO BLU-YEL",
+          "label": "T.12 after Up 6",
+          "nonzero_pixels": 497,
+          "pixel_sha256": "25cadf2c2d37739de89bb981e00c63cda0f351f74ef664c7a34fb27adb1b0bf8"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. FLIP. HOLD / T.12 02 REPEAT / ORN-GRN BLU-YEL",
+          "label": "T.12 after Up 1",
+          "nonzero_pixels": 496,
+          "pixel_sha256": "487bf30b7d46a8d20958137f3ecaf71b7886eb4c50bef9060ba3c683a2980262"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. FLIP. POWER / T.12 03 REPEAT / BLU-GRY GRY-YEL",
+          "label": "T.12 after Up 2",
+          "nonzero_pixels": 497,
+          "pixel_sha256": "3bce778b627fbf07e7615e57a60a58883b18cd8d794973ef7426efe05b50daae"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. FLIP. HOLD / T.12 04 REPEAT / ORN-BLU GRY-YEL",
+          "label": "T.12 after Up 3",
+          "nonzero_pixels": 481,
+          "pixel_sha256": "fbe7b04ff245413f14f4de3f90b67da657650a98ce15234004a0299454a03369"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "U.L. FLIP. POWER / T.12 07 REPEAT / BLK-BLU GRY-YEL",
+          "label": "T.12 after Up 4",
+          "nonzero_pixels": 511,
+          "pixel_sha256": "010e267a0e84a687f7709cc4762fa52c84bb383565674f64be42e2ed3ba3f390"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "U.L. FLIP. HOLD / T.12 08 REPEAT / ORN-GRY GRY-YEL",
+          "label": "T.12 after Up 5",
+          "nonzero_pixels": 498,
+          "pixel_sha256": "742f32730f18a4105438a860a3038c964c1a3eb962c4277651f0059143ef92e5"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "T.12 FLIPPER COIL TEST item 01 R. FLIP. POWER (BLU-VIO BLU-YEL) drives public 45, 46",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 FLIPPER COIL TEST item 02 R. FLIP. HOLD (ORN-GRN BLU-YEL) drives public 46",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 FLIPPER COIL TEST item 03 L. FLIP. POWER (BLU-GRY GRY-YEL) drives public 47, 48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 FLIPPER COIL TEST item 04 L. FLIP. HOLD (ORN-BLU GRY-YEL) drives public 48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 FLIPPER COIL TEST item 07 U.L. FLIP. POWER (BLK-BLU GRY-YEL) drives public 35, 36",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            35,
+            36
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 FLIPPER COIL TEST item 08 U.L. FLIP. HOLD (ORN-GRY GRY-YEL) drives public 36",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            36
+          ]
+        }
+      ],
+      "solenoid_addresses_seen": [
+        17,
+        18,
+        19,
+        29,
+        31,
+        35,
+        36,
+        45,
+        46,
+        47,
+        48,
+        51,
+        52,
+        53
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 40,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "corv_px4-flipper-coil-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/corvette-1994/harness-px4/cv-flipper-coil-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/cv-flipper-coil-test.json",
+        "scenario_sha256": "b0452358c75eb2b98f4007207af9aa8f27d1e8d143e63ac7cb7e39f79f18a694",
+        "self_test_pulses": 0,
+        "sha256": "3f1ff8c5a5edad7850ec087c50aaec1a25060f837acce5361b2147f3972f976a",
+        "snapshot_count": 51,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "fb84a80283395777f5d197a5faaa0e26f97a292eb8dcd250dec3e86c0d6692a7"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted pulses; every diagnostic snapshot's interpreted_text is the curator's visual reading of its retained DMD frame, identified by its pixel SHA-256. The exact external directory manifest (built by tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. The library's corv_px4 archive lacks su2-sl1.rom, the L-1 sound ROM that pinned corv.c names for this driver, so the runs loaded a set of the archive's own files and that ROM from the library's corv_la1 archive. SHA-256: u6-px4.rom 95acd51ce3721b43cbdf3a83d4b509b10c979eca8bfdc137c2fc7ee01293363d, su2-sl1.rom dfcc945cb4cf7544a17d5f9e01a65833d4c8cc451a43b845d2fdfd6468842f6e. Exact external directory manifest cv-flipper-coil-test/manifest.json SHA-256 6946e6b5c3eb72113119ac0209761731ec7f12114484338d2c34cbbd4eb62f17.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/corvette-1994/harness-px4/cv-flipper-coil-test",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+    "sha256": "3f1ff8c5a5edad7850ec087c50aaec1a25060f837acce5361b2147f3972f976a"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

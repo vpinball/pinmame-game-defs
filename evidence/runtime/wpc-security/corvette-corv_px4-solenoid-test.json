@@ -1,0 +1,612 @@
+{
+  "driver_ids": [
+    "corv_px4"
+  ],
+  "extractor": {
+    "id": "tools/corvette_px4_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.corvette.1994"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game corv_px4 --rom-path <completed-corv_px4-set> --work-dir <new-isolated-state> --handle-mechanics 7 --scenario tools/harness-scenarios/wpc-security/cv-solenoid-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. The test walks 1-5, 7-19, 33 and 34 and wraps to 1, as the parent firmware does. A press's transition can fall into the step after it.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "sha256": "dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead"
+    },
+    "game": "corv_px4",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CORVETTE / 50036 REV. PX-4",
+          "label": "Enter 1 (game identification)",
+          "nonzero_pixels": 291,
+          "pixel_sha256": "08bba96f6edf42735d0eaf15c2922d4621950d1c4c33b8878996aebe1e8985cd"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TROUGH EJECT / T.4 01 REPEAT / VIO-BRN RED-BRN",
+          "label": "Enter (start T.4)",
+          "nonzero_pixels": 526,
+          "pixel_sha256": "d40f2f7d5c07bcd1b8665647b77cba9ff04ea02e936ba5230b652329469f5093"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "ZR1 LOW REV GATE / T.4 02 REPEAT / VIO-RED RED-BRN",
+          "label": "T.4 after Up 1",
+          "nonzero_pixels": 566,
+          "pixel_sha256": "53c4018acf89a445a05c482d5b09205883e98d8c24ffbf362e4593ab37e7dd3c"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "KICKBACK / T.4 03 REPEAT / VIO-ORN RED-BRN",
+          "label": "T.4 Up 2",
+          "nonzero_pixels": 480,
+          "pixel_sha256": "04ab8b9514d47e2cb282f6af90d9db5898b2d2198c43f69dc551866cc92277c2"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PIT STOP POPPER / T.4 04 REPEAT / VIO-YEL RED-BRN",
+          "label": "T.4 after Up 3",
+          "nonzero_pixels": 542,
+          "pixel_sha256": "866943de1464150ba713ec3751dd3725b08d7183fb472816b98015b7cda2f63a"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "ZR1 UP REV GATE / T.4 05 REPEAT / VIO-GRN RED-BRN",
+          "label": "T.4 after Up 4",
+          "nonzero_pixels": 550,
+          "pixel_sha256": "0c668d24afe47f6c274c192d0d002672ab465733b1c88a4f4ea3eae40578340f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "KNOCKER / T.4 07 REPEAT / VIO-BLK RED-BRN",
+          "label": "T.4 after Up 5",
+          "nonzero_pixels": 464,
+          "pixel_sha256": "9156825f27a9abb41d37655c636d21e260ead5050fc4f482ce38649323d3ac02"
+        },
+        {
+          "active_solenoid_addresses": [
+            8,
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "ROUTE 66 KICKOUT / T.4 08 REPEAT / VIO-GRY RED-BLK",
+          "label": "T.4 after Up 6",
+          "nonzero_pixels": 551,
+          "pixel_sha256": "36961f309986786811b08fba4ecb0b3e14d56ff2936caea8d8e1974d3a56745c"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. SLINGSHOT / T.4 09 REPEAT / BRN-BLK RED-BLK",
+          "label": "T.4 after Up 7",
+          "nonzero_pixels": 505,
+          "pixel_sha256": "b30229a7dbda211a834c668b1cf9e5fc38a345ebb99d1e96ae9151628fea8bd0"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. SLINGSHOT / T.4 10 REPEAT / BRN-RED RED-BLK",
+          "label": "T.4 after Up 8",
+          "nonzero_pixels": 516,
+          "pixel_sha256": "6fb76dc7defc80d3888af036b93ef99550cdd5d3783b104276d1cfde1e5ae9ec"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT JET / T.4 11 REPEAT / BRN-ORN RED-BLK",
+          "label": "T.4 after Up 9",
+          "nonzero_pixels": 452,
+          "pixel_sha256": "8cfd6ef374e070f7ce623b0e4bb6b75f9a4ff1ba6a8d01ff94d5bf010ad81000"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOTTOM JET / T.4 12 REPEAT / BRN-YEL RED-BLK",
+          "label": "T.4 after Up 10",
+          "nonzero_pixels": 483,
+          "pixel_sha256": "b9f952d15189f742e43ccc5d9f6354a46d7176084170456449301cba1d4e6a1a"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT JET / T.4 13 REPEAT / BRN-GRN RED-BLK",
+          "label": "T.4 Up 11",
+          "nonzero_pixels": 475,
+          "pixel_sha256": "7b3fa9a4bdca039c0af5ba194b0da1bb67204cc867d74f3c4b6bff891b5cf336"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED / T.4 14 REPEAT / BRN-BLU RED-BLK",
+          "label": "T.4 Up 12",
+          "nonzero_pixels": 468,
+          "pixel_sha256": "4118aa695b491d5e663a71b80ad23968f1aefa5b5cf14edbde7a625851942511"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "ZR1 LOCKUP / T.4 15 REPEAT / BRN-VIO RED-BLK",
+          "label": "T.4 Up 13",
+          "nonzero_pixels": 481,
+          "pixel_sha256": "7f6a9841ee25aaa15af53cab9e8d422bd70ce658625aad6d1073b9c21041098b"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LOOP GATE / T.4 16 REPEAT / BRN-GRY RED-BLK",
+          "label": "T.4 after Up 14",
+          "nonzero_pixels": 478,
+          "pixel_sha256": "a6977b497c8fdb55cdede63be580fa553496e84fcaa8b68823be554eaca57b03"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RACE DIRECTION / T.4 17 REPEAT / BLK-BRN RED-WHT",
+          "label": "T.4 after Up 15",
+          "nonzero_pixels": 555,
+          "pixel_sha256": "509763c8bdcbd181419bf717e9979543cdbb136665dd2de8d2196be9fd23bf9f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. RACE ENABLE / T.4 18 REPEAT / BLK-RED RED-WHT",
+          "label": "T.4 after Up 16",
+          "nonzero_pixels": 541,
+          "pixel_sha256": "44de1509cde5f7c7b439a37ab766fdb1f9b6e3710d58f3e27dc7002cd62ef6e0"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. RACE ENABLE / T.4 19 REPEAT / BLK-ORN RED-WHT",
+          "label": "T.4 after Up 17",
+          "nonzero_pixels": 543,
+          "pixel_sha256": "27ce7b510b1a9273c00f6bd68c2c4133962de27e70d59e9c3c8241ad685a98fa"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "DIVERTER POWER / T.4 33 REPEAT / YEL-VIO RED-VIO",
+          "label": "T.4 after Up 18",
+          "nonzero_pixels": 542,
+          "pixel_sha256": "e98f5ae42f574736e36d12bca3127a58e4e587c551a6da5be00bb3ff8d2a316b"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            34
+          ],
+          "display_index": 0,
+          "interpreted_text": "DIVERTER HOLD / T.4 34 REPEAT / ORN-VIO RED-VIO",
+          "label": "T.4 after Up 19",
+          "nonzero_pixels": 531,
+          "pixel_sha256": "919f97df5319bd589f00dc0abe6a661dc3b1aee9f8d948ad5ccfe6e4806f4b93"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 1 selects 01 (TROUGH EJECT, VIO-BRN RED-BRN): the ROM pulses public 1 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 2 selects 02 (ZR1 LOW REV GATE, VIO-RED RED-BRN): the ROM pulses public 2 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 3 selects 03 (KICKBACK, VIO-ORN RED-BRN): the ROM pulses public 3 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 4 selects 04 (PIT STOP POPPER, VIO-YEL RED-BRN): the ROM pulses public 4 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 5 selects 05 (ZR1 UP REV GATE, VIO-GRN RED-BRN): the ROM pulses public 5 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 6 selects 07 (KNOCKER, VIO-BLK RED-BRN): the ROM pulses public 7 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 7 selects 08 (ROUTE 66 KICKOUT, VIO-GRY RED-BLK): the ROM pulses public 8 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 8 selects 09 (L. SLINGSHOT, BRN-BLK RED-BLK): the ROM pulses public 9 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 9 selects 10 (R. SLINGSHOT, BRN-RED RED-BLK): the ROM pulses public 10 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 10 selects 11 (LEFT JET, BRN-ORN RED-BLK): the ROM pulses public 11 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 11 selects 12 (BOTTOM JET, BRN-YEL RED-BLK): the ROM pulses public 12 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 12 selects 13 (RIGHT JET, BRN-GRN RED-BLK): the ROM pulses public 13 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 13 selects 14 (NOT USED, BRN-BLU RED-BLK): the ROM pulses public 14 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 14 selects 15 (ZR1 LOCKUP, BRN-VIO RED-BLK): the ROM pulses public 15 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            15
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 15 selects 16 (LOOP GATE, BRN-GRY RED-BLK): the ROM pulses public 16 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            16
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 16 selects 17 (RACE DIRECTION, BLK-BRN RED-WHT): the ROM pulses public 17 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 17 selects 18 (L. RACE ENABLE, BLK-RED RED-WHT): the ROM pulses public 18 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 18 selects 19 (R. RACE ENABLE, BLK-ORN RED-WHT): the ROM pulses public 19 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 19 selects 33 (DIVERTER POWER, YEL-VIO RED-VIO): the ROM pulses public 33 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            33
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 SOLENOID TEST item 20 selects 34 (DIVERTER HOLD, ORN-VIO RED-VIO): the ROM pulses public 34 repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            34
+          ]
+        }
+      ],
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        29,
+        31,
+        33,
+        34,
+        51,
+        52,
+        53
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 60,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "corv_px4-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/corvette-1994/harness-px4/cv-solenoid-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/cv-solenoid-test.json",
+        "scenario_sha256": "a7650af011f4d83d5cea1b0e1d5cd9cc10aa16316523ee9d63728a825546d737",
+        "self_test_pulses": 0,
+        "sha256": "bd1cb60ac400eb1ab1f31bf2d54c99a11fb7d5f7bfd7a02540210f89afaf358e",
+        "snapshot_count": 85,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "fb84a80283395777f5d197a5faaa0e26f97a292eb8dcd250dec3e86c0d6692a7"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted pulses; every diagnostic snapshot's interpreted_text is the curator's visual reading of its retained DMD frame, identified by its pixel SHA-256. The exact external directory manifest (built by tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. The library's corv_px4 archive lacks su2-sl1.rom, the L-1 sound ROM that pinned corv.c names for this driver, so the runs loaded a set of the archive's own files and that ROM from the library's corv_la1 archive. SHA-256: u6-px4.rom 95acd51ce3721b43cbdf3a83d4b509b10c979eca8bfdc137c2fc7ee01293363d, su2-sl1.rom dfcc945cb4cf7544a17d5f9e01a65833d4c8cc451a43b845d2fdfd6468842f6e. Exact external directory manifest cv-solenoid-test/manifest.json SHA-256 c9de03f596b93a73fdb2de47477066a511612c747051242b69d1d46a919e27fa.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/corvette-1994/harness-px4/cv-solenoid-test",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+    "sha256": "bd1cb60ac400eb1ab1f31bf2d54c99a11fb7d5f7bfd7a02540210f89afaf358e"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

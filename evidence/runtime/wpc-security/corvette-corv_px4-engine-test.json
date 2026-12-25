@@ -1,0 +1,212 @@
+{
+  "driver_ids": [
+    "corv_px4"
+  ],
+  "extractor": {
+    "id": "tools/corvette_px4_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.corvette.1994"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game corv_px4 --rom-path <completed-corv_px4-set> --work-dir <new-isolated-state> --handle-mechanics 7 --scenario tools/harness-scenarios/wpc-security/cv-px4-engine-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. PinMAME's built-in engine model (mechanism bit 2) closes 71 below register value 64 and 72 above 191.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "sha256": "dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead"
+    },
+    "game": "corv_px4",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CORVETTE / 50036 REV. PX-4",
+          "label": "Enter 1 (game identification)",
+          "nonzero_pixels": 291,
+          "pixel_sha256": "08bba96f6edf42735d0eaf15c2922d4621950d1c4c33b8878996aebe1e8985cd"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TEST MENU / T.14 LAMP ROW/COL.",
+          "label": "Up (T.14)",
+          "nonzero_pixels": 319,
+          "pixel_sha256": "4076d795faca1b0cb73b20880b5fbfe5d3a155b14da2565aacb4d43226331c39"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TEST MENU / T.16 ZR1-LT5 TEST",
+          "label": "Up (T.16)",
+          "nonzero_pixels": 302,
+          "pixel_sha256": "1983fd1a267eb680e702e393bda54c9ddd58c1566b18358c51cdeac61cad10eb"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "ZR1-LT5 TEST / POSITION 230 / LEFT --- [ ] [x] --- RIGHT / SELF TEST",
+          "label": "Enter (start T.16, SELF TEST)",
+          "nonzero_pixels": 1253,
+          "pixel_sha256": "af181b3f154a08458fc84593b01cfa7b7ad79d7c71570121788062714cde80bc"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            51,
+            53
+          ],
+          "display_index": 0,
+          "interpreted_text": "ZR1-LT5 TEST / POSITION 80 / LEFT --- [ ] [ ] --- RIGHT / SELF TEST",
+          "label": "SELF TEST 4",
+          "nonzero_pixels": 1241,
+          "pixel_sha256": "110383d6c7c6c0ad1f797f207d5de41da028cca78e8f14fd676b0bec2486397a"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            51,
+            53
+          ],
+          "display_index": 0,
+          "interpreted_text": "ZR1-LT5 TEST / POSITION 74 / LEFT 63 [ ] [ ] --- RIGHT / SELF TEST",
+          "label": "SELF TEST 5",
+          "nonzero_pixels": 1250,
+          "pixel_sha256": "5851a848c18ac91f22382fb13dd84ac5b8297be3825236bc31418b8340f86f57"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            51,
+            52
+          ],
+          "display_index": 0,
+          "interpreted_text": "ZR1-LT5 TEST / POSITION 136 / LEFT 63 [ ] [ ] 192 RIGHT / SELF TEST",
+          "label": "SELF TEST 10",
+          "nonzero_pixels": 1280,
+          "pixel_sha256": "e00fce5119de10654e1bdd28672444b135660044d158832311634d1b86e97818"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            51,
+            52
+          ],
+          "display_index": 0,
+          "interpreted_text": "ZR1-LT5 TEST / POSITION 127 / LEFT 63 [ ] [ ] 192 RIGHT / SELF TEST (finished)",
+          "label": "SELF TEST 11",
+          "nonzero_pixels": 656,
+          "pixel_sha256": "ec6d63bc52f38beb7df83388b03ea8c0db38eba636678cd100d9a8c7f6f638db"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            51,
+            52
+          ],
+          "display_index": 0,
+          "interpreted_text": "ZR1-LT5 TEST / POSITION 63 / LEFT 63 [x] [ ] 192 RIGHT / ENGINE LEFT",
+          "label": "ENGINE CENTER 3",
+          "nonzero_pixels": 690,
+          "pixel_sha256": "7a59483e1770d6f9e8e33b926b096fbc1066de0180f32ccf01f4d0e7ac90aaa3"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "The test menu steps from T.14 to T.16: this firmware has no T.15, and T.16 is ZR1-LT5 TEST as in the parent",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "T.16 ZR1-LT5 TEST raises public 51 and keeps it on; the SELF TEST finds FULL LEFT (71) at 63 and FULL RIGHT (72) at 192 and parks the engine at 127, toggling public 52 and 53 while it moves",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            51,
+            52,
+            53
+          ]
+        }
+      ],
+      "solenoid_addresses_seen": [
+        17,
+        18,
+        19,
+        29,
+        31,
+        51,
+        52,
+        53
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 63,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "corv_px4-engine-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/corvette-1994/harness-px4/cv-px4-engine-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/cv-px4-engine-test.json",
+        "scenario_sha256": "9ee5c113e0477951b5b3ac4d78b30e3fdf16f4ecec73182e71a114b2ce6bfff5",
+        "self_test_pulses": 0,
+        "sha256": "f77bd26fcef99598b2a200055886ae4178f0439e6bced9550d816140f56afb53",
+        "snapshot_count": 64,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "fb84a80283395777f5d197a5faaa0e26f97a292eb8dcd250dec3e86c0d6692a7"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted pulses; every diagnostic snapshot's interpreted_text is the curator's visual reading of its retained DMD frame, identified by its pixel SHA-256. The exact external directory manifest (built by tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. The library's corv_px4 archive lacks su2-sl1.rom, the L-1 sound ROM that pinned corv.c names for this driver, so the runs loaded a set of the archive's own files and that ROM from the library's corv_la1 archive. SHA-256: u6-px4.rom 95acd51ce3721b43cbdf3a83d4b509b10c979eca8bfdc137c2fc7ee01293363d, su2-sl1.rom dfcc945cb4cf7544a17d5f9e01a65833d4c8cc451a43b845d2fdfd6468842f6e. Exact external directory manifest cv-px4-engine-test/manifest.json SHA-256 2d821ed2a95cd902a737df5602396f9bc2a2c61a54201cd06a0594f3430deabd.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/corvette-1994/harness-px4/cv-px4-engine-test",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+    "sha256": "f77bd26fcef99598b2a200055886ae4178f0439e6bced9550d816140f56afb53"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

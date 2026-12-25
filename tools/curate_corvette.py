@@ -1,7 +1,7 @@
 """Curate the physical Bally Corvette (1994) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail and runtime-derived fact
-as a literal, so regeneration reproduces the canonical artifact byte-for-byte without reading the external evidence roots.
+as a literal and reads three committed seeds (the table-derived placements, the drawing callouts and the photograph register), so regeneration reproduces the canonical artifact byte-for-byte without reading the external evidence roots.
 ``--check`` refuses drift, and ``--regenerate`` is the only path that writes the definition, its knowledge note and its
 spatial report.
 """
@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
+import corvette_spatial
 import drawing_callouts
 
 
@@ -54,6 +55,7 @@ VPX_TABLE_SOURCE = "vpx-table.corvette-1-4-2"
 VPX_SCRIPT_SOURCE = "vpx-script.corvette-1-4-2"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.corvette-1-4-2"
 CALLOUT_SOURCE = "drawing-callouts.corvette.2026-10-17"
+REVISION_HISTORY_SOURCE = "manufacturer.bally.corvette-rom-revisions"
 
 TABLE_NAME = "Corvette (Bally 1994).vpx"
 TABLE_SHA256 = "4b500c6b33b280b0076e49b2e817fad2d1131095efeb57fd58bd160b7d8a010c"
@@ -73,6 +75,7 @@ AMENDMENT_NAME = "Bally_1994_Corvette_Manual_Amendment_16_9890.pdf"
 AMENDMENT_SHA256 = "7f37f597ef259c9da3a976eeb22a9321ac287e1abe6c536415a666fbc5ee9d42"
 DISASSEMBLY_NAME = "Bally_1994_Corvette_Unit_Disassembly_For_Repair_16_9887.pdf"
 DISASSEMBLY_SHA256 = "c683b5e88bde5381119e2b4879abfb61794331a0f9ee5f778a0ef3edb9d2f5ff"
+REVISION_HISTORY_SHA256 = "3c8bb0fb22be4216004a4104aabbb59c27bb98aef58dd820b78dedb51127f205"
 IPDB_PAGE_SHA256 = "1ae235354bcbb96c241d1dd181f1582f7bbed71319fd62aefcfbc41b22bd553a"
 MANUALS_DIRECTORY = "pinmame-manuals/by-machine/bally.corvette.1994/ipdb"
 IPDB_URL = "https://www.ipdb.org/machine.cgi?id=570"
@@ -90,21 +93,34 @@ GI_GROUP = "pinmame.output.gi"
 # --- Drivers -----------------------------------------------------------------------------------------
 DRIVER_IDS = ("corv_21", "corv_px3", "corv_px4", "corv_px5", "corv_la1", "corv_lx1", "corv_dx1", "corv_la2", "corv_lx2", "corv_f61")
 SAME_MAP = " Pinned corv.c declares it on wpc_mSecurityS with the same corvGameData I/O map as corv_21."
-PROTOTYPE = (
-	" IPDB quotes the designer: the first design had drop targets and a four-speed shifter on the cabinet, seventeen prototypes "
-	"were built and some carried those features, so a prototype ROM may expect hardware the production machine lacks; no retained "
-	"source says what this ROM was built for, and its physical compatibility stays unknown."
+DESIGNER = (
+	" IPDB quotes the designer: the first design had drop targets, some prototypes were built with them and with a four-speed shifter on the cabinet, "
+	"and numerous switches (ramp ends), flashers and lights were removed along with both before production."
 )
 DRIVER_COMPATIBILITY = {
-	"corv_21": ("identical", "Game ROM 2.1 (corv_2_1.rom) with the corvsnd2-7 sound ROMs, the parent driver; it identifies itself as CORVETTE / 50036 REV. 2.1 and every service-test run behind this definition booted it."),
+	"corv_21": ("identical", "Game ROM 2.1 (corv_2_1.rom) with the corvsnd2-7 sound ROMs, the parent driver; it identifies itself as CORVETTE / 50036 REV. 2.1 and the service-test runs behind the device records booted it."),
 	"corv_la1": ("identical", "L-1 production game ROM, LA build (u6-la1.rom), with sound L-1 (su2-sl1.rom); an exploratory boot identifies it as CORVETTE / 50036 REV. LA-1 and opens the same menu path." + SAME_MAP),
 	"corv_lx1": ("identical", "L-1 production game ROM, LX build (u6-lx1.rom; IPDB lists LX-1 as the export game ROM), with sound L-1." + SAME_MAP),
 	"corv_la2": ("identical", "L-2 production game ROM, LA build (u6-la2.rom), with sound L-1." + SAME_MAP),
 	"corv_lx2": ("identical", "L-2 production game ROM, LX build (u6-lx2.rom), with sound L-1; an exploratory boot identifies it as CORVETTE / 50036 REV. LX-2 and opens the same menu path." + SAME_MAP),
 	"corv_dx1": ("identical", "DX-1, the community LED Ghost Fix revision of the LX build (u6-dx1.rom), which changes lamp-matrix timing against LED ghosting and no controller address or playfield device." + SAME_MAP),
-	"corv_px3": ("unknown", "PX-3 prototype game ROM (u6-px3.rom) with the prototype sound ROM su2-sp2.rom." + SAME_MAP + PROTOTYPE),
-	"corv_px4": ("unknown", "PX-4 prototype game ROM (u6-px4.rom; IPDB lists PX-4 as the prototype export game ROM)." + SAME_MAP + PROTOTYPE),
-	"corv_px5": ("unknown", "PX-5, which pinned corv.c comments as PX-4 with the LED Ghost Fix (u6-px5.rom)." + SAME_MAP + PROTOTYPE),
+	"corv_px3": ("unknown", (
+		"PX-3 prototype game ROM (u6-px3.rom) with the prototype sound ROM su2-sp2.rom, neither of them in the library here, so it was never run." + SAME_MAP + DESIGNER
+		+ " So this ROM may expect devices that the production machine lacks. Williams' revision history starts at L-1 and says nothing about the prototypes. "
+		"Resolution path: run PX-3's service tests, whose switch, coil, flasher and lamp names would show such devices, or find a description of the hardware "
+		"it was built for."
+	)),
+	"corv_px4": ("compatible", (
+		"PX-4 prototype game ROM (u6-px4.rom; IPDB lists PX-4 as the prototype export game ROM) with sound L-1." + SAME_MAP + DESIGNER
+		+ " This ROM names no device that the production ROM lacks: its own service tests, run here, list the same switches, coils, flashers, G.I. strings and "
+		"lamps at the same public addresses as corv_21, and its engine and race tests work the same outputs. It differs in the wire colours it prints for the "
+		"flipper opto column (BLK where 2.1 prints ORN), for the six flipper windings and for the power wire of coil 8 (RED-BLK for RED-BRN), and its test menu has no "
+		"T.15 DIPSWITCH TEST."
+	)),
+	"corv_px5": ("compatible", (
+		"PX-5, the community LED Ghost Fix of PX-4 (u6-px5.rom)." + SAME_MAP + " This ROM was never run here: the classification rests on the comment "
+		"'= PX-4 with LED Ghost Fix' in pinned corv.c and on PX-4's own service tests."
+	)),
 	"corv_f61": ("identical", "FreeWPC 0.61 community firmware (corf0_61.rom) with the corvsnd2-7 sound ROMs: an independently written game program for the unmodified physical machine, on the same generation, display and sound hardware and the same addresses; only its rules and display content differ." + SAME_MAP),
 }
 
@@ -321,9 +337,9 @@ def _spatial_seed() -> dict[str, Any]:
 
 
 # Placements projected onto a table object that models the device's mechanism rather than the device itself: the manual
-# locates the device in that mechanism (trough, lock, engine, race track), so it is cited beside the table and script.
+# locates the device in that mechanism (the race track), so it is cited beside the table and script.
 PROJECTED_PLACEMENTS = frozenset(
-	{("switch", a) for a in (31, 32, 33, 34, 37, 51, 52, 55, 56, 71, 72, 76, 77, 78)} | {("solenoid", 18), ("solenoid", 19)}
+	{("switch", a) for a in (51, 52, 55, 56)} | {("solenoid", 18), ("solenoid", 19)}
 )
 
 
@@ -332,8 +348,16 @@ def located(category: str, address: int, identifier: str, role: str) -> dict[str
 
 	Table-derived placements start as ``observed``, citing the table for the coordinate and the script for the binding that
 	picks the object (and, for 55/56, the finish constants that give the point); a projection also cites the manual.
-	``drawing_callouts.apply_to_definition`` promotes the ones the factory location drawings confirm.
+	``drawing_callouts.apply_to_definition`` promotes the ones the factory location drawings confirm. Placements measured on photographs or
+	drawings carry their own status and sources.
 	"""
+	measured = corvette_spatial.placements(category, address)
+	if measured is not None:
+		placements = []
+		for index, ((x, y), status, refs) in enumerate(measured, start=1):
+			suffix = f".{index}" if len(measured) > 1 else ""
+			placements.append({"id": f"{identifier}.{role}{suffix}", "role": role, "space": "playfield", "x": x, "y": y, "provenance": provenance(status, *refs)})
+		return {"status": "validated" if all(item["provenance"]["status"] == "validated" for item in placements) else "observed", "placements": placements}
 	entries = _spatial_seed()[category].get(str(address))
 	if not entries:
 		return None
@@ -349,6 +373,8 @@ def located(category: str, address: int, identifier: str, role: str) -> dict[str
 
 
 def _spatial_note(category: str, address: int) -> str:
+	if corvette_spatial.placements(category, address) is not None:
+		return corvette_spatial.note(category, address)
 	entries = _spatial_seed()[category].get(str(address)) or []
 	notes = [entry["note"] for entry in entries if entry.get("note")]
 	return (" " + " ".join(dict.fromkeys(notes))) if notes else ""
@@ -911,11 +937,6 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 					notes += _spatial_note("solenoid", address)
 					if address in {22, 23, 24, 25, 26, 27}:
 						notes += " The placement is the circuit's playfield bulb; its backbox bulb has no playfield position."
-				elif address == 26:
-					notes += (
-						" It has no placement: the script lights the Flasher sprite Flasher126, a glow under the engine, and the light L126, "
-						"which is parked off the playfield, so the table has no socket for the playfield bulb."
-					)
 			physical["notes"] = notes
 			extra["physical"] = physical
 			items.append(_device(output_id(label), label, kind, SOLENOID_GROUP, address, "unused" if unused else "used", refs, **extra))
@@ -1062,15 +1083,9 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				if address in LAMP_FLASH_BINDINGS and not spatial:
 					notes += (
 						" It has no placement: a Flasher sprite is a glow, not evidence of a socket, and the table has no Light or socket "
-						"object for this lamp"
+						"object for this lamp; the race tree sprites are hidden (is_visible false), and the lamp drawing shows the race tree only in its "
+						"own Race Tree Lamps inset, which has no playfield frame to measure in."
 					)
-					if address in RACE_TREE_LAMPS:
-						notes += (
-							"; the race tree sprites are hidden (is_visible false), and the lamp drawing shows the race tree only in its own "
-							"Race Tree Lamps inset, which has no playfield frame to measure in."
-						)
-					else:
-						notes += "."
 				elif address not in LAMP_FLASH_BINDINGS:
 					notes += f" Retained script: NFadeL {address}, l{address} draws it on the light l{address}."
 				notes += _spatial_note("lamp", address)
@@ -1094,10 +1109,10 @@ GI_STRINGS = {
 
 # Where the retained table's light collection for each public GI channel sits (its lights' own centres, raw 979 x 2162 units).
 GI_SCRIPT_BULBS = {
-	0: "seven lights sit on the lower left of the playfield (x 65-201, y 800-1776), not the upper left the string's name gives",
-	1: "seven lights sit on the lower right (x 666-846, y 1015-1777), not the upper right",
-	2: "six lights sit on the upper left (x 74-453, y 71-514), not the lower left",
-	3: "eleven lights sit on the upper right (x 467-923, y 58-872), not the lower right",
+	0: "seven lights stand at the lower left of the playfield (x 65-201, y 800-1776)",
+	1: "seven lights stand at the lower right (x 666-846, y 1015-1777)",
+	2: "six lights stand at the upper left (x 74-453, y 71-514)",
+	3: "eleven lights stand at the upper right (x 467-923, y 58-872)",
 }
 
 
@@ -1132,9 +1147,11 @@ def gi_outputs() -> list[dict[str, Any]]:
 		else:
 			notes += (
 				f" Retained script: GiCallBack2 UpdateGi switches the light collection GI{address + 1} from public GI {address}, and those "
-				f"{GI_SCRIPT_BULBS[address]}. The table's bulbs are not this string's playfield position: see the G.I. string conflict, so the "
-				"string has no placement."
+				f"{GI_SCRIPT_BULBS[address]}. That is a defect of the table, which swaps the front and rear halves: on the undersides of several machines the "
+				f"{wire} pair runs to the half that the string's name gives. A recreation lights the bulbs near this device's placements from public GI {address}."
 			)
+			notes += corvette_spatial.note("gi", address)
+			extra["spatial"] = located("gi", address, f"gi.string-{string}", "emitter")
 			extra["physical"] = {"notes": notes}
 		items.append(_device(f"gi.string-{string}", f"General Illumination {name}", "gi", GI_GROUP, address, "used", (MANUAL_SOURCE, CORE_SOURCE, GI_TEST_SOURCE, VPX_SCRIPT_SOURCE), **extra))
 	return items
@@ -1341,23 +1358,7 @@ def relationships() -> list[dict[str, Any]]:
 
 
 def conflicts() -> list[dict[str, Any]]:
-	return [
-		{
-			"id": "conflict.gi-string-halves",
-			"path": "outputs[binding.group=pinmame.output.gi,binding.device=0|1|2|3].spatial",
-			"description": (
-				"The manual's Solenoid/Flasher Table names G.I. strings 1-4 Upper Left, Upper Right, Lower Left and Lower Right, and the ROM's "
-				"T.6 GENERAL ILLUMINATION TEST names public GI 0-3 UPPER LEFT, UPPER RIGHT, LOWER LEFT and LOWER RIGHT with the same wires, "
-				"but the retained known-working table drives its lower-left bulbs from GI 0, its lower-right bulbs from GI 1, its upper-left "
-				"bulbs from GI 2 and its upper-right bulbs from GI 3: the top and bottom halves are swapped. Which bulbs a string feeds is a "
-				"physical fact; the manual's string names claim it, but no retained wiring drawing, bulb list or location drawing assigns "
-				"individual playfield bulbs to a string, so neither reading is proven and no G.I. string has a placement. "
-				"Resolution path: run T.6 on a physical Corvette and note which playfield bulbs dim for UPPER LEFT; an owner of the machine "
-				"could do it in a minute."
-			),
-			"source_refs": [MANUAL_SOURCE, GI_TEST_SOURCE, VPX_SCRIPT_SOURCE],
-		},
-	]
+	return []
 
 
 def drivers() -> list[dict[str, Any]]:
@@ -1438,6 +1439,19 @@ RUNTIME_SOURCES = (
 )
 
 
+# The PX-4 prototype ROM's own service tests, compared with the parent's (tools/corvette_px4_runtime_evidence.py).
+PX4_RUNTIME_SOURCES = (
+	("runtime.corvette.px4-switch-edges", "switch-edges", "One hash-pinned run of corv_px4 through T.1 SWITCH EDGES (cv-switch-edges.json): the parent's names and wires for every matrix address, and the same flipper opto positions with BLK as their second wire colour."),
+	("runtime.corvette.px4-solenoid-test", "solenoid-test", "One hash-pinned run of corv_px4 through T.4 SOLENOID TEST (cv-solenoid-test.json): the parent's names and public addresses; coil 8 prints RED-BLK as its power wire."),
+	("runtime.corvette.px4-flasher-test", "flasher-test", "One hash-pinned run of corv_px4 through T.5 FLASHER TEST (cv-flasher-test.json): the parent's names, wires and public addresses 20-28."),
+	("runtime.corvette.px4-flipper-coil-test", "flipper-coil-test", "One hash-pinned run of corv_px4 through T.12 FLIPPER COIL TEST (cv-flipper-coil-test.json): the parent's six items and public addresses with other wire colours."),
+	("runtime.corvette.px4-gi-test", "gi-test", "One hash-pinned run of corv_px4 through T.6 GEN'L. ILLUM. (cv-gi-test.json): the parent's string names and wires on public GI 0-4."),
+	("runtime.corvette.px4-single-lamps", "single-lamps", "One hash-pinned run of corv_px4 through T.8 SINGLE LAMPS TEST (cv-single-lamps.json): the parent's names and wires for lamps 11-88."),
+	("runtime.corvette.px4-engine-test", "engine-test", "One hash-pinned run of corv_px4 through T.16 ZR1-LT5 TEST (cv-px4-engine-test.json) with PinMAME's engine model on: the menu has no T.15, and the test finds the parent's end positions with 51, 52 and 53."),
+	("runtime.corvette.px4-race-test", "race-test", "One hash-pinned run of corv_px4 through T.17 RACE TEST (cv-px4-race-test.json) with PinMAME's car models on: both cars run on 17, 18 and 19."),
+)
+
+
 def source_records() -> list[dict[str, Any]]:
 	def pdf(source_id: str, kind: str, name: str, locator: str, sha: str, excerpts: list[dict[str, Any]]) -> dict[str, Any]:
 		record = {
@@ -1492,6 +1506,16 @@ def source_records() -> list[dict[str, Any]]:
 			),
 			"license": "NOASSERTION", "attribution": "Internet Pinball Database contributors",
 			"excerpts": [_excerpt("ipdb-page", "IPDB machine 570 page, title line to documentation list", reviewed=True, credit="curator, from the retained HTML")],
+		},
+		{
+			"id": REVISION_HISTORY_SOURCE, "kind": "human_review", "uri": "https://www.planetarypinball.com/mm5/Williams/tech/roms/corvette.html",
+			"original_filename": "corvette.html", "sha256": REVISION_HISTORY_SHA256, "acquired_at": "2026-12-25T02:41:20Z",
+			"locator": (
+				"Williams' revision history of the Corvette game ROMs, versions L-1, L-2 and 2.1 with their dates, U6 checksums and changes, retained as "
+				"external:pinmame-review-artifacts/corvette-1994/rom-revision-history/corvette-rom-revisions.html."
+			),
+			"license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "Williams Electronics Games, Inc.; served by Planetary Pinball Supply",
+			"excerpts": [_excerpt("rom-revision-history", "entries of versions 2.1, L-2 and L-1", credit="curator, from the retained HTML")],
 		},
 		pdf(
 			MANUAL_SOURCE, "manual", MANUAL_NAME,
@@ -1561,6 +1585,13 @@ def source_records() -> list[dict[str, Any]]:
 		for source_id, name, locator in RUNTIME_SOURCES
 	] + [
 		{
+			"id": source_id, "kind": "runtime_scenario", "uri": f"internal:{EVIDENCE_DIRECTORY}/corvette-corv_px4-{name}.json",
+			"revision": PINMAME_REVISION, "locator": locator, "license": "NOASSERTION",
+			"attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+		}
+		for source_id, name, locator in PX4_RUNTIME_SOURCES
+	] + corvette_spatial.sources() + [
+		{
 			"id": CALLOUT_SOURCE, "kind": "human_review", "uri": "internal:tools/seeds/bally/corvette-1994-callouts.json",
 			"sha256": _file_sha256(CALLOUT_SEED_PATH),
 			"locator": (
@@ -1576,7 +1607,7 @@ def source_records() -> list[dict[str, Any]]:
 
 
 # --- Build ---------------------------------------------------------------------------------------------
-MISSING = ["variant_differences", "spatial_placement", "unresolved_conflicts"]
+MISSING = ["variant_differences", "spatial_placement"]
 
 
 def build() -> dict[str, Any]:
@@ -1678,54 +1709,59 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"source_ref": VPX_EXTRACTION_SOURCE,
 		},
 		"drawing_callout_check": drawing_callouts.summary(seed, check, "tools/seeds/bally/corvette-1994-callouts.json", _file_sha256(CALLOUT_SEED_PATH)),
+		"photo_register": corvette_spatial.report(),
 		"placement_status": {name: sorted(items) for name, items in statuses.items()},
 		"not_applicable_device_count": not_applicable_count,
 		"without_placements": sorted(without),
 		"projection_classes": {
 			"switch": (
-				"The retained table's object for the switch (trigger, gate, target, kicker, bumper, slingshot wall or rubber wall), chosen by "
-				"what the script binds, observed and validated where the switch drawing's own callout agrees. Projections, where the table "
-				"has no object at the switch: the trough optos 31-34 and the trough eject opto 37 onto the trough kicker BallRelease (the "
-				"table's trough is a virtual ball stack); the lock switches 76-78 onto the lock kicker Kicker1; the engine full-stroke optos "
-				"71/72 onto the engine primitive EngineP; the race start optos 51/52 onto each car primitive's start point and the encoders "
-				"55/56 onto each lane's finish end (the script's finish constants)."
+				"The retained table's object for the switch (trigger, gate, target, bumper, slingshot wall or rubber wall), chosen by "
+				"what the script binds, validated where the switch drawing's own callout agrees. The pit stop popper (36) is measured at its cut-out on "
+				"the bare boards. The left standups 47 and 48 are read at the targets that the switch drawing draws, validated on that drawing and the "
+				"table's targets. Read on the switch drawing alone and only observed: the trough balls 31-34 and 37 at the drawn balls, the engine's "
+				"full-stroke optos 71 and 72 and the lock switches 76-78 at their callouts' arrow ends. Projections: the race start optos 51/52 onto each "
+				"car primitive's start point and the encoders 55/56 onto each lane's finish end (the script's finish constants)."
 			),
 			"lamp": (
 				"The script-bound Light's own centre, validated where the lamp drawing's callout agrees. 53 and 68, which the script "
 				"draws only on glow sprites, sit on the table's stacked pair of bulb meshes L81P1 and L81P4 (the colour-to-lamp pairing is "
-				"unsourced and moves neither by more than 0.0005). The lamps the script draws only on Flasher sprites with no bulb model "
-				"(76-78 and the hidden race tree sprites 81-86) have no placement, because a sprite is a glow and not a socket; the race "
-				"tree is drawn only in the lamp drawing's separate inset. The cabinet button lamps 87 and 88 are not applicable."
+				"unsourced and moves neither by more than 0.0005). The side pipe lamps 76-78 are read at their callouts' ends on the lamp "
+				"drawing alone and only observed. The race tree lamps 81-86 have no placement: the script draws them on hidden sprites, and the "
+				"lamp drawing shows the tree only in a separate inset. The cabinet button lamps 87 and 88 are not applicable."
 			),
 			"solenoid": (
-				"The object the solenoid callback moves or lights (trough kicker, gates, kickback plunger, popper and kickout kickers, lock "
-				"eject kicker Kicker3, diverter wall, flippers, flasher Lights) or, for the slingshots and jet bumpers, the object that fires "
+				"The object the solenoid callback moves or lights (trough kicker, gates, kickback plunger, kickout kicker, lock "
+				"eject kicker Kicker3, diverter wall, flasher Lights) or, for the slingshots and jet bumpers, the object that fires "
 				"the coil; the race motors 18/19 are projected onto each car's lane start. The flasher circuits 22-25 and 27 carry a backbox "
-				"bulb as well; only the playfield bulb is placed. 26 has no placement: the script lights only a glow sprite and a light "
-				"parked off the playfield. Validated where the solenoid drawing's callout agrees."
+				"bulb as well; only the playfield bulb is placed. The flipper coils stand at the shaft holes and the popper coil (4) at its cut-out, measured on the bare "
+				"boards. 26 is read at its callout's arrow end on the solenoid drawing alone and only observed. The rest is validated where the solenoid "
+				"drawing's callout agrees."
 			),
 			"gi": (
-				"None: the retained table's G.I. collections disagree with the manual's and the ROM's string names on which half of the "
-				"playfield each string lights (see the conflict), so strings 0-3 have no placement; string 4 lights the backbox title only and "
-				"is not applicable."
+				"The socket holes of the bare boards whose string the wires on six machines' undersides name (evidence/excerpts/bally.corvette.1994/"
+				"gi-sockets-and-wires.md): six for string 1, seven for string 2, six for string 3 and four for string 4. A socket is validated where a wire of "
+				"the string's own colours reaches it on two machines. The table swaps the front and rear halves of the strings, a defect of that "
+				"table. String 5 (public G.I. 4) lights the backbox title only and is not applicable."
 			),
 		},
 		"unresolved_geometry": [
-			"General illumination strings 0-3 (public GI 0-3): the table drives its lower bulbs from GI 0/1 and its upper bulbs from GI 2/3, "
-			"the reverse of the manual's and the ROM's names, and no retained source assigns individual bulbs to a string, so no string has "
-			"a placement until a physical machine's T.6 test settles it.",
-			"The trough, lock, engine full-stroke and race-track optos are projections onto the nearest table object that models their "
-			"mechanism, not observed sockets; their placements stay observed and are not checked against the drawings.",
-			"Lamps 76-78 and 81-86 and the playfield bulb of flasher circuit 26 have no placement: the table draws them only on "
-			"Flasher sprites (hidden ones for the race tree) or a light parked off the playfield, and the race tree appears only in the "
-			"lamp drawing's inset, which has no playfield frame. Measuring them on the location drawings would place them.",
+			"General illumination strings 1-4 (public GI 0-3): twenty-three sockets are placed, seven of them validated. Four more sockets stand in the "
+			"board and no picture shows their string, and the bulbs above the playfield, on the plastics and ramps, are not placed. Resolution path: a "
+			"machine photographed from above in T.6 with one string dimmed at a time, or an underside with the cables moved aside.",
+			"The trough balls 31-34 and 37 stand at the balls that the switch drawing draws; 31, 32 and 33 lie inside its controls, but nothing else shows "
+			"the optos. The engine optos 71 and 72, the lock switches 76-78, the lamps 76-78 and the flasher bulb 26 stand where their callouts end on one drawing. "
+			"Resolution path: photographs of the trough, the engine assembly and the side pipes on the board.",
+			"The race start optos, the encoders and the race motors stand at the table's lanes. The race tree lamps 81-86 have no placement: the lamp drawing "
+			"shows the tree only in an inset without a playfield frame. Resolution path: a photograph of the race track and the tree from above.",
+			"The Route 66 kickout (switch 57 and coil 8) stands at the table's kicker; the drawings' callouts end 0.12 and 0.18 farther right. Resolution "
+			"path: a photograph of the back panel's kick-out assembly.",
 			"Placements the switch and solenoid drawings do not confirm keep their observed status; the drawing callout check lists them "
 			"with the distance or reason.",
 		],
 		"promotion_decision": (
-			"partial: the four playfield G.I. strings have no placement while the table and the manual disagree on which bulbs each "
-			"string lights, and nine sprite-only lamps and the playfield bulb of flasher circuit 26 have no socket in the table; every "
-			"other fitted playfield device has an observed or validated placement or a controlled not-applicable record."
+			"partial: the race tree lamps have no placement, the placements listed under the unresolved geometry are only observed, and the general "
+			"illumination list is not complete; every other fitted playfield device has a validated placement, an observed one that the drawings do not "
+			"confirm, or a controlled not-applicable record."
 		),
 	}
 
@@ -1766,6 +1802,24 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {max(item['control_offset'], item['callout_offset']):.3f} normalized away.")
 		else:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {item['reason']}.")
+	register = report["photo_register"]
+	lines += [
+		"", "## Photo register", "",
+		f"The [register](../../../{register['seed']}) fits photographs and the location drawings to the retained table's playfield picture. Largest fitted error and largest leave-one-out error of each page:", "",
+	]
+	lines += [f"- `{key}`: {page['controls']} controls, {page['residual_max']:.4f} and {page['leave_one_out_max']:.4f}" for key, page in register["pages"].items() if page["controls"]]
+	outside = [name for name, item in register["positions"].items() if not item["enclosed"]]
+	lines += [
+		"",
+		f"It places {len(register['positions'])} parts. Each has a check on another picture within {register['limit']}. The controls enclose all of them but {' and '.join(f'`{name}`' for name in outside)}.",
+		"",
+		f"{len(register['read_on_one_drawing'])} more parts are read on one drawing alone, through that drawing's own fit:",
+		"",
+	]
+	validated = {f"{kind} {address}" for kind, address in corvette_spatial.DRAWN_VALIDATED}
+	for name, item in register["read_on_one_drawing"].items():
+		decision = "validated: the drawing draws the part, the controls enclose it and the table agrees" if name in validated else "observed" + ("" if item["enclosed"] else ", outside the controls")
+		lines.append(f"- {name}, {item['page']}: ({item['x']}, {item['y']}), {decision}.")
 	lines += ["", "## Unresolved physical geometry", ""]
 	lines += [f"- {item}" for item in report["unresolved_geometry"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
@@ -1790,6 +1844,7 @@ def check(root: Path = ROOT) -> None:
 		raise RuntimeError(f"Stale Corvette author-ready artifact: {AUTHOR_READY_PATH}")
 	definition = build()
 	report = build_spatial_report(definition)
+	corvette_spatial.verify_retained()
 	expected = (
 		(PARTIAL_PATH, canonical_bytes(definition)),
 		(SPATIAL_REPORT_PATH, canonical_bytes(report)),

@@ -1,0 +1,325 @@
+{
+  "driver_ids": [
+    "corv_px4"
+  ],
+  "extractor": {
+    "id": "tools/corvette_px4_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.corvette.1994"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game corv_px4 --rom-path <completed-corv_px4-set> --work-dir <new-isolated-state> --handle-mechanics 7 --scenario tools/harness-scenarios/wpc-security/cv-flasher-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. The test walks 20-28 with the parent firmware's names and wires.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "sha256": "dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead"
+    },
+    "game": "corv_px4",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CORVETTE / 50036 REV. PX-4",
+          "label": "Enter 1 (game identification)",
+          "nonzero_pixels": 291,
+          "pixel_sha256": "08bba96f6edf42735d0eaf15c2922d4621950d1c4c33b8878996aebe1e8985cd"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TENTH CORVETTE / T.5 20 REPEAT / BLK-YEL RED-WHT",
+          "label": "T.5 item 1 frame 0",
+          "nonzero_pixels": 543,
+          "pixel_sha256": "7045384b9e70dd6a807e4b71696f25e6c9fe37cdc3d1f0da0b17fc79e8644502"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "JETS / T.5 21 REPEAT / BLU-GRN RED-WHT",
+          "label": "T.5 item 2 frame 1",
+          "nonzero_pixels": 413,
+          "pixel_sha256": "105e7c5a71cb850cc62d6062a89c2e53da37c7098f9eb0c3b62b68de8b042643"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. RAMPS / T.5 22 REPEAT / BLU-BLK RED-WHT",
+          "label": "T.5 item 3 frame 1",
+          "nonzero_pixels": 461,
+          "pixel_sha256": "45b04546184c8d2d6e823903269dec9eae5d32161d0953b8bb36770bf34208f7"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "U. L. FLIPPER / T.5 23 REPEAT / BLU-VIO RED-WHT",
+          "label": "T.5 item 4 frame 1",
+          "nonzero_pixels": 481,
+          "pixel_sha256": "60a7d8dda1026a419f9980f80509b7a69b619b3f4e9b6342861144efe2ff127a"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CATCH ME / T.5 24 REPEAT / BLU-GRY RED-WHT",
+          "label": "T.5 item 5 frame 1",
+          "nonzero_pixels": 464,
+          "pixel_sha256": "46c4f360ec8f6436d8fe87a8cfe2c32680c7b27a1974ffdd33969d8a6d774652"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "ZR1 RAMP / T.5 25 REPEAT / BLU-BRN RED-WHT",
+          "label": "T.5 item 6 frame 1",
+          "nonzero_pixels": 482,
+          "pixel_sha256": "b9abf352edd035e42d778021d2d602f3f3c9b62869ab822273431469fb015d15"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "ZR1 UNDERSIDE / T.5 26 REPEAT / BLU-RED RED-WHT",
+          "label": "T.5 item 7 frame 1",
+          "nonzero_pixels": 558,
+          "pixel_sha256": "d827e535deef45b56b67ceb54e1b06523804c007db7f92a08c315ec005a0bb5f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. REAR PANEL / T.5 27 REPEAT / BLU-ORN RED-WHT",
+          "label": "T.5 item 8 frame 1",
+          "nonzero_pixels": 530,
+          "pixel_sha256": "940d45bcb8203480f2f3c30aa5b761723eb4451e91cf00b939c28ebcdaccf31d"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. STANDUP / T.5 28 REPEAT / BLU-YEL RED-WHT",
+          "label": "T.5 item 9 frame 1",
+          "nonzero_pixels": 482,
+          "pixel_sha256": "8a51389f9f5370dd949202be18815b630139eb2f6e3c90e3c9f12994cceef218"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST item 1 selects 20 (TENTH CORVETTE, BLK-YEL RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST item 2 selects 21 (JETS, BLU-GRN RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST item 3 selects 22 (R. RAMPS, BLU-BLK RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            22
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST item 4 selects 23 (U. L. FLIPPER, BLU-VIO RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            23
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST item 5 selects 24 (CATCH ME, BLU-GRY RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST item 6 selects 25 (ZR1 RAMP, BLU-BRN RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST item 7 selects 26 (ZR1 UNDERSIDE, BLU-RED RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            26
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST item 8 selects 27 (R. REAR PANEL, BLU-ORN RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            27
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 FLASHER TEST item 9 selects 28 (R. STANDUP, BLU-YEL RED-WHT): the ROM pulses it repeatedly",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            28
+          ]
+        }
+      ],
+      "solenoid_addresses_seen": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        51,
+        52,
+        53
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 89,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "corv_px4-flasher-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/corvette-1994/harness-px4/cv-flasher-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/cv-flasher-test.json",
+        "scenario_sha256": "8d0568f6e7c4d9e694ee32c5570e308389d643a115ffcf300e68f090ade4d1b9",
+        "self_test_pulses": 0,
+        "sha256": "c59f3378ac13fbd9fc4ce8550920e074d2c8243ca07656a5cba6350c6d014549",
+        "snapshot_count": 90,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "fb84a80283395777f5d197a5faaa0e26f97a292eb8dcd250dec3e86c0d6692a7"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted pulses; every diagnostic snapshot's interpreted_text is the curator's visual reading of its retained DMD frame, identified by its pixel SHA-256. The exact external directory manifest (built by tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. The library's corv_px4 archive lacks su2-sl1.rom, the L-1 sound ROM that pinned corv.c names for this driver, so the runs loaded a set of the archive's own files and that ROM from the library's corv_la1 archive. SHA-256: u6-px4.rom 95acd51ce3721b43cbdf3a83d4b509b10c979eca8bfdc137c2fc7ee01293363d, su2-sl1.rom dfcc945cb4cf7544a17d5f9e01a65833d4c8cc451a43b845d2fdfd6468842f6e. Exact external directory manifest cv-flasher-test/manifest.json SHA-256 519d66f17a4f7b68bd424cc62257ba4bc34fdf65300b807e5d9e7729f84cdc6b.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/corvette-1994/harness-px4/cv-flasher-test",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+    "sha256": "c59f3378ac13fbd9fc4ce8550920e074d2c8243ca07656a5cba6350c6d014549"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

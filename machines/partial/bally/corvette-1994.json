@@ -1,16 +1,5 @@
 {
-  "conflicts": [
-    {
-      "description": "The manual's Solenoid/Flasher Table names G.I. strings 1-4 Upper Left, Upper Right, Lower Left and Lower Right, and the ROM's T.6 GENERAL ILLUMINATION TEST names public GI 0-3 UPPER LEFT, UPPER RIGHT, LOWER LEFT and LOWER RIGHT with the same wires, but the retained known-working table drives its lower-left bulbs from GI 0, its lower-right bulbs from GI 1, its upper-left bulbs from GI 2 and its upper-right bulbs from GI 3: the top and bottom halves are swapped. Which bulbs a string feeds is a physical fact; the manual's string names claim it, but no retained wiring drawing, bulb list or location drawing assigns individual playfield bulbs to a string, so neither reading is proven and no G.I. string has a placement. Resolution path: run T.6 on a physical Corvette and note which playfield bulbs dim for UPPER LEFT; an owner of the machine could do it in a minute.",
-      "id": "conflict.gi-string-halves",
-      "path": "outputs[binding.group=pinmame.output.gi,binding.device=0|1|2|3].spatial",
-      "source_refs": [
-        "manual.bally.corvette.1994",
-        "runtime.corvette.gi-test",
-        "vpx-script.corvette-1-4-2"
-      ]
-    }
-  ],
+  "conflicts": [],
   "controller": {
     "hardware_generation": "0x20",
     "inversion_applied_by_emulator": true,
@@ -29,8 +18,7 @@
     },
     "missing": [
       "variant_differences",
-      "spatial_placement",
-      "unresolved_conflicts"
+      "spatial_placement"
     ],
     "status": "partial"
   },
@@ -70,7 +58,7 @@
       "id": "corv_21",
       "manufacturer": "Bally",
       "physical_compatibility": "identical",
-      "variant_notes": "Game ROM 2.1 (corv_2_1.rom) with the corvsnd2-7 sound ROMs, the parent driver; it identifies itself as CORVETTE / 50036 REV. 2.1 and every service-test run behind this definition booted it.",
+      "variant_notes": "Game ROM 2.1 (corv_2_1.rom) with the corvsnd2-7 sound ROMs, the parent driver; it identifies itself as CORVETTE / 50036 REV. 2.1 and the service-test runs behind the device records booted it.",
       "year": "1994"
     },
     {
@@ -80,7 +68,7 @@
       "id": "corv_px3",
       "manufacturer": "Bally",
       "physical_compatibility": "unknown",
-      "variant_notes": "PX-3 prototype game ROM (u6-px3.rom) with the prototype sound ROM su2-sp2.rom. Pinned corv.c declares it on wpc_mSecurityS with the same corvGameData I/O map as corv_21. IPDB quotes the designer: the first design had drop targets and a four-speed shifter on the cabinet, seventeen prototypes were built and some carried those features, so a prototype ROM may expect hardware the production machine lacks; no retained source says what this ROM was built for, and its physical compatibility stays unknown.",
+      "variant_notes": "PX-3 prototype game ROM (u6-px3.rom) with the prototype sound ROM su2-sp2.rom, neither of them in the library here, so it was never run. Pinned corv.c declares it on wpc_mSecurityS with the same corvGameData I/O map as corv_21. IPDB quotes the designer: the first design had drop targets, some prototypes were built with them and with a four-speed shifter on the cabinet, and numerous switches (ramp ends), flashers and lights were removed along with both before production. So this ROM may expect devices that the production machine lacks. Williams' revision history starts at L-1 and says nothing about the prototypes. Resolution path: run PX-3's service tests, whose switch, coil, flasher and lamp names would show such devices, or find a description of the hardware it was built for.",
       "year": "1994"
     },
     {
@@ -89,8 +77,8 @@
       "flags": 0,
       "id": "corv_px4",
       "manufacturer": "Bally",
-      "physical_compatibility": "unknown",
-      "variant_notes": "PX-4 prototype game ROM (u6-px4.rom; IPDB lists PX-4 as the prototype export game ROM). Pinned corv.c declares it on wpc_mSecurityS with the same corvGameData I/O map as corv_21. IPDB quotes the designer: the first design had drop targets and a four-speed shifter on the cabinet, seventeen prototypes were built and some carried those features, so a prototype ROM may expect hardware the production machine lacks; no retained source says what this ROM was built for, and its physical compatibility stays unknown.",
+      "physical_compatibility": "compatible",
+      "variant_notes": "PX-4 prototype game ROM (u6-px4.rom; IPDB lists PX-4 as the prototype export game ROM) with sound L-1. Pinned corv.c declares it on wpc_mSecurityS with the same corvGameData I/O map as corv_21. IPDB quotes the designer: the first design had drop targets, some prototypes were built with them and with a four-speed shifter on the cabinet, and numerous switches (ramp ends), flashers and lights were removed along with both before production. This ROM names no device that the production ROM lacks: its own service tests, run here, list the same switches, coils, flashers, G.I. strings and lamps at the same public addresses as corv_21, and its engine and race tests work the same outputs. It differs in the wire colours it prints for the flipper opto column (BLK where 2.1 prints ORN), for the six flipper windings and for the power wire of coil 8 (RED-BLK for RED-BRN), and its test menu has no T.15 DIPSWITCH TEST.",
       "year": "1994"
     },
     {
@@ -99,8 +87,8 @@
       "flags": 0,
       "id": "corv_px5",
       "manufacturer": "Bally",
-      "physical_compatibility": "unknown",
-      "variant_notes": "PX-5, which pinned corv.c comments as PX-4 with the LED Ghost Fix (u6-px5.rom). Pinned corv.c declares it on wpc_mSecurityS with the same corvGameData I/O map as corv_21. IPDB quotes the designer: the first design had drop targets and a four-speed shifter on the cabinet, seventeen prototypes were built and some carried those features, so a prototype ROM may expect hardware the production machine lacks; no retained source says what this ROM was built for, and its physical compatibility stays unknown.",
+      "physical_compatibility": "compatible",
+      "variant_notes": "PX-5, the community LED Ghost Fix of PX-4 (u6-px5.rom). Pinned corv.c declares it on wpc_mSecurityS with the same corvGameData I/O map as corv_21. This ROM was never run here: the classification rests on the comment '= PX-4 with LED Ghost Fix' in pinned corv.c and on PX-4's own service tests.",
       "year": "1994"
     },
     {
@@ -1478,7 +1466,7 @@
       "normally_closed": true,
       "physical": {
         "assembly_part_number": "A-18617 / A-18618",
-        "notes": "Printed switch-matrix drive column 3, return row 1. Switch Locations description \"Trough Ball 1 (LED) / (Transistor)\". The ROM names it \"TROUGH BALL 1\" in T.1 SWITCH EDGES while the host holds public 31 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is position BALL 1 of the Trough 7 IRED P.C.B. A-18617 (J1-6) and the Trough 7 IR TSTR P.C.B. A-18618, read through the 10-opto board A-18159's opto 1. It reports the trough holding at least 1 ball (Corvette is a four-ball game). The table models the trough as a virtual ball stack (bsTrough InitSw 0,31,32,33,34) with no slot objects; the opto is projected onto the trough's BallRelease kicker. Retained script: the trough ball stack bsTrough (InitSw 0,31,32,33,34) holds it with four balls.",
+        "notes": "Printed switch-matrix drive column 3, return row 1. Switch Locations description \"Trough Ball 1 (LED) / (Transistor)\". The ROM names it \"TROUGH BALL 1\" in T.1 SWITCH EDGES while the host holds public 31 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is position BALL 1 of the Trough 7 IRED P.C.B. A-18617 (J1-6) and the Trough 7 IR TSTR P.C.B. A-18618, read through the 10-opto board A-18159's opto 1. It reports the trough holding at least 1 ball (Corvette is a four-ball game). Placed at the centre of the ball that drawing 2-47 draws in the trough under this number. The drawing shows the ball and not the opto beside it, and nothing else shows the trough, so the position is only observed. Retained script: the trough ball stack bsTrough (InitSw 0,31,32,33,34) holds it with four balls.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1496,16 +1484,15 @@
             "id": "switch.matrix-31.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2",
+                "human-review.corvette.photo-register",
                 "manual.bally.corvette.1994"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.873608,
-            "y": 0.868458
+            "x": 0.806,
+            "y": 0.89
           }
         ],
         "status": "observed"
@@ -1537,7 +1524,7 @@
       "normally_closed": true,
       "physical": {
         "assembly_part_number": "A-18617 / A-18618",
-        "notes": "Printed switch-matrix drive column 3, return row 2. Switch Locations description \"Trough Ball 2 (LED) / (Transistor)\". The ROM names it \"TROUGH BALL 2\" in T.1 SWITCH EDGES while the host holds public 32 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is position BALL 2 of the trough LED board A-18617 (J1-5) and photo-transistor board A-18618, read through the 10-opto board's opto 2. It reports the trough holding at least 2 balls (Corvette is a four-ball game). The table models the trough as a virtual ball stack (bsTrough InitSw 0,31,32,33,34) with no slot objects; the opto is projected onto the trough's BallRelease kicker. Retained script: the trough ball stack bsTrough holds it.",
+        "notes": "Printed switch-matrix drive column 3, return row 2. Switch Locations description \"Trough Ball 2 (LED) / (Transistor)\". The ROM names it \"TROUGH BALL 2\" in T.1 SWITCH EDGES while the host holds public 32 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is position BALL 2 of the trough LED board A-18617 (J1-5) and photo-transistor board A-18618, read through the 10-opto board's opto 2. It reports the trough holding at least 2 balls (Corvette is a four-ball game). Placed at the centre of the ball that drawing 2-47 draws in the trough under this number. The drawing shows the ball and not the opto beside it, and nothing else shows the trough, so the position is only observed. Retained script: the trough ball stack bsTrough holds it.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1555,16 +1542,15 @@
             "id": "switch.matrix-32.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2",
+                "human-review.corvette.photo-register",
                 "manual.bally.corvette.1994"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.873608,
-            "y": 0.868458
+            "x": 0.736,
+            "y": 0.905
           }
         ],
         "status": "observed"
@@ -1596,7 +1582,7 @@
       "normally_closed": true,
       "physical": {
         "assembly_part_number": "A-18617 / A-18618",
-        "notes": "Printed switch-matrix drive column 3, return row 3. Switch Locations description \"Trough Ball 3 (LED) / (Transistor)\". The ROM names it \"TROUGH BALL 3\" in T.1 SWITCH EDGES while the host holds public 33 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is position BALL 3 of the trough LED board A-18617 (J1-4) and photo-transistor board A-18618, read through the 10-opto board's opto 3. It reports the trough holding at least 3 balls (Corvette is a four-ball game). The table models the trough as a virtual ball stack (bsTrough InitSw 0,31,32,33,34) with no slot objects; the opto is projected onto the trough's BallRelease kicker. Retained script: the trough ball stack bsTrough holds it.",
+        "notes": "Printed switch-matrix drive column 3, return row 3. Switch Locations description \"Trough Ball 3 (LED) / (Transistor)\". The ROM names it \"TROUGH BALL 3\" in T.1 SWITCH EDGES while the host holds public 33 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is position BALL 3 of the trough LED board A-18617 (J1-4) and photo-transistor board A-18618, read through the 10-opto board's opto 3. It reports the trough holding at least 3 balls (Corvette is a four-ball game). Placed at the centre of the ball that drawing 2-47 draws in the trough under this number. The drawing shows the ball and not the opto beside it, and nothing else shows the trough, so the position is only observed. Retained script: the trough ball stack bsTrough holds it.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1614,16 +1600,15 @@
             "id": "switch.matrix-33.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2",
+                "human-review.corvette.photo-register",
                 "manual.bally.corvette.1994"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.873608,
-            "y": 0.868458
+            "x": 0.669,
+            "y": 0.924
           }
         ],
         "status": "observed"
@@ -1655,7 +1640,7 @@
       "normally_closed": true,
       "physical": {
         "assembly_part_number": "A-18617 / A-18618",
-        "notes": "Printed switch-matrix drive column 3, return row 4. Switch Locations description \"Trough Ball 4 (LED) / (Transistor)\". The ROM names it \"TROUGH BALL 4\" in T.1 SWITCH EDGES while the host holds public 34 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is position BALL 4 of the trough LED board A-18617 (J1-3) and photo-transistor board A-18618, read through the 10-opto board's opto 4. It reports the trough holding at least 4 balls (Corvette is a four-ball game). The table models the trough as a virtual ball stack (bsTrough InitSw 0,31,32,33,34) with no slot objects; the opto is projected onto the trough's BallRelease kicker. Retained script: the trough ball stack bsTrough holds it.",
+        "notes": "Printed switch-matrix drive column 3, return row 4. Switch Locations description \"Trough Ball 4 (LED) / (Transistor)\". The ROM names it \"TROUGH BALL 4\" in T.1 SWITCH EDGES while the host holds public 34 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is position BALL 4 of the trough LED board A-18617 (J1-3) and photo-transistor board A-18618, read through the 10-opto board's opto 4. It reports the trough holding at least 4 balls (Corvette is a four-ball game). Placed at the centre of the ball that drawing 2-47 draws in the trough under this number. The drawing shows the ball and not the opto beside it, and nothing else shows the trough, so the position is only observed. Retained script: the trough ball stack bsTrough holds it.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1673,16 +1658,15 @@
             "id": "switch.matrix-34.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2",
+                "human-review.corvette.photo-register",
                 "manual.bally.corvette.1994"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.873608,
-            "y": 0.868458
+            "x": 0.603,
+            "y": 0.943
           }
         ],
         "status": "observed"
@@ -1773,7 +1757,7 @@
       "normally_closed": true,
       "physical": {
         "assembly_part_number": "A-16908 / A-16909",
-        "notes": "Printed switch-matrix drive column 3, return row 6. Switch Locations description \"Pit Stop Popper (LED) / (Transistor)\". The ROM names it \"PIT STOP POPPER\" in T.1 SWITCH EDGES while the host holds public 36 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is an LED Board A-16908 and Photo Transistor Board A-16909 pair on the 10-opto board's opto 6. The pit stop popper opto in the Popper Assembly A-19005 (LED A-16908, photo transistor A-16909); the PIT STOP POPPER coil (4) kicks the ball out. The pit stop popper kicker sw36, the ball stack bsL (InitSw 0,36) kicks from. Retained script: the pit stop ball stack bsL (InitSw 0,36) holds it; the entry kicker sw36a adds balls to it.",
+        "notes": "Printed switch-matrix drive column 3, return row 6. Switch Locations description \"Pit Stop Popper (LED) / (Transistor)\". The ROM names it \"PIT STOP POPPER\" in T.1 SWITCH EDGES while the host holds public 36 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is an LED Board A-16908 and Photo Transistor Board A-16909 pair on the 10-opto board's opto 6. The pit stop popper opto in the Popper Assembly A-19005 (LED A-16908, photo transistor A-16909); the PIT STOP POPPER coil (4) kicks the ball out. Placed at the middle of the popper's cut-out, read on the bare boards; drawing 2-47 draws the popper there. The table's kicker stands 0.03 nearer the front. Retained script: the pit stop ball stack bsL (InitSw 0,36) holds it; the entry kicker sw36a adds balls to it.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1791,16 +1775,16 @@
             "id": "switch.matrix-36.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2",
-                "drawing-callouts.corvette.2026-10-17"
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards",
+                "manual.bally.corvette.1994"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.380487,
-            "y": 0.25992
+            "x": 0.397,
+            "y": 0.23
           }
         ],
         "status": "validated"
@@ -1832,7 +1816,7 @@
       "normally_closed": true,
       "physical": {
         "assembly_part_number": "A-18617 / A-18618",
-        "notes": "Printed switch-matrix drive column 3, return row 7. Switch Locations description \"Trough Eject (LED) / Trough Eject ((Transistor)\". The ROM names it \"TROUGH EJECT\" in T.1 SWITCH EDGES while the host holds public 37 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is position JAM BALL of the trough LED board A-18617 (J1-7) and photo-transistor board A-18618, read through the 10-opto board's opto 7. It sees the ball at the trough's eject position, over the TROUGH EJECT coil (solenoid 1). solTrough pulses 37 as the trough kicker BallRelease ejects a ball; the trough eject opto is placed on that kicker. Retained script: solTrough pulses it each time solenoid 1 ejects a ball.",
+        "notes": "Printed switch-matrix drive column 3, return row 7. Switch Locations description \"Trough Eject (LED) / Trough Eject ((Transistor)\". The ROM names it \"TROUGH EJECT\" in T.1 SWITCH EDGES while the host holds public 37 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is position JAM BALL of the trough LED board A-18617 (J1-7) and photo-transistor board A-18618, read through the 10-opto board's opto 7. It sees the ball at the trough's eject position, over the TROUGH EJECT coil (solenoid 1). Placed at the centre of the ball that drawing 2-47 draws in the trough under this number. The drawing shows the ball and not the opto beside it, and nothing else shows the trough, so the position is only observed. Retained script: solTrough pulses it each time solenoid 1 ejects a ball.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1850,16 +1834,15 @@
             "id": "switch.matrix-37.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2",
+                "human-review.corvette.photo-register",
                 "manual.bally.corvette.1994"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.873608,
-            "y": 0.868458
+            "x": 0.875,
+            "y": 0.872
           }
         ],
         "status": "observed"
@@ -2303,7 +2286,7 @@
       "label": "Left Standup 2",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 4, return row 7. Switch Locations description \"Left Standup 2\". The ROM names it \"L. STANDUP 2\" in T.1 SWITCH EDGES while the host holds public 47 at 1, and clears the name at 0. The middle of the three left standup targets (A-19294). Retained script: sw47_Hit pulses it. The factory drawing (Bally_1994_Corvette_Manual.pdf PDF 109, printed 2-47) ends callout 47's leader 0.130 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 4, return row 7. Switch Locations description \"Left Standup 2\". The ROM names it \"L. STANDUP 2\" in T.1 SWITCH EDGES while the host holds public 47 at 1, and clears the name at 0. The middle of the three left standup targets (A-19294). Placed at the target plate that drawing 2-47 draws in the bank. The position rests on that one drawing: 23 holes and slots fit it within 0.009 and enclose the target, and the table's target stands within 0.014 of it. Retained script: sw47_Hit pulses it.",
         "part_number": "A-19294",
         "switch_type": "other"
       },
@@ -2322,18 +2305,19 @@
             "id": "switch.matrix-47.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2"
+                "human-review.corvette.photo-register",
+                "manual.bally.corvette.1994",
+                "vpx-table.corvette-1-4-2"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.132739,
-            "y": 0.556092
+            "x": 0.139,
+            "y": 0.565
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Security CPU board",
@@ -2361,7 +2345,7 @@
       "label": "Left Standup 1",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 4, return row 8. Switch Locations description \"Left Standup 1\". The ROM names it \"L. STANDUP 1\" in T.1 SWITCH EDGES while the host holds public 48 at 1, and clears the name at 0. The first of the three left standup targets (A-19294). Retained script: sw48_Hit pulses it. The factory drawing (Bally_1994_Corvette_Manual.pdf PDF 109, printed 2-47) ends callout 48's leader 0.109 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 4, return row 8. Switch Locations description \"Left Standup 1\". The ROM names it \"L. STANDUP 1\" in T.1 SWITCH EDGES while the host holds public 48 at 1, and clears the name at 0. The first of the three left standup targets (A-19294). Placed at the target plate that drawing 2-47 draws in the bank. The position rests on that one drawing: 23 holes and slots fit it within 0.009 and enclose the target, and the table's target stands within 0.014 of it. Retained script: sw48_Hit pulses it.",
         "part_number": "A-19294",
         "switch_type": "other"
       },
@@ -2380,18 +2364,19 @@
             "id": "switch.matrix-48.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2"
+                "human-review.corvette.photo-register",
+                "manual.bally.corvette.1994",
+                "vpx-table.corvette-1-4-2"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.123477,
-            "y": 0.580709
+            "x": 0.127,
+            "y": 0.593
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC Security CPU board",
@@ -2873,7 +2858,7 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "SW-1A-114 / SW-1A-120",
-        "notes": "Printed switch-matrix drive column 6, return row 1. Switch Locations description \"Left Slingshot\". The ROM names it \"L. SLINGSHOT\" in T.1 SWITCH EDGES while the host holds public 61 at 1, and clears the name at 0. Closing it made the ROM fire its own coil, public solenoid 9, even inside T.1. The slingshot kick switch and score switch share this address. Retained script: LeftSlingShot_Slingshot pulses it.",
+        "notes": "Printed switch-matrix drive column 6, return row 1. Switch Locations description \"Left Slingshot\". The ROM names it \"L. SLINGSHOT\" in T.1 SWITCH EDGES while the host holds public 61 at 1, and clears the name at 0. Closing it made the ROM fire its own coil, public solenoid 9, even inside T.1. The slingshot kick switch and score switch share this address. Retained script: LeftSlingShot_Slingshot pulses it. The factory drawing (Bally_1994_Corvette_Manual.pdf PDF 109, printed 2-47) ends callout 61's leader 0.070 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2892,10 +2877,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2",
-                "drawing-callouts.corvette.2026-10-17"
+                "vpx-script.corvette-1-4-2"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2903,7 +2887,7 @@
             "y": 0.724931
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC Security CPU board",
@@ -3344,7 +3328,7 @@
       "label": "ZR-1 Full Left",
       "normally_closed": true,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 1. Switch Locations description \"ZR-1 Full Left\". The ROM names it \"ZR1 FULL LEFT\" in T.1 SWITCH EDGES while the host holds public 71 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is the Engine Full-Stroke Opto P.C.B. A-18951 in the engine block; its pin list (3-22) takes column 7 (J207-7) and row 1 (J209-1). It reports the engine at its FULL LEFT stop. The ROM's T.16 ZR1-LT5 TEST self test sweeps the engine until this opto closes and records the position (63 with PinMAME's engine model, which closes 71 below register value 64 and 72 above 191); ENGINE LEFT stopped with FULL LEFT marked. With nothing answering, the self test fails. The engine's full-stroke optos sit on the Engine Full-Stroke Opto board in the engine block; the table writes 71/72 from the rubbers SW71/SW72 beside the engine (overridden by PinMAME's engine model, HandleMechanics 7), so the opto is projected onto the engine primitive EngineP. Retained script: the rubber SW71 beside the engine sets it on a hit, which PinMAME's engine model (HandleMechanics 7) overwrites from the engine position every update.",
+        "notes": "Printed switch-matrix drive column 7, return row 1. Switch Locations description \"ZR-1 Full Left\". The ROM names it \"ZR1 FULL LEFT\" in T.1 SWITCH EDGES while the host holds public 71 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is the Engine Full-Stroke Opto P.C.B. A-18951 in the engine block; its pin list (3-22) takes column 7 (J207-7) and row 1 (J209-1). It reports the engine at its FULL LEFT stop. The ROM's T.16 ZR1-LT5 TEST self test sweeps the engine until this opto closes and records the position (63 with PinMAME's engine model, which closes 71 below register value 64 and 72 above 191); ENGINE LEFT stopped with FULL LEFT marked. With nothing answering, the self test fails. Read where drawing 2-47 ends its callout inside the engine. The arrow points into the assembly and the opto board itself is not drawn apart, so the position is only observed. Retained script: the rubber SW71 beside the engine sets it on a hit, which PinMAME's engine model (HandleMechanics 7) overwrites from the engine position every update.",
         "part_number": "A-18951",
         "switch_type": "opto"
       },
@@ -3365,16 +3349,15 @@
             "id": "switch.matrix-71.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2",
+                "human-review.corvette.photo-register",
                 "manual.bally.corvette.1994"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.258099,
-            "y": 0.139427
+            "x": 0.24,
+            "y": 0.196
           }
         ],
         "status": "observed"
@@ -3405,7 +3388,7 @@
       "label": "ZR-1 Full Right",
       "normally_closed": true,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 2. Switch Locations description \"ZR-1 Full Right\". The ROM names it \"ZR1 FULL RIGHT\" in T.1 SWITCH EDGES while the host holds public 72 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is the Engine Full-Stroke Opto P.C.B. A-18951; its pin list (3-22) takes column 7 and row 2 (J209-2). It reports the engine at its FULL RIGHT stop. The ROM's T.16 ZR1-LT5 TEST self test sweeps the engine until this opto closes and records the position (192 with PinMAME's engine model, which closes 71 below register value 64 and 72 above 191); ENGINE LEFT stopped with FULL LEFT marked. With nothing answering, the self test fails. The engine's full-stroke optos sit on the Engine Full-Stroke Opto board in the engine block; the table writes 71/72 from the rubbers SW71/SW72 beside the engine (overridden by PinMAME's engine model, HandleMechanics 7), so the opto is projected onto the engine primitive EngineP. Retained script: the rubber SW72 beside the engine sets it on a hit, which PinMAME's engine model overwrites from the engine position every update.",
+        "notes": "Printed switch-matrix drive column 7, return row 2. Switch Locations description \"ZR-1 Full Right\". The ROM names it \"ZR1 FULL RIGHT\" in T.1 SWITCH EDGES while the host holds public 72 at 1, and clears the name at 0. PinMAME's corvGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is the Engine Full-Stroke Opto P.C.B. A-18951; its pin list (3-22) takes column 7 and row 2 (J209-2). It reports the engine at its FULL RIGHT stop. The ROM's T.16 ZR1-LT5 TEST self test sweeps the engine until this opto closes and records the position (192 with PinMAME's engine model, which closes 71 below register value 64 and 72 above 191); ENGINE LEFT stopped with FULL LEFT marked. With nothing answering, the self test fails. Read where drawing 2-47 ends its callout inside the engine. The arrow points into the assembly and the opto board itself is not drawn apart, so the position is only observed. Retained script: the rubber SW72 beside the engine sets it on a hit, which PinMAME's engine model overwrites from the engine position every update.",
         "part_number": "A-18951",
         "switch_type": "opto"
       },
@@ -3426,16 +3409,15 @@
             "id": "switch.matrix-72.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2",
+                "human-review.corvette.photo-register",
                 "manual.bally.corvette.1994"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.258099,
-            "y": 0.139427
+            "x": 0.303,
+            "y": 0.192
           }
         ],
         "status": "observed"
@@ -3617,7 +3599,7 @@
       "label": "ZR-1 Lock Ball 1",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 6. Switch Locations description \"ZR-1 Lock Ball 1\". The ROM names it \"ZR1 LOCK BALL 1\" in T.1 SWITCH EDGES while the host holds public 76 at 1, and clears the name at 0. The first ZR-1/LT-5 lock position: the rules lock up to three balls in the engine mechanism. The table models the lock as a virtual ball stack (bsLock InitSw 0,76,77,78) entered at Kicker1; the lock switch is projected onto Kicker1. Retained script: the lock ball stack bsLock (InitSw 0,76,77,78) holds it; the kicker Kicker1 adds balls to it.",
+        "notes": "Printed switch-matrix drive column 7, return row 6. Switch Locations description \"ZR-1 Lock Ball 1\". The ROM names it \"ZR1 LOCK BALL 1\" in T.1 SWITCH EDGES while the host holds public 76 at 1, and clears the name at 0. The first ZR-1/LT-5 lock position: the rules lock up to three balls in the engine mechanism. Read where drawing 2-47 ends its callout on the lock lane beside the engine. The position rests on the arrow's end alone, so it is only observed; the table has one kicker for all three lock switches. Retained script: the lock ball stack bsLock (InitSw 0,76,77,78) holds it; the kicker Kicker1 adds balls to it.",
         "part_number": "5647-12133-11",
         "switch_type": "microswitch"
       },
@@ -3636,16 +3618,15 @@
             "id": "switch.matrix-76.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2",
+                "human-review.corvette.photo-register",
                 "manual.bally.corvette.1994"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.204035,
-            "y": 0.226064
+            "x": 0.184,
+            "y": 0.293
           }
         ],
         "status": "observed"
@@ -3676,7 +3657,7 @@
       "label": "ZR-1 Lock Ball 2",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 7. Switch Locations description \"ZR-1 Lock Ball 2\". The ROM names it \"ZR1 LOCK BALL 2\" in T.1 SWITCH EDGES while the host holds public 77 at 1, and clears the name at 0. The second ZR-1/LT-5 lock position. The table models the lock as a virtual ball stack (bsLock InitSw 0,76,77,78) entered at Kicker1; the lock switch is projected onto Kicker1. Retained script: the lock ball stack bsLock holds it.",
+        "notes": "Printed switch-matrix drive column 7, return row 7. Switch Locations description \"ZR-1 Lock Ball 2\". The ROM names it \"ZR1 LOCK BALL 2\" in T.1 SWITCH EDGES while the host holds public 77 at 1, and clears the name at 0. The second ZR-1/LT-5 lock position. Read where drawing 2-47 ends its callout on the lock lane beside the engine. The position rests on the arrow's end alone, so it is only observed; the table has one kicker for all three lock switches. Retained script: the lock ball stack bsLock holds it.",
         "part_number": "5647-12693-53",
         "switch_type": "microswitch"
       },
@@ -3695,16 +3676,15 @@
             "id": "switch.matrix-77.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2",
+                "human-review.corvette.photo-register",
                 "manual.bally.corvette.1994"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.204035,
-            "y": 0.226064
+            "x": 0.169,
+            "y": 0.263
           }
         ],
         "status": "observed"
@@ -3735,7 +3715,7 @@
       "label": "ZR-1 Lock Ball 3",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 8. Switch Locations description \"ZR-1 Lock Ball 3\". The ROM names it \"ZR1 LOCK BALL 3\" in T.1 SWITCH EDGES while the host holds public 78 at 1, and clears the name at 0. The third ZR-1/LT-5 lock position. The table models the lock as a virtual ball stack (bsLock InitSw 0,76,77,78) entered at Kicker1; the lock switch is projected onto Kicker1. Retained script: the lock ball stack bsLock holds it.",
+        "notes": "Printed switch-matrix drive column 7, return row 8. Switch Locations description \"ZR-1 Lock Ball 3\". The ROM names it \"ZR1 LOCK BALL 3\" in T.1 SWITCH EDGES while the host holds public 78 at 1, and clears the name at 0. The third ZR-1/LT-5 lock position. Read where drawing 2-47 ends its callout on the lock lane beside the engine. The position rests on the arrow's end alone, so it is only observed; the table has one kicker for all three lock switches. Retained script: the lock ball stack bsLock holds it.",
         "part_number": "5647-12693-54",
         "switch_type": "microswitch"
       },
@@ -3754,16 +3734,15 @@
             "id": "switch.matrix-78.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2",
+                "human-review.corvette.photo-register",
                 "manual.bally.corvette.1994"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.204035,
-            "y": 0.226064
+            "x": 0.21,
+            "y": 0.236
           }
         ],
         "status": "observed"
@@ -5683,7 +5662,7 @@
       "label": "Pit Stop Popper",
       "physical": {
         "assembly_part_number": "A-19005",
-        "notes": "Printed solenoid table entry 04 (High Power, driver Q76, wire Vio-Yel). The PIT STOP POPPER coil (AE-23-800, Popper Assembly A-19005, with a bell armature): it kicks the ball out of the pit stop popper (opto 36). T.4 SOLENOID TEST: the ROM pulses public 4 and prints \"PIT STOP POPPER\" with the wires VIO-YEL RED-BRN. Retained script: SolCallback(4) = \"bsL.SolOut\": the pit stop ball stack (switch 36) kicks its ball out of the kicker sw36. The pit stop popper kicker bsL.SolOut kicks from. The factory drawing (Bally_1994_Corvette_Manual.pdf PDF 111, printed 2-49) ends callout 4's leader 0.203 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed solenoid table entry 04 (High Power, driver Q76, wire Vio-Yel). The PIT STOP POPPER coil (AE-23-800, Popper Assembly A-19005, with a bell armature): it kicks the ball out of the pit stop popper (opto 36). T.4 SOLENOID TEST: the ROM pulses public 4 and prints \"PIT STOP POPPER\" with the wires VIO-YEL RED-BRN. Retained script: SolCallback(4) = \"bsL.SolOut\": the pit stop ball stack (switch 36) kicks its ball out of the kicker sw36. Placed at the middle of the popper's cut-out, where the coil kicks the ball, read on the bare boards; drawing 2-47 draws the popper there. The table's kicker stands 0.03 nearer the front.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5701,18 +5680,19 @@
             "id": "device.pit-stop-popper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2"
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards",
+                "manual.bally.corvette.1994"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.380487,
-            "y": 0.25992
+            "x": 0.397,
+            "y": 0.23
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -6986,7 +6966,7 @@
       "label": "ZR-1 Underside Flasher",
       "physical": {
         "assembly_part_number": "A-17983",
-        "notes": "Printed solenoid table entry 26 (Gen. Purpose, driver Q24, wire Blu-Red). The ZR-1 UNDERSIDE flasher circuit (Gen. Purpose driver): a #89 on the playfield (A-17983) and a #906 in the backbox. T.5 FLASHER TEST: the ROM pulses public 26 and prints \"ZR1 UNDERSIDE\" with the wires BLU-RED RED-WHT. Retained script: SolCallback(26) = \"SolEngine\", commented 'motor controller and flasher': it lights Flasher126 and L126, enables the four engine magnet triggers Magnet1-4 (the cvpmMagnet mag1 also names solenoid 26), and rocks the engine primitive 5 degrees each way as the output toggles, on top of the engine angle drawn from GetMech(2). It has no placement: the script lights the Flasher sprite Flasher126, a glow under the engine, and the light L126, which is parked off the playfield, so the table has no socket for the playfield bulb.",
+        "notes": "Printed solenoid table entry 26 (Gen. Purpose, driver Q24, wire Blu-Red). The ZR-1 UNDERSIDE flasher circuit (Gen. Purpose driver): a #89 on the playfield (A-17983) and a #906 in the backbox. T.5 FLASHER TEST: the ROM pulses public 26 and prints \"ZR1 UNDERSIDE\" with the wires BLU-RED RED-WHT. Retained script: SolCallback(26) = \"SolEngine\", commented 'motor controller and flasher': it lights Flasher126 and L126, enables the four engine magnet triggers Magnet1-4 (the cvpmMagnet mag1 also names solenoid 26), and rocks the engine primitive 5 degrees each way as the output toggles, on top of the engine angle drawn from GetMech(2). Read where drawing 2-49 ends its callout under the engine. The position rests on that arrow's end alone, so it is only observed. The placement is the circuit's playfield bulb; its backbox bulb has no playfield position.",
         "part_number": "24-8704, 24-8802",
         "quantity": 2
       },
@@ -6998,6 +6978,25 @@
           "vpx-script.corvette-1-4-2"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.zr-1-underside-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "manual.bally.corvette.1994"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.226,
+            "y": 0.077
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -7439,7 +7438,7 @@
       "label": "Upper Left Flipper Power",
       "physical": {
         "assembly_part_number": "A-15849-L",
-        "notes": "The upper left flipper's power winding (coil FL-11630, printed coil colour RED, flipper assembly A-15849-L), printed Fliptronic circuit 'Upr. Lt. Power' (driver Q1, J902-3, Yel-Gry, supply J907-8 (Red-Gry)). corvGameData declares FLIP_SOL(FLIP_L | FLIP_UL), so PinMAME publishes the upper left flipper's ROM drive at 35-36. T.12 FLIPPER COIL TEST: the ROM pulses public 35 and prints \"U.L. FLIP. POWER\" with the wires YEL-GRY RED-GRY. T.12 numbers it 07. Retained script: no SolCallback: the table's SolLFlipper (the lower left flipper's callback) rotates the upper left flipper LeftFlipper1 with the lower left one.",
+        "notes": "The upper left flipper's power winding (coil FL-11630, printed coil colour RED, flipper assembly A-15849-L), printed Fliptronic circuit 'Upr. Lt. Power' (driver Q1, J902-3, Yel-Gry, supply J907-8 (Red-Gry)). corvGameData declares FLIP_SOL(FLIP_L | FLIP_UL), so PinMAME publishes the upper left flipper's ROM drive at 35-36. T.12 FLIPPER COIL TEST: the ROM pulses public 35 and prints \"U.L. FLIP. POWER\" with the wires YEL-GRY RED-GRY. T.12 numbers it 07. Retained script: no SolCallback: the table's SolLFlipper (the lower left flipper's callback) rotates the upper left flipper LeftFlipper1 with the lower left one. Placed at the flipper's shaft hole, read on the bare boards.",
         "part_number": "FL-11630"
       },
       "provenance": {
@@ -7461,18 +7460,18 @@
             "id": "device.upper-left-flipper-power.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2"
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.116672,
-            "y": 0.451805
+            "x": 0.097,
+            "y": 0.455
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II board A-15472-1",
@@ -7499,7 +7498,7 @@
       "label": "Upper Left Flipper Hold",
       "physical": {
         "assembly_part_number": "A-15849-L",
-        "notes": "The upper left flipper's hold winding (coil FL-11630, printed coil colour RED, flipper assembly A-15849-L), printed Fliptronic circuit 'Upr. Lt. Hold' (driver Q5, J902-1, Org-Gry, supply J907-8 (Red-Gry)). corvGameData declares FLIP_SOL(FLIP_L | FLIP_UL), so PinMAME publishes the upper left flipper's ROM drive at 35-36. T.12 FLIPPER COIL TEST: the ROM pulses public 36 and prints \"U.L. FLIP. HOLD\" with the wires ORN-GRY RED-GRY. T.12 numbers it 08. Retained script: no SolCallback: the table's SolLFlipper rotates LeftFlipper1 with the lower left flipper.",
+        "notes": "The upper left flipper's hold winding (coil FL-11630, printed coil colour RED, flipper assembly A-15849-L), printed Fliptronic circuit 'Upr. Lt. Hold' (driver Q5, J902-1, Org-Gry, supply J907-8 (Red-Gry)). corvGameData declares FLIP_SOL(FLIP_L | FLIP_UL), so PinMAME publishes the upper left flipper's ROM drive at 35-36. T.12 FLIPPER COIL TEST: the ROM pulses public 36 and prints \"U.L. FLIP. HOLD\" with the wires ORN-GRY RED-GRY. T.12 numbers it 08. Retained script: no SolCallback: the table's SolLFlipper rotates LeftFlipper1 with the lower left flipper. Placed at the flipper's shaft hole, read on the bare boards.",
         "part_number": "FL-11630"
       },
       "provenance": {
@@ -7521,18 +7520,18 @@
             "id": "device.upper-left-flipper-hold.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2"
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.116672,
-            "y": 0.451805
+            "x": 0.097,
+            "y": 0.455
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II board A-15472-1",
@@ -7871,7 +7870,7 @@
       "label": "Lower Right Flipper Power",
       "physical": {
         "assembly_part_number": "A-19223-R",
-        "notes": "The lower right flipper's power winding (coil FL-11629, printed coil colour BLUE, flipper assembly A-19223-R), printed Fliptronic circuit 'Lwr. Rt. Power' (driver Q4, J902-13, Yel-Grn, supply J907-1 (Red-Grn)). PinMAME publishes the lower flipper windings at 45-48. T.12 FLIPPER COIL TEST: the ROM pulses public 45 and prints \"R. FLIP. POWER\" with the wires YEL-GRN RED-GRN. T.12 numbers it 01. Retained script: SolCallback(sLRFlipper) = \"SolRFlipper\" rotates RightFlipper.",
+        "notes": "The lower right flipper's power winding (coil FL-11629, printed coil colour BLUE, flipper assembly A-19223-R), printed Fliptronic circuit 'Lwr. Rt. Power' (driver Q4, J902-13, Yel-Grn, supply J907-1 (Red-Grn)). PinMAME publishes the lower flipper windings at 45-48. T.12 FLIPPER COIL TEST: the ROM pulses public 45 and prints \"R. FLIP. POWER\" with the wires YEL-GRN RED-GRN. T.12 numbers it 01. Retained script: SolCallback(sLRFlipper) = \"SolRFlipper\" rotates RightFlipper. Placed at the flipper's shaft hole, read on the bare boards.",
         "part_number": "FL-11629"
       },
       "provenance": {
@@ -7893,18 +7892,18 @@
             "id": "device.lower-right-flipper-power.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2"
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.599425,
-            "y": 0.85066
+            "x": 0.607,
+            "y": 0.848
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II board A-15472-1",
@@ -7931,7 +7930,7 @@
       "label": "Lower Right Flipper Hold",
       "physical": {
         "assembly_part_number": "A-19223-R",
-        "notes": "The lower right flipper's hold winding (coil FL-11629, printed coil colour BLUE, flipper assembly A-19223-R), printed Fliptronic circuit 'Lwr. Rt. Hold' (driver Q11, J902-11, Org-Grn, supply J907-1 (Red-Grn)). PinMAME publishes the lower flipper windings at 45-48. T.12 FLIPPER COIL TEST: the ROM pulses public 46 and prints \"R. FLIP. HOLD\" with the wires ORN-GRN RED-GRN. T.12 numbers it 02. Retained script: SolCallback(sLRFlipper) = \"SolRFlipper\" rotates RightFlipper.",
+        "notes": "The lower right flipper's hold winding (coil FL-11629, printed coil colour BLUE, flipper assembly A-19223-R), printed Fliptronic circuit 'Lwr. Rt. Hold' (driver Q11, J902-11, Org-Grn, supply J907-1 (Red-Grn)). PinMAME publishes the lower flipper windings at 45-48. T.12 FLIPPER COIL TEST: the ROM pulses public 46 and prints \"R. FLIP. HOLD\" with the wires ORN-GRN RED-GRN. T.12 numbers it 02. Retained script: SolCallback(sLRFlipper) = \"SolRFlipper\" rotates RightFlipper. Placed at the flipper's shaft hole, read on the bare boards.",
         "part_number": "FL-11629"
       },
       "provenance": {
@@ -7953,18 +7952,18 @@
             "id": "device.lower-right-flipper-hold.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2"
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.599425,
-            "y": 0.85066
+            "x": 0.607,
+            "y": 0.848
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II board A-15472-1",
@@ -7991,7 +7990,7 @@
       "label": "Lower Left Flipper Power",
       "physical": {
         "assembly_part_number": "A-15849-L-2",
-        "notes": "The lower left flipper's power winding (coil FL-11629, printed coil colour BLUE, flipper assembly A-15849-L-2), printed Fliptronic circuit 'Lwr. Lt. Power' (driver Q3, J902-9, Yel-Blu, supply J907-4 (Red-Blu)). PinMAME publishes the lower flipper windings at 45-48. T.12 FLIPPER COIL TEST: the ROM pulses public 47 and prints \"L. FLIP. POWER\" with the wires YEL-BLU RED-BLU. T.12 numbers it 03. Retained script: SolCallback(sLLFlipper) = \"SolLFlipper\" rotates LeftFlipper (and LeftFlipper1).",
+        "notes": "The lower left flipper's power winding (coil FL-11629, printed coil colour BLUE, flipper assembly A-15849-L-2), printed Fliptronic circuit 'Lwr. Lt. Power' (driver Q3, J902-9, Yel-Blu, supply J907-4 (Red-Blu)). PinMAME publishes the lower flipper windings at 45-48. T.12 FLIPPER COIL TEST: the ROM pulses public 47 and prints \"L. FLIP. POWER\" with the wires YEL-BLU RED-BLU. T.12 numbers it 03. Retained script: SolCallback(sLLFlipper) = \"SolLFlipper\" rotates LeftFlipper (and LeftFlipper1). Placed at the flipper's shaft hole, read on the bare boards.",
         "part_number": "FL-11629"
       },
       "provenance": {
@@ -8013,18 +8012,18 @@
             "id": "device.lower-left-flipper-power.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2"
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.278546,
-            "y": 0.850661
+            "x": 0.271,
+            "y": 0.848
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II board A-15472-1",
@@ -8051,7 +8050,7 @@
       "label": "Lower Left Flipper Hold",
       "physical": {
         "assembly_part_number": "A-15849-L-2",
-        "notes": "The lower left flipper's hold winding (coil FL-11629, printed coil colour BLUE, flipper assembly A-15849-L-2), printed Fliptronic circuit 'Lwr. Lt. Hold' (driver Q9, J902-7, Org-Blu, supply J907-4 (Red-Blu)). PinMAME publishes the lower flipper windings at 45-48. T.12 FLIPPER COIL TEST: the ROM pulses public 48 and prints \"L. FLIP. HOLD\" with the wires ORN-BLU RED-BLU. T.12 numbers it 04. Retained script: SolCallback(sLLFlipper) = \"SolLFlipper\" rotates LeftFlipper (and LeftFlipper1).",
+        "notes": "The lower left flipper's hold winding (coil FL-11629, printed coil colour BLUE, flipper assembly A-15849-L-2), printed Fliptronic circuit 'Lwr. Lt. Hold' (driver Q9, J902-7, Org-Blu, supply J907-4 (Red-Blu)). PinMAME publishes the lower flipper windings at 45-48. T.12 FLIPPER COIL TEST: the ROM pulses public 48 and prints \"L. FLIP. HOLD\" with the wires ORN-BLU RED-BLU. T.12 numbers it 04. Retained script: SolCallback(sLLFlipper) = \"SolLFlipper\" rotates LeftFlipper (and LeftFlipper1). Placed at the flipper's shaft hole, read on the bare boards.",
         "part_number": "FL-11629"
       },
       "provenance": {
@@ -8073,18 +8072,18 @@
             "id": "device.lower-left-flipper-hold.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.corvette-1-4-2",
-                "vpx-script.corvette-1-4-2"
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.278546,
-            "y": 0.850661
+            "x": 0.271,
+            "y": 0.848
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II board A-15472-1",
@@ -11674,7 +11673,7 @@
       "label": "Side Pipe 1",
       "physical": {
         "assembly_part_number": "A-17826",
-        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 6 (Red-Blue). Lamp Locations description \"Side Pipe 1\", bulb 24-8768 (#555). The Power Driver Board's pin list (3-30, 3-31) prints J133 and J137 Not Used and routes the playfield lamp columns on J138-7 and the rows on J135-7, where the Lamp Matrix prints J137/J138 columns and J133 rows; the wire colours agree, so the connector is a wiring detail and the wiring record follows the game's own matrix page. The ROM's T.8 SINGLE LAMPS TEST lights public lamp 76 alone and names it \"SIDE PIPE 1\" (RED-BLU YEL-VIO). Retained script: Flash 76, f76 draws it on the flasher sprite f76. It has no placement: a Flasher sprite is a glow, not evidence of a socket, and the table has no Light or socket object for this lamp.",
+        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 6 (Red-Blue). Lamp Locations description \"Side Pipe 1\", bulb 24-8768 (#555). The Power Driver Board's pin list (3-30, 3-31) prints J133 and J137 Not Used and routes the playfield lamp columns on J138-7 and the rows on J135-7, where the Lamp Matrix prints J137/J138 columns and J133 rows; the wire colours agree, so the connector is a wiring detail and the wiring record follows the game's own matrix page. The ROM's T.8 SINGLE LAMPS TEST lights public lamp 76 alone and names it \"SIDE PIPE 1\" (RED-BLU YEL-VIO). Retained script: Flash 76, f76 draws it on the flasher sprite f76. Read where drawing 2-45 ends its callout on the side pipe at the left edge. The position rests on that one drawing's arrow end, so it is only observed. The table has no socket for this lamp.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -11686,6 +11685,25 @@
           "vpx-script.corvette-1-4-2"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-76.emitter",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "manual.bally.corvette.1994"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.051,
+            "y": 0.457
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -11717,7 +11735,7 @@
       "label": "Side Pipe 2",
       "physical": {
         "assembly_part_number": "A-17826",
-        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 7 (Red-Violet). Lamp Locations description \"Side Pipe 2\", bulb 24-8768 (#555). The Power Driver Board's pin list (3-30, 3-31) prints J133 and J137 Not Used and routes the playfield lamp columns on J138-7 and the rows on J135-8, where the Lamp Matrix prints J137/J138 columns and J133 rows; the wire colours agree, so the connector is a wiring detail and the wiring record follows the game's own matrix page. The ROM's T.8 SINGLE LAMPS TEST lights public lamp 77 alone and names it \"SIDE PIPE 2\" (RED-VIO YEL-VIO). Retained script: Flash 77, f77 draws it on the flasher sprite f77. It has no placement: a Flasher sprite is a glow, not evidence of a socket, and the table has no Light or socket object for this lamp.",
+        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 7 (Red-Violet). Lamp Locations description \"Side Pipe 2\", bulb 24-8768 (#555). The Power Driver Board's pin list (3-30, 3-31) prints J133 and J137 Not Used and routes the playfield lamp columns on J138-7 and the rows on J135-8, where the Lamp Matrix prints J137/J138 columns and J133 rows; the wire colours agree, so the connector is a wiring detail and the wiring record follows the game's own matrix page. The ROM's T.8 SINGLE LAMPS TEST lights public lamp 77 alone and names it \"SIDE PIPE 2\" (RED-VIO YEL-VIO). Retained script: Flash 77, f77 draws it on the flasher sprite f77. Read where drawing 2-45 ends its callout on the side pipe at the left edge. The position rests on that one drawing's arrow end, so it is only observed. The table has no socket for this lamp.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -11729,6 +11747,25 @@
           "vpx-script.corvette-1-4-2"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-77.emitter",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "manual.bally.corvette.1994"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.048,
+            "y": 0.41
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -11760,7 +11797,7 @@
       "label": "Side Pipe 3",
       "physical": {
         "assembly_part_number": "A-17826",
-        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 8 (Red-Gray). Lamp Locations description \"Side Pipe 3\", bulb 24-8768 (#555). The Power Driver Board's pin list (3-30, 3-31) prints J133 and J137 Not Used and routes the playfield lamp columns on J138-7 and the rows on J135-9, where the Lamp Matrix prints J137/J138 columns and J133 rows; the wire colours agree, so the connector is a wiring detail and the wiring record follows the game's own matrix page. The ROM's T.8 SINGLE LAMPS TEST lights public lamp 78 alone and names it \"SIDE PIPE 3\" (RED-GRY YEL-VIO). Retained script: Flash 78, f78 draws it on the flasher sprite f78. It has no placement: a Flasher sprite is a glow, not evidence of a socket, and the table has no Light or socket object for this lamp.",
+        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 8 (Red-Gray). Lamp Locations description \"Side Pipe 3\", bulb 24-8768 (#555). The Power Driver Board's pin list (3-30, 3-31) prints J133 and J137 Not Used and routes the playfield lamp columns on J138-7 and the rows on J135-9, where the Lamp Matrix prints J137/J138 columns and J133 rows; the wire colours agree, so the connector is a wiring detail and the wiring record follows the game's own matrix page. The ROM's T.8 SINGLE LAMPS TEST lights public lamp 78 alone and names it \"SIDE PIPE 3\" (RED-GRY YEL-VIO). Retained script: Flash 78, f78 draws it on the flasher sprite f78. Read where drawing 2-45 ends its callout on the side pipe at the left edge. The position rests on that one drawing's arrow end, so it is only observed. The table has no socket for this lamp.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -11772,6 +11809,25 @@
           "vpx-script.corvette-1-4-2"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-78.emitter",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "manual.bally.corvette.1994"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.056,
+            "y": 0.358
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -12178,7 +12234,7 @@
       "kind": "gi",
       "label": "General Illumination Upper Left",
       "physical": {
-        "notes": "Printed general-illumination row 01 'Upper Left': triac Q18, wire Wht-Brn; it feeds the playfield (voltage J121-1, drive J121-7, #44 bulbs). The Solenoid/Flasher Locations G.I. list calls it G.I. String 1. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'UPPER LEFT' (WHT-BRN BRN) and steps its brightness on public GI 0 alone. The Power Driver Board's pin list (3-30) labels J121 'Return G.I. to insert' / '6.8VAC to insert' and J120 '... to playfield', the reverse of the table's Playfield and Backbox columns. The table's columns agree with its bulb columns (#44 for playfield, #555 for backbox) and its string names (Upper Left, Upper Right, Backbox Title), so the records follow the table and the board list's labels are noted here as a disagreement of that page alone. Retained script: GiCallBack2 UpdateGi switches the light collection GI1 from public GI 0, and those seven lights sit on the lower left of the playfield (x 65-201, y 800-1776), not the upper left the string's name gives. The table's bulbs are not this string's playfield position: see the G.I. string conflict, so the string has no placement."
+        "notes": "Printed general-illumination row 01 'Upper Left': triac Q18, wire Wht-Brn; it feeds the playfield (voltage J121-1, drive J121-7, #44 bulbs). The Solenoid/Flasher Locations G.I. list calls it G.I. String 1. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'UPPER LEFT' (WHT-BRN BRN) and steps its brightness on public GI 0 alone. The Power Driver Board's pin list (3-30) labels J121 'Return G.I. to insert' / '6.8VAC to insert' and J120 '... to playfield', the reverse of the table's Playfield and Backbox columns. The table's columns agree with its bulb columns (#44 for playfield, #555 for backbox) and its string names (Upper Left, Upper Right, Backbox Title), so the records follow the table and the board list's labels are noted here as a disagreement of that page alone. Retained script: GiCallBack2 UpdateGi switches the light collection GI1 from public GI 0, and those seven lights stand at the lower left of the playfield (x 65-201, y 800-1776). That is a defect of the table, which swaps the front and rear halves: on the undersides of several machines the Wht-Brn pair runs to the half that the string's name gives. A recreation lights the bulbs near this device's placements from public GI 0. Six playfield sockets are placed, at their holes in the bare boards. A socket is validated where two machines show a wire of the string's own colours at it, and observed where only one does or a plain jumper alone joins it to a socket of the string. The list is not complete: four more sockets stand in the board and no picture shows their string, and the bulbs that stand above the playfield are not placed (evidence/excerpts/bally.corvette.1994/gi-sockets-and-wires.md)."
       },
       "provenance": {
         "source_refs": [
@@ -12188,6 +12244,95 @@
           "vpx-script.corvette-1-4-2"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.string-1.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.379,
+            "y": 0.077
+          },
+          {
+            "id": "gi.string-1.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.417,
+            "y": 0.084
+          },
+          {
+            "id": "gi.string-1.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.39,
+            "y": 0.107
+          },
+          {
+            "id": "gi.string-1.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.401,
+            "y": 0.133
+          },
+          {
+            "id": "gi.string-1.emitter.5",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.067,
+            "y": 0.371
+          },
+          {
+            "id": "gi.string-1.emitter.6",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.055,
+            "y": 0.355
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -12217,7 +12362,7 @@
       "kind": "gi",
       "label": "General Illumination Upper Right",
       "physical": {
-        "notes": "Printed general-illumination row 02 'Upper Right': triac Q10, wire Wht-Org; it feeds the playfield (voltage J121-2, drive J121-8, #44 bulbs). The Solenoid/Flasher Locations G.I. list calls it G.I. String 2. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'UPPER RIGHT' (WHT-ORN ORN) and steps its brightness on public GI 1 alone. The Power Driver Board's pin list (3-30) labels J121 'Return G.I. to insert' / '6.8VAC to insert' and J120 '... to playfield', the reverse of the table's Playfield and Backbox columns. The table's columns agree with its bulb columns (#44 for playfield, #555 for backbox) and its string names (Upper Left, Upper Right, Backbox Title), so the records follow the table and the board list's labels are noted here as a disagreement of that page alone. Retained script: GiCallBack2 UpdateGi switches the light collection GI2 from public GI 1, and those seven lights sit on the lower right (x 666-846, y 1015-1777), not the upper right. The table's bulbs are not this string's playfield position: see the G.I. string conflict, so the string has no placement."
+        "notes": "Printed general-illumination row 02 'Upper Right': triac Q10, wire Wht-Org; it feeds the playfield (voltage J121-2, drive J121-8, #44 bulbs). The Solenoid/Flasher Locations G.I. list calls it G.I. String 2. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'UPPER RIGHT' (WHT-ORN ORN) and steps its brightness on public GI 1 alone. The Power Driver Board's pin list (3-30) labels J121 'Return G.I. to insert' / '6.8VAC to insert' and J120 '... to playfield', the reverse of the table's Playfield and Backbox columns. The table's columns agree with its bulb columns (#44 for playfield, #555 for backbox) and its string names (Upper Left, Upper Right, Backbox Title), so the records follow the table and the board list's labels are noted here as a disagreement of that page alone. Retained script: GiCallBack2 UpdateGi switches the light collection GI2 from public GI 1, and those seven lights stand at the lower right (x 666-846, y 1015-1777). That is a defect of the table, which swaps the front and rear halves: on the undersides of several machines the Wht-Org pair runs to the half that the string's name gives. A recreation lights the bulbs near this device's placements from public GI 1. Seven playfield sockets are placed, at their holes in the bare boards. A socket is validated where two machines show a wire of the string's own colours at it, and observed where only one does or a plain jumper alone joins it to a socket of the string. The list is not complete: four more sockets stand in the board and no picture shows their string, and the bulbs that stand above the playfield are not placed (evidence/excerpts/bally.corvette.1994/gi-sockets-and-wires.md)."
       },
       "provenance": {
         "source_refs": [
@@ -12227,6 +12372,109 @@
           "vpx-script.corvette-1-4-2"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.string-2.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.845,
+            "y": 0.519
+          },
+          {
+            "id": "gi.string-2.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.861,
+            "y": 0.472
+          },
+          {
+            "id": "gi.string-2.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.851,
+            "y": 0.621
+          },
+          {
+            "id": "gi.string-2.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.697,
+            "y": 0.105
+          },
+          {
+            "id": "gi.string-2.emitter.5",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.756,
+            "y": 0.372
+          },
+          {
+            "id": "gi.string-2.emitter.6",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.733,
+            "y": 0.406
+          },
+          {
+            "id": "gi.string-2.emitter.7",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.604,
+            "y": 0.097
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -12256,7 +12504,7 @@
       "kind": "gi",
       "label": "General Illumination Lower Left",
       "physical": {
-        "notes": "Printed general-illumination row 03 'Lower Left': triac Q14, wire Wht-Yel; it feeds the playfield (voltage J121-3, drive J121-9, #44 bulbs) and the backbox (voltage J120-3, drive J120-9, #555 bulbs). The Solenoid/Flasher Locations G.I. list calls it G.I. String 3. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'LOWER LEFT' (WHT-YEL YEL) and steps its brightness on public GI 2 alone. The Power Driver Board's pin list (3-30) labels J121 'Return G.I. to insert' / '6.8VAC to insert' and J120 '... to playfield', the reverse of the table's Playfield and Backbox columns. The table's columns agree with its bulb columns (#44 for playfield, #555 for backbox) and its string names (Upper Left, Upper Right, Backbox Title), so the records follow the table and the board list's labels are noted here as a disagreement of that page alone. Retained script: GiCallBack2 UpdateGi switches the light collection GI3 from public GI 2, and those six lights sit on the upper left (x 74-453, y 71-514), not the lower left. The table's bulbs are not this string's playfield position: see the G.I. string conflict, so the string has no placement."
+        "notes": "Printed general-illumination row 03 'Lower Left': triac Q14, wire Wht-Yel; it feeds the playfield (voltage J121-3, drive J121-9, #44 bulbs) and the backbox (voltage J120-3, drive J120-9, #555 bulbs). The Solenoid/Flasher Locations G.I. list calls it G.I. String 3. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'LOWER LEFT' (WHT-YEL YEL) and steps its brightness on public GI 2 alone. The Power Driver Board's pin list (3-30) labels J121 'Return G.I. to insert' / '6.8VAC to insert' and J120 '... to playfield', the reverse of the table's Playfield and Backbox columns. The table's columns agree with its bulb columns (#44 for playfield, #555 for backbox) and its string names (Upper Left, Upper Right, Backbox Title), so the records follow the table and the board list's labels are noted here as a disagreement of that page alone. Retained script: GiCallBack2 UpdateGi switches the light collection GI3 from public GI 2, and those six lights stand at the upper left (x 74-453, y 71-514). That is a defect of the table, which swaps the front and rear halves: on the undersides of several machines the Wht-Yel pair runs to the half that the string's name gives. A recreation lights the bulbs near this device's placements from public GI 2. Six playfield sockets are placed, at their holes in the bare boards. A socket is validated where two machines show a wire of the string's own colours at it, and observed where only one does or a plain jumper alone joins it to a socket of the string. The list is not complete: four more sockets stand in the board and no picture shows their string, and the bulbs that stand above the playfield are not placed (evidence/excerpts/bally.corvette.1994/gi-sockets-and-wires.md)."
       },
       "provenance": {
         "source_refs": [
@@ -12266,6 +12514,95 @@
           "vpx-script.corvette-1-4-2"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.string-3.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.202,
+            "y": 0.824
+          },
+          {
+            "id": "gi.string-3.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.138,
+            "y": 0.801
+          },
+          {
+            "id": "gi.string-3.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.192,
+            "y": 0.76
+          },
+          {
+            "id": "gi.string-3.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.161,
+            "y": 0.71
+          },
+          {
+            "id": "gi.string-3.emitter.5",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.112,
+            "y": 0.544
+          },
+          {
+            "id": "gi.string-3.emitter.6",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.103,
+            "y": 0.57
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -12295,7 +12632,7 @@
       "kind": "gi",
       "label": "General Illumination Lower Right",
       "physical": {
-        "notes": "Printed general-illumination row 04 'Lower Right': triac Q16, wire Wht-Grn; it feeds the playfield (voltage J121-5, drive J121-10, #44 bulbs) and the backbox (voltage J120-5, drive J120-10, #555 bulbs). The Solenoid/Flasher Locations G.I. list calls it G.I. String 4. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'LOWER RIGHT' (WHT-GRN GRN) and steps its brightness on public GI 3 alone. The Power Driver Board's pin list (3-30) labels J121 'Return G.I. to insert' / '6.8VAC to insert' and J120 '... to playfield', the reverse of the table's Playfield and Backbox columns. The table's columns agree with its bulb columns (#44 for playfield, #555 for backbox) and its string names (Upper Left, Upper Right, Backbox Title), so the records follow the table and the board list's labels are noted here as a disagreement of that page alone. Retained script: GiCallBack2 UpdateGi switches the light collection GI4 from public GI 3, and those eleven lights sit on the upper right (x 467-923, y 58-872), not the lower right. The table's bulbs are not this string's playfield position: see the G.I. string conflict, so the string has no placement."
+        "notes": "Printed general-illumination row 04 'Lower Right': triac Q16, wire Wht-Grn; it feeds the playfield (voltage J121-5, drive J121-10, #44 bulbs) and the backbox (voltage J120-5, drive J120-10, #555 bulbs). The Solenoid/Flasher Locations G.I. list calls it G.I. String 4. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'LOWER RIGHT' (WHT-GRN GRN) and steps its brightness on public GI 3 alone. The Power Driver Board's pin list (3-30) labels J121 'Return G.I. to insert' / '6.8VAC to insert' and J120 '... to playfield', the reverse of the table's Playfield and Backbox columns. The table's columns agree with its bulb columns (#44 for playfield, #555 for backbox) and its string names (Upper Left, Upper Right, Backbox Title), so the records follow the table and the board list's labels are noted here as a disagreement of that page alone. Retained script: GiCallBack2 UpdateGi switches the light collection GI4 from public GI 3, and those eleven lights stand at the upper right (x 467-923, y 58-872). That is a defect of the table, which swaps the front and rear halves: on the undersides of several machines the Wht-Grn pair runs to the half that the string's name gives. A recreation lights the bulbs near this device's placements from public GI 3. Four playfield sockets are placed, at their holes in the bare boards. A socket is validated where two machines show a wire of the string's own colours at it, and observed where only one does or a plain jumper alone joins it to a socket of the string. The list is not complete: four more sockets stand in the board and no picture shows their string, and the bulbs that stand above the playfield are not placed (evidence/excerpts/bally.corvette.1994/gi-sockets-and-wires.md)."
       },
       "provenance": {
         "source_refs": [
@@ -12305,6 +12642,67 @@
           "vpx-script.corvette-1-4-2"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.string-4.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.744,
+            "y": 0.805
+          },
+          {
+            "id": "gi.string-4.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.678,
+            "y": 0.825
+          },
+          {
+            "id": "gi.string-4.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.683,
+            "y": 0.765
+          },
+          {
+            "id": "gi.string-4.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "human-review.corvette.photo-register",
+                "photo.pinside.corvette-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.725,
+            "y": 0.718
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC power driver board A-12697-3",
@@ -12419,6 +12817,29 @@
       "revision": "retained page, 2026-10-16",
       "sha256": "1ae235354bcbb96c241d1dd181f1582f7bbed71319fd62aefcfbc41b22bd553a",
       "uri": "https://www.ipdb.org/machine.cgi?id=570"
+    },
+    {
+      "acquired_at": "2026-12-25T02:41:20Z",
+      "attribution": "Williams Electronics Games, Inc.; served by Planetary Pinball Supply",
+      "excerpts": [
+        {
+          "id": "excerpt.corvette.rom-revision-history",
+          "locator": "entries of versions 2.1, L-2 and L-1",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.corvette.1994/rom-revision-history.md",
+          "reviewed": true,
+          "sha256": "e4b558a808a880e73846b594612e6c80aae9fd4094e5b61445ca59783232127b",
+          "transcribed_by": "curator, from the retained HTML"
+        }
+      ],
+      "id": "manufacturer.bally.corvette-rom-revisions",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Williams' revision history of the Corvette game ROMs, versions L-1, L-2 and 2.1 with their dates, U6 checksums and changes, retained as external:pinmame-review-artifacts/corvette-1994/rom-revision-history/corvette-rom-revisions.html.",
+      "original_filename": "corvette.html",
+      "rights": "NOASSERTION",
+      "sha256": "3c8bb0fb22be4216004a4104aabbb59c27bb98aef58dd820b78dedb51127f205",
+      "uri": "https://www.planetarypinball.com/mm5/Williams/tech/roms/corvette.html"
     },
     {
       "acquired_at": "2026-10-16T19:37:00Z",
@@ -12773,12 +13194,114 @@
       "uri": "internal:evidence/runtime/wpc-security/corvette-corv_21-race-test.json"
     },
     {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.corvette.px4-switch-edges",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One hash-pinned run of corv_px4 through T.1 SWITCH EDGES (cv-switch-edges.json): the parent's names and wires for every matrix address, and the same flipper opto positions with BLK as their second wire colour.",
+      "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "uri": "internal:evidence/runtime/wpc-security/corvette-corv_px4-switch-edges.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.corvette.px4-solenoid-test",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One hash-pinned run of corv_px4 through T.4 SOLENOID TEST (cv-solenoid-test.json): the parent's names and public addresses; coil 8 prints RED-BLK as its power wire.",
+      "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "uri": "internal:evidence/runtime/wpc-security/corvette-corv_px4-solenoid-test.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.corvette.px4-flasher-test",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One hash-pinned run of corv_px4 through T.5 FLASHER TEST (cv-flasher-test.json): the parent's names, wires and public addresses 20-28.",
+      "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "uri": "internal:evidence/runtime/wpc-security/corvette-corv_px4-flasher-test.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.corvette.px4-flipper-coil-test",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One hash-pinned run of corv_px4 through T.12 FLIPPER COIL TEST (cv-flipper-coil-test.json): the parent's six items and public addresses with other wire colours.",
+      "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "uri": "internal:evidence/runtime/wpc-security/corvette-corv_px4-flipper-coil-test.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.corvette.px4-gi-test",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One hash-pinned run of corv_px4 through T.6 GEN'L. ILLUM. (cv-gi-test.json): the parent's string names and wires on public GI 0-4.",
+      "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "uri": "internal:evidence/runtime/wpc-security/corvette-corv_px4-gi-test.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.corvette.px4-single-lamps",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One hash-pinned run of corv_px4 through T.8 SINGLE LAMPS TEST (cv-single-lamps.json): the parent's names and wires for lamps 11-88.",
+      "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "uri": "internal:evidence/runtime/wpc-security/corvette-corv_px4-single-lamps.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.corvette.px4-engine-test",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One hash-pinned run of corv_px4 through T.16 ZR1-LT5 TEST (cv-px4-engine-test.json) with PinMAME's engine model on: the menu has no T.15, and the test finds the parent's end positions with 51, 52 and 53.",
+      "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "uri": "internal:evidence/runtime/wpc-security/corvette-corv_px4-engine-test.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.corvette.px4-race-test",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One hash-pinned run of corv_px4 through T.17 RACE TEST (cv-px4-race-test.json) with PinMAME's car models on: both cars run on 17, 18 and 19.",
+      "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "uri": "internal:evidence/runtime/wpc-security/corvette-corv_px4-race-test.json"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "human-review.corvette.photo-register",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Holes, slots and inserts read in pixels on the retained table's playfield picture, on three photographs of two bare boards and on seven photographs of wired undersides, and holes and parts read on location drawings 2-45, 2-47 and 2-49.",
+      "sha256": "d27ca8208f99af53069f83a6b757f6ebf2e6a6717f1312be9aa58716e7ba27a6",
+      "uri": "internal:tools/seeds/bally/corvette-1994-photo-register.json"
+    },
+    {
+      "acquired_at": "2026-12-25T03:52:02Z",
+      "attribution": "the posters of the two topics and the sellers of the six advertisements (Pinside)",
+      "excerpts": [
+        {
+          "id": "excerpt.corvette.gi-sockets-and-wires",
+          "locator": "One row per playfield general-illumination socket: its hole, the pictures that show it and the wires there",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.corvette.1994/gi-sockets-and-wires.md",
+          "reviewed": true,
+          "sha256": "8a0a4ba36d3326b38aa30433c489a24081bf23744fbed44ba1ccc723b147c426",
+          "transcribed_by": "curator, read on the photographs"
+        }
+      ],
+      "id": "photo.pinside.corvette-boards",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Topics nos-1994-bally-corvette-pinball-playfield (an unused board from both sides) and nos-corvette-playfield-signed-by-gomez (a second unused board), and the closed advertisements 167047, 172814, 175014, 186698, 192390 and 205805, each with its machine's wired underside. provenance.json gives each picture's page, address and time. Retained with the table's picture and the drawings as external:pinmame-review-artifacts/corvette-1994/bare-boards-and-undersides, manifest SHA-256 ef7914ee83a751c03937ca56b9f500fd2bc989283eaf97587b7f02eeacd9a7b2.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/nos-1994-bally-corvette-pinball-playfield"
+    },
+    {
       "attribution": "PinMAME game definitions contributors",
       "id": "drawing-callouts.corvette.2026-10-17",
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "2026-10-17 factory location-drawing callout check of the manual's lamp drawing 2-45, switch drawing 2-47 and solenoid/flasher drawing 2-49 (the committed excerpt crops): every callout transcribed by an independent reader working only from the page, per-page control fits from the jet bumper caps and flipper pivots, and the callout fit; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads, overlays and generators are retained under review-artifacts with a pinned manifest.",
-      "sha256": "6559d81792f66bce4565161acfafad88b1b2851969ca49a7826f010dc9f42d3b",
+      "sha256": "f739749a43a9efb63a8cb13a60335a5859415371646bea19431e53f6331eff47",
       "uri": "internal:tools/seeds/bally/corvette-1994-callouts.json"
     }
   ]

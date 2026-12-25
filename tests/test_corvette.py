@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -14,7 +15,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import curate_corvette as curator  # noqa: E402
+import corvette_px4_runtime_evidence as px4_tool  # noqa: E402
 import corvette_runtime_evidence as evidence_tool  # noqa: E402
+import corvette_spatial as spatial_tool  # noqa: E402
 import drawing_callouts  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "corvette-1994.json"
@@ -63,15 +66,14 @@ class CorvetteTests(unittest.TestCase):
 		self.assertEqual(("pinmame.wpc-security", "0x20"), (self.definition["controller"]["platform"], self.definition["controller"]["hardware_generation"]))
 		drivers = {driver["id"]: driver for driver in self.definition["drivers"]}
 		self.assertEqual(DRIVER_IDS, set(drivers))
-		self.assertEqual({"corv_px3", "corv_px4", "corv_px5"}, {k for k, v in drivers.items() if v["physical_compatibility"] == "unknown"})
+		self.assertEqual({"corv_px3": "unknown", "corv_px4": "compatible", "corv_px5": "compatible"}, {k: v["physical_compatibility"] for k, v in drivers.items() if v["physical_compatibility"] != "identical"})
+		for phrase in ("four-speed shifter", "Resolution path:", "never run"):
+			self.assertIn(phrase, drivers["corv_px3"]["variant_notes"], phrase)
+		self.assertIn("never run here", drivers["corv_px5"]["variant_notes"])
 		self.assertEqual("identical", drivers["corv_f61"]["physical_compatibility"])
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["variant_differences", "spatial_placement", "unresolved_conflicts"], self.definition["coverage"]["missing"])
-		self.assertEqual(["conflict.gi-string-halves"], [conflict["id"] for conflict in self.definition["conflicts"]])
-		conflict = self.definition["conflicts"][0]
-		self.assertNotIn("status", conflict)
-		self.assertIn("Resolution path:", conflict["description"])
-		self.assertEqual([curator.MANUAL_SOURCE, curator.GI_TEST_SOURCE, curator.VPX_SCRIPT_SOURCE], conflict["source_refs"])
+		self.assertEqual(["variant_differences", "spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("complete", self.definition["knowledge"]["status"])
 		self.assertFalse(AUTHOR_READY_PATH.exists())
 
@@ -176,11 +178,11 @@ class CorvetteTests(unittest.TestCase):
 			cited.update(spatial.get("provenance", {}).get("source_refs", []))
 			for placement in spatial.get("placements", []):
 				cited.update(placement["provenance"]["source_refs"])
-		for conflict in self.definition["conflicts"]:
-			cited.update(conflict["source_refs"])
 		sources = {source["id"]: source for source in self.definition["sources"]}
 		self.assertLessEqual(cited, set(sources))
-		self.assertEqual(set(sources), cited | {curator.CATALOG_SOURCE, curator.VPX_EXTRACTION_SOURCE})
+		# Sources of the driver notes, which carry no reference list.
+		variants = {curator.REVISION_HISTORY_SOURCE, *(item[0] for item in curator.PX4_RUNTIME_SOURCES)}
+		self.assertEqual(set(sources), cited | variants | {curator.CATALOG_SOURCE, curator.VPX_EXTRACTION_SOURCE})
 		excerpts = set()
 		for source in sources.values():
 			self.assertIn("license", source)
@@ -221,13 +223,11 @@ class CorvetteTests(unittest.TestCase):
 		seed = load(curator.SPATIAL_SEED_PATH)
 		self.assertEqual({"63": "Bumper2", "64": "Bumper1", "65": "Bumper3"}, {a: seed["switch"][a][0]["object"] for a in ("63", "64", "65")})
 		self.assertEqual({}, seed["gi"])
-		# Every fitted playfield device is placed except the four playfield G.I. strings the conflict holds back and the devices
-		# the table draws only on Flasher sprites (a glow, not a socket) or a light parked off the playfield.
+		# Every fitted playfield device is placed except the race tree lamps, which the table draws on hidden sprites and the manual in an inset.
 		report = load(SPATIAL_REPORT_PATH)
-		sprite_only = [f"lamp.matrix-{a}" for a in (76, 77, 78, 81, 82, 83, 84, 85, 86)]
-		self.assertEqual(sorted(["device.zr-1-underside-flasher", "gi.string-1", "gi.string-2", "gi.string-3", "gi.string-4", *sprite_only]), report["without_placements"])
+		self.assertEqual([f"lamp.matrix-{a}" for a in range(81, 87)], report["without_placements"])
 		self.assertEqual((2, 2), (self.lamps[83]["physical"]["quantity"], self.lamps[84]["physical"]["quantity"]))
-		for address in (76, 77, 78, 81, 82, 83, 84, 85, 86):
+		for address in range(81, 87):
 			self.assertIn("a Flasher sprite is a glow, not evidence of a socket", self.lamps[address]["physical"]["notes"], address)
 		# 53 and 68 sit on the table's stacked bulb meshes, not on their glow sprites.
 		self.assertEqual({"53": "L81P1", "68": "L81P4"}, {a: seed["lamp"][a][0]["object"] for a in ("53", "68")})
@@ -237,13 +237,65 @@ class CorvetteTests(unittest.TestCase):
 		for item in self.definition["inputs"] + self.definition["outputs"]:
 			for placement in (item.get("spatial") or {}).get("placements", []):
 				refs = placement["provenance"]["source_refs"]
+				if refs[0] == spatial_tool.REGISTER_SOURCE:
+					continue
 				self.assertLessEqual({curator.VPX_TABLE_SOURCE, curator.VPX_SCRIPT_SOURCE}, set(refs), placement["id"])
 				address = item["binding"]["device"]
 				category = "switch" if item["binding"]["group"] == curator.SWITCH_GROUP else "solenoid" if item["binding"]["group"] == curator.SOLENOID_GROUP else "lamp"
 				self.assertEqual((category, address) in curator.PROJECTED_PLACEMENTS, curator.MANUAL_SOURCE in refs, placement["id"])
-		for address in range(4):
-			self.assertNotIn("spatial", self.gi[address], address)
-			self.assertIn("G.I. string conflict", self.gi[address]["physical"]["notes"], address)
+
+	def _placement(self, placement_id: str) -> dict:
+		(found,) = [
+			placement for item in self.definition["inputs"] + self.definition["outputs"]
+			for placement in (item.get("spatial") or {}).get("placements", []) if placement["id"] == placement_id
+		]
+		return found
+
+	def test_gi_strings_light_the_half_their_wires_reach(self) -> None:
+		for address, (count, wired) in {0: (6, 2), 1: (7, 3), 2: (6, 1), 3: (4, 1)}.items():
+			device = self.gi[address]
+			placements = device["spatial"]["placements"]
+			self.assertEqual((count, wired), (len(placements), sum(item["provenance"]["status"] == "validated" for item in placements)), address)
+			# Strings 1 and 3 stay left of the middle, 2 and 4 right of it, and the rear strings lie behind the front ones.
+			self.assertTrue(all((item["x"] < 0.5) == (address in (0, 2)) for item in placements), address)
+			self.assertTrue(all(item["y"] < 0.63 if address < 2 else item["y"] > 0.54 for item in placements), address)
+			self.assertNotIn("quantity", device["physical"], address)
+			for phrase in ("a defect of the table", "The list is not complete"):
+				self.assertIn(phrase, device["physical"]["notes"], address)
+		excerpt = (ROOT / spatial_tool.SOCKET_EXCERPT).read_text(encoding="utf-8")
+		for address, sockets in spatial_tool.GI_SOCKETS.items():
+			for index, (name, wired) in enumerate(sockets, start=1):
+				(row,) = [line for line in excerpt.splitlines() if line.startswith(f"| {name} | gi.string-{address + 1}.emitter.{index} |")]
+				colour = ("white-brown", "white-orange", "white-yellow", "white-green")[address]
+				# A validated socket names two machines that show the string's own colours.
+				machines = {photo.split("-")[0] for photo in re.findall(r"\d{6}-\d\d", row.split("|")[4])} if colour in row else set()
+				self.assertEqual(wired, len(machines) >= 2, name)
+
+	def test_measured_parts_come_from_the_register(self) -> None:
+		expected = {
+			"switch.matrix-36.sensor": (0.397, 0.23), "device.pit-stop-popper.effect": (0.397, 0.23), "device.lower-left-flipper-power.effect": (0.271, 0.848),
+			"device.lower-right-flipper-hold.effect": (0.607, 0.848), "device.upper-left-flipper-power.effect": (0.097, 0.455),
+		}
+		for placement_id, point in expected.items():
+			placement = self._placement(placement_id)
+			self.assertEqual((*point, "validated"), (placement["x"], placement["y"], placement["provenance"]["status"]), placement_id)
+		register = load(ROOT / spatial_tool.REGISTER_SEED)
+		seed = load(curator.SPATIAL_SEED_PATH)
+		# Only 47 and 48 may rest on one drawing: it draws the targets, its controls enclose them and the table's targets agree.
+		self.assertEqual({("switch", 47), ("switch", 48)}, spatial_tool.DRAWN_VALIDATED)
+		for (kind, address), (page, read) in spatial_tool.DRAWN.items():
+			((point, status, refs),) = spatial_tool.placements(kind, address)
+			self.assertEqual("validated" if (kind, address) in spatial_tool.DRAWN_VALIDATED else "observed", status, (kind, address))
+			self.assertIn(curator.MANUAL_SOURCE, refs)
+			self.assertIn("drawing", spatial_tool.NOTES[kind, address], (kind, address))
+			if status == "validated":
+				self.assertEqual((point, True), spatial_tool.drawn(page, read), address)
+				self.assertLessEqual(math.dist(point, (seed[kind][str(address)][0]["x"], seed[kind][str(address)][0]["y"])), register["limit"], address)
+				self.assertIn("rests on that one drawing", self.switches[address]["physical"]["notes"], address)
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
+	def test_the_photographs_are_the_retained_ones(self) -> None:
+		spatial_tool.verify_retained()
 
 	def test_drawing_callout_check_decides_every_placement_status(self) -> None:
 		seed = load(curator.CALLOUT_SEED_PATH)
@@ -255,7 +307,9 @@ class CorvetteTests(unittest.TestCase):
 			for placement in (item.get("spatial") or {}).get("placements", [])
 			if placement["provenance"]["status"] == "validated"
 		}
-		self.assertEqual(agreeing, validated)
+		measured = {pid for pid in validated - agreeing if self._placement(pid)["provenance"]["source_refs"][0] == spatial_tool.REGISTER_SOURCE}
+		self.assertEqual(validated, agreeing | measured)
+		self.assertEqual(set(), agreeing & measured)
 		self.assertGreaterEqual(len(validated), 90)
 		self.assertEqual({"2-45", "2-47", "2-49"}, set(seed["pages"]))
 		for key, page in seed["pages"].items():
@@ -336,21 +390,22 @@ class CorvetteTests(unittest.TestCase):
 	def test_no_artifact_names_another_machines_driver_or_record(self) -> None:
 		catalog = load(ROOT / "catalog" / "pinmame.json")
 		# Catalog driver ids that are ordinary words in this record's prose.
-		ordinary_words = {"corvette", "engine", "pitstop", "race", "racetrack", "real"}
+		ordinary_words = {"corvette", "engine", "pinball", "pitstop", "race", "racetrack", "real"}
 		forbidden = ({driver["id"] for driver in catalog["drivers"]} - DRIVER_IDS - ordinary_words) | (
 			{machine["id"] for machine in catalog["machines"]} - {"bally.corvette.1994"}
 		)
 		self.assertIn("ts_lx5", forbidden)
 		paths = [
 			DEFINITION_PATH, KNOWLEDGE_PATH, SPATIAL_REPORT_PATH, SPATIAL_REPORT_PATH.with_suffix(".md"),
-			ROOT / "tools" / "curate_corvette.py", ROOT / "tools" / "corvette_runtime_evidence.py",
+			ROOT / "tools" / "curate_corvette.py", ROOT / "tools" / "corvette_runtime_evidence.py", ROOT / "tools" / "corvette_px4_runtime_evidence.py",
+			ROOT / "tools" / "corvette_spatial.py", ROOT / spatial_tool.SOCKET_EXCERPT, EXCERPT_DIRECTORY / "rom-revision-history.md",
 			*sorted((ROOT / "tools" / "seeds" / "bally").glob("corvette-1994*")),
-			*[RUNTIME_DIRECTORY / filename for filename in evidence_tool.RUNS],
+			*[RUNTIME_DIRECTORY / filename for filename in (*evidence_tool.RUNS, *px4_tool.RUNS)],
 			*sorted(SCENARIO_DIRECTORY.glob("cv-*.json")),
 		]
 		for path in paths:
 			text = path.read_text(encoding="utf-8")
-			found = sorted(item for item in forbidden if re.search(rf"(?<![\w.-]){re.escape(item)}(?![\w-])", text))
+			found = sorted(item for item in forbidden if item in text and re.search(rf"(?<![\w.-]){re.escape(item)}(?![\w-])", text))
 			self.assertEqual([], found, path.name)
 
 	def test_the_curator_reproduces_every_artifact_and_the_knowledge_note(self) -> None:
@@ -358,7 +413,7 @@ class CorvetteTests(unittest.TestCase):
 		self.assertEqual(curator.KNOWLEDGE_SEED_PATH.read_bytes(), KNOWLEDGE_PATH.read_bytes())
 		self.assertNotIn(b"\r", KNOWLEDGE_PATH.read_bytes())
 		note = KNOWLEDGE_PATH.read_text(encoding="utf-8")
-		for phrase in ("engine", "race track", "GetMech(2)", "shifter", "spatial_placement", "unresolved_conflicts", "112 and 116", "LGate"):
+		for phrase in ("engine", "race track", "GetMech(2)", "shifter", "spatial_placement", "variant_differences", "112 and 116", "LGate"):
 			self.assertIn(phrase.casefold(), note.casefold(), phrase)
 		with self.assertRaises(RuntimeError):
 			original = KNOWLEDGE_PATH.read_bytes()
@@ -398,6 +453,42 @@ class CorvetteTests(unittest.TestCase):
 		self.assertEqual([[a] for a in evidence_tool.T4_ORDER], [item["transitioned_solenoid_addresses"] for item in solenoids])
 		lamps = load(RUNTIME_DIRECTORY / "corvette-corv_21-single-lamps.json")["runtime"]["observations"]["diagnostic_snapshots"]
 		self.assertEqual(65, len(lamps))
+
+	def test_the_px4_rom_names_the_same_devices_as_the_parent(self) -> None:
+		seed = load(px4_tool.FRAME_SEED_PATH)
+		self.assertEqual(set(px4_tool.RUNS), set(seed))
+		parent_seed = load(evidence_tool.FRAME_SEED_PATH)
+		for filename, (scenario, mechanics, _builder) in px4_tool.RUNS.items():
+			document = load(RUNTIME_DIRECTORY / filename)
+			scenario_path = SCENARIO_DIRECTORY / f"{scenario}.json"
+			(raw,) = document["runtime"]["raw_runs"]
+			self.assertEqual(hashlib.sha256(scenario_path.read_bytes()).hexdigest(), raw["scenario_sha256"], filename)
+			self.assertEqual((["corv_px4"], "corv_px4", LIBRARY_SHA256), (document["driver_ids"], document["runtime"]["game"], document["runtime"]["emulator"]["sha256"]), filename)
+			self.assertIn(f"--handle-mechanics {mechanics} ", document["runtime"]["command_template"], filename)
+			snapshots = document["runtime"]["observations"]["diagnostic_snapshots"]
+			self.assertEqual(seed[filename], px4_tool._readings({"diagnostic_snapshots": snapshots}), filename)
+			# Wherever both firmwares show one frame, the two readings are the same text.
+			known = {item["pixel_sha256"]: item["reading"] for readings in parent_seed.values() for item in readings.values()}
+			for item in snapshots:
+				if item["pixel_sha256"] in known:
+					self.assertEqual(known[item["pixel_sha256"]], item["interpreted_text"], (filename, item["label"]))
+
+		def names(prefix: str, test: str) -> list[str]:
+			readings = load(RUNTIME_DIRECTORY / f"corvette-{prefix}-{test}.json")["runtime"]["observations"]["diagnostic_snapshots"]
+			return sorted(item["interpreted_text"].split(" / ")[0] for item in readings if item["label"] != evidence_tool.IDENTIFICATION_LABEL)
+
+		for test in ("switch-edges", "solenoid-test", "flasher-test", "flipper-coil-test", "single-lamps"):
+			self.assertEqual(names("corv_21", test), names("corv_px4", test), test)
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
+	def test_the_px4_evidence_matches_the_retained_raw_runs(self) -> None:
+		root = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
+		px4_tool.check(root)
+		run, _, _ = px4_tool.observe(root, "corvette-corv_px4-solenoid-test.json")
+		step = next(item for item in run["steps"] if item["label"] == "T.4 after Up 3")
+		step["transitions"]["solenoids"].append({"number": 9, "states": [1]})
+		with self.assertRaises(ValueError):
+			px4_tool.build_solenoids(run)
 
 	def test_every_reading_is_pinned_to_its_frame(self) -> None:
 		seed = load(evidence_tool.FRAME_SEED_PATH)

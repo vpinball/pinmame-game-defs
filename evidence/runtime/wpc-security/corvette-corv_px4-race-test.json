@@ -1,0 +1,179 @@
+{
+  "driver_ids": [
+    "corv_px4"
+  ],
+  "extractor": {
+    "id": "tools/corvette_px4_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.corvette.1994"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game corv_px4 --rom-path <completed-corv_px4-set> --work-dir <new-isolated-state> --handle-mechanics 7 --scenario tools/harness-scenarios/wpc-security/cv-px4-race-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. PinMAME's built-in race-car models (mechanism bits 0 and 1) hold each car's start switch at home and pulse its encoder while its enable is on.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "sha256": "dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead"
+    },
+    "game": "corv_px4",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CORVETTE / 50036 REV. PX-4",
+          "label": "Enter 1 (game identification)",
+          "nonzero_pixels": 291,
+          "pixel_sha256": "08bba96f6edf42735d0eaf15c2922d4621950d1c4c33b8878996aebe1e8985cd"
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "RACE TEST / LEFT: START [ ] POS [x] 112 / RIGHT: START [x] POS [ ] 1 / SELF TEST",
+          "label": "SELF TEST 5",
+          "nonzero_pixels": 1167,
+          "pixel_sha256": "d9539eba9aad804a33c3fb6268c033e2df462dec82270456fabb3f35dcbd6b06"
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "RACE TEST / LEFT: START [ ] POS [ ] 670 / RIGHT: START [ ] POS [x] 503 / SELF TEST",
+          "label": "SELF TEST 12",
+          "nonzero_pixels": 1187,
+          "pixel_sha256": "4f9c2b2d73856cf3ca0aeeb6c95385bfa55c6218fac9d532b89ad0fbb928d4f9"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "RACE TEST / LEFT: START [x] POS [ ] 0 / RIGHT: START [x] POS [ ] 0 / SELF TEST (finished)",
+          "label": "SELF TEST 18",
+          "nonzero_pixels": 634,
+          "pixel_sha256": "544b2f792880a6a9acf0211496952fa7521991b55bd97ab5abb73c8c47b944d7"
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "RACE TEST / LEFT: START [ ] POS [x] 266 / RIGHT: START [x] POS [ ] 0 / LEFT FORWARD",
+          "label": "Enter held (LEFT FORWARD)",
+          "nonzero_pixels": 1137,
+          "pixel_sha256": "291a1ff8c86c6f5dd527c280e9e0f3b11a1fdaee53f6fbd5c2b427b08d06b7de"
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "RACE TEST / LEFT: START [ ] POS [ ] 417 / RIGHT: START [x] POS [ ] 0 / LEFT FORWARD",
+          "label": "LEFT FORWARD 2",
+          "nonzero_pixels": 1124,
+          "pixel_sha256": "f81b767f878880bea2f00e4a6a2c9120359f79320905284493b7fdfa5f065de4"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "T.17 RACE TEST SELF TEST drives the left car with 17 and 18 and the right car with 17 and 19, counts their encoders (55, 56) and returns both to their start optos (51, 52)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "Holding Enter on LEFT FORWARD raises 17 and 18 together",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            18
+          ]
+        }
+      ],
+      "solenoid_addresses_seen": [
+        17,
+        18,
+        19,
+        29,
+        31,
+        51,
+        52,
+        53
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 69,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "corv_px4-race-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/corvette-1994/harness-px4/cv-px4-race-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/cv-px4-race-test.json",
+        "scenario_sha256": "5af65e99da3a6d36a4d16fa26a60af0d1cf13ea9bf7965cfdfd8b93df5bc8008",
+        "self_test_pulses": 0,
+        "sha256": "0508a5945c6b5ab860b979738eec22cb25a5c25f090426231176b0eced4cd269",
+        "snapshot_count": 73,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "fb84a80283395777f5d197a5faaa0e26f97a292eb8dcd250dec3e86c0d6692a7"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted pulses; every diagnostic snapshot's interpreted_text is the curator's visual reading of its retained DMD frame, identified by its pixel SHA-256. The exact external directory manifest (built by tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. The library's corv_px4 archive lacks su2-sl1.rom, the L-1 sound ROM that pinned corv.c names for this driver, so the runs loaded a set of the archive's own files and that ROM from the library's corv_la1 archive. SHA-256: u6-px4.rom 95acd51ce3721b43cbdf3a83d4b509b10c979eca8bfdc137c2fc7ee01293363d, su2-sl1.rom dfcc945cb4cf7544a17d5f9e01a65833d4c8cc451a43b845d2fdfd6468842f6e. Exact external directory manifest cv-px4-race-test/manifest.json SHA-256 4cfafa5517b08054b917f90002cd2bb3930d021fe08c6af4f6816e8e80d24988.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/corvette-1994/harness-px4/cv-px4-race-test",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+    "sha256": "0508a5945c6b5ab860b979738eec22cb25a5c25f090426231176b0eced4cd269"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

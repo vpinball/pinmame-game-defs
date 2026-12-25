@@ -2,9 +2,9 @@
 
 Coverage: **partial - every I/O address, controller binding, polarity and wiring detail is
 source-reconciled from the manual, the ROM's own service tests and a retained known-working table;
-`variant_differences` is missing because no source says what hardware the PX prototype ROMs were built for,
-and `spatial_placement` and `unresolved_conflicts` because the table and the manual disagree on which half
-of the playfield each G.I. string lights, so the four playfield strings have no placement**
+`variant_differences` is missing because the PX-3 prototype ROM may expect devices the production machine
+lacks, and `spatial_placement` because the race tree lamps have no placement, some parts are only observed
+and the list of general-illumination bulbs is not complete**
 
 ## Identity and evidence precedence
 
@@ -18,10 +18,22 @@ builds; `corv_la1` and `corv_lx2` identify themselves the same way and open the 
 firmware, `identical`: same hardware, different rules). All share one `corvGameData` on `wpc_mSecurityS`.
 
 IPDB quotes the designer: the game was first designed with drop targets and a four-speed shifter bolted to
-the cabinet for the dragstrip mode, the code for both is still in the game, seventeen prototypes were built
-and some carried those features. The prototype ROMs therefore stay `unknown` for physical compatibility,
-and matrix switches 25-28 (`1st` to `4th Gear (optional)`) are the shifter's positions: the production
-manual lists them without a part, the 2.1 ROM still names them, and they are `optional`.
+the cabinet for the dragstrip mode, the code for both is still in the game, and some of the seventeen
+prototypes carried them. Numerous switches at the ramp ends, flashers and lights were removed with them
+before production. Matrix switches 25-28 (`1st` to `4th Gear (optional)`) are the shifter's positions: the
+production manual lists them without a part, the 2.1 ROM still names them, and they are `optional`.
+
+What that means for the prototype ROMs:
+
+- `corv_px4` is `compatible`. Its own service tests name the same switches, coils, flashers, G.I. strings and
+  lamps at the same addresses as 2.1, and its engine and race tests work the same outputs. It prints other wire
+  colours for the flipper optos, the flipper windings and the power wire of coil 8, and its test menu
+  has no T.15.
+- `corv_px5` is `compatible` too, but it was never run here. That rests on pinned `corv.c`, which comments it as
+  PX-4 with the LED Ghost Fix, and on PX-4's tests.
+- `corv_px3` stays `unknown`. The ROM is not in the library here, and the designer's removed devices may be what
+  it expects. Its switch, coil, flasher and lamp names would show them. Williams' revision history starts
+  at L-1 and names no prototype.
 
 Evidence precedence: the retained known-working table `Corvette (Bally 1994).vpx` (version 1.4.2 by Goldchicco,
 32assassin and Mussinger, `cGameName = "corv_21"`, `HandleMechanics = 7`) controls runtime binding and the
@@ -31,7 +43,7 @@ controls physical construction, part numbers, wiring and device presence; pinned
 (`src/wpc/sims/wpc/prelim/corv.c`, a preliminary simulator) controls the controller generation and public
 addresses; the ROM's own service tests, run on a legal `corv_21` ROM, settled polarity, names and every
 output's identity. Every table used is transcribed under `evidence/excerpts/bally.corvette.1994/`, and the
-runs are summarized under `evidence/runtime/wpc-security/corvette-corv_21-*.json`.
+runs are summarized under `evidence/runtime/wpc-security/corvette-corv_*.json`.
 
 ## Controller platform and address topology
 
@@ -146,10 +158,12 @@ playfield only, 2 (LOWER LEFT) and 3 (LOWER RIGHT) also feed the backbox, and 4 
 backbox only; the ROM's T.6 dims all five.
 
 The retained table drives its lower-left bulbs from GI 0, its lower-right bulbs from GI 1, its upper-left
-bulbs from GI 2 and its upper-right bulbs from GI 3: the halves are swapped against the manual's and the
-ROM's names. No retained wiring page or bulb list assigns individual bulbs to a string, so this is recorded
-as a conflict and the strings have no placement. Running T.6 on a physical Corvette and watching which bulbs
-dim for UPPER LEFT settles it. The table also binds lamps 1-3 to its bumper lights, numbers PinMAME never
+bulbs from GI 2 and its upper-right bulbs from GI 3. That is a defect of the table. On the wired undersides of
+several machines the white-brown pair of string 1 runs to sockets at the rear left, white-orange of string 2 to the right
+side and the rear right, white-yellow of string 3 to the left inlane and white-green of string 4 to the
+right inlane, as the manual and the ROM name them. Drive the rear bulbs from GI 0 and 1 and the front bulbs from
+GI 2 and 3. Twenty-three sockets are placed; `evidence/excerpts/bally.corvette.1994/gi-sockets-and-wires.md` lists
+their wires, and four more sockets whose string no picture shows. The table also binds lamps 1-3 to its bumper lights, numbers PinMAME never
 publishes, so those bumper lights never light; the real bumpers have no matrix lamps.
 
 ## Open mechanism behaviour
@@ -160,9 +174,9 @@ publishes, so those bumper lights never light; the real bumpers have no matrix l
 - The physical linkage of the two rev gates is not drawn in any retained source; the table's per-coil
   contract above is what a recreation consumes.
 - What the Slave Board does with the LED A and B lines (52, 53) is not traced.
-- What the PX-3/PX-4/PX-5 prototype ROMs expect: the designer's drop targets and shifter suggest hardware the
-  production machine lacks. A prototype's own test menu (the archive here lacks PX-4's sound ROM, so it stops
-  on a sound-board error) or a description of the prototype playfield would settle it.
+- What the PX-3 prototype ROM expects: the designer's drop targets, shifter and removed switches, flashers and
+  lights suggest hardware the production machine lacks. PX-3's own service tests or a description of the
+  prototype playfield would settle it.
 
 ## Wiring notes
 
@@ -174,20 +188,30 @@ note the board list's readings on each device.
 
 ## Spatial status and why the record stays partial
 
-Fitted playfield switches, coils, flashers and lamps are placed from the retained table's objects (979 x
+Most playfield switches, coils, flashers and lamps are placed from the retained table's objects (979 x
 2162 units) and checked against the manual's lamp (2-45), switch (2-47) and solenoid/flasher (2-49)
-location drawings by an independent callout reading with jet-bumper and flipper-pivot control fits; 103 of
-the 111 checked placements agree within 0.07 and are validated. Seven reads whose leader runs on past
-where the reader stopped were corrected after a pixel trace, each with its reason in the callout seed. Projections are disclosed on each device:
-the trough optos and trough eject onto the trough kicker, the lock switches onto the lock kicker, the
-engine full-stroke optos onto the engine, the race optos and motors onto the lane ends. Lamps 53 and 68,
-which the script draws only on glow sprites, sit on the table's stacked red and green bulb meshes `L81P1`
+location drawings by an independent callout reading with jet-bumper and flipper-pivot control fits; 101 of
+the 107 checked placements agree within 0.07 and are validated. Seven reads whose leader runs on past
+where the reader stopped were corrected after a pixel trace, each with its reason in the callout seed.
+
+A photograph register (`tools/seeds/bally/corvette-1994-photo-register.json`) fits two unused boards, the wired
+undersides of six machines and the three drawings to the table's playfield picture. It measures:
+
+- the shaft holes of the three flippers, where all six flipper coils stand;
+- the cut-out of the pit stop popper (switch 36, coil 4), 0.03 behind the table's kicker;
+- twenty-three G.I. sockets, seven of them validated because two machines show a wire of the string's own
+  colours there.
+
+These parts rest on one drawing alone. The left standups 47 and 48 are validated, as the drawing draws the
+targets inside its controls and the table agrees. The trough balls 31-34 and 37, the engine optos 71 and 72,
+the lock switches 76-78, the lamps 76-78 and the flasher bulb 26 are only observed.
+
+Projections remain for the race optos and motors, which stand at the ends of the table's lanes. Lamps 53 and
+68, which the script draws only on glow sprites, sit on the table's stacked red and green bulb meshes `L81P1`
 and `L81P4`; no source says which colour is which lamp, and the pairing moves neither by more than 0.0005.
-Lamps 76-78 and the race tree 81-86 and the playfield bulb of flasher 26 have no placement: the table draws them
-only on Flasher sprites (hidden ones for the race tree) or a light parked off the playfield, and a sprite
-is a glow, not a socket; measuring them on the location drawings would place them. `spatial_placement`
-stays missing for those and for the four playfield G.I. strings (see above); `reports/spatial/bally/corvette-1994.md` lists every placement the
-drawings do not confirm.
+The race tree lamps 81-86 have no placement: the lamp drawing shows the tree only in an inset without a
+playfield frame. The Route 66 kickout (57, coil 8) stands at the table's kicker, and the drawings' callouts end
+farther right. `reports/spatial/bally/corvette-1994.md` lists every open placement with what would settle it.
 
 ## Author construction checklist
 
@@ -199,8 +223,9 @@ drawings do not confirm.
 4. Model the two race cars on 17/18/19 with start optos 51/52 and encoder pulses on 55/56 (or let
    PinMAME's models do it with mechanism bits 0 and 1).
 5. Light flasher circuits 22-28 in both places they reach, and drive the backbox G.I. from strings 2-4.
-6. Fire the lock as the table does: 2 closes `LGate`, 5 opens `GateU`, 15 ejects one locked ball; place
-   the playfield G.I. bulbs on strings 0-3 only after settling the half-swap conflict.
+6. Fire the lock as the table does: 2 closes `LGate`, 5 opens `GateU`, 15 ejects one locked ball.
+7. Light the rear G.I. bulbs from public GI 0 (left) and 1 (right) and the front ones from 2 and 3, not as the
+   retained table does.
 
 ## Sources
 
@@ -208,8 +233,11 @@ drawings do not confirm.
   Repair 16-9887, transcribed under `evidence/excerpts/bally.corvette.1994/`.
 - Pinned PinMAME `97aa922b` `src/wpc/sims/wpc/prelim/corv.c`, `src/wpc/wpc.c`, `src/wpc/core.c`,
   `src/wpc/vpintf.c`.
-- ROM service tests T.1, T.4, T.5, T.6, T.8, T.12, T.16, T.17 and T.18 on `corv_21`, summarized under
-  `evidence/runtime/wpc-security/`.
+- ROM service tests T.1, T.4, T.5, T.6, T.8, T.12, T.16, T.17 and T.18 on `corv_21`, and all of them but T.18 on
+  `corv_px4`, summarized under `evidence/runtime/wpc-security/`.
+- Williams' revision history of the Corvette ROMs, served by Planetary Pinball.
+- Photographs of two unused playfields and of six machines' undersides from Pinside, listed with their
+  addresses in the retained `provenance.json`.
 - The retained table `Corvette (Bally 1994).vpx` version 1.4.2 (SHA-256 `4b500c6b...`) and its embedded script,
   with a 1,390-file extraction manifest; the placement seed `tools/seeds/bally/corvette-1994-spatial.json`
   and the callout seed `tools/seeds/bally/corvette-1994-callouts.json`.

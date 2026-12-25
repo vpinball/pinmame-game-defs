@@ -11,19 +11,13 @@
     "y": "y/2162; 0=rear/backglass, 1=apron/player"
   },
   "drawing_callout_check": {
-    "checked": 111,
+    "checked": 107,
     "limit": 0.07,
     "not_validated": {
       "device.loop-gate.effect": {
         "callout_offset": 0.1489,
         "control_offset": 0.1244,
         "label": "16",
-        "page": "2-49"
-      },
-      "device.pit-stop-popper.effect": {
-        "callout_offset": 0.2033,
-        "control_offset": 0.1848,
-        "label": "4",
         "page": "2-49"
       },
       "device.right-rear-panel-flasher.emitter": {
@@ -44,22 +38,16 @@
         "label": "5",
         "page": "2-49"
       },
-      "switch.matrix-47.sensor": {
-        "callout_offset": 0.1214,
-        "control_offset": 0.1297,
-        "label": "47",
-        "page": "2-47"
-      },
-      "switch.matrix-48.sensor": {
-        "callout_offset": 0.1007,
-        "control_offset": 0.1092,
-        "label": "48",
-        "page": "2-47"
-      },
       "switch.matrix-57.sensor": {
-        "callout_offset": 0.1086,
+        "callout_offset": 0.1129,
         "control_offset": 0.1249,
         "label": "57",
+        "page": "2-47"
+      },
+      "switch.matrix-61.sensor": {
+        "callout_offset": 0.0702,
+        "control_offset": 0.062,
+        "label": "61",
         "page": "2-47"
       }
     },
@@ -83,9 +71,9 @@
         "locator": "Bally_1994_Corvette_Manual.pdf PDF 107, printed 2-45: Lamp Locations drawing (committed excerpt crop lamp-locations.webp)"
       },
       "2-47": {
-        "callout_fit_pairs": 32,
-        "callout_loo_max": 0.0693,
-        "callout_pairs": 35,
+        "callout_fit_pairs": 30,
+        "callout_loo_max": 0.0598,
+        "callout_pairs": 32,
         "control_loo_max": 0.0146,
         "control_rms": 0.0036,
         "controls": 5,
@@ -103,7 +91,7 @@
       "2-49": {
         "callout_fit_pairs": 18,
         "callout_loo_max": 0.0697,
-        "callout_pairs": 23,
+        "callout_pairs": 22,
         "control_loo_max": 0.0183,
         "control_rms": 0.0035,
         "controls": 5,
@@ -130,8 +118,8 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/bally/corvette-1994-callouts.json",
-    "seed_sha256": "6559d81792f66bce4565161acfafad88b1b2851969ca49a7826f010dc9f42d3b",
-    "validated": 103
+    "seed_sha256": "f739749a43a9efb63a8cb13a60335a5859415371646bea19431e53f6331eff47",
+    "validated": 101
   },
   "extraction": {
     "fail_closed": true,
@@ -144,34 +132,1178 @@
   "format": "pinmame-spatial-blockers",
   "machine_id": "bally.corvette.1994",
   "not_applicable_device_count": 65,
+  "photo_register": {
+    "limit": 0.02,
+    "open_holes": [
+      {
+        "page": "playfield-picture",
+        "part": "lamp socket whose general-illumination string no picture shows",
+        "x": 0.131,
+        "y": 0.15
+      },
+      {
+        "page": "playfield-picture",
+        "part": "lamp socket whose general-illumination string no picture shows",
+        "x": 0.13,
+        "y": 0.216
+      },
+      {
+        "page": "playfield-picture",
+        "part": "lamp socket whose general-illumination string no picture shows",
+        "x": 0.511,
+        "y": 0.088
+      },
+      {
+        "page": "playfield-picture",
+        "part": "lamp socket whose general-illumination string no picture shows",
+        "x": 0.795,
+        "y": 0.314
+      }
+    ],
+    "pages": {
+      "bare-top": {
+        "controls": 59,
+        "leave_one_out_max": 0.0111,
+        "residual_max": 0.0099
+      },
+      "bare-underside": {
+        "controls": 57,
+        "leave_one_out_max": 0.0092,
+        "residual_max": 0.0082
+      },
+      "drawing-2-45": {
+        "controls": 25,
+        "leave_one_out_max": 0.0099,
+        "residual_max": 0.0058
+      },
+      "drawing-2-47": {
+        "controls": 23,
+        "leave_one_out_max": 0.0085,
+        "residual_max": 0.006
+      },
+      "drawing-2-49": {
+        "controls": 24,
+        "leave_one_out_max": 0.0082,
+        "residual_max": 0.0074
+      },
+      "playfield-picture": {
+        "controls": 0
+      },
+      "second-board-top": {
+        "controls": 66,
+        "leave_one_out_max": 0.0157,
+        "residual_max": 0.0141
+      },
+      "underside-167047-22": {
+        "controls": 19,
+        "leave_one_out_max": 0.0124,
+        "residual_max": 0.0104
+      },
+      "underside-167047-28": {
+        "controls": 12,
+        "leave_one_out_max": 0.0163,
+        "residual_max": 0.0106
+      },
+      "underside-172814-20": {
+        "controls": 9,
+        "leave_one_out_max": 0.0155,
+        "residual_max": 0.005
+      },
+      "underside-175014-26": {
+        "controls": 14,
+        "leave_one_out_max": 0.0194,
+        "residual_max": 0.0079
+      },
+      "underside-186698-16": {
+        "controls": 18,
+        "leave_one_out_max": 0.0247,
+        "residual_max": 0.0167
+      },
+      "underside-192390-00": {
+        "controls": 13,
+        "leave_one_out_max": 0.028,
+        "residual_max": 0.0195
+      },
+      "underside-205805-35": {
+        "controls": 26,
+        "leave_one_out_max": 0.0144,
+        "residual_max": 0.0115
+      }
+    },
+    "positions": {
+      "G.I. 1 socket at the front end of the oval slot": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0072,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0084,
+            "page": "underside-167047-22"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0058,
+            "page": "underside-186698-16"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0073,
+            "page": "underside-192390-00"
+          }
+        ],
+        "enclosed": false,
+        "page": "playfield-picture",
+        "read": "G.I. 1 socket at the front end of the oval slot",
+        "x": 0.055,
+        "y": 0.355
+      },
+      "G.I. 1 socket hole behind the upper left flipper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0042,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0194,
+            "page": "underside-175014-26"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0093,
+            "page": "underside-167047-22"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0148,
+            "page": "underside-186698-16"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0089,
+            "page": "underside-192390-00"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 1 socket hole behind the upper left flipper",
+        "x": 0.067,
+        "y": 0.371
+      },
+      "G.I. 1 socket hole beside the engine, front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "underside-167047-22"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "underside-172814-20"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "underside-186698-16"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 1 socket hole beside the engine, front",
+        "x": 0.401,
+        "y": 0.133
+      },
+      "G.I. 1 socket hole beside the engine, middle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "underside-167047-22"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "underside-172814-20"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "underside-186698-16"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 1 socket hole beside the engine, middle",
+        "x": 0.39,
+        "y": 0.107
+      },
+      "G.I. 1 socket hole beside the engine, rear left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0063,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "underside-172814-20"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.014,
+            "page": "underside-186698-16"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "underside-192390-00"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 1 socket hole beside the engine, rear left",
+        "x": 0.379,
+        "y": 0.077
+      },
+      "G.I. 1 socket hole beside the engine, rear right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0043,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "underside-167047-22"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "underside-172814-20"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0131,
+            "page": "underside-186698-16"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 1 socket hole beside the engine, rear right",
+        "x": 0.417,
+        "y": 0.084
+      },
+      "G.I. 2 socket hole at the middle rollover": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "underside-167047-22"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0027,
+            "page": "underside-172814-20"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 2 socket hole at the middle rollover",
+        "x": 0.604,
+        "y": 0.097
+      },
+      "G.I. 2 socket hole at the right edge, front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0028,
+            "page": "underside-167047-28"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.007,
+            "page": "underside-167047-22"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.004,
+            "page": "underside-192390-00"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 2 socket hole at the right edge, front",
+        "x": 0.851,
+        "y": 0.621
+      },
+      "G.I. 2 socket hole at the right edge, middle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "underside-175014-26"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "underside-167047-22"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 2 socket hole at the right edge, middle",
+        "x": 0.861,
+        "y": 0.472
+      },
+      "G.I. 2 socket hole at the right rollover": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0086,
+            "page": "underside-167047-22"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0034,
+            "page": "underside-172814-20"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 2 socket hole at the right rollover",
+        "x": 0.697,
+        "y": 0.105
+      },
+      "G.I. 2 socket hole at the right standup target": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "underside-175014-26"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "underside-167047-22"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 2 socket hole at the right standup target",
+        "x": 0.845,
+        "y": 0.519
+      },
+      "G.I. 2 socket hole left of the skid pad, front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0069,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "underside-175014-26"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0066,
+            "page": "underside-186698-16"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 2 socket hole left of the skid pad, front",
+        "x": 0.733,
+        "y": 0.406
+      },
+      "G.I. 2 socket hole left of the skid pad, rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0069,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "underside-175014-26"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "underside-167047-22"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 2 socket hole left of the skid pad, rear",
+        "x": 0.756,
+        "y": 0.372
+      },
+      "G.I. 3 inlane socket hole, front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "underside-167047-28"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "underside-186698-16"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 3 inlane socket hole, front",
+        "x": 0.202,
+        "y": 0.824
+      },
+      "G.I. 3 inlane socket hole, outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0045,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0069,
+            "page": "underside-186698-16"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 3 inlane socket hole, outer",
+        "x": 0.138,
+        "y": 0.801
+      },
+      "G.I. 3 socket hole at the left slingshot, front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "underside-167047-28"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside-186698-16"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 3 socket hole at the left slingshot, front",
+        "x": 0.192,
+        "y": 0.76
+      },
+      "G.I. 3 socket hole at the left slingshot, rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0064,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0076,
+            "page": "underside-175014-26"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "underside-167047-28"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 3 socket hole at the left slingshot, rear",
+        "x": 0.161,
+        "y": 0.71
+      },
+      "G.I. 3 socket hole at the left standup bank, front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0056,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0081,
+            "page": "underside-167047-22"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 3 socket hole at the left standup bank, front",
+        "x": 0.103,
+        "y": 0.57
+      },
+      "G.I. 3 socket hole at the left standup bank, rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "underside-167047-22"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 3 socket hole at the left standup bank, rear",
+        "x": 0.112,
+        "y": 0.544
+      },
+      "G.I. 4 inlane socket hole, front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0047,
+            "page": "underside-167047-28"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0051,
+            "page": "underside-192390-00"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 4 inlane socket hole, front",
+        "x": 0.678,
+        "y": 0.825
+      },
+      "G.I. 4 inlane socket hole, outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "underside-192390-00"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 4 inlane socket hole, outer",
+        "x": 0.744,
+        "y": 0.805
+      },
+      "G.I. 4 socket hole at the right slingshot, front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "underside-175014-26"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "underside-167047-28"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 4 socket hole at the right slingshot, front",
+        "x": 0.683,
+        "y": 0.765
+      },
+      "G.I. 4 socket hole at the right slingshot, rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0101,
+            "page": "underside-205805-35"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "underside-175014-26"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0066,
+            "page": "underside-167047-28"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "G.I. 4 socket hole at the right slingshot, rear",
+        "x": 0.725,
+        "y": 0.718
+      },
+      "left flipper shaft hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0068,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0072,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0071,
+            "page": "drawing-2-47"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "left flipper shaft hole",
+        "x": 0.271,
+        "y": 0.848
+      },
+      "pit stop popper cut-out": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "drawing-2-47"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-underside",
+        "read": "pit stop popper cut-out",
+        "x": 0.397,
+        "y": 0.23
+      },
+      "right flipper shaft hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "bare-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "second-board-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "drawing-2-47"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-picture",
+        "read": "right flipper shaft hole",
+        "x": 0.607,
+        "y": 0.848
+      },
+      "upper left flipper shaft hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "bare-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "second-board-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-underside",
+        "read": "upper left flipper shaft hole",
+        "x": 0.097,
+        "y": 0.455
+      }
+    },
+    "read_on_one_drawing": {
+      "lamp 76": {
+        "enclosed": false,
+        "page": "drawing-2-45",
+        "read": "callout 76, leader end",
+        "x": 0.051,
+        "y": 0.457
+      },
+      "lamp 77": {
+        "enclosed": false,
+        "page": "drawing-2-45",
+        "read": "callout 77, leader end",
+        "x": 0.048,
+        "y": 0.41
+      },
+      "lamp 78": {
+        "enclosed": false,
+        "page": "drawing-2-45",
+        "read": "callout 78, leader end",
+        "x": 0.056,
+        "y": 0.358
+      },
+      "solenoid 26": {
+        "enclosed": false,
+        "page": "drawing-2-49",
+        "read": "callout 26, arrow tip",
+        "x": 0.226,
+        "y": 0.077
+      },
+      "switch 31": {
+        "enclosed": true,
+        "page": "drawing-2-47",
+        "read": "callout 31, drawn ball",
+        "x": 0.806,
+        "y": 0.89
+      },
+      "switch 32": {
+        "enclosed": true,
+        "page": "drawing-2-47",
+        "read": "callout 32, drawn ball",
+        "x": 0.736,
+        "y": 0.905
+      },
+      "switch 33": {
+        "enclosed": true,
+        "page": "drawing-2-47",
+        "read": "callout 33, drawn ball",
+        "x": 0.669,
+        "y": 0.924
+      },
+      "switch 34": {
+        "enclosed": false,
+        "page": "drawing-2-47",
+        "read": "callout 34, drawn ball",
+        "x": 0.603,
+        "y": 0.943
+      },
+      "switch 37": {
+        "enclosed": false,
+        "page": "drawing-2-47",
+        "read": "callout 37, drawn ball",
+        "x": 0.875,
+        "y": 0.872
+      },
+      "switch 47": {
+        "enclosed": true,
+        "page": "drawing-2-47",
+        "read": "middle left standup target",
+        "x": 0.139,
+        "y": 0.565
+      },
+      "switch 48": {
+        "enclosed": true,
+        "page": "drawing-2-47",
+        "read": "front left standup target",
+        "x": 0.127,
+        "y": 0.593
+      },
+      "switch 71": {
+        "enclosed": true,
+        "page": "drawing-2-47",
+        "read": "callout 71, arrow tip",
+        "x": 0.24,
+        "y": 0.196
+      },
+      "switch 72": {
+        "enclosed": true,
+        "page": "drawing-2-47",
+        "read": "callout 72, arrow tip",
+        "x": 0.303,
+        "y": 0.192
+      },
+      "switch 76": {
+        "enclosed": true,
+        "page": "drawing-2-47",
+        "read": "callout 76, arrow tip",
+        "x": 0.184,
+        "y": 0.293
+      },
+      "switch 77": {
+        "enclosed": true,
+        "page": "drawing-2-47",
+        "read": "callout 77, arrow tip",
+        "x": 0.169,
+        "y": 0.263
+      },
+      "switch 78": {
+        "enclosed": true,
+        "page": "drawing-2-47",
+        "read": "callout 78, arrow tip",
+        "x": 0.21,
+        "y": 0.236
+      }
+    },
+    "retained_artifacts": {
+      "directory": "corvette-1994/bare-boards-and-undersides",
+      "manifest_sha256": "ef7914ee83a751c03937ca56b9f500fd2bc989283eaf97587b7f02eeacd9a7b2"
+    },
+    "seed": "tools/seeds/bally/corvette-1994-photo-register.json",
+    "seed_sha256": "d27ca8208f99af53069f83a6b757f6ebf2e6a6717f1312be9aa58716e7ba27a6"
+  },
   "placement_status": {
     "candidate": [],
     "observed": [
       "device.left-race-enable",
       "device.loop-gate",
-      "device.lower-left-flipper-hold",
-      "device.lower-left-flipper-power",
-      "device.lower-right-flipper-hold",
-      "device.lower-right-flipper-power",
-      "device.pit-stop-popper",
       "device.right-race-enable",
       "device.right-rear-panel-flasher",
       "device.route-66-kickout",
-      "device.upper-left-flipper-hold",
-      "device.upper-left-flipper-power",
+      "device.zr-1-underside-flasher",
       "device.zr-1-up-rev-gate",
+      "gi.string-1",
+      "gi.string-2",
+      "gi.string-3",
+      "gi.string-4",
+      "lamp.matrix-76",
+      "lamp.matrix-77",
+      "lamp.matrix-78",
       "switch.matrix-31",
       "switch.matrix-32",
       "switch.matrix-33",
       "switch.matrix-34",
       "switch.matrix-37",
-      "switch.matrix-47",
-      "switch.matrix-48",
       "switch.matrix-51",
       "switch.matrix-52",
       "switch.matrix-55",
       "switch.matrix-56",
       "switch.matrix-57",
+      "switch.matrix-61",
       "switch.matrix-71",
       "switch.matrix-72",
       "switch.matrix-76",
@@ -187,12 +1319,19 @@
       "device.kickback",
       "device.left-jet",
       "device.left-slingshot",
+      "device.lower-left-flipper-hold",
+      "device.lower-left-flipper-power",
+      "device.lower-right-flipper-hold",
+      "device.lower-right-flipper-power",
+      "device.pit-stop-popper",
       "device.right-jet",
       "device.right-ramps-flasher",
       "device.right-slingshot",
       "device.right-standup-flasher",
       "device.trough-eject",
       "device.upper-left-flipper-flasher",
+      "device.upper-left-flipper-hold",
+      "device.upper-left-flipper-power",
       "device.zr-1-lockup",
       "device.zr-1-low-rev-gate",
       "device.zr-1-ramp-flasher",
@@ -264,8 +1403,9 @@
       "switch.matrix-44",
       "switch.matrix-45",
       "switch.matrix-46",
+      "switch.matrix-47",
+      "switch.matrix-48",
       "switch.matrix-58",
-      "switch.matrix-61",
       "switch.matrix-62",
       "switch.matrix-63",
       "switch.matrix-64",
@@ -284,36 +1424,29 @@
     ]
   },
   "projection_classes": {
-    "gi": "None: the retained table's G.I. collections disagree with the manual's and the ROM's string names on which half of the playfield each string lights (see the conflict), so strings 0-3 have no placement; string 4 lights the backbox title only and is not applicable.",
-    "lamp": "The script-bound Light's own centre, validated where the lamp drawing's callout agrees. 53 and 68, which the script draws only on glow sprites, sit on the table's stacked pair of bulb meshes L81P1 and L81P4 (the colour-to-lamp pairing is unsourced and moves neither by more than 0.0005). The lamps the script draws only on Flasher sprites with no bulb model (76-78 and the hidden race tree sprites 81-86) have no placement, because a sprite is a glow and not a socket; the race tree is drawn only in the lamp drawing's separate inset. The cabinet button lamps 87 and 88 are not applicable.",
-    "solenoid": "The object the solenoid callback moves or lights (trough kicker, gates, kickback plunger, popper and kickout kickers, lock eject kicker Kicker3, diverter wall, flippers, flasher Lights) or, for the slingshots and jet bumpers, the object that fires the coil; the race motors 18/19 are projected onto each car's lane start. The flasher circuits 22-25 and 27 carry a backbox bulb as well; only the playfield bulb is placed. 26 has no placement: the script lights only a glow sprite and a light parked off the playfield. Validated where the solenoid drawing's callout agrees.",
-    "switch": "The retained table's object for the switch (trigger, gate, target, kicker, bumper, slingshot wall or rubber wall), chosen by what the script binds, observed and validated where the switch drawing's own callout agrees. Projections, where the table has no object at the switch: the trough optos 31-34 and the trough eject opto 37 onto the trough kicker BallRelease (the table's trough is a virtual ball stack); the lock switches 76-78 onto the lock kicker Kicker1; the engine full-stroke optos 71/72 onto the engine primitive EngineP; the race start optos 51/52 onto each car primitive's start point and the encoders 55/56 onto each lane's finish end (the script's finish constants)."
+    "gi": "The socket holes of the bare boards whose string the wires on six machines' undersides name (evidence/excerpts/bally.corvette.1994/gi-sockets-and-wires.md): six for string 1, seven for string 2, six for string 3 and four for string 4. A socket is validated where a wire of the string's own colours reaches it on two machines. The table swaps the front and rear halves of the strings, a defect of that table. String 5 (public G.I. 4) lights the backbox title only and is not applicable.",
+    "lamp": "The script-bound Light's own centre, validated where the lamp drawing's callout agrees. 53 and 68, which the script draws only on glow sprites, sit on the table's stacked pair of bulb meshes L81P1 and L81P4 (the colour-to-lamp pairing is unsourced and moves neither by more than 0.0005). The side pipe lamps 76-78 are read at their callouts' ends on the lamp drawing alone and only observed. The race tree lamps 81-86 have no placement: the script draws them on hidden sprites, and the lamp drawing shows the tree only in a separate inset. The cabinet button lamps 87 and 88 are not applicable.",
+    "solenoid": "The object the solenoid callback moves or lights (trough kicker, gates, kickback plunger, kickout kicker, lock eject kicker Kicker3, diverter wall, flasher Lights) or, for the slingshots and jet bumpers, the object that fires the coil; the race motors 18/19 are projected onto each car's lane start. The flasher circuits 22-25 and 27 carry a backbox bulb as well; only the playfield bulb is placed. The flipper coils stand at the shaft holes and the popper coil (4) at its cut-out, measured on the bare boards. 26 is read at its callout's arrow end on the solenoid drawing alone and only observed. The rest is validated where the solenoid drawing's callout agrees.",
+    "switch": "The retained table's object for the switch (trigger, gate, target, bumper, slingshot wall or rubber wall), chosen by what the script binds, validated where the switch drawing's own callout agrees. The pit stop popper (36) is measured at its cut-out on the bare boards. The left standups 47 and 48 are read at the targets that the switch drawing draws, validated on that drawing and the table's targets. Read on the switch drawing alone and only observed: the trough balls 31-34 and 37 at the drawn balls, the engine's full-stroke optos 71 and 72 and the lock switches 76-78 at their callouts' arrow ends. Projections: the race start optos 51/52 onto each car primitive's start point and the encoders 55/56 onto each lane's finish end (the script's finish constants)."
   },
-  "promotion_decision": "partial: the four playfield G.I. strings have no placement while the table and the manual disagree on which bulbs each string lights, and nine sprite-only lamps and the playfield bulb of flasher circuit 26 have no socket in the table; every other fitted playfield device has an observed or validated placement or a controlled not-applicable record.",
+  "promotion_decision": "partial: the race tree lamps have no placement, the placements listed under the unresolved geometry are only observed, and the general illumination list is not complete; every other fitted playfield device has a validated placement, an observed one that the drawings do not confirm, or a controlled not-applicable record.",
   "source_hashes": {
     "amendment_sha256": "7f37f597ef259c9da3a976eeb22a9321ac287e1abe6c536415a666fbc5ee9d42",
-    "callout_seed_sha256": "6559d81792f66bce4565161acfafad88b1b2851969ca49a7826f010dc9f42d3b",
+    "callout_seed_sha256": "f739749a43a9efb63a8cb13a60335a5859415371646bea19431e53f6331eff47",
     "embedded_script_sha256": "d30534b6664ed214a3c8b33597ab1021bcc66e979363611e218d4fccb35e5bb5",
     "manual_sha256": "60a87faf6ef22fec895f5c5adde5a92bff731e34d54fb838af1b29d3bd428e34",
     "spatial_seed_sha256": "a6d1039c94516b55a3509721878c7d38baad4ec8989449842c5fbf58a0d903a9",
     "table_sha256": "4b500c6b33b280b0076e49b2e817fad2d1131095efeb57fd58bd160b7d8a010c"
   },
   "unresolved_geometry": [
-    "General illumination strings 0-3 (public GI 0-3): the table drives its lower bulbs from GI 0/1 and its upper bulbs from GI 2/3, the reverse of the manual's and the ROM's names, and no retained source assigns individual bulbs to a string, so no string has a placement until a physical machine's T.6 test settles it.",
-    "The trough, lock, engine full-stroke and race-track optos are projections onto the nearest table object that models their mechanism, not observed sockets; their placements stay observed and are not checked against the drawings.",
-    "Lamps 76-78 and 81-86 and the playfield bulb of flasher circuit 26 have no placement: the table draws them only on Flasher sprites (hidden ones for the race tree) or a light parked off the playfield, and the race tree appears only in the lamp drawing's inset, which has no playfield frame. Measuring them on the location drawings would place them.",
+    "General illumination strings 1-4 (public GI 0-3): twenty-three sockets are placed, seven of them validated. Four more sockets stand in the board and no picture shows their string, and the bulbs above the playfield, on the plastics and ramps, are not placed. Resolution path: a machine photographed from above in T.6 with one string dimmed at a time, or an underside with the cables moved aside.",
+    "The trough balls 31-34 and 37 stand at the balls that the switch drawing draws; 31, 32 and 33 lie inside its controls, but nothing else shows the optos. The engine optos 71 and 72, the lock switches 76-78, the lamps 76-78 and the flasher bulb 26 stand where their callouts end on one drawing. Resolution path: photographs of the trough, the engine assembly and the side pipes on the board.",
+    "The race start optos, the encoders and the race motors stand at the table's lanes. The race tree lamps 81-86 have no placement: the lamp drawing shows the tree only in an inset without a playfield frame. Resolution path: a photograph of the race track and the tree from above.",
+    "The Route 66 kickout (switch 57 and coil 8) stands at the table's kicker; the drawings' callouts end 0.12 and 0.18 farther right. Resolution path: a photograph of the back panel's kick-out assembly.",
     "Placements the switch and solenoid drawings do not confirm keep their observed status; the drawing callout check lists them with the distance or reason."
   ],
   "version": 1,
   "without_placements": [
-    "device.zr-1-underside-flasher",
-    "gi.string-1",
-    "gi.string-2",
-    "gi.string-3",
-    "gi.string-4",
-    "lamp.matrix-76",
-    "lamp.matrix-77",
-    "lamp.matrix-78",
     "lamp.matrix-81",
     "lamp.matrix-82",
     "lamp.matrix-83",
