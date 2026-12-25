@@ -2,13 +2,15 @@
 
 Each test pins one fact against the evidence that decided it: the ROM's own service tests for names and addresses,
 pinned PinMAME for the numbering, the flipper copy and the auxiliary flashers, the scripts for bindings, and the bare
-playfield scan and the underside photograph for the validated positions. A regression names the fact that broke.
+playfield scan, a second bare board and the undersides for the validated positions. A regression names the fact that broke.
 """
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -22,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
+import big_hurt_register  # noqa: E402
 import curate_big_hurt  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
 
@@ -52,6 +55,16 @@ PARTS = {
 FROM_THE_SCAN = {"Light85": (0.5688, 0.4109), "Light86": (0.6162, 0.4307), "Light87": (0.6667, 0.4525)}
 # The inserts whose lamp socket or lamp board both readings of the underside photograph show.
 SOCKETS = {f"Light{number}" for number in (0, 31, 32, 35, 36, 37, 52, 54, 55, 56, 57, 60, 61, 70, 71, 80, 81, 87)}
+# What the photographs of a second bare board and five more machines measure.
+MEASURED_BULBS = {1, 4, 6, 9, 10, 12, 14, 17, 18, 19, 24}
+MEASURED = {
+	**{f"device.tilt-relay-t.emitter.{number}": None for number in MEASURED_BULBS},
+	**{f"lamp.matrix-{number}.emitter": f"Light{number}" for number in (5, 24, 26, 27, 33, 34, 51, 53, 66, 67, 76, 77, 84, 85, 86)},
+	"lamp.aux-123.emitter": "F4", "device.pop-bumper-area-flasher.emitter": "F22", "switch.matrix-14.sensor": "Slot1", "switch.matrix-24.sensor": "Drain",
+	"device.shooter-lane-kicker.effect": "sw20", "device.outhole-kicker.effect": "Drain",
+}
+# How far a measured part lies from the retained table's object, where that is more than 0.02.
+FAR = {"switch.matrix-24.sensor": 0.0628, "device.outhole-kicker.effect": 0.0628, "device.shooter-lane-kicker.effect": 0.0238, "lamp.matrix-85.emitter": 0.0239, "lamp.matrix-86.emitter": 0.0228}
 
 
 def load(path: Path) -> dict:
@@ -87,6 +100,9 @@ class BigHurtDefinitionTests(unittest.TestCase):
 		cls.runs = cls.runtime["runtime"]["observations"]["runs"]
 		cls.named = cls.runtime["runtime"]["observations"]["named_output_addresses"]
 		cls.checks = curate_big_hurt.board_checks()
+		cls.photo_seed = big_hurt_register.load()
+		cls.photo_result = big_hurt_register.measure(cls.photo_seed, curate_big_hurt.board_fit())
+		cls.measured = big_hurt_register.places(cls.photo_result)
 
 	def placements(self, device: dict) -> list[dict]:
 		return (device.get("spatial") or {}).get("placements", [])
@@ -195,7 +211,9 @@ class BigHurtDefinitionTests(unittest.TestCase):
 			for placement in self.placements(device):
 				ids.append(placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
-				if placement["provenance"]["status"] == "validated":
+				if placement["id"] in self.measured:
+					self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
+				elif placement["provenance"]["status"] == "validated":
 					self.assertIn((placement["x"], placement["y"]), points, placement["id"])
 					validated.add(points[(placement["x"], placement["y"])])
 		self.assertEqual(len(ids), len(set(ids)))
@@ -225,7 +243,13 @@ class BigHurtDefinitionTests(unittest.TestCase):
 				placements = [(placement["x"], placement["y"]) for placement in self.placements(device)]
 				if placements:
 					parts = curate_big_hurt.GI_BULBS if key == ("solenoid", 31) else (PARTS.get(key, f"Light{address}" if group == "lamp" else f"sw{address}"),)
-					if placements != [FROM_THE_SCAN.get(part, curate_big_hurt.norm(*points[part][1:])) for part in parts]:
+					wanted = [FROM_THE_SCAN.get(part, curate_big_hurt.norm(*points[part][1:])) for part in parts]
+					for index, item in enumerate(self.placements(device)):
+						if item["id"] in self.measured and index < len(wanted):
+							place = (self.measured[item["id"]]["x"], self.measured[item["id"]]["y"])
+							if math.dist(place, curate_big_hurt.norm(*points[parts[index]][1:])) < FAR.get(item["id"], 0.02) + 0.0005:
+								wanted[index] = place
+					if placements != wanted:
 						errors.append(f"{key} is not at {', '.join(parts)}")
 		return errors
 
@@ -363,17 +387,68 @@ class BigHurtDefinitionTests(unittest.TestCase):
 					self.assertEqual([address], self.overclaimed(changed))
 		self.assertEqual(24, len(self.placements(self.solenoids[31])))
 		self.assertNotIn("quantity", self.solenoids[31])
-		self.assertEqual({"observed"}, {p["provenance"]["status"] for p in self.placements(self.solenoids[31])})
+		self.assertEqual(MEASURED_BULBS, {int(p["id"].rsplit(".", 1)[1]) for p in self.placements(self.solenoids[31]) if p["provenance"]["status"] == "validated"})
+		self.assertEqual("observed", self.solenoids[31]["spatial"]["status"])
 		for coil, lamp in ((20, 82), (21, 83)):
 			(flasher,), (insert,) = self.placements(self.solenoids[coil]), self.placements(self.lamps[lamp])
 			self.assertEqual((insert["x"], insert["y"]), (flasher["x"], flasher["y"]))
 			self.assertEqual("observed", flasher["provenance"]["status"])
 
 	def test_coils_sit_on_the_part_they_move(self) -> None:
-		for coil, switch in ((1, 10), (2, 11), (3, 12), (4, 13), (5, 20), (6, 21), (7, 110), (8, 17), (9, 7), (10, 17), (11, 27), (13, 22), (28, 14), (29, 24)):
+		for coil, switch in ((1, 10), (2, 11), (3, 12), (4, 13), (6, 21), (7, 110), (8, 17), (9, 7), (10, 17), (11, 27), (13, 22), (29, 24)):
 			with self.subTest(coil=coil):
 				(a,), (b,) = self.placements(self.solenoids[coil]), self.placements(self.switches[switch])
 				self.assertEqual((a["x"], a["y"]), (b["x"], b["y"]))
+
+	def test_the_photographs_settle_these_parts_and_no_more(self) -> None:
+		self.assertEqual(set(MEASURED), set(self.measured))
+		located = {placement["id"]: placement for device in self.definition["inputs"] + self.definition["outputs"] for placement in self.placements(device)}
+		for name, place in self.measured.items():
+			self.assertEqual((place["x"], place["y"], "validated"), (located[name]["x"], located[name]["y"], located[name]["provenance"]["status"]), name)
+			if MEASURED[name]:
+				table = curate_big_hurt.norm(*curate_big_hurt.object_point(MEASURED[name]))
+				self.assertAlmostEqual(FAR.get(name, math.dist((place["x"], place["y"]), table)), math.dist((place["x"], place["y"]), table), delta=0.0005, msg=name)
+				if name not in FAR:
+					self.assertLessEqual(math.dist((place["x"], place["y"]), table), 0.02, name)
+		self.assertEqual({
+			*(f"switch.matrix-{address}.sensor" for address in (12, 13, 20, 21, 22, 23, 80, 81, 87, 90, 91, 97, 100, 101, 110, 117)),
+			*(f"lamp.matrix-{address}.emitter" for address in (2, 3, 4, 6, 7, 10, 20, 21, 22, 23, 25, 30, 40, 41, 50, 65, 75, 82, 83, 91, 92, 93)),
+			*(f"lamp.aux-{address}.emitter" for address in (120, 122, 125, 126, 127)),
+			*(f"device.tilt-relay-t.emitter.{number}" for number in set(range(1, 25)) - MEASURED_BULBS),
+			"device.center-ramp-lift.effect", "device.shooter-lane-ramp-lift.effect", "device.right-plunger-gate.effect", "device.top-ball-gate.effect",
+			"device.glove-motor-relay-b.effect", "device.ball-release.effect", "device.left-dome-flasher-cardholder.emitter",
+			"device.right-dome-flasher-cardholder.emitter", "device.home-run-flasher.emitter", "device.grand-slam-flasher.emitter",
+		}, {name for name, placement in located.items() if placement["provenance"]["status"] == "observed"})
+
+	def test_parts_beyond_the_controls_rest_on_two_boards(self) -> None:
+		pages = self.photo_seed["pages"]
+		beyond = {name for name, item in self.photo_result["positions"].items() if not item["enclosed"]}
+		self.assertEqual({
+			*(f"device.tilt-relay-t.emitter.{number}" for number in (12, 14, 17)), *(f"lamp.matrix-{number}.emitter" for number in (5, 26, 27, 53, 84)),
+			"device.pop-bumper-area-flasher.emitter", "device.shooter-lane-kicker.effect",
+		}, beyond)
+		for name in beyond:
+			claim = self.photo_result["positions"][name]["extrapolation"]
+			self.assertEqual(2, len({pages[key]["board"] for key in claim["pages"]}), name)
+			self.assertLessEqual(claim["disagreement"], 0.02)
+
+	def test_the_photograph_register_refuses_moved_reads(self) -> None:
+		def refused(change, message: str) -> None:
+			seed = copy.deepcopy(self.photo_seed)
+			change(seed)
+			with self.assertRaisesRegex(ValueError, message):
+				big_hurt_register.measure(seed, curate_big_hurt.board_fit())
+
+		def shift(page: str, read: str, pixels: float):
+			def change(seed: dict) -> None:
+				seed["pages"][page]["reads"][read]["pixel"][0] += pixels
+			return change
+
+		refused(shift("underside-dt", "lever-14", 40), "matrix-14")
+		refused(shift("underside-kq-rear", "gi-9", 80), "emitter.9")
+		refused(shift("board-ch", "lamp-51", 90), "matrix-51")
+		refused(lambda seed: seed["positions"]["lamp.matrix-84.emitter"].pop("extrapolation"), "matrix-84")
+		refused(lambda seed: seed["positions"].update({"device.outhole-kicker.effect": seed["positions"]["switch.matrix-24.sensor"]}) or shift("underside-dt", "lever-24", 60)(seed), "matrix-24|outhole")
 
 	def test_mechanisms_name_existing_devices(self) -> None:
 		known = {device["id"] for device in self.definition["inputs"] + self.definition["outputs"]}
@@ -505,6 +580,26 @@ class BigHurtRetainedEvidenceTests(unittest.TestCase):
 			path = root / source["uri"][len(prefix):]
 			self.assertTrue(path.is_file(), f"the configured root lacks {path}")
 			self.assertEqual(source["sha256"], hashlib.sha256(path.read_bytes()).hexdigest(), source["id"])
+
+	def test_the_measured_photographs_are_retained(self) -> None:
+		roots = {root: Path(os.environ[variable]) for root, variable in big_hurt_register.ROOT_VARIABLES.items() if os.environ.get(variable)}
+		if len(roots) != 2 or not (roots["review-artifacts"] / curate_big_hurt.MEASURED_DIRECTORY).is_dir():
+			self.skipTest("the retained Big Hurt photographs are not present")
+		seed = big_hurt_register.load()
+		directory = roots["review-artifacts"] / curate_big_hurt.MEASURED_DIRECTORY
+		manifest = (directory / "manifest.json").read_bytes()
+		self.assertEqual(curate_big_hurt.MEASURED_MANIFEST_SHA256, hashlib.sha256(manifest).hexdigest())
+		files = {entry["path"]: entry["sha256"] for entry in json.loads(manifest)["files"]}
+		for name, digest in files.items():
+			self.assertEqual(digest, hashlib.sha256((directory / name).read_bytes()).hexdigest(), name)
+		big_hurt_register.verify_images(seed, roots)
+		pages = seed["pages"].values()
+		self.assertEqual(set(files) - {"README.md", "reads.json"}, {page["image"]["path"].rsplit("/", 1)[1] for page in pages if page["image"]["root"] == "review-artifacts"})
+		self.assertEqual([curate_big_hurt.UNDERSIDE_SHA256], [page["image"]["sha256"] for page in pages if page["image"]["root"] == "manuals"])
+		for crop, read in json.loads((directory / "reads.json").read_bytes())["crops"].items():
+			if read["used"]:
+				self.assertIn(read["part"], seed["pages"][read["picture"]]["reads"], crop)
+				self.assertLessEqual(read["distance"], 0.012, crop)
 
 
 if __name__ == "__main__":
