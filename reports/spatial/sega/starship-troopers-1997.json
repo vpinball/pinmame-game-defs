@@ -3959,7 +3959,7 @@
     "source_ref": "vpx-extraction.starship-troopers-vpw-2-0",
     "total_bytes": 203950490
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "machine_id": "sega.starship-troopers.1997",
   "not_applicable_inputs": {
     "cabinet_or_service": [
@@ -4106,7 +4106,8 @@
   "omitted_outputs": [],
   "placement_count": 214,
   "placement_status_counts": {
-    "validated": 214
+    "observed": 2,
+    "validated": 212
   },
   "projections": {
     "brain bug": "The coil Q7 and the switches 37, 38 and 39 are recorded at the middle of the Brain Bug Assembly. The three switches sit on that assembly, up to 0.1 from its middle by their numbers on DR. 5.",
@@ -4117,6 +4118,7 @@
     "warrior bug motor": "The four stepper phases are one motor, recorded on the rear wall of the bug's track where the assembly drawing mounts it; DR. 7 prints their numbers along the track.",
     "warrior bug target": "The target 35 rides the bug; it is recorded with the carriage at the front end of its travel, as DR. 5 draws it."
   },
+  "promotion_decision": "Not promoted: the two light reflectors above the playfield can be turned and stand differently on the owners' machines, so their places are observed only. Every other placement is confirmed by a second source.",
   "resolved_input_addresses": [
     9,
     10,
@@ -4610,7 +4612,16 @@
     "spatial_seed_sha256": "8091cb33ccb10378e6b453fb86a886a660d3c953b52dcde28ece07f00a8c25a8",
     "table_sha256": "0d7020ac848dc66f12d5faf2a12961bde69a606d154511947755bd0ac9b4731a"
   },
-  "status": "validated",
-  "unresolved": [],
+  "status": "partial",
+  "unresolved_geometry": [
+    {
+      "id": "gi.relay.emitter.32",
+      "reason": "Left spotlight: held by a bracket, so it can be turned. It was measured on 3 machines, up to 0.037 apart; the limit is 0.045. The machines stand 0.034 (machine 211664), 0.056 (machine 226103), 0.038 (machine topic) from the place (0.111, 0.388). The read of machine 226103 is weak: its other photograph disagrees with it. The mounting isn't measured. Its place is therefore observed only. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting."
+    },
+    {
+      "id": "gi.relay.emitter.33",
+      "reason": "Right spotlight: held by a bracket, so it can be turned. It stands differently on 3 machines, up to 0.126 apart; the limit is 0.045. The machines stand 0.007 (machine 223155), 0.124 (machine 226103), 0.009 (machine topic) from the place (0.862, 0.449). The mounting isn't measured. Its place is therefore observed only. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting."
+    }
+  ],
   "version": 1
 }

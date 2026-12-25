@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+import aimed_lamps
 import photo_camera_stability
 import starship_troopers_spatial as spatial_evidence
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
@@ -26,10 +27,11 @@ from drawing_callouts import placements_of
 ROOT = Path(__file__).resolve().parents[1]
 
 MACHINE_ID = "sega.starship-troopers.1997"
-STALE_PARTIAL_PATH = ROOT / "machines/partial/sega/starship-troopers-1997.json"
-DEFINITION_PATH = ROOT / "machines/author-ready/sega/starship-troopers-1997.json"
+AUTHOR_READY_PATH = ROOT / "machines/author-ready/sega/starship-troopers-1997.json"
+DEFINITION_PATH = ROOT / "machines/partial/sega/starship-troopers-1997.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/sega/starship-troopers-1997.md"
 KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/sega/starship-troopers-1997.md"
+REFLECTORS = "tools/seeds/sega/starship-troopers-1997-aimed-lamps.json"
 SPATIAL_SEED_PATH = ROOT / "tools/seeds/sega/starship-troopers-1997-spatial.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/sega/starship-troopers-1997.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/sega/starship-troopers-1997.md"
@@ -1683,6 +1685,10 @@ def table_definition() -> dict[str, Any]:
 def build() -> dict[str, Any]:
 	definition = table_definition()
 	spatial_evidence.apply(definition, ROOT)
+	aimed_lamps.apply(next(device for device in definition["outputs"] if device["id"] == "gi.relay"), REFLECTORS)
+	definition["sources"].append(aimed_lamps.source(REFLECTORS))
+	definition["coverage"].update({"status": "partial", "missing": ["spatial_placement"]})
+	definition["coverage"]["dimensions"]["spatial_placement"] = "observed"
 	return definition
 
 
@@ -1760,7 +1766,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	statuses = [item["provenance"]["status"] for item in placements]
 	reasons = sorted({device["spatial"]["reason"] for device in inputs + outputs if (device.get("spatial") or {}).get("status") == "not_applicable"})
 	return {
-		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID, "status": "validated",
+		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID, "status": "partial",
 		"coordinate_convention": {
 			"space": "playfield", "source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
 			"x": f"x/{PLAYFIELD_WIDTH:g}; 0=left, 1=right", "y": f"y/{PLAYFIELD_HEIGHT:g}; 0=rear/backglass, 1=apron/player",
@@ -1781,7 +1787,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"not_applicable_outputs": {reason: _addresses(outputs, reason) for reason in reasons if _addresses(outputs, reason)},
 		"omitted_outputs": sorted(device["id"] for device in outputs if device.get("spatial") is None),
 		"projections": PROJECTIONS,
-		"unresolved": [],
+		"unresolved_geometry": aimed_lamps.unresolved(REFLECTORS),
+		"promotion_decision": "Not promoted: the two light reflectors above the playfield can be turned and stand differently on the owners' machines, so their places are observed only. Every other placement is confirmed by a second source.",
 		"evidence": spatial_evidence.summary(ROOT, placements_of(table_definition())),
 	}
 
@@ -1797,7 +1804,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	loose = [name for name in views["parts"] if name.startswith(("dome", "nuke")) and moves[name]["worst"] > views["limit"]]
 	lines = [
 		"# Starship Troopers (Sega, 1997) spatial review", "",
-		f"Status: {report['status']}. The machine record is `author_ready` at `{DEFINITION_PATH.relative_to(ROOT).as_posix()}`.", "",
+		f"Status: {report['status']}. The machine record is `partial` at `{DEFINITION_PATH.relative_to(ROOT).as_posix()}`. {report['promotion_decision']}", "",
 		f"The coordinates start from the retained table, SHA-256 `{TABLE_SHA256}`, whose embedded script (SHA-256 `{SCRIPT_SHA256}`) binds its objects "
 		f"to addresses. Bounds are `{TABLE_BOUNDS}`; a table coordinate is x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g}, rounded to at most six places. "
 		"Every placement is then checked against the machine.", "",
@@ -1841,6 +1848,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines += [f"- {text}" for text in views["missed_parts"].values()]
 	lines += ["", "## Projections", ""]
 	lines += [f"- **{name.capitalize()}.** {text}" for name, text in report["projections"].items()]
+	lines += ["", "## Open", ""] + [f"- `{item['id']}`: {item['reason']}" for item in report["unresolved_geometry"]]
 	lines += [
 		"", "## Counts", "",
 		f"- Placements: {report['placement_count']} ({', '.join(f'{name} {count}' for name, count in report['placement_status_counts'].items())})",
@@ -1861,9 +1869,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 
 # --- Generation ----------------------------------------------------------------------------------------
 def generate(root: Path = ROOT) -> Path:
-	if STALE_PARTIAL_PATH.exists():
-		raise RuntimeError(f"Refusing to write beside a partial Starship Troopers artifact: {STALE_PARTIAL_PATH}")
 	definition = build()
+	AUTHOR_READY_PATH.unlink(missing_ok=True)
 	write_json(DEFINITION_PATH, definition)
 	report = build_spatial_report(definition)
 	write_json(SPATIAL_REPORT_PATH, report)
@@ -1874,8 +1881,8 @@ def generate(root: Path = ROOT) -> Path:
 
 
 def check(root: Path = ROOT) -> None:
-	if STALE_PARTIAL_PATH.exists():
-		raise RuntimeError(f"Stale Starship Troopers partial artifact: {STALE_PARTIAL_PATH}")
+	if AUTHOR_READY_PATH.exists():
+		raise RuntimeError(f"Stale author-ready Starship Troopers artifact: {AUTHOR_READY_PATH}")
 	definition = build()
 	report = build_spatial_report(definition)
 	expected = (

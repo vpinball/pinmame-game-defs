@@ -1,8 +1,8 @@
 # Starship Troopers (Sega, 1997)
 
-Coverage: **author ready - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and
-recreation note is source-reconciled, and every playfield placement is confirmed by a second source: the manual's drawings,
-a photographed bare board, or photographs of owners' machines**
+Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and recreation
+note is source-reconciled, and every playfield placement but those of the two light reflectors is confirmed by a second
+source: the manual's drawings, a photographed bare board, or photographs of owners' machines**
 
 ## Identity and evidence precedence
 
@@ -190,6 +190,15 @@ Limits of the measurements:
 - insert lamps are recorded at the insert, and each LED segment at its own centre;
 - the two bulbs on the upright plastic and the two light reflectors stand high above the board and were located on photographs taken
   at an angle; they are uncertain by about 0.04.
+
+The two light reflectors can be turned, and the owners' machines have them differently, so their places are observed only
+(`tools/aimed_lamps.py` measures them):
+
+- Left spotlight: held by a bracket, so it can be turned. It was measured on 3 machines, up to 0.037 apart; the limit is 0.045. The machines stand 0.034 (machine 211664), 0.056 (machine 226103), 0.038 (machine topic) from the place (0.111, 0.388). The read of machine 226103 is weak: its other photograph disagrees with it. The mounting isn't measured. Its place is therefore observed only.
+- Right spotlight: held by a bracket, so it can be turned. It stands differently on 3 machines, up to 0.126 apart; the limit is 0.045. The machines stand 0.007 (machine 223155), 0.124 (machine 226103), 0.009 (machine topic) from the place (0.862, 0.449). The mounting isn't measured. Its place is therefore observed only.
+
+A Sega picture that shows how the factory turned them, or a rule that places a lamp that can be turned at its fixed mounting,
+would settle the places.
 
 ## Author construction checklist
 

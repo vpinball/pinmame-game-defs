@@ -1,6 +1,6 @@
 # Starship Troopers (Sega, 1997) spatial review
 
-Status: validated. The machine record is `author_ready` at `machines/author-ready/sega/starship-troopers-1997.json`.
+Status: partial. The machine record is `partial` at `machines/partial/sega/starship-troopers-1997.json`. Not promoted: the two light reflectors above the playfield can be turned and stand differently on the owners' machines, so their places are observed only. Every other placement is confirmed by a second source.
 
 The coordinates start from the retained table, SHA-256 `0d7020ac848dc66f12d5faf2a12961bde69a606d154511947755bd0ac9b4731a`, whose embedded script (SHA-256 `e97088ef82faf82205fbb080dac0f8489370ec03364cedc7d5b3f26bd5b03c3a`) binds its objects to addresses. Bounds are `left=0 top=0 right=952 bottom=2133.17`; a table coordinate is x/952 and y/2133.17, rounded to at most six places. Every placement is then checked against the machine.
 
@@ -104,9 +104,14 @@ Parts that did not agree and are not used:
 - **Inserts.** A lamp under the playfield is recorded at the insert it lights, which the table models; its number stands within 0.05 of that point on DR. 5.
 - **Displays.** Each segment of the four LED displays is recorded at its own centre; DR. 5 prints one number range per display, which confirms the display.
 
+## Open
+
+- `gi.relay.emitter.32`: Left spotlight: held by a bracket, so it can be turned. It was measured on 3 machines, up to 0.037 apart; the limit is 0.045. The machines stand 0.034 (machine 211664), 0.056 (machine 226103), 0.038 (machine topic) from the place (0.111, 0.388). The read of machine 226103 is weak: its other photograph disagrees with it. The mounting isn't measured. Its place is therefore observed only. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting.
+- `gi.relay.emitter.33`: Right spotlight: held by a bracket, so it can be turned. It stands differently on 3 machines, up to 0.126 apart; the limit is 0.045. The machines stand 0.007 (machine 223155), 0.124 (machine 226103), 0.009 (machine topic) from the place (0.862, 0.449). The mounting isn't measured. Its place is therefore observed only. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting.
+
 ## Counts
 
-- Placements: 214 (validated 214)
+- Placements: 214 (observed 2, validated 212)
 - Located input addresses: 50
 - Located output bindings: 108
 - Outputs with an omitted spatial key: 0

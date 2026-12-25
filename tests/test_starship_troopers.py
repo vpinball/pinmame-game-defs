@@ -23,8 +23,8 @@ import starship_troopers_spatial_seed as seed_tool  # noqa: E402
 from drawing_callouts import placements_of  # noqa: E402
 
 MACHINE_ID = "sega.starship-troopers.1997"
-DEFINITION_PATH = ROOT / "machines" / "author-ready" / "sega" / "starship-troopers-1997.json"
-PARTIAL_PATH = ROOT / "machines" / "partial" / "sega" / "starship-troopers-1997.json"
+DEFINITION_PATH = ROOT / "machines" / "partial" / "sega" / "starship-troopers-1997.json"
+AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "sega" / "starship-troopers-1997.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "sega" / "starship-troopers-1997-spatial.json"
 EVIDENCE_201_PATH = ROOT / "evidence" / "runtime" / "whitestar" / "starship-troopers-startrp-gameplay.json"
 EVIDENCE_200_PATH = ROOT / "evidence" / "runtime" / "whitestar" / "starship-troopers-startrp2-gameplay.json"
@@ -80,9 +80,9 @@ class StarshipTroopersTests(unittest.TestCase):
 		self.assertEqual({"startrp": "identical", "startrp2": "identical"}, {key: value["physical_compatibility"] for key, value in drivers.items()})
 		self.assertEqual("startrp", drivers["startrp2"]["clone_of"])
 		self.assertNotIn("clone_of", drivers["startrp"])
-		self.assertEqual("author_ready", self.definition["coverage"]["status"])
-		self.assertEqual([], self.definition["coverage"]["missing"])
-		self.assertFalse(PARTIAL_PATH.exists())
+		self.assertEqual("partial", self.definition["coverage"]["status"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertFalse(AUTHOR_READY_PATH.exists())
 		self.assertEqual([], self.definition["conflicts"])
 		catalog = load(ROOT / "catalog/pinmame.json")
 		claimed = {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] == MACHINE_ID}
@@ -268,9 +268,10 @@ class StarshipTroopersTests(unittest.TestCase):
 			spatial = item.get("spatial")
 			if spatial["status"] == "not_applicable":
 				continue
-			self.assertEqual("validated", spatial["status"], item["id"])
+			self.assertEqual("observed" if item["id"] == "gi.relay" else "validated", spatial["status"], item["id"])
 			for placement in spatial["placements"]:
-				self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
+				reflector = placement["id"] in ("gi.relay.emitter.32", "gi.relay.emitter.33")
+				self.assertEqual("observed" if reflector else "validated", placement["provenance"]["status"], placement["id"])
 				placement_ids.append(placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
 		self.assertEqual(len(placement_ids), len(set(placement_ids)))

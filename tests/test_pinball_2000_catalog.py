@@ -118,14 +118,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Both Iron Man records did too, for their two reflectors.
 		# No Good Gofers did too, for its five spotlights.
 		# Star Wars Trilogy did too, for its three spotlights.
+		# Starship Troopers did too, for its two light reflectors.
 		self.assertEqual(
 			{
-				"author_ready_count": 95,
+				"author_ready_count": 94,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
-				"partial_count": 724,
+				"partial_count": 725,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
