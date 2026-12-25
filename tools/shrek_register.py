@@ -15,6 +15,9 @@ photographs from above place with the table's trigger and the drawing; ``drop_ta
 drawn slot; and ``trough`` compares the drawing of the underside with the slot in the bare board that the trough stands under.
 ``SHARED`` gives a coil the validated place of the switch it works on.
 
+``shrek_reflectors.py`` compares the spot lights, whose reflectors can be turned, between machines. One that differs by more than the
+limit keeps its place as observed only.
+
 ``stability`` tries every lens a photograph's controls allow and both readers' reads, and refuses a part whose ``mixed`` figure, which
 takes every mixture of the two sets of reads, goes beyond the limit, unless a drawing places it by itself (``DRAWING_ALONE``). ``worst``,
 which moves all reads at once by the difference between the readers, is stricter; the report gives both and names the parts that pass
@@ -34,6 +37,7 @@ from typing import Any
 import photo_camera_stability
 import photo_cameras as cameras
 import playfield_register as register
+import shrek_reflectors
 import wiring_drawing as wiring
 from build_external_evidence_manifest import check_manifest
 from pinmame_game_defs.jsonio import load_json
@@ -161,6 +165,8 @@ DROP_BANK = "mean:drop-bank"
 RAMP_OPTO = "opto-ramp"
 # The two photographs that show this reflector leave its place too open to check the drawing that measures it.
 DRAWING_ALONE = {"spot-castle"}
+# The spot lights by the placement that carries them.
+SPOTS = {"spot-drop-bank": "gi-22", "spot-left": "gi-23", "spot-castle": "gi-24", "spot-mini-front": "gi-25", "spot-mini-rear": "gi-26", "spot-right": "lamp-70"}
 # The ends of the opto pairs are measured for the pairs' check only.
 CONTROL_ONLY = {"opto-left-outer", "opto-right-inner", "opto-right-outer"}
 KINDS = ("Bumper", "Flipper", "HitTarget", "Kicker", "Light", "Primitive", "Trigger", "Wall")
@@ -397,7 +403,31 @@ def measure(root: Path = ROOT) -> dict[str, Any]:
 	planned = {name for _, places, _ in PLAN.values() for _, name in places} | set(GI.values())
 	if planned != set(positions):
 		raise ValueError(f"measured and planned positions differ: {sorted(planned ^ set(positions))}")
+	compared = figures["reflectors"] = shrek_reflectors.measure({name: (positions[name]["x"], positions[name]["y"]) for name in SPOTS if name not in DRAWING_ALONE}, root)
+	for name in compared["differ"]:
+		positions[name]["status"] = "observed"
 	return {"figures": figures, "positions": positions}
+
+
+def spot_text(name: str, measured: dict[str, Any]) -> str:
+	"""What the comparison between machines says about one spot light."""
+	turned = "The reflector is screwed to a bracket and can be turned."
+	compared = measured["figures"]["reflectors"]
+	if name not in compared["lights"]:
+		return f"{SPOTS[name]}: {measured['positions'][name]['text']}. {turned} No second machine shows it."
+	light, limit = compared["lights"][name], compared["limit"]
+	count = {2: "two", 3: "three"}[len(light["machines"])]
+	text = f"{SPOTS[name]}: {turned} On {count} machines it stands up to {light['apart']:.3f} apart and up to {light['from_place']:.3f} from the place; the limit is {limit}."
+	if name in compared["differ"]:
+		screw = compared["mounts"]["spot-left-screw"]
+		return (f"{text} {compared['differ'][name]} Its place is therefore observed only. The screw that holds its bracket on the post does not move: it is at ({screw['machines']['A']['x']:.3f}, "
+		        f"{screw['machines']['A']['y']:.3f}) on the first machine and within {screw['apart']:.3f} of that on the other two.")
+	loose = light["machines"]["C"]["farthest_mixed"]
+	if light["from_place"] > 0.9 * limit:
+		text += " That is only just inside it."
+	if loose > limit:
+		text += f" The photographs of ad 138575 hold it loosely: other lenses that their controls allow put it up to {loose:.3f} away."
+	return text
 
 
 def identifier(category: str, address: int, role: str, suffix: str = "") -> str:
@@ -406,7 +436,7 @@ def identifier(category: str, address: int, role: str, suffix: str = "") -> str:
 
 
 def placement(name: str, role: str, position: dict[str, Any]) -> dict[str, Any]:
-	return {"id": name, "role": role, "space": "playfield", "x": position["x"], "y": position["y"], "provenance": {"status": "validated", "source_refs": list(position["sources"])}}
+	return {"id": name, "role": role, "space": "playfield", "x": position["x"], "y": position["y"], "provenance": {"status": position.get("status", "validated"), "source_refs": list(position["sources"])}}
 
 
 def _describe(device: dict[str, Any], sources: list[str], *texts: str) -> None:
@@ -425,6 +455,7 @@ def apply(definition: dict[str, Any], measured: dict[str, Any]) -> None:
 			raise ValueError(f"{device['id']}: it is already placed")
 		device["spatial"] = {"status": "validated", "placements": [placement(identifier(category, address, role, suffix), role, positions[place]) for suffix, place in places]}
 		texts = [f"{'Placement' if len(places) == 1 else f'Placement {index}'}: {positions[place]['text']}." for index, (_, place) in enumerate(places, start=1)]
+		texts += [spot_text(place, measured) for _, place in places if place in SPOTS]
 		_describe(device, [ref for _, place in places for ref in positions[place]["sources"]], what, *texts)
 	for address, (switch, what) in SHARED.items():
 		device, other = devices[GROUPS["solenoid"], address], devices[GROUPS["switch"], switch]
@@ -435,11 +466,10 @@ def apply(definition: dict[str, Any], measured: dict[str, Any]) -> None:
 		device["spatial"] = {"status": "validated", "placements": [placement(identifier("solenoid", address, "effect"), "effect", {"x": found[0]["x"], "y": found[0]["y"], "sources": sources})]}
 		_describe(device, sources, what)
 	relay = devices["pinmame.output.gi", 0]
-	relay["spatial"] = {"status": "validated", "placements": [placement(f"placement.gi-{number}.emitter", "emitter", positions[name]) for number, name in GI.items()]}
+	placements = [placement(f"placement.gi-{number}.emitter", "emitter", positions[name]) for number, name in GI.items()]
+	relay["spatial"] = {"status": "validated" if all(place["provenance"]["status"] == "validated" for place in placements) else "observed", "placements": placements}
 	relay["provenance"]["source_refs"] = list(dict.fromkeys(relay["provenance"]["source_refs"] + [ref for name in GI.values() for ref in positions[name]["sources"]]))
-	for number, name in GI.items():
-		if name in DRAWING_ALONE:
-			_describe(relay, [], f"gi-{number}: {positions[name]['text']}.")
+	_describe(relay, [], *(spot_text(name, measured) for name in GI.values() if name in SPOTS))
 
 
 def report(measured: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
@@ -454,7 +484,8 @@ def report(measured: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 		                     "all reads of a part by the distance between the two readers at once, mixed takes every mixture of the two sets of reads, and _along counts only the direction along the back panel. lenses "
 		                     f"gives the ends of that range in lengths of the picture's long side. The parts keep their places on mixed, the less strict figure, which stays within the limit but for {', '.join(sorted(DRAWING_ALONE))}, which rests on its drawing alone; worst, the stricter one, goes beyond it for "
 		                     f"{', '.join(sorted(name for name, item in figures['stability'].items() if item['worst_along' if 'worst_along' in item else 'worst'] > item['limit'] and name not in DRAWING_ALONE))}."),
-		**{key: figures[key] for key in ("cameras", "positions", "confirmed", "raised", "photographs", "stability", "lenses", "panel", "opto_pairs", "ramp_opto", "drop_targets", "trough")},
+		"reflector_seed": shrek_reflectors.SEED, "reflector_seed_sha256": sha256(root / shrek_reflectors.SEED),
+		**{key: figures[key] for key in ("reflectors", "cameras", "positions", "confirmed", "raised", "photographs", "stability", "lenses", "panel", "opto_pairs", "ramp_opto", "drop_targets", "trough")},
 		"emitters": {str(number): name for number, name in GI.items()},
 	}
 
@@ -467,7 +498,7 @@ def verify_external(root: Path = ROOT) -> None:
 		retained = seed["retained_artifacts"]
 		if check_manifest(roots["review-artifacts"] / retained["directory"], MANIFEST_KEY) != retained["manifest_sha256"]:
 			raise RuntimeError(f"retained evidence changed: {retained['directory']}")
-	for key, page in {**seed["pages"], **load_json(root / CAMERA_SEED)["photos"]}.items():
+	for key, page in {**seed["pages"], **load_json(root / CAMERA_SEED)["photos"], **load_json(root / shrek_reflectors.SEED)["photos"]}.items():
 		image = page["image"]
 		if image["root"] not in roots:
 			continue

@@ -40,7 +40,8 @@ from shrek_devices import (  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = "stern.shrek.2008"
-DEFINITION_PATH = ROOT / "machines/author-ready/stern/shrek-2008.json"
+DEFINITION_PATH = ROOT / "machines/partial/stern/shrek-2008.json"
+STALE_DEFINITION_PATH = ROOT / "machines/author-ready/stern/shrek-2008.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/stern/shrek-2008.md"
 KNOWLEDGE_SEED = ROOT / "tools/seeds/stern/shrek-2008-knowledge.md"
 CALLOUT_PATH = ROOT / "tools/seeds/stern/shrek-2008-callouts.json"
@@ -271,9 +272,9 @@ def build(measured: dict[str, Any] | None = None) -> dict[str, Any]:
 		"format": "pinmame-machine-definition", "schema_version": 2,
 		"machine": {"id": MACHINE_ID, "name": "Shrek", "manufacturer": "Stern", "year": 2008, "kind": "physical_pinball", "ipdb_id": 5301, "opdb_id": "G5LW9-ML371"},
 		"coverage": {
-			"status": "author_ready",
-			"missing": [],
-			"dimensions": {name: "validated" for name in ("address_enumeration", "catalog_identity", "mechanisms", "physical_wiring", "recreation_knowledge", "semantic_naming", "spatial_placement", "variant_coverage")},
+			"status": "partial",
+			"missing": ["spatial_placement"],
+			"dimensions": {name: "observed" if name == "spatial_placement" else "validated" for name in ("address_enumeration", "catalog_identity", "mechanisms", "physical_wiring", "recreation_knowledge", "semantic_naming", "spatial_placement", "variant_coverage")},
 		},
 		"controller": {"platform": "pinmame.sam", "inversion_applied_by_emulator": True},
 		"drivers": driver_records(), "inputs": dev.inputs(), "outputs": outputs,
@@ -315,7 +316,7 @@ def audit(definition: dict[str, Any], measured: dict[str, Any]) -> dict[str, Any
 	placed = [device for device in devices if (device.get("spatial") or {}).get("placements")]
 	placements = [place for device in placed for place in device["spatial"]["placements"]]
 	return {
-		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
+		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
 		"coordinate_convention": {
 			"space": "playfield", "source_bounds": seed["bounds"],
 			"x": "x/952; 0=left, 1=right", "y": "y/2115; 0=rear/backglass, 1=apron/player",
@@ -349,11 +350,17 @@ def audit(definition: dict[str, Any], measured: dict[str, Any]) -> dict[str, Any
 			"The back panel stands upright at the rear edge, so its ten lamps and three domes differ in height rather than in y. Their x is the assembly drawing's; photographs of one machine from the left and the right put every one of them within 0.005 along the panel.",
 			"The castle guard's spot light and the two of the mini playfield are compared at the middle of the reflector's rim, which the photographs show, while the placement is the neck that holds the bulb. Two photographs show each rim; both readers called the third one's doubtful, and it is not used.",
 			"The spot light at the drop targets is placed by three photographs of one machine alone; two photographs of a second machine check it.",
+			"The spot lights' reflectors can be turned, so register.reflectors compares them between machines at the neck. Machines A and B are those of the other photographs, with the reads of two independent readers; machine C is that of ad 138575, read twice by one reader who knew the places, and so is the screw of the left light's bracket. All the lights stand outside the printed artwork that solves the cameras. The castle guard's light is hidden on machines B and C.",
 			"Sockets 10, 13, 18 and 19 are hidden on the photographs of the bare boards; the table's picture of the drilled playfield and the drawing of the underside agree on them within 0.002.",
 			"The two coin-door G.I. bulbs are counted, not placed.",
 		],
+		"unresolved_geometry": [
+			{"id": place["id"], "reason": register.spot_text("spot-left", measured).partition(": ")[2] + " Resolution path: a picture from Stern that shows how the factory turned this light."}
+			for place in placements if place["provenance"]["status"] != "validated"
+		],
 		"promotion_decision": (
-			"Promoted: every used or optional device has a placement that a bare board, a factory drawing, a photograph or the table's own object confirms, or a disclosed projection onto a confirmed part, or a controlled not-applicable record. "
+			"Not promoted: the left spot light (placement.gi-23.emitter) stands differently on another machine, so its place is observed only. A Stern picture of the factory's setting, or a rule that places a lamp that can be turned at its fixed mounting, would settle it. "
+			"Every other used or optional device has a placement that a bare board, a factory drawing, a photograph or the table's own object confirms, or a disclosed projection onto a confirmed part, or a controlled not-applicable record. "
 			"The latch-gate probes of both firmware revisions settle the castle guard gate, and no conflict is open."
 		),
 	}
@@ -434,9 +441,12 @@ def main() -> None:
 	if args.write:
 		for path, wanted in artifacts.items():
 			write_bytes(path, wanted)
+		STALE_DEFINITION_PATH.unlink(missing_ok=True)
 		print("wrote " + ", ".join(str(path.relative_to(ROOT)) for path in artifacts))
 		return
 	problems = [str(path.relative_to(ROOT)) for path, wanted in artifacts.items() if not path.is_file() or path.read_bytes() != wanted]
+	if STALE_DEFINITION_PATH.exists():
+		problems.append(f"stale {STALE_DEFINITION_PATH.relative_to(ROOT)}")
 	if problems:
 		raise SystemExit("drift in: " + ", ".join(problems))
 	print("shrek artifacts are current")

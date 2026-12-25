@@ -18,6 +18,7 @@
     "The back panel stands upright at the rear edge, so its ten lamps and three domes differ in height rather than in y. Their x is the assembly drawing's; photographs of one machine from the left and the right put every one of them within 0.005 along the panel.",
     "The castle guard's spot light and the two of the mini playfield are compared at the middle of the reflector's rim, which the photographs show, while the placement is the neck that holds the bulb. Two photographs show each rim; both readers called the third one's doubtful, and it is not used.",
     "The spot light at the drop targets is placed by three photographs of one machine alone; two photographs of a second machine check it.",
+    "The spot lights' reflectors can be turned, so register.reflectors compares them between machines at the neck. Machines A and B are those of the other photographs, with the reads of two independent readers; machine C is that of ad 138575, read twice by one reader who knew the places, and so is the screw of the left light's bracket. All the lights stand outside the printed artwork that solves the cameras. The castle guard's light is hidden on machines B and C.",
     "Sockets 10, 13, 18 and 19 are hidden on the photographs of the bare boards; the table's picture of the drilled playfield and the drawing of the underside agree on them within 0.002.",
     "The two coin-door G.I. bulbs are counted, not placed."
   ],
@@ -75,7 +76,7 @@
     "seed_sha256": "58a5f74b223e706e456bc7145780e0966a831bd35c0fe686714866822622a4d7",
     "validated": 18
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "machine_id": "stern.shrek.2008",
   "not_applicable_device_count": 110,
   "placed_device_count": 168,
@@ -92,7 +93,7 @@
     "trough up-kicker (coil 1, switches 21 and 22)": "The centre of the ball that rests against the upper end of the trough's slot. Both opto beams cross it, one above the other, and the up-kicker lifts it.",
     "up/down post (coils 4 and 12, switches 1 and 2, lamp 69)": "The post between the flippers; its two coils and two switches hang below it."
   },
-  "promotion_decision": "Promoted: every used or optional device has a placement that a bare board, a factory drawing, a photograph or the table's own object confirms, or a disclosed projection onto a confirmed part, or a controlled not-applicable record. The latch-gate probes of both firmware revisions settle the castle guard gate, and no conflict is open.",
+  "promotion_decision": "Not promoted: the left spot light (placement.gi-23.emitter) stands differently on another machine, so its place is observed only. A Stern picture of the factory's setting, or a rule that places a lamp that can be turned at its fixed mounting, would settle it. Every other used or optional device has a placement that a bare board, a factory drawing, a photograph or the table's own object confirms, or a disclosed projection onto a confirmed part, or a controlled not-applicable record. The latch-gate probes of both firmware revisions settle the castle guard gate, and no conflict is open.",
   "register": {
     "camera_read_by": {
       "controls": "The controls are patches of the printed artwork that a feature matcher found on the photograph and on the table's playfield picture; artwork holds their places in the frame of that picture.",
@@ -3998,6 +3999,213 @@
       "date": "2026-12-25",
       "transcription": "Independent readers marked the parts on enlarged crops without seeing the table's positions or the results; reads.json holds every reader's reads. The curator read the slot corners' middles, the hinge holes, the two lane holes at the right outlane and the circles of the underside drawing, whose centres come from the PDF's own paths."
     },
+    "reflector_seed": "tools/seeds/stern/shrek-2008-reflectors.json",
+    "reflector_seed_sha256": "d2662ad873ccaa8afce812b7d3502adc7ab1e57ff9c7c462979226cbfda9959a",
+    "reflectors": {
+      "cameras": {
+        "138575-2": {
+          "controls": 36,
+          "largest_pixels": 4.4,
+          "rms_pixels": 1.9
+        },
+        "138575-9": {
+          "controls": 36,
+          "largest_pixels": 4.0,
+          "rms_pixels": 1.3
+        }
+      },
+      "differ": {
+        "spot-left": "The machine of ad 138575 carries the light on the same post, turned to the right."
+      },
+      "lights": {
+        "spot-drop-bank": {
+          "apart": 0.025,
+          "from_place": 0.023,
+          "machines": {
+            "A": {
+              "farthest_mixed": 0.004,
+              "farthest_worst": 0.006,
+              "height": 185,
+              "largest_pixels": 4.4,
+              "offset": 0.0,
+              "photos": 3,
+              "x": 0.141,
+              "y": 0.294
+            },
+            "B": {
+              "farthest_mixed": 0.005,
+              "farthest_worst": 0.027,
+              "height": 195,
+              "largest_pixels": 6.9,
+              "offset": 0.002,
+              "photos": 3,
+              "x": 0.139,
+              "y": 0.295
+            },
+            "C": {
+              "farthest_mixed": 0.03,
+              "farthest_worst": 0.04,
+              "height": 201,
+              "largest_pixels": 1.0,
+              "offset": 0.023,
+              "photos": 2,
+              "x": 0.163,
+              "y": 0.3
+            }
+          }
+        },
+        "spot-left": {
+          "apart": 0.036,
+          "from_place": 0.039,
+          "machines": {
+            "A": {
+              "farthest_mixed": 0.017,
+              "farthest_worst": 0.024,
+              "height": 168,
+              "largest_pixels": 4.2,
+              "offset": 0.01,
+              "photos": 3,
+              "x": 0.155,
+              "y": 0.574
+            },
+            "B": {
+              "farthest_mixed": 0.008,
+              "farthest_worst": 0.008,
+              "height": 162,
+              "largest_pixels": 2.2,
+              "offset": 0.003,
+              "photos": 3,
+              "x": 0.148,
+              "y": 0.571
+            },
+            "C": {
+              "farthest_mixed": 0.047,
+              "farthest_worst": 0.06,
+              "height": 163,
+              "largest_pixels": 0.6,
+              "offset": 0.039,
+              "photos": 2,
+              "x": 0.183,
+              "y": 0.578
+            }
+          }
+        },
+        "spot-mini-front": {
+          "apart": 0.004,
+          "from_place": 0.014,
+          "machines": {
+            "A": {
+              "farthest_mixed": 0.022,
+              "farthest_worst": 0.027,
+              "height": 268,
+              "largest_pixels": 4.0,
+              "offset": 0.012,
+              "photos": 3,
+              "x": 0.917,
+              "y": 0.259
+            },
+            "C": {
+              "farthest_mixed": 0.025,
+              "farthest_worst": 0.039,
+              "height": 290,
+              "largest_pixels": 0.4,
+              "offset": 0.014,
+              "photos": 2,
+              "x": 0.915,
+              "y": 0.256
+            }
+          }
+        },
+        "spot-mini-rear": {
+          "apart": 0.018,
+          "from_place": 0.014,
+          "machines": {
+            "A": {
+              "farthest_mixed": 0.028,
+              "farthest_worst": 0.042,
+              "height": 302,
+              "largest_pixels": 7.7,
+              "offset": 0.01,
+              "photos": 3,
+              "x": 0.917,
+              "y": 0.17
+            },
+            "C": {
+              "farthest_mixed": 0.053,
+              "farthest_worst": 0.064,
+              "height": 303,
+              "largest_pixels": 2.4,
+              "offset": 0.014,
+              "photos": 2,
+              "x": 0.925,
+              "y": 0.154
+            }
+          }
+        },
+        "spot-right": {
+          "apart": 0.003,
+          "from_place": 0.007,
+          "machines": {
+            "A": {
+              "farthest_mixed": 0.011,
+              "farthest_worst": 0.015,
+              "height": 139,
+              "largest_pixels": 2.9,
+              "offset": 0.005,
+              "photos": 3,
+              "x": 0.852,
+              "y": 0.52
+            },
+            "C": {
+              "farthest_mixed": 0.009,
+              "farthest_worst": 0.031,
+              "height": 134,
+              "largest_pixels": 0.6,
+              "offset": 0.007,
+              "photos": 2,
+              "x": 0.849,
+              "y": 0.519
+            }
+          }
+        }
+      },
+      "limit": 0.025,
+      "mounts": {
+        "spot-left-screw": {
+          "apart": 0.004,
+          "from_place": 0.003,
+          "machines": {
+            "A": {
+              "farthest_mixed": 0.012,
+              "farthest_worst": 0.013,
+              "height": 142,
+              "largest_pixels": 2.9,
+              "offset": 0.003,
+              "photos": 3,
+              "x": 0.161,
+              "y": 0.599
+            },
+            "B": {
+              "height": 142,
+              "offset": 0.002,
+              "photos": 1,
+              "x": 0.162,
+              "y": 0.601
+            },
+            "C": {
+              "farthest_mixed": 0.004,
+              "farthest_worst": 0.011,
+              "height": 148,
+              "largest_pixels": 0.3,
+              "offset": 0.002,
+              "photos": 2,
+              "x": 0.165,
+              "y": 0.601
+            }
+          }
+        }
+      }
+    },
     "retained_artifacts": {
       "directory": "stern/shrek-2008/placement-2026-12-25",
       "manifest_sha256": "73940ae5d99c14431cccdcc8acfc30b0dc499dafab2893d4fc5828f62affd007"
@@ -4317,6 +4525,12 @@
     "spatial_seed_sha256": "c3cd9fba2e9ad6091d82911a00a641ad61ee9847841a5f5f600c8bbed05376fa",
     "table_sha256": "e5646e01c6601952b1163f1681a652735e815002e10b263ff2df09ae06c57def"
   },
-  "validated_placement_count": 206,
+  "unresolved_geometry": [
+    {
+      "id": "placement.gi-23.emitter",
+      "reason": "The reflector is screwed to a bracket and can be turned. On three machines it stands up to 0.036 apart and up to 0.039 from the place; the limit is 0.025. The machine of ad 138575 carries the light on the same post, turned to the right. Its place is therefore observed only. The screw that holds its bracket on the post does not move: it is at (0.161, 0.599) on the first machine and within 0.004 of that on the other two. Resolution path: a picture from Stern that shows how the factory turned this light."
+    }
+  ],
+  "validated_placement_count": 205,
   "version": 1
 }

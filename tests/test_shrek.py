@@ -26,9 +26,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import drawing_callouts  # noqa: E402
+import shrek_reflectors as reflectors  # noqa: E402
 import shrek_register as register  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines" / "author-ready" / "stern" / "shrek-2008.json"
+DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "shrek-2008.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "stern" / "shrek-2008.md"
 RUNTIME_ROOT = ROOT / "evidence" / "runtime" / "sam"
 EXCERPT_ROOT = ROOT / "evidence" / "excerpts" / "stern.shrek.2008"
@@ -136,9 +137,10 @@ class ShrekDefinitionTests(unittest.TestCase):
 	def test_identity_coverage_and_regeneration(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual((MACHINE_ID, 5301, 2008, "G5LW9-ML371"), (machine["id"], machine["ipdb_id"], machine["year"], machine["opdb_id"]))
-		self.assertEqual("author_ready", self.definition["coverage"]["status"])
-		self.assertEqual([], self.definition["coverage"]["missing"])
-		self.assertEqual({"validated"}, set(self.definition["coverage"]["dimensions"].values()))
+		self.assertEqual("partial", self.definition["coverage"]["status"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual({"spatial_placement"}, {name for name, status in self.definition["coverage"]["dimensions"].items() if status != "validated"})
+		self.assertFalse((ROOT / "machines" / "author-ready" / "stern" / "shrek-2008.json").exists())
 		self.assertEqual({"platform": "pinmame.sam", "inversion_applied_by_emulator": True}, self.definition["controller"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual([("display.dmd", "dmd", 128, 32)], [(display["id"], display["kind"], display["width"], display["height"]) for display in self.definition["displays"]])
@@ -409,7 +411,7 @@ class ShrekDefinitionTests(unittest.TestCase):
 			for item in self.definition[group]:
 				for pl in (item.get("spatial") or {}).get("placements", []):
 					self.assertTrue(0 <= pl["x"] <= 1 and 0 <= pl["y"] <= 1, pl["id"])
-					self.assertEqual("validated", pl["provenance"]["status"], pl["id"])
+					self.assertEqual("observed" if pl["id"] == "placement.gi-23.emitter" else "validated", pl["provenance"]["status"], pl["id"])
 		# Every fitted device has a place or a controlled record that it has none on the playfield.
 		for group in ("inputs", "outputs", "displays"):
 			for item in self.definition[group]:
@@ -478,13 +480,14 @@ class ShrekDefinitionTests(unittest.TestCase):
 	def test_spatial_seed_and_audit_are_pinned(self) -> None:
 		seed = load_json(SPATIAL_SEED)
 		audit = load_json(AUDIT)
-		self.assertEqual("pinmame-spatial-audit", audit["format"])
+		self.assertEqual("pinmame-spatial-blockers", audit["format"])
+		self.assertEqual(["placement.gi-23.emitter"], [item["id"] for item in audit["unresolved_geometry"]])
 		self.assertEqual(MACHINE_ID, audit["machine_id"])
 		self.assertEqual(hashlib.sha256(SPATIAL_SEED.read_bytes()).hexdigest(), audit["source_hashes"]["spatial_seed_sha256"])
 		self.assertEqual(seed["table_sha256"], audit["source_hashes"]["table_sha256"])
 		self.assertEqual("e5646e01", seed["table_sha256"][:8])
 		count = sum(1 for group in ("inputs", "outputs", "displays") for item in self.definition[group] for _ in (item.get("spatial") or {}).get("placements", []))
-		self.assertEqual((206, 206, 206), (count, audit["placement_count"], audit["validated_placement_count"]))
+		self.assertEqual((206, 206, 205), (count, audit["placement_count"], audit["validated_placement_count"]))
 
 	def test_drawing_callout_check_decides_the_switches_placed_on_table_objects(self) -> None:
 		seed = load_json(CALLOUTS)
@@ -996,6 +999,45 @@ class ShrekRegisterTests(unittest.TestCase):
 		self.assertTrue(all(item["difference"] <= 0.02 for item in audit["panel"].values()))
 		# The controls of every photograph end the range of its lens.
 		self.assertTrue(all(item["ended_by"] == ["controls", "controls"] for item in audit["lenses"].values()))
+
+	def test_the_left_spot_light_stands_differently_on_another_machine(self) -> None:
+		compared = load_json(AUDIT)["register"]["reflectors"]
+		self.assertEqual({"spot-drop-bank": (0.025, 0.023), "spot-left": (0.036, 0.039), "spot-right": (0.003, 0.007), "spot-mini-front": (0.004, 0.014), "spot-mini-rear": (0.018, 0.014)},
+		                 {name: (item["apart"], item["from_place"]) for name, item in compared["lights"].items()})
+		self.assertEqual({"spot-left"}, set(compared["differ"]))
+		screw = compared["mounts"]["spot-left-screw"]
+		self.assertEqual(({"A", "B", "C"}, 0.004), (set(screw["machines"]), screw["apart"]))
+		self.assertEqual((0.161, 0.599), (screw["machines"]["A"]["x"], screw["machines"]["A"]["y"]))
+		notes = next(item for item in self.definition["outputs"] if item["binding"]["group"] == "pinmame.output.gi")["physical"]["notes"]
+		knowledge = KNOWLEDGE_PATH.read_text(encoding="utf-8")
+		for text in ("0.036 apart", "0.039 from", "(0.161, 0.599)"):
+			self.assertIn(text, notes)
+			self.assertIn(text, knowledge)
+		self.assertIn("gi-24: ", notes)
+		self.assertIn("No second machine shows it.", notes)
+		self.assertIn("up to 0.053 away", notes)
+
+	def test_the_list_of_turned_lights_has_to_match_the_photographs(self) -> None:
+		load = reflectors.load_json
+
+		def turned_back(seed: dict) -> None:
+			seed["differ"] = {}
+
+		def another_mount(seed: dict) -> None:
+			seed["photos"]["138575-2"]["reads"]["left bracket screw"][0] += 60
+			seed["photos"]["138575-9"]["reads"]["left bracket screw"][0] += 60
+
+		def one_machine(seed: dict) -> None:
+			seed["lights"]["spot-right"]["reads"] = {"A": "cone cookie neck"}
+
+		places = {name: (item["x"], item["y"]) for name, item in register.measure()["positions"].items() if name in register.SPOTS and name not in register.DRAWING_ALONE}
+		self.assertEqual(5, len(places))
+		for change, message in ((turned_back, "the machines differ on"), (another_mount, "differ on a mount"), (one_machine, "two machines have to show it")):
+			seed = copy.deepcopy(load(ROOT / reflectors.SEED))
+			change(seed)
+			with self.subTest(change=change.__name__), mock.patch.object(reflectors, "load_json", side_effect=lambda path: seed if Path(path).name == "shrek-2008-reflectors.json" else load(path)):
+				with self.assertRaisesRegex(ValueError, message):
+					reflectors.measure(places)
 
 	def test_a_moved_read_stops_the_build(self) -> None:
 		def pixel(page: str, read: str, dx: float, dy: float):

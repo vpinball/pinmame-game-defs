@@ -12,11 +12,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -14079,7 +14081,7 @@
       "label": "Donkey spot light",
       "physical": {
         "location": "Above the playfield",
-        "notes": "Manual name \"DONKEY SPOT LIGHT\"; the ROM's Single Lamp Test prints \"DONKEY SPOT LIGHT\" with the wire colours YEL-BLU / RED-WHT. Printed bulb: #44 clear heavy-filament bayonet bulb. The grid prints no bulb legend in this cell, only the faint part number 165-5000-44-HF. Printed D.O.T.S.: the lamp's diode is on a playfield terminal strip (PDF page 126). Wiring: the 18 V DC column drive comes from IC-U12 and the row's ground return is switched by Q41. The place is the reflector of the Donkey spot light above the playfield. Placement: the centre of the retained table's Light.l70; 3 photographs of one machine from above put it 0.005 away.",
+        "notes": "Manual name \"DONKEY SPOT LIGHT\"; the ROM's Single Lamp Test prints \"DONKEY SPOT LIGHT\" with the wire colours YEL-BLU / RED-WHT. Printed bulb: #44 clear heavy-filament bayonet bulb. The grid prints no bulb legend in this cell, only the faint part number 165-5000-44-HF. Printed D.O.T.S.: the lamp's diode is on a playfield terminal strip (PDF page 126). Wiring: the 18 V DC column drive comes from IC-U12 and the row's ground return is switched by Q41. The place is the reflector of the Donkey spot light above the playfield. Placement: the centre of the retained table's Light.l70; 3 photographs of one machine from above put it 0.005 away. lamp-70: The reflector is screwed to a bracket and can be turned. On two machines it stands up to 0.003 apart and up to 0.007 from the place; the limit is 0.025.",
         "part_number": "165-5000-44-HF",
         "quantity": 1
       },
@@ -16925,7 +16927,7 @@
       "label": "General illumination",
       "physical": {
         "location": "Below the playfield, spot lights above the playfield and the mini playfield, back panel and coin door",
-        "notes": "PinMAME publishes one aggregate GI channel (public GI 0), the on/off state of the G.I. relay RLY1 that switches the 5.7 VAC feed of all four general-illumination circuits. The manual lists four fused circuits on connector J15: circuit 1 (F1, BRN-WHT to WHT-BRN) is printed \"Location: Not Used\" with no bulbs; circuit 2 (F2, YELLOW to WHT-YEL) feeds 13 #44 and 3 #555 bulbs on the left side and in spot lights above the playfield; circuit 3 (F3, GREEN to WHT-GRN) feeds 10 #44 and 2 #555 bulbs, the ten yellow #44 G.I. bulbs of the back panel (165-5053-06-HF, drawn on WHT-GRN and GRN) plus the coin-door lamps; circuit 4 (F4, VIOLET to WHT-VIO) feeds 8 #44 bulbs on the right side and the two #555 spot lights of the mini playfield. The page prints \"10 each #555 Bulb\" for circuit 4, but its last bulb position is \"#10*\", as circuit 2 ends at \"#16*\" with 13 and 3 bulbs and circuit 3 at \"#12*\" with 10 and 2, so ten is the circuit's total. The page's four boxed spot-light captions name an earlier S.A.M. game's characters, a carry-over; the reflectors themselves are on Shrek's own assembly drawings (PDF pages 72 and 115, six reflectors 545-5409-01) and photographs. Four stand above the main playfield: three carry circuit 2's #555 bulbs and the fourth is controlled lamp 70. The 36 placements are the 13 #44 sockets of circuit 2 (gi-1 to gi-13), the 8 of circuit 4 (gi-14 to gi-21), the spot lights at the 4-bank drop targets (gi-22), at the left side (gi-23) and on the castle guard's latch gate housing (gi-24), the front (gi-25) and rear (gi-26) spot lights of the mini playfield, and the ten yellow back-panel bulbs from left to right (gi-27 to gi-36). The coin-door bulbs have no place on the playfield. The manual notes G.I. bulb quantities may change during production. Every retained run shows GI 0 on from power-up. The retained table binds none of its G.I. lights to this output. gi-24: measured on the playfield assembly drawing (PDF 72); 2 photographs of one machine from above put the middle of its rim, compared on the same drawing, 0.018 away, but other lenses that their controls allow move that by up to 0.034, so they do no more than not contradict the place, which rests on this one drawing alone."
+        "notes": "PinMAME publishes one aggregate GI channel (public GI 0), the on/off state of the G.I. relay RLY1 that switches the 5.7 VAC feed of all four general-illumination circuits. The manual lists four fused circuits on connector J15: circuit 1 (F1, BRN-WHT to WHT-BRN) is printed \"Location: Not Used\" with no bulbs; circuit 2 (F2, YELLOW to WHT-YEL) feeds 13 #44 and 3 #555 bulbs on the left side and in spot lights above the playfield; circuit 3 (F3, GREEN to WHT-GRN) feeds 10 #44 and 2 #555 bulbs, the ten yellow #44 G.I. bulbs of the back panel (165-5053-06-HF, drawn on WHT-GRN and GRN) plus the coin-door lamps; circuit 4 (F4, VIOLET to WHT-VIO) feeds 8 #44 bulbs on the right side and the two #555 spot lights of the mini playfield. The page prints \"10 each #555 Bulb\" for circuit 4, but its last bulb position is \"#10*\", as circuit 2 ends at \"#16*\" with 13 and 3 bulbs and circuit 3 at \"#12*\" with 10 and 2, so ten is the circuit's total. The page's four boxed spot-light captions name an earlier S.A.M. game's characters, a carry-over; the reflectors themselves are on Shrek's own assembly drawings (PDF pages 72 and 115, six reflectors 545-5409-01) and photographs. Four stand above the main playfield: three carry circuit 2's #555 bulbs and the fourth is controlled lamp 70. The 36 placements are the 13 #44 sockets of circuit 2 (gi-1 to gi-13), the 8 of circuit 4 (gi-14 to gi-21), the spot lights at the 4-bank drop targets (gi-22), at the left side (gi-23) and on the castle guard's latch gate housing (gi-24), the front (gi-25) and rear (gi-26) spot lights of the mini playfield, and the ten yellow back-panel bulbs from left to right (gi-27 to gi-36). The coin-door bulbs have no place on the playfield. The manual notes G.I. bulb quantities may change during production. Every retained run shows GI 0 on from power-up. The retained table binds none of its G.I. lights to this output. gi-22: The reflector is screwed to a bracket and can be turned. On three machines it stands up to 0.025 apart and up to 0.023 from the place; the limit is 0.025. That is only just inside it. The photographs of ad 138575 hold it loosely: other lenses that their controls allow put it up to 0.030 away. gi-23: The reflector is screwed to a bracket and can be turned. On three machines it stands up to 0.036 apart and up to 0.039 from the place; the limit is 0.025. The machine of ad 138575 carries the light on the same post, turned to the right. Its place is therefore observed only. The screw that holds its bracket on the post does not move: it is at (0.161, 0.599) on the first machine and within 0.004 of that on the other two. gi-24: measured on the playfield assembly drawing (PDF 72); 2 photographs of one machine from above put the middle of its rim, compared on the same drawing, 0.018 away, but other lenses that their controls allow move that by up to 0.034, so they do no more than not contradict the place, which rests on this one drawing alone. The reflector is screwed to a bracket and can be turned. No second machine shows it. gi-25: The reflector is screwed to a bracket and can be turned. On two machines it stands up to 0.004 apart and up to 0.014 from the place; the limit is 0.025. gi-26: The reflector is screwed to a bracket and can be turned. On two machines it stands up to 0.018 apart and up to 0.014 from the place; the limit is 0.025. The photographs of ad 138575 hold it loosely: other lenses that their controls allow put it up to 0.053 away."
       },
       "provenance": {
         "source_refs": [
@@ -17289,7 +17291,7 @@
                 "photos.shrek.2026-12-25",
                 "register.shrek.2026-12-25"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -17491,7 +17493,7 @@
             "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       }
     }
   ],
