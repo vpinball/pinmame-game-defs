@@ -1,9 +1,11 @@
 """Curate the physical Bally Judge Dredd (1993) machine definition.
 
-The builder is side-effect free and deterministic: it embeds every reviewed
-label, wiring detail, and normalized coordinate as a literal, so regeneration
-reproduces the canonical artifact byte-for-byte without reading the external
-evidence roots. ``--check`` refuses drift, and ``--regenerate`` is the only
+The builder is side-effect free and deterministic: every reviewed label, wiring
+detail and normalized coordinate is a literal here or a measurement that
+``judge_dredd_spatial`` derives from committed seeds, so regeneration reproduces
+the canonical artifact byte-for-byte without reading the external evidence roots.
+It also writes the record of the prototype and sample games, whose Deadworld ring
+and L-1 program differ from production. ``--check`` refuses drift, and ``--regenerate`` is the only
 path that writes the canonical definition and its pinned seed.
 
 Judge Dredd is a wide-body "Superpin": the retained table's own playfield bounds
@@ -23,17 +25,23 @@ from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
+import judge_dredd_spatial as photographs
+
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/bally/judge-dredd-1993.json"
 PARTIAL_PATH = ROOT / "machines/partial/bally/judge-dredd-1993.json"
 DEFINITION_PATH = PARTIAL_PATH
+EDITION_PATH = ROOT / "machines/partial/bally/judge-dredd-prototype-1993.json"
 SEED_PATH = ROOT / "tools/seeds/bally/judge-dredd-1993.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/bally/judge-dredd-1993.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/bally/judge-dredd-1993.md"
 KNOWLEDGE_PATH = "knowledge/bally/judge-dredd-1993.md"
 
+EDITION_KNOWLEDGE_PATH = "knowledge/bally/judge-dredd-prototype-1993.md"
+
 MACHINE_ID = "bally.judge-dredd.1993"
+EDITION_ID = "bally.judge-dredd-prototype.1993"
 
 PINMAME_REVISION = "4ec52ff0ac133ac251681518aed2249e19fe26eb"
 CATALOG_SOURCE = f"pinmame.catalog.{PINMAME_REVISION[:12]}"
@@ -46,6 +54,12 @@ VPX_SCRIPT_SOURCE = "vpx-script.jd-vpw-1-1"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.jd-vpw-1-1"
 RUNTIME_EDGES_SOURCE = "runtime.judge-dredd.switch-edges"
 RUNTIME_EDGES_PATH = "evidence/runtime/wpc-dcs/judge-dredd-switch-edges.json"
+RUNTIME_GI_SOURCE = "runtime.judge-dredd.gi-test"
+RUNTIME_SOLENOID_SOURCE = "runtime.judge-dredd.solenoid-test"
+RUNTIME_FITMENT_SOURCES = {game: f"runtime.judge-dredd.{game.replace('_', '-')}-switch-names" for game in ("jd_l1", "jd_l4", "jd_l5", "jd_l6", "jd_l7")}
+IPDB_SOURCE = "ipdb.judge-dredd.1322"
+REVISION_HISTORY_SOURCE = "manufacturer-notes.judge-dredd.rom-revisions"
+OWNER_SOURCE = "owner-reports.judge-dredd.left-ramp-opto"
 RUNTIME_LIBRARY_REVISION = "8371478a7640f1896dcdf565aed340dc5df989ba"
 # The ROM's own T.1 SWITCH EDGES test (RUNTIME_EDGES_SOURCE) settles what public level jd_l7 reads as
 # made for the three unnormalized opto-shaded cells and the five normalized drop-target switches.
@@ -102,39 +116,38 @@ PLAYFIELD_WIDTH = 1093.0
 PLAYFIELD_HEIGHT = 2162.0
 TABLE_BOUNDS = "left=0 top=0 right=1093 bottom=2162"
 
-# --- Driver inventory (catalog/pinmame.json, the twelve-driver jd_l7 clone tree).
-DRIVER_IDS = (
-	"jd_l1", "jd_d1", "jd_l1at", "jd_l1d", "jd_l4", "jd_d4",
-	"jd_l5", "jd_d5", "jd_l6", "jd_d6", "jd_l7", "jd_d7",
-)
+# --- Driver inventory (catalog/pinmame.json, the twelve-driver jd_l7 clone tree, eight here and four in the prototype record).
+DRIVER_IDS = ("jd_l4", "jd_d4", "jd_l5", "jd_d5", "jd_l6", "jd_d6", "jd_l7", "jd_d7")
+EDITION_DRIVER_IDS = ("jd_l1", "jd_d1", "jd_l1at", "jd_l1d")
+LED_NOTE = "with the LED ghost fix; a display-driver change only."
+BOTH_ENTRANCES = "Its T.1 SWITCH EDGES test names both 32 and 67 LEFT RMP ENTER; only 67 is fitted."
 DRIVER_COMPATIBILITY = {
-	"jd_l1": (
-		"identical",
-		"Bally L-1 game ROM. This is the driver the retained known-working VPW table binds to "
-		"(cGameName = \"jd_l1\"), and its own script comment records why: L-1 still runs the Deadworld "
-		"ball lock as originally designed, physically diverting balls onto the rotating globe, while "
-		"later production code virtualises the lock. Same physical machine and the same I/O inventory.",
-	),
-	"jd_d1": ("identical", "L-1 with the LED ghost fix; a display-driver change only."),
-	"jd_l1at": (
-		"identical",
-		"Community MOD of L-1 for the aftermarket Deadworld hardware modification, per pinned "
-		"driver.c's own comment. It runs on the physical machine and changes no controller address.",
-	),
-	"jd_l1d": ("identical", "Community MOD of jd_l1at by KoP, per pinned driver.c's own comment."),
-	"jd_l4": ("identical", "Bally L-4 game ROM; a later firmware revision of the same physical machine."),
-	"jd_d4": ("identical", "L-4 with the LED ghost fix; a display-driver change only."),
-	"jd_l5": ("identical", "Bally L-5 game ROM; a later firmware revision of the same physical machine."),
-	"jd_d5": ("identical", "L-5 with the LED ghost fix; a display-driver change only."),
-	"jd_l6": ("identical", "Bally L-6 game ROM; a later firmware revision of the same physical machine."),
-	"jd_d6": ("identical", "L-6 with the LED ghost fix; a display-driver change only."),
+	"jd_l4": ("identical", f"Bally L-4 game ROM (September 8, 1993), a production program without the ring lock. {BOTH_ENTRANCES}"),
+	"jd_d4": ("identical", f"L-4 {LED_NOTE}"),
+	"jd_l5": ("identical", f"Bally L-5 game ROM (September 27, 1993). {BOTH_ENTRANCES}"),
+	"jd_d5": ("identical", f"L-5 {LED_NOTE}"),
+	"jd_l6": ("identical", f"Bally L-6 game ROM (October 12, 1993), the first that no longer names switch 28. {BOTH_ENTRANCES}"),
+	"jd_d6": ("identical", f"L-6 {LED_NOTE}"),
 	"jd_l7": (
 		"identical",
-		"Bally L-7 game ROM, the pinned catalog's clone-tree parent and the last factory revision. "
-		"Judge Dredd's Deadworld ball lock was deactivated for production, so L-7 locks balls "
-		"virtually rather than diverting them onto the globe; the playfield hardware is unchanged.",
+		"Bally L-7 game ROM (January 6, 1994), the pinned catalog's clone-tree parent and the last factory revision. It names 28, 32 and 65 NOT USED "
+		"and 67 LEFT RMP ENTER, as the manual does.",
 	),
-	"jd_d7": ("identical", "L-7 with the LED ghost fix; a display-driver change only."),
+	"jd_d7": ("identical", f"L-7 {LED_NOTE}"),
+}
+EDITION_DRIVER_COMPATIBILITY = {
+	"jd_l1": (
+		"identical",
+		"Bally L-1 game ROM (August 18, 1993), the program of the prototype and sample games: it locks balls on the Deadworld ring, names switch 28 BALL ON MAGNET and "
+		"reads the left ramp entrance on 32 alone. The retained table binds this ROM (cGameName = \"jd_l1\").",
+	),
+	"jd_d1": ("identical", f"L-1 {LED_NOTE}"),
+	"jd_l1at": (
+		"unknown",
+		"Aftermarket version of L-1 for owners who fit a reproduction of the locking ring to a production machine, per pinned driver.c's own comment. Which left-ramp switch it reads is not "
+		"established: owners report 32, which a production machine does not have. The ROM is not among those examined.",
+	),
+	"jd_l1d": ("unknown", "Community modification of jd_l1at, per pinned driver.c's own comment; not examined."),
 }
 
 # --- Printed switch matrix (manual printed 2-42) and switch locations (2-42 lower, 2-43).
@@ -159,33 +172,23 @@ SWITCH_LABELS = {
 	86: "Trough 6", 87: "Top Trough",
 }
 # Printed "Not Used" on both the switch matrix (2-42) and the switch-locations parts list (2-43),
-# with a blank switch part number, and with no callout in the location diagram either.
-UNUSED_MATRIX_ADDRESSES = (45, 46, 47, 48, 78, 88)
-# Printed "Not Used" with a blank part number, but still drawn as a callout in this manual's own
-# playfield location diagram AND driven by the retained known-working script. See
-# conflict.l1-era-switch-fitment.
-UNRESOLVED_MATRIX_ADDRESSES = {
+# with a blank switch part number.
+UNUSED_MATRIX_ADDRESSES = (28, 32, 45, 46, 47, 48, 65, 78, 88)
+# Three of them still have a callout in the location diagram, which was drawn for the prototype.
+PROTOTYPE_CALLOUTS = {
 	28: (
-		"Crane Assembly Switch Position 28 (Fitment Unresolved)",
-		"The location diagram on printed 2-43 draws a 28 callout on the crane / Magnet Over Ring "
-		"assembly beside switch 71, and the retained known-working script asserts public switch 28 "
-		"for as long as the Globe Magnet holds a ball (Sub CraneMag), but the parts list on the same "
-		"page prints item 28 with a blank part number and \"Not Used\".",
+		"The location diagram still draws a 28 callout on the crane, and the L-1, L-4 and L-5 ROMs name the address BALL ON MAGNET in their T.1 SWITCH EDGES test. "
+		"The L-6 change list says \"Switch 28 (not used) no longer shows up in test report\", and L-6 and L-7 name it NOT USED. The parts drawing of the arm (printed 2-24) has no switch. "
+		"The retained table asserts 28 while the magnet holds a ball because it runs the L-1 ROM; for a production ROM leave public 28 at 0."
 	),
 	32: (
-		"Left Ramp Entrance Opto Position 32 (Fitment Unresolved)",
-		"The location diagram on printed 2-43 draws a 32 callout on the plastic orbit ramp where it "
-		"passes the globe, pinned PinMAME's jdGameData inverted-switch mask normalizes this address "
-		"(column 3 bit 1) as though an opto were fitted, and the retained known-working script fires "
-		"public 32 from its own ramp-entrance trigger, but the parts list prints item 32 with a blank "
-		"part number and \"Not Used\".",
+		"The location diagram still draws a 32 callout at the entrance of the left ramp. The L-1 ROM reads the ramp entrance there; L-4 to L-6 name both 32 and 67 LEFT RMP ENTER, and L-7 names 32 NOT USED "
+		"and 67 LEFT RMP ENTER. Owners of production machines report that no switch 32 is fitted and that the ramp's opto, 67, sits farther up near the crane. PinMAME inverts the "
+		"address as though an opto were there, so leave public 32 at 0. The retained table pulses 32 because it runs the L-1 ROM; with a production ROM pulse 67."
 	),
 	65: (
-		"Right Ramp Entrance Position 65 (Fitment Unresolved)",
-		"The location diagram on printed 2-43 draws a 65 callout on the right-hand ramp and the "
-		"retained known-working script pulses public 65 from a trigger there, its own comment reading "
-		"'Opto Right Ramp Entrace (Not used?)', but the parts list prints item 65 with a blank part "
-		"number and \"Not Used\".",
+		"The location diagram still draws a 65 callout on the right ramp, but every ROM examined, L-1 as well, names the address NOT USED in its T.1 SWITCH EDGES test. The retained table's trigger there "
+		"carries the comment 'Opto Right Ramp Entrace (Not used?)'."
 	),
 }
 # Every cell the printed switch matrix (2-42) fills with the "Opto, Typically Closed" halftone,
@@ -257,7 +260,7 @@ SWITCH_MATRIX_PAGE_LABELS = {
 	62: "Crane Exit",
 }
 # Retained script handlers that pulse rather than hold the public switch.
-PULSED_SWITCHES = (16, 17, 32, 33, 34, 35, 37, 38, 42, 43, 51, 52, 63, 64, 65, 66, 72, 75, 76, 87)
+PULSED_SWITCHES = (16, 17, 33, 34, 35, 37, 38, 42, 43, 51, 52, 63, 64, 66, 67, 72, 75, 76, 87)
 
 SWITCH_COLUMN_WIRING = {
 	1: ("Green-Brown", "J207-1", "U20-18"), 2: ("Green-Red", "J207-2", "U20-17"),
@@ -482,15 +485,6 @@ GI_STRINGS = {
 	3: ("String 4", "J-120-5", "Q16", "J-120-10", "J-121-5", "J-121-10", "Wht-Grn", "#555", "#555"),
 	4: ("String 5", "J-121-6", "Q12", "J-120-11", None, None, "Wht-Vio", "#555", None),
 }
-# The retained script's own collection comment for each public GI address, verbatim.
-GI_SCRIPT_COMMENTS = {
-	0: "wht/vio  Left/Right Middle GI, Backbox Bottom / Coin Door Maybe?",
-	1: "wht/grn  Top & Under Deadworld GI, Backbox Middle",
-	2: "wht/yel  Low Left, Slingshots & Upper Left JD Backbox",
-	3: "wht/org  Deadworld Planet GI",
-	4: "wht/brn  Backbox Top Right, Front Buttons",
-}
-
 # --- Normalized playfield coordinates from the retained VPW v1.1 extraction (x/1093, y/2162).
 SWITCH_POSITIONS = {
 	15: [(0.050677, 0.892147)],
@@ -531,13 +525,7 @@ SWITCH_POSITIONS = {
 	75: [(0.668474, 0.133324)],
 	76: [(0.667801, 0.134591)],
 	77: [(0.325711, 0.220814)],
-	81: [(0.367357, 0.974698)],
-	82: [(0.429977, 0.977613)],
-	83: [(0.488625, 0.980719)],
-	84: [(0.546611, 0.983513)],
-	85: [(0.604174, 0.986005)],
-	86: [(0.668684, 0.986977)],
-	87: [(0.668684, 0.986977)],
+	**{address: [point] for address, point in photographs.trough_positions().items()},
 }
 SWITCH_PROJECTIONS = {
 	18: (
@@ -565,16 +553,19 @@ SWITCH_PROJECTIONS = {
 		"slot under the crane (FWTimer_Timer), and pinned PinMAME's jd_handleMech does the same from "
 		"a 0-100 globe-position counter. It is an angular position sensor, not a playfield location."
 	),
-	87: (
-		"Projected onto the trough eject position (Kicker sw86). The retained script's trough handler "
-		"kicks the ball resting at Trough 6 and pulses public switch 87 in the same event "
-		"(Sub JDTrough: sw86.kick 37,30 then vpmTimer.PulseSw 87), and the manual's location diagram "
-		"draws 87 immediately outboard of 86 at the eject end of the trough."
-	),
+	**{
+		address: (
+			"Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the "
+			"trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained "
+			"table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place."
+			+ (" Switch 87 stands above 86 at the lane end." if address == 87 else "")
+		)
+		for address in range(81, 88)
+	},
 }
 
 SOLENOID_POSITIONS = {
-	1: [(0.107114, 0.102134)],
+	1: [photographs.magnet_position()],
 	2: [(0.053586, 0.539086)],
 	3: [(0.786835, 0.132744)],
 	4: [(0.107114, 0.102134)],
@@ -584,17 +575,17 @@ SOLENOID_POSITIONS = {
 	9: [(0.05032, 0.93515)],
 	10: [(0.429672, 0.333303)],
 	11: [(0.466606, 0.006938)],
-	13: [(0.668684, 0.986977)],
+	13: [photographs.trough_positions()[86]],
 	15: [(0.289021, 0.74675)],
 	16: [(0.689489, 0.747789)],
 	17: [(0.627209, 0.609621)],
 	18: [(0.315645, 0.609621)],
 	19: [(0.503453, 0.609621)],
 	20: [(0.407336, 0.609621)],
-	21: [(0.185009, 0.39554), (0.304347, 0.380802)],
-	22: [(0.661423, 0.483842), (0.778941, 0.505036)],
+	21: photographs.pursuit_bulbs("left bar"),
+	22: photographs.pursuit_bulbs("right bar"),
 	23: [(0.488315, 0.797686)],
-	24: [(0.15704, 0.24277), (0.331432, 0.117367)],
+	24: photographs.bulb_positions(photographs.FLASHER_BULBS),
 	25: [(0.096344, 0.791254), (0.057088, 0.588707)],
 	26: [(0.3253, 0.220701)],
 	27: [(0.869126, 0.110577), (0.820478, 0.313288)],
@@ -609,14 +600,12 @@ SOLENOID_POSITIONS = {
 }
 SOLENOID_PROJECTIONS = {
 	1: (
-		"Projected onto the crane assembly (Primitive Crane, table object center). The Globe Magnet "
-		"is carried on the end of the crane arm and has no fixed playfield position; the manual draws "
-		"its callout on the crane assembly at the left of the globe."
+		"Projected at the magnet's end of the crane arm in its parked position: the table's arm (Primitive Crane) gives the pivot and the direction, and the parts drawing on printed 2-24 puts the "
+		"magnet at .92 of the way from the pivot to the tip. The magnet swings with the arm, so this is its place at rest."
 	),
 	4: (
 		"Projected onto the crane assembly (Primitive Crane, table object center); the Globe Arm motor "
-		"drives that assembly and the manual draws its callout on it. Same anchor as solenoid 1, which "
-		"is mounted on the same arm."
+		"drives that assembly and the manual draws its callout on it. The anchor is the arm's pivot."
 	),
 	5: (
 		"Projected onto the \"J\" drop target (Primitive sw54prim), the left-hand end of the five-target "
@@ -630,8 +619,7 @@ SOLENOID_PROJECTIONS = {
 		"handler drops exactly that target."
 	),
 	13: (
-		"Projected onto the trough eject position (Kicker sw86), the ball position this coil ejects "
-		"from; the manual draws item 13 at the eject end of the trough."
+		"Projected onto the ball position that this coil ejects from, trough switch 86 below the opening of the shooter lane; the manual draws item 13 there."
 	),
 }
 
@@ -659,6 +647,7 @@ LAMP_POSITIONS = {
 	74: [(0.503055, 0.342378)], 75: [(0.550412, 0.3292)], 76: [(0.565924, 0.374211)],
 	77: [(0.488308, 0.38777)], 78: [(0.438795, 0.409011)],
 	81: [(0.791611, 0.383111)], 82: [(0.538413, 0.148233)],
+	83: photographs.drain_shield(),
 	84: [(0.491486, 0.874109)], 85: [(0.611827, 0.441613)], 86: [(0.527184, 0.438556)],
 }
 
@@ -669,14 +658,29 @@ GI_POSITIONS = {
 	],
 	1: [
 		(0.885067, 0.074438), (0.7386, 0.166706), (0.600667, 0.140489),
-		(0.470409, 0.158599), (0.461001, 0.259776),
+		(0.470409, 0.158599), (0.461001, 0.259776), photographs.subway_socket(),
 	],
 	2: [
 		(0.704398, 0.780364), (0.737399, 0.73876), (0.277688, 0.780415),
 		(0.243627, 0.739277), (0.098126, 0.769499),
 	],
 	3: [(0.280882, 0.222896), (0.368146, 0.218938)],
+	4: photographs.bulb_positions(photographs.STRING_5_BULBS),
 }
+
+# The evidence of the placements that do not come from a light, kicker or trigger of the table.
+_UNDERSIDE_REFS = (photographs.REGISTER_SOURCE, photographs.PHOTOGRAPH_SOURCE, MANUAL_SOURCE)
+_BOARD_REFS = (photographs.CAMERA_SOURCE, photographs.PHOTOGRAPH_SOURCE, MANUAL_SOURCE)
+_TOPSIDE_REFS = (photographs.TOPSIDE_SOURCE, photographs.TOPSIDE_PHOTOGRAPH_SOURCE)
+SWITCH_PLACEMENT_REFS = {address: _UNDERSIDE_REFS for address in range(81, 88)}
+SOLENOID_PLACEMENT_REFS = {
+	13: _UNDERSIDE_REFS,
+	21: (VPX_TABLE_SOURCE, *_TOPSIDE_REFS),
+	22: (VPX_TABLE_SOURCE, *_TOPSIDE_REFS),
+	24: _BOARD_REFS,
+}
+LAMP_PLACEMENT_REFS = {83: _UNDERSIDE_REFS}
+GI_PLACEMENT_REFS = {4: _BOARD_REFS}
 
 
 def _file_sha256(path: Path) -> str:
@@ -748,11 +752,14 @@ def slug(value: str) -> str:
 	return re.sub(r"[^a-z0-9]+", "-", value.casefold()).strip("-") or "unnamed"
 
 
-def provenance(*source_refs: str) -> dict[str, Any]:
-	return {"status": "validated", "source_refs": list(source_refs)}
+def provenance(*source_refs: str, status: str = "validated") -> dict[str, Any]:
+	return {"status": status, "source_refs": list(source_refs)}
 
 
-def located(identifier: str, role: str, positions: list[tuple[float, float]], *source_refs: str) -> dict[str, Any]:
+def located(
+	identifier: str, role: str, positions: list[tuple[float, float]], *source_refs: str, others: dict[int, tuple[str, ...]] | None = None, observed: tuple[int, ...] = ()
+) -> dict[str, Any]:
+	"""Placements of one device, counted from one: ``others`` gives single ones sources of their own, ``observed`` names those not settled."""
 	placements = []
 	for index, (x, y) in enumerate(positions, start=1):
 		suffix = f".{index}" if len(positions) > 1 else ""
@@ -763,10 +770,10 @@ def located(identifier: str, role: str, positions: list[tuple[float, float]], *s
 				"space": "playfield",
 				"x": x,
 				"y": y,
-				"provenance": provenance(*source_refs),
+				"provenance": provenance(*(others or {}).get(index, source_refs), status="observed" if index in observed else "validated"),
 			}
 		)
-	return {"status": "validated", "placements": placements}
+	return {"status": "observed" if observed else "validated", "placements": placements}
 
 
 def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
@@ -778,6 +785,16 @@ def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
 EXCERPT_IMAGE_HASHES = {
 	path.name: hashlib.sha256(path.read_bytes()).hexdigest()
 	for path in sorted((ROOT / "evidence/excerpts/bally.judge-dredd.1993").glob("*.webp"))
+}
+
+
+DOCUMENTS = "judge-dredd-1993/documents-20261225"
+FITMENT_NAMES = {
+	"jd_l1": "28 is named BALL ON MAGNET, 32 LEFT RMP ENTER, and 65 and 67 NOT USED",
+	"jd_l4": "28 is named BALL ON MAGNET, 32 and 67 LEFT RMP ENTER, and 65 NOT USED",
+	"jd_l5": "28 is named BALL ON MAGNET, 32 and 67 LEFT RMP ENTER, and 65 NOT USED",
+	"jd_l6": "28 and 65 are named NOT USED, and 32 and 67 LEFT RMP ENTER",
+	"jd_l7": "28, 32 and 65 are named NOT USED like 45 to 48, 78 and 88, 67 LEFT RMP ENTER, and 81 to 86 TROUGH 6 to TROUGH 1",
 }
 
 
@@ -973,6 +990,7 @@ def source_records() -> list[dict[str, Any]]:
 						"8.50in), rendered at 341 dpi, capped to 2600px wide, 2601x3319 WebP quality 80"
 					),
 				},
+				photographs.excerpt("assembly-pages", "PDF pages 92, 97, 130 and 131, printed 2-24, 2-29, 3-16 and 3-17: crane arm, light board tray and trough boards", "assembly-pages.md"),
 			],
 		},
 		{
@@ -1062,7 +1080,92 @@ def source_records() -> list[dict[str, Any]]:
 			"license": "NOASSERTION",
 			"attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
 		},
+		*(fitment_source(game) for game in ("jd_l4", "jd_l5", "jd_l6", "jd_l7")),
+		{
+			"id": RUNTIME_GI_SOURCE,
+			"kind": "runtime_scenario",
+			"uri": "internal:evidence/runtime/wpc-dcs/judge-dredd-jd-l7-gi-test.json",
+			"revision": RUNTIME_LIBRARY_REVISION,
+			"locator": (
+				"One LibPinMAME harness run of jd_l7 from empty NVRAM (scenario tools/harness-scenarios/wpc-dcs/jd-gi-test.json) through the ROM's T.6 GENERAL ILLUMINATION test: public strings 0 to 4 light "
+				"alone while the display prints ILLUM. STRING 1 to 5 with the wires WHT-BRN BRN, WHT-ORN ORN, WHT-YEL YEL, WHT-GRN GRN and WHT-VIO VIO."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+		},
+		{
+			"id": RUNTIME_SOLENOID_SOURCE,
+			"kind": "runtime_scenario",
+			"uri": "internal:evidence/runtime/wpc-dcs/judge-dredd-jd-l7-solenoid-test.json",
+			"revision": RUNTIME_LIBRARY_REVISION,
+			"locator": (
+				"One LibPinMAME harness run of jd_l7 from empty NVRAM (scenario tools/harness-scenarios/wpc-dcs/jd-solenoid-test.json) through the ROM's T.4 SOLENOID TEST: it pulses public 1 to 16 "
+				"one after another, with 12 and 14, which have no load, among them, and prints their wires BRN-YEL and BRN-BLU."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+		},
+		{
+			"id": IPDB_SOURCE,
+			"kind": "human_review",
+			"uri": "https://www.ipdb.org/machine.cgi?id=1322",
+			"sha256": "cd47957694be77b0a6a5f4ca6c96df14c751340044e8faff151cc794e2d34529",
+			"acquired_at": "2026-12-25T04:34:21Z",
+			"locator": (
+				"IPDB machine 1322: September 1993, model 20020, 6,990 units, and designer John Trudeau's account of the original ring and program, which were only used on the prototypes and sample games. "
+				f"Retained as external:pinmame-review-artifacts/{DOCUMENTS}/ipdb-1322.html."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Internet Pinball Database contributors",
+			"excerpts": [photographs.excerpt("ipdb-page", "IPDB machine 1322 page, title line to the end of the notes", "ipdb-page.md")],
+		},
+		{
+			"id": REVISION_HISTORY_SOURCE,
+			"kind": "human_review",
+			"uri": "https://www.planetarypinball.com/mm5/Williams/tech/roms/jdredd.html",
+			"sha256": "298acd3a5b8d9c4998a2863b934d83bf7fe4d94e3de5508eaeb26de3072c6d17",
+			"acquired_at": "2026-12-25T04:33:08Z",
+			"locator": (
+				"Williams' revision history of the game ROMs, L-1 to L-7 with dates, checksums and changes: L-2 no longer locks balls on the planet ring, and L-6 drops switch 28 from the test report. "
+				f"Retained as external:pinmame-review-artifacts/{DOCUMENTS}/planetary-pinball-rom-revisions.html."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Williams Electronics Games, Inc.; served by Planetary Pinball Supply",
+			"excerpts": [photographs.excerpt("rom-revision-history", "the whole list, versions L-7 to L-1", "rom-revision-history.md")],
+		},
+		{
+			"id": OWNER_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/jd-deadworld-mod-switches",
+			"sha256": "62c1a2e37fe5442b57212fa851de91ed719ee887bfdab75432de3b6dc30fc5ed",
+			"acquired_at": "2026-12-25T04:33:50Z",
+			"locator": (
+				"Owners of production and early machines on the left ramp's opto: no switch 32 is fitted, and 67 sits near the top of the ramp. "
+				f"Retained as external:pinmame-review-artifacts/{DOCUMENTS}/pinside-topic-52456.html."
+			),
+			"license": "NOASSERTION",
+			"attribution": "the topic's authors (Pinside)",
+			"excerpts": [photographs.excerpt("owner-topic-52456", "posts 1 to 7", "owner-topic-52456.md")],
+		},
+		*photographs.sources(),
 	]
+
+
+def fitment_source(game: str) -> dict[str, Any]:
+	"""The switch names that one ROM prints in its own switch test."""
+	name = game.replace("_", "-")
+	return {
+		"id": RUNTIME_FITMENT_SOURCES[game],
+		"kind": "runtime_scenario",
+		"uri": f"internal:evidence/runtime/wpc-dcs/judge-dredd-{name}-switch-edges-fitment.json",
+		"revision": RUNTIME_LIBRARY_REVISION,
+		"locator": (
+			f"One LibPinMAME harness run of {game} from empty NVRAM with built-in mechanics disabled (scenario tools/harness-scenarios/wpc-dcs/{name}-switch-edges-fitment.json) through the ROM's T.1 SWITCH "
+			f"EDGES test: {FITMENT_NAMES[game]}."
+		),
+		"license": "NOASSERTION",
+		"attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+	}
 
 
 def _device(identifier: str, label: str, kind: str, group: str, address: int, availability: str, refs: tuple[str, ...], **extra: Any) -> dict[str, Any]:
@@ -1090,6 +1193,16 @@ def _switch_wiring(address: int) -> dict[str, Any]:
 		"return_connection": return_connection,
 		"return_component": f"column driver {drive_component}; row receiver {return_component}",
 	}
+
+
+_FITMENT_REFS = tuple(RUNTIME_FITMENT_SOURCES[game] for game in ("jd_l4", "jd_l5", "jd_l6", "jd_l7"))
+SWITCH_EXTRA_REFS = {
+	28: (*_FITMENT_REFS, REVISION_HISTORY_SOURCE),
+	32: (*_FITMENT_REFS, OWNER_SOURCE),
+	65: _FITMENT_REFS,
+	67: (*_FITMENT_REFS, OWNER_SOURCE),
+	**{address: (RUNTIME_FITMENT_SOURCES["jd_l7"],) for address in (45, 46, 47, 48, 78, 88, 81, 82, 83, 84, 85, 86, 87)},
+}
 
 
 def input_devices() -> list[dict[str, Any]]:
@@ -1143,11 +1256,8 @@ def input_devices() -> list[dict[str, Any]]:
 			address = column * 10 + row
 			identifier = f"switch.matrix-{address}"
 			label = SWITCH_LABELS.get(address)
-			unresolved = address in UNRESOLVED_MATRIX_ADDRESSES
-			unused = label is None and not unresolved
-			if unresolved:
-				label, unresolved_note = UNRESOLVED_MATRIX_ADDRESSES[address]
-			elif unused:
+			unused = label is None
+			if unused:
 				label = f"Not Used Switch Position {address}"
 
 			physical: dict[str, Any] = {}
@@ -1238,14 +1348,24 @@ def input_devices() -> list[dict[str, Any]]:
 				notes += " Closed while the coin door is closed."
 			if address == 23:
 				notes += " Optional ticket-dispenser input; the parts list gives no part number for it."
-			if unused:
+			if address in PROTOTYPE_CALLOUTS:
+				notes += (
+					" The switch matrix prints this cell \"Not Used\", and the switch-locations parts list gives it a blank part number; nothing is fitted on a production machine. "
+					+ PROTOTYPE_CALLOUTS[address]
+				)
+			elif unused:
 				notes += (
 					" The switch matrix, the switch-locations parts list and the location diagram all agree "
 					"nothing is fitted here: the cell reads \"Not Used\", the parts-list row has a blank "
-					"part number, and the diagram draws no callout."
+					"part number, and the diagram draws no callout. The L-1 and L-7 ROMs name it NOT USED too."
 				)
-			if unresolved:
-				notes += " " + unresolved_note
+			if address in range(81, 87):
+				notes += f" The ROM counts the trough from the other end: its T.1 SWITCH EDGES test names this switch TROUGH {87 - address}."
+			if address == 67:
+				notes += (
+					" The opto sits high on the ramp, near the crane. The L-4 to L-7 ROMs name it LEFT RMP ENTER; L-1 reads the ramp entrance on 32 instead, which is why the retained table, "
+					"bound to L-1, does not pulse 67."
+				)
 			if address in SWITCH_PROJECTIONS:
 				notes += " " + SWITCH_PROJECTIONS[address]
 			if address in SWITCH_NOT_SHOWN:
@@ -1271,7 +1391,7 @@ def input_devices() -> list[dict[str, Any]]:
 				extra["normally_closed"] = False
 			elif address in shaded or address in parts_opto:
 				extra["normally_closed"] = True
-			elif not unused and not unresolved:
+			elif not unused:
 				extra["normally_closed"] = False
 			if address in pulsed:
 				extra["pulse"] = True
@@ -1285,7 +1405,7 @@ def input_devices() -> list[dict[str, Any]]:
 				extra["roles"] = ["cabinet.ticket"]
 
 			if address in SWITCH_POSITIONS:
-				extra["spatial"] = located(identifier, "sensor", SWITCH_POSITIONS[address], VPX_TABLE_SOURCE, MANUAL_SOURCE)
+				extra["spatial"] = located(identifier, "sensor", SWITCH_POSITIONS[address], *SWITCH_PLACEMENT_REFS.get(address, (VPX_TABLE_SOURCE, MANUAL_SOURCE)))
 			elif unused:
 				extra["spatial"] = not_applicable("unused", MANUAL_SOURCE)
 			elif address in (11, 12, 13, 31, 44):
@@ -1294,15 +1414,11 @@ def input_devices() -> list[dict[str, Any]]:
 				extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 			elif address == 24:
 				extra["spatial"] = not_applicable("constant", MANUAL_SOURCE)
-			# 28, 32 and 65 deliberately carry no spatial key: whether anything is fitted at all is
-			# unresolved, so there is no honest placement and no honest not_applicable reason either.
 
 			kind = "constant" if address == 24 else "switch"
 			availability = "used"
 			if unused:
 				availability = "unused"
-			elif unresolved:
-				availability = "unknown"
 			elif address == 23:
 				availability = "optional"
 
@@ -1315,7 +1431,8 @@ def input_devices() -> list[dict[str, Any]]:
 					address,
 					availability,
 					(MANUAL_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE)
-					+ ((RUNTIME_EDGES_SOURCE,) if address in EDGE_SWITCHES else ()),
+					+ ((RUNTIME_EDGES_SOURCE,) if address in EDGE_SWITCHES else ())
+					+ SWITCH_EXTRA_REFS.get(address, ()),
 					**extra,
 				)
 			)
@@ -1357,6 +1474,11 @@ def input_devices() -> list[dict[str, Any]]:
 					"notes": notes,
 				},
 				wiring={"board": "Fliptronic II board", "drive_wire": wire, "drive_connection": connection},
+				roles=[
+					f"flipper.{'.'.join(label.lower().split()[:2])}.button"
+					if is_button
+					else f"internal.flipper.{'.'.join(label.lower().split()[:2])}.eos"
+				],
 				spatial=not_applicable(
 					"cabinet_or_service" if is_button else "internal_nonvisual", MANUAL_SOURCE
 				),
@@ -1383,7 +1505,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		fitted = address in SOLENOID_LABELS
 		not_fitted = address in NOT_FITTED_SOLENOID_LABELS
 		label = SOLENOID_LABELS.get(address) or NOT_FITTED_SOLENOID_LABELS.get(address) or VIRTUAL_SOLENOID_LABELS[address]
-		kind = SOLENOID_KINDS.get(address, "virtual")
+		kind = "coil" if not_fitted else SOLENOID_KINDS.get(address, "virtual")
 
 		aliases = [{"namespace": "pinmame.solenoid", "value": str(address)}]
 		if fitted or not_fitted:
@@ -1398,8 +1520,11 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			printed_type, pf_voltage, transistor, pf_drive, bb_voltage, bb_drive, wire, part = SOLENOID_WIRING[address]
 			wiring["board"] = "Fliptronic II board" if address in (33, 34, 35, 36, 45, 46, 47, 48) else "WPC power driver board"
 			wiring["driver_transistor"] = transistor
-			if pf_voltage:
-				wiring["power_connection"] = pf_voltage
+			if address <= 28:
+				# The page's two headings are exchanged for these rows; see the note below.
+				pf_voltage, pf_drive, bb_voltage, bb_drive = pf_drive, pf_voltage, bb_drive, bb_voltage
+			if pf_voltage or bb_voltage:
+				wiring["power_connection"] = pf_voltage or bb_voltage
 			if pf_drive:
 				wiring["control_connection"] = pf_drive
 			elif bb_drive:
@@ -1413,6 +1538,11 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		if address in SOLENOID_WIRING:
 			printed_type = SOLENOID_WIRING[address][0]
 			notes_parts.append(f"Printed solenoid/flasher table type \"{printed_type}\".")
+			if address <= 28 and fitted:
+				notes_parts.append(
+					"The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; "
+					"the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2."
+				)
 		if address in FLASHER_BULBS:
 			description, total, playfield_bulbs, backbox_bulbs = FLASHER_BULBS[address]
 			physical["quantity"] = total
@@ -1420,6 +1550,13 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				f"Printed flashlamp complement {description}; the locations page prints the same total "
 				f"as \"({total})\". {playfield_bulbs} playfield and {backbox_bulbs} backbox bulbs."
 			)
+		if address in (21, 22):
+			notes_parts.append(
+				"The two playfield bulbs stand back to back in the Pursuit light bar. The placements are the bulbs in the retained table's model of the bar, which its script flashes with this address; "
+				"its lights F21 to F22a are only pools of light on the artwork in front of it."
+			)
+		if address == 24:
+			notes_parts.append("Both bulbs are on the light board A-16891 below the playfield beside the Deadworld ring, with the bulbs of general-illumination string 5. The crane's bracket hides the left one on every photograph; its place comes from the board's.")
 		if address in SOLENOID_UNDER_PLAYFIELD:
 			physical["location"] = "under playfield"
 			notes_parts.append("The locations parts list marks this item \"†Located Under Playfield\".")
@@ -1431,7 +1568,8 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				f"on the solenoid/flasher table, and absent from the locations parts list. The drive "
 				f"transistor {SOLENOID_WIRING[address][1] or ''}{SOLENOID_WIRING[address][2]} is still "
 				"populated on the power driver board; the blank connection columns, not the transistor, "
-				"are what prove nothing is fitted."
+				"are what prove nothing is fitted. PinMAME still publishes the driver, because the ROM's T.4 SOLENOID TEST pulses every driver in turn, this one too; "
+				"ignore the pulse."
 			)
 		if address in SOLENOID_CALLBACKS:
 			notes_parts.append(f"Retained script callback: {SOLENOID_CALLBACKS[address]}.")
@@ -1487,7 +1625,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 
 		if address in SOLENOID_POSITIONS:
 			role = "emitter" if kind == "flasher" else "effect"
-			extra["spatial"] = located(identifier, role, SOLENOID_POSITIONS[address], VPX_TABLE_SOURCE, MANUAL_SOURCE)
+			extra["spatial"] = located(identifier, role, SOLENOID_POSITIONS[address], *SOLENOID_PLACEMENT_REFS.get(address, (VPX_TABLE_SOURCE, MANUAL_SOURCE)))
 		elif address == 7:
 			extra["roles"] = ["cabinet.knocker"]
 			extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
@@ -1505,7 +1643,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 
 		availability = "used" if fitted or address in USED_VIRTUAL_SOLENOIDS else "unused"
 		refs = (MANUAL_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE) if fitted else (
-			(MANUAL_SOURCE, CORE_SOURCE) if not_fitted else (CORE_SOURCE, CONTROLLER_SOURCE)
+			(MANUAL_SOURCE, CORE_SOURCE, RUNTIME_SOLENOID_SOURCE) if not_fitted else (CORE_SOURCE, CONTROLLER_SOURCE)
 		)
 		items.append(
 			_device(identifier, label, kind, "pinmame.output.solenoid", address, availability, refs, **extra)
@@ -1551,9 +1689,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				)
 			if address == 83:
 				notes += (
-					" The retained table models a single Light object for this address, sitting almost "
-					"exactly midway between the two printed Drain Shield positions, so neither physical "
-					"bulb has a usable coordinate and no placement is recorded."
+					" The two bulbs stand left and right of the drain. Their places are measured on photographs of wired undersides; the retained table has one Light object midway between them."
 				)
 			physical["notes"] = notes
 
@@ -1579,8 +1715,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				extra["roles"] = ["cabinet.button"]
 				extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 			elif address in LAMP_POSITIONS:
-				extra["spatial"] = located(identifier, "emitter", LAMP_POSITIONS[address], VPX_TABLE_SOURCE, MANUAL_SOURCE)
-			# Lamp 83 deliberately carries no spatial key.
+				extra["spatial"] = located(identifier, "emitter", LAMP_POSITIONS[address], *LAMP_PLACEMENT_REFS.get(address, (VPX_TABLE_SOURCE, MANUAL_SOURCE)))
 
 			items.append(
 				_device(
@@ -1595,6 +1730,29 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				)
 			)
 	return items
+
+
+GI_NOTES = {
+	0: " Photographs of undersides show its brown and white-brown wires feeding emitters 3 and 5; those of emitter 4 pass behind the harness.",
+	1: (
+		" Photographs of undersides show its orange and white-orange wires feeding emitter 3, with jumpers from there to 4, 5, 2 and 1. A second pair goes up through the board to emitter 6, a wedge socket above "
+		"the playfield behind the JUDGE targets, left of the Subway Entrance hood, which the retained table leaves out. It is seen on photographs of three machines, and lit on one of a fourth. Its placement is the socket's fixed eyelet. The socket can be "
+		"turned, and the bulb points to another side on each machine, about .02 to .03 from the eyelet, so the place of the light is observed only."
+	),
+	2: " Photographs of undersides show its yellow and white-yellow wires feeding emitters 2 and 5.",
+	3: " Its two bulbs are on the light board inside the planet, whose \"GI\" pads carry its green and white-green wires.",
+	4: (
+		" Its twelve bulbs and the two of flasher 24 are on the light board A-16891 below the playfield beside the Deadworld ring, whose three-pin connector carries its violet and white-violet wires. The retained "
+		"table has no light there. The emitters are numbered along the left edge from the front, then along the right edge from the front, then the one at the rear end."
+	),
+}
+GI_REFS = {
+	0: (photographs.PHOTOGRAPH_SOURCE,),
+	1: (photographs.PHOTOGRAPH_SOURCE, *_TOPSIDE_REFS),
+	2: (photographs.PHOTOGRAPH_SOURCE,),
+	3: (photographs.PHOTOGRAPH_SOURCE,),
+	4: _BOARD_REFS[:2],
+}
 
 
 def gi_outputs() -> list[dict[str, Any]]:
@@ -1617,10 +1775,10 @@ def gi_outputs() -> list[dict[str, Any]]:
 				"is preserved rather than corrected."
 			)
 		notes += (
-			f" The retained script binds this public address to its GIstring{address + 1} collection and "
-			f"comments it \"{GI_SCRIPT_COMMENTS[address]}\", a wire colour that does not match this "
-			"printed string; see conflict.gi-string-order-script-vs-manual."
+			f" The L-7 ROM's T.6 G.I. test prints ILLUM. STRING {address + 1} with these wire colours while it lights public string {address} alone. The wire colours in the comments of the "
+			"retained table's collections run the other way round and are wrong; its bindings are not affected."
 		)
+		notes += GI_NOTES[address]
 
 		extra: dict[str, Any] = {
 			"aliases": [
@@ -1635,21 +1793,11 @@ def gi_outputs() -> list[dict[str, Any]]:
 				"control_wire": wire,
 			},
 		}
-		physical: dict[str, Any] = {}
-		if address in GI_POSITIONS:
-			positions = GI_POSITIONS[address]
-			physical["quantity"] = len(positions)
-			notes += (
-				" The manual prints no per-string bulb count, so the emitter coordinates and the "
-				"physical quantity come from the retained table's own collection for this address."
-			)
-			extra["spatial"] = located(identifier, "emitter", positions, VPX_TABLE_SOURCE)
-		else:
-			notes += (
-				" The retained table's collection for this address contains backglass objects only, so "
-				"no playfield emitter coordinate is available even though the printed table gives this "
-				"string a playfield drive connection."
-			)
+		positions = GI_POSITIONS[address]
+		physical: dict[str, Any] = {"quantity": len(positions)}
+		extra["spatial"] = located(
+			identifier, "emitter", positions, *GI_PLACEMENT_REFS.get(address, (VPX_TABLE_SOURCE,)), others={6: _TOPSIDE_REFS} if address == 1 else None, observed=(6,) if address == 1 else ()
+		)
 		physical["notes"] = notes
 		extra["physical"] = physical
 
@@ -1661,7 +1809,7 @@ def gi_outputs() -> list[dict[str, Any]]:
 				"pinmame.output.gi",
 				address,
 				"used",
-				(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE),
+				(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, RUNTIME_GI_SOURCE, *GI_REFS.get(address, ())),
 				**extra,
 			)
 		)
@@ -1721,7 +1869,9 @@ def mechanisms() -> list[dict[str, Any]]:
 			[solenoid_output_id(6)],
 			["switch.matrix-61", "switch.matrix-77"],
 			"A gearmotor (14-7985, assembly A-16478, mounted under the playfield) rotates the Deadworld "
-			"globe above the playfield. The globe carries three ball slots. Pinned PinMAME models it as a "
+			"globe above the playfield. The ring around the globe of a production machine has its three ball holes cut open: the first two balls are locked "
+			"virtually, only the third is sent to the ring, and the crane lifts it at once; if the crane fails, the ball falls off as the ring turns. "
+			"The ring of the prototype and sample games held three balls (record bally.judge-dredd-prototype.1993). Pinned PinMAME models the globe as a "
 			"free-running 0-100 position counter that advances one step per mech tick while solenoid 6 is "
 			"energised and wraps at 100, asserting Globe Position #2 (switch 77) over steps 0-10 — the "
 			"window in which a captured ball sits under the crane and can be lifted, which is what jd.c's "
@@ -1755,8 +1905,8 @@ def mechanisms() -> list[dict[str, Any]]:
 			"Exit opto (switch 62) on its way back into play — the driver's ball simulator sequences "
 			"exactly that as Planet, In Claw, Dropped. Switch 62 is the only reliable way to know a ball "
 			"has left the mechanism, which is why the retained script's own handler for it is commented "
-			"\"*critical* to keeping track of balls\". Whether a further switch reports that the magnet "
-			"is holding a ball is unresolved; see conflict.l1-era-switch-fitment for matrix position 28. "
+			"\"*critical* to keeping track of balls\". No switch reports that the magnet holds a ball: "
+			"position 28, which the first ROMs name BALL ON MAGNET, is not used on a production machine. "
 			"The ROM's own T.1 SWITCH EDGES test names switch 71 ARM FAR RIGHT, pinned PinMAME's own "
 			"swArmFR, and reads it as made at public 1, so it is not inverted.",
 			[
@@ -1839,10 +1989,10 @@ def mechanisms() -> list[dict[str, Any]]:
 			"diverter at rest the ball carries on through Left Ramp Exit (switch 64); with the diverter "
 			"energised it is sent through Left Ramp To Lock (switch 63) and onto the Deadworld globe. "
 			"Pinned PinMAME's ball simulator encodes exactly that branch, with sDiverter selecting the "
-			"\"Towards Planet\" alternative from the Left Ramp state. Which opto reports the ramp "
-			"entrance differs between ROM revisions; see conflict.l1-era-switch-fitment.",
+			"\"Towards Planet\" alternative from the Left Ramp state. The ramp's first opto is 67, high on the ramp near the crane; "
+			"position 32 at the ramp's foot was the prototype's and is empty on a production machine.",
 			[
-				("entered", "Ramp entered", ["switch.matrix-67"], "Ramp-entrance opto on the production machine."),
+				("entered", "Ramp entered", ["switch.matrix-67"], "The ramp's first opto, near the crane."),
 				("to-lock", "Diverted to the globe", ["switch.matrix-63"], "Diverter energised: the ball is on its way to the Deadworld globe."),
 				("exit", "Ramp exit", ["switch.matrix-64"], "Diverter at rest: the ball completes the orbit."),
 			],
@@ -1863,7 +2013,7 @@ def mechanisms() -> list[dict[str, Any]]:
 			"A-16765) ejects the ball resting on 86, and Top Trough (87) reports the ball leaving; the "
 			"retained script's handler kicks from 86 and pulses 87 in the same event. All seven positions "
 			"carry an A-16926 phototransistor and A-16927 LED per the switch-locations parts list, so a "
-			"recreation asserts the public switch when a ball is present.",
+			"recreation asserts the public switch when a ball is present. The ROM counts from the other end: its switch test names 86 TROUGH 1 and 81 TROUGH 6.",
 			[
 				("ball-1", "Trough 1 (drain entrance)", ["switch.matrix-81"], "Ball furthest from the eject coil."),
 				("ball-2", "Trough 2", ["switch.matrix-82"], "Second trough position."),
@@ -2007,88 +2157,16 @@ def relationships() -> list[dict[str, Any]]:
 	]
 
 
-def conflicts() -> list[dict[str, Any]]:
-	return [
-		{
-			"id": "conflict.l1-era-switch-fitment",
-			"path": "inputs[binding.device=28,32,65]",
-			"description": (
-				"Three matrix addresses are printed \"Not Used\" with a blank part number on both the "
-				"switch matrix (2-42) and the switch-locations parts list (2-43), yet the location diagram "
-				"printed on that same parts-list page still draws a callout for each of them: 28 on the "
-				"crane / Magnet Over Ring assembly, 32 on the plastic orbit ramp beside the globe, and 65 "
-				"on the right-hand ramp. The other six \"Not Used\" addresses (45, 46, 47, 48, 78, 88) have "
-				"no callout, so this is not a habit of the drawing. Conversely item 67, a fitted opto with "
-				"a full A-14231/A-14232 part pair, has no callout anywhere in the diagram. The retained "
-				"known-working table binds the L-1 ROM and drives all three: it asserts 28 while the Globe "
-				"Magnet holds a ball, pulses 65 from a right-ramp trigger whose own comment reads \"Opto "
-				"Right Ramp Entrace (Not used?)\", and pulses 32 from its ramp-entrance trigger under a "
-				"commented block recording that the ramp opto's address \"Position changed between L1 and "
-				"L7 ROM Revisions\" — SW32 at the ramp entrance for L-1, SW67 near the top of the ramp for "
-				"L-7. Pinned PinMAME corroborates 32 twice over: jdGameData's inverted-switch mask "
-				"normalizes address 32 as though an opto were fitted there, while jd.c's own #define block "
-				"marks 32 unused and names 67 swLRampEnt. The coherent reading is that the location "
-				"drawing and the L-1 firmware come from an earlier design revision in which 28, 32 and 65 "
-				"were fitted and 67 was not, and that production deleted them and updated the parts list "
-				"but not the drawing. That reading is not proved, and it matters to an author: a "
-				"recreation bound to jd_l1 must decide whether to wire three addresses the production "
-				"manual says do not exist. Resolving it needs a photograph of an unrestored production "
-				"playfield at those three positions, or a LibPinMAME trace comparing what jd_l1 and jd_l7 "
-				"actually read. "
-				"Resolution path: a photograph of an unrestored production playfield at the crane / Magnet "
-				"Over Ring, orbit-ramp and right-ramp positions showing whether a switch body is fitted at "
-				"each, together with a LibPinMAME gameplay-harness trace run twice — once on a legal jd_l1 "
-				"ROM and once on jd_l7 — watching 28, 32, 65 and 67 under the same driven inputs so the "
-				"revision difference is observed rather than inferred. Unresolved."
-			),
-			"source_refs": [MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE],
-		},
-		{
-			"id": "conflict.gi-string-order-script-vs-manual",
-			"path": "outputs[binding.group=pinmame.output.gi]",
-			"description": (
-				"Pinned PinMAME publishes the five general-illumination strings as zero-based addresses "
-				"0-4 taken from the five low bits of WPC_GILAMPS in order (src/wpc/wpc.c), and the "
-				"repository's WPC-DCS controller profile records that public address N is the manual's "
-				"printed string N+1. The manual identifies its five printed strings by wire colour: "
-				"String 1 Wht-Brn, String 2 Wht-Org, String 3 Wht-Yel, String 4 Wht-Grn, String 5 Wht-Vio. "
-				"The retained known-working table binds public GI 0 through 4 to collections it names "
-				"GIstring1 through GIstring5 and annotates them, in that order, wht/vio, wht/grn, wht/yel, "
-				"wht/org and wht/brn — the printed order reversed, agreeing only on the self-symmetric "
-				"middle string. The two claims cannot both be right. Emitter coordinates in this "
-				"definition follow the script's runtime binding, because a known-working table is the "
-				"runtime authority for what each public address actually lights, while the bulb types, "
-				"connector pins and wire colours follow the manual under the profile's printed-order rule; "
-				"if the script's annotation is correct then those two halves are attached to each other "
-				"wrongly. Two further details fit neither reading cleanly: the table's collection for "
-				"public GI 4 contains backglass objects only, while the manual gives printed String 5 a "
-				"playfield drive connection and no backbox column, and the table's collection for public "
-				"GI 3 contains two playfield objects and no backglass, while the manual gives both "
-				"candidate strings entries in both columns. Resolving it needs a LibPinMAME harness trace "
-				"driving each GI address in turn against a legal ROM, or a photograph of the J120/J121 "
-				"harness on a real machine. "
-				"Resolution path: run the machine's own general-illumination test on an unrestored unit and "
-				"record which of the five printed wire colours (Wht-Brn J-120-7, Wht-Org J-120-8, Wht-Yel "
-				"J-120-9, Wht-Grn J-120-10, Wht-Vio J-120-11 on printed 2-44) lights at each step, since "
-				"printed 3-10 draws one unnumbered representative string and cannot say which triac serves "
-				"which string; pairing that against a LibPinMAME harness trace driving public GI 0-4 in "
-				"turn on a legal jd_l1 or jd_l7 ROM closes the mapping from both ends. Unresolved."
-			),
-			"source_refs": [MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE],
-		},
-	]
-
-
-def drivers() -> list[dict[str, Any]]:
+def drivers(driver_ids: tuple[str, ...] = DRIVER_IDS, compatibilities: dict[str, tuple[str, str]] = DRIVER_COMPATIBILITY) -> list[dict[str, Any]]:
 	catalog = load_json(ROOT / "catalog/pinmame.json")
 	by_id = {record["id"]: record for record in catalog["drivers"]}
 	items: list[dict[str, Any]] = []
-	for driver_id in DRIVER_IDS:
+	for driver_id in driver_ids:
 		record = by_id[driver_id]
 		item = {key: record[key] for key in ("id", "description", "year", "manufacturer", "flags")}
 		if record.get("clone_of"):
 			item["clone_of"] = record["clone_of"]
-		compatibility, notes = DRIVER_COMPATIBILITY[driver_id]
+		compatibility, notes = compatibilities[driver_id]
 		item["physical_compatibility"] = compatibility
 		item["variant_notes"] = notes
 		items.append(item)
@@ -2116,16 +2194,16 @@ def build() -> dict[str, Any]:
 		},
 		"coverage": {
 			"status": "partial",
-			"missing": ["spatial_placement", "unresolved_conflicts"],
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
 				"semantic_naming": "validated",
-				"physical_wiring": "conflicted",
+				"physical_wiring": "validated",
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "conflicted",
+				"spatial_placement": "observed",
 			},
 		},
 		"controller": {
@@ -2141,13 +2219,56 @@ def build() -> dict[str, Any]:
 		"relationships": relationships(),
 		"sources": source_records(),
 		"knowledge": {"path": KNOWLEDGE_PATH, "status": "complete"},
-		"conflicts": conflicts(),
+		"conflicts": [],
 	}
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
 		raise RuntimeError(f"Judge Dredd device identifiers are not unique: {duplicates}")
 	return definition
+
+
+def build_edition() -> dict[str, Any]:
+	"""The prototype and sample games with the locking ring: identity, drivers and what the L-1 ROM names, nothing more yet."""
+	wanted = {CATALOG_SOURCE, CORE_SOURCE, IPDB_SOURCE, REVISION_HISTORY_SOURCE, OWNER_SOURCE, VPX_SCRIPT_SOURCE}
+	return {
+		"format": "pinmame-machine-definition",
+		"schema_version": 2,
+		"machine": {
+			"id": EDITION_ID,
+			"name": "Judge Dredd (Prototype and Sample Games)",
+			"manufacturer": "Bally",
+			"year": 1993,
+			"kind": "physical_pinball",
+		},
+		"coverage": {
+			"status": "partial",
+			"missing": [
+				"identity", "input_enumeration", "input_semantics", "output_enumeration", "output_semantics", "display_inventory", "mechanism_inventory",
+				"mechanism_behavior", "polarity", "variant_differences", "recreation_notes", "provenance", "spatial_placement",
+			],
+			"dimensions": {
+				"catalog_identity": "candidate",
+				"address_enumeration": "unknown",
+				"semantic_naming": "unknown",
+				"physical_wiring": "unknown",
+				"mechanisms": "unknown",
+				"variant_coverage": "candidate",
+				"recreation_knowledge": "candidate",
+				"spatial_placement": "unknown",
+			},
+		},
+		"controller": {"platform": "pinmame.wpc-dcs", "hardware_generation": "0x10", "inversion_applied_by_emulator": True},
+		"drivers": drivers(EDITION_DRIVER_IDS, EDITION_DRIVER_COMPATIBILITY),
+		"inputs": [],
+		"outputs": [],
+		"displays": [],
+		"mechanisms": [],
+		"relationships": [],
+		"sources": [source for source in source_records() if source["id"] in wanted] + [fitment_source("jd_l1")],
+		"knowledge": {"path": EDITION_KNOWLEDGE_PATH, "status": "partial"},
+		"conflicts": [],
+	}
 
 
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
@@ -2198,18 +2319,12 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"machine_id": MACHINE_ID,
 		"status": "partial",
 		"blockers": [
-			"Lamp 83 (Drain Shield) is printed with a quantity of two and drawn twice in the manual's "
-			"own lamp-location diagram, once each side of the drain. The retained table models a single "
-			"Light object for the address, sitting almost exactly midway between the two printed "
-			"positions, so it is the arithmetic midpoint of the two real bulbs rather than either of "
-			"them. Neither bulb has a usable coordinate and the address carries no placement.",
-			"Public GI address 4 has no playfield emitter coordinate: the retained table's collection "
-			"for that address contains backglass objects only, while the manual gives its printed "
-			"string a playfield drive connection. This is entangled with "
-			"conflict.gi-string-order-script-vs-manual, which is unresolved.",
-			"Matrix positions 28, 32 and 65 carry no spatial record at all because whether anything is "
-			"fitted at those addresses is itself unresolved; see conflict.l1-era-switch-fitment.",
+			"The sixth emitter of general-illumination string 2 is observed only. Its wedge socket can be turned on the eyelet that fixes it, and the bulb points to the front on one machine, to the left on a "
+			"second, and to the right on the first at another time, about .02 to .03 from the eyelet. The eyelet itself is settled: "
+			f"{photographs.subway_socket()}, two machines agree on it within .009 and the board's routed recess lies .004 away. "
+			"Resolution path: a factory drawing or photographs of unaltered machines that show which way production turned the socket, or a rule in docs/SPATIAL.md that places a lamp that can be aimed at its fixed mounting.",
 		],
+		"photographs": photographs.report(),
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
@@ -2257,14 +2372,11 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"GI_Bulbs Bulb1-Bulb15 bulb-mesh Primitives",
 			"sw<nn>o / sw<nn>p / sw<nn>p_off / sw<nn>prim / sw<nn>prim_off target-visual Primitives",
 			"L83, the single retained Light for lamp 83, which is the arithmetic midpoint of the two printed Drain Shield bulbs",
+			"F21, F21a, F22 and F22a, pools of light on the artwork in front of the Pursuit light bars",
+			"F24 and F24a, pools of light above the light board A-16891",
+			"Kickers sw81 to sw86, the table's row of balls in front of the playfield",
 		],
-		"unresolved": [
-			{"group": "pinmame.output.lamp", "address": 83, "reason": "Two printed bulbs, and the only retained object is their midpoint."},
-			{"group": "pinmame.output.gi", "address": 4, "reason": "No playfield emitter in the retained table's collection for this address."},
-			{"group": "pinmame.input.switch", "address": 28, "reason": "Fitment unresolved; see conflict.l1-era-switch-fitment."},
-			{"group": "pinmame.input.switch", "address": 32, "reason": "Fitment unresolved; see conflict.l1-era-switch-fitment."},
-			{"group": "pinmame.input.switch", "address": 65, "reason": "Fitment unresolved; see conflict.l1-era-switch-fitment."},
-		],
+		"unresolved": [],
 		"omitted_spatial_inputs": sorted(omitted_inputs),
 		"omitted_spatial_outputs": sorted(omitted_outputs, key=lambda item: (item["group"], item["address"])),
 	}
@@ -2274,9 +2386,9 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines = [
 		"# Judge Dredd (Bally, 1993) spatial review",
 		"",
-		f"Status: {report['status']}. The physical machine record lives at "
-		"`machines/partial/bally/judge-dredd-1993.json` and stays `partial`: five addresses have no "
-		"placement and two unresolved conflicts remain. See the promotion decision below.",
+		f"Status: {report['status']}. The physical machine record lives at `machines/partial/bally/judge-dredd-1993.json`, and every address has a placement or a controlled "
+		"`not_applicable` record. Most placements are objects of the retained table. The trough, the crane magnet, lamp 83, flashers 21, 22 and 24, general-illumination string 5 and one bulb of string 2 "
+		"come from other evidence, which the sections on the photographs give.",
 		"",
 		"The matching source is the retained known-working `Judge Dredd (Bally 1993) VPW v1.1.vpx` at "
 		f"SHA-256 `{TABLE_SHA256}`. The retained `vpxtool git:v0.33.3` extraction produced the embedded "
@@ -2304,8 +2416,9 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"manual, which prints them as cabinet button lamps with a blank bulb number.",
 		"- Lamp 61 is printed `Extra Ball (2)` and drawn twice in the manual's location diagram; the "
 		"retained table models it as two Lights far apart on the playfield, so it takes two placements. "
-		"Lamp 83 is also printed with a quantity of two, but its single retained Light is the midpoint of "
-		"the two printed positions and is therefore excluded rather than used.",
+		"Lamp 83 is also printed with a quantity of two. Its single retained Light is the midpoint of the two printed positions and is not used; the two sockets are measured on undersides.",
+		"- General-illumination strings 1 to 4 keep the table's grouping. Every one of its emitters lies on a bulb opening of the board, no other table contradicts it, and the wires that "
+		"photographs of undersides show at the sockets are those of the string (`evidence/excerpts/bally.judge-dredd.1993/undersides.md`). The wires of emitter 4 of string 1 are hidden behind the harness.",
 		"- Flasher placements match the manual's own playfield bulb counts address by address: one each "
 		"for 17-20, two each for 21, 22, 24, 25 and 27, one each for 23 and 26, and none for 28, which "
 		"the printed table gives blank Playfield columns and three backbox bulbs.",
@@ -2322,6 +2435,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	]
 	for entry in report["projections"]:
 		lines.append(f"- {entry['group'].rsplit('.', 1)[-1].title()} {entry['address']}: {entry['reason']}")
+	lines += photographs.render(report["photographs"])
 	lines += [
 		"",
 		"## Counts",
@@ -2338,27 +2452,13 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines.append(f"- Outputs with no spatial record at all: {len(report['omitted_spatial_outputs'])}")
 	lines += [
 		"",
-		"## Unresolved",
-		"",
-	]
-	for entry in report["unresolved"]:
-		lines.append(f"- {entry['group']} {entry['address']}: {entry['reason']}")
-	lines += [
-		"",
 		"## Promotion decision",
 		"",
-		"Promotion to `author_ready` is refused. Five addresses have no placement — lamp 83, GI 4 and "
-		"switch positions 28, 32 and 65 — and the definition carries two unresolved conflicts: three "
-		"switch addresses whose fitment the manual contradicts itself about, and a general-illumination "
-		"string order on which the manual and the retained known-working script disagree outright. "
-		"`coverage.status` stays `partial` with `coverage.missing = [\"spatial_placement\", "
-		"\"unresolved_conflicts\"]`. The two switch-polarity conflicts that once sat here (the "
-		"opto-shaded but unnormalized 61/71/77 and the normalized drop targets 54-58) were settled by the "
-		"ROM's own T.1 SWITCH EDGES test, which reads every one of them as made at public 1 exactly like "
-		"its ordinary and normalized-opto controls (`evidence/runtime/wpc-dcs/judge-dredd-switch-edges.json`), "
-		"so no public level needs inverting. "
-		"Driving each GI address in turn would settle the string order, and comparing what jd_l1 and jd_l7 "
-		"read at 28, 32 and 65 would settle the fitment question.",
+		*(f"This record stays `partial` with `coverage.missing = [\"spatial_placement\"]`. {blocker}" for blocker in report["blockers"]),
+		"",
+		"Everything else is validated, and the two conflicts are settled. The ROM's own G.I. test prints each string's number and wire colours while that public string is lit, and they are the manual's; "
+		"the wire colours in the table's comments are wrong. Positions 28, 32 and 65 belong to the prototype and sample games or to nothing: the L-7 ROM names all three NOT USED, the manual prints them as not used, "
+		"and owners find no switch 32. The games with the original ring and the L-1 program are now the separate record `bally.judge-dredd-prototype.1993`.",
 		"",
 		"## Retained evidence",
 		"",
@@ -2366,6 +2466,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"`{EXTRACTION_MANIFEST_SHA256}`, {EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
 		f"- Manual reading record, SHA-256 `{MANUAL_TRANSCRIPTION_SHA256}`, with the rendered page cache "
 		"at `external:pinmame-manuals/rendered/bally.judge-dredd.1993/`.",
+		*(f"- Photographs `external:pinmame-review-artifacts/{item['directory']}`, manifest SHA-256 `{item['manifest_sha256']}`." for item in report["photographs"]["retained_artifacts"]),
 		"",
 	]
 	return "\n".join(lines)
@@ -2378,6 +2479,7 @@ def generate(root: Path = ROOT) -> Path:
 	report = build_spatial_report(definition)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
+	write_json(root / EDITION_PATH.relative_to(ROOT), build_edition())
 	stale_author_ready = root / AUTHOR_READY_PATH.relative_to(ROOT)
 	if stale_author_ready.exists():
 		stale_author_ready.unlink()
@@ -2390,6 +2492,9 @@ def check(root: Path = ROOT) -> None:
 	stale_author_ready_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
 	if stale_author_ready_path.exists():
 		raise RuntimeError(f"Stale Judge Dredd author-ready definition is still present: {stale_author_ready_path}")
+	edition_path = root / EDITION_PATH.relative_to(ROOT)
+	if not edition_path.is_file() or edition_path.read_bytes() != canonical_bytes(build_edition()):
+		raise RuntimeError(f"Judge Dredd prototype definition drifted from its deterministic curator: {edition_path}")
 	if not definition_path.is_file():
 		raise RuntimeError(f"Judge Dredd definition is missing: {definition_path}")
 	if not seed_path.is_file():

@@ -1,0 +1,482 @@
+{
+  "actions": [
+    {
+      "label": "boot from empty NVRAM",
+      "seconds": 20.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "service Escape leaves the fresh-NVRAM message loop",
+      "settle_s": 45.0,
+      "switch": 5,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "service Enter 1",
+      "settle_s": 3.0,
+      "snapshot_while_held": true,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "service Enter 2",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "service Enter 3",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "service Up 1",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 7,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "service Up 2",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 7,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "service Enter 4",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "P. PRINTOUTS",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 7,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "T. TESTS",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 7,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "T.1",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "start T.1",
+      "settle_s": 3.0,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "label": "43 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 43,
+      "type": "set_switch"
+    },
+    {
+      "label": "43 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 43,
+      "type": "set_switch"
+    },
+    {
+      "label": "72 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 72,
+      "type": "set_switch"
+    },
+    {
+      "label": "72 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 72,
+      "type": "set_switch"
+    },
+    {
+      "label": "28 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 28,
+      "type": "set_switch"
+    },
+    {
+      "label": "28 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 28,
+      "type": "set_switch"
+    },
+    {
+      "label": "32 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 32,
+      "type": "set_switch"
+    },
+    {
+      "label": "32 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 32,
+      "type": "set_switch"
+    },
+    {
+      "label": "65 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 65,
+      "type": "set_switch"
+    },
+    {
+      "label": "65 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 65,
+      "type": "set_switch"
+    },
+    {
+      "label": "67 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 67,
+      "type": "set_switch"
+    },
+    {
+      "label": "67 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 67,
+      "type": "set_switch"
+    },
+    {
+      "label": "45 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "label": "45 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 45,
+      "type": "set_switch"
+    },
+    {
+      "label": "46 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "label": "46 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "label": "47 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 47,
+      "type": "set_switch"
+    },
+    {
+      "label": "47 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 47,
+      "type": "set_switch"
+    },
+    {
+      "label": "48 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 48,
+      "type": "set_switch"
+    },
+    {
+      "label": "48 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 48,
+      "type": "set_switch"
+    },
+    {
+      "label": "78 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 78,
+      "type": "set_switch"
+    },
+    {
+      "label": "78 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 78,
+      "type": "set_switch"
+    },
+    {
+      "label": "88 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 88,
+      "type": "set_switch"
+    },
+    {
+      "label": "88 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 88,
+      "type": "set_switch"
+    },
+    {
+      "label": "61 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 61,
+      "type": "set_switch"
+    },
+    {
+      "label": "61 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 61,
+      "type": "set_switch"
+    },
+    {
+      "label": "62 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 62,
+      "type": "set_switch"
+    },
+    {
+      "label": "62 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 62,
+      "type": "set_switch"
+    },
+    {
+      "label": "71 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 71,
+      "type": "set_switch"
+    },
+    {
+      "label": "71 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 71,
+      "type": "set_switch"
+    },
+    {
+      "label": "75 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 75,
+      "type": "set_switch"
+    },
+    {
+      "label": "75 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 75,
+      "type": "set_switch"
+    },
+    {
+      "label": "76 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 76,
+      "type": "set_switch"
+    },
+    {
+      "label": "76 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 76,
+      "type": "set_switch"
+    },
+    {
+      "label": "77 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "77 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "81 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 81,
+      "type": "set_switch"
+    },
+    {
+      "label": "81 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 81,
+      "type": "set_switch"
+    },
+    {
+      "label": "82 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 82,
+      "type": "set_switch"
+    },
+    {
+      "label": "82 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 82,
+      "type": "set_switch"
+    },
+    {
+      "label": "83 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 83,
+      "type": "set_switch"
+    },
+    {
+      "label": "83 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 83,
+      "type": "set_switch"
+    },
+    {
+      "label": "84 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 84,
+      "type": "set_switch"
+    },
+    {
+      "label": "84 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 84,
+      "type": "set_switch"
+    },
+    {
+      "label": "85 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 85,
+      "type": "set_switch"
+    },
+    {
+      "label": "85 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 85,
+      "type": "set_switch"
+    },
+    {
+      "label": "86 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 86,
+      "type": "set_switch"
+    },
+    {
+      "label": "86 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 86,
+      "type": "set_switch"
+    },
+    {
+      "label": "87 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 87,
+      "type": "set_switch"
+    },
+    {
+      "label": "87 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 87,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "game": "jd_l7",
+  "initial_switches": [
+    {
+      "state": 0,
+      "switch": 22
+    }
+  ],
+  "notes": "Which name the ROM's T.1 SWITCH EDGES test prints for the matrix positions the manual prints as not used, for the ramp and crane optos and for the trough. Coin door open (22 = 0), mechanics disabled. 43 and 72 are the controls.",
+  "version": 1,
+  "watch_switches": [
+    28,
+    32,
+    43,
+    45,
+    46,
+    47,
+    48,
+    61,
+    62,
+    65,
+    67,
+    71,
+    72,
+    75,
+    76,
+    77,
+    78,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88
+  ]
+}

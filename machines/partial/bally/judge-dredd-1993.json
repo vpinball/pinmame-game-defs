@@ -1,27 +1,5 @@
 {
-  "conflicts": [
-    {
-      "description": "Three matrix addresses are printed \"Not Used\" with a blank part number on both the switch matrix (2-42) and the switch-locations parts list (2-43), yet the location diagram printed on that same parts-list page still draws a callout for each of them: 28 on the crane / Magnet Over Ring assembly, 32 on the plastic orbit ramp beside the globe, and 65 on the right-hand ramp. The other six \"Not Used\" addresses (45, 46, 47, 48, 78, 88) have no callout, so this is not a habit of the drawing. Conversely item 67, a fitted opto with a full A-14231/A-14232 part pair, has no callout anywhere in the diagram. The retained known-working table binds the L-1 ROM and drives all three: it asserts 28 while the Globe Magnet holds a ball, pulses 65 from a right-ramp trigger whose own comment reads \"Opto Right Ramp Entrace (Not used?)\", and pulses 32 from its ramp-entrance trigger under a commented block recording that the ramp opto's address \"Position changed between L1 and L7 ROM Revisions\" — SW32 at the ramp entrance for L-1, SW67 near the top of the ramp for L-7. Pinned PinMAME corroborates 32 twice over: jdGameData's inverted-switch mask normalizes address 32 as though an opto were fitted there, while jd.c's own #define block marks 32 unused and names 67 swLRampEnt. The coherent reading is that the location drawing and the L-1 firmware come from an earlier design revision in which 28, 32 and 65 were fitted and 67 was not, and that production deleted them and updated the parts list but not the drawing. That reading is not proved, and it matters to an author: a recreation bound to jd_l1 must decide whether to wire three addresses the production manual says do not exist. Resolving it needs a photograph of an unrestored production playfield at those three positions, or a LibPinMAME trace comparing what jd_l1 and jd_l7 actually read. Resolution path: a photograph of an unrestored production playfield at the crane / Magnet Over Ring, orbit-ramp and right-ramp positions showing whether a switch body is fitted at each, together with a LibPinMAME gameplay-harness trace run twice — once on a legal jd_l1 ROM and once on jd_l7 — watching 28, 32, 65 and 67 under the same driven inputs so the revision difference is observed rather than inferred. Unresolved.",
-      "id": "conflict.l1-era-switch-fitment",
-      "path": "inputs[binding.device=28,32,65]",
-      "source_refs": [
-        "manual.bally.judge-dredd.1993",
-        "vpx-script.jd-vpw-1-1",
-        "pinmame.core.4ec52ff0ac13"
-      ]
-    },
-    {
-      "description": "Pinned PinMAME publishes the five general-illumination strings as zero-based addresses 0-4 taken from the five low bits of WPC_GILAMPS in order (src/wpc/wpc.c), and the repository's WPC-DCS controller profile records that public address N is the manual's printed string N+1. The manual identifies its five printed strings by wire colour: String 1 Wht-Brn, String 2 Wht-Org, String 3 Wht-Yel, String 4 Wht-Grn, String 5 Wht-Vio. The retained known-working table binds public GI 0 through 4 to collections it names GIstring1 through GIstring5 and annotates them, in that order, wht/vio, wht/grn, wht/yel, wht/org and wht/brn — the printed order reversed, agreeing only on the self-symmetric middle string. The two claims cannot both be right. Emitter coordinates in this definition follow the script's runtime binding, because a known-working table is the runtime authority for what each public address actually lights, while the bulb types, connector pins and wire colours follow the manual under the profile's printed-order rule; if the script's annotation is correct then those two halves are attached to each other wrongly. Two further details fit neither reading cleanly: the table's collection for public GI 4 contains backglass objects only, while the manual gives printed String 5 a playfield drive connection and no backbox column, and the table's collection for public GI 3 contains two playfield objects and no backglass, while the manual gives both candidate strings entries in both columns. Resolving it needs a LibPinMAME harness trace driving each GI address in turn against a legal ROM, or a photograph of the J120/J121 harness on a real machine. Resolution path: run the machine's own general-illumination test on an unrestored unit and record which of the five printed wire colours (Wht-Brn J-120-7, Wht-Org J-120-8, Wht-Yel J-120-9, Wht-Grn J-120-10, Wht-Vio J-120-11 on printed 2-44) lights at each step, since printed 3-10 draws one unnumbered representative string and cannot say which triac serves which string; pairing that against a LibPinMAME harness trace driving public GI 0-4 in turn on a legal jd_l1 or jd_l7 ROM closes the mapping from both ends. Unresolved.",
-      "id": "conflict.gi-string-order-script-vs-manual",
-      "path": "outputs[binding.group=pinmame.output.gi]",
-      "source_refs": [
-        "manual.bally.judge-dredd.1993",
-        "vpx-script.jd-vpw-1-1",
-        "pinmame.core.4ec52ff0ac13",
-        "controller-profile.pinmame-wpc-dcs"
-      ]
-    }
-  ],
+  "conflicts": [],
   "controller": {
     "hardware_generation": "0x10",
     "inversion_applied_by_emulator": true,
@@ -32,15 +10,14 @@
       "address_enumeration": "validated",
       "catalog_identity": "validated",
       "mechanisms": "validated",
-      "physical_wiring": "conflicted",
+      "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "conflicted",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
     "missing": [
-      "spatial_placement",
-      "unresolved_conflicts"
+      "spatial_placement"
     ],
     "status": "partial"
   },
@@ -75,52 +52,12 @@
   "drivers": [
     {
       "clone_of": "jd_l7",
-      "description": "Judge Dredd (L-1)",
-      "flags": 0,
-      "id": "jd_l1",
-      "manufacturer": "Bally",
-      "physical_compatibility": "identical",
-      "variant_notes": "Bally L-1 game ROM. This is the driver the retained known-working VPW table binds to (cGameName = \"jd_l1\"), and its own script comment records why: L-1 still runs the Deadworld ball lock as originally designed, physically diverting balls onto the rotating globe, while later production code virtualises the lock. Same physical machine and the same I/O inventory.",
-      "year": "1993"
-    },
-    {
-      "clone_of": "jd_l7",
-      "description": "Judge Dredd (D-1 LED Ghost Fix)",
-      "flags": 0,
-      "id": "jd_d1",
-      "manufacturer": "Bally",
-      "physical_compatibility": "identical",
-      "variant_notes": "L-1 with the LED ghost fix; a display-driver change only.",
-      "year": "1993"
-    },
-    {
-      "clone_of": "jd_l7",
-      "description": "Judge Dredd (L-1AT MOD)",
-      "flags": 0,
-      "id": "jd_l1at",
-      "manufacturer": "Bally",
-      "physical_compatibility": "identical",
-      "variant_notes": "Community MOD of L-1 for the aftermarket Deadworld hardware modification, per pinned driver.c's own comment. It runs on the physical machine and changes no controller address.",
-      "year": "1993"
-    },
-    {
-      "clone_of": "jd_l7",
-      "description": "Judge Dredd (L-1D MOD)",
-      "flags": 0,
-      "id": "jd_l1d",
-      "manufacturer": "Bally",
-      "physical_compatibility": "identical",
-      "variant_notes": "Community MOD of jd_l1at by KoP, per pinned driver.c's own comment.",
-      "year": "1993"
-    },
-    {
-      "clone_of": "jd_l7",
       "description": "Judge Dredd (L-4)",
       "flags": 0,
       "id": "jd_l4",
       "manufacturer": "Bally",
       "physical_compatibility": "identical",
-      "variant_notes": "Bally L-4 game ROM; a later firmware revision of the same physical machine.",
+      "variant_notes": "Bally L-4 game ROM (September 8, 1993), a production program without the ring lock. Its T.1 SWITCH EDGES test names both 32 and 67 LEFT RMP ENTER; only 67 is fitted.",
       "year": "1993"
     },
     {
@@ -140,7 +77,7 @@
       "id": "jd_l5",
       "manufacturer": "Bally",
       "physical_compatibility": "identical",
-      "variant_notes": "Bally L-5 game ROM; a later firmware revision of the same physical machine.",
+      "variant_notes": "Bally L-5 game ROM (September 27, 1993). Its T.1 SWITCH EDGES test names both 32 and 67 LEFT RMP ENTER; only 67 is fitted.",
       "year": "1993"
     },
     {
@@ -160,7 +97,7 @@
       "id": "jd_l6",
       "manufacturer": "Bally",
       "physical_compatibility": "identical",
-      "variant_notes": "Bally L-6 game ROM; a later firmware revision of the same physical machine.",
+      "variant_notes": "Bally L-6 game ROM (October 12, 1993), the first that no longer names switch 28. Its T.1 SWITCH EDGES test names both 32 and 67 LEFT RMP ENTER; only 67 is fitted.",
       "year": "1993"
     },
     {
@@ -179,7 +116,7 @@
       "id": "jd_l7",
       "manufacturer": "Bally",
       "physical_compatibility": "identical",
-      "variant_notes": "Bally L-7 game ROM, the pinned catalog's clone-tree parent and the last factory revision. Judge Dredd's Deadworld ball lock was deactivated for production, so L-7 locks balls virtually rather than diverting them onto the globe; the playfield hardware is unchanged.",
+      "variant_notes": "Bally L-7 game ROM (January 6, 1994), the pinned catalog's clone-tree parent and the last factory revision. It names 28, 32 and 65 NOT USED and 67 LEFT RMP ENTER, as the manual does.",
       "year": "1993"
     },
     {
@@ -1469,24 +1406,39 @@
           "value": "28"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 28,
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-28",
       "kind": "switch",
-      "label": "Crane Assembly Switch Position 28 (Fitment Unresolved)",
+      "label": "Not Used Switch Position 28",
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 8. The location diagram on printed 2-43 draws a 28 callout on the crane / Magnet Over Ring assembly beside switch 71, and the retained known-working script asserts public switch 28 for as long as the Globe Magnet holds a ball (Sub CraneMag), but the parts list on the same page prints item 28 with a blank part number and \"Not Used\"."
+        "notes": "Printed switch-matrix drive column 2, return row 8. The switch matrix prints this cell \"Not Used\", and the switch-locations parts list gives it a blank part number; nothing is fitted on a production machine. The location diagram still draws a 28 callout on the crane, and the L-1, L-4 and L-5 ROMs name the address BALL ON MAGNET in their T.1 SWITCH EDGES test. The L-6 change list says \"Switch 28 (not used) no longer shows up in test report\", and L-6 and L-7 name it NOT USED. The parts drawing of the arm (printed 2-24) has no switch. The retained table asserts 28 while the magnet holds a ball because it runs the L-1 ROM; for a production ROM leave public 28 at 0."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l4-switch-names",
+          "runtime.judge-dredd.jd-l5-switch-names",
+          "runtime.judge-dredd.jd-l6-switch-names",
+          "runtime.judge-dredd.jd-l7-switch-names",
+          "manufacturer-notes.judge-dredd.rom-revisions"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.bally.judge-dredd.1993"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "WPC CPU board",
@@ -1556,26 +1508,40 @@
           "value": "32"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 32,
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-32",
       "kind": "switch",
-      "label": "Left Ramp Entrance Opto Position 32 (Fitment Unresolved)",
+      "label": "Not Used Switch Position 32",
       "physical": {
-        "notes": "Printed switch-matrix drive column 3, return row 2. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again. The location diagram on printed 2-43 draws a 32 callout on the plastic orbit ramp where it passes the globe, pinned PinMAME's jdGameData inverted-switch mask normalizes this address (column 3 bit 1) as though an opto were fitted, and the retained known-working script fires public 32 from its own ramp-entrance trigger, but the parts list prints item 32 with a blank part number and \"Not Used\"."
+        "notes": "Printed switch-matrix drive column 3, return row 2. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again. The switch matrix prints this cell \"Not Used\", and the switch-locations parts list gives it a blank part number; nothing is fitted on a production machine. The location diagram still draws a 32 callout at the entrance of the left ramp. The L-1 ROM reads the ramp entrance there; L-4 to L-6 name both 32 and 67 LEFT RMP ENTER, and L-7 names 32 NOT USED and 67 LEFT RMP ENTER. Owners of production machines report that no switch 32 is fitted and that the ramp's opto, 67, sits farther up near the crane. PinMAME inverts the address as though an opto were there, so leave public 32 at 0. The retained table pulses 32 because it runs the L-1 ROM; with a production ROM pulse 67."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l4-switch-names",
+          "runtime.judge-dredd.jd-l5-switch-names",
+          "runtime.judge-dredd.jd-l6-switch-names",
+          "runtime.judge-dredd.jd-l7-switch-names",
+          "owner-reports.judge-dredd.left-ramp-opto"
         ],
         "status": "validated"
       },
-      "pulse": true,
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.bally.judge-dredd.1993"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      },
       "wiring": {
         "board": "WPC CPU board",
         "drive_connection": "J207-3",
@@ -2179,13 +2145,14 @@
       "kind": "switch",
       "label": "Not Used Switch Position 45",
       "physical": {
-        "notes": "Printed switch-matrix drive column 4, return row 5. The switch matrix, the switch-locations parts list and the location diagram all agree nothing is fitted here: the cell reads \"Not Used\", the parts-list row has a blank part number, and the diagram draws no callout."
+        "notes": "Printed switch-matrix drive column 4, return row 5. The switch matrix, the switch-locations parts list and the location diagram all agree nothing is fitted here: the cell reads \"Not Used\", the parts-list row has a blank part number, and the diagram draws no callout. The L-1 and L-7 ROMs name it NOT USED too."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l7-switch-names"
         ],
         "status": "validated"
       },
@@ -2224,13 +2191,14 @@
       "kind": "switch",
       "label": "Not Used Switch Position 46",
       "physical": {
-        "notes": "Printed switch-matrix drive column 4, return row 6. The switch matrix, the switch-locations parts list and the location diagram all agree nothing is fitted here: the cell reads \"Not Used\", the parts-list row has a blank part number, and the diagram draws no callout."
+        "notes": "Printed switch-matrix drive column 4, return row 6. The switch matrix, the switch-locations parts list and the location diagram all agree nothing is fitted here: the cell reads \"Not Used\", the parts-list row has a blank part number, and the diagram draws no callout. The L-1 and L-7 ROMs name it NOT USED too."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l7-switch-names"
         ],
         "status": "validated"
       },
@@ -2269,13 +2237,14 @@
       "kind": "switch",
       "label": "Not Used Switch Position 47",
       "physical": {
-        "notes": "Printed switch-matrix drive column 4, return row 7. The switch matrix, the switch-locations parts list and the location diagram all agree nothing is fitted here: the cell reads \"Not Used\", the parts-list row has a blank part number, and the diagram draws no callout."
+        "notes": "Printed switch-matrix drive column 4, return row 7. The switch matrix, the switch-locations parts list and the location diagram all agree nothing is fitted here: the cell reads \"Not Used\", the parts-list row has a blank part number, and the diagram draws no callout. The L-1 and L-7 ROMs name it NOT USED too."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l7-switch-names"
         ],
         "status": "validated"
       },
@@ -2314,13 +2283,14 @@
       "kind": "switch",
       "label": "Not Used Switch Position 48",
       "physical": {
-        "notes": "Printed switch-matrix drive column 4, return row 8. The switch matrix, the switch-locations parts list and the location diagram all agree nothing is fitted here: the cell reads \"Not Used\", the parts-list row has a blank part number, and the diagram draws no callout."
+        "notes": "Printed switch-matrix drive column 4, return row 8. The switch matrix, the switch-locations parts list and the location diagram all agree nothing is fitted here: the cell reads \"Not Used\", the parts-list row has a blank part number, and the diagram draws no callout. The L-1 and L-7 ROMs name it NOT USED too."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l7-switch-names"
         ],
         "status": "validated"
       },
@@ -3052,26 +3022,39 @@
           "value": "65"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 65,
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-65",
       "kind": "switch",
-      "label": "Right Ramp Entrance Position 65 (Fitment Unresolved)",
+      "label": "Not Used Switch Position 65",
       "physical": {
-        "notes": "Printed switch-matrix drive column 6, return row 5. The location diagram on printed 2-43 draws a 65 callout on the right-hand ramp and the retained known-working script pulses public 65 from a trigger there, its own comment reading 'Opto Right Ramp Entrace (Not used?)', but the parts list prints item 65 with a blank part number and \"Not Used\"."
+        "notes": "Printed switch-matrix drive column 6, return row 5. The switch matrix prints this cell \"Not Used\", and the switch-locations parts list gives it a blank part number; nothing is fitted on a production machine. The location diagram still draws a 65 callout on the right ramp, but every ROM examined, L-1 as well, names the address NOT USED in its T.1 SWITCH EDGES test. The retained table's trigger there carries the comment 'Opto Right Ramp Entrace (Not used?)'."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l4-switch-names",
+          "runtime.judge-dredd.jd-l5-switch-names",
+          "runtime.judge-dredd.jd-l6-switch-names",
+          "runtime.judge-dredd.jd-l7-switch-names"
         ],
         "status": "validated"
       },
-      "pulse": true,
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.bally.judge-dredd.1993"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      },
       "wiring": {
         "board": "WPC CPU board",
         "drive_connection": "J207-6",
@@ -3156,7 +3139,7 @@
       "label": "Left Ramp Enter",
       "normally_closed": true,
       "physical": {
-        "notes": "Printed switch-matrix drive column 6, return row 7. Printed as an opto both ways: the switch-matrix cell carries the \"Opto, Typically Closed\" halftone and the switch-locations row discloses a two-part LED and phototransistor construction. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again.",
+        "notes": "Printed switch-matrix drive column 6, return row 7. Printed as an opto both ways: the switch-matrix cell carries the \"Opto, Typically Closed\" halftone and the switch-locations row discloses a two-part LED and phototransistor construction. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again. The opto sits high on the ramp, near the crane. The L-4 to L-7 ROMs name it LEFT RMP ENTER; L-1 reads the ramp entrance on 32 instead, which is why the retained table, bound to L-1, does not pulse 67.",
         "part_number": "A-14231 LED with A-14232 phototransistor",
         "switch_type": "opto"
       },
@@ -3164,10 +3147,16 @@
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l4-switch-names",
+          "runtime.judge-dredd.jd-l5-switch-names",
+          "runtime.judge-dredd.jd-l6-switch-names",
+          "runtime.judge-dredd.jd-l7-switch-names",
+          "owner-reports.judge-dredd.left-ramp-opto"
         ],
         "status": "validated"
       },
+      "pulse": true,
       "spatial": {
         "placements": [
           {
@@ -3674,13 +3663,14 @@
       "kind": "switch",
       "label": "Not Used Switch Position 78",
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 8. The switch matrix, the switch-locations parts list and the location diagram all agree nothing is fitted here: the cell reads \"Not Used\", the parts-list row has a blank part number, and the diagram draws no callout."
+        "notes": "Printed switch-matrix drive column 7, return row 8. The switch matrix, the switch-locations parts list and the location diagram all agree nothing is fitted here: the cell reads \"Not Used\", the parts-list row has a blank part number, and the diagram draws no callout. The L-1 and L-7 ROMs name it NOT USED too."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l7-switch-names"
         ],
         "status": "validated"
       },
@@ -3720,7 +3710,7 @@
       "label": "Trough 1",
       "normally_closed": true,
       "physical": {
-        "notes": "Printed switch-matrix drive column 8, return row 1. The switch-locations row discloses a two-part LED and phototransistor construction, but the switch-matrix page leaves the whole of column 8 unshaded, so the printed opto marker is absent for this address. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again.",
+        "notes": "Printed switch-matrix drive column 8, return row 1. The switch-locations row discloses a two-part LED and phototransistor construction, but the switch-matrix page leaves the whole of column 8 unshaded, so the printed opto marker is absent for this address. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again. The ROM counts the trough from the other end: its T.1 SWITCH EDGES test names this switch TROUGH 6. Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place.",
         "part_number": "A-16926 phototransistor with A-16927 LED",
         "switch_type": "opto"
       },
@@ -3728,7 +3718,8 @@
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l7-switch-names"
         ],
         "status": "validated"
       },
@@ -3738,15 +3729,16 @@
             "id": "switch.matrix-81.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.jd-vpw-1-1",
+                "human-review.judge-dredd.photo-register",
+                "photo.judge-dredd.playfields",
                 "manual.bally.judge-dredd.1993"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.367357,
-            "y": 0.974698
+            "x": 0.6195,
+            "y": 0.9499
           }
         ],
         "status": "validated"
@@ -3777,7 +3769,7 @@
       "label": "Trough 2",
       "normally_closed": true,
       "physical": {
-        "notes": "Printed switch-matrix drive column 8, return row 2. The switch-locations row discloses a two-part LED and phototransistor construction, but the switch-matrix page leaves the whole of column 8 unshaded, so the printed opto marker is absent for this address. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again.",
+        "notes": "Printed switch-matrix drive column 8, return row 2. The switch-locations row discloses a two-part LED and phototransistor construction, but the switch-matrix page leaves the whole of column 8 unshaded, so the printed opto marker is absent for this address. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again. The ROM counts the trough from the other end: its T.1 SWITCH EDGES test names this switch TROUGH 5. Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place.",
         "part_number": "A-16926 phototransistor with A-16927 LED",
         "switch_type": "opto"
       },
@@ -3785,7 +3777,8 @@
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l7-switch-names"
         ],
         "status": "validated"
       },
@@ -3795,15 +3788,16 @@
             "id": "switch.matrix-82.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.jd-vpw-1-1",
+                "human-review.judge-dredd.photo-register",
+                "photo.judge-dredd.playfields",
                 "manual.bally.judge-dredd.1993"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.429977,
-            "y": 0.977613
+            "x": 0.6602,
+            "y": 0.9382
           }
         ],
         "status": "validated"
@@ -3834,7 +3828,7 @@
       "label": "Trough 3",
       "normally_closed": true,
       "physical": {
-        "notes": "Printed switch-matrix drive column 8, return row 3. The switch-locations row discloses a two-part LED and phototransistor construction, but the switch-matrix page leaves the whole of column 8 unshaded, so the printed opto marker is absent for this address. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again.",
+        "notes": "Printed switch-matrix drive column 8, return row 3. The switch-locations row discloses a two-part LED and phototransistor construction, but the switch-matrix page leaves the whole of column 8 unshaded, so the printed opto marker is absent for this address. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again. The ROM counts the trough from the other end: its T.1 SWITCH EDGES test names this switch TROUGH 4. Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place.",
         "part_number": "A-16926 phototransistor with A-16927 LED",
         "switch_type": "opto"
       },
@@ -3842,7 +3836,8 @@
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l7-switch-names"
         ],
         "status": "validated"
       },
@@ -3852,15 +3847,16 @@
             "id": "switch.matrix-83.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.jd-vpw-1-1",
+                "human-review.judge-dredd.photo-register",
+                "photo.judge-dredd.playfields",
                 "manual.bally.judge-dredd.1993"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.488625,
-            "y": 0.980719
+            "x": 0.7008,
+            "y": 0.9265
           }
         ],
         "status": "validated"
@@ -3891,7 +3887,7 @@
       "label": "Trough 4",
       "normally_closed": true,
       "physical": {
-        "notes": "Printed switch-matrix drive column 8, return row 4. The switch-locations row discloses a two-part LED and phototransistor construction, but the switch-matrix page leaves the whole of column 8 unshaded, so the printed opto marker is absent for this address. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again.",
+        "notes": "Printed switch-matrix drive column 8, return row 4. The switch-locations row discloses a two-part LED and phototransistor construction, but the switch-matrix page leaves the whole of column 8 unshaded, so the printed opto marker is absent for this address. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again. The ROM counts the trough from the other end: its T.1 SWITCH EDGES test names this switch TROUGH 3. Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place.",
         "part_number": "A-16926 phototransistor with A-16927 LED",
         "switch_type": "opto"
       },
@@ -3899,7 +3895,8 @@
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l7-switch-names"
         ],
         "status": "validated"
       },
@@ -3909,15 +3906,16 @@
             "id": "switch.matrix-84.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.jd-vpw-1-1",
+                "human-review.judge-dredd.photo-register",
+                "photo.judge-dredd.playfields",
                 "manual.bally.judge-dredd.1993"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.546611,
-            "y": 0.983513
+            "x": 0.7415,
+            "y": 0.9148
           }
         ],
         "status": "validated"
@@ -3948,7 +3946,7 @@
       "label": "Trough 5",
       "normally_closed": true,
       "physical": {
-        "notes": "Printed switch-matrix drive column 8, return row 5. The switch-locations row discloses a two-part LED and phototransistor construction, but the switch-matrix page leaves the whole of column 8 unshaded, so the printed opto marker is absent for this address. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again.",
+        "notes": "Printed switch-matrix drive column 8, return row 5. The switch-locations row discloses a two-part LED and phototransistor construction, but the switch-matrix page leaves the whole of column 8 unshaded, so the printed opto marker is absent for this address. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again. The ROM counts the trough from the other end: its T.1 SWITCH EDGES test names this switch TROUGH 2. Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place.",
         "part_number": "A-16926 phototransistor with A-16927 LED",
         "switch_type": "opto"
       },
@@ -3956,7 +3954,8 @@
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l7-switch-names"
         ],
         "status": "validated"
       },
@@ -3966,15 +3965,16 @@
             "id": "switch.matrix-85.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.jd-vpw-1-1",
+                "human-review.judge-dredd.photo-register",
+                "photo.judge-dredd.playfields",
                 "manual.bally.judge-dredd.1993"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.604174,
-            "y": 0.986005
+            "x": 0.7821,
+            "y": 0.9031
           }
         ],
         "status": "validated"
@@ -4005,7 +4005,7 @@
       "label": "Trough 6",
       "normally_closed": true,
       "physical": {
-        "notes": "Printed switch-matrix drive column 8, return row 6. The switch-locations row discloses a two-part LED and phototransistor construction, but the switch-matrix page leaves the whole of column 8 unshaded, so the printed opto marker is absent for this address. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again.",
+        "notes": "Printed switch-matrix drive column 8, return row 6. The switch-locations row discloses a two-part LED and phototransistor construction, but the switch-matrix page leaves the whole of column 8 unshaded, so the printed opto marker is absent for this address. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again. The ROM counts the trough from the other end: its T.1 SWITCH EDGES test names this switch TROUGH 1. Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place.",
         "part_number": "A-16926 phototransistor with A-16927 LED",
         "switch_type": "opto"
       },
@@ -4013,7 +4013,8 @@
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l7-switch-names"
         ],
         "status": "validated"
       },
@@ -4023,15 +4024,16 @@
             "id": "switch.matrix-86.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.jd-vpw-1-1",
+                "human-review.judge-dredd.photo-register",
+                "photo.judge-dredd.playfields",
                 "manual.bally.judge-dredd.1993"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.668684,
-            "y": 0.986977
+            "x": 0.8228,
+            "y": 0.8914
           }
         ],
         "status": "validated"
@@ -4062,7 +4064,7 @@
       "label": "Top Trough",
       "normally_closed": true,
       "physical": {
-        "notes": "Printed switch-matrix drive column 8, return row 7. The switch-locations row discloses a two-part LED and phototransistor construction, but the switch-matrix page leaves the whole of column 8 unshaded, so the printed opto marker is absent for this address. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again. Projected onto the trough eject position (Kicker sw86). The retained script's trough handler kicks the ball resting at Trough 6 and pulses public switch 87 in the same event (Sub JDTrough: sw86.kick 37,30 then vpmTimer.PulseSw 87), and the manual's location diagram draws 87 immediately outboard of 86 at the eject end of the trough.",
+        "notes": "Printed switch-matrix drive column 8, return row 7. The switch-locations row discloses a two-part LED and phototransistor construction, but the switch-matrix page leaves the whole of column 8 unshaded, so the printed opto marker is absent for this address. Pinned PinMAME's jdGameData inverted-switch mask covers this address, so the public switch state is already normalized and must not be inverted again. Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place. Switch 87 stands above 86 at the lane end.",
         "part_number": "A-16926 phototransistor with A-16927 LED",
         "switch_type": "opto"
       },
@@ -4070,7 +4072,8 @@
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l7-switch-names"
         ],
         "status": "validated"
       },
@@ -4081,15 +4084,16 @@
             "id": "switch.matrix-87.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.jd-vpw-1-1",
+                "human-review.judge-dredd.photo-register",
+                "photo.judge-dredd.playfields",
                 "manual.bally.judge-dredd.1993"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.668684,
-            "y": 0.986977
+            "x": 0.833,
+            "y": 0.8885
           }
         ],
         "status": "validated"
@@ -4119,13 +4123,14 @@
       "kind": "switch",
       "label": "Not Used Switch Position 88",
       "physical": {
-        "notes": "Printed switch-matrix drive column 8, return row 8. The switch matrix, the switch-locations parts list and the location diagram all agree nothing is fitted here: the cell reads \"Not Used\", the parts-list row has a blank part number, and the diagram draws no callout."
+        "notes": "Printed switch-matrix drive column 8, return row 8. The switch matrix, the switch-locations parts list and the location diagram all agree nothing is fitted here: the cell reads \"Not Used\", the parts-list row has a blank part number, and the diagram draws no callout. The L-1 and L-7 ROMs name it NOT USED too."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "pinmame.core.4ec52ff0ac13",
-          "vpx-script.jd-vpw-1-1"
+          "vpx-script.jd-vpw-1-1",
+          "runtime.judge-dredd.jd-l7-switch-names"
         ],
         "status": "validated"
       },
@@ -4182,6 +4187,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "internal.flipper.lower.right.eos"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4232,6 +4240,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.right.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4282,6 +4293,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "internal.flipper.lower.left.eos"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4332,6 +4346,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.left.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4382,6 +4399,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "internal.flipper.upper.right.eos"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4432,6 +4452,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.upper.right.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4482,6 +4505,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "internal.flipper.upper.left.eos"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4532,6 +4558,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.upper.left.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4579,7 +4608,7 @@
         "coil.globe-motor"
       ],
       "assembly_part_number": "A-16478",
-      "behavior": "A gearmotor (14-7985, assembly A-16478, mounted under the playfield) rotates the Deadworld globe above the playfield. The globe carries three ball slots. Pinned PinMAME models it as a free-running 0-100 position counter that advances one step per mech tick while solenoid 6 is energised and wraps at 100, asserting Globe Position #2 (switch 77) over steps 0-10 — the window in which a captured ball sits under the crane and can be lifted, which is what jd.c's own comment on swGlobe2 says. Globe Position #1 (switch 61) is the ball-present state at the globe: jd_stateDef's \"Planet\" step holds a ball on switch 61 with the Arm Magnet as its release solenoid. The retained script implements the same shape differently, rotating the disc by a fixed angular step per timer tick and asserting switch 77 when the angle brings a loaded slot to one of three drop positions. Neither position sensor is a point on the playfield surface; both are angular sensors on the globe assembly. The ROM's own T.1 SWITCH EDGES test names them GLOBE POS. 1 and GLOBE POS. 2 and reads each as made at public 1, so neither is inverted.",
+      "behavior": "A gearmotor (14-7985, assembly A-16478, mounted under the playfield) rotates the Deadworld globe above the playfield. The ring around the globe of a production machine has its three ball holes cut open: the first two balls are locked virtually, only the third is sent to the ring, and the crane lifts it at once; if the crane fails, the ball falls off as the ring turns. The ring of the prototype and sample games held three balls (record bally.judge-dredd-prototype.1993). Pinned PinMAME models the globe as a free-running 0-100 position counter that advances one step per mech tick while solenoid 6 is energised and wraps at 100, asserting Globe Position #2 (switch 77) over steps 0-10 — the window in which a captured ball sits under the crane and can be lifted, which is what jd.c's own comment on swGlobe2 says. Globe Position #1 (switch 61) is the ball-present state at the globe: jd_stateDef's \"Planet\" step holds a ball on switch 61 with the Arm Magnet as its release solenoid. The retained script implements the same shape differently, rotating the disc by a fixed angular step per timer tick and asserting switch 77 when the angle brings a loaded slot to one of three drop positions. Neither position sensor is a point on the playfield surface; both are angular sensors on the globe assembly. The ROM's own T.1 SWITCH EDGES test names them GLOBE POS. 1 and GLOBE POS. 2 and reads each as made at public 1, so neither is inverted.",
       "id": "mechanism.deadworld-globe",
       "kind": "motorized",
       "label": "Deadworld rotating globe",
@@ -4621,7 +4650,7 @@
         "coil.globe-magnet"
       ],
       "assembly_part_number": "A-16678",
-      "behavior": "A second gearmotor (14-7989, assembly A-16678) swings a crane arm out over the globe, and an electromagnet on the end of the arm (A-12158-1, assembly A-16769) picks a ball off a globe slot and carries it back to the playfield. Pinned PinMAME models the arm as its own 0-100 position counter advancing while solenoid 4 is energised and asserts Magnet Over Ring (switch 71) over steps 0-10, the window in which the magnet is above the ring and a ball can be picked up or released. Releasing the magnet drops the ball, which then breaks the Crane Exit opto (switch 62) on its way back into play — the driver's ball simulator sequences exactly that as Planet, In Claw, Dropped. Switch 62 is the only reliable way to know a ball has left the mechanism, which is why the retained script's own handler for it is commented \"*critical* to keeping track of balls\". Whether a further switch reports that the magnet is holding a ball is unresolved; see conflict.l1-era-switch-fitment for matrix position 28. The ROM's own T.1 SWITCH EDGES test names switch 71 ARM FAR RIGHT, pinned PinMAME's own swArmFR, and reads it as made at public 1, so it is not inverted.",
+      "behavior": "A second gearmotor (14-7989, assembly A-16678) swings a crane arm out over the globe, and an electromagnet on the end of the arm (A-12158-1, assembly A-16769) picks a ball off a globe slot and carries it back to the playfield. Pinned PinMAME models the arm as its own 0-100 position counter advancing while solenoid 4 is energised and asserts Magnet Over Ring (switch 71) over steps 0-10, the window in which the magnet is above the ring and a ball can be picked up or released. Releasing the magnet drops the ball, which then breaks the Crane Exit opto (switch 62) on its way back into play — the driver's ball simulator sequences exactly that as Planet, In Claw, Dropped. Switch 62 is the only reliable way to know a ball has left the mechanism, which is why the retained script's own handler for it is commented \"*critical* to keeping track of balls\". No switch reports that the magnet holds a ball: position 28, which the first ROMs name BALL ON MAGNET, is not used on a production machine. The ROM's own T.1 SWITCH EDGES test names switch 71 ARM FAR RIGHT, pinned PinMAME's own swArmFR, and reads it as made at public 1, so it is not inverted.",
       "id": "mechanism.deadworld-crane",
       "kind": "motorized",
       "label": "Deadworld crane arm and magnet",
@@ -4811,13 +4840,13 @@
         "coil.diverter"
       ],
       "assembly_part_number": "A-16802",
-      "behavior": "The plastic orbit ramp that runs up the left side and round past the globe has a solenoid-operated diverter at the top (solenoid 11, A-16802, under the playfield). With the diverter at rest the ball carries on through Left Ramp Exit (switch 64); with the diverter energised it is sent through Left Ramp To Lock (switch 63) and onto the Deadworld globe. Pinned PinMAME's ball simulator encodes exactly that branch, with sDiverter selecting the \"Towards Planet\" alternative from the Left Ramp state. Which opto reports the ramp entrance differs between ROM revisions; see conflict.l1-era-switch-fitment.",
+      "behavior": "The plastic orbit ramp that runs up the left side and round past the globe has a solenoid-operated diverter at the top (solenoid 11, A-16802, under the playfield). With the diverter at rest the ball carries on through Left Ramp Exit (switch 64); with the diverter energised it is sent through Left Ramp To Lock (switch 63) and onto the Deadworld globe. Pinned PinMAME's ball simulator encodes exactly that branch, with sDiverter selecting the \"Towards Planet\" alternative from the Left Ramp state. The ramp's first opto is 67, high on the ramp near the crane; position 32 at the ramp's foot was the prototype's and is empty on a production machine.",
       "id": "mechanism.left-ramp-diverter",
       "kind": "diverter",
       "label": "Left ramp diverter to the Deadworld globe",
       "positions": [
         {
-          "description": "Ramp-entrance opto on the production machine.",
+          "description": "The ramp's first opto, near the crane.",
           "id": "entered",
           "label": "Ramp entered",
           "sensors": [
@@ -4860,7 +4889,7 @@
         "coil.trough"
       ],
       "assembly_part_number": "A-16765",
-      "behavior": "Six balls rest on trough optos 81-86, with Trough 6 (86) at the eject end nearest the right shooter lane and Trough 1 (81) at the drain entrance. Solenoid 13 (AE-26-1500, assembly A-16765) ejects the ball resting on 86, and Top Trough (87) reports the ball leaving; the retained script's handler kicks from 86 and pulses 87 in the same event. All seven positions carry an A-16926 phototransistor and A-16927 LED per the switch-locations parts list, so a recreation asserts the public switch when a ball is present.",
+      "behavior": "Six balls rest on trough optos 81-86, with Trough 6 (86) at the eject end nearest the right shooter lane and Trough 1 (81) at the drain entrance. Solenoid 13 (AE-26-1500, assembly A-16765) ejects the ball resting on 86, and Top Trough (87) reports the ball leaving; the retained script's handler kicks from 86 and pulses 87 in the same event. All seven positions carry an A-16926 phototransistor and A-16927 LED per the switch-locations parts list, so a recreation asserts the public switch when a ball is present. The ROM counts from the other end: its switch test names 86 TROUGH 1 and 81 TROUGH 6.",
       "id": "mechanism.trough",
       "kind": "kicker",
       "label": "Six-ball trough and ball release",
@@ -5213,7 +5242,7 @@
       "label": "Globe Magnet",
       "physical": {
         "assembly_part_number": "A-16769",
-        "notes": "Printed solenoid/flasher table type \"High Power\". Retained script callback: CraneMag.",
+        "notes": "Printed solenoid/flasher table type \"High Power\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Retained script callback: CraneMag.",
         "part_number": "A-12158-1"
       },
       "provenance": {
@@ -5238,17 +5267,17 @@
             "role": "effect",
             "space": "playfield",
             "x": 0.107114,
-            "y": 0.102134
+            "y": 0.2319
           }
         ],
         "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-3",
+        "control_connection": "J130-1",
         "control_wire": "Vio-Brn",
         "driver_transistor": "Q82",
-        "power_connection": "J130-1"
+        "power_connection": "J107-3"
       }
     },
     {
@@ -5272,7 +5301,7 @@
       "label": "Left Popper",
       "physical": {
         "assembly_part_number": "A-16580",
-        "notes": "Printed solenoid/flasher table type \"High Power\". Retained script callback: bsBotVUK.SolOut.",
+        "notes": "Printed solenoid/flasher table type \"High Power\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Retained script callback: bsBotVUK.SolOut.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -5304,10 +5333,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-3",
+        "control_connection": "J130-2",
         "control_wire": "Vio-Red",
         "driver_transistor": "Q80",
-        "power_connection": "J130-2"
+        "power_connection": "J107-3"
       }
     },
     {
@@ -5331,7 +5360,7 @@
       "label": "Right Popper",
       "physical": {
         "assembly_part_number": "A-15769",
-        "notes": "Printed solenoid/flasher table type \"High Power\". Retained script callback: bsTopVUK.SolOut.",
+        "notes": "Printed solenoid/flasher table type \"High Power\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Retained script callback: bsTopVUK.SolOut.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5363,10 +5392,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-3",
+        "control_connection": "J130-4",
         "control_wire": "Vio-Org",
         "driver_transistor": "Q78",
-        "power_connection": "J130-4"
+        "power_connection": "J107-3"
       }
     },
     {
@@ -5390,7 +5419,7 @@
       "label": "Globe Arm",
       "physical": {
         "assembly_part_number": "A-16678",
-        "notes": "Printed solenoid/flasher table type \"High Power\". Retained script callback: CraneArm.",
+        "notes": "Printed solenoid/flasher table type \"High Power\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Retained script callback: CraneArm.",
         "part_number": "14-7989"
       },
       "provenance": {
@@ -5422,10 +5451,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J118-2",
+        "control_connection": "J130-5",
         "control_wire": "Vio-Yel",
         "driver_transistor": "Q76",
-        "power_connection": "J130-5"
+        "power_connection": "J118-2"
       }
     },
     {
@@ -5450,7 +5479,7 @@
       "physical": {
         "assembly_part_number": "A-16947",
         "location": "under playfield",
-        "notes": "Printed solenoid/flasher table type \"High Power\". The locations parts list marks this item \"†Located Under Playfield\". Retained script callback: ResetDrops.",
+        "notes": "Printed solenoid/flasher table type \"High Power\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. The locations parts list marks this item \"†Located Under Playfield\". Retained script callback: ResetDrops.",
         "part_number": "AE-24-900"
       },
       "provenance": {
@@ -5482,10 +5511,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-3",
+        "control_connection": "J130-6",
         "control_wire": "Vio-Grn",
         "driver_transistor": "Q64",
-        "power_connection": "J130-6"
+        "power_connection": "J107-3"
       }
     },
     {
@@ -5510,7 +5539,7 @@
       "physical": {
         "assembly_part_number": "A-16478",
         "location": "under playfield",
-        "notes": "Printed solenoid/flasher table type \"High Power\". The locations parts list marks this item \"†Located Under Playfield\". Retained script callback: SolWheelDrive.",
+        "notes": "Printed solenoid/flasher table type \"High Power\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. The locations parts list marks this item \"†Located Under Playfield\". Retained script callback: SolWheelDrive.",
         "part_number": "14-7985"
       },
       "provenance": {
@@ -5542,10 +5571,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J118-2",
+        "control_connection": "J130-7",
         "control_wire": "Vio-Blu",
         "driver_transistor": "Q66",
-        "power_connection": "J130-7"
+        "power_connection": "J118-2"
       }
     },
     {
@@ -5569,7 +5598,7 @@
       "label": "Knocker",
       "physical": {
         "assembly_part_number": "B-16086-1",
-        "notes": "Printed solenoid/flasher table type \"High Power\". The locations parts list marks this item \"*Not Shown\". Retained script callback: SolKnocker.",
+        "notes": "Printed solenoid/flasher table type \"High Power\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. The locations parts list marks this item \"*Not Shown\". Retained script callback: SolKnocker.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5595,10 +5624,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-3",
+        "control_connection": "J130-8",
         "control_wire": "Vio-Blk",
         "driver_transistor": "Q68",
-        "power_connection": "J130-8"
+        "power_connection": "J107-3"
       }
     },
     {
@@ -5622,7 +5651,7 @@
       "label": "Right Shooter",
       "physical": {
         "assembly_part_number": "A-14525",
-        "notes": "Printed solenoid/flasher table type \"High Power\". Retained script callback: JDPlunger.",
+        "notes": "Printed solenoid/flasher table type \"High Power\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Retained script callback: JDPlunger.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5654,10 +5683,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-3",
+        "control_connection": "J130-9",
         "control_wire": "Vio-Gry",
         "driver_transistor": "Q70",
-        "power_connection": "J130-9"
+        "power_connection": "J107-3"
       }
     },
     {
@@ -5681,7 +5710,7 @@
       "label": "Left Shooter",
       "physical": {
         "assembly_part_number": "A-16936",
-        "notes": "Printed solenoid/flasher table type \"Low Power\". Retained script callback: KickBack.",
+        "notes": "Printed solenoid/flasher table type \"Low Power\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Retained script callback: KickBack.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5713,10 +5742,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-2",
+        "control_connection": "J127-1",
         "control_wire": "Brn-Blk",
         "driver_transistor": "Q58",
-        "power_connection": "J127-1"
+        "power_connection": "J107-2"
       }
     },
     {
@@ -5741,7 +5770,7 @@
       "physical": {
         "assembly_part_number": "A-16445",
         "location": "under playfield",
-        "notes": "Printed solenoid/flasher table type \"Low Power\". The locations parts list marks this item \"†Located Under Playfield\". Retained script callback: TripDrop.",
+        "notes": "Printed solenoid/flasher table type \"Low Power\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. The locations parts list marks this item \"†Located Under Playfield\". Retained script callback: TripDrop.",
         "part_number": "AE-27-1200"
       },
       "provenance": {
@@ -5773,10 +5802,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-2",
+        "control_connection": "J127-3",
         "control_wire": "Brn-Red",
         "driver_transistor": "Q56",
-        "power_connection": "J127-3"
+        "power_connection": "J107-2"
       }
     },
     {
@@ -5801,7 +5830,7 @@
       "physical": {
         "assembly_part_number": "A-16802",
         "location": "under playfield",
-        "notes": "Printed solenoid/flasher table type \"Low Power\". The locations parts list marks this item \"†Located Under Playfield\". Retained script callback: Diverter.",
+        "notes": "Printed solenoid/flasher table type \"Low Power\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. The locations parts list marks this item \"†Located Under Playfield\". Retained script callback: Diverter.",
         "part_number": "AE-25-1000"
       },
       "provenance": {
@@ -5833,10 +5862,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-2",
+        "control_connection": "J127-4",
         "control_wire": "Brn-Org",
         "driver_transistor": "Q54",
-        "power_connection": "J127-4"
+        "power_connection": "J107-2"
       }
     },
     {
@@ -5856,15 +5885,16 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "solenoid.unused-12",
-      "kind": "virtual",
+      "kind": "coil",
       "label": "Not Used Solenoid Position 12",
       "physical": {
-        "notes": "Printed solenoid/flasher table type \"Low Power\". Printed \"Not Used\" with blank voltage and drive connections and a blank part number on the solenoid/flasher table, and absent from the locations parts list. The drive transistor Q52 is still populated on the power driver board; the blank connection columns, not the transistor, are what prove nothing is fitted."
+        "notes": "Printed solenoid/flasher table type \"Low Power\". Printed \"Not Used\" with blank voltage and drive connections and a blank part number on the solenoid/flasher table, and absent from the locations parts list. The drive transistor Q52 is still populated on the power driver board; the blank connection columns, not the transistor, are what prove nothing is fitted. PinMAME still publishes the driver, because the ROM's T.4 SOLENOID TEST pulses every driver in turn, this one too; ignore the pulse."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.judge-dredd.solenoid-test"
         ],
         "status": "validated"
       },
@@ -5905,7 +5935,7 @@
       "label": "Trough",
       "physical": {
         "assembly_part_number": "A-16765",
-        "notes": "Printed solenoid/flasher table type \"Low Power\". Retained script callback: JDTrough.",
+        "notes": "Printed solenoid/flasher table type \"Low Power\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Retained script callback: JDTrough.",
         "part_number": "AE-26-1500"
       },
       "provenance": {
@@ -5922,25 +5952,26 @@
             "id": "coil.trough.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.jd-vpw-1-1",
+                "human-review.judge-dredd.photo-register",
+                "photo.judge-dredd.playfields",
                 "manual.bally.judge-dredd.1993"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.668684,
-            "y": 0.986977
+            "x": 0.8228,
+            "y": 0.8914
           }
         ],
         "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-2",
+        "control_connection": "J127-6",
         "control_wire": "Brn-Grn",
         "driver_transistor": "Q50",
-        "power_connection": "J127-6"
+        "power_connection": "J107-2"
       }
     },
     {
@@ -5960,15 +5991,16 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "solenoid.unused-14",
-      "kind": "virtual",
+      "kind": "coil",
       "label": "Not Used Solenoid Position 14",
       "physical": {
-        "notes": "Printed solenoid/flasher table type \"Low Power\". Printed \"Not Used\" with blank voltage and drive connections and a blank part number on the solenoid/flasher table, and absent from the locations parts list. The drive transistor Q48 is still populated on the power driver board; the blank connection columns, not the transistor, are what prove nothing is fitted."
+        "notes": "Printed solenoid/flasher table type \"Low Power\". Printed \"Not Used\" with blank voltage and drive connections and a blank part number on the solenoid/flasher table, and absent from the locations parts list. The drive transistor Q48 is still populated on the power driver board; the blank connection columns, not the transistor, are what prove nothing is fitted. PinMAME still publishes the driver, because the ROM's T.4 SOLENOID TEST pulses every driver in turn, this one too; ignore the pulse."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.judge-dredd.solenoid-test"
         ],
         "status": "validated"
       },
@@ -6009,7 +6041,7 @@
       "label": "Left Slingshot",
       "physical": {
         "assembly_part_number": "A-14369-L",
-        "notes": "Printed solenoid/flasher table type \"Low Power\".",
+        "notes": "Printed solenoid/flasher table type \"Low Power\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2.",
         "part_number": "AE-27-1200"
       },
       "provenance": {
@@ -6041,10 +6073,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-2",
+        "control_connection": "J127-8",
         "control_wire": "Brn-Vio",
         "driver_transistor": "Q46",
-        "power_connection": "J127-8"
+        "power_connection": "J107-2"
       }
     },
     {
@@ -6068,7 +6100,7 @@
       "label": "Right Slingshot",
       "physical": {
         "assembly_part_number": "A-14369-R",
-        "notes": "Printed solenoid/flasher table type \"Low Power\".",
+        "notes": "Printed solenoid/flasher table type \"Low Power\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2.",
         "part_number": "AE-27-1200"
       },
       "provenance": {
@@ -6100,10 +6132,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-2",
+        "control_connection": "J127-9",
         "control_wire": "Brn-Gry",
         "driver_transistor": "Q44",
-        "power_connection": "J127-9"
+        "power_connection": "J107-2"
       }
     },
     {
@@ -6127,7 +6159,7 @@
       "label": "Judge Fire Flashers",
       "physical": {
         "assembly_part_number": "A-16844",
-        "notes": "Printed solenoid/flasher table type \"Flasher\". Printed flashlamp complement #906 (1) on the playfield and #906 (1) in the backbox; the locations page prints the same total as \"(2)\". 1 playfield and 1 backbox bulbs. Retained script callback: SetLamp 117,.",
+        "notes": "Printed solenoid/flasher table type \"Flasher\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Printed flashlamp complement #906 (1) on the playfield and #906 (1) in the backbox; the locations page prints the same total as \"(2)\". 1 playfield and 1 backbox bulbs. Retained script callback: SetLamp 117,.",
         "quantity": 2
       },
       "provenance": {
@@ -6159,10 +6191,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-6",
+        "control_connection": "J126-1",
         "control_wire": "Blk-Brn",
         "driver_transistor": "Q42",
-        "power_connection": "J126-1"
+        "power_connection": "J107-6"
       }
     },
     {
@@ -6186,7 +6218,7 @@
       "label": "Judge Fear Flashers",
       "physical": {
         "assembly_part_number": "A-16844",
-        "notes": "Printed solenoid/flasher table type \"Flasher\". Printed flashlamp complement #906 (1) on the playfield and #906 (1) in the backbox; the locations page prints the same total as \"(2)\". 1 playfield and 1 backbox bulbs. Retained script callback: SetLamp 118,.",
+        "notes": "Printed solenoid/flasher table type \"Flasher\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Printed flashlamp complement #906 (1) on the playfield and #906 (1) in the backbox; the locations page prints the same total as \"(2)\". 1 playfield and 1 backbox bulbs. Retained script callback: SetLamp 118,.",
         "quantity": 2
       },
       "provenance": {
@@ -6218,10 +6250,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-6",
+        "control_connection": "J126-2",
         "control_wire": "Blk-Red",
         "driver_transistor": "Q40",
-        "power_connection": "J126-2"
+        "power_connection": "J107-6"
       }
     },
     {
@@ -6245,7 +6277,7 @@
       "label": "Judge Death Flashers",
       "physical": {
         "assembly_part_number": "A-16844",
-        "notes": "Printed solenoid/flasher table type \"Flasher\". Printed flashlamp complement #906 (1) on the playfield and #906 (1) in the backbox; the locations page prints the same total as \"(2)\". 1 playfield and 1 backbox bulbs. Retained script callback: SetLamp 119,.",
+        "notes": "Printed solenoid/flasher table type \"Flasher\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Printed flashlamp complement #906 (1) on the playfield and #906 (1) in the backbox; the locations page prints the same total as \"(2)\". 1 playfield and 1 backbox bulbs. Retained script callback: SetLamp 119,.",
         "quantity": 2
       },
       "provenance": {
@@ -6277,10 +6309,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-6",
+        "control_connection": "J126-3",
         "control_wire": "Blk-Org",
         "driver_transistor": "Q38",
-        "power_connection": "J126-3"
+        "power_connection": "J107-6"
       }
     },
     {
@@ -6304,7 +6336,7 @@
       "label": "Judge Mortis Flashers",
       "physical": {
         "assembly_part_number": "A-16844",
-        "notes": "Printed solenoid/flasher table type \"Flasher\". Printed flashlamp complement #906 (1) on the playfield and #906 (1) in the backbox; the locations page prints the same total as \"(2)\". 1 playfield and 1 backbox bulbs. Retained script callback: SetLamp 120,.",
+        "notes": "Printed solenoid/flasher table type \"Flasher\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Printed flashlamp complement #906 (1) on the playfield and #906 (1) in the backbox; the locations page prints the same total as \"(2)\". 1 playfield and 1 backbox bulbs. Retained script callback: SetLamp 120,.",
         "quantity": 2
       },
       "provenance": {
@@ -6336,10 +6368,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-6",
+        "control_connection": "J126-4",
         "control_wire": "Blk-Yel",
         "driver_transistor": "Q36",
-        "power_connection": "J126-4"
+        "power_connection": "J107-6"
       }
     },
     {
@@ -6363,7 +6395,7 @@
       "label": "Pursuit Left Flashers",
       "physical": {
         "assembly_part_number": "A-12336-1",
-        "notes": "Printed solenoid/flasher table type \"Flasher\". Printed flashlamp complement #906 (2) on the playfield and #906 (1) in the backbox; the locations page prints the same total as \"(3)\". 2 playfield and 1 backbox bulbs. Retained script callback: FlashSol21.",
+        "notes": "Printed solenoid/flasher table type \"Flasher\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Printed flashlamp complement #906 (2) on the playfield and #906 (1) in the backbox; the locations page prints the same total as \"(3)\". 2 playfield and 1 backbox bulbs. The two playfield bulbs stand back to back in the Pursuit light bar. The placements are the bulbs in the retained table's model of the bar, which its script flashes with this address; its lights F21 to F22a are only pools of light on the artwork in front of it. Retained script callback: FlashSol21.",
         "quantity": 3
       },
       "provenance": {
@@ -6381,38 +6413,40 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.jd-vpw-1-1",
-                "manual.bally.judge-dredd.1993"
+                "human-review.judge-dredd.topside",
+                "photo.judge-dredd.topside"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.185009,
-            "y": 0.39554
+            "x": 0.1737,
+            "y": 0.3813
           },
           {
             "id": "flasher.pursuit-left-flashers.emitter.2",
             "provenance": {
               "source_refs": [
                 "vpx-table.jd-vpw-1-1",
-                "manual.bally.judge-dredd.1993"
+                "human-review.judge-dredd.topside",
+                "photo.judge-dredd.topside"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.304347,
-            "y": 0.380802
+            "x": 0.3005,
+            "y": 0.3658
           }
         ],
         "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-6",
+        "control_connection": "J126-5",
         "control_wire": "Blu-Grn",
         "driver_transistor": "Q28",
-        "power_connection": "J126-5"
+        "power_connection": "J107-6"
       }
     },
     {
@@ -6436,7 +6470,7 @@
       "label": "Pursuit Right Flashers",
       "physical": {
         "assembly_part_number": "A-12336-1",
-        "notes": "Printed solenoid/flasher table type \"Flasher\". Printed flashlamp complement #906 (2) on the playfield and #906 (1) in the backbox; the locations page prints the same total as \"(3)\". 2 playfield and 1 backbox bulbs. Retained script callback: FlashSol22.",
+        "notes": "Printed solenoid/flasher table type \"Flasher\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Printed flashlamp complement #906 (2) on the playfield and #906 (1) in the backbox; the locations page prints the same total as \"(3)\". 2 playfield and 1 backbox bulbs. The two playfield bulbs stand back to back in the Pursuit light bar. The placements are the bulbs in the retained table's model of the bar, which its script flashes with this address; its lights F21 to F22a are only pools of light on the artwork in front of it. Retained script callback: FlashSol22.",
         "quantity": 3
       },
       "provenance": {
@@ -6454,38 +6488,40 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.jd-vpw-1-1",
-                "manual.bally.judge-dredd.1993"
+                "human-review.judge-dredd.topside",
+                "photo.judge-dredd.topside"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.661423,
-            "y": 0.483842
+            "x": 0.6646,
+            "y": 0.4695
           },
           {
             "id": "flasher.pursuit-right-flashers.emitter.2",
             "provenance": {
               "source_refs": [
                 "vpx-table.jd-vpw-1-1",
-                "manual.bally.judge-dredd.1993"
+                "human-review.judge-dredd.topside",
+                "photo.judge-dredd.topside"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.778941,
-            "y": 0.505036
+            "x": 0.7875,
+            "y": 0.4909
           }
         ],
         "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-6",
+        "control_connection": "J126-6",
         "control_wire": "Blu-Blk",
         "driver_transistor": "Q30",
-        "power_connection": "J126-6"
+        "power_connection": "J107-6"
       }
     },
     {
@@ -6509,7 +6545,7 @@
       "label": "Blackout Flashers",
       "physical": {
         "assembly_part_number": "A-16929",
-        "notes": "Printed solenoid/flasher table type \"Flasher\". Printed flashlamp complement #906 (1) on the playfield and #906 (2) in the backbox; the locations page prints the same total as \"(3)\". 1 playfield and 2 backbox bulbs. Retained script callback: SetLamp 123,.",
+        "notes": "Printed solenoid/flasher table type \"Flasher\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Printed flashlamp complement #906 (1) on the playfield and #906 (2) in the backbox; the locations page prints the same total as \"(3)\". 1 playfield and 2 backbox bulbs. Retained script callback: SetLamp 123,.",
         "quantity": 3
       },
       "provenance": {
@@ -6541,10 +6577,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-6",
+        "control_connection": "J126-7",
         "control_wire": "Blu-Vio",
         "driver_transistor": "Q34",
-        "power_connection": "J126-7"
+        "power_connection": "J107-6"
       }
     },
     {
@@ -6569,7 +6605,7 @@
       "physical": {
         "assembly_part_number": "A-16891",
         "location": "under playfield",
-        "notes": "Printed solenoid/flasher table type \"Flasher\". Printed flashlamp complement #906 (2), both on the playfield; the locations page prints the same total as \"(2)\". 2 playfield and 0 backbox bulbs. The locations parts list marks this item \"†Located Under Playfield\". Retained script callback: SetLamp 124,.",
+        "notes": "Printed solenoid/flasher table type \"Flasher\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Printed flashlamp complement #906 (2), both on the playfield; the locations page prints the same total as \"(2)\". 2 playfield and 0 backbox bulbs. Both bulbs are on the light board A-16891 below the playfield beside the Deadworld ring, with the bulbs of general-illumination string 5. The crane's bracket hides the left one on every photograph; its place comes from the board's. The locations parts list marks this item \"†Located Under Playfield\". Retained script callback: SetLamp 124,.",
         "quantity": 2
       },
       "provenance": {
@@ -6586,39 +6622,41 @@
             "id": "flasher.cursed-earth-flashers.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.jd-vpw-1-1",
+                "human-review.judge-dredd.light-board",
+                "photo.judge-dredd.playfields",
                 "manual.bally.judge-dredd.1993"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.15704,
-            "y": 0.24277
+            "x": 0.141,
+            "y": 0.224
           },
           {
             "id": "flasher.cursed-earth-flashers.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.jd-vpw-1-1",
+                "human-review.judge-dredd.light-board",
+                "photo.judge-dredd.playfields",
                 "manual.bally.judge-dredd.1993"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.331432,
-            "y": 0.117367
+            "x": 0.329,
+            "y": 0.103
           }
         ],
         "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-6",
+        "control_connection": "J126-8",
         "control_wire": "Blu-Gry",
         "driver_transistor": "Q32",
-        "power_connection": "J126-8"
+        "power_connection": "J107-6"
       }
     },
     {
@@ -6642,7 +6680,7 @@
       "label": "Lower Left Flashers",
       "physical": {
         "assembly_part_number": "A-8798",
-        "notes": "Printed solenoid/flasher table type \"Gen. Purpose\". Printed flashlamp complement #89 (2) on the playfield and #906 (2) in the backbox; the locations page prints the same total as \"(4)\". 2 playfield and 2 backbox bulbs. Retained script callback: SetLamp 125,.",
+        "notes": "Printed solenoid/flasher table type \"Gen. Purpose\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Printed flashlamp complement #89 (2) on the playfield and #906 (2) in the backbox; the locations page prints the same total as \"(4)\". 2 playfield and 2 backbox bulbs. Retained script callback: SetLamp 125,.",
         "quantity": 4
       },
       "provenance": {
@@ -6688,10 +6726,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-6",
+        "control_connection": "J122-1",
         "control_wire": "Blu-Brn",
         "driver_transistor": "Q26",
-        "power_connection": "J122-1"
+        "power_connection": "J107-6"
       }
     },
     {
@@ -6716,7 +6754,7 @@
       "physical": {
         "assembly_part_number": "A-16475",
         "location": "under playfield",
-        "notes": "Printed solenoid/flasher table type \"Gen. Purpose\". Printed flashlamp complement #906 (1) on the playfield and #906 (2) in the backbox; the locations page prints the same total as \"(3)\". 1 playfield and 2 backbox bulbs. The locations parts list marks this item \"†Located Under Playfield\". Retained script callback: FlashSol26.",
+        "notes": "Printed solenoid/flasher table type \"Gen. Purpose\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Printed flashlamp complement #906 (1) on the playfield and #906 (2) in the backbox; the locations page prints the same total as \"(3)\". 1 playfield and 2 backbox bulbs. The locations parts list marks this item \"†Located Under Playfield\". Retained script callback: FlashSol26.",
         "quantity": 3
       },
       "provenance": {
@@ -6748,10 +6786,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-6",
+        "control_connection": "J122-2",
         "control_wire": "Blu-Red",
         "driver_transistor": "Q24",
-        "power_connection": "J122-2"
+        "power_connection": "J107-6"
       }
     },
     {
@@ -6775,7 +6813,7 @@
       "label": "Right Ramp Flashers",
       "physical": {
         "assembly_part_number": "A-8798",
-        "notes": "Printed solenoid/flasher table type \"Gen. Purpose\". Printed flashlamp complement #89 (2) on the playfield and #906 (1) in the backbox; the locations page prints the same total as \"(3)\". 2 playfield and 1 backbox bulbs. Retained script callback: SetLamp 127,.",
+        "notes": "Printed solenoid/flasher table type \"Gen. Purpose\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Printed flashlamp complement #89 (2) on the playfield and #906 (1) in the backbox; the locations page prints the same total as \"(3)\". 2 playfield and 1 backbox bulbs. Retained script callback: SetLamp 127,.",
         "quantity": 3
       },
       "provenance": {
@@ -6821,10 +6859,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J107-6",
+        "control_connection": "J122-3",
         "control_wire": "Blu-Org",
         "driver_transistor": "Q22",
-        "power_connection": "J122-3"
+        "power_connection": "J107-6"
       }
     },
     {
@@ -6847,7 +6885,7 @@
       "kind": "flasher",
       "label": "Insert Flashers",
       "physical": {
-        "notes": "Printed solenoid/flasher table type \"Gen. Purpose\". Printed flashlamp complement #906 (3), all in the backbox; the locations page prints the same total as \"(3)\". 0 playfield and 3 backbox bulbs. The locations parts list marks this item \"*Not Shown\". Retained script callback: SetLamp 128,.",
+        "notes": "Printed solenoid/flasher table type \"Gen. Purpose\". The table prints the shared supply pins J106, J107 and J118 under \"Drive Connections\" and the pin that each driver has to itself under \"Voltage Connections\"; the wiring here gives each its real role, as printed 3-17 does for the +12V supply at J118-2. Printed flashlamp complement #906 (3), all in the backbox; the locations page prints the same total as \"(3)\". 0 playfield and 3 backbox bulbs. The locations parts list marks this item \"*Not Shown\". Retained script callback: SetLamp 128,.",
         "quantity": 3
       },
       "provenance": {
@@ -6873,9 +6911,10 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J106-5",
+        "control_connection": "J124-5",
         "control_wire": "Blu-Yel",
-        "driver_transistor": "Q20"
+        "driver_transistor": "Q20",
+        "power_connection": "J106-5"
       }
     },
     {
@@ -11180,7 +11219,7 @@
       "label": "Drain Shield",
       "physical": {
         "assembly_part_number": "A-16929",
-        "notes": "Printed lamp-matrix drive column 8, return row 3. Printed bulb type #555. The lamp-locations parts list prints a quantity of 2 for this address, and its location diagram draws the callout twice. The retained table models a single Light object for this address, sitting almost exactly midway between the two printed Drain Shield positions, so neither physical bulb has a usable coordinate and no placement is recorded.",
+        "notes": "Printed lamp-matrix drive column 8, return row 3. Printed bulb type #555. The lamp-locations parts list prints a quantity of 2 for this address, and its location diagram draws the callout twice. The two bulbs stand left and right of the drain. Their places are measured on photographs of wired undersides; the retained table has one Light object midway between them.",
         "quantity": 2
       },
       "provenance": {
@@ -11188,6 +11227,41 @@
           "manual.bally.judge-dredd.1993",
           "vpx-script.jd-vpw-1-1",
           "pinmame.core.4ec52ff0ac13"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-83.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.photo-register",
+                "photo.judge-dredd.playfields",
+                "manual.bally.judge-dredd.1993"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.442,
+            "y": 0.834
+          },
+          {
+            "id": "lamp.matrix-83.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.photo-register",
+                "photo.judge-dredd.playfields",
+                "manual.bally.judge-dredd.1993"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.534,
+            "y": 0.833
+          }
         ],
         "status": "validated"
       },
@@ -11488,14 +11562,16 @@
       "kind": "gi",
       "label": "String 1",
       "physical": {
-        "notes": "Printed general-illumination String 1 (Wht-Brn). Printed playfield bulb type #44 and backbox bulb type #555. Public GI address is zero-based and corresponds to the manual's printed string number: pinned PinMAME fills coreGlobals.gi[0..4] from the five low bits of WPC_GILAMPS in order (src/wpc/wpc.c). The retained script binds this public address to its GIstring1 collection and comments it \"wht/vio  Left/Right Middle GI, Backbox Bottom / Coin Door Maybe?\", a wire colour that does not match this printed string; see conflict.gi-string-order-script-vs-manual. The manual prints no per-string bulb count, so the emitter coordinates and the physical quantity come from the retained table's own collection for this address.",
+        "notes": "Printed general-illumination String 1 (Wht-Brn). Printed playfield bulb type #44 and backbox bulb type #555. Public GI address is zero-based and corresponds to the manual's printed string number: pinned PinMAME fills coreGlobals.gi[0..4] from the five low bits of WPC_GILAMPS in order (src/wpc/wpc.c). The L-7 ROM's T.6 G.I. test prints ILLUM. STRING 1 with these wire colours while it lights public string 0 alone. The wire colours in the comments of the retained table's collections run the other way round and are wrong; its bindings are not affected. Photographs of undersides show its brown and white-brown wires feeding emitters 3 and 5; those of emitter 4 pass behind the harness.",
         "quantity": 5
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "vpx-script.jd-vpw-1-1",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.judge-dredd.gi-test",
+          "photo.judge-dredd.playfields"
         ],
         "status": "validated"
       },
@@ -11597,14 +11673,18 @@
       "kind": "gi",
       "label": "String 2",
       "physical": {
-        "notes": "Printed general-illumination String 2 (Wht-Org). Printed playfield bulb type #555 and backbox bulb type #555. Public GI address is zero-based and corresponds to the manual's printed string number: pinned PinMAME fills coreGlobals.gi[0..4] from the five low bits of WPC_GILAMPS in order (src/wpc/wpc.c). The retained script binds this public address to its GIstring2 collection and comments it \"wht/grn  Top & Under Deadworld GI, Backbox Middle\", a wire colour that does not match this printed string; see conflict.gi-string-order-script-vs-manual. The manual prints no per-string bulb count, so the emitter coordinates and the physical quantity come from the retained table's own collection for this address.",
-        "quantity": 5
+        "notes": "Printed general-illumination String 2 (Wht-Org). Printed playfield bulb type #555 and backbox bulb type #555. Public GI address is zero-based and corresponds to the manual's printed string number: pinned PinMAME fills coreGlobals.gi[0..4] from the five low bits of WPC_GILAMPS in order (src/wpc/wpc.c). The L-7 ROM's T.6 G.I. test prints ILLUM. STRING 2 with these wire colours while it lights public string 1 alone. The wire colours in the comments of the retained table's collections run the other way round and are wrong; its bindings are not affected. Photographs of undersides show its orange and white-orange wires feeding emitter 3, with jumpers from there to 4, 5, 2 and 1. A second pair goes up through the board to emitter 6, a wedge socket above the playfield behind the JUDGE targets, left of the Subway Entrance hood, which the retained table leaves out. It is seen on photographs of three machines, and lit on one of a fourth. Its placement is the socket's fixed eyelet. The socket can be turned, and the bulb points to another side on each machine, about .02 to .03 from the eyelet, so the place of the light is observed only.",
+        "quantity": 6
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "vpx-script.jd-vpw-1-1",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.judge-dredd.gi-test",
+          "photo.judge-dredd.playfields",
+          "human-review.judge-dredd.topside",
+          "photo.judge-dredd.topside"
         ],
         "status": "validated"
       },
@@ -11674,9 +11754,23 @@
             "space": "playfield",
             "x": 0.461001,
             "y": 0.259776
+          },
+          {
+            "id": "gi.string-2.emitter.6",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.topside",
+                "photo.judge-dredd.topside"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.305,
+            "y": 0.294
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC power driver board",
@@ -11706,14 +11800,16 @@
       "kind": "gi",
       "label": "String 3",
       "physical": {
-        "notes": "Printed general-illumination String 3 (Wht-Yel). Printed playfield bulb type #44 and backbox bulb type #555. Public GI address is zero-based and corresponds to the manual's printed string number: pinned PinMAME fills coreGlobals.gi[0..4] from the five low bits of WPC_GILAMPS in order (src/wpc/wpc.c). The retained script binds this public address to its GIstring3 collection and comments it \"wht/yel  Low Left, Slingshots & Upper Left JD Backbox\", a wire colour that does not match this printed string; see conflict.gi-string-order-script-vs-manual. The manual prints no per-string bulb count, so the emitter coordinates and the physical quantity come from the retained table's own collection for this address.",
+        "notes": "Printed general-illumination String 3 (Wht-Yel). Printed playfield bulb type #44 and backbox bulb type #555. Public GI address is zero-based and corresponds to the manual's printed string number: pinned PinMAME fills coreGlobals.gi[0..4] from the five low bits of WPC_GILAMPS in order (src/wpc/wpc.c). The L-7 ROM's T.6 G.I. test prints ILLUM. STRING 3 with these wire colours while it lights public string 2 alone. The wire colours in the comments of the retained table's collections run the other way round and are wrong; its bindings are not affected. Photographs of undersides show its yellow and white-yellow wires feeding emitters 2 and 5.",
         "quantity": 5
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "vpx-script.jd-vpw-1-1",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.judge-dredd.gi-test",
+          "photo.judge-dredd.playfields"
         ],
         "status": "validated"
       },
@@ -11815,14 +11911,16 @@
       "kind": "gi",
       "label": "String 4",
       "physical": {
-        "notes": "Printed general-illumination String 4 (Wht-Grn). Printed playfield bulb type #555 and backbox bulb type #555. Public GI address is zero-based and corresponds to the manual's printed string number: pinned PinMAME fills coreGlobals.gi[0..4] from the five low bits of WPC_GILAMPS in order (src/wpc/wpc.c). The retained script binds this public address to its GIstring4 collection and comments it \"wht/org  Deadworld Planet GI\", a wire colour that does not match this printed string; see conflict.gi-string-order-script-vs-manual. The manual prints no per-string bulb count, so the emitter coordinates and the physical quantity come from the retained table's own collection for this address.",
+        "notes": "Printed general-illumination String 4 (Wht-Grn). Printed playfield bulb type #555 and backbox bulb type #555. Public GI address is zero-based and corresponds to the manual's printed string number: pinned PinMAME fills coreGlobals.gi[0..4] from the five low bits of WPC_GILAMPS in order (src/wpc/wpc.c). The L-7 ROM's T.6 G.I. test prints ILLUM. STRING 4 with these wire colours while it lights public string 3 alone. The wire colours in the comments of the retained table's collections run the other way round and are wrong; its bindings are not affected. Its two bulbs are on the light board inside the planet, whose \"GI\" pads carry its green and white-green wires.",
         "quantity": 2
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "vpx-script.jd-vpw-1-1",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.judge-dredd.gi-test",
+          "photo.judge-dredd.playfields"
         ],
         "status": "validated"
       },
@@ -11885,13 +11983,202 @@
       "kind": "gi",
       "label": "String 5",
       "physical": {
-        "notes": "Printed general-illumination String 5 (Wht-Vio). Printed playfield bulb type #555, with no backbox column entry. Public GI address is zero-based and corresponds to the manual's printed string number: pinned PinMAME fills coreGlobals.gi[0..4] from the five low bits of WPC_GILAMPS in order (src/wpc/wpc.c). This row prints its playfield voltage connection as J-121-6, a backbox connector pin, and that same pin is already printed as String 1's backbox drive connection; the print is preserved rather than corrected. The retained script binds this public address to its GIstring5 collection and comments it \"wht/brn  Backbox Top Right, Front Buttons\", a wire colour that does not match this printed string; see conflict.gi-string-order-script-vs-manual. The retained table's collection for this address contains backglass objects only, so no playfield emitter coordinate is available even though the printed table gives this string a playfield drive connection."
+        "notes": "Printed general-illumination String 5 (Wht-Vio). Printed playfield bulb type #555, with no backbox column entry. Public GI address is zero-based and corresponds to the manual's printed string number: pinned PinMAME fills coreGlobals.gi[0..4] from the five low bits of WPC_GILAMPS in order (src/wpc/wpc.c). This row prints its playfield voltage connection as J-121-6, a backbox connector pin, and that same pin is already printed as String 1's backbox drive connection; the print is preserved rather than corrected. The L-7 ROM's T.6 G.I. test prints ILLUM. STRING 5 with these wire colours while it lights public string 4 alone. The wire colours in the comments of the retained table's collections run the other way round and are wrong; its bindings are not affected. Its twelve bulbs and the two of flasher 24 are on the light board A-16891 below the playfield beside the Deadworld ring, whose three-pin connector carries its violet and white-violet wires. The retained table has no light there. The emitters are numbered along the left edge from the front, then along the right edge from the front, then the one at the rear end.",
+        "quantity": 12
       },
       "provenance": {
         "source_refs": [
           "manual.bally.judge-dredd.1993",
           "vpx-script.jd-vpw-1-1",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.judge-dredd.gi-test",
+          "human-review.judge-dredd.light-board",
+          "photo.judge-dredd.playfields"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.string-5.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.light-board",
+                "photo.judge-dredd.playfields",
+                "manual.bally.judge-dredd.1993"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.141,
+            "y": 0.251
+          },
+          {
+            "id": "gi.string-5.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.light-board",
+                "photo.judge-dredd.playfields",
+                "manual.bally.judge-dredd.1993"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.161,
+            "y": 0.198
+          },
+          {
+            "id": "gi.string-5.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.light-board",
+                "photo.judge-dredd.playfields",
+                "manual.bally.judge-dredd.1993"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.172,
+            "y": 0.171
+          },
+          {
+            "id": "gi.string-5.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.light-board",
+                "photo.judge-dredd.playfields",
+                "manual.bally.judge-dredd.1993"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.182,
+            "y": 0.145
+          },
+          {
+            "id": "gi.string-5.emitter.5",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.light-board",
+                "photo.judge-dredd.playfields",
+                "manual.bally.judge-dredd.1993"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.193,
+            "y": 0.119
+          },
+          {
+            "id": "gi.string-5.emitter.6",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.light-board",
+                "photo.judge-dredd.playfields",
+                "manual.bally.judge-dredd.1993"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.202,
+            "y": 0.092
+          },
+          {
+            "id": "gi.string-5.emitter.7",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.light-board",
+                "photo.judge-dredd.playfields",
+                "manual.bally.judge-dredd.1993"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.212,
+            "y": 0.065
+          },
+          {
+            "id": "gi.string-5.emitter.8",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.light-board",
+                "photo.judge-dredd.playfields",
+                "manual.bally.judge-dredd.1993"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.264,
+            "y": 0.262
+          },
+          {
+            "id": "gi.string-5.emitter.9",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.light-board",
+                "photo.judge-dredd.playfields",
+                "manual.bally.judge-dredd.1993"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.299,
+            "y": 0.156
+          },
+          {
+            "id": "gi.string-5.emitter.10",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.light-board",
+                "photo.judge-dredd.playfields",
+                "manual.bally.judge-dredd.1993"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.309,
+            "y": 0.129
+          },
+          {
+            "id": "gi.string-5.emitter.11",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.light-board",
+                "photo.judge-dredd.playfields",
+                "manual.bally.judge-dredd.1993"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.328,
+            "y": 0.076
+          },
+          {
+            "id": "gi.string-5.emitter.12",
+            "provenance": {
+              "source_refs": [
+                "human-review.judge-dredd.light-board",
+                "photo.judge-dredd.playfields",
+                "manual.bally.judge-dredd.1993"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.283,
+            "y": 0.035
+          }
         ],
         "status": "validated"
       },
@@ -12060,6 +12347,15 @@
           "reviewed": true,
           "sha256": "229bf6c17ac2334e19830a38c90a14fdbb28d2f4713099d0ae54fdff7ab9c9bd",
           "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.judge-dredd.assembly-pages",
+          "locator": "PDF pages 92, 97, 130 and 131, printed 2-24, 2-29, 3-16 and 3-17: crane arm, light board tray and trough boards",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.judge-dredd.1993/assembly-pages.md",
+          "reviewed": true,
+          "sha256": "925519753ae243de20e8847c33a518e2b011ace21312f4a583bbe1730b613f14",
+          "transcribed_by": "curator"
         }
       ],
       "id": "manual.bally.judge-dredd.1993",
@@ -12120,6 +12416,192 @@
       "locator": "One hash-pinned LibPinMAME harness run of jd_l7 from empty NVRAM with built-in mechanics disabled (scenario tools/harness-scenarios/wpc-dcs/jd-switch-edges-54-58-61-71-77.json) that steps through the one-entry power-up test report (SOUND BOARD INTERFACE ERROR), opens the ROM's T.1 SWITCH EDGES test and sets public 43, 72, 61, 71, 77, 54, 55, 56, 57, 58, 43 and 72 to 1 and then 0, two seconds each. The ROM's top line shows OUTSIDE R. RET., TOP RGHT OPTO, GLOBE POS. 1, ARM FAR RIGHT, GLOBE POS. 2, <J>UDGE, J<U>DGE, JU<D>GE, JUD<G>E and JUDG<E> while the switch is at 1 and returns to SWITCH EDGES at 0, for every one of them. The same frames print each switch's row and column wire colours, which agree with the printed switch-matrix wiring for all ten.",
       "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
       "uri": "internal:evidence/runtime/wpc-dcs/judge-dredd-switch-edges.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.judge-dredd.jd-l4-switch-names",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One LibPinMAME harness run of jd_l4 from empty NVRAM with built-in mechanics disabled (scenario tools/harness-scenarios/wpc-dcs/jd-l4-switch-edges-fitment.json) through the ROM's T.1 SWITCH EDGES test: 28 is named BALL ON MAGNET, 32 and 67 LEFT RMP ENTER, and 65 NOT USED.",
+      "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+      "uri": "internal:evidence/runtime/wpc-dcs/judge-dredd-jd-l4-switch-edges-fitment.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.judge-dredd.jd-l5-switch-names",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One LibPinMAME harness run of jd_l5 from empty NVRAM with built-in mechanics disabled (scenario tools/harness-scenarios/wpc-dcs/jd-l5-switch-edges-fitment.json) through the ROM's T.1 SWITCH EDGES test: 28 is named BALL ON MAGNET, 32 and 67 LEFT RMP ENTER, and 65 NOT USED.",
+      "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+      "uri": "internal:evidence/runtime/wpc-dcs/judge-dredd-jd-l5-switch-edges-fitment.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.judge-dredd.jd-l6-switch-names",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One LibPinMAME harness run of jd_l6 from empty NVRAM with built-in mechanics disabled (scenario tools/harness-scenarios/wpc-dcs/jd-l6-switch-edges-fitment.json) through the ROM's T.1 SWITCH EDGES test: 28 and 65 are named NOT USED, and 32 and 67 LEFT RMP ENTER.",
+      "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+      "uri": "internal:evidence/runtime/wpc-dcs/judge-dredd-jd-l6-switch-edges-fitment.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.judge-dredd.jd-l7-switch-names",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One LibPinMAME harness run of jd_l7 from empty NVRAM with built-in mechanics disabled (scenario tools/harness-scenarios/wpc-dcs/jd-l7-switch-edges-fitment.json) through the ROM's T.1 SWITCH EDGES test: 28, 32 and 65 are named NOT USED like 45 to 48, 78 and 88, 67 LEFT RMP ENTER, and 81 to 86 TROUGH 6 to TROUGH 1.",
+      "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+      "uri": "internal:evidence/runtime/wpc-dcs/judge-dredd-jd-l7-switch-edges-fitment.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.judge-dredd.gi-test",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One LibPinMAME harness run of jd_l7 from empty NVRAM (scenario tools/harness-scenarios/wpc-dcs/jd-gi-test.json) through the ROM's T.6 GENERAL ILLUMINATION test: public strings 0 to 4 light alone while the display prints ILLUM. STRING 1 to 5 with the wires WHT-BRN BRN, WHT-ORN ORN, WHT-YEL YEL, WHT-GRN GRN and WHT-VIO VIO.",
+      "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+      "uri": "internal:evidence/runtime/wpc-dcs/judge-dredd-jd-l7-gi-test.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.judge-dredd.solenoid-test",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One LibPinMAME harness run of jd_l7 from empty NVRAM (scenario tools/harness-scenarios/wpc-dcs/jd-solenoid-test.json) through the ROM's T.4 SOLENOID TEST: it pulses public 1 to 16 one after another, with 12 and 14, which have no load, among them, and prints their wires BRN-YEL and BRN-BLU.",
+      "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+      "uri": "internal:evidence/runtime/wpc-dcs/judge-dredd-jd-l7-solenoid-test.json"
+    },
+    {
+      "acquired_at": "2026-12-25T04:34:21Z",
+      "attribution": "Internet Pinball Database contributors",
+      "excerpts": [
+        {
+          "id": "excerpt.judge-dredd.ipdb-page",
+          "locator": "IPDB machine 1322 page, title line to the end of the notes",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.judge-dredd.1993/ipdb-page.md",
+          "reviewed": true,
+          "sha256": "05e4ac3150ed35c6e9a41cd948c75162137f879a20affacc450e4bde83fb4e6a",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "ipdb.judge-dredd.1322",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "IPDB machine 1322: September 1993, model 20020, 6,990 units, and designer John Trudeau's account of the original ring and program, which were only used on the prototypes and sample games. Retained as external:pinmame-review-artifacts/judge-dredd-1993/documents-20261225/ipdb-1322.html.",
+      "sha256": "cd47957694be77b0a6a5f4ca6c96df14c751340044e8faff151cc794e2d34529",
+      "uri": "https://www.ipdb.org/machine.cgi?id=1322"
+    },
+    {
+      "acquired_at": "2026-12-25T04:33:08Z",
+      "attribution": "Williams Electronics Games, Inc.; served by Planetary Pinball Supply",
+      "excerpts": [
+        {
+          "id": "excerpt.judge-dredd.rom-revision-history",
+          "locator": "the whole list, versions L-7 to L-1",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.judge-dredd.1993/rom-revision-history.md",
+          "reviewed": true,
+          "sha256": "239a2ada3fa838854c6b4e737bd01b4d7d7bf26b18dd4d35940f78df30a542d5",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "manufacturer-notes.judge-dredd.rom-revisions",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Williams' revision history of the game ROMs, L-1 to L-7 with dates, checksums and changes: L-2 no longer locks balls on the planet ring, and L-6 drops switch 28 from the test report. Retained as external:pinmame-review-artifacts/judge-dredd-1993/documents-20261225/planetary-pinball-rom-revisions.html.",
+      "sha256": "298acd3a5b8d9c4998a2863b934d83bf7fe4d94e3de5508eaeb26de3072c6d17",
+      "uri": "https://www.planetarypinball.com/mm5/Williams/tech/roms/jdredd.html"
+    },
+    {
+      "acquired_at": "2026-12-25T04:33:50Z",
+      "attribution": "the topic's authors (Pinside)",
+      "excerpts": [
+        {
+          "id": "excerpt.judge-dredd.owner-topic-52456",
+          "locator": "posts 1 to 7",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.judge-dredd.1993/owner-topic-52456.md",
+          "reviewed": true,
+          "sha256": "aad84f318ccaba4db3cfc8ef660406043b9547918e3543c0526450ee7ac0ede1",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "owner-reports.judge-dredd.left-ramp-opto",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Owners of production and early machines on the left ramp's opto: no switch 32 is fitted, and 67 sits near the top of the ramp. Retained as external:pinmame-review-artifacts/judge-dredd-1993/documents-20261225/pinside-topic-52456.html.",
+      "sha256": "62c1a2e37fe5442b57212fa851de91ed719ee887bfdab75432de3b6dc30fc5ed",
+      "uri": "https://pinside.com/pinball/forum/topic/jd-deadworld-mod-switches"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "human-review.judge-dredd.photo-register",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Cut-outs of the retained table's playfield picture, and the Drain Shield sockets and trough board under five wired playfields, read in pixels (tools/playfield_register.py).",
+      "sha256": "aa5f0f6fbcb9e27e0244ba946ba8cf9bcfc321b1ee9d6c5bd3c76673cc116d0f",
+      "uri": "internal:tools/seeds/bally/judge-dredd-1993-photo-register.json"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "human-review.judge-dredd.light-board",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Bulbs and screws of the light board A-16891 on four photographs of undersides, with the controls of their cameras (tools/photo_cameras.py). The same bulbs on the factory drawing, printed 2-29, and the board on photographs of four machines are read in tools/seeds/bally/judge-dredd-1993-light-board.json, SHA-256 3a3294ebd2f9b59c9a166ea3ddf59cca9becde5b87507198bdd7e9d6ab2d60e0. tools/judge_dredd_spatial.py places the board as one piece.",
+      "sha256": "7d959cf6d516b8f390cc0bc6aa0e7cc736f5a6caaa4972c7fc015013ba8cd1be",
+      "uri": "internal:tools/seeds/bally/judge-dredd-1993-cameras.json"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "human-review.judge-dredd.topside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Lamp socket beside the subway entrance, lamp 58 and the bulbs of the Pursuit light bars on five photographs from above, with artwork controls for the cameras (tools/photo_cameras.py) and second reads.",
+      "sha256": "d1b4f39a4afacc7b3a75942c73fcd0515450eec85573e3eb69ce1dcb5a3c93ee",
+      "uri": "internal:tools/seeds/bally/judge-dredd-1993-topside-cameras.json"
+    },
+    {
+      "acquired_at": "2026-12-25T04:53:27Z",
+      "attribution": "the members who posted the pictures (Pinside)",
+      "excerpts": [
+        {
+          "id": "excerpt.judge-dredd.topside",
+          "locator": "Lamp socket beside the subway entrance and the Pursuit light bars, pictures g425a to c010",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.judge-dredd.1993/topside.md",
+          "reviewed": true,
+          "sha256": "1f04c5f87942f80344e512755a1e065e5b9744d03c1724afa9c0b211114f6fdf",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "photo.judge-dredd.topside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pictures from above of four machines, in the topics gold-judge-dredd, judge-dredd-full-restoration-from-parts-machine, shop-job-log-judge-dredd and judge-dredd-planet-ring-colors. provenance.json gives each picture's page, address and time. Retained as external:pinmame-review-artifacts/judge-dredd-1993/photographs-topside-20261225, manifest SHA-256 5ec81e1503569af72e86355c2f7d77d60adff1a20268ede72eb184fc34dc3083.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/gold-judge-dredd"
+    },
+    {
+      "acquired_at": "2026-12-25T03:38:44Z",
+      "attribution": "the sellers and members who posted the pictures (Pinside), and the Internet Pinball Database",
+      "excerpts": [
+        {
+          "id": "excerpt.judge-dredd.undersides",
+          "locator": "Light board, Drain Shield sockets, G.I. wiring and planet, pictures p0120 to p1380 and IPDB images 21 and 31",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.judge-dredd.1993/undersides.md",
+          "reviewed": true,
+          "sha256": "9792a44efdef75bcd8cca8ca8e70a124612db315b6232f66be0f1529e545a1f9",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "photo.judge-dredd.playfields",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Closed sale advertisements for-sale-judge-dredd-15, -26, -42, -43, -52, -60, -bally-1993-1997, -bally-1993-2011 and -bally-1993-2024, the topic judge-dredd-planet-gearbox-revealed-2, and IPDB 1322 images 21 and 31: wired undersides, with the light board A-16891 on several, the bare board and the planet's light board. provenance.json gives each picture's page, address and time. Retained as external:pinmame-review-artifacts/judge-dredd-1993/photographs-20261225, manifest SHA-256 2cb5ad2b4323d253bc65e8d9fecc4f7355f6790f3dead46caf25656962bf4b51.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/for-sale-judge-dredd-15"
     }
   ]
 }

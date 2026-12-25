@@ -15,6 +15,8 @@ Two regressions this file guards specifically:
 from __future__ import annotations
 
 import json
+import math
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -23,6 +25,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "judge-dredd-1993.json"
+EDITION_PATH = ROOT / "machines" / "partial" / "bally" / "judge-dredd-prototype-1993.json"
+EVIDENCE_ROOT = ROOT / "evidence" / "runtime" / "wpc-dcs"
+DRIVER_IDS = {"jd_l4", "jd_d4", "jd_l5", "jd_d5", "jd_l6", "jd_d6", "jd_l7", "jd_d7"}
+EDITION_DRIVER_IDS = {"jd_l1", "jd_d1", "jd_l1at", "jd_l1d"}
 SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "judge-dredd-1993.json"
 PROFILE_PATH = ROOT / "controllers" / "pinmame" / "wpc-dcs.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "judge-dredd-1993.md"
@@ -67,12 +73,9 @@ class JudgeDreddDefinitionTests(unittest.TestCase):
 		self.assertAlmostEqual(1093.0, playfield["width"], places=3)
 		self.assertAlmostEqual(2162.0, playfield["height"], places=3)
 
-	def test_driver_family_is_the_twelve_jd_drivers(self) -> None:
-		self.assertEqual(
-			{"jd_l1", "jd_d1", "jd_l1at", "jd_l1d", "jd_l4", "jd_d4",
-			 "jd_l5", "jd_d5", "jd_l6", "jd_d6", "jd_l7", "jd_d7"},
-			{driver["id"] for driver in self.definition["drivers"]},
-		)
+	def test_driver_family_is_the_eight_production_drivers(self) -> None:
+		self.assertEqual(DRIVER_IDS, {driver["id"] for driver in self.definition["drivers"]})
+		self.assertEqual({"identical"}, {driver["physical_compatibility"] for driver in self.definition["drivers"]})
 
 	# -------------------------------------------------------------- switches --
 
@@ -127,30 +130,65 @@ class JudgeDreddDefinitionTests(unittest.TestCase):
 			if d["binding"]["group"] == "pinmame.output.solenoid" and d["kind"] == "virtual"
 		}
 		self.assertEqual({29, 30, 31, 51}, {address for address, device in by_address.items() if device["availability"] == "used"})
-		self.assertEqual({12, 14, 32, *range(37, 45), 49, 50}, {address for address, device in by_address.items() if device["availability"] == "unused"})
+		self.assertEqual({32, *range(37, 45), 49, 50}, {address for address, device in by_address.items() if device["availability"] == "unused"})
 		for address in (29, 30, 31):
 			self.assertEqual(["internal.wpc-state"], by_address[address]["roles"], address)
+
+	def test_the_two_unfitted_drivers_are_unused_and_their_pulse_is_explained(self) -> None:
+		drivers = {d["binding"]["device"]: d for d in self.definition["outputs"] if d["binding"]["group"] == "pinmame.output.solenoid"}
+		text = json.dumps(load_json(EVIDENCE_ROOT / "judge-dredd-jd-l7-solenoid-test.json")["runtime"]["observations"])
+		for address in (12, 14):
+			self.assertEqual(("coil", "unused", "unused"), (drivers[address]["kind"], drivers[address]["availability"], drivers[address]["spatial"]["reason"]))
+			self.assertIn("T.4 SOLENOID TEST pulses every driver", drivers[address]["physical"]["notes"])
+			self.assertIn(f"T.4 pulses public solenoid {address} alone", text)
 
 	def test_five_general_illumination_addresses(self) -> None:
 		self.assertEqual({0, 1, 2, 3, 4}, self.gi)
 
 	# ------------------------------------------------------------- conflicts --
 
-	def test_two_conflicts_remain_and_the_record_stays_partial(self) -> None:
-		# The two switch-polarity conflicts (61/71/77 and 54-58) were settled by the ROM's own
-		# T.1 SWITCH EDGES test; fitment and GI string order remain open.
-		self.assertEqual(
-			{
-				"conflict.l1-era-switch-fitment",
-				"conflict.gi-string-order-script-vs-manual",
-			},
-			{conflict["id"] for conflict in self.definition["conflicts"]},
-		)
+	def test_the_record_lacks_only_the_place_of_one_turned_socket(self) -> None:
+		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(
-			["spatial_placement", "unresolved_conflicts"],
-			self.definition["coverage"]["missing"],
-		)
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual({"spatial_placement"}, {name for name, state in self.definition["coverage"]["dimensions"].items() if state != "validated"})
+		observed = [
+			placement["id"] for device in self.definition["inputs"] + self.definition["outputs"]
+			for placement in (device.get("spatial") or {}).get("placements") or [] if placement["provenance"]["status"] != "validated"
+		]
+		self.assertEqual(["gi.string-2.emitter.6"], observed)
+
+	def test_positions_28_32_and_65_are_unused_and_67_is_the_ramp_entrance(self) -> None:
+		inputs = {d["binding"]["device"]: d for d in self.definition["inputs"] if d["binding"]["group"] == "pinmame.input.switch"}
+		for address in (28, 32, 65):
+			self.assertEqual("unused", inputs[address]["availability"], address)
+			self.assertIn(f"still draws a {address} callout", inputs[address]["physical"]["notes"], address)
+			self.assertIn("runtime.judge-dredd.jd-l7-switch-names", inputs[address]["provenance"]["source_refs"], address)
+		self.assertEqual("used", inputs[67]["availability"])
+
+	def test_switch_names_of_each_rom(self) -> None:
+		expected = {
+			"jd-l1": {28: "BALL ON MAGNET", 32: "LEFT RMP ENTER", 65: "NOT USED", 67: "NOT USED"},
+			"jd-l4": {28: "BALL ON MAGNET", 32: "LEFT RMP ENTER", 65: "NOT USED", 67: "LEFT RMP ENTER"},
+			"jd-l5": {28: "BALL ON MAGNET", 32: "LEFT RMP ENTER", 65: "NOT USED", 67: "LEFT RMP ENTER"},
+			"jd-l6": {28: "NOT USED", 32: "LEFT RMP ENTER", 65: "NOT USED", 67: "LEFT RMP ENTER"},
+			"jd-l7": {28: "NOT USED", 32: "NOT USED", 65: "NOT USED", 67: "LEFT RMP ENTER"},
+		}
+		for game, names in expected.items():
+			document = load_json(EVIDENCE_ROOT / f"judge-dredd-{game}-switch-edges-fitment.json")
+			owner = "bally.judge-dredd-prototype.1993" if game == "jd-l1" else "bally.judge-dredd.1993"
+			self.assertEqual([owner], document["machine_ids"], game)
+			text = json.dumps(document["runtime"]["observations"])
+			for address, name in names.items():
+				self.assertIn(f"{name} / T.1 LAST SW {address}", text, f"{game} {address}")
+
+	def test_gi_strings_have_the_manual_order(self) -> None:
+		text = json.dumps(load_json(EVIDENCE_ROOT / "judge-dredd-jd-l7-gi-test.json")["runtime"]["observations"])
+		strings = {d["binding"]["device"]: d for d in self.definition["outputs"] if d["binding"]["group"] == "pinmame.output.gi"}
+		for address, (rom, wire) in enumerate((("WHT-BRN BRN", "Brn"), ("WHT-ORN ORN", "Or"), ("WHT-YEL YEL", "Yel"), ("WHT-GRN GRN", "Grn"), ("WHT-VIO VIO", "Vio"))):
+			self.assertIn(f"ILLUM. STRING {address + 1} / T.6 BRIGHT=8 STOP / {rom}", text)
+			self.assertIn(wire, strings[address]["wiring"]["control_wire"], address)
+			self.assertEqual(len(strings[address]["spatial"]["placements"]), strings[address]["physical"]["quantity"], address)
 
 	def test_switch_edges_settle_polarity_for_the_optos_and_drop_targets(self) -> None:
 		switches = {
@@ -314,6 +352,89 @@ class JudgeDreddSpatialTests(unittest.TestCase):
 			self.assertLess(x, self.points[partner][0], f"{device_id} must sit left of {partner}")
 			checked += 1
 		self.assertGreater(checked, 0, "no left/right pairs were compared")
+
+
+class JudgeDreddPhotographTests(unittest.TestCase):
+	"""The places that come from photographs, drawings and meshes instead of the table's lights and kickers."""
+
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.places = {}
+		cls.refs = {}
+		definition = load_json(DEFINITION_PATH)
+		for device in definition["inputs"] + definition["outputs"]:
+			placements = (device.get("spatial") or {}).get("placements") or []
+			key = (device["binding"]["group"].rsplit(".", 1)[-1], device["binding"]["device"])
+			cls.places[key] = [(p["x"], p["y"]) for p in placements]
+			cls.refs[key] = [p["provenance"]["source_refs"] for p in placements]
+
+	def assertPlace(self, expected: list[tuple[float, float]], key: tuple[str, int]) -> None:
+		self.assertEqual(len(expected), len(self.places[key]), key)
+		for (x, y), (u, v) in zip(expected, self.places[key]):
+			self.assertLess(math.hypot(x - u, y - v), 0.002, key)
+
+	def test_places(self) -> None:
+		for key, expected in {
+			("switch", 81): [(0.6195, 0.9499)], ("switch", 86): [(0.8228, 0.8914)], ("switch", 87): [(0.833, 0.8885)],
+			("solenoid", 1): [(0.1071, 0.2319)], ("solenoid", 13): [(0.8228, 0.8914)],
+			("solenoid", 21): [(0.1737, 0.3813), (0.3005, 0.3658)], ("solenoid", 22): [(0.6646, 0.4695), (0.7875, 0.4909)],
+			("solenoid", 24): [(0.141, 0.224), (0.329, 0.103)], ("lamp", 83): [(0.442, 0.834), (0.534, 0.833)],
+		}.items():
+			self.assertPlace(expected, key)
+		self.assertEqual(6, len(self.places[("gi", 1)]))
+		self.assertEqual((0.305, 0.294), self.places[("gi", 1)][5])
+		self.assertEqual(12, len(self.places[("gi", 4)]))
+		self.assertFalse(set(self.places[("gi", 4)]) & set(self.places[("solenoid", 24)]))
+
+	def test_the_trough_runs_from_the_drain_to_the_shooter_lane(self) -> None:
+		row = [self.places[("switch", address)][0] for address in range(81, 88)]
+		self.assertEqual(sorted(row), row)
+		self.assertEqual(sorted(row, key=lambda point: -point[1]), row)
+
+	def test_these_places_name_their_own_evidence(self) -> None:
+		for key in (("switch", 81), ("solenoid", 13), ("lamp", 83)):
+			self.assertIn("human-review.judge-dredd.photo-register", self.refs[key][0], key)
+		for key in (("solenoid", 24), ("gi", 4)):
+			self.assertIn("human-review.judge-dredd.light-board", self.refs[key][0], key)
+		self.assertIn("human-review.judge-dredd.topside", self.refs[("gi", 1)][5])
+		self.assertNotIn("human-review.judge-dredd.topside", self.refs[("gi", 1)][0])
+
+	def test_report_holds_the_measurements(self) -> None:
+		import judge_dredd_spatial
+
+		report = load_json(SPATIAL_REPORT_PATH)
+		self.assertEqual("partial", report["status"])
+		self.assertEqual(1, len(report["blockers"]))
+		self.assertEqual(json.loads(json.dumps(judge_dredd_spatial.report())), report["photographs"])
+
+	def test_retained_evidence(self) -> None:
+		if not (os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT") and os.environ.get("PINMAME_VPX_SOURCES_ROOT")):
+			self.skipTest("needs the retained photographs, runs and table")
+		import judge_dredd_runtime_evidence
+		import judge_dredd_spatial
+
+		judge_dredd_spatial.verify_retained()
+		for filename, builder in judge_dredd_runtime_evidence.BUILDERS.items():
+			self.assertEqual(load_json(EVIDENCE_ROOT / filename), json.loads(json.dumps(builder(Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])))), filename)
+
+
+class JudgeDreddPrototypeTests(unittest.TestCase):
+	def test_the_l1_drivers_live_in_their_own_partial_record(self) -> None:
+		edition = load_json(EDITION_PATH)
+		self.assertEqual("bally.judge-dredd-prototype.1993", edition["machine"]["id"])
+		self.assertEqual("partial", edition["coverage"]["status"])
+		self.assertIn("identity", edition["coverage"]["missing"])
+		self.assertEqual(EDITION_DRIVER_IDS, {driver["id"] for driver in edition["drivers"]})
+		self.assertEqual([], edition["inputs"] + edition["outputs"])
+		self.assertTrue((ROOT / edition["knowledge"]["path"]).is_file())
+		self.assertIn("runtime.judge-dredd.jd-l1-switch-names", {source["id"] for source in edition["sources"]})
+
+	def test_the_catalog_maps_every_jd_driver_exactly_once(self) -> None:
+		drivers = [driver for driver in load_json(ROOT / "catalog" / "pinmame.json")["drivers"] if driver["id"].startswith("jd_")]
+		self.assertEqual(sorted(DRIVER_IDS | EDITION_DRIVER_IDS), sorted(driver["id"] for driver in drivers))
+		for driver in drivers:
+			expected = "bally.judge-dredd.1993" if driver["id"] in DRIVER_IDS else "bally.judge-dredd-prototype.1993"
+			self.assertEqual(expected, driver["machine_id"], driver["id"])
 
 
 class WpcDcsProfileTests(unittest.TestCase):

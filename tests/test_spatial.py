@@ -398,7 +398,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Rollergames' drop-target edition is split from the production machine as a partial of its own.
 		# Flash Gordon's prototype on the 6801-family board is split from the production machine as a partial of its own.
 		# The Party Zone's machines with conventional flippers are split from the Fliptronic ones as a partial of their own.
-		self.assertEqual(821, report["machine_count"])
+		self.assertEqual(822, report["machine_count"])
 		# Congo's and Whirlwind's promotions each move one more partial to author_ready.
 		# X-Men Limited Edition moved back from author_ready to partial.
 		self.assertEqual(102, report["author_ready_count"])
@@ -485,10 +485,11 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Catacomb moved from partial to author_ready.
 		# Stars moved from partial to author_ready.
 		# Johnny Mnemonic returned to partial for spatial_placement.
-		self.assertEqual(702, report["partial_count"])
+		# Judge Dredd's prototype record was split off as a partial of its own.
+		self.assertEqual(703, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
-		self.assertEqual(844, report["catalog_record_count"])
+		self.assertEqual(845, report["catalog_record_count"])
 		# The Pinball 2000 baseline adds Revenge From Mars and Star Wars Episode I as two
 		# honest physical-game stubs. Its other new root, taf_i4bs, joins the existing
 		# Addams Family definition and therefore does not add another physical record.
@@ -526,8 +527,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# spatial gap.
 		# Bally Flash Gordon and Bally Judge Dredd each added one genuine spatial gap (33 from 31):
 		# Flash Gordon's two outlane Special inserts sit on the wrong sides in the retained table and
-		# are recorded as an unresolved conflict rather than swapped, and Judge Dredd's remaining
-		# unplaced devices are named in its own spatial report. Neither replaced a stub, so the
+		# are recorded as an unresolved conflict rather than swapped, and Judge Dredd's unplaced
+		# devices were later placed on photographs. Neither replaced a stub, so the
 		# partial/stub totals below are unchanged by those two passes.
 		# Every catalog count above is one higher than before Bally Eight Ball Deluxe was curated,
 		# and none of that increase is a newly covered machine. Curating it claimed the production
@@ -702,7 +703,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Stars is author ready, removing one.
 		# Johnny Mnemonic returned to partial for spatial_placement.
 		# Apollo 13 is author ready, removing one.
-		self.assertEqual(686, report["missing_requirement_counts"]["spatial_placement"])
+		# Judge Dredd's prototype record adds one.
+		self.assertEqual(687, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
@@ -805,7 +807,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Apollo 13's settled up-kicker coil and orbit flame lamps remove one.
 		# Jurassic Park's settled raptor pit flash bank conflict removes one.
 		# Elvira and the Party Monsters' three settled conflicts remove one.
-		self.assertEqual(33, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# Judge Dredd's settled G.I. order and left-ramp opto remove one.
+		self.assertEqual(32, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.
@@ -814,9 +817,10 @@ class SpatialMigrationTests(unittest.TestCase):
 		# and so does Breakshot's Pool Player split. Meteor's meteora fold removes one record.
 		# Rollergames' drop-target edition split adds one record.
 		# The Party Zone's split by flipper circuit adds one record.
-		self.assertEqual(844, len(catalog["machines"]))
-		self.assertEqual(821, catalog["summary"]["game_count"])
-		self.assertEqual(844, catalog["summary"]["machine_count"])
+		# Judge Dredd's prototype split adds one record.
+		self.assertEqual(845, len(catalog["machines"]))
+		self.assertEqual(822, catalog["summary"]["game_count"])
+		self.assertEqual(845, catalog["summary"]["machine_count"])
 		self.assertEqual(102, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
@@ -873,7 +877,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Stars's promotion moves one more to author_ready.
 		# Johnny Mnemonic returned to partial for spatial_placement.
 		# Xenon went back to partial: one lamp of the tube's light strip is observed only.
-		self.assertEqual(716, catalog["summary"]["partial_count"])
+		self.assertEqual(717, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
 		self.assertEqual(3, len(note_paths))

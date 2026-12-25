@@ -1,0 +1,175 @@
+{
+  "driver_ids": [
+    "jd_l7"
+  ],
+  "extractor": {
+    "id": "tools/judge_dredd_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.judge-dredd.1993"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game jd_l7 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/wpc-dcs/jd-solenoid-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Up steps T.4 from one driver to the next; the ROM pulses each about once a second.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+      "sha256": "deb2c99f44af3ae669a716943e737aca4b6b5126d5a786544206d0e7bd77e83c"
+    },
+    "game": "jd_l7",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "T.4 REPEAT / BRN-ORN VIO-ORN",
+          "label": "T.4 Up 10",
+          "nonzero_pixels": 328,
+          "pixel_sha256": "738c9544bdb955e0b066e094f8acfad80dbb5ddc8dfa9f840dd0d0f9bd33aaf5"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "T.4 REPEAT / BRN-YEL VIO-ORN",
+          "label": "T.4 Up 11",
+          "nonzero_pixels": 316,
+          "pixel_sha256": "c3b7517846cbcaed35f5de005a1b4b85c85a4faf9848eaf1acb1c4f2ee00cd02"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "T.4 REPEAT / BRN-GRN VIO-ORN",
+          "label": "T.4 Up 12",
+          "nonzero_pixels": 328,
+          "pixel_sha256": "a9075b8404bb97a8035cda9b6f0e1cbc3895796ed306f7cc483d5d631d738f8d"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "T.4 REPEAT / BRN-BLU VIO-ORN",
+          "label": "T.4 Up 13",
+          "nonzero_pixels": 323,
+          "pixel_sha256": "52392b3f9eb79552a4e23aae1851490a579c9b08453fb5dc38c0dbe233f2e428"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 pulses public solenoid 11 alone while it prints the wires BRN-ORN and VIO-ORN",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 pulses public solenoid 12 alone while it prints the wires BRN-YEL and VIO-ORN",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 pulses public solenoid 13 alone while it prints the wires BRN-GRN and VIO-ORN",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 pulses public solenoid 14 alone while it prints the wires BRN-BLU and VIO-ORN",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 48,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "jd-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, and the scenario left the ROM's message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/judge-dredd-1993/harness-20261225/jd-solenoid-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-dcs/jd-solenoid-test.json",
+        "scenario_sha256": "a8c8ce399e483d6ff172672b2bb4ff0a57ea4f348a9afa8e17fab7fd44732ba8",
+        "self_test_pulses": 0,
+        "sha256": "79d0a1003b8082af071351cf38da1ae828b99dc7416b33ade9dd7530360e0a9a",
+        "snapshot_count": 61,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          13,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "8ab79bfd1d1066af97cdaff9acd9a7aa2ea81f48a35daca582627bee4fb36d84"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Exact external directory manifest jd-solenoid-test/manifest.json SHA-256 074df1f151fd055520cb14e62f447f6a1f1b7367632e67875f1a8263da095949.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/judge-dredd-1993/harness-20261225/jd-solenoid-test",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+    "sha256": "79d0a1003b8082af071351cf38da1ae828b99dc7416b33ade9dd7530360e0a9a"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

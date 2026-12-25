@@ -1,0 +1,216 @@
+{
+  "actions": [
+    {
+      "label": "boot from empty NVRAM",
+      "seconds": 20.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "service Escape leaves the fresh-NVRAM message loop",
+      "settle_s": 45.0,
+      "switch": 5,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "service Enter 1",
+      "settle_s": 3.0,
+      "snapshot_while_held": true,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "service Enter 2",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "service Enter 3",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "service Up 1",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 7,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "service Up 2",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 7,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "service Enter 4",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "P. PRINTOUTS",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 7,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "T. TESTS",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 7,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 300,
+      "label": "T.1",
+      "settle_s": 1.2,
+      "snapshot_while_held": true,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "start T.1",
+      "settle_s": 3.0,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "label": "43 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 43,
+      "type": "set_switch"
+    },
+    {
+      "label": "43 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 43,
+      "type": "set_switch"
+    },
+    {
+      "label": "72 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 72,
+      "type": "set_switch"
+    },
+    {
+      "label": "72 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 72,
+      "type": "set_switch"
+    },
+    {
+      "label": "28 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 28,
+      "type": "set_switch"
+    },
+    {
+      "label": "28 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 28,
+      "type": "set_switch"
+    },
+    {
+      "label": "32 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 32,
+      "type": "set_switch"
+    },
+    {
+      "label": "32 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 32,
+      "type": "set_switch"
+    },
+    {
+      "label": "65 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 65,
+      "type": "set_switch"
+    },
+    {
+      "label": "65 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 65,
+      "type": "set_switch"
+    },
+    {
+      "label": "67 -> 1",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 67,
+      "type": "set_switch"
+    },
+    {
+      "label": "67 -> 0",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 67,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "game": "jd_l5",
+  "initial_switches": [
+    {
+      "state": 0,
+      "switch": 22
+    }
+  ],
+  "notes": "The L-5 ROM's own T.1 SWITCH EDGES test, for the matrix positions 28, 32, 65 and 67 whose names changed between the first and the last ROM, with 43 and 72 as controls. Coin door open (22 = 0), mechanics disabled.",
+  "version": 1,
+  "watch_switches": [
+    28,
+    32,
+    43,
+    45,
+    46,
+    47,
+    48,
+    61,
+    62,
+    65,
+    67,
+    71,
+    72,
+    75,
+    76,
+    77,
+    78,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88
+  ]
+}

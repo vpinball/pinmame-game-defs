@@ -1,8 +1,6 @@
 {
   "blockers": [
-    "Lamp 83 (Drain Shield) is printed with a quantity of two and drawn twice in the manual's own lamp-location diagram, once each side of the drain. The retained table models a single Light object for the address, sitting almost exactly midway between the two printed positions, so it is the arithmetic midpoint of the two real bulbs rather than either of them. Neither bulb has a usable coordinate and the address carries no placement.",
-    "Public GI address 4 has no playfield emitter coordinate: the retained table's collection for that address contains backglass objects only, while the manual gives its printed string a playfield drive connection. This is entangled with conflict.gi-string-order-script-vs-manual, which is unresolved.",
-    "Matrix positions 28, 32 and 65 carry no spatial record at all because whether anything is fitted at those addresses is itself unresolved; see conflict.l1-era-switch-fitment."
+    "The sixth emitter of general-illumination string 2 is observed only. Its wedge socket can be turned on the eyelet that fixes it, and the bulb points to the front on one machine, to the left on a second, and to the right on the first at another time, about .02 to .03 from the eyelet. The eyelet itself is settled: (0.305, 0.294), two machines agree on it within .009 and the board's routed recess lies .004 away. Resolution path: a factory drawing or photographs of unaltered machines that show which way production turned the socket, or a rule in docs/SPATIAL.md that places a lamp that can be aimed at its fixed mounting."
   ],
   "coordinate_convention": {
     "source_bounds": {
@@ -24,7 +22,10 @@
     "bg_b_*, bg_o_*, bg_y_*, bg_g_*, bg_s* backglass Flashers at negative raw y",
     "GI_Bulbs Bulb1-Bulb15 bulb-mesh Primitives",
     "sw<nn>o / sw<nn>p / sw<nn>p_off / sw<nn>prim / sw<nn>prim_off target-visual Primitives",
-    "L83, the single retained Light for lamp 83, which is the arithmetic midpoint of the two printed Drain Shield bulbs"
+    "L83, the single retained Light for lamp 83, which is the arithmetic midpoint of the two printed Drain Shield bulbs",
+    "F21, F21a, F22 and F22a, pools of light on the artwork in front of the Pursuit light bars",
+    "F24 and F24a, pools of light above the light board A-16891",
+    "Kickers sw81 to sw86, the table's row of balls in front of the playfield"
   ],
   "extraction": {
     "fail_closed": true,
@@ -72,10 +73,13 @@
       117
     ],
     "unused": [
+      28,
+      32,
       45,
       46,
       47,
       48,
+      65,
       78,
       88
     ]
@@ -176,22 +180,426 @@
       }
     ]
   },
-  "omitted_spatial_inputs": [
-    28,
-    32,
-    65
-  ],
-  "omitted_spatial_outputs": [
-    {
-      "address": 4,
-      "group": "pinmame.output.gi"
+  "omitted_spatial_inputs": [],
+  "omitted_spatial_outputs": [],
+  "photographs": {
+    "light_board": {
+      "bulbs": {
+        "left 1": [
+          0.141,
+          0.251
+        ],
+        "left 2": [
+          0.141,
+          0.224
+        ],
+        "left 3": [
+          0.161,
+          0.198
+        ],
+        "left 4": [
+          0.172,
+          0.171
+        ],
+        "left 5": [
+          0.182,
+          0.145
+        ],
+        "left 6": [
+          0.193,
+          0.119
+        ],
+        "left 7": [
+          0.202,
+          0.092
+        ],
+        "left 8": [
+          0.212,
+          0.065
+        ],
+        "rear": [
+          0.283,
+          0.035
+        ],
+        "right 1": [
+          0.264,
+          0.262
+        ],
+        "right 2": [
+          0.299,
+          0.156
+        ],
+        "right 3": [
+          0.309,
+          0.129
+        ],
+        "right 4": [
+          0.329,
+          0.103
+        ],
+        "right 5": [
+          0.328,
+          0.076
+        ]
+      },
+      "height": -59,
+      "largest_shift": {
+        "another lens for one photograph": 0.0064,
+        "one photograph left out": 0.0068,
+        "the second reads": 0.0041
+      },
+      "limit": 0.025,
+      "offset_from_own_sight_lines": {
+        "left 3": 0.0099,
+        "left 4": 0.0029,
+        "left 5": 0.0045,
+        "left 6": 0.0034,
+        "left 7": 0.0047,
+        "left 8": 0.0083,
+        "rear": 0.0121,
+        "right 1": 0.0221,
+        "right 2": 0.0233,
+        "right 3": 0.0062,
+        "right 4": 0.0018,
+        "right 5": 0.0037
+      },
+      "photographs": {
+        "a120": {
+          "controls": 12,
+          "largest_pixels": 3.2,
+          "rms_pixels": 1.7
+        },
+        "c534": {
+          "controls": 12,
+          "largest_pixels": 5.0,
+          "rms_pixels": 2.9
+        },
+        "f895": {
+          "controls": 12,
+          "largest_pixels": 5.4,
+          "rms_pixels": 3.0
+        },
+        "h244": {
+          "controls": 13,
+          "largest_pixels": 1.8,
+          "rms_pixels": 1.0
+        }
+      },
+      "rms_thousandths_of_the_long_side": 8.1,
+      "undrawn_bulb_on_the_drawing": {
+        "g1152": [
+          904,
+          1786
+        ],
+        "h244": [
+          905,
+          1783
+        ],
+        "k1007": [
+          895,
+          1784
+        ],
+        "k514": [
+          888,
+          1774
+        ]
+      }
     },
-    {
-      "address": 83,
-      "group": "pinmame.output.lamp"
+    "retained_artifacts": [
+      {
+        "directory": "judge-dredd-1993/photographs-20261225",
+        "manifest_sha256": "2cb5ad2b4323d253bc65e8d9fecc4f7355f6790f3dead46caf25656962bf4b51"
+      },
+      {
+        "directory": "judge-dredd-1993/photographs-topside-20261225",
+        "manifest_sha256": "5ec81e1503569af72e86355c2f7d77d60adff1a20268ede72eb184fc34dc3083"
+      }
+    ],
+    "seeds": {
+      "cameras": {
+        "path": "tools/seeds/bally/judge-dredd-1993-cameras.json",
+        "sha256": "7d959cf6d516b8f390cc0bc6aa0e7cc736f5a6caaa4972c7fc015013ba8cd1be"
+      },
+      "light_board": {
+        "path": "tools/seeds/bally/judge-dredd-1993-light-board.json",
+        "sha256": "3a3294ebd2f9b59c9a166ea3ddf59cca9becde5b87507198bdd7e9d6ab2d60e0"
+      },
+      "register": {
+        "path": "tools/seeds/bally/judge-dredd-1993-photo-register.json",
+        "sha256": "aa5f0f6fbcb9e27e0244ba946ba8cf9bcfc321b1ee9d6c5bd3c76673cc116d0f"
+      },
+      "topside": {
+        "path": "tools/seeds/bally/judge-dredd-1993-topside-cameras.json",
+        "sha256": "d1b4f39a4afacc7b3a75942c73fcd0515450eec85573e3eb69ce1dcb5a3c93ee"
+      }
+    },
+    "topside": {
+      "limit": 0.025,
+      "parts": {
+        "lamp 58 bulb": {
+          "height": 45,
+          "largest_pixels": 1.3,
+          "object": "lamp 58",
+          "offset": 0.003,
+          "photos": 2,
+          "x": 0.358,
+          "y": 0.275
+        },
+        "left bar left bulb": {
+          "height": 114,
+          "largest_pixels": 2.3,
+          "object": "left bar, left bulb",
+          "offset": 0.011,
+          "photos": 2,
+          "x": 0.164,
+          "y": 0.387
+        },
+        "left bar right bulb": {
+          "height": 129,
+          "largest_pixels": 5.5,
+          "object": "left bar, right bulb",
+          "offset": 0.013,
+          "photos": 2,
+          "x": 0.313,
+          "y": 0.366
+        },
+        "right bar left bulb": {
+          "height": 121,
+          "largest_pixels": 1.4,
+          "object": "right bar, left bulb",
+          "offset": 0.016,
+          "photos": 2,
+          "x": 0.651,
+          "y": 0.462
+        },
+        "right bar right bulb": {
+          "height": 114,
+          "largest_pixels": 4.2,
+          "object": "right bar, right bulb",
+          "offset": 0.013,
+          "photos": 2,
+          "x": 0.8,
+          "y": 0.488
+        },
+        "socket eyelet": {
+          "height": 22,
+          "largest_pixels": 0.1,
+          "photos": 2,
+          "x": 0.305,
+          "y": 0.294
+        }
+      },
+      "photographs": {
+        "g329": {
+          "controls": 43,
+          "largest_pixels": 2.9,
+          "rms_pixels": 1.3
+        },
+        "g425a": {
+          "controls": 23,
+          "largest_pixels": 3.0,
+          "rms_pixels": 1.4
+        },
+        "g425b": {
+          "controls": 40,
+          "largest_pixels": 3.0,
+          "rms_pixels": 1.2
+        },
+        "g425c": {
+          "controls": 35,
+          "largest_pixels": 3.1,
+          "rms_pixels": 1.2
+        },
+        "s747": {
+          "controls": 18,
+          "largest_pixels": 0.7,
+          "rms_pixels": 0.4
+        }
+      },
+      "socket_offsets": {
+        "g329": 0.0052,
+        "recess": 0.0036,
+        "s747": 0.0086
+      },
+      "stability": {
+        "lamp 58 bulb": {
+          "highest": 49,
+          "lowest": 30,
+          "mixed": 0.005,
+          "read_error_pixels": 10.0,
+          "worst": 0.014
+        },
+        "left bar left bulb": {
+          "highest": 139,
+          "lowest": 102,
+          "mixed": 0.012,
+          "read_error_pixels": 15.1,
+          "worst": 0.026
+        },
+        "left bar right bulb": {
+          "highest": 136,
+          "lowest": 113,
+          "mixed": 0.015,
+          "read_error_pixels": 9.2,
+          "worst": 0.021
+        },
+        "right bar left bulb": {
+          "highest": 131,
+          "lowest": 102,
+          "mixed": 0.018,
+          "read_error_pixels": 12.9,
+          "worst": 0.026
+        },
+        "right bar right bulb": {
+          "highest": 136,
+          "lowest": 106,
+          "mixed": 0.016,
+          "read_error_pixels": 12.0,
+          "worst": 0.03
+        },
+        "socket eyelet": {
+          "highest": 26,
+          "lowest": 13,
+          "mixed": 0.003,
+          "read_error_pixels": 3.3,
+          "worst": 0.005
+        }
+      }
+    },
+    "trough": {
+      "board_ends_along_the_line": {
+        "a122": [
+          18.8,
+          301.9
+        ],
+        "c533": [
+          6.4,
+          307.8
+        ],
+        "d788": [
+          -13.7,
+          271.4
+        ],
+        "e665": [
+          29.7,
+          310.9
+        ],
+        "u21": [
+          55.6,
+          293.1
+        ]
+      },
+      "ends_used": [
+        "a122",
+        "c533"
+      ],
+      "length_between_openings": 326.5,
+      "openings": {
+        "drain opening": [
+          0.5974,
+          0.9563
+        ],
+        "opening to the shooter lane": [
+          0.857,
+          0.8816
+        ]
+      }
+    },
+    "undersides": {
+      "limit": 0.02,
+      "pages": {
+        "a122": {
+          "controls": 8,
+          "leave_one_out_max": 0.0065,
+          "residual_max": 0.0029
+        },
+        "c533": {
+          "controls": 7,
+          "leave_one_out_max": 0.0057,
+          "residual_max": 0.0023
+        },
+        "d788": {
+          "controls": 7,
+          "leave_one_out_max": 0.0127,
+          "residual_max": 0.0043
+        },
+        "e665": {
+          "controls": 7,
+          "leave_one_out_max": 0.0081,
+          "residual_max": 0.0043
+        },
+        "table-picture": {
+          "controls": 0
+        },
+        "u21": {
+          "controls": 7,
+          "leave_one_out_max": 0.0229,
+          "residual_max": 0.0099
+        }
+      },
+      "positions": {
+        "left Drain Shield socket": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0045,
+              "page": "c533"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "d788"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0044,
+              "page": "u21"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0041,
+              "page": "e665"
+            }
+          ],
+          "enclosed": true,
+          "page": "a122",
+          "read": "left Drain Shield socket",
+          "x": 0.442,
+          "y": 0.834
+        },
+        "right Drain Shield socket": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0051,
+              "page": "c533"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0051,
+              "page": "d788"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "u21"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0042,
+              "page": "e665"
+            }
+          ],
+          "enclosed": true,
+          "page": "a122",
+          "read": "right Drain Shield socket",
+          "x": 0.534,
+          "y": 0.833
+        }
+      }
     }
-  ],
-  "placement_count": 162,
+  },
+  "placement_count": 177,
   "projections": [
     {
       "address": 18,
@@ -214,19 +622,49 @@
       "reason": "Projected onto the rotating Deadworld disc (Primitive DW_Disc, table object center). The manual marks item 77 `*Not Shown` and draws its callout at the disc hub beside 61; the retained script asserts public switch 77 when the disc's own rotation angle brings a loaded slot under the crane (FWTimer_Timer), and pinned PinMAME's jd_handleMech does the same from a 0-100 globe-position counter. It is an angular position sensor, not a playfield location."
     },
     {
+      "address": 81,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place."
+    },
+    {
+      "address": 82,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place."
+    },
+    {
+      "address": 83,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place."
+    },
+    {
+      "address": 84,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place."
+    },
+    {
+      "address": 85,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place."
+    },
+    {
+      "address": 86,
+      "group": "pinmame.input.switch",
+      "reason": "Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place."
+    },
+    {
       "address": 87,
       "group": "pinmame.input.switch",
-      "reason": "Projected onto the trough eject position (Kicker sw86). The retained script's trough handler kicks the ball resting at Trough 6 and pulses public switch 87 in the same event (Sub JDTrough: sw86.kick 37,30 then vpmTimer.PulseSw 87), and the manual's location diagram draws 87 immediately outboard of 86 at the eject end of the trough."
+      "reason": "Projected onto the ball trough below the playfield, on the line from the drain opening to the opening of the shooter lane, with the spacing of the receivers on the trough's phototransistor board A-16926 (printed 3-16). Where that board begins and ends is read on photographs of two undersides and is approximate. The retained table keeps its balls in a row of kickers in front of the playfield, so its objects do not show the place. Switch 87 stands above 86 at the lane end."
     },
     {
       "address": 1,
       "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the crane assembly (Primitive Crane, table object center). The Globe Magnet is carried on the end of the crane arm and has no fixed playfield position; the manual draws its callout on the crane assembly at the left of the globe."
+      "reason": "Projected at the magnet's end of the crane arm in its parked position: the table's arm (Primitive Crane) gives the pivot and the direction, and the parts drawing on printed 2-24 puts the magnet at .92 of the way from the pivot to the tip. The magnet swings with the arm, so this is its place at rest."
     },
     {
       "address": 4,
       "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the crane assembly (Primitive Crane, table object center); the Globe Arm motor drives that assembly and the manual draws its callout on it. Same anchor as solenoid 1, which is mounted on the same arm."
+      "reason": "Projected onto the crane assembly (Primitive Crane, table object center); the Globe Arm motor drives that assembly and the manual draws its callout on it. The anchor is the arm's pivot."
     },
     {
       "address": 5,
@@ -241,7 +679,7 @@
     {
       "address": 13,
       "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the trough eject position (Kicker sw86), the ball position this coil ejects from; the manual draws item 13 at the eject end of the trough."
+      "reason": "Projected onto the ball position that this coil ejects from, trough switch 86 below the opening of the shooter lane; the manual draws item 13 there."
     }
   ],
   "resolved_input_addresses": [
@@ -306,6 +744,10 @@
     },
     {
       "address": 3,
+      "group": "pinmame.output.gi"
+    },
+    {
+      "address": 4,
       "group": "pinmame.output.gi"
     },
     {
@@ -537,6 +979,10 @@
       "group": "pinmame.output.lamp"
     },
     {
+      "address": 83,
+      "group": "pinmame.output.lamp"
+    },
+    {
       "address": 84,
       "group": "pinmame.output.lamp"
     },
@@ -683,33 +1129,7 @@
     "table_sha256": "61f6844d947cc788f81a9ed91e108bd800bd3172abd125ad2ecfb51f6d55be06"
   },
   "status": "partial",
-  "unresolved": [
-    {
-      "address": 83,
-      "group": "pinmame.output.lamp",
-      "reason": "Two printed bulbs, and the only retained object is their midpoint."
-    },
-    {
-      "address": 4,
-      "group": "pinmame.output.gi",
-      "reason": "No playfield emitter in the retained table's collection for this address."
-    },
-    {
-      "address": 28,
-      "group": "pinmame.input.switch",
-      "reason": "Fitment unresolved; see conflict.l1-era-switch-fitment."
-    },
-    {
-      "address": 32,
-      "group": "pinmame.input.switch",
-      "reason": "Fitment unresolved; see conflict.l1-era-switch-fitment."
-    },
-    {
-      "address": 65,
-      "group": "pinmame.input.switch",
-      "reason": "Fitment unresolved; see conflict.l1-era-switch-fitment."
-    }
-  ],
+  "unresolved": [],
   "version": 1,
   "visual_review_cache": {
     "root": "external:pinmame-manuals/rendered/bally.judge-dredd.1993/",

@@ -1,0 +1,251 @@
+{
+  "driver_ids": [
+    "jd_l4"
+  ],
+  "extractor": {
+    "id": "tools/judge_dredd_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.judge-dredd.1993"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game jd_l4 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/wpc-dcs/jd-l4-switch-edges-fitment.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Each set_switch holds one public level for 2 s; the snapshot after it records the ROM's T.1 display. The ROM names a switch on its top line while it reads the switch as made.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+      "sha256": "deb2c99f44af3ae669a716943e737aca4b6b5126d5a786544206d0e7bd77e83c"
+    },
+    "game": "jd_l4",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1",
+          "label": "start T.1",
+          "nonzero_pixels": 558,
+          "pixel_sha256": "dd7aa38b1c14b8aa60cbb32028f1a6aef1abd6593f2541a2d4408f793cd1b3f6"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "OUTSIDE R. RET. / T.1 LAST SW 43",
+          "label": "43 -> 1",
+          "nonzero_pixels": 878,
+          "pixel_sha256": "5375f1930f548e8ab46e677440f4c2d4e711a29a8b0b6c346a8f13c5f85c1f0a"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "TOP RGHT OPTO / T.1 LAST SW 72",
+          "label": "72 -> 1",
+          "nonzero_pixels": 856,
+          "pixel_sha256": "7bf3859454a023cb9409ccf0c445a7097ab7141d9fa8320205ce46ae7b0e0f19"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "BALL ON MAGNET / T.1 LAST SW 28",
+          "label": "28 -> 1",
+          "nonzero_pixels": 910,
+          "pixel_sha256": "65d6f7c1dd6ac56973941fd8e15b6c8b882ad143f61ce2fe9279992664570d57"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT RMP ENTER / T.1 LAST SW 32",
+          "label": "32 -> 1",
+          "nonzero_pixels": 896,
+          "pixel_sha256": "0679543daac32950305951804fe0a08ed6bcfb3a8310f1132d96ce6af59c4483"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED / T.1 LAST SW 65",
+          "label": "65 -> 1",
+          "nonzero_pixels": 828,
+          "pixel_sha256": "807993475c3eb7f6784b9107d46bcd63a6b5907f7ae5d0eea5d8303ad759c3b1"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT RMP ENTER / T.1 LAST SW 67",
+          "label": "67 -> 1",
+          "nonzero_pixels": 873,
+          "pixel_sha256": "baa6820bb74c491f8ba6b626dbbd08bd642c08d7bafb4825f3f6b3921d1d5790"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            43
+          ],
+          "input_address": 43,
+          "input_kind": "switch",
+          "label": "T.1 names 'OUTSIDE R. RET.' while host public 43 is 1 and clears it at 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            72
+          ],
+          "input_address": 72,
+          "input_kind": "switch",
+          "label": "T.1 names 'TOP RGHT OPTO' while host public 72 is 1 and clears it at 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "T.1 names 'BALL ON MAGNET' while host public 28 is 1 and clears it at 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "T.1 names 'LEFT RMP ENTER' while host public 32 is 1 and clears it at 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            65
+          ],
+          "input_address": 65,
+          "input_kind": "switch",
+          "label": "T.1 names 'NOT USED' while host public 65 is 1 and clears it at 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            67
+          ],
+          "input_address": 67,
+          "input_kind": "switch",
+          "label": "T.1 names 'LEFT RMP ENTER' while host public 67 is 1 and clears it at 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 24,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "jd-l4-switch-edges-fitment",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, and the scenario left the ROM's message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/judge-dredd-1993/harness-20261225/jd-l4-switch-edges-fitment/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-dcs/jd-l4-switch-edges-fitment.json",
+        "scenario_sha256": "2bda227ee8e70dccefac08ee0d07c825ba8e9928eecee3d22913cdd84e2e6837",
+        "self_test_pulses": 0,
+        "sha256": "bb6a04269691919ed00cc06dd9d907d7d292edd298e33b3fe9efc3b3adfab333",
+        "snapshot_count": 34,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22,
+          28,
+          32,
+          43,
+          45,
+          46,
+          47,
+          48,
+          61,
+          62,
+          65,
+          67,
+          71,
+          72,
+          75,
+          76,
+          77,
+          78,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88
+        ]
+      }
+    ],
+    "rom_archive_sha256": "49533c876b4cbc851cd29344c0d96014d4f3b72e9c0fdc3c85673770f432d00f"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Exact external directory manifest jd-l4-switch-edges-fitment/manifest.json SHA-256 b0d87073fb3974c5127da41943ab6643a5964c812e41383e20c48332723721a0.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/judge-dredd-1993/harness-20261225/jd-l4-switch-edges-fitment",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+    "sha256": "bb6a04269691919ed00cc06dd9d907d7d292edd298e33b3fe9efc3b3adfab333"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

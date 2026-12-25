@@ -1,0 +1,191 @@
+{
+  "driver_ids": [
+    "jd_l7"
+  ],
+  "extractor": {
+    "id": "tools/judge_dredd_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.judge-dredd.1993"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game jd_l7 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/wpc-dcs/jd-gi-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Up steps T.6 through all strings together and then through strings 1 to 5, each at brightness 1 to 8.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+      "sha256": "deb2c99f44af3ae669a716943e737aca4b6b5126d5a786544206d0e7bd77e83c"
+    },
+    "game": "jd_l7",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "ILLUM. STRING 1 / T.6 BRIGHT=8 STOP / WHT-BRN BRN",
+          "label": "T.6 Up 15",
+          "nonzero_pixels": 529,
+          "pixel_sha256": "73288d2098fa06f8ec7c361f78b2f3eefc9d1bda3598cf295d97c453a0b15ab1"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "ILLUM. STRING 2 / T.6 BRIGHT=8 STOP / WHT-ORN ORN",
+          "label": "T.6 Up 23",
+          "nonzero_pixels": 526,
+          "pixel_sha256": "ae1121d651ea85fc290e1141017b2d43e15b6a0f01a78447935e3c26e86c46fc"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "ILLUM. STRING 3 / T.6 BRIGHT=8 STOP / WHT-YEL YEL",
+          "label": "T.6 Up 31",
+          "nonzero_pixels": 501,
+          "pixel_sha256": "3f5839f254f21d986da39e93258966d185a95433f7787348d9a679b2eb83c85f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "ILLUM. STRING 4 / T.6 BRIGHT=8 STOP / WHT-GRN GRN",
+          "label": "T.6 Up 39",
+          "nonzero_pixels": 525,
+          "pixel_sha256": "31b0aebb4731f9af048119b3453e91f01f2d3d94ee79fb8d2222735d56d36b3a"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            51
+          ],
+          "display_index": 0,
+          "interpreted_text": "ILLUM. STRING 5 / T.6 BRIGHT=8 STOP / WHT-VIO VIO",
+          "label": "T.6 Up 47",
+          "nonzero_pixels": 504,
+          "pixel_sha256": "32d38bc93d47a517b0693caf1fa52999274f6e7f9b865197fdc857470605763a"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.6 lights public G.I. string 0 alone while it prints ILLUM. STRING 1 and the wires WHT-BRN BRN",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.6 lights public G.I. string 1 alone while it prints ILLUM. STRING 2 and the wires WHT-ORN ORN",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.6 lights public G.I. string 2 alone while it prints ILLUM. STRING 3 and the wires WHT-YEL YEL",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.6 lights public G.I. string 3 alone while it prints ILLUM. STRING 4 and the wires WHT-GRN GRN",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.6 lights public G.I. string 4 alone while it prints ILLUM. STRING 5 and the wires WHT-VIO VIO",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 64,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "jd-gi-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, and the scenario left the ROM's message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/judge-dredd-1993/harness-20261225/jd-gi-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-dcs/jd-gi-test.json",
+        "scenario_sha256": "28c1c14ed9d3d23a350a2d246874ec35fede83a4b2ae047153e89c860ffb5242",
+        "self_test_pulses": 0,
+        "sha256": "21d8fb5c79945b9a2727668b57006e329b40edfb13bafd67a481274a35b36407",
+        "snapshot_count": 79,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          13,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "8ab79bfd1d1066af97cdaff9acd9a7aa2ea81f48a35daca582627bee4fb36d84"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Exact external directory manifest jd-gi-test/manifest.json SHA-256 fff9d3c010cc7e0e152b30a81aa3fa2926508f83d1a6b39cb6f6f3bcf6649831.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/judge-dredd-1993/harness-20261225/jd-gi-test",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+    "sha256": "21d8fb5c79945b9a2727668b57006e329b40edfb13bafd67a481274a35b36407"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

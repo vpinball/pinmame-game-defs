@@ -1,0 +1,200 @@
+{
+  "conflicts": [],
+  "controller": {
+    "hardware_generation": "0x10",
+    "inversion_applied_by_emulator": true,
+    "platform": "pinmame.wpc-dcs"
+  },
+  "coverage": {
+    "dimensions": {
+      "address_enumeration": "unknown",
+      "catalog_identity": "candidate",
+      "mechanisms": "unknown",
+      "physical_wiring": "unknown",
+      "recreation_knowledge": "candidate",
+      "semantic_naming": "unknown",
+      "spatial_placement": "unknown",
+      "variant_coverage": "candidate"
+    },
+    "missing": [
+      "identity",
+      "input_enumeration",
+      "input_semantics",
+      "output_enumeration",
+      "output_semantics",
+      "display_inventory",
+      "mechanism_inventory",
+      "mechanism_behavior",
+      "polarity",
+      "variant_differences",
+      "recreation_notes",
+      "provenance",
+      "spatial_placement"
+    ],
+    "status": "partial"
+  },
+  "displays": [],
+  "drivers": [
+    {
+      "clone_of": "jd_l7",
+      "description": "Judge Dredd (L-1)",
+      "flags": 0,
+      "id": "jd_l1",
+      "manufacturer": "Bally",
+      "physical_compatibility": "identical",
+      "variant_notes": "Bally L-1 game ROM (August 18, 1993), the program of the prototype and sample games: it locks balls on the Deadworld ring, names switch 28 BALL ON MAGNET and reads the left ramp entrance on 32 alone. The retained table binds this ROM (cGameName = \"jd_l1\").",
+      "year": "1993"
+    },
+    {
+      "clone_of": "jd_l7",
+      "description": "Judge Dredd (D-1 LED Ghost Fix)",
+      "flags": 0,
+      "id": "jd_d1",
+      "manufacturer": "Bally",
+      "physical_compatibility": "identical",
+      "variant_notes": "L-1 with the LED ghost fix; a display-driver change only.",
+      "year": "1993"
+    },
+    {
+      "clone_of": "jd_l7",
+      "description": "Judge Dredd (L-1AT MOD)",
+      "flags": 0,
+      "id": "jd_l1at",
+      "manufacturer": "Bally",
+      "physical_compatibility": "unknown",
+      "variant_notes": "Aftermarket version of L-1 for owners who fit a reproduction of the locking ring to a production machine, per pinned driver.c's own comment. Which left-ramp switch it reads is not established: owners report 32, which a production machine does not have. The ROM is not among those examined.",
+      "year": "1993"
+    },
+    {
+      "clone_of": "jd_l7",
+      "description": "Judge Dredd (L-1D MOD)",
+      "flags": 0,
+      "id": "jd_l1d",
+      "manufacturer": "Bally",
+      "physical_compatibility": "unknown",
+      "variant_notes": "Community modification of jd_l1at, per pinned driver.c's own comment; not examined.",
+      "year": "1993"
+    }
+  ],
+  "format": "pinmame-machine-definition",
+  "inputs": [],
+  "knowledge": {
+    "path": "knowledge/bally/judge-dredd-prototype-1993.md",
+    "status": "partial"
+  },
+  "machine": {
+    "id": "bally.judge-dredd-prototype.1993",
+    "kind": "physical_pinball",
+    "manufacturer": "Bally",
+    "name": "Judge Dredd (Prototype and Sample Games)",
+    "year": 1993
+  },
+  "mechanisms": [],
+  "outputs": [],
+  "relationships": [],
+  "schema_version": 2,
+  "sources": [
+    {
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.catalog.4ec52ff0ac13",
+      "kind": "pinmame_catalog",
+      "license": "BSD-3-Clause",
+      "locator": "Pinned catalog driver records for the twelve-driver jd_l7 clone tree",
+      "revision": "4ec52ff0ac133ac251681518aed2249e19fe26eb",
+      "uri": "https://github.com/vpinball/pinmame"
+    },
+    {
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.core.4ec52ff0ac13",
+      "kind": "pinmame_core",
+      "license": "BSD-3-Clause",
+      "locator": "src/wpc/sims/wpc/full/jd.c jdGameData GEN_WPCDCS with wpc_dispDMD; hw fields flippers=FLIP_SW(FLIP_L|FLIP_U)|FLIP_SOL(FLIP_L|FLIP_U), swCol=0, lampCol=0, custSol=1, soundBoard=0, display=0; inverted-switch mask {0x00,0x00,0x00,0x02,0x00,0xf8,0x6e,0x3e,0x7f,0x00,0x00,0x00}; comSw {swStart=13, swTilt=14, swSlamTilt=21, swCoinDoor=22, shooter=swRFire=12}; the switch and solenoid #define block; sFakeSol1 = CORE_CUSTSOLNO(1) with its stale /* 33 */ comment; jd_getSol returning core_getSol(sArmMagnet)==0 for that address; jd_handleMech's 0-100 globePos and armPos counters driving swGlobe2 (77) and swArmFR (71) and its five-target drop-target block; jd_stateDef's Planet/In Claw/Dropped and Subway ball paths; init_jd, which does not call wpc_set_fastflip_addr. src/wpc/core.h CORE_FIRSTUFLIPSOL=33, CORE_FIRSTLFLIPSOL=45, CORE_FIRSTCUSTSOL=51, CORE_CUSTSOLNO(n), FLIP_L/FLIP_U bit definitions; src/wpc/core.c core_getSol dispatch (the 37-44 branch is gated on GEN_WPC95/GEN_WPC95DCS/GEN_ALLS11 and returns 0 for GEN_WPCDCS); src/wpc/wpc.c the wpc_fastflip_addr == 0 branch mirroring WPC_GILAMPS bits 5-7 into public solenoids 29-31, the WPC_FLIPPERS complement for (gen & GENWPC_HASWPC95) == 0, and the five-bit WPC_GILAMPS to coreGlobals.gi[0..4] loop; src/libpinmame/libpinmame.h PINMAME_HARDWARE_GEN_WPCDCS=0x10",
+      "revision": "4ec52ff0ac133ac251681518aed2249e19fe26eb",
+      "uri": "https://github.com/vpinball/pinmame"
+    },
+    {
+      "attribution": "V-Pin Workshop table authors",
+      "id": "vpx-script.jd-vpw-1-1",
+      "kind": "vpx_script",
+      "known_working": true,
+      "license": "NOASSERTION",
+      "locator": "Retained embedded VPW script (191,673 bytes). Runtime and mechanism-causality authority: cGameName = \"jd_l1\" carrying the author's own '***DO NOT CHANGE***' note and the explanation that L-1 keeps the physical Deadworld ball lock that production code deactivated; Const UseSolenoids = 2, UseLamps = 0, UseGI = 0, UseSync = 0, HandleMech = 0; the SolCallBack table for solenoids 1-28 plus core.vbs sLRFlipper/sLLFlipper/sURFlipper/sULFlipper; Lampz.MassAssign for lamp addresses 11-86 and flasher pseudo-lamps 117-128; ModLampz.MassAssign binding public GI 0-4 to the GIstring1-GIstring5 collections with their own wire-colour comments; the Controller.Switch and vpmTimer.PulseSw semantics for the Deadworld globe, crane, trough, subway and JUDGE drop-target state machines; and the commented-out SW32/SW67 block recording that the ramp-entrance opto address changed between the L-1 and L-7 ROM revisions.",
+      "original_filename": "script.vbs",
+      "rights": "NOASSERTION",
+      "sha256": "817427aed72dc68a5e96a6a50614e8ab822d9d6d98c6033757ef245eda5b6d32",
+      "uri": "external:pinmame-vpx-sources/bally/judge-dredd-1993/extracted-vpxtool/script.vbs"
+    },
+    {
+      "acquired_at": "2026-12-25T04:34:21Z",
+      "attribution": "Internet Pinball Database contributors",
+      "excerpts": [
+        {
+          "id": "excerpt.judge-dredd.ipdb-page",
+          "locator": "IPDB machine 1322 page, title line to the end of the notes",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.judge-dredd.1993/ipdb-page.md",
+          "reviewed": true,
+          "sha256": "05e4ac3150ed35c6e9a41cd948c75162137f879a20affacc450e4bde83fb4e6a",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "ipdb.judge-dredd.1322",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "IPDB machine 1322: September 1993, model 20020, 6,990 units, and designer John Trudeau's account of the original ring and program, which were only used on the prototypes and sample games. Retained as external:pinmame-review-artifacts/judge-dredd-1993/documents-20261225/ipdb-1322.html.",
+      "sha256": "cd47957694be77b0a6a5f4ca6c96df14c751340044e8faff151cc794e2d34529",
+      "uri": "https://www.ipdb.org/machine.cgi?id=1322"
+    },
+    {
+      "acquired_at": "2026-12-25T04:33:08Z",
+      "attribution": "Williams Electronics Games, Inc.; served by Planetary Pinball Supply",
+      "excerpts": [
+        {
+          "id": "excerpt.judge-dredd.rom-revision-history",
+          "locator": "the whole list, versions L-7 to L-1",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.judge-dredd.1993/rom-revision-history.md",
+          "reviewed": true,
+          "sha256": "239a2ada3fa838854c6b4e737bd01b4d7d7bf26b18dd4d35940f78df30a542d5",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "manufacturer-notes.judge-dredd.rom-revisions",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Williams' revision history of the game ROMs, L-1 to L-7 with dates, checksums and changes: L-2 no longer locks balls on the planet ring, and L-6 drops switch 28 from the test report. Retained as external:pinmame-review-artifacts/judge-dredd-1993/documents-20261225/planetary-pinball-rom-revisions.html.",
+      "sha256": "298acd3a5b8d9c4998a2863b934d83bf7fe4d94e3de5508eaeb26de3072c6d17",
+      "uri": "https://www.planetarypinball.com/mm5/Williams/tech/roms/jdredd.html"
+    },
+    {
+      "acquired_at": "2026-12-25T04:33:50Z",
+      "attribution": "the topic's authors (Pinside)",
+      "excerpts": [
+        {
+          "id": "excerpt.judge-dredd.owner-topic-52456",
+          "locator": "posts 1 to 7",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.judge-dredd.1993/owner-topic-52456.md",
+          "reviewed": true,
+          "sha256": "aad84f318ccaba4db3cfc8ef660406043b9547918e3543c0526450ee7ac0ede1",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "owner-reports.judge-dredd.left-ramp-opto",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Owners of production and early machines on the left ramp's opto: no switch 32 is fitted, and 67 sits near the top of the ramp. Retained as external:pinmame-review-artifacts/judge-dredd-1993/documents-20261225/pinside-topic-52456.html.",
+      "sha256": "62c1a2e37fe5442b57212fa851de91ed719ee887bfdab75432de3b6dc30fc5ed",
+      "uri": "https://pinside.com/pinball/forum/topic/jd-deadworld-mod-switches"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.judge-dredd.jd-l1-switch-names",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One LibPinMAME harness run of jd_l1 from empty NVRAM with built-in mechanics disabled (scenario tools/harness-scenarios/wpc-dcs/jd-l1-switch-edges-fitment.json) through the ROM's T.1 SWITCH EDGES test: 28 is named BALL ON MAGNET, 32 LEFT RMP ENTER, and 65 and 67 NOT USED.",
+      "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+      "uri": "internal:evidence/runtime/wpc-dcs/judge-dredd-jd-l1-switch-edges-fitment.json"
+    }
+  ]
+}
