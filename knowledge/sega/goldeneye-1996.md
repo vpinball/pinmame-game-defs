@@ -1,17 +1,8 @@
 # GoldenEye (Sega 1996)
 
-Coverage: **partial**. Every address is enumerated and named. Polarity, mechanism and variant facts
-are validated from the factory operations manual, pinned PinMAME, the retained known-working table
-with two corroborating scripts, and hash-pinned harness runs; construction is too, except bulb types,
-which the manual contradicts itself about. The record is partial for three reasons:
-
-- **Spatial placement.** The retained manual scan kept the outlines of its playfield location
-  drawings but not a single callout number. Every coordinate therefore comes from one community table
-  and stays observed, and a few flasher sockets and lamps 40 and 58 have no socket object.
-- **Solenoids 35 and 36.** In LibPinMAME's default output mode, public solenoids 35 and 36 carry
-  magnet-board latch bits whose meaning no source states.
-- **Bulb types (`conflict.bulb-types`).** The manual's lamp grid and its bulb pages disagree about
-  which bulbs the playfield lamps and three flash lamps take (see below).
+Coverage: **partial**. Every address, its part, wiring and bulb are settled, and so are polarity, mechanisms
+and variants. What is missing is the place of a few parts that stand above the board or hang under the trough,
+and of two flash lamp bulbs. [What would complete the record](#what-would-complete-the-record) lists them.
 
 ## Identity and drivers
 
@@ -24,13 +15,16 @@ which the manual contradicts itself about. The record is partial for three reaso
 
 ## Evidence used
 
-- **Operations manual:** Sega GoldenEye, 132 pages, a 2003 image-only scan supplied by the contributor.
-  The switch grid and descriptions, lamp grid, coil and flash-lamp charts, flipper coil table, DIP
-  country chart, fuse chart, playfield bulb and socket pages and the assembly parts lists are transcribed with native-resolution crops
-  under `evidence/excerpts/sega.goldeneye.1996/`. The playfield location drawings lost their callout
-  numbers in this scan, and most assembly drawings are blank; their parts tables survive.
+- **Two revisions of the operations manual.** The earlier one is a 132-page scan supplied by the contributor.
+  The later one is IPDB's 154-page scan with paginated schematics. Its switch and lamp grid page is marked
+  "NEW!", and it corrects names, bulbs and wiring, so the record follows it where the two differ. The names of
+  the earlier revision are kept in the device notes. Tables of both are transcribed under
+  `evidence/excerpts/sega.goldeneye.1996/`; the later revision's files start with `later-`.
+- **Playfield register:** `tools/goldeneye_register.py` with its seed. It measures parts on the board (the
+  retained table's playfield picture is a photograph of it with the openings cut out), on the later revision's
+  location drawings and on undersides of two machines, and accepts a place only when two of these agree.
 - **Known-working table:** `Goldeneye (Sega 1996) VPW 1.2.1.vpx`, which supplies the runtime bindings
-  and all geometry. The pinned `vpxtable_scripts` corpus adds the released VPW 1.2 script (same
+  and the frame of the coordinates. The pinned `vpxtable_scripts` corpus adds the released VPW 1.2 script (same
   bindings) and an independent Dozer script, which corroborates the magnet-board switches and the tank
   trap door.
 - **VPinMAME script library:** the `sega2.vbs` and `core.vbs` the table loads. `sega2.vbs` notes that
@@ -45,7 +39,7 @@ which the manual contradicts itself about. The record is partial for three reaso
 
 - The switch matrix is sequential. Switch = (column - 1) x 8 + row, as printed. Matrix position 1 is
   the plumb bob tilt, 3 the start button, 4-6 the right, center/DBA and left coin slots, 7 the slam
-  tilt and 9 the Fire Button in the cabinet gun.
+  tilt and 9 the trigger of the cabinet gun.
 - The coin-door buttons are the dedicated inputs:
   - -2 is Red (DS-6, Volume, or Left in test).
   - -1 is Green (DS-7, Service Credits, or Right in test).
@@ -71,9 +65,9 @@ which the manual contradicts itself about. The record is partial for three reaso
   - The magnet boards report 23 (ball on the satellite magnet) and 24 (ball on the flipper magnet)
     as 1 in both independent scripts.
   - PinMAME applies no inversion; the `invSw` mask is zero. Consume every switch as delivered.
-- **Solenoids** 1-14, 17, 18 and 20-24 are the printed drivers. 8 is the optional external replay
-  knocker drive line (no coil in the game), and 24 is the optional coin meter, which the harness sees
-  pulse with every coin. 3, 5, 6, 7, 19 and 23 are not used.
+- **Solenoids** 1-14, 17, 18 and 20-24 are the printed drivers. 8 has no coil in the game: the
+  earlier revision calls it an optional replay knocker line, the later one a European token dispenser.
+  24 is the optional coin meter, which the harness sees pulse with every coin. 3, 5, 6, 7, 19 and 23 are not used.
 - **Flippers.** Physical Q15 (Left Flipper Enable) is published at 47 and Q16 (Right Flipper Enable)
   at 45; 48 and 46 are set alongside them. These are enables, not flips: a flipper fires while its
   button is held and its enable is on. In the harness run the ROM raised all four together and held
@@ -81,20 +75,22 @@ which the manual contradicts itself about. The record is partial for three reaso
   Public 15 and 16 are constant zero. `se_solenoid_w` masks both bits off in every write, and only
   15 could be reused, by a fast-flip address that se.c does not configure for `gldneye`.
 - **Flash lamps** are 25-32 (FLAMP 1-8), each also lighting one or two backbox insert bulbs.
-  The flash lamp chart prints #906 bulbs for the playfield sockets of 25-27 (see the bulb conflict).
+  30 (FLAMP 6) lights the backbox insert alone; the earlier revision's bulb at the helicopter was dropped.
+  All of them are #89 bulbs.
 - **Magnets.**
   - 33 is the satellite magnet and 34 the flipper magnet, published from the magnet board's aux
     latch.
-  - 35 is latch bit 2 in LibPinMAME's default binary mode, with unknown meaning. In physical-output
-    mode it carries the magnet processor's reset strobe instead.
-  - 36 is latch bit 3 in binary mode, with unknown meaning. Nothing writes it in physical-output
-    mode.
+  - 35 and 36 are unused. They are bits 2 and 3 of the same latch, which PinMAME publishes because it hands the
+    magnet board all of its low bits. The wiring diagram leads these lines to the cabinet's printer
+    interface only, and the ROM puts something there only while it prints. In physical-output mode 35 carries
+    the printer enable strobe instead, which rests at 1.
   - 37-44, 49 and 50 are unused platform slots.
 - **Lamps** 1-80 run in ten rows of eight (lamp = (row - 1) x 8 + column), since `gldneye` declares
-  two extra lamp columns. 9, 64, 70 and 71 are not used (the ROM still toggles 9, 64 and 70 in
-  attract), 57 is the start button, and 72-80 are the nine GOLDENEYE letters on the backbox speaker
-  panel. Lamp 40 is not placed: its only table object is a ramp-effect light with no bulb or insert
-  object beside it.
+  two extra lamp columns. 9, 40, 64, 70 and 71 are not used (the ROM still toggles all but 71
+  in attract), 57 is the start button, and 72-80 are the nine GOLDENEYE letters on the backbox speaker
+  panel. The earlier revision names a lamp 40, "Under Ramp Bottom"; the later one lists it as not used, and its place on the light board
+  is empty on the machine whose undersides show it.
+  The later revision prints each lamp's bulb: 25 are #44 bayonets, 50 are #555 wedges.
 - **Legacy aliases.** The superseded legacy record's numeric and zero-padded addresses (for example
   switch `7`, `07`, `007`) are kept as `vpe-legacy.*` aliases, including the G.I. relay's old lamp
   `0`, while legacy consumers still resolve them.
@@ -108,7 +104,7 @@ which the manual contradicts itself about. The record is partial for three reaso
 
 Five balls rest on subminiature roller switches 10 (left) to 14 (right) in the 5-Ball Trough (OPTO)
 Assembly. The Lock Ball Assembly (25-1240 coil, solenoid 17) releases one ball onto the up-kicker at
-the right end, where the opto 15 sees it, and the 23-800 up-kicker (VUK, solenoid 1) kicks it into the
+the right end, where the opto 15 sees it, and the 24-940 up-kicker (VUK, solenoid 1) kicks it into the
 shooter lane.
 
 Four harness runs show the sequence. After Start the ROM pulses 17. Raising only 15 draws 1 about
@@ -119,7 +115,7 @@ repeats that cycle about every 4.2 s for as long as the run lasts.
 ### Shooter lane and gun
 
 There is no plunger. With a ball on the shooter-lane rollover (16), the player pulls the trigger of the
-"007" gun on the cabinet (Fire Button, 9), and the ROM fires the 24-940 auto launch (2) about 0.08 s
+"007" gun on the cabinet (9), and the ROM fires the 24-940 auto launch (2) about 0.08 s
 later. It retries while 16 stays closed. Flasher 32 flashes while the ball waits, and the flipper
 magnet comes on for about 6 s after the launch.
 
@@ -161,47 +157,42 @@ ball on it (24). It catches balls heading down the centre.
 
 These are stand-up targets only, with no drop targets or reset coils:
 
-- the left bank 25-28 (printed "left 5-bank" but with four switches)
-- the right 5-bank 44-48
-- the 2-bank 33/34
-- the left and right stand-ups 30/31
-- the eject stand-up 39
+- the 4-bank 25-28 on the left
+- the 5-bank 44-48 in the centre right
+- the 2-bank 33/34 on the right
+- the two stand-ups 30/31 beside the centre ramp
+- the centre stand-up 39
 
 There are also three turbo bumpers (9-11 / 41-43, with lamps 19, 27 and 41 in their caps) and two
 slingshots (12/13 / 61/62).
 
 ## Manual and table discrepancies worth knowing
 
-- **Bulb types (open conflict).** The lamp grid prints #44 in every cell and the flash lamp chart
-  prints #906 for the playfield sockets of 25-27. The playfield bulb pages instead list 54 #555 wedge
-  bulbs, the three turbo pop bumper sockets marked "Use #555 Bulbs only", and no #906 bulb or socket
-  (quantity 0, "not used in this game"); they also list 94 #44 bayonet bulbs, so #44 bulbs are on the
-  playfield too. The boards page says the eight light boards L1-L8 carry #555 bulbs, but not which
-  lamps sit on them. The ramp assembly pages list #555 bulbs in the "Tank Multiball" and two-bulb
-  "Lock Ball" signs, the Helicopter Assembly and the Spot Light Assembly, the last two in a socket the
-  wedge-base page lists at quantity 0. So the turbo bumper lamps 19, 27 and 41, the ramp sign and
-  helicopter lamps (by their names most likely 49, 60, 61 and 69), and an unknown set of other
-  playfield lamps take #555 bulbs. Pinned PinMAME models every lamp as #44 and all eight flash lamps
-  as #89, which for 25-27 matches the bulb pages rather than the flash lamp chart. The start button
-  and the speaker-panel letters, whose own parts list prints #44, are not in dispute.
-
-- **Coil part number.** The coil chart prints the power scoop coil as 090-5000-01. The Kick Big
-  Assembly prints 090-5001-01.
-- **Left 5-bank.** It is printed as a 5-bank but has four switches (25-28) and four lamps (45-48).
+- **Bulbs.** The earlier revision prints #44 in every lamp cell and #906 for the playfield flash lamps 25-27,
+  while its bulb pages count 54 #555 bulbs and no #906. The later revision prints the bulb of each lamp and
+  #89 for every flash lamp, and its cells agree with its bulb counts. One exception remains: the cell of the
+  spot light 69 prints #44, the Spot Light Assembly lists a #555.
+- **Lamp names.** The later revision renames most lamps after the rules of the released game. The earlier names
+  ("Military Intelligence HQ", "Severnaya Station" and so on) are in the device notes.
+- **Lamp column pins.** The earlier revision numbers J13 the other way round. The wires are the same.
+- **Up-kicker coil.** The later revision's trough (500-5989-15-42) has a 24-940 coil, the earlier one's
+  (500-5989-05-42) a 23-800.
+- **Switch 49.** The earlier revision prints it Not Used. The later one lists it as the lower rollover of the left
+  return lane and draws it, and the table binds a trigger there.
+- **Flash lamp 31.** The later chart leaves out the bulb at the upper left, but the later wiring diagram still
+  prints it, and it is fitted on the machines whose undersides were read.
 - **Slam tilt.** `sega2.vbs` sets `swSlamTilt = 8`, a position the manual prints Not Used. The retained
   table writes the slam tilt at 7 itself, and the manual puts it at 7.
-- **Switch 49.** The table binds a rollover trigger (SW49) to 49, which the manual prints Not Used.
 - **Solenoid 45.** The table binds `SolCallback(45)` to a no-op.
-- **Flasher 26.** The table drives flasher 26 on a light at the GOLDENEYE insert, not at the flipper
-  magnet the manual names, and it drives flasher 30 on two lights, neither at the helicopter.
+- **Flash lamps 26 and 30 in the table.** 26 lights the GOLDENEYE insert, as the later revision has it. 30 drives
+  two playfield lights, although its only bulb is in the backbox.
 
 ## What would complete the record
 
-- A scan of the manual with legible location-drawing callouts, a second independent table geometry,
-  or a survey of a real machine, to validate positions and place the missing flasher sockets and
-  lamps 40 and 58.
-- Photographs of an unrestored playfield's underside showing which inserts sit on light boards L1-L8
-  and which bulbs the FLAMP 1-3 sockets carry, to settle the bulb conflict.
-- A playfield G.I. socket list.
-- The meaning of the magnet board's aux latch bits 2 and 3, which LibPinMAME's default mode publishes
-  at 35 and 36. A ROM trace of what `gldneye` writes to the magnet board would settle it.
+- Photographs of the playfield from straight above, or of the ramps taken off, for the ramp switches 17, 19, 32,
+  40 and 54, the sign and helicopter lamps 34 and 49, lamp 58 behind the centre target and the satellite dish at home.
+- A photograph of the trough from straight below, for switches 10-14 and the lock-ball coil 17.
+- A photograph of the back panel, for the domes of flash lamps 31 and 32.
+- The second bulbs of flash lamps 29 and 32. A socket at (0.879, 0.453) belongs to one of them; the tracer of its
+  black wire (green for 29, grey for 32) decides which.
+- A rule for the spot light 69, whose holder can be turned.

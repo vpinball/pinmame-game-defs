@@ -815,7 +815,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# 24 is no longer blocked by a conflict.
 		# WWF Royal Rumble's settled bumpers remove one.
 		# Baywatch's settled flash bulb populations remove one.
-		self.assertEqual(28, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# GoldenEye's later manual revision settles its bulb types, removing one.
+		self.assertEqual(27, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.

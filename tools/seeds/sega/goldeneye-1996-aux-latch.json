@@ -1,0 +1,42 @@
+{
+  "driver": "gldneye",
+  "format": "goldeneye-aux-latch",
+  "latch_stores": {
+    "0x07409": "the routine that prints: it waits until bit 0 of $2007 is clear, puts one character on the latch and pulses bit 3 of $200B",
+    "0x193a3": "start-up: it puts 0 on the latch",
+    "0x1a56b": "the periodic update: it starts from 0, adds 2 while the timer at $0121 runs and 1 while the timer at $0120 runs, so bits 2 to 7 are always 0"
+  },
+  "member": "bondcpu.404",
+  "offsets": "of the file",
+  "pointer_loads_near_2006": {
+    "0x1913f": "start-up: $2000 only counts a delay",
+    "0x19177": "start-up: $1FFE is the end of the RAM that it clears",
+    "0x1a81f": "inside a table",
+    "0x1be1b": "no load: the end of a call and a branch",
+    "0x1cda9": "no load: the end of a call and a branch"
+  },
+  "sha256": "20b66e6fa8434f9ed3873299fa8890252e05a0049c4b76bf18cb605bde2c4768",
+  "strobe_port_stores": {
+    "no code calls or jumps to the short routine at this place": [
+      "0x1f602"
+    ],
+    "start-up, the periodic update and the G.I. relay code write bit 7 as 1": [
+      "0x18ddf",
+      "0x193ab",
+      "0x1a2b8",
+      "0x1a54d",
+      "0x1a572",
+      "0x1f1fe",
+      "0x1f5e9",
+      "0x1f5fd"
+    ],
+    "the routine that prints pulses bit 7 once when it starts, and bit 3 for every character": [
+      "0x073d1",
+      "0x073d6",
+      "0x0740e",
+      "0x07413"
+    ]
+  },
+  "version": 1,
+  "word_stores_to_2005": []
+}

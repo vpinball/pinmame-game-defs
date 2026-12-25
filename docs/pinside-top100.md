@@ -92,7 +92,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 137 | Transformers | `stern.transformers-pro.2011` | 94% |
 | 139 | The Machine: Bride of Pinbot | `williams.the-machine-bride-of-pinbot.1991` | 100% |
 | 140 | Firepower | `williams.firepower.1980` | 100% |
-| 141 | Goldeneye | `sega.goldeneye.1996` | 81% |
+| 141 | Goldeneye | `sega.goldeneye.1996` | 94% |
 | 142 | Johnny Mnemonic | `williams.johnny-mnemonic.1995` | 94% |
 | 145 | Earthshaker | `williams.earthshaker.1989` | 100% |
 | 146 | Sorcerer | `williams.sorcerer.1985` | 100% |

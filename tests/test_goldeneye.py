@@ -21,9 +21,13 @@ SPATIAL_REPORT_PATH = ROOT / "reports" / "spatial" / "sega" / "goldeneye-1996.js
 RUNTIME_PATH = ROOT / "evidence" / "runtime" / "whitestar" / "goldeneye-satellite-and-ball-serve.json"
 CATALOG_PATH = ROOT / "catalog" / "pinmame.json"
 MACHINE_ID = "sega.goldeneye.1996"
-UNUSED_MATRIX = {8, 21, 22, 29, 35, 36, 37, 38, 49}
+UNUSED_MATRIX = {8, 21, 22, 29, 35, 36, 37, 38}
 UNUSED_SOLENOIDS = {3, 5, 6, 7, 19, 23}
-UNUSED_LAMPS = {9, 64, 70, 71}
+UNUSED_LAMPS = {9, 40, 64, 70, 71}
+# The parts whose place nothing settles.
+OBSERVED_SWITCHES = {10, 11, 12, 13, 14, 17, 19, 23, 32, 40, 54}
+OBSERVED_LAMPS = {34, 49, 58, 69}
+OBSERVED_SOLENOIDS = {17, 31, 32, 33}
 
 
 def load_json(path: Path) -> dict:
@@ -57,10 +61,11 @@ class GoldenEyeTests(unittest.TestCase):
 		self.assertEqual((3792, "G43wE-MQV5K", "physical_pinball"), (machine["ipdb_id"], machine["opdb_id"], machine["kind"]))
 		coverage = self.definition["coverage"]
 		self.assertEqual("partial", coverage["status"])
-		self.assertEqual(["output_semantics", "spatial_placement", "unresolved_conflicts"], coverage["missing"])
+		self.assertEqual(["spatial_placement"], coverage["missing"])
 		self.assertEqual("observed", coverage["dimensions"]["spatial_placement"])
-		self.assertEqual("conflicted", coverage["dimensions"]["physical_wiring"])
-		self.assertEqual(["conflict.bulb-types"], [conflict["id"] for conflict in self.definition["conflicts"]])
+		self.assertEqual("validated", coverage["dimensions"]["physical_wiring"])
+		self.assertEqual([], self.definition["conflicts"])
+		self.assertEqual({"validated"}, {device["provenance"]["status"] for device in self.definition["inputs"] + self.definition["outputs"]})
 		self.assertEqual("pinmame.whitestar", self.definition["controller"]["platform"])
 		self.assertFalse(AUTHOR_READY_PATH.exists())
 
@@ -106,9 +111,9 @@ class GoldenEyeTests(unittest.TestCase):
 		self.assertEqual(set(range(1, 51)), set(self.solenoids))
 		self.assertEqual(set(range(1, 81)), set(self.lamps))
 		self.assertEqual({0}, set(self.gis))
-		self.assertEqual(UNUSED_SOLENOIDS | {15, 16, 37, 38, 39, 40, 41, 42, 43, 44, 49, 50}, {a for a, d in self.solenoids.items() if d["availability"] == "unused"})
+		self.assertEqual(UNUSED_SOLENOIDS | {15, 16, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 49, 50}, {a for a, d in self.solenoids.items() if d["availability"] == "unused"})
 		self.assertEqual({8, 24}, {a for a, d in self.solenoids.items() if d["availability"] == "optional"})
-		self.assertEqual({35, 36}, {a for a, d in self.solenoids.items() if d["availability"] == "unknown"})
+		self.assertEqual(set(), {a for a, d in self.solenoids.items() if d["availability"] == "unknown"})
 		self.assertEqual(set(range(25, 33)), {a for a, d in self.solenoids.items() if d["kind"] == "flasher"})
 		self.assertEqual({33, 34}, {a for a, d in self.solenoids.items() if d["kind"] == "magnet"})
 		self.assertEqual("relay", self.solenoids[21]["kind"])
@@ -127,23 +132,45 @@ class GoldenEyeTests(unittest.TestCase):
 		for address in range(72, 81):
 			self.assertEqual("cabinet_or_service", self.lamps[address]["spatial"]["reason"], address)
 		self.assertEqual(["cabinet.start"], self.lamps[57]["roles"])
-		self.assertNotIn("spatial", self.lamps[58])
-		# LL40 is a ramp-effect light with no bulb or insert object, so lamp 40 is not placed either.
-		self.assertNotIn("spatial", self.lamps[40])
+		# The later revision of the manual keeps only the backbox insert bulb of FLAMP 6.
+		self.assertEqual(["cabinet.backbox"], self.solenoids[30]["roles"])
+		self.assertEqual(("cabinet_or_service", 1), (self.solenoids[30]["spatial"]["reason"], self.solenoids[30]["physical"]["quantity"]))
 
-	def test_bulb_type_disagreement_is_a_conflict_on_every_playfield_lamp_and_906_flasher(self) -> None:
-		conflict = self.definition["conflicts"][0]
-		self.assertIn("Resolution path:", conflict["description"])
-		self.assertNotIn("status", conflict)
-		playfield = {a for a, d in self.lamps.items() if d["availability"] == "used"} - {57} - set(range(72, 81))
-		self.assertEqual(playfield, {a for a, d in self.lamps.items() if d["provenance"]["status"] == "conflicted"})
-		for address in playfield:
-			self.assertIn("conflict.bulb-types", self.lamps[address]["physical"]["notes"], address)
-		for address in (19, 27, 41):
-			self.assertIn("Use #555 Bulbs only", self.lamps[address]["physical"]["notes"], address)
-		self.assertEqual({25, 26, 27}, {a for a, d in self.solenoids.items() if d["provenance"]["status"] == "conflicted"})
-		for address in (25, 26, 27):
-			self.assertIn("#906", self.solenoids[address]["physical"]["notes"])
+	def test_bulbs_follow_the_later_revision_and_match_its_counts(self) -> None:
+		bayonet = {a for a, d in self.lamps.items() if d["physical"].get("part_number") == "165-5000-44"}
+		wedge = {a for a, d in self.lamps.items() if d["physical"].get("part_number") == "165-5002-00"}
+		self.assertEqual({10, 12, 13, 14, 15, 17, 18, 28, 29, 33, 42, 57, 58, 59, 63, 69} | set(range(72, 81)), bayonet)
+		self.assertEqual(set(range(1, 81)) - UNUSED_LAMPS, bayonet | wedge)
+		self.assertEqual(50, len(wedge))
+		for address in range(25, 33):
+			self.assertEqual("165-5000-89", self.solenoids[address]["physical"]["part_number"], address)
+		grid = (ROOT / "evidence/excerpts/sega.goldeneye.1996/later-lamp-matrix-grid.md").read_text(encoding="utf-8")
+		printed = {int(number): bulb for number, bulb in re.findall(r"(?m)^\| (\d+) \|.*\| (#44|#555|none) \|$", grid)}
+		self.assertEqual({a: "#44" if a in bayonet else "#555" if a in wedge else "none" for a in range(1, 81)}, printed)
+
+	def test_names_of_the_earlier_revision_stay_in_the_notes(self) -> None:
+		import curate_goldeneye as curator
+
+		for devices, names in ((self.switches, curator.EARLIER_SWITCH_NAMES), (self.lamps, curator.EARLIER_LAMP_NAMES)):
+			for address, name in names.items():
+				if address != 40 or devices is self.switches:
+					self.assertIn(f"'{name}'", devices[address]["physical"]["notes"], address)
+		self.assertIn("UNDER RAMP BOTTOM", self.lamps[40]["physical"]["notes"])
+		# Renamed flash lamps keep their published identifiers.
+		self.assertEqual(
+			{26: "device.flasher-lower-flipper-magnet", 27: "device.flasher-lower-left", 30: "device.flasher-helicopter"},
+			{address: self.solenoids[address]["id"] for address in (26, 27, 30)},
+		)
+
+	def test_printer_lines_are_unused_because_the_rom_only_prints_there(self) -> None:
+		import curate_goldeneye as curator
+
+		record = load_json(ROOT / curator.AUX_LATCH_PATH)
+		self.assertEqual(["0x07409", "0x193a3", "0x1a56b"], sorted(record["latch_stores"]))
+		self.assertEqual(curator._file_sha256(ROOT / curator.AUX_LATCH_PATH), self.sources[curator.ROM_SOURCE]["sha256"])
+		for address in (35, 36):
+			self.assertEqual("virtual", self.solenoids[address]["kind"])
+			self.assertIn(curator.ROM_SOURCE, self.solenoids[address]["provenance"]["source_refs"])
 
 	def test_legacy_numeric_and_zero_padded_aliases_are_kept(self) -> None:
 		def values(device: dict, namespace: str) -> list[str]:
@@ -157,14 +184,54 @@ class GoldenEyeTests(unittest.TestCase):
 		self.assertEqual(["0", "00", "000"], values(self.gis[0], "vpe-legacy.lamp"))
 		self.assertEqual([], values(self.lamps[40], "vpe-legacy.lamp"))
 
-	def test_every_placement_is_observed_and_in_range(self) -> None:
+	def test_only_the_unsettled_places_stay_observed(self) -> None:
+		def observed(devices: dict[int, dict]) -> set[int]:
+			return {address for address, device in devices.items() if device["spatial"]["status"] == "observed"}
+
+		self.assertEqual(OBSERVED_SWITCHES, observed(self.switches))
+		self.assertEqual(OBSERVED_LAMPS, observed(self.lamps))
+		self.assertEqual(OBSERVED_SOLENOIDS, observed(self.solenoids))
+		self.assertEqual("validated", self.gis[0]["spatial"]["status"])
 		for device in self.definition["inputs"] + self.definition["outputs"]:
-			spatial = device.get("spatial")
-			if not spatial or spatial["status"] == "not_applicable":
+			spatial = device["spatial"]
+			if spatial["status"] == "not_applicable":
 				continue
-			self.assertEqual("observed", spatial["status"], device["id"])
 			for placement in spatial["placements"]:
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
+				self.assertIn("register.goldeneye.2026-12-25", placement["provenance"]["source_refs"])
+		# The bulbs of FLAMP 5 and FLAMP 8 that nothing places keep the record partial.
+		self.assertEqual((2, 1), (self.solenoids[29]["physical"]["quantity"], len(self.solenoids[29]["spatial"]["placements"])))
+		self.assertEqual((3, 2), (self.solenoids[32]["physical"]["quantity"], len(self.solenoids[32]["spatial"]["placements"])))
+		short = {a for a, d in self.solenoids.items() if d["spatial"]["status"] != "not_applicable" and d["physical"].get("quantity", 1) != len(d["spatial"]["placements"])}
+		self.assertEqual({29, 32}, short)
+
+	def test_the_shooter_lane_rests_on_two_machines_beyond_their_controls(self) -> None:
+		beyond = load_json(ROOT / "reports/spatial/sega/goldeneye-1996.json")["playfield_register"]["positions"]["sw-16"]["extrapolation"]
+		self.assertEqual({"under-s1", "under-t1"}, set(beyond["pages"]))
+		self.assertLessEqual(beyond["disagreement"], 0.02)
+		for page in beyond["pages"].values():
+			self.assertGreaterEqual(page["hold_out_distance"], 2 * page["beyond_hull"])
+			self.assertLessEqual(page["worst_held_out_error"], 0.035)
+		for device in (self.switches[16], self.solenoids[2]):
+			self.assertIn("beyond the controls of both undersides, which put it 0.006 apart", device["physical"]["notes"])
+
+	def test_the_register_refuses_a_part_that_nothing_else_shows(self) -> None:
+		import copy
+		from unittest import mock
+
+		import curate_goldeneye as curator
+		import goldeneye_register as playfield
+
+		seed = load_json(ROOT / playfield.REGISTER_SEED)
+		seen = copy.deepcopy(seed)
+		name = next(iter(seen["positions"]))
+		seen["positions"][name]["checks"] = []
+		with mock.patch.object(playfield, "load_json", return_value=seen), self.assertRaises((ValueError, RuntimeError)):
+			playfield.measure(*curator.table_objects(), ROOT)
+		moved, names = curator.table_objects()
+		moved["switch 42"] = (moved["switch 42"][0] + 0.06, moved["switch 42"][1])
+		with self.assertRaises((ValueError, RuntimeError)):
+			playfield.measure(moved, names, ROOT)
 
 	def test_geometric_ordering(self) -> None:
 		# Top lanes, left to right, and the matching lamps.
@@ -202,6 +269,10 @@ class GoldenEyeTests(unittest.TestCase):
 			self.assertEqual(excerpt["sha256"], hashlib.sha256((ROOT / excerpt["path"]).read_bytes()).hexdigest())
 			self.assertEqual(excerpt["image_sha256"], hashlib.sha256((ROOT / excerpt["image"]).read_bytes()).hexdigest())
 			self.assertTrue(excerpt["reviewed"])
+		later = self.sources["manual.sega.goldeneye.1996.later-revision"]["excerpts"]
+		self.assertEqual({path.name for path in (ROOT / "evidence/excerpts/sega.goldeneye.1996").glob("later-*.md")}, {excerpt["path"].rsplit("/", 1)[1] for excerpt in later})
+		for excerpt in later:
+			self.assertEqual(excerpt["sha256"], hashlib.sha256((ROOT / excerpt["path"]).read_bytes()).hexdigest())
 
 	def test_runtime_evidence_is_pinned_and_matches_the_source_record(self) -> None:
 		evidence = load_json(RUNTIME_PATH)
@@ -456,6 +527,7 @@ class GoldenEyeRetainedEvidenceTests(unittest.TestCase):
 		root = self._root("PINMAME_MANUALS_ROOT") / "by-machine" / "sega.goldeneye.1996"
 		self.assertEqual(curator.MANUAL_SHA256, hashlib.sha256((root / "Sega_1996_Goldeneye_Manual.pdf").read_bytes()).hexdigest())
 		self.assertEqual(curator.MANUAL_OCR_SHA256, hashlib.sha256((root / "Sega_1996_Goldeneye_Manual.ocr.pdf").read_bytes()).hexdigest())
+		self.assertEqual(curator.LATER_MANUAL_SHA256, hashlib.sha256((root / "Sega_1996_Goldeneye_Manual_with_paginated_schematics.pdf").read_bytes()).hexdigest())
 
 
 if __name__ == "__main__":
