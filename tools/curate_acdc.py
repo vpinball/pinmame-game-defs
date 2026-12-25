@@ -9,6 +9,7 @@ from pathlib import Path
 
 from curate_acdc_spatial import apply_led_pro_spatial, apply_original_pro_spatial, apply_premium_luci_spatial, apply_vault_spatial
 from pinmame_game_defs.jsonio import write_json, write_text
+from sam_service_evidence import source_records
 from pinmame_game_defs.spatial import SPATIAL_RETROFIT_PENDING_MACHINE_IDS, fail_closed_spatial_knowledge, fail_closed_spatial_partial, spatial_partial_path
 
 
@@ -109,15 +110,15 @@ PREMIUM_SWITCHES: dict[int, dict[str, object]] = {
 	31: switch("Right pop bumper", "leaf", pulse=True),
 	32: switch("Bottom pop bumper", "leaf", pulse=True),
 	33: switch("Loop spinner", "other", pulse=True),
-	34: switch("Thunder standup target (left / left-ramp standup)", "microswitch", pulse=True),
-	35: switch("Thunder standup target (right / right-ramp standup)", "microswitch", pulse=True),
+	34: switch("Left-ramp standup (left)", "microswitch", pulse=True, notes="The matrix prints L. RAMP STANDUP (L) and the ROM's switch test L. RAMP STANDUP (L.); the location drawing sets it at the left edge of the left ramp. The Pro's record calls it Thunder standup target (left)."),
+	35: switch("Left-ramp standup (right)", "microswitch", pulse=True, notes="The matrix prints L. RAMP STANDUP (R) and the ROM's switch test L. RAMP STANDUP (R.); the location drawing sets it at the right edge of the left ramp. The Pro's record calls it Thunder standup target (center)."),
 	36: switch("Bell eject saucer", "microswitch", roles=["ball.loaded"]),
 	37: switch("Jukebox / top eject saucer", "microswitch", roles=["ball.loaded"]),
 	38: switch("Top lane rollover (left)", "leaf"),
 	39: switch("Top lane rollover (center)", "leaf"),
 	40: switch("Top lane rollover (right)", "leaf"),
 	41: switch("Right ramp entrance", "leaf"),
-	42: switch("Thunder standup target (center)", "microswitch", pulse=True),
+	42: switch("Right-ramp standup", "microswitch", pulse=True, notes="The matrix prints R.RAMP STANDUP and the ROM's switch test R. RAMP STANDUP; the location drawing sets it at the right edge of the right ramp. The Pro's record calls it Thunder standup target (right)."),
 	43: switch("Right ramp exit", "leaf"),
 	44: switch("Left orbit", "leaf"),
 	45: switch("Cannon entry / loaded", "microswitch", roles=["ball.loaded"]),
@@ -190,6 +191,15 @@ PRO_SWITCHES: dict[int, dict[str, object]] = {
 }
 
 
+# These targets were first published under other names, 35 and 42 with a wrong side.
+PREMIUM_FORMER_SWITCH_IDS = {
+	34: "input.switch.34.thunder-standup-target-left-left-ramp-standup",
+	35: "input.switch.35.thunder-standup-target-right-right-ramp-standup",
+	42: "input.switch.42.thunder-standup-target-center",
+}
+PREMIUM_SWITCH_TEST = "runtime.ac-dc-premium.switch-test-sweep"
+
+
 def input_id(number: int, label: str, group: str = "switch") -> str:
 	address = f"neg{abs(number)}" if number < 0 else str(number)
 	return f"input.{group}.{address}.{slug(label)}"
@@ -214,7 +224,7 @@ def complete_inputs(variant: str, sources: tuple[str, ...]) -> list[dict[str, ob
 		item: dict[str, object] = {
 			"id": input_id(number, label), "label": label, "kind": "switch",
 			"binding": {"group": "pinmame.input.switch", "device": number},
-			"aliases": aliases("pinmame.switch", number, str(number)),
+			"aliases": aliases("pinmame.switch", number, str(number)) + ([{"namespace": "legacy.device-id", "value": PREMIUM_FORMER_SWITCH_IDS[number]}] if premium and number in PREMIUM_FORMER_SWITCH_IDS else []),
 			"normally_closed": bool(spec.get("normally_closed", False)) if used else False,
 			"pulse": bool(spec.get("pulse", False)) if used else False,
 			"availability": "used" if used else "unused",
@@ -222,6 +232,8 @@ def complete_inputs(variant: str, sources: tuple[str, ...]) -> list[dict[str, ob
 			"wiring": {"board": "CPU/Sound board", "drive_wire": MATRIX_DRIVES[row][0], "drive_connection": MATRIX_DRIVES[row][1], "return_wire": MATRIX_RETURNS[column][0], "return_connection": MATRIX_RETURNS[column][1]},
 			"provenance": provenance(*selected_sources),
 		}
+		if premium and number in PREMIUM_FORMER_SWITCH_IDS:
+			item["provenance"]["source_refs"].append(PREMIUM_SWITCH_TEST)
 		if used and spec.get("roles"):
 			item["roles"] = spec["roles"]
 		items.append(item)
@@ -622,7 +634,7 @@ def source_set(variant: str) -> list[dict[str, object]]:
 	else:
 		ids = [PRO_MANUAL, VAULT_VPX, VAULT_TABLE, PRO_RUNTIME, STERN_PRODUCT, STERN_LED_PRO]
 	lookup = {**MANUAL_SOURCES, **VPX_SOURCES, **RUNTIME_SOURCES, **WEB_SOURCES}
-	return [*COMMON_SOURCES, *(lookup[source_id] for source_id in ids)]
+	return [*COMMON_SOURCES, *(lookup[source_id] for source_id in ids), *(source_records("ac-dc-premium").values() if variant == "premium" else ())]
 
 
 MACHINE_META = {
@@ -724,7 +736,7 @@ Create four trough balls in under-apron assembly `500-6318-24-ND` and close swit
 
 ## Ball paths
 
-Output 2 launches from switch 23. The main playfield includes left and right orbits, left and right ramps, three top lanes, the Jukebox/top saucer at switch 37, the bell eject at 36, and the cannon capture at 45. The right-ramp diverter routes a ball either through the normal ramp or into the cannon. The left-ramp diverter selects the ordinary return or crossover path. The lower mini-playfield has its own two flippers, three standups, two rollovers, and eject opto 49; output 3 returns its held ball.
+Output 2 launches from switch 23. The main playfield includes left and right orbits, left and right ramps, three top lanes, the Jukebox/top saucer at switch 37, the bell eject at 36, and the cannon capture at 45. Standup targets stand at the left (34) and right (35) edge of the left ramp and at the right edge of the right ramp (42). The right-ramp diverter routes a ball either through the normal ramp or into the cannon. The left-ramp diverter selects the ordinary return or crossover path. The lower mini-playfield has its own two flippers, three standups, two rollovers, and eject opto 49; output 3 returns its held ball.
 
 ## Custom mechanisms
 

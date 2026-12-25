@@ -178,6 +178,24 @@ class AcDcDefinitionTests(unittest.TestCase):
 		self.assertIn("cGameName=acd_170", led_sources["vpx-table.acdc-pro-1.0"]["locator"])
 		self.assertIn("AC/DC Pro (Stern 2012)", led_sources["vpx-table.acdc-pro-1.0"]["locator"])
 
+	def test_ramp_standups_are_named_as_printed_and_stand_from_left_to_right(self) -> None:
+		for definition in self.definitions.values():
+			places = [bindings(definition, "inputs", "pinmame.input.switch")[address]["spatial"]["placements"][0]["x"] for address in (34, 35, 42)]
+			self.assertEqual(sorted(places), places)
+		premium = bindings(self.definitions["premium"], "inputs", "pinmame.input.switch")
+		screens = {item["label"]: item["interpreted_text"] for item in load_json(ROOT / "evidence" / "runtime" / "sam" / "ac-dc-premium-acd_170h-switch-test-sweep.json")["runtime"]["observations"]["diagnostic_snapshots"]}
+		for address, label, screen, former in (
+			(34, "Left-ramp standup (left)", "L. RAMP STANDUP (L.)", "input.switch.34.thunder-standup-target-left-left-ramp-standup"),
+			(35, "Left-ramp standup (right)", "L. RAMP STANDUP (R.)", "input.switch.35.thunder-standup-target-right-right-ramp-standup"),
+			(42, "Right-ramp standup", "R. RAMP STANDUP", "input.switch.42.thunder-standup-target-center"),
+		):
+			self.assertEqual(label, premium[address]["label"])
+			self.assertIn(f"/ {screen} /", screens[f"hold {address} (held)"])
+			self.assertIn({"namespace": "legacy.device-id", "value": former}, premium[address]["aliases"])
+		for address in (35, 42):
+			target = bindings(self.definitions["pro"], "inputs", "pinmame.input.switch")[address]["label"]
+			self.assertIn(target, premium[address]["physical"]["notes"])
+
 	def test_original_pro_spatial_layout_uses_standup_bell_and_original_lamps(self) -> None:
 		pro = self.definitions["pro"]
 		switches = bindings(pro, "inputs", "pinmame.input.switch")

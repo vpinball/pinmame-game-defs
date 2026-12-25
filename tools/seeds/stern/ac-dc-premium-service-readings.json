@@ -1,0 +1,29 @@
+{
+	"format": "sam-service-readings",
+	"stem": "ac-dc-premium",
+	"machine_id": "stern.ac-dc-premium-limited-edition-luci.2012",
+	"driver": "acd_170h",
+	"folder": "ac-dc-premium-limited-edition-luci-2012/harness",
+	"runs": [
+		{
+			"kind": "switch-test-sweep",
+			"scenario": "nba-2009-switch-test-sweep.json",
+			"locator": "acd_170h switch test with every public switch held in turn; the screens of the three standup targets at the ramps",
+			"note": "Every switch write is a host stimulus.",
+			"frames": [
+				{
+					"label": "hold 34 (held)",
+					"text": "SWITCH TEST / L. RAMP STANDUP (L.) / LAST SW. #34 / GRN-ORG / WHT-RED"
+				},
+				{
+					"label": "hold 35 (held)",
+					"text": "SWITCH TEST / L. RAMP STANDUP (R.) / LAST SW. #35 / GRN-ORG / WHT-ORG"
+				},
+				{
+					"label": "hold 42 (held)",
+					"text": "SWITCH TEST / R. RAMP STANDUP / LAST SW. #42 / GRN-ORG / TAN-RED"
+				}
+			]
+		}
+	]
+}

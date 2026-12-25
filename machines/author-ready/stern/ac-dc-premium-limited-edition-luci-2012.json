@@ -2279,6 +2279,10 @@
         {
           "namespace": "manual.address",
           "value": "34"
+        },
+        {
+          "namespace": "legacy.device-id",
+          "value": "input.switch.34.thunder-standup-target-left-left-ramp-standup"
         }
       ],
       "availability": "used",
@@ -2286,12 +2290,12 @@
         "device": 34,
         "group": "pinmame.input.switch"
       },
-      "id": "input.switch.34.thunder-standup-target-left-left-ramp-standup",
+      "id": "input.switch.34.left-ramp-standup-left",
       "kind": "switch",
-      "label": "Thunder standup target (left / left-ramp standup)",
+      "label": "Left-ramp standup (left)",
       "normally_closed": false,
       "physical": {
-        "notes": "HitTarget.sw34",
+        "notes": "The matrix prints L. RAMP STANDUP (L) and the ROM's switch test L. RAMP STANDUP (L.); the location drawing sets it at the left edge of the left ramp. The Pro's record calls it Thunder standup target (left). HitTarget.sw34",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -2301,7 +2305,8 @@
           "vpx.acdc-luci-premium-vpw-1.1.4",
           "vpx-table.acdc-luci-premium-v15",
           "vpx-script.acdc-luci-premium-v15",
-          "runtime.acdc-premium.boot-start"
+          "runtime.acdc-premium.boot-start",
+          "runtime.ac-dc-premium.switch-test-sweep"
         ],
         "status": "validated"
       },
@@ -2309,7 +2314,7 @@
       "spatial": {
         "placements": [
           {
-            "id": "input.switch.34.thunder-standup-target-left-left-ramp-standup.sensor",
+            "id": "input.switch.34.left-ramp-standup-left.sensor",
             "provenance": {
               "source_refs": [
                 "vpx-table.acdc-luci-premium-v15",
@@ -2344,6 +2349,10 @@
         {
           "namespace": "manual.address",
           "value": "35"
+        },
+        {
+          "namespace": "legacy.device-id",
+          "value": "input.switch.35.thunder-standup-target-right-right-ramp-standup"
         }
       ],
       "availability": "used",
@@ -2351,12 +2360,12 @@
         "device": 35,
         "group": "pinmame.input.switch"
       },
-      "id": "input.switch.35.thunder-standup-target-right-right-ramp-standup",
+      "id": "input.switch.35.left-ramp-standup-right",
       "kind": "switch",
-      "label": "Thunder standup target (right / right-ramp standup)",
+      "label": "Left-ramp standup (right)",
       "normally_closed": false,
       "physical": {
-        "notes": "HitTarget.sw35",
+        "notes": "The matrix prints L. RAMP STANDUP (R) and the ROM's switch test L. RAMP STANDUP (R.); the location drawing sets it at the right edge of the left ramp. The Pro's record calls it Thunder standup target (center). HitTarget.sw35",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -2366,7 +2375,8 @@
           "vpx.acdc-luci-premium-vpw-1.1.4",
           "vpx-table.acdc-luci-premium-v15",
           "vpx-script.acdc-luci-premium-v15",
-          "runtime.acdc-premium.boot-start"
+          "runtime.acdc-premium.boot-start",
+          "runtime.ac-dc-premium.switch-test-sweep"
         ],
         "status": "validated"
       },
@@ -2374,7 +2384,7 @@
       "spatial": {
         "placements": [
           {
-            "id": "input.switch.35.thunder-standup-target-right-right-ramp-standup.sensor",
+            "id": "input.switch.35.left-ramp-standup-right.sensor",
             "provenance": {
               "source_refs": [
                 "vpx-table.acdc-luci-premium-v15",
@@ -2805,6 +2815,10 @@
         {
           "namespace": "manual.address",
           "value": "42"
+        },
+        {
+          "namespace": "legacy.device-id",
+          "value": "input.switch.42.thunder-standup-target-center"
         }
       ],
       "availability": "used",
@@ -2812,12 +2826,12 @@
         "device": 42,
         "group": "pinmame.input.switch"
       },
-      "id": "input.switch.42.thunder-standup-target-center",
+      "id": "input.switch.42.right-ramp-standup",
       "kind": "switch",
-      "label": "Thunder standup target (center)",
+      "label": "Right-ramp standup",
       "normally_closed": false,
       "physical": {
-        "notes": "HitTarget.sw42",
+        "notes": "The matrix prints R.RAMP STANDUP and the ROM's switch test R. RAMP STANDUP; the location drawing sets it at the right edge of the right ramp. The Pro's record calls it Thunder standup target (right). HitTarget.sw42",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -2827,7 +2841,8 @@
           "vpx.acdc-luci-premium-vpw-1.1.4",
           "vpx-table.acdc-luci-premium-v15",
           "vpx-script.acdc-luci-premium-v15",
-          "runtime.acdc-premium.boot-start"
+          "runtime.acdc-premium.boot-start",
+          "runtime.ac-dc-premium.switch-test-sweep"
         ],
         "status": "validated"
       },
@@ -2835,7 +2850,7 @@
       "spatial": {
         "placements": [
           {
-            "id": "input.switch.42.thunder-standup-target-center.sensor",
+            "id": "input.switch.42.right-ramp-standup.sensor",
             "provenance": {
               "source_refs": [
                 "vpx-table.acdc-luci-premium-v15",
@@ -19366,6 +19381,16 @@
       "kind": "human_review",
       "locator": "AC/DC (LUCI Premium), December 2013; identity and notable-feature inventory reviewed in interactive browser",
       "uri": "https://www.ipdb.org/machine.cgi?id=6060"
+    },
+    {
+      "attribution": "Generated locally with LibPinMAME from the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.ac-dc-premium.switch-test-sweep",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "acd_170h switch test with every public switch held in turn; the screens of the three standup targets at the ramps",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "bdf9793fdadd012f4fdd7bacf632c1de7ff71474460d80c7d1956c191ece27ac",
+      "uri": "internal:evidence/runtime/sam/ac-dc-premium-acd_170h-switch-test-sweep.json"
     }
   ]
 }

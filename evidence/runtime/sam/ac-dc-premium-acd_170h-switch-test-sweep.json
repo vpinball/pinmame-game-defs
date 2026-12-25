@@ -1,0 +1,82 @@
+{
+  "driver_ids": [
+    "acd_170h"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.ac-dc-premium-limited-edition-luci.2012"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game acd_170h --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/nba-2009-switch-test-sweep.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Every switch write is a host stimulus.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "acd_170h",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / L. RAMP STANDUP (L.) / LAST SW. #34 / GRN-ORG / WHT-RED",
+          "label": "hold 34 (held)",
+          "nonzero_pixels": 748,
+          "pixel_sha256": "73cb1bc41dc2b787d39882b6c99c44fbeaa3d84960ffead642d1959a4bd6f22c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / L. RAMP STANDUP (R.) / LAST SW. #35 / GRN-ORG / WHT-ORG",
+          "label": "hold 35 (held)",
+          "nonzero_pixels": 755,
+          "pixel_sha256": "6c10ed8d7a0a8235f1941620608403019a3bc04ca5ee3acda7a64e53cc6671f8"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / R. RAMP STANDUP / LAST SW. #42 / GRN-ORG / TAN-RED",
+          "label": "hold 42 (held)",
+          "nonzero_pixels": 732,
+          "pixel_sha256": "e711092f89ed5410107d42d26089e5e78b60d8357fefe07472c29cddac111f83"
+        }
+      ],
+      "named_action_observations": []
+    },
+    "raw_runs": [
+      {
+        "action_count": 91,
+        "initial_switches": [],
+        "name": "switch-test-sweep-acd_170h",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/ac-dc-premium-limited-edition-luci-2012/harness/switch-test-sweep-acd_170h/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/nba-2009-switch-test-sweep.json",
+        "scenario_sha256": "0c81e1bbb182ebbf97c71bb55509f78be38b52fe345105bf332c7d770cdeaf06",
+        "self_test_pulses": 0,
+        "sha256": "1c9b4f18320a2c722b20dbbf0cc223d651b7ebfb59ba4fdf7327b39b1520e256",
+        "snapshot_count": 176
+      }
+    ],
+    "rom_archive_sha256": "1ace847619af4864769b053f641d3e035a1c72d517ac750af7088600cdd291d4"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The interpreted texts are readings by eye of the frames whose pixel SHA-256 they stand beside. Directory manifest switch-test-sweep-acd_170h/manifest.json SHA-256 f1dfe86d57f43a1742de1c1bc8256270cf77ea31700ef67dcf58fb7b11cb74d6.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/ac-dc-premium-limited-edition-luci-2012/harness/switch-test-sweep-acd_170h",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "1c9b4f18320a2c722b20dbbf0cc223d651b7ebfb59ba4fdf7327b39b1520e256"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}
