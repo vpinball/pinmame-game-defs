@@ -3,9 +3,8 @@
 Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and
 recreation note is source-reconciled except lamp 63, which the manual and the ROM's own lamp test print NOT USED but
 the ROM drives in step with the T-X lamp 64, so `output_semantics` is missing; `spatial_placement` is missing because
-the retained table does not model the trough or the T-X lockup, draws the T-X flashers and the Super Jackpot flasher
-on no bulb Light, binds every lamp to a bulb-mode Light that shows no bulb mesh so no lamp is placed, the UK-only coils
-are projections, and no placement has been checked against the factory location drawings**
+lamps 64 and 71 in the two heads have no measured place, and the reflectors, the back panel's bulbs and the end-of-stroke
+contacts are observed only**
 
 ## Identity and evidence precedence
 
@@ -132,8 +131,12 @@ when the game moves or fires the cannon.
 A UK machine adds the auxiliary board 520-5068-01 with three outputs: AUX 1 (33) and AUX 3 (35), outlane Ball Deflector
 Assemblies 500-5788-02, and AUX 2 (34), the center Up/Down Post 500-6293-00 between the flippers, plus two cabinet
 buttons under the flipper buttons (1 left, 8 right). The coil chart and the ROM call all three UP/DOWN POST; the record
-labels AUX 1 and AUX 3 by their assembly. On term3's default settings, holding either button fired none of 33-35. The
-US table models none of them; their placements are projections.
+labels AUX 1 and AUX 3 by their assembly. On term3's default settings, holding either button fired none of 33-35.
+
+The UK ball deflector (AUX 1 and AUX 3) is not the adjustable outlane post. The post is a fixed one with a rubber that every
+machine has, and it stands in one of three holes behind the deflector's place. A US board carries the four pilot holes of the
+deflector's bracket 535-6857-02 on each side and one pilot hole for the center post; the placements come from those holes. No
+fitted deflector or center post is on a photograph.
 
 ## Lamps, flashers and general illumination
 
@@ -141,15 +144,16 @@ US table models none of them; their placements are projections.
   and 53, 54 (tournament kit) and 79 (optional launch button) in the cabinet. 57 and 64 are #44 bulbs, 71 is the T-850
   head's red LED (TERMINATOR EYE), the rest #555.
 - **Flashers.** Q26 (two blue at the T-X figure), Q27 and Q28 (four each in the backbox insert), Q29 (one at the centre,
-  below the playfield), Q30 (four red across the back panel), Q31 (two red at mid-field) and Q32 (two red at the
-  slingshots). Q31 and Q32 are #906 bulbs; se.c models all seven as #89. Q26 stayed lit for 15.8 s after a launch and
+  below the Super Jackpot arrow, in its own socket beside that of lamp 61), Q30 (four red across the back panel), Q31
+  (two red at mid-field) and Q32 (two red at the slingshots). Q31 and Q32 are #906 bulbs; se.c models all seven as #89. Q26 stayed lit for 15.8 s after a launch and
   14.5 s with a ball in the lockup, so treat it as a lamp-like output, not only a flash.
 - **G.I.** One relay switches four fused 5.7 V AC circuits, 75 printed bulbs: 40 on the playfield (two of them reflector
   bulbs aimed at the T-X and T-850 heads, three in the pop bumpers), ten on the back panel's light board, 23 in the
   backbox insert and two on the coin door. The page warns that quantities may change during production. It counts the
   three pop-bumper G.I. bulbs among circuit V's #44 bulbs, while the bumper assembly page names a #555 wedge-base bulb
   (165-5002-00) in each bumper, and the wiring page's text layer carries an unrendered note that G.I. above the
-  playfield is #555. The assembly page is the more specific source for the bumper bulb. The ROM blinks the G.I. on
+  playfield is #555. The assembly page is the more specific source for the bumper bulb. The wiring page prints a circuit
+  letter on every playfield socket: 18 of Y, 20 of V with the bumpers, and the two reflectors on B. The ROM blinks the G.I. on
   Start, several shots and the lockup, and switches it off at the drain.
 
 ## Retained-table defects
@@ -165,26 +169,22 @@ The retained 1.5 table is known to work, but a recreation built from its script 
 
 ## Spatial status and why the record stays partial
 
-Placements come from the retained table's script-bound objects, normalized against its 1025 x 2325 bounds. They stay
-`observed` and `spatial_placement` stays missing because:
+The register `tools/seeds/stern/terminator-3-rise-of-the-machines-2003-register.json` measures the playfield on a photograph
+of a bare board's underside and on the manual's drill, G.I. wiring, switch and coil drawings. Every insert, G.I. socket,
+slingshot contact and UK pilot hole is measured on the photograph and found on a drawing. Table objects are kept only where the
+board or a drawing puts the part at the same place.
 
-- **Projections onto mechanism objects.** The table does not model the trough (11-15), projected onto the release
-  kicker; the lockup (33-35) and the T-X VUK, projected onto the lockup entry kicker; the EOS contacts sit on the
-  flippers and the auto launch on the shooter-lane trigger.
-- **Unplaced flashers.** The T-X flashers 26 and the Super Jackpot flasher 29 have no bulb Light in the table. Q31
-  and Q32 sit on bulb Lights that coincide with their Flupper dome primitives.
-- **Unplaced lamps.** No lamp is placed. The script drives a bulb-mode Light for every lamp it binds (the
-  Flasherupdate timer's copy `l<n>a` of each insert `l<n>`, `l64` with its copy `l64a`, and `l71`), and none of them
-  shows a bulb mesh; the table models no bulb primitive or baked bulb mesh under the inserts, so these Lights mark no
-  socket (docs/SPATIAL.md, picking the bulb). Lamps 73-78 are on no Light at all. In the heads the toy primitives LED8
-  and LED9 (blue, image `bulb`) sit beside `l64` and `l64a` and LED7 (red) beside `l71`; the record does not take them
-  as sockets without a check against the lamp location drawing. Placing lamps 1-80 needs a table that models the
-  insert bulbs or a reproducible measurement on the lamp location drawing (DR. 5).
-- **UK coils.** AUX 1-3 are projections onto US-table objects.
-- **No callout check.** No placement has been fitted against the switch, lamp, coil and flash location drawings
-  (DR. 4, DR. 5 and DR. 7).
-- **G.I.** The table models 43 G.I. sockets that draw a bulb against 40 playfield bulbs on the G.I. page; five lie at
-  the rear edge where the back panel's light board stands, and none is matched to a circuit.
+The table is wrong or silent in these places, so do not copy them from it: its one lockup kicker stands for the switches 33-35 and
+the T-X VUK Q14, which are spread along the cannon trough; its trigger for switch 32 is on the ramp's other leg; its kickback
+plunger stands too far towards the player; it has no trough switches, no T-X flashers and no G.I. census.
+
+These parts rest on one of the manual's drawings alone: 31-35, Q14, the kickback Q12 and the T-X flashers Q26. The trough
+switches 11-15 and Q1 come from the trough's side view, laid along its slot. `spatial_placement` stays missing because:
+
+- **Heads.** Lamp 64 (T-X) and lamp 71 (the T-850's eye) sit inside figures above the board, and no source gives their place.
+- **Reflectors.** The two #555 reflector bulbs swivel on their brackets, so their places are observed.
+- **Back panel.** Only the location drawings show the ten bulbs of its light board.
+- **End-of-stroke contacts.** The wiring drawing shows the right one outside its controls and hides the left one.
 
 Nothing here is a disagreement between sources about the machine, so the record carries no conflicts. Wiring-detail
 differences (Q30's power wire, the start/tournament lamp pins, the backbox target part number, the Q4 bulb part) and

@@ -1,8 +1,7 @@
 """Curate the physical Stern Terminator 3: Rise of the Machines (2003) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail and runtime-derived
-fact as a literal and reads committed inputs only: the placement seed (the retained table's object coordinates, rebuilt
-by tools/terminator_3_spatial_seed.py), the compact runtime evidence (derived by tools/terminator_3_runtime_evidence.py)
+fact as a literal and reads committed inputs only: the placements (tools/terminator_3_register.py), the compact runtime evidence (derived by tools/terminator_3_runtime_evidence.py)
 and the excerpts. The term3 ROM's own Portals service tests print a name and wire colours for every switch, lamp and
 coil; the builder reads those frames back from the runtime evidence and refuses to build unless each one agrees with the
 manual's grids and coil chart, apart from the wording and wiring differences pinned below. ``--check`` refuses drift,
@@ -19,6 +18,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+import terminator_3_register as register
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 
@@ -30,7 +30,6 @@ PARTIAL_PATH = ROOT / f"machines/partial/stern/{SLUG_PATH}.json"
 AUTHOR_READY_PATH = ROOT / f"machines/author-ready/stern/{SLUG_PATH}.json"
 KNOWLEDGE_PATH = ROOT / f"knowledge/stern/{SLUG_PATH}.md"
 KNOWLEDGE_SEED_PATH = ROOT / f"tools/seeds/stern/{SLUG_PATH}-knowledge.md"
-SPATIAL_SEED_PATH = ROOT / f"tools/seeds/stern/{SLUG_PATH}-spatial.json"
 SPATIAL_REPORT_PATH = ROOT / f"reports/spatial/stern/{SLUG_PATH}.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / f"reports/spatial/stern/{SLUG_PATH}.md"
 RUNTIME_PATH = "evidence/runtime/whitestar/terminator-3-term3-service-tests-and-gameplay.json"
@@ -296,66 +295,6 @@ def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
 	return {"status": "not_applicable", "reason": reason, "provenance": provenance("validated", *source_refs)}
 
 
-def _spatial_seed() -> dict[str, Any]:
-	return load_json(SPATIAL_SEED_PATH)
-
-
-def located(category: str, address: int, identifier: str, role: str) -> dict[str, Any] | None:
-	"""Observed spatial record for one device from the committed placement seed, or None."""
-	entries = _spatial_seed()[category].get(str(address))
-	if not entries:
-		return None
-	placements = []
-	for index, entry in enumerate(entries, start=1):
-		suffix = f".{index}" if len(entries) > 1 else ""
-		placements.append({
-			"id": f"{identifier}.{role}{suffix}", "role": role, "space": "playfield", "x": entry["x"], "y": entry["y"],
-			"provenance": provenance("observed", VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE),
-		})
-	return {"status": "observed", "placements": placements}
-
-
-def _placement_note(category: str, address: int) -> str:
-	entries = _spatial_seed()[category].get(str(address)) or []
-	parts = []
-	for entry in entries:
-		text = f"{entry['type']} {entry['object']}"
-		if entry.get("dome"):
-			text += f" at the Flupper dome primitive {entry['dome']}"
-		if entry.get("projection"):
-			text += f" (projection: {entry['projection']})"
-		if entry.get("note"):
-			text += f" ({entry['note']})"
-		parts.append(text)
-	return f" Placement from the retained table's {', '.join(parts)}." if parts else ""
-
-
-def _unplaced_lamp_note(address: int) -> str:
-	"""Note for a lamp the script binds to Lights that show no bulb mesh (the seed's lamp_unplaced), or an empty string."""
-	entries = _spatial_seed()["lamp_unplaced"].get(str(address)) or []
-	if not entries:
-		return ""
-	if any(entry["is_bulb_light"] and entry["show_bulb_mesh"] for entry in entries):
-		raise RuntimeError(f"Terminator 3 lamp {address}: the seed lists a Light that shows its bulb mesh as unplaced")
-	lights = " and ".join(f"{entry['object']} ({entry['binding']})" for entry in entries)
-	plural = len(entries) > 1
-	note = (
-		f" The retained table's script drives the bulb-mode light{'s' if plural else ''} {lights}, which "
-		f"{'show' if plural else 'shows'} no bulb mesh, so {'they mark' if plural else 'it marks'} no socket and the lamp is not placed."
-	)
-	near = [
-		f"the toy primitive {primitive['object']} (image 'bulb', material {primitive['material']}) lies {primitive['distance']:g} from {entry['object']}"
-		for entry in entries for primitive in entry["bulb_primitives"]
-	]
-	if near:
-		note += (
-			f" In the head {' and '.join(near)}; the record does not take "
-			f"{'them as the lamp sockets' if len(near) > 1 else 'it as the lamp socket'} without a check against the lamp "
-			"location drawing."
-		)
-	return note
-
-
 def _device(identifier: str, label: str, kind: str, group: str, address: int, availability: str, refs: tuple[str, ...], status: str = "validated", **extra: Any) -> dict[str, Any]:
 	device: dict[str, Any] = {
 		"id": identifier, "label": label, "kind": kind, "binding": {"group": group, "device": address},
@@ -590,11 +529,7 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 		physical.setdefault("location", "coin door" if mounting == "Coin Door" else "cabinet")
 		extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 	else:
-		spatial = located("switch", address, identifier, "sensor")
-		if spatial:
-			extra["spatial"] = spatial
-			notes += _placement_note("switch", address)
-			refs += (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
+		refs += (VPX_SCRIPT_SOURCE,)
 	physical["notes"] = notes
 	return _device(identifier, label, "switch", SWITCH_GROUP, address, availability, refs, physical=physical, **extra)
 
@@ -665,11 +600,6 @@ def _dedicated(address: int) -> dict[str, Any]:
 			"only when an upper flipper solenoid is registered, which the retained table does not do."
 		)
 		refs += (VPM_LIBRARY_SOURCE, VPX_SCRIPT_SOURCE, RUNTIME_SOURCE)
-		spatial = located("switch", address, identifier, "sensor")
-		if spatial:
-			extra["spatial"] = spatial
-			notes += _placement_note("switch", address)
-			refs += (VPX_TABLE_SOURCE,)
 	elif address in (82, 84):
 		notes += (
 			f" The grid prints its mounting 'on Cabinet Side' and part 180-5160-00. The flipper column bit PinMAME's flipper update "
@@ -1017,18 +947,9 @@ def _q_output(number: int) -> dict[str, Any]:
 		notes += f" In the harness runs {SOLENOID_RUNTIME[number]}."
 		refs += (RUNTIME_SOURCE,)
 	extra: dict[str, Any] = {"aliases": [{"namespace": "pinmame.solenoid", "value": str(address)}, {"namespace": "manual.address", "value": f"Q{number}"}], "wiring": _q_wiring(number)}
-	role = "emitter" if kind in ("flasher", "gi") else "effect"
 	if number in CABINET_ROLES:
 		extra["roles"] = [CABINET_ROLES[number]]
 		extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
-	else:
-		spatial = located("solenoid", address, identifier, role)
-		if spatial:
-			extra["spatial"] = spatial
-			notes += _placement_note("solenoid", address)
-			refs += (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
-		elif number in (26, 29):
-			notes += " The retained table models no bulb Light for it, so it is not placed."
 	physical["notes"] = notes
 	return _device(identifier, label, kind, SOLENOID_GROUP, address, availability, refs, physical=physical, **extra)
 
@@ -1071,13 +992,11 @@ def _aux_output(address: int) -> dict[str, Any]:
 		" A standard machine fits none of the three, and the retained US table models none. In the gameplay run on term3's default "
 		"settings, holding either UK cabinet button fired none of 33-35."
 	)
-	notes += _placement_note("solenoid", address)
 	return _device(identifier, label, "coil", SOLENOID_GROUP, address, "optional",
 		(MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, RUNTIME_SOURCE, VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE),
 		aliases=[{"namespace": "pinmame.solenoid", "value": str(address)}, {"namespace": "manual.address", "value": f"AUX {number}"}],
 		physical={"part_number": part.split(" / ")[-1], "location": f"UK only, {'between the flippers' if address == 34 else ('left' if address == 33 else 'right') + ' outlane'}", "notes": notes},
 		wiring={"board": "Whitestar Solenoid Expander Auxiliary board 520-5068-01", "driver_transistor": f"Q{number}", "control_wire": control_wire, "control_connection": control_connection, "power_wire": "BRN", "power_connection": "J7-P1", "nominal_voltage_v": 20, "voltage_type": "dc"},
-		spatial=located("solenoid", address, identifier, "effect"),
 	)
 
 
@@ -1300,26 +1219,18 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			notes += (
 				" The location drawing marks it black (below the playfield) "
 				+ ("between the flippers" if address in (73, 74, 75, 78) else "in the arc in front of the security levels" if address == 76 else "in the value arc")
-				+ ". The retained table's script copies no lamp in 73-79 onto a Light, so it is not placed."
+				+ ". The retained table's script copies no lamp in 73-79 onto a Light."
 			)
 		if address in CABINET_LAMPS:
 			extra: dict[str, Any] = {"aliases": aliases, "wiring": _lamp_wiring(address), "roles": [role], "spatial": not_applicable("cabinet_or_service", MANUAL_SOURCE)}
 		else:
 			extra = {"aliases": aliases, "wiring": _lamp_wiring(address)}
-			spatial = located("lamp", address, identifier, "emitter")
-			unplaced = _unplaced_lamp_note(address)
-			if (spatial or unplaced) and address in range(73, 80) or not (spatial or unplaced) and address not in range(73, 80):
-				raise RuntimeError(f"Terminator 3 lamp {address}: the spatial seed no longer matches the script's lamp bindings")
-			if spatial or unplaced:
+			if address not in range(73, 80):
 				notes += (
 					" Retained table script: UseLamps = 1 (line 23) and line 1239 bind Lights(n) to the table Light L<n>, and the "
 					"Flasherupdate timer copies each insert onto its bulb-mode Light (lines 1346-1453)."
 				)
-				refs += (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
-			if spatial:
-				extra["spatial"] = spatial
-				notes += _placement_note("lamp", address)
-			notes += unplaced
+				refs += (VPX_SCRIPT_SOURCE,)
 		if address in driven_outside_test:
 			notes += " The harness runs saw the ROM drive it outside the Single Lamp Test."
 		physical["notes"] = notes
@@ -1328,14 +1239,6 @@ def lamp_outputs() -> list[dict[str, Any]]:
 
 
 def gi_outputs() -> list[dict[str, Any]]:
-	seed = _spatial_seed()
-	entries = seed["gi"]["0"]
-	excluded = seed["gi_excluded"]["0"]
-	placements = [{
-		"id": f"gi.relay.emitter.{index}", "role": "emitter", "space": "playfield", "x": entry["x"], "y": entry["y"],
-		"provenance": provenance("observed", VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE),
-	} for index, entry in enumerate(entries, start=1)]
-	rear = sum(1 for entry in entries if entry["y"] < 0.07)
 	notes = (
 		"One G.I. relay on the I/O Power Driver Board 520-5137-01 (U206 74HCT273 data latch output D0 through R254 1K and the Q200 "
 		"2N3904 relay driver, coil on 20v DC with D229 1N4004 across it) switches the 5.7v AC G.I. supply from J14 to four separately "
@@ -1352,19 +1255,13 @@ def gi_outputs() -> list[dict[str, Any]]:
 		"board, 23 in the backbox insert and two on the coin door. se.c publishes the relay as GI 0; in the harness runs the ROM "
 		"switched it on during boot, blinked it after Start, with the right 3-bank 22, the captive ball 23 and T-X made 31 and "
 		"while a ball sat at lockup 1 (33), and switched it off at the drain. Retained table script: UseGI = 0 (line 24), but line 1250 sets GICallback to "
-		"GIUpdate, which switches every member of the GIGruppe collection with G.I. 0 (lines 1252-1255). Its "
-		f"{len(entries) + len(excluded)} render-double clusters of GIGruppe Lights give {len(entries)} sockets that draw a bulb "
-		f"mesh, each placed, observed only, on its bulb Light; the {len(excluded)} clusters that draw no bulb are render helpers "
-		f"and are not placed. {rear} of the placed sockets lie within 0.07 of the rear edge, where the back panel's ten-bulb light "
-		"board stands; the circuit letters have not been matched to the sockets, so no placement carries a string, and the "
-		"placements are not a one-to-one census of the 40 playfield bulbs."
+		"GIUpdate, which switches every member of the GIGruppe collection with G.I. 0 (lines 1252-1255)."
 	)
 	return [_device(
 		"gi.relay", "General Illumination Relay", "gi", GI_GROUP, 0, "used", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, VPX_SCRIPT_SOURCE, VPX_TABLE_SOURCE, RUNTIME_SOURCE),
 		aliases=[{"namespace": "pinmame.gi", "value": "0"}],
 		physical={"location": "playfield, back panel, backbox insert and coin door", "quantity": 75, "notes": notes},
 		wiring={"board": "Whitestar I/O Power Driver board 520-5137-01 G.I. relay", "power_wire": "YEL / YEL-WHT", "power_connection": "J14-P1-3 / J14-P4-6", "nominal_voltage_v": 5.7, "voltage_type": "ac"},
-		spatial={"status": "observed", "placements": placements},
 	)]
 
 
@@ -1828,8 +1725,8 @@ def source_records() -> list[dict[str, Any]]:
 				"Retained Terminator 3 Hanibal 1.5 recreation (table info: 'Terminator 3 - Rise of the Machines' by Hanibal, released "
 				"05.01.2018; script header 'Terminator 3 Hanibal 4k VPX Version', 'Optimizations by Darthmarino'). Exact playfield "
 				f"bounds are {TABLE_BOUNDS}; normalized coordinates are x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g}. Geometry "
-				f"authority only for the objects its embedded script binds; the placement seed tools/seeds/stern/{SLUG_PATH}-spatial.json "
-				"lists them. Retained by copying the contributor's table collection file (modified 2018-01-30T15:13:58Z) into the "
+				f"authority only for the parts that a bare board or a factory drawing confirms; {register.SPATIAL_SEED} lists the objects. "
+				"Retained by copying the contributor's table collection file (modified 2018-01-30T15:13:58Z) into the "
 				"working root."
 			),
 			"acquired_at": "2026-10-31T05:54:51Z",
@@ -1969,12 +1866,13 @@ def build() -> dict[str, Any]:
 		"displays": displays(),
 		"mechanisms": mechanisms(),
 		"relationships": [],
-		"sources": source_records(),
+		"sources": source_records() + register.sources(),
 		"knowledge": {"path": f"knowledge/stern/{SLUG_PATH}.md", "status": "complete"},
 		"conflicts": [],
 	}
 	evidence = load_runtime()
 	append_service_test_readings(definition, evidence)
+	register.apply(definition, register.measure())
 	_check_unused_outputs(definition, evidence)
 	identifiers =[device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
@@ -2044,14 +1942,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			not_applicable_count += 1
 			continue
 		statuses[spatial["status"]].append(device["id"])
-	seed = _spatial_seed()
-	near_bulbs = [
-		(int(address), entry, primitive)
-		for address, entries in sorted(seed["lamp_unplaced"].items(), key=lambda item: int(item[0]))
-		for entry in entries for primitive in entry["bulb_primitives"]
-	]
-	if not near_bulbs:
-		raise RuntimeError("Terminator 3 spatial seed: the report expects the head primitives drawing 'bulb' beside lamps 64 and 71")
+	measured = register.measure()
+	blockers = register.blockers(definition, measured)
 	return {
 		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
 		"coordinate_convention": {
@@ -2060,7 +1952,6 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		},
 		"source_hashes": {
 			"table_sha256": TABLE_SHA256, "embedded_script_sha256": SCRIPT_SHA256, "manual_sha256": MANUAL_SHA256,
-			"spatial_seed_sha256": _file_sha256(SPATIAL_SEED_PATH),
 		},
 		"extraction": {
 			"fail_closed": True, "file_count": EXTRACTION_FILE_COUNT, "total_bytes": EXTRACTION_TOTAL_BYTES, "manifest_sha256": EXTRACTION_MANIFEST_SHA256,
@@ -2069,48 +1960,9 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"placement_status": {name: sorted(items) for name, items in statuses.items()},
 		"not_applicable_device_count": not_applicable_count,
 		"without_placements": sorted(without),
-		"projection_classes": {
-			"switch": (
-				"The centre of the VPX object the embedded script binds to each switch (trigger, hit target, kicker, slingshot wall, "
-				"bumper, drop-target wall). The trough switches 11-14 and the stacking opto 15, which the table does not model, are "
-				"projected onto the release kicker BallRelease; the lockup switches 33-35 onto the lockup entry kicker txshot; each "
-				"end-of-stroke contact onto its flipper."
-			),
-			"lamp": (
-				"None placed. A lamp is placed only on a Light the script drives for it that is a bulb Light showing its bulb mesh "
-				"(is_bulb_light and show_bulb_mesh). The script drives the bulb-mode Lights l<n>a (the Flasherupdate timer's copy "
-				"of insert l<n>) for lamps 1-52, 55-62, 72 and 80, l64 and its copy l64a for lamp 64, and l71 for lamp 71; none "
-				"shows a bulb mesh, so none marks a socket (docs/SPATIAL.md, picking the bulb)."
-			),
-			"solenoid": (
-				"The kicker, slingshot wall, bumper, flipper, plunger or wall the script fires; the drop-target coils on the target "
-				"sw25; the auto launch on the shooter-lane trigger swplunger its impulse plunger fires from; the T-X VUK on the "
-				"lockup entry kicker txshot; for flashers 31 and 32 the bulb Lights that coincide (within 0.002) with the Flupper "
-				"dome primitives Flasher31p1/p2 and Flasher32p1/p2 the script switches between DomeOn and DomeOff. The UK-only auxiliary outputs, which the US table does not model, are projected onto the outlane "
-				"rollovers 57 and 60 and the flippers' midpoint, where the coil location drawing draws them."
-			),
-			"gi": (
-				f"The {len(seed['gi']['0'])} GIGruppe render-double clusters that draw a bulb mesh, each placed on its bulb Light; "
-				f"the {len(seed['gi_excluded']['0'])} clusters that draw none are render helpers and are listed in the seed, not placed."
-			),
-		},
-		"unresolved_geometry": [
-			"The trough switches 11-15 and the lockup switches 33-35 are not modelled by the table; their placements are projections onto mechanism objects.",
-			"The T-X flashers 26 and the Super Jackpot flasher 29 have no bulb Light in the table; they need the coil and flash lamp location drawing (DR. 7) or playfield photographs to place.",
-			(
-				"No playfield lamp has a coordinate. The bulb-mode Lights the script drives for lamps 1-52, 55-62, 64, 71, 72 and 80 "
-				"show no bulb mesh, the table models no bulb primitive or baked bulb mesh under the inserts, and lamps 73-78 are "
-				"drawn on no Light. Placing lamps 1-80 needs a table that models the insert bulbs or a reproducible measurement on "
-				f"the lamp location drawing (DR. 5). {len(near_bulbs)} toy primitives drawing the image 'bulb' sit in the heads beside "
-				"these Lights: "
-				+ "; ".join(f"{primitive['object']} ({primitive['material']}) {primitive['distance']:g} from {entry['object']} (lamp {address})" for address, entry, primitive in near_bulbs)
-				+ f"; whether they mark the sockets of lamps {' and '.join(sorted({str(address) for address, _, _ in near_bulbs}, key=int))} is not decided here."
-			),
-			"The UK-only auxiliary outputs 33-35 are projections onto US-table objects.",
-			"The table's G.I. sockets are not a census of the 40 playfield G.I. bulbs the G.I. page counts, five of them lie by the rear edge where the back panel's light board stands, and none is matched to a circuit.",
-			"No placement has been checked against the factory location drawings by a callout fit, so every placement stays observed.",
-		],
-		"promotion_decision": "partial: devices without placements, projections, and placements the drawings do not yet confirm keep spatial_placement in coverage.missing.",
+		"register": register.report(measured),
+		"blockers": blockers,
+		"promotion_decision": "partial: the observed placements and the two lamps without one keep spatial_placement in coverage.missing.",
 	}
 
 
@@ -2125,10 +1977,13 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		lines.append(f"- `{name}`: {len(items)} devices")
 	lines += [f"- controlled `not_applicable` records: {report['not_applicable_device_count']}", f"- used devices with no placement record: {len(report['without_placements'])}", ""]
 	lines += [f"  - `{item}`" for item in report["without_placements"]]
-	lines += ["", "## Projection classes", ""]
-	lines += [f"- **{name}:** {text}" for name, text in report["projection_classes"].items()]
-	lines += ["", "## Unresolved physical geometry", ""]
-	lines += [f"- {item}" for item in report["unresolved_geometry"]]
+	figures = report["register"]
+	lines += ["", "## Pages", "", f"Every measured part agrees with its check within {figures['limit']} of the playfield. The register is `{figures['seed']}`.", ""]
+	lines += [f"- **{name}:** {page['locator']} {page['controls']} controls; leaving each out in turn misses by at most {page['leave_one_out_max']:.4f}." for name, page in figures["pages"].items() if "leave_one_out_max" in page]
+	drawn = [*figures["drawn"], *(name for group in figures["along"].values() for name in group["places"])]
+	lines += ["", f"These parts rest on the manual alone: {', '.join(f'`{name}`' for name in drawn)}.", "", "## Blockers", ""]
+	for item in report["blockers"]:
+		lines.append(f"- {', '.join(f'`{name}`' for name in item['placements'] or [item['device']])}: {item['blocker']}")
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
 	return "\n".join(lines)
 

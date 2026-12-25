@@ -3,7 +3,6 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-import math
 import os
 import re
 import sys
@@ -18,15 +17,14 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import curate_terminator_3 as curator  # noqa: E402
+import terminator_3_register as register  # noqa: E402
 import terminator_3_runtime_evidence as evidence_tool  # noqa: E402
-import terminator_3_spatial_seed as seed_tool  # noqa: E402
 
 MACHINE_ID = "stern.terminator-3-rise-of-the-machines.2003"
 DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "terminator-3-rise-of-the-machines-2003.json"
 AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "stern" / "terminator-3-rise-of-the-machines-2003.json"
 STUB_PATH = ROOT / "machines" / "stubs" / "stern" / "terminator-3-rise-of-the-machines-2003.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "stern" / "terminator-3-rise-of-the-machines-2003.md"
-SEED_PATH = ROOT / "tools" / "seeds" / "stern" / "terminator-3-rise-of-the-machines-2003-spatial.json"
 FRAME_SEED_PATH = ROOT / "tools" / "seeds" / "stern" / "terminator-3-rise-of-the-machines-2003-frame-readings.json"
 EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "whitestar" / "terminator-3-term3-service-tests-and-gameplay.json"
 EXCERPT_DIRECTORY = ROOT / "evidence" / "excerpts" / MACHINE_ID
@@ -43,10 +41,6 @@ OPTIONAL_SOLENOIDS = {24, 33, 34, 35}
 LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
 ROM_SHA256 = "64503f35d34ec28a6bb69eaf2b77e6e870dfff988c49364b07c2c6f0ed5a76b6"
 LAMP_TEST_RUN = "term3-single-lamp-test"
-# Lamps the retained script binds to a bulb-mode Light: Kombilicht copies of 1-52, 55-62, 72 and 80, and l64/l71.
-BOUND_LAMPS = set(range(1, 53)) | set(range(55, 63)) | {64, 71, 72, 80}
-# Playfield lamps with no placement: every bound lamp, and 73-78, which the script copies onto no Light.
-UNPLACED_LAMPS = BOUND_LAMPS | set(range(73, 79))
 
 
 def load(path: Path) -> dict:
@@ -250,66 +244,83 @@ class TerminatorThreeTests(unittest.TestCase):
 		foreign = {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] != MACHINE_ID and len(driver["id"]) >= 5}
 		texts = [DEFINITION_PATH.read_text(encoding="utf-8"), KNOWLEDGE_PATH.read_text(encoding="utf-8")]
 		words = set(re.findall(r"[a-z0-9_]{5,}", "\n".join(texts)))
-		# Lamp 75 is printed MAX ESCAPE; the word is not a reference to the driver of that name.
-		self.assertEqual(set(), words & foreign - {"escape"})
+		# Lamp 75 is printed MAX ESCAPE and the photographs' addresses have "pinball" in them; neither names the driver.
+		self.assertEqual(set(), words & foreign - {"escape", "pinball"})
 
-	def test_placements_are_in_range_unique_and_from_the_seed(self) -> None:
-		seed = load(SEED_PATH)
-		self.assertEqual(curator.TABLE_SHA256, seed["table"]["sha256"])
-		placement_ids = []
-		for item in self.definition["inputs"] + self.definition["outputs"]:
-			spatial = item.get("spatial")
-			if not spatial or spatial["status"] == "not_applicable":
-				continue
-			self.assertEqual("observed", spatial["status"], item["id"])
-			for placement in spatial["placements"]:
-				placement_ids.append(placement["id"])
-				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
-		self.assertEqual(len(placement_ids), len(set(placement_ids)))
-		missing = {(item["binding"]["group"], item["binding"]["device"]) for item in self.definition["inputs"] + self.definition["outputs"] if item.get("availability") in {"used", "optional"} and "spatial" not in item}
-		# The retained table draws no bulb for Q26 or Q29; its lamp lights show no bulb mesh, and it copies 73-78 onto none.
-		expected = {("pinmame.output.solenoid", 26), ("pinmame.output.solenoid", 29)} | {("pinmame.output.lamp", address) for address in UNPLACED_LAMPS}
-		self.assertEqual(expected, missing)
-		self.assertEqual(sorted(self.by_binding[key]["id"] for key in expected), load(curator.SPATIAL_REPORT_PATH)["without_placements"])
-		gi = self.device("output.gi", 0)
-		self.assertEqual((43, 75), (len(gi["spatial"]["placements"]), gi["physical"]["quantity"]))
-		for address in (31, 32):
-			self.assertEqual(2, len(self.device("output.solenoid", address)["spatial"]["placements"]), address)
-		# Cabinet, backbox and back-panel devices carry a controlled not_applicable record.
+	def test_the_record_and_the_report_hold_the_measured_places(self) -> None:
+		measured = register.measure()
+		report = load(curator.SPATIAL_REPORT_PATH)
+		self.assertEqual(json.loads(json.dumps(register.report(measured))), report["register"])
+		self.assertEqual(register.blockers(self.definition, measured), report["blockers"])
+		devices = self.definition["inputs"] + self.definition["outputs"]
+		placements = {placement["id"]: placement for device in devices for placement in device.get("spatial", {}).get("placements", [])}
+		fresh = copy.deepcopy(self.definition)
+		register.apply(fresh, measured)
+		self.assertEqual(placements, {placement["id"]: placement for device in fresh["inputs"] + fresh["outputs"] for placement in device.get("spatial", {}).get("placements", [])})
+		self.assertEqual(sum(len(device.get("spatial", {}).get("placements", [])) for device in devices), len(placements))
+		sources = {source["id"]: source for source in self.definition["sources"]}
+		for source in register.sources():
+			self.assertEqual(source, sources[source["id"]])
+		# Only the lamps in the two heads lack a place.
+		missing = [device["id"] for device in devices if device["availability"] in {"used", "optional"} and "spatial" not in device]
+		self.assertEqual(["lamp.64-t-x", "lamp.71-terminator-eye"], sorted(missing))
+		self.assertEqual(sorted(missing), report["without_placements"])
+		observed = {name for name, placement in placements.items() if placement["provenance"]["status"] == "observed"}
+		self.assertEqual(
+			{"switch.81-right-flipper-end-of-stroke.sensor", "switch.83-left-flipper-end-of-stroke.sensor", *(f"gi.relay.emitter.{number}" for number in range(54, 66))},
+			observed,
+		)
 		for group, address in (("input.switch", 54), ("input.switch", 55), ("input.switch", 52), ("output.solenoid", 20), ("output.solenoid", 24), ("output.solenoid", 30), ("output.lamp", 79)):
 			self.assertEqual("not_applicable", self.device(group, address)["spatial"]["status"], (group, address))
 
-	def test_no_lamp_is_placed_on_a_light_without_a_bulb(self) -> None:
-		for address in range(1, 81):
-			spatial = self.device("output.lamp", address).get("spatial")
-			self.assertTrue(spatial is None or spatial["status"] == "not_applicable", address)
-		seed = load(SEED_PATH)
-		self.assertEqual({}, seed["lamp"])
-		self.assertEqual(BOUND_LAMPS, {int(address) for address in seed["lamp_unplaced"]})
-		for address, entries in seed["lamp_unplaced"].items():
-			for entry in entries:
-				self.assertEqual((True, False), (entry["is_bulb_light"], entry["show_bulb_mesh"]), entry["object"])
-		self.assertEqual(["l64", "l64a"], [entry["object"] for entry in seed["lamp_unplaced"]["64"]])
-		self.assertEqual(
-			{"l64": ["LED8"], "l64a": ["LED9"], "l71": ["LED7"]},
-			{entry["object"]: [item["object"] for item in entry["bulb_primitives"]] for entries in seed["lamp_unplaced"].values() for entry in entries if entry["bulb_primitives"]},
-		)
-		for address in BOUND_LAMPS:
-			notes = self.device("output.lamp", address)["physical"]["notes"]
-			for entry in seed["lamp_unplaced"][str(address)]:
-				self.assertIn(entry["object"], notes, address)
-			self.assertRegex(notes, r"which shows? no bulb mesh, so (it marks|they mark) no socket and the lamp is not placed\.", address)
-			self.assertNotIn("Placement from", notes, address)
-		for address in range(73, 79):
-			self.assertIn("copies no lamp in 73-79 onto a Light, so it is not placed", self.device("output.lamp", address)["physical"]["notes"], address)
-		self.assertIn("does not take them as the lamp sockets", self.device("output.lamp", 64)["physical"]["notes"])
-		self.assertIn("does not take it as the lamp socket", self.device("output.lamp", 71)["physical"]["notes"])
-		report = load(curator.SPATIAL_REPORT_PATH)
-		self.assertTrue(report["projection_classes"]["lamp"].startswith("None placed."))
-		self.assertTrue(any("a table that models the insert bulbs or a reproducible measurement on the lamp location drawing" in item for item in report["unresolved_geometry"]))
-		# Flashers 31 and 32 stay on the bulb Lights at their Flupper domes.
-		for address, domes in ((31, ["Flasher31p1", "Flasher31p2"]), (32, ["Flasher32p1", "Flasher32p2"])):
-			self.assertEqual(domes, [entry["dome"] for entry in seed["solenoid"][str(address)]], address)
+	def test_the_gi_list_is_the_wiring_drawings_census(self) -> None:
+		relay = self.device("output.gi", 0)
+		names = list(register.GI.values())
+		self.assertEqual((18, 17), (sum(name.startswith("gi-y") for name in names), sum(name.startswith("gi-v") for name in names)))
+		self.assertEqual(50, len(relay["spatial"]["placements"]))
+		self.assertEqual(75, relay["physical"]["quantity"])
+		# The numbers of table lights that stand at no socket are retired, never reused.
+		self.assertEqual({5, 9, 18, 29, 31, 33, *range(35, 44)}, set(range(1, 66)) - set(register.GI))
+
+	def test_the_uk_deflectors_are_not_the_adjustable_outlane_posts(self) -> None:
+		for address in (33, 35):
+			device = self.device("output.solenoid", address)
+			self.assertEqual("optional", device["availability"])
+			self.assertIn("UK ball deflector", device["physical"]["notes"])
+			self.assertIn("not the adjustable outlane post", device["physical"]["notes"])
+			self.assertIn("No fitted deflector is on a photograph", device["physical"]["notes"])
+			self.assertAlmostEqual(0.669, device["spatial"]["placements"][0]["y"], delta=0.005)
+		left, right = (self.device("output.solenoid", address)["spatial"]["placements"][0]["x"] for address in (33, 35))
+		self.assertLess(left, 0.1)
+		self.assertGreater(right, 0.8)
+
+	def test_the_fits_stay_close(self) -> None:
+		pages = register.measure()["figures"]["pages"]
+		for key in ("underside", "drill", "wiring", "assemblies", "switch-map", "coil-map"):
+			self.assertGreaterEqual(pages[key]["controls"], 60, key)
+			self.assertLess(pages[key]["leave_one_out_max"], 0.025, key)
+
+	def test_changed_reads_are_refused(self) -> None:
+		seed = load(ROOT / register.REGISTER_SEED)
+
+		def move(page: str, read: str, axis: int, offset: float) -> dict:
+			changed = copy.deepcopy(seed)
+			changed["pages"][page]["reads"][read]["pixel"][axis] += offset
+			return changed
+
+		beyond = copy.deepcopy(seed)
+		beyond["along"]["trough"]["parts"]["trough-1"] = 900
+		for name, changed in (
+			("gi-y7", move("underside", "gi-y7", 0, 60)),
+			("aux-1", move("underside", "aux-1", 0, 60)),
+			("slot-57", move("underside", "slot-57", 0, 60)),
+			("trough-left", move("underside", "trough-left", 0, 60)),
+			("dome-26-rear", move("coil-map", "Q26-rear", 0, 2000)),
+			("trough-1", beyond),
+		):
+			with self.subTest(name), mock.patch.object(register, "load_json", side_effect=lambda path, changed=changed: changed if path.name.endswith("-register.json") else load(path)):
+				with self.assertRaisesRegex(ValueError, name):
+					register.measure()
 
 	def test_the_curator_reproduces_every_artifact(self) -> None:
 		curator.check(ROOT)
@@ -578,8 +589,16 @@ class TerminatorThreeTests(unittest.TestCase):
 		self.assertEqual(curator.SCRIPT_SHA256, sha256(script))
 		self.assertEqual(script.read_bytes(), (base / "Terminator 3 (Stern 2003) Hanibal v1.5.vbs").read_bytes())
 		self.assertEqual(curator.HANIBAL_CORPUS_LF_SHA256, hashlib.sha256(script.read_bytes().replace(b"\r\n", b"\n")).hexdigest())
-		built = seed_tool.canonical(seed_tool.build(root / curator.EXTRACTION_RELATIVE_PATH, table))
-		self.assertEqual(built.encode("utf-8"), SEED_PATH.read_bytes())
+		register.verify_external()
+		gameitems = root / curator.EXTRACTION_RELATIVE_PATH / "gameitems"
+		for name, item in load(ROOT / register.SPATIAL_SEED)["objects"].items():
+			value = next(iter(json.loads((gameitems / f"{item['type']}.{name}.json").read_bytes().decode("utf-8-sig")).values()))
+			if item["type"] == "Wall":
+				x, y = (sum(point[axis] for point in value["drag_points"]) / len(value["drag_points"]) for axis in ("x", "y"))
+			else:
+				point = value.get("center") or value.get("position") or {"x": value.get("pos_x"), "y": value.get("pos_y")}
+				x, y = point["x"], point["y"]
+			self.assertEqual((item["x"], item["y"]), (round(x / curator.PLAYFIELD_WIDTH, 6), round(y / curator.PLAYFIELD_HEIGHT, 6)), name)
 		code = "\n".join(re.sub(r"'.*", "", line) for line in script.read_text(encoding="latin-1").splitlines())
 		self.assertIn('cGameName = "term3"', code)
 		self.assertIn('LoadVPM "01560000", "SEGA.VBS"', code)
@@ -596,20 +615,10 @@ class TerminatorThreeTests(unittest.TestCase):
 		self.assertIn("Kombiflasher 134, l71, FlasherTLicht", code)
 		self.assertIn("Kombiflasher 135, l64, FlasherTx1", code)
 		names = {path.stem.split(".", 1)[-1].casefold() for path in (root / curator.EXTRACTION_RELATIVE_PATH / "gameitems").glob("*.json")}
-		# Every Light the script drives for a lamp is a bulb-mode Light that shows no bulb mesh, so none is placed.
-		gameitems = root / curator.EXTRACTION_RELATIVE_PATH / "gameitems"
-		bound = {f"l{address}a" for address in BOUND_LAMPS - {64, 71}} | {"l64", "l64a", "l71"}
-		for name in bound:
+		# The Lights the script drives for the two lamps in the heads show no bulb mesh, so the record places neither lamp on them.
+		for name in ("l64", "l64a", "l71"):
 			light = json.loads((gameitems / f"Light.{name}.json").read_text(encoding="utf-8"))["Light"]
 			self.assertEqual((True, False), (light["is_bulb_light"], light["show_bulb_mesh"]), name)
-		self.assertEqual(bound, {entry["object"] for entries in load(SEED_PATH)["lamp_unplaced"].values() for entry in entries})
-		# Each placed flasher Light coincides with its Flupper dome, which draws DomeOff at rest.
-		by_key = seed_tool._candidates(root / curator.EXTRACTION_RELATIVE_PATH, table)
-		for light_name, dome in seed_tool.DOMES.items():
-			primitive = json.loads((gameitems / f"Primitive.{dome}.json").read_text(encoding="utf-8"))["Primitive"]
-			self.assertEqual("domeoff", primitive["image"].casefold(), dome)
-			distance = math.dist(seed_tool._point(by_key, "Light", light_name), seed_tool._point(by_key, "Primitive", dome))
-			self.assertLess(distance, seed_tool.DOME_DISTANCE, light_name)
 		self.assertTrue({"ballrelease", "txshot", "swplunger", "sw52", "sw57", "sw60"} <= names)
 
 	@unittest.skipUnless(os.environ.get("PINMAME_MANUALS_ROOT"), "retained manual root is not configured")
