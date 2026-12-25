@@ -568,7 +568,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 562 | 1981 | Cowboy Eight Ball | LTD | partial | 6% |
 | 563 | 1981 | Pentacup (rev. 2) | Micropin | partial | 6% |
 | 564 | 1981 | Zira | Playmatic | partial | 6% |
-| 565 | 1981 | Catacomb | Stern | partial | 81% |
+| 565 | 1981 | Catacomb | Stern | author_ready | 100% |
 | 566 | 1981 | Freefall | Stern | partial | 19% |
 | 567 | 1981 | Iron Maiden | Stern | partial | 19% |
 | 568 | 1981 | Lightning | Stern | partial | 19% |

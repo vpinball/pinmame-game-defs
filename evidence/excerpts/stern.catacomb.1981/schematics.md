@@ -24,7 +24,7 @@ P1 is titled WIRING DIAGRAM FOR SOLID STATE, 12B-STD-110-2. It is generic board/
 
 P2 CABINET AND FRONT DOOR WIRING draws FRONT DOOR LITES between A2J2-1 (Y-B) and A2J2-5 (G-R); plural wording and one circuit symbol do not establish a quantity. Its separate door memory-clear contact connects A4J3-5 (W) to A3J2-7 (Y-R), as preserved in the [door service excerpt](door-service.md). The [MPU drawing](mpu-nmi.md) on PDF7 separately shows the on-board S33 NMI button. P2 also draws test, slam and both flipper-button circuits.
 
-P10 transformer TA-100 drawing 340-464-S rev E labels J1 PLAYFIELD GI buses at pins 5,8 and returns at 1,2; J2 CABINET bus 1 and return 5; J3 BACK BOX buses 10,11 and returns 1,2. The secondary is labelled 7.3 VAC with F5 20 AMP. P3's game wiring literally labels its GI branch 6 VAC. These are retained readings, not a measured operating voltage. Neither sheet maps every physical socket.
+P10 transformer TA-100 drawing 340-464-S rev E labels J1 PLAYFIELD GI buses at pins 5,8 and returns at 1,2; J2 CABINET bus 1 and return 5; J3 BACK BOX buses 10,11 and returns 1,2. The secondary is labelled 7.3 VAC with F5 20 AMP. P3's game wiring literally labels its GI branch 6 VAC. These are retained readings, not a measured operating voltage. Neither sheet maps every physical socket. The complete connector lists are in [general illumination](general-illumination.md).
 
 ## Reproduction of the crop
 

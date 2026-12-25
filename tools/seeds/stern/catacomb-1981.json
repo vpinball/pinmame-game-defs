@@ -9,19 +9,19 @@
     "dimensions": {
       "address_enumeration": "validated",
       "catalog_identity": "validated",
-      "mechanisms": "observed",
-      "physical_wiring": "observed",
+      "causal_exercise": "observed",
+      "diagnostic_enumeration": "validated",
+      "emulator_normalization": "validated",
+      "mechanisms": "validated",
+      "physical_wiring": "validated",
       "recreation_knowledge": "validated",
-      "semantic_naming": "observed",
-      "spatial_placement": "observed",
+      "runtime_observation": "observed",
+      "semantic_naming": "validated",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "output_semantics",
-      "mechanism_behavior",
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -262,6 +262,9 @@
         "status": "validated"
       },
       "pulse": true,
+      "roles": [
+        "service.test"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -305,6 +308,9 @@
         "status": "validated"
       },
       "pulse": true,
+      "roles": [
+        "service.test"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -407,6 +413,9 @@
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "cabinet.coin-1"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -467,6 +476,9 @@
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "cabinet.coin-2"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -527,6 +539,9 @@
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "cabinet.coin-3"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -575,14 +590,17 @@
       "normally_closed": false,
       "physical": {
         "location": "Main playfield",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Placed at the hole beside the spinner through which its long leaf switch reaches the target's wire from below. The target itself turns in the lane to the left; the table's spinner object stands at (0.116031, 0.377065). The factory drawing (Stern_1981_Catacomb_Manual.pdf PDF 19) ends callout 4's leader 0.072 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm this placement, which the photographs validate.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.catacomb",
           "schematic.catacomb",
-          "runtime.catacomb"
+          "runtime.catacomb",
+          "photo.catacomb.wired-underside",
+          "photo.catacomb.second-underside-front",
+          "photo.catacomb.second-underside-rear"
         ],
         "status": "validated"
       },
@@ -594,18 +612,19 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.116031,
-            "y": 0.377065
+            "x": 0.158,
+            "y": 0.366
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -645,14 +664,17 @@
       "normally_closed": false,
       "physical": {
         "location": "Main playfield",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Placed at the hole beside the lane through which the leaf switch below the board reaches the gate's wire. The table's trigger stands in the lane at (0.124683, 0.167065).",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.catacomb",
           "schematic.catacomb",
-          "runtime.catacomb"
+          "runtime.catacomb",
+          "photo.catacomb.wired-underside",
+          "photo.catacomb.second-underside-front",
+          "photo.catacomb.second-underside-rear"
         ],
         "status": "validated"
       },
@@ -664,18 +686,19 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.124683,
-            "y": 0.167065
+            "x": 0.066,
+            "y": 0.139
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -727,6 +750,9 @@
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "cabinet.start"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -787,6 +813,9 @@
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "cabinet.tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -849,6 +878,9 @@
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "flipper.lower.left.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -916,10 +948,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -927,7 +960,7 @@
             "y": 0.315075
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -982,10 +1015,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -993,7 +1027,7 @@
             "y": 0.396528
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1028,14 +1062,18 @@
       "normally_closed": false,
       "physical": {
         "location": "Main playfield",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Sling leaf-contact quantity is not inferred from one modeled wall.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two leaf contacts, one behind each end of the rubber, share the address: both bare boards have a hole for each, and the wired undersides show a leaf switch at both. The table has one wall for the whole slingshot. Placed at the two holes, rear one first.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.catacomb",
           "schematic.catacomb",
-          "runtime.catacomb"
+          "runtime.catacomb",
+          "photo.catacomb.wired-underside",
+          "photo.catacomb.second-underside-front",
+          "photo.catacomb.second-underside-rear"
         ],
         "status": "validated"
       },
@@ -1047,18 +1085,35 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.093481,
-            "y": 0.530575
+            "x": 0.066,
+            "y": 0.511
+          },
+          {
+            "id": "switch.matrix-11.sensor.front-contact",
+            "provenance": {
+              "source_refs": [
+                "table.catacomb",
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.103,
+            "y": 0.553
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1094,14 +1149,18 @@
       "normally_closed": false,
       "physical": {
         "location": "Main playfield",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Sling leaf-contact quantity is not inferred from one modeled wall.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two leaf contacts, one behind each end of the rubber, share the address: both bare boards have a hole for each, and the wired undersides show a leaf switch at both. The table has one wall for the whole slingshot. Placed at the two holes, rear one first.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.catacomb",
           "schematic.catacomb",
-          "runtime.catacomb"
+          "runtime.catacomb",
+          "photo.catacomb.wired-underside",
+          "photo.catacomb.second-underside-front",
+          "photo.catacomb.second-underside-rear"
         ],
         "status": "validated"
       },
@@ -1113,18 +1172,35 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.237888,
-            "y": 0.693466
+            "x": 0.213,
+            "y": 0.671
+          },
+          {
+            "id": "switch.matrix-12.sensor.front-contact",
+            "provenance": {
+              "source_refs": [
+                "table.catacomb",
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.246,
+            "y": 0.715
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1160,14 +1236,18 @@
       "normally_closed": false,
       "physical": {
         "location": "Main playfield",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Sling leaf-contact quantity is not inferred from one modeled wall.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two leaf contacts, one behind each end of the rubber, share the address: both bare boards have a hole for each, and the wired undersides show a leaf switch at both. The table has one wall for the whole slingshot. Placed at the two holes, rear one first.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.catacomb",
           "schematic.catacomb",
-          "runtime.catacomb"
+          "runtime.catacomb",
+          "photo.catacomb.wired-underside",
+          "photo.catacomb.second-underside-front",
+          "photo.catacomb.second-underside-rear"
         ],
         "status": "validated"
       },
@@ -1179,18 +1259,35 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.664009,
-            "y": 0.692014
+            "x": 0.69,
+            "y": 0.669
+          },
+          {
+            "id": "switch.matrix-13.sensor.front-contact",
+            "provenance": {
+              "source_refs": [
+                "table.catacomb",
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.655,
+            "y": 0.714
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1226,7 +1323,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield drop target and parallel backbox rollover",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor. The target is placed at its own table object, which the location drawing's callout confirms; the mean of the bank's targets lies on the bank's slot in the bare boards.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -1247,9 +1344,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1257,7 +1355,7 @@
             "y": 0.298608
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1293,7 +1391,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield drop target and parallel backbox rollover",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor. The target is placed at its own table object, which the location drawing's callout confirms; the mean of the bank's targets lies on the bank's slot in the bare boards.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -1314,9 +1412,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1324,7 +1423,7 @@
             "y": 0.323734
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1360,7 +1459,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield drop target and parallel backbox rollover",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor. The target is placed at its own table object, which the location drawing's callout confirms; the mean of the bank's targets lies on the bank's slot in the bare boards.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -1381,9 +1480,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1391,7 +1491,7 @@
             "y": 0.349201
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1427,7 +1527,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Main playfield",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Placed at the centre of the opening under the apron in which the drained ball rests. The reflex coil's arm strikes through the same opening.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1446,18 +1546,19 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.530816,
-            "y": 0.938011
+            "x": 0.524,
+            "y": 0.939
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1512,10 +1613,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1523,7 +1625,7 @@
             "y": 0.718991
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1578,10 +1680,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1589,7 +1692,7 @@
             "y": 0.716201
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1644,10 +1747,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1655,7 +1759,7 @@
             "y": 0.692726
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1710,10 +1814,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1721,7 +1826,7 @@
             "y": 0.691365
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1757,7 +1862,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield drop target and parallel backbox rollover",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor. The target is placed at its own table object, which the location drawing's callout confirms; the mean of the bank's targets lies on the bank's slot in the bare boards.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -1778,9 +1883,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1788,7 +1894,7 @@
             "y": 0.154219
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1824,7 +1930,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield drop target and parallel backbox rollover",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor. The target is placed at its own table object, which the location drawing's callout confirms; the mean of the bank's targets lies on the bank's slot in the bare boards.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -1845,9 +1951,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1855,7 +1962,7 @@
             "y": 0.146503
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1891,7 +1998,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield drop target and parallel backbox rollover",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor. The target is placed at its own table object, which the location drawing's callout confirms; the mean of the bank's targets lies on the bank's slot in the bare boards.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -1912,9 +2019,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1922,7 +2030,7 @@
             "y": 0.139153
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -1977,10 +2085,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1988,7 +2097,7 @@
             "y": 0.102497
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2043,10 +2152,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2054,7 +2164,7 @@
             "y": 0.103895
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2109,10 +2219,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2120,7 +2231,7 @@
             "y": 0.452083
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2175,10 +2286,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2186,7 +2298,7 @@
             "y": 0.027832
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2241,10 +2353,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2252,7 +2365,7 @@
             "y": 0.138393
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2288,7 +2401,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield drop target and parallel backbox rollover",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor. The target is placed at its own table object, which the location drawing's callout confirms; the mean of the bank's targets lies on the bank's slot in the bare boards.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -2309,9 +2422,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2319,7 +2433,7 @@
             "y": 0.28049
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2355,7 +2469,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield drop target and parallel backbox rollover",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor. The target is placed at its own table object, which the location drawing's callout confirms; the mean of the bank's targets lies on the bank's slot in the bare boards.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -2376,9 +2490,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2386,7 +2501,7 @@
             "y": 0.256185
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2422,7 +2537,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield drop target and parallel backbox rollover",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor. The target is placed at its own table object, which the location drawing's callout confirms; the mean of the bank's targets lies on the bank's slot in the bare boards.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -2443,9 +2558,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2453,7 +2569,7 @@
             "y": 0.231875
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2490,14 +2606,18 @@
       "normally_closed": false,
       "physical": {
         "location": "Main playfield",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Ball-count contact in the three-ball runway; initial occupied state follows the retained table.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Ball-count contact in the three-ball runway; initial occupied state follows the retained table. A wire-form leaf contact reaches the ball through the runway's opening. Placed at the ball position of the retained table, which the location drawing confirms.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.catacomb",
           "schematic.catacomb",
-          "runtime.catacomb"
+          "runtime.catacomb",
+          "photo.catacomb.wired-underside",
+          "photo.catacomb.runway-590900",
+          "photo.catacomb.runway-2506292",
+          "photo.catacomb.runway-2506391"
         ],
         "status": "validated"
       },
@@ -2510,9 +2630,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2520,7 +2641,7 @@
             "y": 0.866972
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2557,14 +2678,18 @@
       "normally_closed": false,
       "physical": {
         "location": "Main playfield",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Ball-count contact in the three-ball runway; initial occupied state follows the retained table.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Ball-count contact in the three-ball runway; initial occupied state follows the retained table. A wire-form leaf contact reaches the ball through the runway's opening. Placed at the ball position of the retained table, which the location drawing confirms.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.catacomb",
           "schematic.catacomb",
-          "runtime.catacomb"
+          "runtime.catacomb",
+          "photo.catacomb.wired-underside",
+          "photo.catacomb.runway-590900",
+          "photo.catacomb.runway-2506292",
+          "photo.catacomb.runway-2506391"
         ],
         "status": "validated"
       },
@@ -2577,9 +2702,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2587,7 +2713,7 @@
             "y": 0.884424
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2624,14 +2750,18 @@
       "normally_closed": false,
       "physical": {
         "location": "Main playfield",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Ball-count contact in the three-ball runway; initial occupied state follows the retained table.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Ball-count contact in the three-ball runway; initial occupied state follows the retained table. A wire-form leaf contact reaches the ball through the runway's opening. Placed at the ball position of the retained table, which the location drawing confirms.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.catacomb",
           "schematic.catacomb",
-          "runtime.catacomb"
+          "runtime.catacomb",
+          "photo.catacomb.wired-underside",
+          "photo.catacomb.runway-590900",
+          "photo.catacomb.runway-2506292",
+          "photo.catacomb.runway-2506391"
         ],
         "status": "validated"
       },
@@ -2644,9 +2774,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2654,7 +2785,7 @@
             "y": 0.902533
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2709,10 +2840,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2720,7 +2852,7 @@
             "y": 0.248513
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2775,10 +2907,10 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2786,7 +2918,7 @@
             "y": 0.387614
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2822,7 +2954,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield drop target and parallel backbox rollover",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor. The target is placed at its own table object, which the location drawing's callout confirms; the mean of the bank's targets lies on the bank's slot in the bare boards.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -2843,9 +2975,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2853,7 +2986,7 @@
             "y": 0.481544
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2889,7 +3022,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield drop target and parallel backbox rollover",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor. The target is placed at its own table object, which the location drawing's callout confirms; the mean of the bank's targets lies on the bank's slot in the bare boards.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -2910,9 +3043,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2920,7 +3054,7 @@
             "y": 0.455857
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -2956,7 +3090,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield drop target and parallel backbox rollover",
-        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor.",
+        "notes": "Printed switch numbers are public matrix addresses, independently observed in the ROM's switch test. Two normally-open physical contacts share one matrix input; only the target is placed in playfield space. The backbox contact carries a .05 capacitor. The target is placed at its own table object, which the location drawing's callout confirms; the mean of the bank's targets lies on the bank's slot in the bare boards.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -2977,9 +3111,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2987,7 +3122,7 @@
             "y": 0.430568
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU-200 A4",
@@ -3034,7 +3169,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -3067,6 +3202,9 @@
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "flipper.lower.right.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -3116,7 +3254,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -3149,6 +3287,9 @@
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "flipper.lower.left.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4230,7 +4371,7 @@
       "normally_closed": true,
       "physical": {
         "location": "Main flipper assembly",
-        "notes": "Physical contact outside the public switch API. EOS placement projects onto its own flipper assembly; the controller does not model EOS current or timing.",
+        "notes": "Physical contact outside the public switch API. The contact sits on the flipper assembly and is placed at the hole of the flipper shaft; the controller does not model EOS current or timing.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -4247,18 +4388,19 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.275463,
-            "y": 0.818378
+            "x": 0.276,
+            "y": 0.819
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -4274,7 +4416,7 @@
       "normally_closed": true,
       "physical": {
         "location": "Main flipper assembly",
-        "notes": "Physical contact outside the public switch API. EOS placement projects onto its own flipper assembly; the controller does not model EOS current or timing.",
+        "notes": "Physical contact outside the public switch API. The contact sits on the flipper assembly and is placed at the hole of the flipper shaft; the controller does not model EOS current or timing.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -4291,18 +4433,19 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.62071,
-            "y": 0.818378
+            "x": 0.621,
+            "y": 0.818
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -4328,6 +4471,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.reset"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4359,7 +4505,7 @@
       "normally_closed": true,
       "physical": {
         "location": "Backbox / cabinet",
-        "notes": "Physical contact outside the public switch API. EOS placement projects onto its own flipper assembly; the controller does not model EOS current or timing.",
+        "notes": "Physical contact outside the public switch API. The contact sits on the flipper assembly and is placed at the hole of the flipper shaft; the controller does not model EOS current or timing.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -4369,6 +4515,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backbox-toy"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4403,6 +4552,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.slam-tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4424,7 +4576,7 @@
   ],
   "knowledge": {
     "path": "knowledge/stern/catacomb-1981.md",
-    "status": "partial"
+    "status": "complete"
   },
   "machine": {
     "id": "stern.catacomb.1981",
@@ -4541,7 +4693,7 @@
         "device.outhole-reflex",
         "device.outhole-turnstyle"
       ],
-      "behavior": "A drained ball closes17; output9 advances it into the three-position runway.33 is the serve end, then34/35. Output10 releases a ball to the shooter lane. Start expects three balls and resets banks; the table starts33-35 occupied. Move switches with the ball: a coil does not directly actuate a remote runway sensor. A missing ball or a held drain contact can prevent a normal serve. The hand plunger is passive.",
+      "behavior": "A drained ball rests in the out-hole opening under the apron and closes 17; output 9 kicks it into the runway, a channel right of the out-hole that holds three balls and slopes toward the turnstyle wheel at its right end. Switch 33 is the serve position beside the wheel, 34 the middle one and 35 the one next to the out-hole, which empties first. Output 10 turns the wheel and releases a ball to the shooter lane. Start expects three balls and resets banks; the table starts with 33-35 occupied. Move switches with the ball: a coil does not directly actuate a remote runway sensor. A missing ball or a held drain contact can prevent a normal serve. The hand plunger is passive.",
       "id": "mechanism.ball-feed",
       "kind": "kicker",
       "label": "Three-ball runway and outhole reflex",
@@ -4665,7 +4817,7 @@
         "device.backbox-whip-coil",
         "device.backbox-playfield-enable"
       ],
-      "behavior": "One retained yellow ball returns to the bottom whip arm. A right-button-driven dual-winding flipper throws it around the right guide, through the passive upper wireform gate and into four columns of three rollovers, then back to rest. Courtesy and earned shots follow bonus. The left button stops bank lamps using matrix input 8; the modern 2.0.1 script agrees, while only the older archive table incorrectly writes switch 8 from RightFlipperKey. Public output 20 remains enabled through strokes while main-flipper enable 19 is off. Factory p23 shows a relay contact in series with the whip, but the Q18-to-relay-coil harness path remains untraced; no direct relay relationship is asserted. A stuck rollover or retained target contact can mask a score; a displaced passive gate can misroute or trap the ball. Physical timing and stroke strength remain table-owned.",
+      "behavior": "One retained yellow ball returns to the bottom whip arm. A right-button-driven dual-winding flipper throws it around the right guide, through the passive upper wireform gate and into four columns of three rollovers, then back to rest. Courtesy and earned shots follow bonus. The left button stops bank lamps using matrix input 8; the modern 2.0.1 script agrees, while only the older archive table incorrectly writes switch 8 from RightFlipperKey. Public output 20 remains enabled through strokes while main-flipper enable 19 is off. Factory p23 draws the contact of a relay in the flipper's return, and photographs of the relay show the wire of Q18 on its coil: output 20 closes the relay, and only then does the right button reach the flipper. A stuck rollover or retained target contact can mask a score; a displaced passive gate can misroute or trap the ball. Physical timing and stroke strength remain table-owned.",
       "id": "mechanism.backbox-bagatelle",
       "kind": "other",
       "label": "Retained-ball backbox bagatelle",
@@ -4674,9 +4826,12 @@
           "manual.catacomb",
           "script.catacomb",
           "runtime.catacomb",
-          "archive-table.catacomb"
+          "archive-table.catacomb",
+          "photo.catacomb.backbox-relay",
+          "photo.catacomb.backbox-relay-wide",
+          "photo.catacomb.backbox-relay-earlier"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.direct-4",
@@ -4697,7 +4852,7 @@
     },
     {
       "actuators": [],
-      "behavior": "Ball rotation pulses spinner4 repeatedly; lane gate5 records traversal and passively returns. It scores/collects the lit award. Neither has a controller-driven actuator; the star-button and stand-up targets likewise return mechanically, not through a solenoid callback.",
+      "behavior": "A ball through the left lane turns the spinner, which pulses switch 4 repeatedly; the one-way gate at the rear end of the lane records traversal on switch 5 and swings back by itself. It scores/collects the lit award. Neither has a controller-driven actuator; the star-button and stand-up targets likewise return mechanically, not through a solenoid callback.",
       "id": "mechanism.spinner-and-gate",
       "kind": "gate",
       "label": "Spinner lane and passive gate",
@@ -4837,7 +4992,7 @@
       "label": "Bottom thumper bumper",
       "physical": {
         "location": "Playfield / under playfield",
-        "notes": "Factory driver Q1; test number 1 is distinct from public 2. Projected onto its own Bumper2 mechanism; this is not a measured under-playfield coil center.",
+        "notes": "Factory driver Q1; test number 1 is distinct from public 2. Placed at the bumper's centre; the coil hangs below the board.",
         "part_number": "J-26-1200"
       },
       "provenance": {
@@ -4855,10 +5010,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -4866,7 +5022,7 @@
             "y": 0.396528
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SDU-100 A3",
@@ -4896,7 +5052,7 @@
       "label": "Top thumper bumper",
       "physical": {
         "location": "Playfield / under playfield",
-        "notes": "Factory driver Q2; test number 2 is distinct from public 1. Projected onto its own Bumper1 mechanism; this is not a measured under-playfield coil center.",
+        "notes": "Factory driver Q2; test number 2 is distinct from public 1. Placed at the bumper's centre; the coil hangs below the board.",
         "part_number": "J-26-1200"
       },
       "provenance": {
@@ -4914,10 +5070,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -4925,7 +5082,7 @@
             "y": 0.315075
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SDU-100 A3",
@@ -4966,6 +5123,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5005,7 +5165,7 @@
       "label": "Left kickout hole",
       "physical": {
         "location": "Playfield / under playfield",
-        "notes": "Factory driver Q4; test number 4 is distinct from public 7. Projected onto its own sw36 mechanism; this is not a measured under-playfield coil center.",
+        "notes": "Factory driver Q4; test number 4 is distinct from public 7. Placed at the hole; the coil hangs below the board beside it.",
         "part_number": "J-28-2300"
       },
       "provenance": {
@@ -5023,10 +5183,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5034,7 +5195,7 @@
             "y": 0.248513
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SDU-100 A3",
@@ -5064,7 +5225,7 @@
       "label": "Top slingshot",
       "physical": {
         "location": "Playfield / under playfield",
-        "notes": "Factory driver Q5; test number 5 is distinct from public 3. Projected onto its own UpperSlingshot mechanism; this is not a measured under-playfield coil center.",
+        "notes": "Factory driver Q5; test number 5 is distinct from public 3. Placed at the slot of the kicker arm, between the two leaf contacts.",
         "part_number": "J-26-1500"
       },
       "provenance": {
@@ -5082,18 +5243,19 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.093481,
-            "y": 0.530575
+            "x": 0.083,
+            "y": 0.537
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SDU-100 A3",
@@ -5123,7 +5285,7 @@
       "label": "Left slingshot",
       "physical": {
         "location": "Playfield / under playfield",
-        "notes": "Factory driver Q6; test number 6 is distinct from public 4. Projected onto its own LeftSlingshot mechanism; this is not a measured under-playfield coil center.",
+        "notes": "Factory driver Q6; test number 6 is distinct from public 4. Placed at the slot of the kicker arm, between the two leaf contacts.",
         "part_number": "J-26-1500"
       },
       "provenance": {
@@ -5141,18 +5303,19 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.237888,
-            "y": 0.693466
+            "x": 0.228,
+            "y": 0.698
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SDU-100 A3",
@@ -5182,7 +5345,7 @@
       "label": "Right slingshot",
       "physical": {
         "location": "Playfield / under playfield",
-        "notes": "Factory driver Q7; test number 7 is distinct from public 5. Projected onto its own RightSlingshot mechanism; this is not a measured under-playfield coil center.",
+        "notes": "Factory driver Q7; test number 7 is distinct from public 5. Placed at the slot of the kicker arm, between the two leaf contacts.",
         "part_number": "J-26-1500"
       },
       "provenance": {
@@ -5200,18 +5363,19 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.664009,
-            "y": 0.692014
+            "x": 0.682,
+            "y": 0.688
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SDU-100 A3",
@@ -5241,7 +5405,7 @@
       "label": "Right kickout hole",
       "physical": {
         "location": "Playfield / under playfield",
-        "notes": "Factory driver Q8; test number 8 is distinct from public 8. Projected onto its own sw37 mechanism; this is not a measured under-playfield coil center.",
+        "notes": "Factory driver Q8; test number 8 is distinct from public 8. Placed at the hole; the coil hangs below the board beside it.",
         "part_number": "J-28-2300"
       },
       "provenance": {
@@ -5259,10 +5423,10 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5270,7 +5434,7 @@
             "y": 0.387614
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SDU-100 A3",
@@ -5300,7 +5464,7 @@
       "label": "Drop bank A reset",
       "physical": {
         "location": "Playfield / under playfield",
-        "notes": "Factory driver Q9; test number 9 is distinct from public 11. Reset actuator projected onto the mean of this bank's three actual target-wall centroids, (14, 15, 16); not a physical coil measurement.",
+        "notes": "Factory driver Q9; test number 9 is distinct from public 11. Placed at the centre of the bank's slot, where the reset bar lifts targets (14, 15, 16); the coil hangs below the board beside it.",
         "part_number": "B-27-2300"
       },
       "provenance": {
@@ -5318,18 +5482,19 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.246341,
-            "y": 0.323847
+            "x": 0.245,
+            "y": 0.324
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SDU-100 A3",
@@ -5359,7 +5524,7 @@
       "label": "Drop bank B reset",
       "physical": {
         "location": "Playfield / under playfield",
-        "notes": "Factory driver Q10; test number 10 is distinct from public 12. Reset actuator projected onto the mean of this bank's three actual target-wall centroids, (22, 23, 24); not a physical coil measurement.",
+        "notes": "Factory driver Q10; test number 10 is distinct from public 12. Placed at the centre of the bank's slot, where the reset bar lifts targets (22, 23, 24); the coil hangs below the board beside it.",
         "part_number": "B-27-2300"
       },
       "provenance": {
@@ -5377,18 +5542,19 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.489613,
-            "y": 0.146625
+            "x": 0.49,
+            "y": 0.146
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SDU-100 A3",
@@ -5418,7 +5584,7 @@
       "label": "Drop bank D reset",
       "physical": {
         "location": "Playfield / under playfield",
-        "notes": "Factory driver Q11; test number 11 is distinct from public 14. Reset actuator projected onto the mean of this bank's three actual target-wall centroids, (38, 39, 40); not a physical coil measurement.",
+        "notes": "Factory driver Q11; test number 11 is distinct from public 14. Placed at the centre of the bank's slot, where the reset bar lifts targets (38, 39, 40); the coil hangs below the board beside it.",
         "part_number": "B-27-2300"
       },
       "provenance": {
@@ -5436,18 +5602,18 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.804345,
-            "y": 0.45599
+            "x": 0.805,
+            "y": 0.456
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SDU-100 A3",
@@ -5477,7 +5643,7 @@
       "label": "Drop bank C reset",
       "physical": {
         "location": "Playfield / under playfield",
-        "notes": "Factory driver Q12; test number 12 is distinct from public 13. Reset actuator projected onto the mean of this bank's three actual target-wall centroids, (30, 31, 32); not a physical coil measurement.",
+        "notes": "Factory driver Q12; test number 12 is distinct from public 13. Placed at the centre of the bank's slot, where the reset bar lifts targets (30, 31, 32); the coil hangs below the board beside it.",
         "part_number": "B-27-2300"
       },
       "provenance": {
@@ -5495,18 +5661,19 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.777027,
-            "y": 0.256183
+            "x": 0.779,
+            "y": 0.256
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SDU-100 A3",
@@ -5536,7 +5703,7 @@
       "label": "Outhole reflex",
       "physical": {
         "location": "Playfield / under playfield",
-        "notes": "Factory driver Q13; test number 13 is distinct from public 9. Projected onto its own Drain mechanism; this is not a measured under-playfield coil center.",
+        "notes": "Factory driver Q13; test number 13 is distinct from public 9. Placed at the centre of the opening through which the arm strikes the ball. The coil lies on the board under the apron beside it. The factory drawing (Stern_1981_Catacomb_Manual.pdf PDF 22) ends callout 13's leader 0.092 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm this placement, which the photographs validate.",
         "part_number": "J-28-2300"
       },
       "provenance": {
@@ -5554,18 +5721,19 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.530816,
-            "y": 0.938011
+            "x": 0.524,
+            "y": 0.939
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SDU-100 A3",
@@ -5595,14 +5763,18 @@
       "label": "Outhole turnstyle",
       "physical": {
         "location": "Playfield / under playfield",
-        "notes": "Factory driver Q14; test number 14 is distinct from public 10. Projected onto its own BallRelease mechanism; this is not a measured under-playfield coil center.",
+        "notes": "Factory driver Q14; test number 14 is distinct from public 10. The turnstyle wheel is at the right end of the ball runway, with the coil below it. Placed at the ball position beside the wheel, which the location drawing confirms.",
         "part_number": "J-28-2300"
       },
       "provenance": {
         "source_refs": [
           "manual.catacomb",
           "schematic.catacomb",
-          "runtime.catacomb"
+          "runtime.catacomb",
+          "photo.catacomb.wired-underside",
+          "photo.catacomb.runway-590900",
+          "photo.catacomb.runway-2506292",
+          "photo.catacomb.runway-2506391"
         ],
         "status": "validated"
       },
@@ -5614,9 +5786,10 @@
               "source_refs": [
                 "table.catacomb",
                 "extraction.catacomb",
-                "script.catacomb"
+                "script.catacomb",
+                "review.catacomb.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5624,7 +5797,7 @@
             "y": 0.866972
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SDU-100 A3",
@@ -5664,6 +5837,10 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "game.on",
+        "flipper.enable"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5672,7 +5849,7 @@
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "internal_nonvisual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -5786,17 +5963,24 @@
       "kind": "relay",
       "label": "Backbox playfield enable",
       "physical": {
-        "location": "Cabinet/backbox",
-        "notes": "Factory driver Q18; test number 18 is distinct from public 20. Runtime20 is sustained backbox enable; p23 shows a relay contact gating the separately wired whip coil. Q18-to-relay-coil harness identification is not fully traced. No relay_gated relationship to the whip is asserted."
+        "location": "Back of the back-box playfield, above the flipper",
+        "notes": "Factory driver Q18; test number 18 is distinct from public 20. Q18 drives a plug-in relay. Photographs show its R-W wire and the BLU-W 43 V feed on the relay's coil, and the red-yellow and black wires of the flipper's return circuit on its contact, as p23 draws them. The ROM holds the output on for the whole back-box phase; the right button then fires the flipper through the closed contact.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.catacomb",
           "schematic.catacomb",
-          "runtime.catacomb"
+          "runtime.catacomb",
+          "photo.catacomb.backbox-relay",
+          "photo.catacomb.backbox-relay-wide",
+          "photo.catacomb.backbox-relay-earlier"
         ],
-        "status": "observed"
+        "status": "validated"
       },
+      "roles": [
+        "cabinet.backbox-toy"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5875,7 +6059,7 @@
       "label": "Right main flipper",
       "physical": {
         "location": "Playfield",
-        "notes": "One dual-winding assembly. The paired synthetic power/held outputs rise together for the full enabled button closure; they do not measure winding current or EOS timing.",
+        "notes": "One dual-winding assembly. Placed at the hole of the flipper shaft. The paired synthetic power/held outputs rise together for the full enabled button closure; they do not measure winding current or EOS timing.",
         "part_number": "J-25-475/34-4500",
         "quantity": 1
       },
@@ -5894,18 +6078,19 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.62071,
-            "y": 0.818378
+            "x": 0.621,
+            "y": 0.818
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -5961,7 +6146,7 @@
       "label": "Left main flipper",
       "physical": {
         "location": "Playfield",
-        "notes": "One dual-winding assembly. The paired synthetic power/held outputs rise together for the full enabled button closure; they do not measure winding current or EOS timing.",
+        "notes": "One dual-winding assembly. Placed at the hole of the flipper shaft. The paired synthetic power/held outputs rise together for the full enabled button closure; they do not measure winding current or EOS timing.",
         "part_number": "J-25-475/34-4500",
         "quantity": 1
       },
@@ -5980,18 +6165,19 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "manual.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.275463,
-            "y": 0.818378
+            "x": 0.276,
+            "y": 0.819
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -6042,7 +6228,7 @@
       "label": "Hard-wired backbox flipper coil",
       "physical": {
         "location": "Backbox",
-        "notes": "Right-button-driven dual-winding coil behind the factory relay contact. No separate MPU pulse callback is asserted.",
+        "notes": "Right-button-driven dual-winding coil behind the factory relay contact. PinMAME publishes no address for its strokes; output 20 only enables it.",
         "part_number": "J-25-600/34-4500",
         "quantity": 1
       },
@@ -6053,6 +6239,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backbox-toy"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6099,10 +6288,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6110,7 +6300,7 @@
             "y": 0.33378
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6126,23 +6316,39 @@
           "value": "2"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 2,
         "group": "pinmame.output.lamp"
       },
       "id": "lamp.scr-q12",
       "kind": "lamp",
-      "label": "Unnamed lamp-driver Q12 load",
+      "label": "Unused lamp driver Q12",
       "physical": {
-        "notes": "Table row omitted, not printed blank or N/U. Drawing reaches J1-19; fitment/meaning unresolved. Render proxies and missing script activity cannot prove a load or non-fitment. Physical harness/socket inspection is required."
+        "notes": "The load table has no row for this output, whose line ends at J1-19. No wire is in that pin on the original lamp driver board of a photographed machine, while its neighbours carry the table's colours. The other rows use up all 54 inserts of the board, and no other bulb hangs on a driver output. In play the ROM never lights it. In attract mode it blinks with 4, 6, 8, 10, 12 and 14: it is the empty place of a block of decoder codes. The light the retained table binds to it, near the left apron, is the table's own."
       },
       "provenance": {
         "source_refs": [
           "schematic.catacomb",
-          "script.catacomb"
+          "script.catacomb",
+          "runtime.catacomb",
+          "photo.catacomb.lamp-driver-harness",
+          "photo.catacomb.bare-underside",
+          "photo.catacomb.bare-top"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.catacomb",
+            "photo.catacomb.lamp-driver-harness",
+            "runtime.catacomb"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6185,10 +6391,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6196,7 +6406,7 @@
             "y": 0.466113
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6240,10 +6450,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6251,7 +6463,7 @@
             "y": 0.310746
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6295,10 +6507,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6306,7 +6522,7 @@
             "y": 0.569018
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6350,10 +6566,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6361,7 +6579,7 @@
             "y": 0.200326
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6405,10 +6623,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6416,7 +6638,7 @@
             "y": 0.466314
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6460,10 +6682,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6471,7 +6695,7 @@
             "y": 0.301638
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6515,10 +6739,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6526,7 +6754,7 @@
             "y": 0.569058
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6570,10 +6798,13 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6581,7 +6812,7 @@
             "y": 0.49448
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6625,10 +6856,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6636,7 +6869,7 @@
             "y": 0.816844
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6680,10 +6913,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6691,7 +6926,7 @@
             "y": 0.757003
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6727,6 +6962,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6780,10 +7018,13 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6791,7 +7032,7 @@
             "y": 0.637303
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6817,7 +7058,7 @@
       "label": "Spinner 1000 Point Lamp Top",
       "physical": {
         "location": "Playfield",
-        "notes": "Factory IC/code U1/1110, pin16; one named circuit, not a render-object count. Connector block says TO BACK BOX, but the named insert and physical photographs put this load on the playfield; connector routing is not physical-location authority.",
+        "notes": "Factory IC/code U1/1110, pin16; one named circuit, not a render-object count. Connector block says TO BACK BOX, but the named insert and physical photographs put this load on the playfield; connector routing is not physical-location authority. The three spinner inserts stand in a row beside the spinner; the sheet's TOP is the rear one and BOTTOM the front one.",
         "part_number": "8A-101 (#44)",
         "quantity": 1
       },
@@ -6835,10 +7076,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6846,7 +7088,7 @@
             "y": 0.441464
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6890,10 +7132,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6901,7 +7145,7 @@
             "y": 0.180484
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -6945,10 +7189,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6956,7 +7201,7 @@
             "y": 0.045996
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7000,10 +7245,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7011,7 +7260,7 @@
             "y": 0.499496
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7055,10 +7304,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7066,7 +7316,7 @@
             "y": 0.363473
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7110,10 +7360,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7121,7 +7375,7 @@
             "y": 0.534766
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7165,10 +7419,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7176,7 +7432,7 @@
             "y": 0.186455
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7220,10 +7476,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7231,7 +7491,7 @@
             "y": 0.499787
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7275,10 +7535,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7286,7 +7547,7 @@
             "y": 0.251391
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7330,10 +7591,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7341,7 +7606,7 @@
             "y": 0.534694
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7385,10 +7650,13 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7396,7 +7664,7 @@
             "y": 0.441538
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7440,10 +7708,13 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7451,7 +7722,7 @@
             "y": 0.658714
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7495,10 +7766,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7506,7 +7778,7 @@
             "y": 0.252355
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7522,23 +7794,39 @@
           "value": "29"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 29,
         "group": "pinmame.output.lamp"
       },
       "id": "lamp.scr-q15",
       "kind": "lamp",
-      "label": "Unnamed lamp-driver Q15 load",
+      "label": "Unused lamp driver Q15",
       "physical": {
-        "notes": "Table row omitted, not printed blank or N/U. Drawing reaches J2-23; fitment/meaning unresolved. Render proxies and missing script activity cannot prove a load or non-fitment. Physical harness/socket inspection is required."
+        "notes": "The load table has no row for this output, whose line ends at J2-23. No wire is in that pin on the original lamp driver board of a photographed machine, while its neighbours carry the table's colours. The other rows use up all 54 inserts of the board, and no other bulb hangs on a driver output. The ROM drives it only in its own lamp test, never in attract mode or play."
       },
       "provenance": {
         "source_refs": [
           "schematic.catacomb",
-          "script.catacomb"
+          "script.catacomb",
+          "runtime.catacomb",
+          "photo.catacomb.lamp-driver-harness",
+          "photo.catacomb.bare-underside",
+          "photo.catacomb.bare-top"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.catacomb",
+            "photo.catacomb.lamp-driver-harness",
+            "runtime.catacomb"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7581,10 +7869,13 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7592,7 +7883,7 @@
             "y": 0.636054
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7618,7 +7909,7 @@
       "label": "Spinner 1000 Point Lamp Middle",
       "physical": {
         "location": "Playfield",
-        "notes": "Factory IC/code U2/1110, pin16; one named circuit, not a render-object count. Connector block says TO BACK BOX, but the named insert and physical photographs put this load on the playfield; connector routing is not physical-location authority.",
+        "notes": "Factory IC/code U2/1110, pin16; one named circuit, not a render-object count. Connector block says TO BACK BOX, but the named insert and physical photographs put this load on the playfield; connector routing is not physical-location authority. The three spinner inserts stand in a row beside the spinner; the sheet's TOP is the rear one and BOTTOM the front one.",
         "part_number": "8A-101 (#44)",
         "quantity": 1
       },
@@ -7636,10 +7927,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7647,7 +7939,7 @@
             "y": 0.420094
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7691,10 +7983,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7702,7 +7996,7 @@
             "y": 0.27195
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7746,10 +8040,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7757,7 +8052,7 @@
             "y": 0.480213
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7801,10 +8096,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7812,7 +8111,7 @@
             "y": 0.466324
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7856,10 +8155,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7867,7 +8167,7 @@
             "y": 0.355755
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7911,10 +8211,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7922,7 +8226,7 @@
             "y": 0.568834
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -7966,10 +8270,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7977,7 +8283,7 @@
             "y": 0.160214
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8021,10 +8327,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8032,7 +8342,7 @@
             "y": 0.465951
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8076,10 +8386,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8087,7 +8398,7 @@
             "y": 0.240517
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8131,10 +8442,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8142,7 +8457,7 @@
             "y": 0.569171
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8186,10 +8501,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8197,7 +8513,7 @@
             "y": 0.434632
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8241,10 +8557,13 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8252,7 +8571,7 @@
             "y": 0.691257
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8296,10 +8615,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8307,7 +8628,7 @@
             "y": 0.221961
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8343,6 +8664,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8396,10 +8720,13 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8407,7 +8734,7 @@
             "y": 0.658744
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8433,7 +8760,7 @@
       "label": "Spinner 1000 Point Lamp Bottom",
       "physical": {
         "location": "Playfield",
-        "notes": "Factory IC/code U3/1110, pin16; one named circuit, not a render-object count. Connector block says TO BACK BOX, but the named insert and physical photographs put this load on the playfield; connector routing is not physical-location authority.",
+        "notes": "Factory IC/code U3/1110, pin16; one named circuit, not a render-object count. Connector block says TO BACK BOX, but the named insert and physical photographs put this load on the playfield; connector routing is not physical-location authority. The three spinner inserts stand in a row beside the spinner; the sheet's TOP is the rear one and BOTTOM the front one.",
         "part_number": "8A-101 (#44)",
         "quantity": 1
       },
@@ -8451,10 +8778,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8462,7 +8791,7 @@
             "y": 0.398805
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8506,10 +8835,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8517,7 +8847,7 @@
             "y": 0.464951
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8561,10 +8891,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8572,7 +8904,7 @@
             "y": 0.045975
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8616,10 +8948,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8627,7 +8963,7 @@
             "y": 0.499651
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8671,10 +9007,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8682,7 +9019,7 @@
             "y": 0.303488
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8726,10 +9063,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8737,7 +9078,7 @@
             "y": 0.534455
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8781,10 +9122,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8792,7 +9135,7 @@
             "y": 0.174712
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8836,10 +9179,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8847,7 +9194,7 @@
             "y": 0.499451
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8891,10 +9238,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8902,7 +9250,7 @@
             "y": 0.291142
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -8946,10 +9294,14 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "photo.catacomb.second-underside-rear",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8957,7 +9309,7 @@
             "y": 0.534562
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -9001,10 +9353,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9012,7 +9365,7 @@
             "y": 0.487864
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -9056,10 +9409,13 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9067,7 +9423,7 @@
             "y": 0.723933
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -9111,10 +9467,13 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9122,7 +9481,7 @@
             "y": 0.615208
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -9158,6 +9517,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9211,10 +9573,13 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9222,7 +9587,7 @@
             "y": 0.656574
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "LDA-100 A5",
@@ -9258,6 +9623,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9277,7 +9645,12 @@
       }
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "A2J1-8"
+        }
+      ],
       "availability": "used",
       "binding": {
         "device": 1,
@@ -9285,15 +9658,27 @@
       },
       "id": "gi.transformer-illumination",
       "kind": "gi",
-      "label": "Transformer-fed general illumination",
+      "label": "Playfield general illumination",
       "physical": {
-        "location": "Playfield, backbox and coin door",
-        "notes": "23 actual modeled playfield bulb meshes are retained as observations. This is not the factory total: star/button and lower-post illumination plus hidden/apron, backbox and coin-door sockets are not fully inventoried. No total quantity is asserted."
+        "location": "Playfield",
+        "notes": "21 bulbs stand in drilled holes under the plastics and red lane guides and behind the drop-target banks, and one is in the cap of each thumper bumper. Photographs show a bulb or its socket at every one of these holes. No lamp row names any of them. The star button is unlit: its button does not glow on lit machines and no underside shows a socket there, so the retained table's glow under it is not a bulb. The playfield sheet prints 6 VAC and the transformer sheet a 7.3 VAC winding. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power.",
+        "quantity": 23
       },
       "provenance": {
         "source_refs": [
           "schematic.catacomb",
-          "photos.catacomb"
+          "photo.catacomb.stripped-top",
+          "photo.catacomb.unpopulated-top",
+          "photo.catacomb.gallery-rear",
+          "photo.catacomb.lit-lanes",
+          "photo.catacomb.lit-rear",
+          "photo.catacomb.lit-front",
+          "photo.catacomb.lit-top",
+          "photo.catacomb.wired-underside",
+          "photo.catacomb.second-underside-front",
+          "photo.catacomb.second-underside-rear",
+          "table.catacomb",
+          "controller-profile.pinmame-stern-mpu200"
         ],
         "status": "validated"
       },
@@ -9304,10 +9689,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9319,10 +9706,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9334,10 +9723,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9349,10 +9739,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9364,10 +9756,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9379,10 +9772,13 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.wired-underside",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9394,10 +9790,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9409,10 +9806,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9424,10 +9822,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9439,10 +9838,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.wired-underside",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9454,10 +9854,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9469,10 +9870,12 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "photo.catacomb.second-underside-front",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9484,10 +9887,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9499,10 +9903,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9514,10 +9919,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9529,10 +9935,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9544,10 +9951,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9559,10 +9967,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9574,10 +9983,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9589,10 +9999,10 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9604,10 +10014,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9619,10 +10030,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9634,10 +10046,11 @@
             "provenance": {
               "source_refs": [
                 "table.catacomb",
-                "extraction.catacomb",
-                "script.catacomb"
+                "photo.catacomb.bare-underside",
+                "photo.catacomb.bare-top",
+                "schematic.catacomb"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9645,14 +10058,160 @@
             "y": 0.396528
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
+        "board": "TA-100 rectifier board A2",
         "nominal_voltage_v": 6,
         "power_connection": "A2J1-8",
         "power_wire": "W",
         "return_connection": "A2J1-1",
         "return_wire": "R",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "A2J3-11"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 2,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-j3-11",
+      "kind": "gi",
+      "label": "Back-box general illumination, feed J3-11",
+      "physical": {
+        "location": "Back-box light panel",
+        "notes": "One of the two feeds of the light panel, drawn at 5.9 VAC on the standard wiring diagram. The retained sheets print no wire colours for it. No source gives the number of bulbs or says which feed lights which of them. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.catacomb",
+          "photos.catacomb",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.catacomb"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "TA-100 rectifier board A2",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J3-11",
+        "return_connection": "A2J3-2",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "A2J3-10"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 3,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-j3-10",
+      "kind": "gi",
+      "label": "Back-box general illumination, feed J3-10",
+      "physical": {
+        "location": "Back-box light panel",
+        "notes": "The other feed of the light panel, drawn at 5.9 VAC on the standard wiring diagram, which prints its bus as `A2 -10` and its return as `A3J3-1`; the connector list puts the bus on A2J3 pin 10 and the return on A2J3 pin 1. The retained sheets print no wire colours for it. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.catacomb",
+          "photos.catacomb",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.catacomb"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "TA-100 rectifier board A2",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J3-10",
+        "return_connection": "A2J3-1",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "A2J2-1"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 4,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.coin-door",
+      "kind": "gi",
+      "label": "Coin-door general illumination",
+      "physical": {
+        "location": "Coin door",
+        "notes": "The cabinet sheet names the load `FRONT DOOR LITES` and gives no number of bulbs. The transformer sheet feeds the bus from its 7.3 VAC winding. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.catacomb",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.coin-door"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.catacomb"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "TA-100 rectifier board A2",
+        "nominal_voltage_v": 7.3,
+        "power_connection": "A2J2-1",
+        "power_wire": "Y-B",
+        "return_connection": "A2J2-5",
+        "return_wire": "G-R",
         "voltage_type": "ac"
       }
     }
@@ -9683,6 +10242,22 @@
         "status": "validated"
       },
       "source": "device.main-flipper-enable-relay"
+    },
+    {
+      "destination": "device.backbox-whip-coil",
+      "id": "relationship.backbox-enable-whip",
+      "kind": "relay_gated",
+      "provenance": {
+        "source_refs": [
+          "manual.catacomb",
+          "schematic.catacomb",
+          "photo.catacomb.backbox-relay",
+          "photo.catacomb.backbox-relay-wide",
+          "photo.catacomb.backbox-relay-earlier"
+        ],
+        "status": "validated"
+      },
+      "source": "device.backbox-playfield-enable"
     }
   ],
   "schema_version": 2,
@@ -9709,7 +10284,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern.catacomb.1981/backbox-flipper-wiring.md",
           "reviewed": true,
-          "sha256": "160eecf7dc93a06e6fb55a60a9786ee5fae42de1a4414e0750b860bb5095ffd8",
+          "sha256": "84b1e500fa8e812d80de1fdfc8dbd82550460420484e37b6782406de77bf52be",
           "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
         },
         {
@@ -9747,7 +10322,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern.catacomb.1981/lamp-driver.md",
           "reviewed": true,
-          "sha256": "cbb9a545cd3efd1863265277baab216d2299bb565056008e19f9014563ada27a",
+          "sha256": "1bb72e748ebdc17d01a75530ee7fb465c6d79a21aa068808485de9668a17ee38",
           "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
         },
         {
@@ -9759,7 +10334,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern.catacomb.1981/schematics.md",
           "reviewed": true,
-          "sha256": "871a64357ecd745bd7e493f9cafa7a28f1bb7753b74cb672dfbef7bc6a54e504",
+          "sha256": "73a29f6d77986a594aebf776f5b4c8402fafc6a849b328ef323cad79128cc0c7",
           "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
         },
         {
@@ -9772,6 +10347,15 @@
           "path": "evidence/excerpts/stern.catacomb.1981/mpu-nmi.md",
           "reviewed": true,
           "sha256": "bb939c67f15b38e9ac7bd28217ead1c772a1ea2e0dc20ea20846509985d08534",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        },
+        {
+          "id": "excerpt.catacomb.general-illumination",
+          "locator": "PDF1, 2, 3 and 10: every general-illumination feed and the A2 connector lists",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/general-illumination.md",
+          "reviewed": true,
+          "sha256": "4c05f20b585bd506ec0063dba755076925ad4ed06a1e9a58b8387a2ceffd8114",
           "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
         },
         {
@@ -9816,7 +10400,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern.catacomb.1981/vpx-runtime.md",
           "reviewed": true,
-          "sha256": "ed38177f6f7525671232ea8e003cdb54043d0db9cfa8db5fc2b7533a77bc0c6a",
+          "sha256": "05aca160fc5d635846d8fa47535d6038d301acc93c4b0ad62e181813edaaceaf",
           "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
         }
       ],
@@ -9839,7 +10423,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern.catacomb.1981/vpx-runtime.md",
           "reviewed": true,
-          "sha256": "ed38177f6f7525671232ea8e003cdb54043d0db9cfa8db5fc2b7533a77bc0c6a",
+          "sha256": "05aca160fc5d635846d8fa47535d6038d301acc93c4b0ad62e181813edaaceaf",
           "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
         }
       ],
@@ -9861,7 +10445,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern.catacomb.1981/vpx-runtime.md",
           "reviewed": true,
-          "sha256": "ed38177f6f7525671232ea8e003cdb54043d0db9cfa8db5fc2b7533a77bc0c6a",
+          "sha256": "05aca160fc5d635846d8fa47535d6038d301acc93c4b0ad62e181813edaaceaf",
           "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
         }
       ],
@@ -9957,7 +10541,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern.catacomb.1981/vpx-runtime.md",
           "reviewed": true,
-          "sha256": "ed38177f6f7525671232ea8e003cdb54043d0db9cfa8db5fc2b7533a77bc0c6a",
+          "sha256": "05aca160fc5d635846d8fa47535d6038d301acc93c4b0ad62e181813edaaceaf",
           "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
         }
       ],
@@ -9986,9 +10570,465 @@
       "id": "photos.catacomb",
       "kind": "human_review",
       "license": "NOASSERTION; photographs retained locally only",
-      "locator": "review-artifacts/catacomb-1981/photo-research/parts-ad-manifest.json gives original image URLs/times/hashes; ad168655 photos0/1/7/8/11; IPDB469 image49161; actual primary visual inspection, not a complete socket survey",
+      "locator": "review-artifacts/catacomb-1981/photo-research/parts-ad-manifest.json gives original image URLs/times/hashes; ad168655 photos0/1/7/8/11; IPDB469 image49161; actual primary visual inspection, the first review of the machine's photographs",
       "sha256": "5ab8df5682a7466162b1041977df58194e4886db6a3320975d24b8aac7848f21",
       "uri": "https://pinside.com/pinball/forum/topic/catacomb-1"
+    },
+    {
+      "acquired_at": "2026-12-25T00:57:34Z",
+      "attribution": "Pinside market ad 197669",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.photo-register",
+          "locator": "Positions of the openings, slots and sockets",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/photo-register.md",
+          "reviewed": true,
+          "sha256": "7b407831a5ae1d0737efd6d631cfd07d8cb7bfb1456074b7860b05ee3af94398",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.bare-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 4410473: A new reproduction playfield from below, bare. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-4410473.jpg.",
+      "original_filename": "pinside-4410473.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "391df5ab1f8002232c9c3e59fcfa97acdd26ea9fd47854a7fc033a345711e444",
+      "uri": "https://pinside.com/pinball/forum/topic/new-stern-catacomb-playfield-by-mirco"
+    },
+    {
+      "acquired_at": "2026-12-25T00:57:40Z",
+      "attribution": "Pinside user robm",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.photo-register",
+          "locator": "Positions of the openings, slots and sockets",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/photo-register.md",
+          "reviewed": true,
+          "sha256": "7b407831a5ae1d0737efd6d631cfd07d8cb7bfb1456074b7860b05ee3af94398",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.bare-top",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 5053891: An original playfield from above, stripped and sanded. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-5053891.jpg.",
+      "original_filename": "pinside-5053891.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "771c87761742917e992dd5d663bc3617dbb11d0ddc58b5fb93e101a20a8ca9f6",
+      "uri": "https://pinside.com/pinball/forum/topic/catacomb-club/page/32#post-9373609"
+    },
+    {
+      "acquired_at": "2026-11-06T09:03:43.635072+00:00",
+      "attribution": "Pinside user Chicanelane",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.photo-register",
+          "locator": "Positions of the openings, slots and sockets",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/photo-register.md",
+          "reviewed": true,
+          "sha256": "7b407831a5ae1d0737efd6d631cfd07d8cb7bfb1456074b7860b05ee3af94398",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.wired-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture ad168655-1: An original playfield from below, complete with wires and mechanisms. Retained as review-artifacts/catacomb-1981/photo-research/pinside-ad168655-1.jpg.",
+      "original_filename": "pinside-ad168655-1.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "a132036e193cd5a603d1435e2e7912c45d2d4e56839d8f600d5d1ae6ec18fd3b",
+      "uri": "https://pinside.com/pinball/forum/topic/catacomb-1"
+    },
+    {
+      "acquired_at": "2026-12-25T00:58:06Z",
+      "attribution": "Pinside market ad 225563",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.photo-register",
+          "locator": "Positions of the openings, slots and sockets",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/photo-register.md",
+          "reviewed": true,
+          "sha256": "7b407831a5ae1d0737efd6d631cfd07d8cb7bfb1456074b7860b05ee3af94398",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.second-underside-front",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 5090068: The front part of a second complete playfield from below. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-5090068.jpg.",
+      "original_filename": "pinside-5090068.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "d28ed821bd7b5bf1287f94f7100c683f0151508a32e9e52163ee0cd5e9f625a7",
+      "uri": "https://pinside.com/pinball/forum/topic/for-sale-beautiful-huo-catacomb-for-in-sav"
+    },
+    {
+      "acquired_at": "2026-12-25T00:58:03Z",
+      "attribution": "Pinside market ad 225563",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.photo-register",
+          "locator": "Positions of the openings, slots and sockets",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/photo-register.md",
+          "reviewed": true,
+          "sha256": "7b407831a5ae1d0737efd6d631cfd07d8cb7bfb1456074b7860b05ee3af94398",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.second-underside-rear",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 5090067: The rear part of a second complete playfield from below. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-5090067.jpg.",
+      "original_filename": "pinside-5090067.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "deda5cd50ba4bfe6ecccf8e08a0bf3ecd4f12bd9dc2b45b4e40649bfd9c570d3",
+      "uri": "https://pinside.com/pinball/forum/topic/for-sale-beautiful-huo-catacomb-for-in-sav"
+    },
+    {
+      "acquired_at": "2026-12-25T00:59:24Z",
+      "attribution": "Pinside market ad 225563",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.playfield-photographs",
+          "locator": "What the photographs show of lamps, illumination, relay and runway",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "942b2b188de11002e66addd42c488b609ef55f86cbbc173d2386e6cb0d0f4c18",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.lamp-driver-harness",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 5090064: The lamp driver board of the second machine with its harness: J1 pins 22 to 19 and J2 pin 23 carry no wire. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-5090064.jpg.",
+      "original_filename": "pinside-5090064.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "95bfea495fadecd990c54781eeab8dba081cc649eaefdc0f005e17f987bbee3f",
+      "uri": "https://pinside.com/pinball/forum/topic/for-sale-beautiful-huo-catacomb-for-in-sav"
+    },
+    {
+      "acquired_at": "2026-12-25T00:58:13Z",
+      "attribution": "Pinside user cottonm4",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.playfield-photographs",
+          "locator": "What the photographs show of lamps, illumination, relay and runway",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "942b2b188de11002e66addd42c488b609ef55f86cbbc173d2386e6cb0d0f4c18",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.backbox-relay",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 3122616: The relay on the back of the back-box playfield: coil and contact wires. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-3122616.jpg.",
+      "original_filename": "pinside-3122616.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "ffe46600d10ab6c1f9c05d8a42eb820db45a3515b55afee9f751edcec2bfc9a7",
+      "uri": "https://pinside.com/pinball/forum/topic/catacomb-club/page/27#post-7235215"
+    },
+    {
+      "acquired_at": "2026-12-25T00:58:09Z",
+      "attribution": "Pinside user cottonm4",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.playfield-photographs",
+          "locator": "What the photographs show of lamps, illumination, relay and runway",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "942b2b188de11002e66addd42c488b609ef55f86cbbc173d2386e6cb0d0f4c18",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.backbox-relay-wide",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 3122615: The same relay with the flipper coil below it. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-3122615.jpg.",
+      "original_filename": "pinside-3122615.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "711e48117aab50de53fcf205fd1253473d592182810c1534fecc2e9dc808c9d7",
+      "uri": "https://pinside.com/pinball/forum/topic/catacomb-club/page/27#post-7235215"
+    },
+    {
+      "acquired_at": "2026-12-25T00:58:19Z",
+      "attribution": "Pinside user cottonm4",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.playfield-photographs",
+          "locator": "What the photographs show of lamps, illumination, relay and runway",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "942b2b188de11002e66addd42c488b609ef55f86cbbc173d2386e6cb0d0f4c18",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.backbox-relay-earlier",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 1805077: The relay and the flipper coil without cable tags, same contributor. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-1805077.jpg.",
+      "original_filename": "pinside-1805077.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "147f162e2f13c79a39c7ff009da23aec94f5ba0bf1e151d20fdee3a476e2c617",
+      "uri": "https://pinside.com/pinball/forum/topic/catacomb-club/page/17#post-5320949"
+    },
+    {
+      "acquired_at": "2026-12-25T00:57:49Z",
+      "attribution": "Pinside user The_Director",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.playfield-photographs",
+          "locator": "What the photographs show of lamps, illumination, relay and runway",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "942b2b188de11002e66addd42c488b609ef55f86cbbc173d2386e6cb0d0f4c18",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.stripped-top",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 2163198: A partly stripped original playfield with twelve illumination bulbs standing in their holes. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-2163198.jpg.",
+      "original_filename": "pinside-2163198.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "9dafbe4b2f44cffa4df4dff40440cf0969f451dea4b05f9f91d3151ca24f4177",
+      "uri": "https://pinside.com/pinball/forum/topic/catacomb-club/page/23#post-5912509"
+    },
+    {
+      "acquired_at": "2026-12-25T01:02:47Z",
+      "attribution": "Pinside user FLASHBALL",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.playfield-photographs",
+          "locator": "What the photographs show of lamps, illumination, relay and runway",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "942b2b188de11002e66addd42c488b609ef55f86cbbc173d2386e6cb0d0f4c18",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.unpopulated-top",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 2551173: An original machine without plastics and with the apron cards in place. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-2551173.jpg.",
+      "original_filename": "pinside-2551173.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "dc6c5d6ba878e78f53ed385ee4f3c96e7dce82b1713d26ab342c093349995f03",
+      "uri": "https://pinside.com/pinball/forum/topic/catacomb-club/page/25#post-6486434"
+    },
+    {
+      "acquired_at": "2026-11-06T08:59:29.188179+00:00",
+      "attribution": "Pinside gallery contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.playfield-photographs",
+          "locator": "What the photographs show of lamps, illumination, relay and runway",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "942b2b188de11002e66addd42c488b609ef55f86cbbc173d2386e6cb0d0f4c18",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.gallery-rear",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 21373: The rear of a playfield without plastics. Retained as review-artifacts/catacomb-1981/photo-research/pinside-21373.jpg.",
+      "original_filename": "pinside-21373.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "9e275fffb94862c5b51eede192cea79990b807dd10c9a2952d3b07bb4d20aed0",
+      "uri": "https://pinside.com/pinball/machine/catacomb/gallery"
+    },
+    {
+      "acquired_at": "2026-11-06T08:59:25.025825+00:00",
+      "attribution": "Pinside gallery contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.playfield-photographs",
+          "locator": "What the photographs show of lamps, illumination, relay and runway",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "942b2b188de11002e66addd42c488b609ef55f86cbbc173d2386e6cb0d0f4c18",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.lit-lanes",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 22160: Lit red lane guides at the rear. Retained as review-artifacts/catacomb-1981/photo-research/pinside-22160.jpg.",
+      "original_filename": "pinside-22160.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "1cf98a5877e8b400c79a5b570e10497bbc65c4ca9a4861c578e74ade8878625c",
+      "uri": "https://pinside.com/pinball/machine/catacomb/gallery"
+    },
+    {
+      "acquired_at": "2026-12-25T01:15:45Z",
+      "attribution": "Pinside market ad 116748",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.playfield-photographs",
+          "locator": "What the photographs show of lamps, illumination, relay and runway",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "942b2b188de11002e66addd42c488b609ef55f86cbbc173d2386e6cb0d0f4c18",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.lit-rear",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 2463353: The rear half of a lit machine. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-2463353.jpg.",
+      "original_filename": "pinside-2463353.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "f04f4eb211815373405505f13ec78a32a8a024249a70835b3e8630de954e7f55",
+      "uri": "https://pinside.com/pinball/forum/topic/for-sale-catacomb-12"
+    },
+    {
+      "acquired_at": "2026-12-25T01:15:42Z",
+      "attribution": "Pinside market ad 116748",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.playfield-photographs",
+          "locator": "What the photographs show of lamps, illumination, relay and runway",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "942b2b188de11002e66addd42c488b609ef55f86cbbc173d2386e6cb0d0f4c18",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.lit-front",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 2463344: The same machine, second view. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-2463344.jpg.",
+      "original_filename": "pinside-2463344.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "c10f2623b78bb4c93cd3a1a6447ca09964c50b7c2b09b3dd37765c749e448df8",
+      "uri": "https://pinside.com/pinball/forum/topic/for-sale-catacomb-12"
+    },
+    {
+      "acquired_at": "2026-12-25T01:15:52Z",
+      "attribution": "Pinside user Quicksilver1",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.playfield-photographs",
+          "locator": "What the photographs show of lamps, illumination, relay and runway",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "942b2b188de11002e66addd42c488b609ef55f86cbbc173d2386e6cb0d0f4c18",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.lit-top",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 4993713: A lit machine from above. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-4993713.png.",
+      "original_filename": "pinside-4993713.png",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "306e8471392f883eba4b437e6f727360cc03cdd51baa5d356bf67c4c0aba657c",
+      "uri": "https://pinside.com/pinball/forum/topic/catacomb-club/page/30#post-9313053"
+    },
+    {
+      "acquired_at": "2026-12-25T00:59:12Z",
+      "attribution": "Pinside user edcianci",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.playfield-photographs",
+          "locator": "What the photographs show of lamps, illumination, relay and runway",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "942b2b188de11002e66addd42c488b609ef55f86cbbc173d2386e6cb0d0f4c18",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.runway-590900",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 590900: The underside of a powered machine with the runway contacts and the turnstyle coil. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-590900.jpg.",
+      "original_filename": "pinside-590900.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "9859e7b1b14532759c498c9af3b4716a85b25fb3025b79ca5394c423f6185fb2",
+      "uri": "https://pinside.com/pinball/forum/topic/for-sale-catacomb-stern-1981-1982#post-2842954"
+    },
+    {
+      "acquired_at": "2026-12-25T01:02:38Z",
+      "attribution": "Pinside user kickabit",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.playfield-photographs",
+          "locator": "What the photographs show of lamps, illumination, relay and runway",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "942b2b188de11002e66addd42c488b609ef55f86cbbc173d2386e6cb0d0f4c18",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.runway-2506292",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 2506292: The ball runway, turnstyle wheel and out-hole reflex coil with the apron off. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-2506292.jpg.",
+      "original_filename": "pinside-2506292.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "81267fc77d23f592aa0dae9b52fcaf3a449d0dc3a80030dd5cc34eaab68e44fa",
+      "uri": "https://pinside.com/pinball/forum/topic/catacomb-club/page/25#post-6419008"
+    },
+    {
+      "acquired_at": "2026-12-25T01:02:44Z",
+      "attribution": "Pinside user TheLaw",
+      "excerpts": [
+        {
+          "id": "excerpt.catacomb.playfield-photographs",
+          "locator": "What the photographs show of lamps, illumination, relay and runway",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.catacomb.1981/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "942b2b188de11002e66addd42c488b609ef55f86cbbc173d2386e6cb0d0f4c18",
+          "transcribed_by": "Curator transcription, checked against retained source text and rendered drawings"
+        }
+      ],
+      "id": "photo.catacomb.runway-2506391",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside picture 2506391: The ball runway with two balls at the turnstyle wheel. Retained as review-artifacts/catacomb-1981/placement-2026-12-25/photos/pinside-2506391.jpg.",
+      "original_filename": "pinside-2506391.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "5fd68a2cc3d175f33e76b0ca58e319b6168a776cf696238b0ab55826e12d03c6",
+      "uri": "https://pinside.com/pinball/forum/topic/catacomb-club/page/25#post-6419194"
+    },
+    {
+      "attribution": "pinmame-game-defs contributors",
+      "id": "review.catacomb.drawing-callouts",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Factory location-drawing callout check of the manual's switch drawing (PDF page 19) and solenoid drawing (PDF page 22): every callout transcribed independently from gridded tiles of 216 dpi renders without table data, verified by overlay, with per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads, overlays and tiles are retained under external:pinmame-review-artifacts/catacomb-1981/placement-2026-12-25/callouts with a pinned manifest.",
+      "rights": "NOASSERTION",
+      "sha256": "6b752912524756d1e04c651c1fc6908c7ab3c4c14c7d1e1fb4bca6d61632d4fa",
+      "uri": "internal:tools/seeds/stern/catacomb-1981-callouts.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "controller-profile.pinmame-stern-mpu200",
+      "kind": "human_review",
+      "license": "MIT",
+      "locator": "Stern MPU-200 controller profile: matrix 1-40, diagnostics, option switches 1-32, decoder and continuous solenoids, discrete SCR lamps, physical direct inputs and uncontrolled G.I. strings 1-4",
+      "revision": "repository",
+      "uri": "internal:controllers/pinmame/stern-mpu200.json"
     }
   ]
 }

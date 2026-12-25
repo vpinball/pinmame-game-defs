@@ -18,7 +18,6 @@ from pinmame_game_defs.validation import validate_machine
 
 ROOT = Path(__file__).resolve().parents[1]
 MANUAL_PHYSICAL_TO_PUBLIC = dict(enumerate((2,1,6,7,3,4,5,8,11,12,14,13,9,10,19,15,17,20,18),1))
-EXPECTED_MISSING = ['output_semantics', 'mechanism_behavior', 'spatial_placement']
 SEGMENT_DIGITS = {0x3f:'0',0x06:'1',0x5b:'2',0x4f:'3',0x66:'4',0x6d:'5',0x7d:'6',0x07:'7',0x7f:'8',0x6f:'9',0:' '}
 
 
@@ -124,7 +123,7 @@ class CanonicalTests(unittest.TestCase):
         self.assertEqual({x['definition'] for x in claims},{curator.DEFINITION.as_posix()})
 
     def test_full_legal_address_disposition(self):
-        self.assertEqual(tuple(len(self.definition[k]) for k in ('inputs','outputs','displays','mechanisms')),(84,85,6,17))
+        self.assertEqual(tuple(len(self.definition[k]) for k in ('inputs','outputs','displays','mechanisms')),(84,88,6,17))
         self.assertEqual(set(self.inputs),{-7,-6,-5}|set(range(1,41))|set(range(81,85)))
         self.assertEqual(set(self.coils),set(range(1,16))|set(range(17,21))|set(range(45,49)))
         self.assertEqual(set(self.lamps),{n for n in range(1,64) if n%16})
@@ -190,25 +189,29 @@ class CanonicalTests(unittest.TestCase):
             self.assertIn({'namespace':'manual.self-test','value':str(physical)},self.coils[public]['aliases'])
         self.assertEqual(self.coils[19]['wiring'], {'board':'SDU-100 A3', 'driver_transistor':'Q15'})
         self.assertIn('on-board K1', self.coils[19]['physical']['notes'])
-        self.assertEqual(self.coils[20]['provenance']['status'],'observed')
-        self.assertNotIn('device.backbox-whip-coil',{r['destination'] for r in self.definition['relationships']})
+        self.assertEqual(self.coils[20]['wiring']['control_wire'],'R-W')
+        self.assertTrue(set(curator.RELAY) <= set(self.coils[20]['provenance']['source_refs']))
+        self.assertEqual({(r['source'],r['kind']) for r in self.definition['relationships'] if r['destination']=='device.backbox-whip-coil'},
+                         {('device.backbox-playfield-enable','relay_gated')})
 
     def test_lamp_semantics_from_independent_distinctive_rows(self):
         labels={1:'bank a lamp',17:'bank b lamp',33:'bank c lamp',49:'bank d lamp',3:'green 14',19:'blue 9',35:'amber 1',51:'red 6',
                 15:'spinner 1000 point lamp top',31:'spinner 1000 point lamp middle',47:'spinner 1000 point lamp bottom',
                 14:'left return lane',30:'right return lane',46:'left out lane',62:'right out lane',13:'high score',45:'game over',61:'tilt',63:'match'}
         for n,part in labels.items():self.assertIn(part,self.lamps[n]['label'].lower())
-        self.assertEqual({n for n,d in self.lamps.items() if d['availability']=='unknown'},{2,29})
+        self.assertEqual({n for n,d in self.lamps.items() if d['availability']!='used'},{2,29})
         self.assertEqual(self.lamps[2]['wiring']['control_connection'],'A5J1-19')
         self.assertEqual(self.lamps[29]['wiring']['control_connection'],'A5J2-23')
         for n in (2,29):
-            self.assertNotIn('spatial',self.lamps[n])
+            self.assertEqual(self.lamps[n]['availability'],'unused')
+            self.assertEqual(self.lamps[n]['spatial']['reason'],'unused')
+            self.assertIn('photo.catacomb.lamp-driver-harness',self.lamps[n]['provenance']['source_refs'])
             self.assertNotIn('quantity',self.lamps[n]['physical'])
         self.assertEqual(self.lamps[11]['physical']['quantity'],2)
         self.assertEqual(len(self.lamps[11]['spatial']['placements']),1)
         for n in (13,45,61,63):self.assertEqual(self.lamps[n]['spatial']['reason'],'cabinet_or_service')
 
-    def test_mechanism_ownership_references_and_gi_open_inventory(self):
+    def test_mechanism_ownership_and_references(self):
         owners={}
         for m in self.definition['mechanisms']:
             for identifier in m['actuators']:
@@ -219,11 +222,19 @@ class CanonicalTests(unittest.TestCase):
         banks=[m for m in self.definition['mechanisms'] if m['kind']=='drop_target_bank']
         self.assertEqual(len(banks),4)
         self.assertEqual({len(m['sensors']) for m in banks},{3})
-        gi=self.by_id['gi.transformer-illumination']
-        self.assertEqual(len(gi['spatial']['placements']),23)
-        self.assertNotIn('quantity',gi['physical'])
-        self.assertEqual(gi['binding'],{'group':'physical.output.gi','device':1})
-        self.assertIn('lower-post',gi['physical']['notes'])
+
+    def test_general_illumination_strings(self):
+        strings={d['binding']['device']:d for d in self.definition['outputs'] if d['kind']=='gi'}
+        self.assertEqual({n:(d['id'],d['wiring']['power_connection'],d['wiring']['return_connection']) for n,d in strings.items()},
+                         {1:('gi.transformer-illumination','A2J1-8','A2J1-1'),2:('gi.back-box-j3-11','A2J3-11','A2J3-2'),
+                          3:('gi.back-box-j3-10','A2J3-10','A2J3-1'),4:('gi.coin-door','A2J2-1','A2J2-5')})
+        self.assertTrue(all(d['binding']['group']=='physical.output.gi' for d in strings.values()))
+        self.assertEqual((strings[1]['physical']['quantity'],len(strings[1]['spatial']['placements'])),(23,23))
+        self.assertFalse(any('star' in p['id'] or 'lstar' in p['id'] for p in strings[1]['spatial']['placements']))
+        for n in (2,3,4):
+            self.assertNotIn('quantity',strings[n]['physical'])
+            self.assertEqual(strings[n]['spatial']['reason'],'cabinet_or_service')
+        for n in (2,3):self.assertNotIn('power_wire',strings[n]['wiring'])
 
     def test_exact_positions_meshes_projections_and_displays(self):
         p=self.inputs[9]['spatial']['placements'][0]
@@ -232,9 +243,11 @@ class CanonicalTests(unittest.TestCase):
         x,y=data.mesh_center(next(m for m in self.raw['meshes'] if m['object']=='bulb1'))
         self.assertEqual((p['x'],p['y']),data.normalize(self.raw,x,y))
         self.assertIn('bulb1',p['id'])
-        pts=[curator.point(self.raw,f'sw{n}') for n in (14,15,16)]
-        p=self.coils[11]['spatial']['placements'][0]
-        self.assertEqual((p['x'],p['y']),data.normalize(self.raw,sum(x for x,y in pts)/3,sum(y for x,y in pts)/3))
+        for coil,numbers in ((11,(14,15,16)),(12,(22,23,24)),(13,(30,31,32)),(14,(38,39,40))):
+            pts=[curator.point(self.raw,f'sw{n}') for n in numbers]
+            x,y=data.normalize(self.raw,sum(x for x,y in pts)/3,sum(y for x,y in pts)/3)
+            p=self.coils[coil]['spatial']['placements'][0]
+            self.assertLess(((p['x']-x)**2+(p['y']-y)**2)**.5,0.0125)
         displays=self.definition['displays']
         self.assertEqual([(d['controller_index'],d['segment_start'],d['width']) for d in displays],[(0,1,7),(1,9,7),(2,17,7),(3,25,7),(4,35,2),(5,38,2)])
         self.assertTrue(all(d['spatial']['reason']=='cabinet_or_service' for d in displays))
@@ -253,11 +266,50 @@ class CanonicalTests(unittest.TestCase):
             for e in source.get('excerpts',[]):self.assertEqual(data.sha256(ROOT/e['path']),e['sha256'])
         self.assertTrue({'excerpt.catacomb.mpu-nmi', 'excerpt.catacomb.door-service'} <= {e['id'] for e in sources['schematic.catacomb']['excerpts']})
         self.assertIn('excerpt.catacomb.service-locations', {e['id'] for e in sources['manual.catacomb']['excerpts']})
-        self.assertEqual(self.definition['coverage']['status'],'partial')
-        self.assertEqual(self.definition['coverage']['missing'],EXPECTED_MISSING)
-        bad=copy.deepcopy(self.definition);bad['coverage']['status']='author_ready';bad['coverage']['missing']=[]
-        self.assertTrue(validate_machine(bad,ROOT))
+        self.assertEqual(self.definition['coverage']['status'],'author_ready')
+        self.assertEqual(self.definition['coverage']['missing'],[])
         self.assertEqual(validate_machine(self.definition,ROOT),[])
+        for change in (lambda d:d['outputs'][0]['spatial']['placements'][0]['provenance'].update(status='observed'),
+                       lambda d:next(x for x in d['outputs'] if x['id']=='lamp.scr-q12').update(availability='unknown')):
+            bad=copy.deepcopy(self.definition);change(bad)
+            self.assertTrue(validate_machine(bad,ROOT))
+
+    def test_photographs_place_the_parts_the_table_simplifies(self):
+        spots=lambda d:[(p['id'].rsplit('.',1)[-1],p['x'],p['y']) for p in d['spatial']['placements']]
+        self.assertEqual(spots(self.inputs[11]),[('upperslingshot',0.066,0.511),('front-contact',0.103,0.553)])
+        self.assertEqual(spots(self.inputs[12]),[('leftslingshot',0.213,0.671),('front-contact',0.246,0.715)])
+        self.assertEqual(spots(self.inputs[13]),[('rightslingshot',0.69,0.669),('front-contact',0.655,0.714)])
+        self.assertEqual({self.inputs[n]['physical']['quantity'] for n in (11,12,13)},{2})
+        self.assertEqual(spots(self.inputs[4]),[('sw4',0.158,0.366)])
+        self.assertEqual(spots(self.inputs[5]),[('sw5',0.066,0.139)])
+        self.assertEqual(spots(self.inputs[17]),spots(self.coils[9]))
+        self.assertEqual([spots(self.coils[n])[0][1:] for n in (3,4,5)],[(0.083,0.537),(0.228,0.698),(0.682,0.688)])
+        for side,switch,coil in (('left','switch.direct-1',48),('right','switch.direct-2',46)):
+            self.assertEqual(spots(self.by_id[switch])[0][1:],spots(self.coils[coil])[0][1:])
+
+    def test_register_guards_and_sources_of_every_placement(self):
+        self.assertEqual(len(curator.REGISTER['positions']),107)
+        self.assertEqual({k for k,v in curator.REGISTER['positions'].items() if 'extrapolation' in v},{'gi.socket-032','lane.18'})
+        photographs=set(curator.PAGE_SOURCES.values())-{'table.catacomb'}
+        drawn=set()
+        for d in self.definition['inputs']+self.definition['outputs']:
+            for p in d.get('spatial',{}).get('placements',[]):
+                self.assertEqual(p['provenance']['status'],'validated')
+                refs=set(p['provenance']['source_refs'])
+                self.assertTrue(refs & (photographs|{curator.DRAWING_CALLOUTS}),p['id'])
+                if not refs & photographs:drawn.add(p['id'])
+        report=read_json(ROOT/curator.REPORT)
+        self.assertEqual(drawn,set(report['drawing_only']))
+        self.assertEqual(len(drawn),16)
+        self.assertEqual(sorted(report['callout_check']['not_validated']),['device.outhole-reflex.effect.drain','switch.matrix-04.sensor.sw4'])
+        with mock.patch.object(curator,'PHOTO_REGISTER_SHA256','1'*64):
+            with self.assertRaisesRegex(ValueError,'photo-register'):curator.load_register()
+        with mock.patch.object(curator,'CALLOUTS_SHA256','1'*64):
+            with self.assertRaisesRegex(ValueError,'callouts differ'):curator.build()
+        with self.assertRaisesRegex(ValueError,'does not check'):curator.placed('x','sensor',[('sw4','contact.spinner','sw4')])
+
+    def test_partial_record_is_gone(self):
+        self.assertFalse((ROOT/curator.PARTIAL).exists())
 
     def test_drift_guard_and_byte_identical_seed(self):
         expected=curator.build()
@@ -311,6 +363,9 @@ class CanonicalTests(unittest.TestCase):
         for sw,sol in ((9,1),(10,2),(11,3),(12,4),(13,5)):
             transitions=actions[f'isolated switch {sw}']['transitions']['solenoids']
             self.assertIn(sol,{x['number'] for x in transitions if 1 in x['states']})
+        curator.lamp_behaviour(traces)
+        lit=copy.deepcopy(traces['gameplay']);lit['events'].append({'event':'lamp','number':29,'state':1,'time_s':60.0})
+        with self.assertRaisesRegex(ValueError,'driven in play'):curator.lamp_behaviour({**traces,'gameplay':lit})
         phases={s['label']:s for s in traces['bagatelle']['steps']}
         changes={x['number']:x['states'] for x in phases['bonus and bagatelle enable']['transitions']['solenoids']}
         self.assertEqual(changes[19],[0]);self.assertEqual(changes[20],[1])
