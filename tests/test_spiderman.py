@@ -241,6 +241,19 @@ class SpiderManSpatialTests(unittest.TestCase):
 		for address in (55, 56, 73, 79, 80):
 			self.assertEqual("unused", self.lamps[address]["spatial"]["reason"])
 
+	def test_lamps_carry_the_2007_names_and_not_the_vault_editions(self) -> None:
+		names = {5: "New Goblin", 11: "Bonesaw", 13: "Rescue MJ", 22: "Godspeed Spider-Man", 23: "Suffer the Children", 24: "Unity Day Festival", 38: "Armed at the Dock", 39: "Bank Bust", 40: "Fusion Malfunction", 66: "You Ooze, You Lose", 67: "Brock's New Suit", 68: "Goo on You", 69: "Dune of Doom", 70: "Subway Storm", 71: "Slammer Time!"}
+		matrix = (ROOT / "evidence/excerpts/stern.spider-man.2007/manual-proof.md").read_text(encoding="utf-8").upper()
+		run = load_json(ROOT / "evidence/runtime/sam/spider-man-2007-sman_261-lamp-test-sweep.json")["runtime"]["observations"]
+		screens = {item["label"]: item["interpreted_text"] for item in run["diagnostic_snapshots"]}
+		for address, name in names.items():
+			self.assertEqual(name, self.lamps[address]["label"])
+			self.assertRegex(matrix, rf"\| {address} \| (LAMP ON BACK PANEL: )?{name.upper()} \|")
+			if address != 68:
+				self.assertIn(f"/ {name.upper()} /", screens[f"advance lamp test {address}"])
+		self.assertEqual("output.lamp-new-goblin", self.lamps[5]["id"])
+		self.assertIn({"namespace": "legacy.device-id", "value": "output.lamp-jack-olantern"}, self.lamps[5]["aliases"])
+
 	def test_gi_circuit_counts_do_not_count_render_helpers(self) -> None:
 		placements = self.gi["spatial"]["placements"]
 		self.assertEqual(44, self.gi["physical"]["quantity"])
@@ -283,8 +296,10 @@ class SpiderManSpatialTests(unittest.TestCase):
 		spatial = load_curator()
 		report = load_json(SPATIAL_REPORT_PATH)
 		self.assertEqual("tools/seeds/stern/spider-man-2007.json", report["promotion_seed"]["path"])
-		self.assertEqual("f7a34de84cac7e19d852c54f2d83939f995902578cd6ae64b01ed1aff1c06f6c", report["promotion_seed"]["sha256"])
+		self.assertEqual("eb4873a5fe49d84f16d34e1d0ff2e636ef73455e20a1f28d5efb0ad28e6c1812", report["promotion_seed"]["sha256"])
 		self.assertTrue(report["promotion_seed"]["byte_identical_to_author_ready"])
+		self.assertEqual(DEFINITION_PATH.read_bytes(), (ROOT / report["promotion_seed"]["path"]).read_bytes())
+		self.assertEqual(report["promotion_seed"]["sha256"], hashlib.sha256(DEFINITION_PATH.read_bytes()).hexdigest())
 		with tempfile.TemporaryDirectory() as temporary:
 			root = Path(temporary)
 			author_ready = root / "author-ready.json"

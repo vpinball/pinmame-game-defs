@@ -9,12 +9,18 @@ hidden assembly construction, and GI/lamp maps.
 from __future__ import annotations
 
 from pathlib import Path
+import sys
 from typing import Any
 
 from pinmame_game_defs.jsonio import load_json, write_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "tools") not in sys.path:
+	sys.path.insert(0, str(ROOT / "tools"))
+
+from sam_service_evidence import source_records  # noqa: E402
+
 PARTIAL_PATH = ROOT / "machines/partial/stern/spider-man-2007.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/stern/spider-man-2007.json"
 # The partial is removed on promotion; this tracked, byte-stable canonical seed
@@ -33,7 +39,33 @@ SIDECAR_SCRIPT_SHA256 = "cf34b7ccad9aa3bac58b0338914315fa97f74479d52914037b42921
 VPXTOOL_VERSION = "git:v0.33.3"
 EXTERNAL_SOURCE_URI = "external:pinmame-vpx-sources/stern/spider-man-2007/source"
 MANUAL_EXCERPT_PATH = "evidence/excerpts/stern.spider-man.2007/manual-proof.md"
-MANUAL_EXCERPT_SHA256 = "f7bd9468b07c3398a10118fca1d562a5438b0daabb88020329519ba0fffabd01"
+MANUAL_EXCERPT_SHA256 = "fb84a43dc3be4a2cba4cbc4bebf808ce82b60bb6844686710dcff41fa2921e70"
+
+
+# The fourteen lamps that the 2016 Vault Edition renamed: address -> (this game's name, its identifier, the identifier that
+# carried the Vault Edition's name, the scan tile that shows the printed insert). The back-panel lamps are on no tile.
+LAMP_NAMES = {
+	5: ("New Goblin", "output.lamp-new-goblin", "output.lamp-jack-olantern", 2),
+	11: ("Bonesaw", "output.lamp-bonesaw", "output.lamp-electro", 2),
+	13: ("Rescue MJ", "output.lamp-rescue-mj", "output.lamp-tell-mj", 2),
+	22: ("Godspeed Spider-Man", "output.lamp-godspeed-spider-man", "output.lamp-spidey-falls-for-mj", 3),
+	23: ("Suffer the Children", "output.lamp-suffer-the-children", "output.lamp-fire-fighting", 3),
+	24: ("Unity Day Festival", "output.lamp-unity-day-festival", "output.lamp-green-with-envy", 3),
+	38: ("Armed at the Dock", "output.lamp-armed-at-the-dock", "output.lamp-battle-on-the-bridge", 10),
+	39: ("Bank Bust", "output.lamp-bank-bust", "output.lamp-ocks-oscorp-outing", 10),
+	40: ("Fusion Malfunction", "output.lamp-fusion-malfunction", "output.lamp-lend-me-a-hand", 10),
+	66: ("You Ooze, You Lose", "output.lamp-you-ooze-you-lose", "output.lamp-back-panel-venom-strikes-twice", None),
+	67: ("Brock's New Suit", "output.lamp-brocks-new-suit", "output.lamp-symbiote-stalker", None),
+	69: ("Dune of Doom", "output.lamp-dune-of-doom", "output.lamp-concrete-ending", None),
+	70: ("Subway Storm", "output.lamp-subway-storm", "output.lamp-time-is-money", None),
+	71: ("Slammer Time!", "output.lamp-slammer-time", "output.lamp-out-of-the-slammer", None),
+}
+LAMP_TEST = "runtime.spider-man-2007.lamp-test-sweep"
+SCAN_TILES = {
+	2: ("the wheel with NEW GOBLIN, BONESAW and RESCUE MJ, and the film trilogy's copyright line", "45144df55eb1d12138b6a6210cbf78630977ecf2ff6190c8e1b68063a110c0e4"),
+	3: ("GODSPEED SPIDER-MAN, SUFFER THE CHILDREN and UNITY DAY FESTIVAL", "f163e46a68493bac58b156502bc10abf6402a5286587a6d648c9e1882ade6366"),
+	10: ("ARMED AT THE DOCK, BANK BUST and FUSION MALFUNCTION", "e6f1b9319aa6e3d90d3b1f3aaa1089c5c9417d1f47dafc5fff8d5259ed5c4adb"),
+}
 
 
 def _manual_excerpt(excerpt_id: str, locator: str, image: str, image_sha256: str, image_derivation: str) -> dict[str, object]:
@@ -540,9 +572,33 @@ def _canonicalize_causality(definition: dict[str, object]) -> dict[str, object]:
 	return definition
 
 
+def _name_lamps(definition: dict[str, object]) -> None:
+	"""Give the lamps the names of the 2007 matrix, ROM and playfield; the base carried the Vault Edition's."""
+	for device in definition["outputs"]:
+		address = int(device["binding"]["device"])
+		if device["binding"]["group"] != "pinmame.output.lamp" or address not in LAMP_NAMES:
+			continue
+		label, identifier, former, tile = LAMP_NAMES[address]
+		device.update({"id": identifier, "label": label})
+		device["aliases"] = [alias for alias in device["aliases"] if alias["namespace"] != "legacy.device-id"] + [{"namespace": "legacy.device-id", "value": former}]
+		device["provenance"]["source_refs"] = [MANUAL_SOURCE, CORE_SOURCE, LAMP_TEST, *([f"scan.spider-man.playfield-tile-{tile}"] if tile else [])]
+	added = [source_records("spider-man-2007")["lamp-test-sweep"]]
+	for tile, (shows, sha256) in SCAN_TILES.items():
+		added.append({
+			"id": f"scan.spider-man.playfield-tile-{tile}", "kind": "human_review",
+			"uri": f"external:pinmame-manuals/by-machine/stern.spider-man.2007/library-scan/Untitled-{tile}.tif", "sha256": sha256,
+			"original_filename": f"Untitled-{tile}.tif", "license": "NOASSERTION", "rights": "NOASSERTION; retained locally, not redistributed",
+			"attribution": "Scan from the contributor's pinball resource collection; its author is not named",
+			"locator": f"Flatbed scan of a bare original playfield, tile {tile} of 12, 300 dpi, 2550x3510 pixels, showing {shows}",
+		})
+	replaced = {source["id"] for source in added}
+	definition["sources"] = [source for source in definition["sources"] if source["id"] not in replaced] + added
+
+
 def _prepare_definition(definition: dict[str, object]) -> dict[str, object]:
 	_assert_complete_base(definition)
 	_canonicalize_causality(definition)
+	_name_lamps(definition)
 	definition["schema_version"] = 2
 	definition["machine"]["kind"] = "physical_pinball"
 	definition["coverage"]["status"] = "author_ready"
