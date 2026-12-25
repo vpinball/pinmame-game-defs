@@ -648,7 +648,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 642 | 1979 | Hercules | Atari | partial | 13% |
 | 643 | 1979 | Road Runner | Atari | partial | 13% |
 | 644 | 1979 | Superman | Atari | partial | 13% |
-| 645 | 1979 | Future Spa | Bally | partial | 19% |
+| 645 | 1979 | Future Spa | Bally | author_ready | 100% |
 | 646 | 1979 | Harlem Globetrotters on Tour | Bally | author_ready | 100% |
 | 647 | 1979 | Hotdoggin' | Bally | partial | 19% |
 | 648 | 1979 | Kiss | Bally | author_ready | 100% |

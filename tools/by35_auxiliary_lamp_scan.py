@@ -4,7 +4,7 @@
 The auxiliary lamp driver AS-2518-52 hangs on the PIA lines of the lamp driver A5 with its own strobe,
 CA2 of the second PIA (control register $0091). Its decoders take three selector bits, but PinMAME keeps
 the fourth, so it could publish the outputs of selectors 0-6 a second time as 8-14. The older AS-2518-43 of
-Centaur and Kiss takes two selector bits, so there selectors 4-14 repeat 0-3. The interrupt routine
+Centaur, Future Spa and Kiss takes two selector bits, so there selectors 4-14 repeat 0-3. The interrupt routine
 decides which selectors are ever strobed: it counts B up from $F0 and writes it to $0088 before each strobe.
 
 The scan accepts only the exact loops below, one per set, and lists every other store to $0091. ``--check``
@@ -39,6 +39,9 @@ GAMES = {
 		"kissb": (("kiss2732.u2", 0x716ADCFD), ("3032d7.bin", 0xC0FC5342)),
 		"kissc": (("kiss2732.u2", 0x716ADCFD), ("strekc.u6", 0x0EE0D6AC)),
 		"kissd": (("kiss2732.u2", 0x716ADCFD), ("strekd.u6", 0x03344105)),
+	},
+	"future-spa-1979": {
+		"futurspa": (("781-07_1.716", 0x4C716A6A), ("781-09_2.716", 0x316617ED), ("720-35_6.716", 0x78D6D289)),
 	},
 	"centaur-1981": {
 		"centaur": (("848-08_2.732", 0x8BDCD32B), ("720-53_6.732", 0xC2E92F80)),

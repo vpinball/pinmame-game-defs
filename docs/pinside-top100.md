@@ -221,7 +221,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 270 | Independence Day | `sega.independence-day.1996` | 13% |
 | 271 | Strange Science | `bally.strange-science.1986` | 13% |
 | 272 | Big Guns | `williams.big-guns.1987` | 19% |
-| 273 | Future Spa | `bally.future-spa.1979` | 19% |
+| 273 | Future Spa | `bally.future-spa.1979` | 100% |
 | 274 | RollerCoaster Tycoon | `stern.rollercoaster-tycoon.2002` | 19% |
 | 274 | Wheel of Fortune | `stern.wheel-of-fortune.2007` | 19% |
 | 276 | Twister | `sega.twister.1996` | 13% |

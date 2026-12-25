@@ -1,0 +1,203 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 10 coin chute I",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 10 coin chute I again",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 6 credit button",
+      "settle_s": 5.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 22 F lane, first round",
+      "settle_s": 2.5,
+      "switch": 22,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 21 first U lane, first round",
+      "settle_s": 2.5,
+      "switch": 21,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 20 T lane, first round",
+      "settle_s": 2.5,
+      "switch": 20,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 19 second U lane, first round",
+      "settle_s": 2.5,
+      "switch": 19,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 18 R lane, first round",
+      "settle_s": 2.5,
+      "switch": 18,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 17 E lane, first round",
+      "settle_s": 6.0,
+      "switch": 17,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 22 F lane, second round",
+      "settle_s": 2.5,
+      "switch": 22,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 21 first U lane, second round",
+      "settle_s": 2.5,
+      "switch": 21,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 20 T lane, second round",
+      "settle_s": 2.5,
+      "switch": 20,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 19 second U lane, second round",
+      "settle_s": 2.5,
+      "switch": 19,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 18 R lane, second round",
+      "settle_s": 2.5,
+      "switch": 18,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 17 E lane, second round",
+      "settle_s": 6.0,
+      "switch": 17,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 22 F lane, third round",
+      "settle_s": 2.5,
+      "switch": 22,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 21 first U lane, third round",
+      "settle_s": 2.5,
+      "switch": 21,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 20 T lane, third round",
+      "settle_s": 2.5,
+      "switch": 20,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 19 second U lane, third round",
+      "settle_s": 2.5,
+      "switch": 19,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 18 R lane, third round",
+      "settle_s": 2.5,
+      "switch": 18,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 17 E lane, third round",
+      "settle_s": 6.0,
+      "switch": 17,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 28 left kickback with the lanes complete",
+      "settle_s": 3.0,
+      "switch": 28,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 24 saucer with the lanes complete",
+      "settle_s": 3.0,
+      "switch": 24,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball drains",
+      "settle_s": 45.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 next ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 8
+    }
+  ],
+  "notes": "Letter probe from empty NVRAM: a game is started and the six FUTURE lanes are closed in word order, three times over, then the kickback, the saucer and the drain. Every closure is a host stimulus.",
+  "version": 1,
+  "watch_switches": [
+    8
+  ]
+}

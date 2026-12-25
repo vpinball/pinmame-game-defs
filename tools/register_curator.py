@@ -4,8 +4,9 @@
 A game's curator script configures one ``RegisterCurator`` and calls its ``main``.
 The definition and the recreation note are reviewed seeds: they are copied and
 validated, never reinterpreted.  Every playfield placement is recomputed from the
-photo register and the table objects that the spatial seed names for it, and one
-that no photograph encloses stops the build.  ``--check`` is read-only;
+photo register and the table objects that the spatial seed names for it.  One that
+no photograph encloses stops the build, unless the register accepts it as an
+extrapolation and the device's note states its figures.  ``--check`` is read-only;
 ``--regenerate`` never deletes a definition and never overwrites an author-ready
 one that differs from the build.
 """
@@ -219,6 +220,12 @@ def _source_hashes(definition: dict[str, Any]) -> dict[str, str]:
     }
 
 
+def _extrapolated(identifier: str, spatial_seed: dict[str, Any], register: dict[str, Any]) -> str:
+    """The figures of a placement that lies outside the controls of its photographs, or an empty string."""
+    claims = [register["positions"][name].get("extrapolation") for name in spatial_seed["placement_map"][identifier]["positions"]]
+    return "; ".join(f"{claim['disagreement']} apart; {playfield_register.extrapolation_figures(claim)}" for claim in claims if claim)
+
+
 def _display(path: Path) -> str:
     try:
         return path.resolve().relative_to(ROOT.resolve()).as_posix()
@@ -321,7 +328,7 @@ class RegisterCurator:
         for name in entry["positions"]:
             position = register["positions"].get(name)
             _require(position is not None, f"{identifier} names an unknown register position: {name}")
-            _require(position["enclosed"], f"{identifier} rests on {name}, which no photograph encloses")
+            _require(position["enclosed"] or "extrapolation" in position, f"{identifier} rests on {name}, which no photograph encloses")
             for page in [position["page"]] + [check["page"] for check in position["checks"] if "page" in check]:
                 if self.page_sources[page] not in sources:
                     sources.append(self.page_sources[page])
@@ -343,11 +350,13 @@ class RegisterCurator:
         for _, device in _devices(definition):
             placements = device["spatial"].get("placements", [])
             _require(bool(placements) or not _is_used_physical_playfield_candidate(device), f"{device['id']} is used on the playfield but has no placement")
-            for placement in placements:
+            for number, placement in enumerate(placements, 1):
                 identifier = placement["id"]
                 x, y, sources = self.expected_placement(identifier, spatial_seed, register)
                 _require((placement["x"], placement["y"]) == (x, y), f"{identifier} is recorded at ({placement['x']}, {placement['y']}) but measured at ({x}, {y})")
                 _require(placement["provenance"] == {"source_refs": sources, "status": "validated"}, f"{identifier} must cite exactly the pictures that measure it")
+                figures = _extrapolated(identifier, spatial_seed, register)
+                _require(not figures or f"placement {number} ({figures})" in device["physical"].get("notes", ""), f"{device['id']} does not state how far placement {number} lies outside the controls ({figures})")
                 seen.add(identifier)
         _require(seen == set(spatial_seed["placement_map"]), f"placement map and definition differ: {sorted(seen ^ set(spatial_seed['placement_map']))}")
         used = {name for entry in spatial_seed["placement_map"].values() for name in entry["positions"]}
@@ -386,6 +395,7 @@ class RegisterCurator:
         not_applicable = [device for device in devices if device["spatial"]["status"] == "not_applicable"]
         unplaced = [device["id"] for device in devices if _is_used_physical_playfield_candidate(device) and not device["spatial"].get("placements")]
         lighting = next(device for device in devices if device["id"] == "gi.general-illumination")
+        beyond = {placement["id"]: figures for placement in placements if (figures := _extrapolated(placement["id"], spatial_seed, register))}
         object_offsets = [check["offset"] for position in register["positions"].values() for check in position["checks"] if "object" in check]
         report = {
             "format": "pinmame-spatial-audit",
@@ -425,6 +435,9 @@ class RegisterCurator:
             "projection_disclosures": list(spatial_seed["projection_disclosures"]),
             "promotion_decision": "Promoted: a photograph measures or confirms every placement inside its controls, and no used playfield device is unplaced.",
         }
+        if beyond:
+            report["extrapolated_placements"] = beyond
+            report["promotion_decision"] = f"Promoted: a photograph measures or confirms every placement inside its controls, except {len(beyond)} that photographs of two boards extrapolate, and no used playfield device is unplaced."
         machine = definition["machine"]
         lines = [
             f"# {machine['name']} ({machine['manufacturer']} {machine['year']}) spatial audit",
@@ -445,6 +458,11 @@ class RegisterCurator:
         lines += [
             "",
             f"The table objects used lie at most {max(object_offsets)} from the measured parts. Every check stays within {register['limit']}.",
+        ]
+        if beyond:
+            lines += ["", "These placements lie outside the controls of their photographs. The photographs of two boards agree on each:", ""]
+            lines += [f"- `{identifier}`: {figures}." for identifier, figures in beyond.items()]
+        lines += [
             "",
             "## General illumination",
             "",

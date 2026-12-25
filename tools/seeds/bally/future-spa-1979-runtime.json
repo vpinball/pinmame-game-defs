@@ -1,0 +1,2493 @@
+{
+  "drivers": {
+    "futurspa": {
+      "rom_archive_sha256": "e5fc4f8fffda69ec3e1d689cf18ea85fc7e09575fd1c0ea3e529862b98d98a0f",
+      "score_digits": 6
+    }
+  },
+  "format": "by35-runtime-claims",
+  "game": "futurspa",
+  "idle_after_power_on": [
+    1,
+    3,
+    4,
+    5,
+    20
+  ],
+  "library_sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5",
+  "machine_id": "bally.future-spa.1979",
+  "observed_runs": [
+    "futurspa-gameplay",
+    "futurspa-features"
+  ],
+  "output": "evidence/runtime/by35/future-spa-1979-harness.json",
+  "pinmame_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+  "power_on": {
+    "coils": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "until_s": 7.0
+  },
+  "reset_runs": [
+    "futurspa-gameplay"
+  ],
+  "retained_root": "external:pinmame-review-artifacts/future-spa-1979/harness",
+  "runs": {
+    "futurspa-arrows": {
+      "driver": "futurspa",
+      "file": "futurspa-arrows.json",
+      "note": "The slingshot and the thumper bumpers exchange the two yellow arrows (41, 25) and step the two spots-letter lamps through off, 63, off-and-60 in turn; the rebound contacts step only the spots-letter lamps, and the spinners neither. The lane with the gate arrow scores 500 with the gate closed. A lane with its yellow arrow lit opens the gate (17 on, 54 lit); the next closure of 26 scores 3,000 and closes it again.",
+      "scenario": "futurspa-arrows.json",
+      "sha256": "2d76ce219786b5b3f88be7c065c52a4ef3dda2a8fe90af74d3831604ae7a2e9d"
+    },
+    "futurspa-completions": {
+      "driver": "futurspa",
+      "file": "futurspa-completions.json",
+      "note": "FUTURE and SPA completed three times. The first completion lights the 18K bonus 19, the second exchanges it for the 36K bonus 35 and the special 51, and the third changes neither: the option switches stood at PinMAME's defaults, with S6 and S7 both off, which the manual prints as no award. Each completion relights every lane and target lamp. The 36K bonus and the special stay lit on the next balls, while the letters stay as they were at the drain.",
+      "scenario": "futurspa-completions.json",
+      "sha256": "bebbb74778d4a346877a8d6f98a3938aaf1bd7925ac10088ff3b54ea13c3cd15"
+    },
+    "futurspa-features": {
+      "driver": "futurspa",
+      "file": "futurspa-features.json",
+      "note": "The S-P-A target spots S, P and A for 500 each, then scores 5,000 with 58 lit. The target behind the raised bank scores 20,000. The rollover button scores 2,000 to 10,000 in five steps and spots one letter of FUTURE SPA on each press; its sixth press completed the word. The saucer scores 3,000, 6,000 and 9,000, the kickback 3,000, 5,000, 7,000 and 9,000, and both stay at the last step. Lit spinners score 1,000. With the bank reported down, a second closure of a drop target does nothing: the ROM raises the bank only when the ball drains. With the special 42 lit the target behind the bank scored 500 and lit the 20,000 lamp 10.",
+      "scenario": "futurspa-features.json",
+      "sha256": "3917e334cad38f4d0c32c51e21ba48e58a8b96ee651a3715336aa3556a6f898e"
+    },
+    "futurspa-gameplay": {
+      "driver": "futurspa",
+      "file": "futurspa-gameplay.json",
+      "note": "Two coins on 10 and the credit button 6 with the ball held on the outhole 8: the start pulses 2 and 7 and raises 19. In play the kickback 28 fires 9 and scores 3,000, the slingshot 35 fires 15 for 10 points, the five thumper bumpers fire 10 to 14 for 100 each, the rebound contacts 13 score 30 and fire nothing, a spinner scores 100. The rollover button, the saucer and the first drop target each step their own lamps. The four drop targets score 400 each and light the spinners (22, 38), 2X, 4X, and 6X together with the extra ball lamp 26. The target behind the bank then scores 25,500, puts 26 out and lights the special 42; no option switch for the award was on. Holding 84 raises 47 and 48, holding 82 raises 45 and 46; 81 and 83 change no output. The drain pulses 2 and then 7. The tilt 7 drops 19 and lights 61, and the flipper button then raises nothing. The slam 16 restarts the program, which repeats the power-on pulse of 17 to 20.",
+      "scenario": "futurspa-gameplay.json",
+      "sha256": "b95a859d887acd19cd56f714c07350bc6b41c661de5b653893c3104a5339d224"
+    },
+    "futurspa-kickback-and-bank": {
+      "driver": "futurspa",
+      "file": "futurspa-kickback-and-bank.json",
+      "note": "The kickback spots a letter only while 60 is lit. The drop targets spot letters while 63 is lit. The drain pulses the reset coil 2 and puts out the lamps the bank had lit, and the next ball starts the bank again.",
+      "scenario": "futurspa-kickback-and-bank.json",
+      "sha256": "c8dd4b4b5f45b88dea91efa721df2ac928abcab3f7a6211c9700f2cbba67b06d"
+    },
+    "futurspa-letters": {
+      "driver": "futurspa",
+      "file": "futurspa-letters.json",
+      "note": "The six lanes closed in the order of the word FUTURE, three times. The first round lights the lower letters and puts out the lane lamps. The third lane is lit with the yellow arrow 41, which turns the gate coil 17 on and lights 54. After the sixth lane the green arrow 57 is lit and the first U lane scores 5,000 instead of 500. The drain with the gate open drops 17.",
+      "scenario": "futurspa-letters.json",
+      "sha256": "685b364f2a071b736c243cec4f9615a63bf87711208dee244d0c2fa428f76072"
+    },
+    "futurspa-lights": {
+      "driver": "futurspa",
+      "file": "futurspa-lights.json",
+      "note": "After the six lanes one green arrow is lit, 57 at the first U or 9 at the R lane. The slingshot and the thumper bumpers exchange them, the rebound contacts do not. The lane whose arrow is lit scores 5,000, the other 500. S-P-A complete lights 56 and 58: the bottom left thumper bumper then scores 1,000, the others 100. The end of the game puts out 19 (the flipper relay) and lights 45 and 29.",
+      "scenario": "futurspa-lights.json",
+      "sha256": "ceb29c09b141c9c408e05ba63a7f2611f27d57ce1d2b68b89dcf74bcf6ad7d95"
+    },
+    "futurspa-solenoid-test": {
+      "driver": "futurspa",
+      "file": "futurspa-solenoid-test.json",
+      "note": "Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 saucer (8), 4 left kickback (9), 5 top left, 6 top right, 7 top center, 8 bottom left and 9 bottom right thumper bumper (10 to 14), 10 left slingshot (15), 11 drop target reset (2), 12 coin lockout (18), 13 flipper relay (19), 14 gate (17). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, then pulses the drop target reset (2), the kickback (9) and the saucer (8) and raises 18. The twelve bulbs of the back-glass letters then light one after the other in the order of the bulb chart, 65, 81, 97, 113, 66, 82, 98, 114, 67, 83, 99, 115.",
+      "scenario": "futurspa-solenoid-test.json",
+      "sha256": "2cc8ca12f98c3b17fa6043af57e88cc095f4ebbdfa6c1e21a5a0a274ba8a3acd"
+    },
+    "futurspa-switch-test": {
+      "driver": "futurspa",
+      "file": "futurspa-switch-test.json",
+      "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. It fires the slingshot and thumper bumper coils for their switches: 35 to 15, 36 to 14, 37 to 13, 38 to 12, 39 to 11 and 40 to 10.",
+      "scenario": "futurspa-switch-test.json",
+      "sha256": "89be0fcf1aa4e17b049c573d2c21301dbf714833a7da5c1a2a1bbca2bf0e4056"
+    }
+  },
+  "solenoid_test": {
+    "pairs": {
+      "1": 7,
+      "10": 15,
+      "11": 2,
+      "12": 18,
+      "13": 19,
+      "14": 17,
+      "2": 6,
+      "3": 8,
+      "4": 9,
+      "5": 10,
+      "6": 11,
+      "7": 12,
+      "8": 13,
+      "9": 14
+    },
+    "runs": [
+      "futurspa-solenoid-test"
+    ]
+  },
+  "steps": [
+    {
+      "flashing": [
+        65,
+        66,
+        67,
+        81,
+        82,
+        83,
+        97,
+        98,
+        99,
+        113,
+        114,
+        115
+      ],
+      "on": [
+        68,
+        84,
+        100,
+        116
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "step": "boot"
+    },
+    {
+      "coils": [
+        2,
+        19,
+        7
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "off": [
+        7
+      ],
+      "on": [
+        23
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 3000,
+      "step": "public 28 left kickback"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "off": [
+        41
+      ],
+      "on": [
+        25,
+        63
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 3010,
+      "step": "public 35 left slingshot"
+    },
+    {
+      "coils": [
+        10
+      ],
+      "off": [
+        25,
+        63
+      ],
+      "on": [
+        41,
+        60
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 3110,
+      "step": "public 40 top left thumper bumper"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "off": [
+        41,
+        60
+      ],
+      "on": [
+        25
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 3210,
+      "step": "public 39 top right thumper bumper"
+    },
+    {
+      "coils": [
+        12
+      ],
+      "off": [
+        25
+      ],
+      "on": [
+        41,
+        63
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 3310,
+      "step": "public 38 top center thumper bumper"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "off": [
+        41,
+        63
+      ],
+      "on": [
+        25,
+        60
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 3410,
+      "step": "public 37 bottom left thumper bumper"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "off": [
+        25,
+        60
+      ],
+      "on": [
+        41
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 3510,
+      "step": "public 36 bottom right thumper bumper"
+    },
+    {
+      "coils": [],
+      "on": [
+        63
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 3540,
+      "step": "public 13 30-point rebound",
+      "unchanged": [
+        25,
+        41
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 3640,
+      "step": "public 14 right spinner"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 3740,
+      "step": "public 15 left spinner"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        4,
+        17
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "step": "public 23 SPA target"
+    },
+    {
+      "coils": [],
+      "off": [
+        14,
+        17
+      ],
+      "on": [
+        20,
+        30,
+        33
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 26240,
+      "step": "public 12 right rollover button"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "off": [
+        8
+      ],
+      "on": [
+        24
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 29240,
+      "step": "public 24 saucer"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 29740,
+      "step": "public 25 flipper feed lane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 30240,
+      "step": "public 26 gate open arrow lane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 30740,
+      "step": "public 27 left outlane"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        22,
+        36,
+        38,
+        56,
+        58
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 31140,
+      "step": "public 1 first drop target down"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        12,
+        52
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 31540,
+      "step": "public 2 drop target 2X down"
+    },
+    {
+      "coils": [],
+      "off": [
+        2,
+        12
+      ],
+      "on": [
+        5,
+        28
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 31940,
+      "step": "public 3 drop target 4X down"
+    },
+    {
+      "coils": [],
+      "off": [
+        18,
+        28
+      ],
+      "on": [
+        21,
+        26,
+        44
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 32340,
+      "step": "public 4 drop target 6X down"
+    },
+    {
+      "coils": [],
+      "off": [
+        26
+      ],
+      "on": [
+        42
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "score": 57840,
+      "step": "public 5 futurity target with the bank down"
+    },
+    {
+      "coils": [
+        47,
+        48
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "step": "public 84 left flipper button held"
+    },
+    {
+      "coils": [
+        45,
+        46
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "step": "public 82 right flipper button held"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "step": "public 83 upper left flipper position held"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "step": "public 81 upper right flipper position held"
+    },
+    {
+      "coils": [
+        18,
+        2,
+        7
+      ],
+      "off": [
+        22,
+        23,
+        24,
+        30,
+        38,
+        42,
+        44
+      ],
+      "on": [
+        7,
+        8,
+        14
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [],
+      "dropped": [
+        19
+      ],
+      "on": [
+        61
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "step": "public 7 tilt"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "step": "public 82 right flipper button held after the tilt"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "step": "public 23 SPA target after the tilt",
+      "unchanged": [
+        1,
+        4,
+        17,
+        20,
+        33,
+        36
+      ]
+    },
+    {
+      "coils": [
+        2,
+        19,
+        7
+      ],
+      "off": [
+        61
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "step": "public 8 tilted ball drains"
+    },
+    {
+      "coils": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "dropped": [
+        19
+      ],
+      "off": [
+        68,
+        84,
+        100,
+        116
+      ],
+      "runs": [
+        "futurspa-gameplay"
+      ],
+      "step": "public 16 slam"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        52
+      ],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 500,
+      "step": "public 22 F lane, first round"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        5
+      ],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 1000,
+      "step": "public 21 first U lane, first round"
+    },
+    {
+      "coils": [
+        17
+      ],
+      "off": [
+        18,
+        41
+      ],
+      "on": [
+        21,
+        54
+      ],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 1500,
+      "step": "public 20 T lane, first round"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        37
+      ],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 2000,
+      "step": "public 19 second U lane, first round"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        53
+      ],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 2500,
+      "step": "public 18 R lane, first round"
+    },
+    {
+      "coils": [],
+      "off": [
+        3
+      ],
+      "on": [
+        6,
+        57
+      ],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 3000,
+      "step": "public 17 E lane, first round"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 3500,
+      "step": "public 22 F lane, second round",
+      "unchanged": [
+        49,
+        52,
+        57,
+        9
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 8500,
+      "step": "public 21 first U lane, second round",
+      "unchanged": [
+        2,
+        5,
+        57,
+        9
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 9000,
+      "step": "public 20 T lane, second round",
+      "unchanged": [
+        18,
+        21,
+        57,
+        9
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 9500,
+      "step": "public 19 second U lane, second round",
+      "unchanged": [
+        34,
+        37,
+        57,
+        9
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 10000,
+      "step": "public 18 R lane, second round",
+      "unchanged": [
+        50,
+        53,
+        57,
+        9
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 10500,
+      "step": "public 17 E lane, second round",
+      "unchanged": [
+        3,
+        6,
+        57,
+        9
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 11000,
+      "step": "public 22 F lane, third round",
+      "unchanged": [
+        49,
+        52,
+        57,
+        9
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 16000,
+      "step": "public 21 first U lane, third round",
+      "unchanged": [
+        2,
+        5,
+        57,
+        9
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 16500,
+      "step": "public 20 T lane, third round",
+      "unchanged": [
+        18,
+        21,
+        57,
+        9
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 17000,
+      "step": "public 19 second U lane, third round",
+      "unchanged": [
+        34,
+        37,
+        57,
+        9
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 17500,
+      "step": "public 18 R lane, third round",
+      "unchanged": [
+        50,
+        53,
+        57,
+        9
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 18000,
+      "step": "public 17 E lane, third round",
+      "unchanged": [
+        3,
+        6,
+        57,
+        9
+      ]
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 21000,
+      "step": "public 28 left kickback with the lanes complete"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "score": 24000,
+      "step": "public 24 saucer with the lanes complete"
+    },
+    {
+      "coils": [
+        18,
+        2,
+        7
+      ],
+      "dropped": [
+        17
+      ],
+      "off": [
+        23,
+        24,
+        54
+      ],
+      "on": [
+        7,
+        8,
+        41
+      ],
+      "runs": [
+        "futurspa-letters"
+      ],
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        4,
+        17
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 500,
+      "step": "public 23 SPA target, hit 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        20,
+        33
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 1000,
+      "step": "public 23 SPA target, hit 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        36,
+        56,
+        58
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 1500,
+      "step": "public 23 SPA target, hit 3"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 6500,
+      "step": "public 23 SPA target, hit 4",
+      "unchanged": [
+        1,
+        4,
+        17,
+        20,
+        33,
+        36,
+        56,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 11500,
+      "step": "public 23 SPA target, hit 5",
+      "unchanged": [
+        1,
+        4,
+        17,
+        20,
+        33,
+        36,
+        56,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 16500,
+      "step": "public 23 SPA target, hit 6",
+      "unchanged": [
+        1,
+        4,
+        17,
+        20,
+        33,
+        36,
+        56,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 21500,
+      "step": "public 23 SPA target, hit 7",
+      "unchanged": [
+        1,
+        4,
+        17,
+        20,
+        33,
+        36,
+        56,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 26500,
+      "step": "public 23 SPA target, hit 8",
+      "unchanged": [
+        1,
+        4,
+        17,
+        20,
+        33,
+        36,
+        56,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 31500,
+      "step": "public 23 SPA target, hit 9",
+      "unchanged": [
+        1,
+        4,
+        17,
+        20,
+        33,
+        36,
+        56,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 51500,
+      "step": "public 5 futurity target, hit 1",
+      "unchanged": [
+        10,
+        26,
+        42
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 71500,
+      "step": "public 5 futurity target, hit 2",
+      "unchanged": [
+        10,
+        26,
+        42
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 91500,
+      "step": "public 5 futurity target, hit 3",
+      "unchanged": [
+        10,
+        26,
+        42
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 111500,
+      "step": "public 5 futurity target, hit 4",
+      "unchanged": [
+        10,
+        26,
+        42
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 131500,
+      "step": "public 5 futurity target, hit 5",
+      "unchanged": [
+        10,
+        26,
+        42
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        14,
+        49
+      ],
+      "on": [
+        30,
+        52
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 133500,
+      "step": "public 12 right rollover button, press 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        2,
+        30
+      ],
+      "on": [
+        5,
+        46
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 137500,
+      "step": "public 12 right rollover button, press 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        18,
+        46
+      ],
+      "on": [
+        21,
+        62
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 143500,
+      "step": "public 12 right rollover button, press 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        34,
+        62
+      ],
+      "on": [
+        15,
+        37
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 151500,
+      "step": "public 12 right rollover button, press 4"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        53
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 161500,
+      "step": "public 12 right rollover button, press 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        4,
+        5,
+        20,
+        21,
+        36,
+        37,
+        52,
+        53,
+        56,
+        58
+      ],
+      "on": [
+        1,
+        2,
+        18,
+        19,
+        34,
+        49,
+        50
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 171500,
+      "step": "public 12 right rollover button, press 6"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        4,
+        17
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 181500,
+      "step": "public 12 right rollover button, press 7"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "off": [
+        8
+      ],
+      "on": [
+        24
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 184500,
+      "step": "public 24 saucer, visit 1"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "off": [
+        24
+      ],
+      "on": [
+        40
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 190500,
+      "step": "public 24 saucer, visit 2"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "off": [],
+      "on": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 199500,
+      "step": "public 24 saucer, visit 3"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "off": [],
+      "on": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 208500,
+      "step": "public 24 saucer, visit 4"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "off": [],
+      "on": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 217500,
+      "step": "public 24 saucer, visit 5"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "off": [
+        7
+      ],
+      "on": [
+        23
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 220500,
+      "step": "public 28 left kickback, visit 1"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "off": [
+        23
+      ],
+      "on": [
+        39
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 225500,
+      "step": "public 28 left kickback, visit 2"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "off": [
+        39
+      ],
+      "on": [
+        55
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 232500,
+      "step": "public 28 left kickback, visit 3"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "off": [],
+      "on": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 241500,
+      "step": "public 28 left kickback, visit 4"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "off": [],
+      "on": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 250500,
+      "step": "public 28 left kickback, visit 5"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "off": [],
+      "on": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 259500,
+      "step": "public 28 left kickback, visit 6"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 262600,
+      "step": "public 14 right spinner with the first bank down"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 263600,
+      "step": "public 15 left spinner with the first bank down"
+    },
+    {
+      "coils": [],
+      "off": [
+        26
+      ],
+      "on": [
+        42
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 289100,
+      "step": "public 5 futurity target behind the first bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "step": "public 1 first drop target down, second bank",
+      "unchanged": [
+        12,
+        22,
+        26,
+        28,
+        38,
+        42,
+        44
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "step": "public 2 2X drop target down, second bank",
+      "unchanged": [
+        12,
+        22,
+        26,
+        28,
+        38,
+        42,
+        44
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "step": "public 3 4X drop target down, second bank",
+      "unchanged": [
+        12,
+        22,
+        26,
+        28,
+        38,
+        42,
+        44
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-features"
+      ],
+      "step": "public 4 6X drop target down, second bank",
+      "unchanged": [
+        12,
+        22,
+        26,
+        28,
+        38,
+        42,
+        44
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        42
+      ],
+      "on": [
+        10
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "score": 291600,
+      "step": "public 5 futurity target behind the second bank"
+    },
+    {
+      "coils": [
+        18,
+        2,
+        7
+      ],
+      "flashing": [
+        19
+      ],
+      "off": [
+        10,
+        15,
+        22,
+        25,
+        38,
+        40,
+        44,
+        55
+      ],
+      "on": [
+        7,
+        8,
+        14,
+        41
+      ],
+      "runs": [
+        "futurspa-features"
+      ],
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [],
+      "off": [
+        4,
+        5,
+        6,
+        20,
+        21,
+        33,
+        37,
+        52,
+        53,
+        57
+      ],
+      "on": [
+        1,
+        2,
+        3,
+        18,
+        19,
+        34,
+        49,
+        50
+      ],
+      "runs": [
+        "futurspa-completions"
+      ],
+      "score": 4500,
+      "step": "public 23 SPA target, first set, hit 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        4,
+        5,
+        6,
+        19,
+        20,
+        21,
+        33,
+        37,
+        52,
+        53,
+        57
+      ],
+      "on": [
+        1,
+        2,
+        3,
+        18,
+        34,
+        35,
+        49,
+        50,
+        51
+      ],
+      "runs": [
+        "futurspa-completions"
+      ],
+      "score": 9100,
+      "step": "public 23 SPA target, second set, hit 2"
+    },
+    {
+      "coils": [
+        18,
+        2,
+        7
+      ],
+      "dropped": [
+        17
+      ],
+      "flashing": [
+        35
+      ],
+      "runs": [
+        "futurspa-completions"
+      ],
+      "step": "public 8 ball drains with the 18,000 and 36,000 bonuses lit"
+    },
+    {
+      "coils": [],
+      "off": [
+        4,
+        5,
+        6,
+        20,
+        21,
+        33,
+        37,
+        52,
+        53,
+        57
+      ],
+      "on": [
+        1,
+        2,
+        3,
+        18,
+        34,
+        49,
+        50
+      ],
+      "runs": [
+        "futurspa-completions"
+      ],
+      "score": 53700,
+      "step": "public 23 SPA target, third set, hit 1",
+      "unchanged": [
+        19,
+        35,
+        51
+      ]
+    },
+    {
+      "coils": [
+        18,
+        2,
+        7
+      ],
+      "runs": [
+        "futurspa-completions"
+      ],
+      "score": 97300,
+      "step": "public 8 ball 2 drains"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "off": [
+        41
+      ],
+      "on": [
+        25,
+        63
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "step": "public 35 arrow step 1a: left slingshot"
+    },
+    {
+      "coils": [
+        10
+      ],
+      "off": [
+        25,
+        63
+      ],
+      "on": [
+        41,
+        60
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 100,
+      "step": "public 40 arrow step 1b: top left thumper bumper"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 200,
+      "step": "public 14 arrow step 1c: right spinner",
+      "unchanged": [
+        25,
+        41,
+        60,
+        63
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        60
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 230,
+      "step": "public 13 arrow step 1d: 30-point rebound",
+      "unchanged": [
+        25,
+        41,
+        63
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        14
+      ],
+      "on": [
+        4,
+        17,
+        30
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 2230,
+      "step": "public 12 arrow step 1e: right rollover button"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 2730,
+      "step": "public 26 arrow step 1f: gate lane, gate closed",
+      "unchanged": [
+        25,
+        41,
+        54
+      ]
+    },
+    {
+      "coils": [
+        15
+      ],
+      "off": [
+        41
+      ],
+      "on": [
+        25,
+        63
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 2740,
+      "step": "public 35 arrow step 2a: left slingshot"
+    },
+    {
+      "coils": [
+        10
+      ],
+      "off": [
+        25,
+        63
+      ],
+      "on": [
+        41,
+        60
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 2840,
+      "step": "public 40 arrow step 2b: top left thumper bumper"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 2940,
+      "step": "public 14 arrow step 2c: right spinner",
+      "unchanged": [
+        25,
+        41,
+        60,
+        63
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        60
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 2970,
+      "step": "public 13 arrow step 2d: 30-point rebound",
+      "unchanged": [
+        25,
+        41,
+        63
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        17,
+        30
+      ],
+      "on": [
+        20,
+        33,
+        46
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 6970,
+      "step": "public 12 arrow step 2e: right rollover button"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 7470,
+      "step": "public 26 arrow step 2f: gate lane, gate closed",
+      "unchanged": [
+        25,
+        41,
+        54
+      ]
+    },
+    {
+      "coils": [
+        15
+      ],
+      "off": [
+        41
+      ],
+      "on": [
+        25,
+        63
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 7480,
+      "step": "public 35 arrow step 3a: left slingshot"
+    },
+    {
+      "coils": [
+        10
+      ],
+      "off": [
+        25,
+        63
+      ],
+      "on": [
+        41,
+        60
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 7580,
+      "step": "public 40 arrow step 3b: top left thumper bumper"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 7680,
+      "step": "public 14 arrow step 3c: right spinner",
+      "unchanged": [
+        25,
+        41,
+        60,
+        63
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        60
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 7710,
+      "step": "public 13 arrow step 3d: 30-point rebound",
+      "unchanged": [
+        25,
+        41,
+        63
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        33,
+        46
+      ],
+      "on": [
+        36,
+        56,
+        58,
+        62
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 13710,
+      "step": "public 12 arrow step 3e: right rollover button"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 14210,
+      "step": "public 26 arrow step 3f: gate lane, gate closed",
+      "unchanged": [
+        25,
+        41,
+        54
+      ]
+    },
+    {
+      "coils": [
+        15
+      ],
+      "off": [
+        41
+      ],
+      "on": [
+        25,
+        63
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 14220,
+      "step": "public 35 arrow step 4a: left slingshot"
+    },
+    {
+      "coils": [
+        10
+      ],
+      "off": [
+        25,
+        63
+      ],
+      "on": [
+        41,
+        60
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 14320,
+      "step": "public 40 arrow step 4b: top left thumper bumper"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 14420,
+      "step": "public 14 arrow step 4c: right spinner",
+      "unchanged": [
+        25,
+        41,
+        60,
+        63
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        60
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 14450,
+      "step": "public 13 arrow step 4d: 30-point rebound",
+      "unchanged": [
+        25,
+        41,
+        63
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        49,
+        62
+      ],
+      "on": [
+        15,
+        52
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 22450,
+      "step": "public 12 arrow step 4e: right rollover button"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 22950,
+      "step": "public 26 arrow step 4f: gate lane, gate closed",
+      "unchanged": [
+        25,
+        41,
+        54
+      ]
+    },
+    {
+      "coils": [
+        17
+      ],
+      "off": [
+        18,
+        41
+      ],
+      "on": [
+        21,
+        54
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 23450,
+      "step": "public 20 T lane with an arrow lit or not"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        37
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 23950,
+      "step": "public 19 second U lane with an arrow lit or not",
+      "unchanged": [
+        54
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 24450,
+      "step": "public 20 T lane again",
+      "unchanged": [
+        25,
+        41,
+        54
+      ]
+    },
+    {
+      "coils": [],
+      "dropped": [
+        17
+      ],
+      "off": [
+        54
+      ],
+      "on": [
+        41
+      ],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 27450,
+      "step": "public 26 gate lane with the gate arrow lit"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-arrows"
+      ],
+      "score": 27950,
+      "step": "public 26 gate lane again",
+      "unchanged": [
+        25,
+        41,
+        54
+      ]
+    },
+    {
+      "coils": [
+        9
+      ],
+      "off": [
+        7
+      ],
+      "on": [
+        23
+      ],
+      "runs": [
+        "futurspa-kickback-and-bank"
+      ],
+      "score": 3000,
+      "step": "public 28 left kickback, visit 1",
+      "unchanged": [
+        1,
+        17
+      ]
+    },
+    {
+      "coils": [
+        9
+      ],
+      "off": [
+        1,
+        39
+      ],
+      "on": [
+        4,
+        17,
+        55
+      ],
+      "runs": [
+        "futurspa-kickback-and-bank"
+      ],
+      "score": 15200,
+      "step": "public 28 kick step 2b: left kickback"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "futurspa-kickback-and-bank"
+      ],
+      "score": 24300,
+      "step": "public 28 kick step 3b: left kickback",
+      "unchanged": [
+        17,
+        20,
+        33
+      ]
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "futurspa-kickback-and-bank"
+      ],
+      "score": 33400,
+      "step": "public 28 kick step 4b: left kickback",
+      "unchanged": [
+        17,
+        20,
+        33
+      ]
+    },
+    {
+      "coils": [
+        9
+      ],
+      "off": [
+        17
+      ],
+      "on": [
+        20,
+        33
+      ],
+      "runs": [
+        "futurspa-kickback-and-bank"
+      ],
+      "score": 42500,
+      "step": "public 28 kick step 5b: left kickback"
+    },
+    {
+      "coils": [],
+      "off": [
+        26
+      ],
+      "on": [
+        42
+      ],
+      "runs": [
+        "futurspa-kickback-and-bank"
+      ],
+      "score": 87800,
+      "step": "public 5 futurity target, extra ball lit"
+    },
+    {
+      "coils": [
+        18,
+        2,
+        7
+      ],
+      "off": [
+        22,
+        25,
+        38,
+        42,
+        44,
+        55,
+        63
+      ],
+      "on": [
+        7,
+        41
+      ],
+      "runs": [
+        "futurspa-kickback-and-bank"
+      ],
+      "step": "public 8 ball drains with the bank down"
+    },
+    {
+      "coils": [],
+      "on": [
+        22,
+        38
+      ],
+      "runs": [
+        "futurspa-kickback-and-bank"
+      ],
+      "score": 160200,
+      "step": "public 1 first drop target down on the next ball",
+      "unchanged": [
+        2,
+        3,
+        49
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        28
+      ],
+      "on": [
+        26,
+        44
+      ],
+      "runs": [
+        "futurspa-kickback-and-bank"
+      ],
+      "score": 161400,
+      "step": "public 4 6X drop target down on the next ball"
+    },
+    {
+      "coils": [],
+      "off": [
+        42
+      ],
+      "on": [
+        10
+      ],
+      "runs": [
+        "futurspa-kickback-and-bank"
+      ],
+      "score": 187400,
+      "step": "public 5 futurity target again on the next ball"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-lights"
+      ],
+      "score": 3500,
+      "step": "public 18 R lane with the green arrow at the first U",
+      "unchanged": [
+        9,
+        57
+      ]
+    },
+    {
+      "coils": [
+        10
+      ],
+      "off": [
+        57
+      ],
+      "on": [
+        9,
+        63
+      ],
+      "runs": [
+        "futurspa-lights"
+      ],
+      "score": 3600,
+      "step": "public 40 top left thumper bumper with the green arrows on"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-lights"
+      ],
+      "score": 8600,
+      "step": "public 18 R lane after one swap"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-lights"
+      ],
+      "score": 9100,
+      "step": "public 21 first U lane after one swap"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "off": [
+        9,
+        63
+      ],
+      "on": [
+        57,
+        60
+      ],
+      "runs": [
+        "futurspa-lights"
+      ],
+      "score": 9110,
+      "step": "public 35 left slingshot with the green arrows on"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-lights"
+      ],
+      "score": 14110,
+      "step": "public 21 first U lane after two swaps"
+    },
+    {
+      "coils": [],
+      "off": [
+        60
+      ],
+      "runs": [
+        "futurspa-lights"
+      ],
+      "score": 14140,
+      "step": "public 13 30-point rebound with the green arrows on",
+      "unchanged": [
+        9,
+        57
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-lights"
+      ],
+      "score": 19140,
+      "step": "public 21 first U lane after the rebound"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        36,
+        56,
+        58
+      ],
+      "runs": [
+        "futurspa-lights"
+      ],
+      "score": 22140,
+      "step": "public 23 SPA target, second set, hit 3"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "runs": [
+        "futurspa-lights"
+      ],
+      "score": 23140,
+      "step": "public 37 bottom left thumper bumper with S-P-A lit"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "futurspa-lights"
+      ],
+      "score": 23240,
+      "step": "public 36 bottom right thumper bumper with S-P-A lit"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "futurspa-lights"
+      ],
+      "score": 28240,
+      "step": "public 23 SPA target with S-P-A lit"
+    }
+  ],
+  "switch_test": {
+    "coils": {
+      "35": [
+        15
+      ],
+      "36": [
+        14
+      ],
+      "37": [
+        13
+      ],
+      "38": [
+        12
+      ],
+      "39": [
+        11
+      ],
+      "40": [
+        10
+      ]
+    },
+    "runs": [
+      "futurspa-switch-test"
+    ],
+    "shown": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "silent": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ]
+  }
+}
