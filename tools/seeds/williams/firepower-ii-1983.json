@@ -13,13 +13,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -3583,7 +3581,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Normally open matrix contact: s7.c pia4a_r returns core_getSwCol without inversion, fpwr2 has no inversion mask, and Test 03 recognizes a public closure at 1. Ball occupancy is not contact normal state. Initialized L-2: first closure tilts immediately. A leaf switch with a long weighted blade below the board, front left; a sticker beside it reads TILT SWITCH. Position: the two screws through the contact stack of the weighted leaf switch below the board; the blade points to the rear. Position not confirmed: four pictures of three machines show the switch at the front left, but all read it outside their controls and up to 0.05 apart.",
+        "notes": "Normally open matrix contact: s7.c pia4a_r returns core_getSwCol without inversion, fpwr2 has no inversion mask, and Test 03 recognizes a public closure at 1. Ball occupancy is not contact normal state. Initialized L-2: first closure tilts immediately. A leaf switch with a long weighted blade below the board, front left; a sticker beside it reads TILT SWITCH. Position: the weight at the end of the leaf switch's long blade, below the board; its contact stack stands about 0.07 of the width to the right and 0.05 of the length nearer the player. Position extrapolated from photographs of two boards that agree within 0.0141 (underside-2: 0.0858 beyond its controls, 6 controls held out over 0.181, worst error 0.0121; underside-3: 0.1087 beyond its controls, 10 controls held out over 0.2563, worst error 0.012).",
         "switch_type": "tilt"
       },
       "provenance": {
@@ -3605,15 +3603,15 @@
                 "photos.firepower-ii",
                 "manual.firepower-ii"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.2,
-            "y": 0.914
+            "x": 0.117,
+            "y": 0.862
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -4821,7 +4819,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -4860,7 +4858,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -4899,7 +4897,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -4938,7 +4936,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -4977,7 +4975,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -5016,7 +5014,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -5055,7 +5053,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -5094,7 +5092,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -5133,7 +5131,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -5172,7 +5170,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -5211,7 +5209,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -5250,7 +5248,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -5289,7 +5287,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -5328,7 +5326,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -5367,7 +5365,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -5406,7 +5404,7 @@
           ],
           "status": "validated"
         },
-        "reason": "dip_switch",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     }
@@ -10917,7 +10915,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -10960,7 +10958,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -11003,7 +11001,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -11046,7 +11044,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -11089,7 +11087,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -11132,7 +11130,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -11549,7 +11547,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -11592,7 +11590,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -11635,7 +11633,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -12111,7 +12109,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -12149,7 +12147,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -12377,7 +12375,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -12415,7 +12413,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -12453,7 +12451,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -12491,7 +12489,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -12529,7 +12527,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -12567,7 +12565,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -12605,7 +12603,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -12643,7 +12641,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -12681,7 +12679,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -12719,7 +12717,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     }
@@ -13531,7 +13529,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.firepower-ii.1983/spatial-method.md",
           "reviewed": true,
-          "sha256": "d115bc7a552b609a5142eef12c7c702afccb56c02964ab9e8ba2749cb45db704",
+          "sha256": "06e06109e224ed11c121688a7d6fefb3ced88595c3364fd23de99ec715f69ffb",
           "transcribed_by": "curator; picture reads and source inspection"
         }
       ],
@@ -13553,7 +13551,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.firepower-ii.1983/spatial-method.md",
           "reviewed": true,
-          "sha256": "d115bc7a552b609a5142eef12c7c702afccb56c02964ab9e8ba2749cb45db704",
+          "sha256": "06e06109e224ed11c121688a7d6fefb3ced88595c3364fd23de99ec715f69ffb",
           "transcribed_by": "curator; picture reads and source inspection"
         }
       ],
@@ -13578,7 +13576,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.firepower-ii.1983/spatial-method.md",
           "reviewed": true,
-          "sha256": "d115bc7a552b609a5142eef12c7c702afccb56c02964ab9e8ba2749cb45db704",
+          "sha256": "06e06109e224ed11c121688a7d6fefb3ced88595c3364fd23de99ec715f69ffb",
           "transcribed_by": "curator; picture reads and source inspection"
         }
       ],

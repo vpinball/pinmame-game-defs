@@ -169,7 +169,7 @@ class FirepowerIICurationTests(unittest.TestCase):
             self.assertEqual((dips[n]["kind"], dips[n]["availability"]), ("virtual", "optional"))
             self.assertIn("IC34", dips[n]["physical"]["notes"])
             self.assertIn("photo.firepower-ii-50056", dips[n]["provenance"]["source_refs"])
-            self.assertEqual(dips[n]["spatial"]["reason"], "dip_switch")
+            self.assertEqual(dips[n]["spatial"]["reason"], "virtual" if n > 2 else "dip_switch")
         photo = next(s for s in self.game["sources"] if s["id"] == "photo.firepower-ii-50056")
         self.assertEqual(photo["uri"], "https://www.ipdb.org/images/857/image-6.jpg")
         self.assertEqual(photo["sha256"], "28adfc5d7fb28b4cce0c4c37fb7d54163877000d11d078ccd29da5dedd69b352")
@@ -189,10 +189,11 @@ class FirepowerIICurationTests(unittest.TestCase):
         for literal in ["DS1, DS2", "5043-08980-00", "5040-08986-00", "5041-09031-00", "5700-09004-00", "1502-1"]:
             self.assertIn(literal, bom)
 
-    def test_only_the_tilt_switch_blocks_promotion(self):
+    def test_the_record_is_author_ready(self):
         coverage = self.game["coverage"]
-        self.assertEqual((coverage["status"], coverage["missing"], set(coverage["dimensions"].values())), ("partial", ["spatial_placement"], {"validated", "observed"}))
-        self.assertEqual([k for k, v in coverage["dimensions"].items() if v != "validated"], ["spatial_placement"])
+        self.assertEqual((coverage["status"], coverage["missing"], set(coverage["dimensions"].values())), ("author_ready", [], {"validated"}))
+        self.assertEqual(self.game["conflicts"], [])
+        self.assertEqual(validate_machine(self.game, ROOT), [])
         self.assertEqual(self.game["knowledge"]["status"], "complete")
         for text in (curator.KNOWLEDGE_TEXT, curator.CONVERSION_TEXT):
             self.assertNotIn("review", text)
@@ -202,8 +203,8 @@ class FirepowerIICurationTests(unittest.TestCase):
 
     def test_every_device_is_placed_or_has_a_role_without_a_place(self):
         report = curator.spatial_report(self.game)
-        self.assertEqual(report["format"], "pinmame-spatial-blockers")
-        self.assertEqual([p["placement_id"] for p in report["unresolved"]], ["placement.switch-49"])
+        self.assertEqual(report["format"], "pinmame-spatial-audit")
+        self.assertEqual(report["unresolved"], [])
         self.assertEqual(report["counts"], {"lamp": 54, "solenoid": 11, "switch": 39})
         for group in ["inputs", "outputs"]:
             for d in self.game[group]:
@@ -211,10 +212,11 @@ class FirepowerIICurationTests(unittest.TestCase):
                 if d["availability"] == "unused" or d["kind"] in {"virtual", "dip_switch"} or roles[0].startswith(("cabinet.", "service.")):
                     self.assertEqual(d["spatial"]["status"], "not_applicable", d["id"])
                 else:
-                    self.assertEqual(d["spatial"]["status"], "observed" if d["id"] == "switch.playfield-tilt" else "validated", d["id"])
-        promoted = copy.deepcopy(self.game)
-        promoted["coverage"].update(status="author_ready", missing=[])
-        self.assertTrue(any("tilt" in e or "spatial" in e for e in validate_machine(promoted, ROOT)))
+                    self.assertEqual(d["spatial"]["status"], "validated", d["id"])
+        opened = copy.deepcopy(self.game)
+        tilt = next(d for d in opened["inputs"] if d["id"] == "switch.playfield-tilt")
+        tilt["spatial"]["status"] = tilt["spatial"]["placements"][0]["provenance"]["status"] = "observed"
+        self.assertTrue(any("tilt" in e or "spatial" in e for e in validate_machine(opened, ROOT)))
 
     def _fixture(self, destination):
         files = [*curator.expected_artifacts(), curator.RUNTIME, curator.TILT, curator.RETAINED]
@@ -257,17 +259,24 @@ class FirepowerIICurationTests(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     curator.check(root)
                 (root/rel).write_bytes(original)
-            promoted = copy.deepcopy(self.game)
-            promoted["coverage"]["status"] = "author_ready"
-            (root/curator.DEFINITION).write_bytes(canonical_bytes(promoted))
-            with self.assertRaisesRegex(RuntimeError, "author-ready"):
+            changed = copy.deepcopy(self.game)
+            changed["machine"]["name"] = "Changed"
+            (root/curator.DEFINITION).write_bytes(canonical_bytes(changed))
+            with self.assertRaisesRegex(RuntimeError, "refusing to overwrite a changed author-ready definition"):
                 curator.regenerate(root)
             (root/curator.DEFINITION).write_bytes(canonical_bytes(self.game))
-            stale = root/"machines/author-ready/williams/firepower-ii-1983.json"
-            stale.parent.mkdir(parents=True)
-            stale.write_text("{}")
-            with self.assertRaisesRegex(RuntimeError, "author-ready"):
-                curator.check(root)
+            converted = curator.conversion(root)
+            converted["coverage"]["status"] = "author_ready"
+            (root/curator.CONVERSION).write_bytes(canonical_bytes(converted))
+            with self.assertRaisesRegex(RuntimeError, "existing author-ready"):
+                curator.regenerate(root)
+            (root/curator.CONVERSION).write_bytes(canonical_bytes(curator.conversion(root)))
+            for stale in ("machines/partial/williams/firepower-ii-1983.json", "machines/author-ready/unknown-manufacturer/wild-texas-unknown.json"):
+                (root/stale).parent.mkdir(parents=True, exist_ok=True)
+                (root/stale).write_text("{}")
+                with self.assertRaisesRegex(RuntimeError, "a stale"):
+                    curator.check(root)
+                (root/stale).unlink()
 
     def test_missing_configured_external_root_fails(self):
         for name in ["PINMAME_VPX_SOURCES_ROOT", "PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT", "PINMAME_SOURCE_ROOT", "PINMAME_VPX_SCRIPTS_ROOT", "PINMAME_ROM_LIBRARY_ROOT"]:
@@ -434,9 +443,9 @@ class FirepowerIIRuntimeEvidenceTests(unittest.TestCase):
             (target/snapshot).parent.mkdir(parents=True)
             shutil.copyfile(source/snapshot,target/snapshot)
             guarded=[snapshot,*(curator.SESSION/"installed-vbs"/name for name in curator.VBS_FILES)]
-            reads = Path(curator.spatial.read_seeds(ROOT)[1]["retained_artifacts"]["directory"])
-            shutil.copytree(source/reads, target/reads)
-            guarded += [reads/f.name for f in (source/reads).iterdir()]
+            for reads in (Path(curator.spatial.read_seeds(ROOT)[1]["retained_artifacts"]["directory"]), curator.spatial.TILT_READS[1]):
+                shutil.copytree(source/reads, target/reads)
+                guarded += [reads/f.name for f in (source/reads).iterdir()]
             for relative,folder in [(curator.RUNTIME,"harness"),(curator.TILT,"tilt-probes")]:
                 guarded += [curator.SESSION/folder/(r["name"]+".json") for r in load_json(ROOT/relative)["runtime"]["raw_runs"]]
                 guarded += [curator.SESSION/folder/name for name in ["manifest.json","manifest.sha256"]]

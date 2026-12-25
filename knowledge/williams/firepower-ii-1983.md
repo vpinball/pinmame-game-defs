@@ -1,7 +1,6 @@
 # Firepower II (Williams, 1983)
 
-Coverage is **partial**: only the exact place of the playfield tilt switch 49 is
-open. Addresses, wiring, controller read paths, displays
+Coverage is **author-ready**. Addresses, wiring, controller read paths, displays
 and mechanisms come from the factory manual, the pinned source, photographs and
 isolated L-2 ROM runs. The placements come from photographs of two bare boards,
 three wired undersides and three playfields, fitted to the playfield picture of
@@ -189,12 +188,13 @@ bounds x 0..1000 and y 0..2000, normalized in player view. `spatial-method.md`
 describes the fits, names the part that stands for each device and lists what was
 not used.
 
-The playfield tilt 49 hangs below the board at the front left, near (0.2, 0.91). Its
-position is `observed`. The table's picture shows no hole or slot in the wood in
-front of it, so every picture of it is read outside its controls, and the pictures
-disagree by up to 0.05. A photograph of an underside that shows the tilt switch
-together with the front left corner, and a bare board or a scan that shows the
-holes there in the frame, would settle it.
+The playfield tilt 49 is a leaf switch below the board at the front left. The
+placement marks the weight at the end of its long blade, the part that moves when
+the board is struck. It lies outside the controls of every picture, but two
+machines show it in the same place within 0.0141 and both pictures pass the
+hold-out of the extrapolation rule. The contact stack stands about 0.07 of the
+width to the right of the weight and 0.05 of the length nearer the player; its
+place is only rough. The retained table draws nothing for this switch.
 
 Contacts are placed where they stand, not where the table's script senses the
 ball: 14, 15 and 19 at the holes under their gates, 18 at the hole beside the

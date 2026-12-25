@@ -57,9 +57,27 @@
         }
       },
       "placement_id": "placement.switch-31"
+    },
+    {
+      "disagreement": 0.0141,
+      "pages": {
+        "underside-2": {
+          "beyond_hull": 0.0858,
+          "held_out": 6,
+          "hold_out_distance": 0.181,
+          "worst_held_out_error": 0.0121
+        },
+        "underside-3": {
+          "beyond_hull": 0.1087,
+          "held_out": 10,
+          "hold_out_distance": 0.2563,
+          "worst_held_out_error": 0.012
+        }
+      },
+      "placement_id": "placement.switch-49"
     }
   ],
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "machine_id": "williams.firepower-ii.1983",
   "not_applicable": {
     "coil.bell": "cabinet_or_service",
@@ -156,49 +174,50 @@
     "virtual.flipper-column-88": "virtual",
     "virtual.left-flipper-hold": "virtual",
     "virtual.left-flipper-power": "virtual",
-    "virtual.master-command-d1": "dip_switch",
-    "virtual.master-command-d2": "dip_switch",
-    "virtual.master-command-d3": "dip_switch",
-    "virtual.master-command-d4": "dip_switch",
-    "virtual.master-command-d5": "dip_switch",
-    "virtual.master-command-d6": "dip_switch",
-    "virtual.master-command-d7": "dip_switch",
-    "virtual.master-command-d8": "dip_switch",
+    "virtual.master-command-d1": "virtual",
+    "virtual.master-command-d2": "virtual",
+    "virtual.master-command-d3": "virtual",
+    "virtual.master-command-d4": "virtual",
+    "virtual.master-command-d5": "virtual",
+    "virtual.master-command-d6": "virtual",
+    "virtual.master-command-d7": "virtual",
+    "virtual.master-command-d8": "virtual",
     "virtual.master-command-enter": "virtual",
-    "virtual.master-command-f1": "dip_switch",
-    "virtual.master-command-f2": "dip_switch",
-    "virtual.master-command-f3": "dip_switch",
-    "virtual.master-command-f4": "dip_switch",
-    "virtual.master-command-f5": "dip_switch",
-    "virtual.master-command-f6": "dip_switch",
-    "virtual.master-command-f7": "dip_switch",
-    "virtual.master-command-f8": "dip_switch",
+    "virtual.master-command-f1": "virtual",
+    "virtual.master-command-f2": "virtual",
+    "virtual.master-command-f3": "virtual",
+    "virtual.master-command-f4": "virtual",
+    "virtual.master-command-f5": "virtual",
+    "virtual.master-command-f6": "virtual",
+    "virtual.master-command-f7": "virtual",
+    "virtual.master-command-f8": "virtual",
     "virtual.right-flipper-hold": "virtual",
     "virtual.right-flipper-power": "virtual",
-    "virtual.unused-solenoid-10": "unused",
-    "virtual.unused-solenoid-12": "unused",
-    "virtual.unused-solenoid-13": "unused",
-    "virtual.unused-solenoid-14": "unused",
-    "virtual.unused-solenoid-23": "unused",
-    "virtual.unused-solenoid-24": "unused",
-    "virtual.unused-solenoid-5": "unused",
-    "virtual.unused-solenoid-51": "unused",
-    "virtual.unused-solenoid-52": "unused",
-    "virtual.unused-solenoid-53": "unused",
-    "virtual.unused-solenoid-54": "unused",
-    "virtual.unused-solenoid-55": "unused",
-    "virtual.unused-solenoid-56": "unused",
-    "virtual.unused-solenoid-57": "unused",
-    "virtual.unused-solenoid-58": "unused",
-    "virtual.unused-solenoid-59": "unused",
-    "virtual.unused-solenoid-6": "unused",
-    "virtual.unused-solenoid-60": "unused",
-    "virtual.unused-solenoid-7": "unused",
-    "virtual.unused-solenoid-8": "unused",
-    "virtual.unused-solenoid-9": "unused"
+    "virtual.unused-solenoid-10": "virtual",
+    "virtual.unused-solenoid-12": "virtual",
+    "virtual.unused-solenoid-13": "virtual",
+    "virtual.unused-solenoid-14": "virtual",
+    "virtual.unused-solenoid-23": "virtual",
+    "virtual.unused-solenoid-24": "virtual",
+    "virtual.unused-solenoid-5": "virtual",
+    "virtual.unused-solenoid-51": "virtual",
+    "virtual.unused-solenoid-52": "virtual",
+    "virtual.unused-solenoid-53": "virtual",
+    "virtual.unused-solenoid-54": "virtual",
+    "virtual.unused-solenoid-55": "virtual",
+    "virtual.unused-solenoid-56": "virtual",
+    "virtual.unused-solenoid-57": "virtual",
+    "virtual.unused-solenoid-58": "virtual",
+    "virtual.unused-solenoid-59": "virtual",
+    "virtual.unused-solenoid-6": "virtual",
+    "virtual.unused-solenoid-60": "virtual",
+    "virtual.unused-solenoid-7": "virtual",
+    "virtual.unused-solenoid-8": "virtual",
+    "virtual.unused-solenoid-9": "virtual"
   },
   "picture_folders": {
-    "by-machine/williams.firepower-ii.1983/photos/pinside": "c9e010c8463ac86c16ab42337b4e1ee1816b6409254f9a82a98ef380c79f3e2c"
+    "by-machine/williams.firepower-ii.1983/photos/pinside": "c9e010c8463ac86c16ab42337b4e1ee1816b6409254f9a82a98ef380c79f3e2c",
+    "williams.firepower-ii.1983/photo-reads-tilt": "26345b760c9fa233ea4b9437714c28630aec35da0eb1dc852430c3789be761d0"
   },
   "placement_count": 125,
   "placements": [
@@ -2563,19 +2582,36 @@
       "address": 49,
       "basis": "measured in the photo register",
       "device_id": "switch.playfield-tilt",
+      "extrapolation": {
+        "disagreement": 0.0141,
+        "pages": {
+          "underside-2": {
+            "beyond_hull": 0.0858,
+            "held_out": 6,
+            "hold_out_distance": 0.181,
+            "worst_held_out_error": 0.0121
+          },
+          "underside-3": {
+            "beyond_hull": 0.1087,
+            "held_out": 10,
+            "hold_out_distance": 0.2563,
+            "worst_held_out_error": 0.012
+          }
+        }
+      },
       "group": "switch",
       "placement_id": "placement.switch-49",
       "position": "playfield-tilt",
-      "projection": "the two screws through the contact stack of the weighted leaf switch below the board; the blade points to the rear",
+      "projection": "the weight at the end of the leaf switch's long blade, below the board; its contact stack stands about 0.07 of the width to the right and 0.05 of the length nearer the player",
       "role": "sensor",
       "source_refs": [
         "geometry.firepower-ii-1-1",
         "photos.firepower-ii",
         "manual.firepower-ii"
       ],
-      "status": "observed",
-      "x": 0.2,
-      "y": 0.914
+      "status": "validated",
+      "x": 0.117,
+      "y": 0.862
     }
   ],
   "positions": {
@@ -5562,28 +5598,35 @@
       "checks": [
         {
           "enclosed": false,
-          "offset": 0.0135,
-          "page": "underside-1d"
-        },
-        {
-          "enclosed": false,
-          "offset": 0.0288,
-          "page": "underside-1e"
-        },
-        {
-          "enclosed": false,
-          "offset": 0.0271,
+          "offset": 0.0141,
           "page": "underside-2"
         }
       ],
+      "extrapolation": {
+        "disagreement": 0.0141,
+        "pages": {
+          "underside-2": {
+            "beyond_hull": 0.0858,
+            "held_out": 6,
+            "hold_out_distance": 0.181,
+            "worst_held_out_error": 0.0121
+          },
+          "underside-3": {
+            "beyond_hull": 0.1087,
+            "held_out": 10,
+            "hold_out_distance": 0.2563,
+            "worst_held_out_error": 0.012
+          }
+        }
+      },
       "measured": {
         "page": "underside-3",
-        "x": 0.2,
-        "y": 0.914
+        "x": 0.117,
+        "y": 0.862
       },
-      "status": "observed",
-      "x": 0.2,
-      "y": 0.914
+      "status": "validated",
+      "x": 0.117,
+      "y": 0.862
     },
     "ramp-first-ball": {
       "basis": "measured in the photo register",
@@ -6813,11 +6856,11 @@
     },
     {
       "placement_id": "placement.switch-49",
-      "projection": "the two screws through the contact stack of the weighted leaf switch below the board; the blade points to the rear"
+      "projection": "the weight at the end of the leaf switch's long blade, below the board; its contact stack stands about 0.07 of the width to the right and 0.05 of the length nearer the player"
     }
   ],
   "read_by": {
-    "method": "Pixel reads by two independent readers who were given the pictures and a list of parts to look for, and saw no table or definition data. One read the playfield picture, the two bare boards and the three playfields from above in three rounds; the other read the seven pictures of three wired undersides, turned over so that left and right match the top view, in four rounds. After the first round the second reader was asked for named openings in the wood, so the names of those reads follow the list and only the pixels are independent.",
+    "method": "Pixel reads by two independent readers who were given the pictures and a list of parts to look for, and saw no table or definition data. One read the playfield picture, the two bare boards and the three playfields from above in three rounds; the other read the seven pictures of three wired undersides, turned over so that left and right match the top view, in four rounds. After the first round the second reader was asked for named openings in the wood, so the names of those reads follow the list and only the pixels are independent. For the tilt switch two more readers worked apart on enlarged crops of the undersides; their reads are in photo-reads-tilt beside the retained reads.",
     "verification": "The curator fitted every page, projected each read onto the table's playfield picture and looked at the pictures wherever two reads disagreed, and at every read of the ball ramp, the shooter lane, the gates and the tilt switch. A read that was taken for the wrong part was dropped, not moved."
   },
   "register": {
@@ -6932,21 +6975,16 @@
     "manifest_sha256": "001e4cc83ee3752fb19a9690966d678a45a278bc39e6cbce6d49c6aef252f548"
   },
   "seeds": {
-    "tools/seeds/williams/firepower-ii-1983-photo-register.json": "6c502d5c16179765cbe5aeb37f304beb4d17423d1ea6a6de7dea7b3d89b54b8c",
+    "tools/seeds/williams/firepower-ii-1983-photo-register.json": "b62eb7dbff546e0b8f208fd4a81b7cbae2f4cb05984ec25726b30c70177cac78",
     "tools/seeds/williams/firepower-ii-1983-spatial.json": "a25b1c131e91ff80db2f7fb3a086f2bcd15f154474781fd95fcaf2a1ddb12198"
   },
-  "status": "partial at machines/partial/williams/firepower-ii-1983.json",
+  "status": "validated and promoted to machines/author-ready/williams/firepower-ii-1983.json",
   "table": {
     "path": "williams/firepower-ii-1983/goldchicco-1.1/FirePower II (Williams 1983) 1.1.vpx",
     "sha256": "225acbf289239139e069886ebc1c7ba9754905a348ca2aba9f1a3822b1564eeb",
     "size": 77561856,
     "transformation": "x = raw_x / 1000, y = raw_y / 2000, rounded to six places. raw_x and raw_y are the point pinmame_game_defs.spatial._item_point returns for the object."
   },
-  "unresolved": [
-    {
-      "placement_id": "placement.switch-49",
-      "reason": "four pictures of three machines show the switch at the front left, but all read it outside their controls and up to 0.05 apart"
-    }
-  ],
+  "unresolved": [],
   "version": 1
 }

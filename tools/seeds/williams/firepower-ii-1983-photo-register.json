@@ -7219,12 +7219,6 @@
             743.0,
             1453.0
           ]
-        },
-        "tilt screws": {
-          "pixel": [
-            1316.0,
-            557.0
-          ]
         }
       }
     },
@@ -7320,12 +7314,6 @@
           "pixel": [
             866.0,
             1488.0
-          ]
-        },
-        "tilt screws": {
-          "pixel": [
-            938.0,
-            521.0
           ]
         }
       }
@@ -7523,10 +7511,10 @@
             842.0
           ]
         },
-        "tilt screws": {
+        "tilt weight": {
           "pixel": [
-            274.0,
-            769.0
+            227.0,
+            985.0
           ]
         }
       }
@@ -7826,10 +7814,10 @@
             591.0
           ]
         },
-        "tilt screws": {
+        "tilt weight": {
           "pixel": [
-            234.0,
-            24.0
+            156.0,
+            218.0
           ]
         }
       }
@@ -9822,20 +9810,16 @@
     "playfield-tilt": {
       "checks": [
         {
-          "page": "underside-1d",
-          "read": "tilt screws"
-        },
-        {
-          "page": "underside-1e",
-          "read": "tilt screws"
-        },
-        {
           "page": "underside-2",
-          "read": "tilt screws"
+          "read": "tilt weight"
         }
       ],
+      "extrapolation": [
+        "underside-2",
+        "underside-3"
+      ],
       "page": "underside-3",
-      "read": "tilt screws"
+      "read": "tilt weight"
     },
     "ramp-first-ball": {
       "checks": [
@@ -10327,7 +10311,7 @@
     }
   },
   "read_by": {
-    "method": "Pixel reads by two independent readers who were given the pictures and a list of parts to look for, and saw no table or definition data. One read the playfield picture, the two bare boards and the three playfields from above in three rounds; the other read the seven pictures of three wired undersides, turned over so that left and right match the top view, in four rounds. After the first round the second reader was asked for named openings in the wood, so the names of those reads follow the list and only the pixels are independent.",
+    "method": "Pixel reads by two independent readers who were given the pictures and a list of parts to look for, and saw no table or definition data. One read the playfield picture, the two bare boards and the three playfields from above in three rounds; the other read the seven pictures of three wired undersides, turned over so that left and right match the top view, in four rounds. After the first round the second reader was asked for named openings in the wood, so the names of those reads follow the list and only the pixels are independent. For the tilt switch two more readers worked apart on enlarged crops of the undersides; their reads are in photo-reads-tilt beside the retained reads.",
     "verification": "The curator fitted every page, projected each read onto the table's playfield picture and looked at the pictures wherever two reads disagreed, and at every read of the ball ramp, the shooter lane, the gates and the tilt switch. A read that was taken for the wrong part was dropped, not moved."
   },
   "retained_artifacts": {

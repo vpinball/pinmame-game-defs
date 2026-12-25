@@ -24,7 +24,7 @@ PLACES = {
                29: (0.627, 0.385), 30: (0.672, 0.371), 31: (0.789, 0.466), 32: (0.789, 0.494), 33: (0.789, 0.521), 34: (0.295, 0.092),
                35: (0.401, 0.102), 36: (0.533, 0.116), 37: (0.64, 0.127), 38: (0.059, 0.742), 39: (0.855, 0.739), 40: (0.722, 0.064),
                41: (0.358, 0.298), 42: (0.58, 0.219), 43: (0.342, 0.195), 44: (0.575, 0.322), 45: (0.129, 0.719), 46: (0.789, 0.717),
-               47: (0.217, 0.717), 48: (0.704, 0.713), 49: (0.2, 0.914),
+               47: (0.217, 0.717), 48: (0.704, 0.713), 49: (0.117, 0.862),
     },
     "lamp": {
                6: (0.315, 0.785), 7: (0.566, 0.739), 8: (0.198, 0.426), 9: (0.458, 0.799), 10: (0.458, 0.77), 11: (0.457, 0.739),
@@ -54,7 +54,7 @@ PARTS = {
         16: "left edge hole 1", 17: "left edge hole 2", 18: "left island tip hole", 19: "left island hole 3", 20: "left island hole 4", 22: "right island hole 2",
         23: "saucer", 24: "release target slot", 34: "lane slot A", 35: "lane slot B", 36: "lane slot C", 37: "lane slot D", 38: "outlane slot left",
         39: "outlane slot right", 40: "orbit gate hole", 41: "bumper lower left", 42: "bumper upper right", 43: "bumper upper left", 44: "bumper lower right",
-        45: "return slot left", 46: "return slot right", 47: "left sling slot", 48: "right sling slot", 49: "tilt screws",
+        45: "return slot left", 46: "return slot right", 47: "left sling slot", 48: "right sling slot", 49: "tilt weight",
         **{25 + i: f"target {name}" for i, name in enumerate(("F", "I", "R", "E", "P", "O", "W", "E2", "R2"))}},
     "lamp": {
         6: "insert shoot again", 7: "insert double score", 8: "wedge holdover", **{8 + n: f"bonus {n}" for n in range(1, 11)}, 19: "insert 20", 20: "insert 40",
@@ -76,12 +76,12 @@ class FirepowerIISpatialTests(unittest.TestCase):
         cls.objects = {name: (o["x"], o["y"]) for name, o in cls.geometry["objects"].items()}
         cls.report = load_json(ROOT / curator.REPORT)
 
-    def test_every_playfield_device_is_placed_and_all_but_the_tilt_are_validated(self):
+    def test_every_playfield_device_is_placed_and_validated(self):
         found, lamps_of_relay = {}, []
         for (group, n), device in self.devices.items():
             for number, p in enumerate(device["spatial"].get("placements", []), 1):
                 role = "emitter" if (group, n) in {("solenoid", 4), ("solenoid", 11)} else spatial.placements.ROLES[group]
-                self.assertEqual((p["provenance"]["status"], p["role"]), ("observed" if (group, n) == ("switch", 49) else "validated", role), (group, n))
+                self.assertEqual((p["provenance"]["status"], p["role"]), ("validated", role), (group, n))
                 self.assertIn(spatial.PHOTOS, p["provenance"]["source_refs"], (group, n))
                 at = (round(p["x"], 3), round(p["y"], 3))
                 if (group, n) == ("solenoid", 11):
@@ -128,8 +128,6 @@ class FirepowerIISpatialTests(unittest.TestCase):
                 for key, page in self.seed["pages"].items() if page.get("frame") != "table"}
         places = {name: (p["x"], p["y"]) for name, p in register.evaluate(self.seed, self.objects)["positions"].items()}
         for name, item in self.seed["positions"].items():
-            if name == "playfield-tilt":
-                continue
             others = [c for c in item["checks"] if c.get("page") not in (None, item["page"])]
             self.assertTrue(others, name)
             for check in others:
@@ -152,8 +150,8 @@ class FirepowerIISpatialTests(unittest.TestCase):
     def test_extrapolated_positions_rest_on_two_boards(self):
         extrapolated = {name for name, item in self.seed["positions"].items() if "extrapolation" in item}
         self.assertEqual({e["placement_id"] for e in self.report["extrapolations"]}, {f"placement.{group}-{n}" for (group, n), name in spatial.GAME.plan.items() if name in extrapolated})
-        self.assertEqual(extrapolated, {"sw12", "sw31"})
-        self.assertEqual([p["placement_id"] for p in self.report["unresolved"]], ["placement.switch-49"])
+        self.assertEqual(extrapolated, {"sw12", "sw31", "playfield-tilt"})
+        self.assertEqual(self.report["unresolved"], [])
         for name in extrapolated:
             pages = self.seed["positions"][name]["extrapolation"]
             self.assertEqual(len({self.seed["pages"][p]["board"] for p in pages}), 2, name)
@@ -162,6 +160,16 @@ class FirepowerIISpatialTests(unittest.TestCase):
             with patch.object(spatial.placements, "read_seeds", return_value=(self.geometry, alone)):
                 with self.assertRaisesRegex(RuntimeError, "placements without an enclosed confirmation"):
                     spatial.report(self.game, ROOT)
+
+    def test_the_tilt_rests_on_its_weight_on_two_machines(self):
+        entry = next(e for e in self.report["extrapolations"] if e["placement_id"] == "placement.switch-49")
+        self.assertEqual({"underside-2", "underside-3"}, set(self.seed["positions"]["playfield-tilt"]["extrapolation"]))
+        self.assertIn("0.0141", str(entry))
+        for page in ("underside-2", "underside-3"):
+            moved = copy.deepcopy(self.seed)
+            moved["pages"][page]["reads"]["tilt weight"]["pixel"][0] += 40
+            with self.assertRaisesRegex(ValueError, "playfield-tilt"):
+                register.evaluate(moved, self.objects)
 
     def test_a_contradicted_position_stops_the_build(self):
         moved = copy.deepcopy(self.seed)

@@ -8,12 +8,13 @@ import photo_register_placements as placements
 
 MACHINE_ID = "williams.firepower-ii.1983"
 EXCERPT = Path("evidence/excerpts/williams.firepower-ii.1983/spatial-method.md")
-EXCERPT_SHA = "d115bc7a552b609a5142eef12c7c702afccb56c02964ab9e8ba2749cb45db704"
+EXCERPT_SHA = "06e06109e224ed11c121688a7d6fefb3ced88595c3364fd23de99ec715f69ffb"
 TABLE = "geometry.firepower-ii-1-1"
 SCRIPT = "script.firepower-ii-embedded-1-1"
 MANUAL = "manual.firepower-ii"
 PHOTOS = "photos.firepower-ii"
 PICTURES = ("PINMAME_MANUALS_ROOT", Path("by-machine/williams.firepower-ii.1983/photos/pinside"), "c9e010c8463ac86c16ab42337b4e1ee1816b6409254f9a82a98ef380c79f3e2c")
+TILT_READS = ("PINMAME_REVIEW_ARTIFACTS_ROOT", Path("williams.firepower-ii.1983/photo-reads-tilt"), "26345b760c9fa233ea4b9437714c28630aec35da0eb1dc852430c3789be761d0")
 
 TARGETS = tuple(range(25, 34))
 LANES = (*range(34, 40), 45, 46)
@@ -66,26 +67,25 @@ PROJECTIONS: dict[placements.Key, str] = {
 	("solenoid", 17): _KICKER,
 	("solenoid", 18): _KICKER,
 	("solenoid", 3): "the saucer that it empties; the coil hangs below the board",
-	("switch", 49): "the two screws through the contact stack of the weighted leaf switch below the board; the blade points to the rear",
+	("switch", 49): "the weight at the end of the leaf switch's long blade, below the board; its contact stack stands about 0.07 of the width to the right and 0.05 of the length nearer the player",
 	("solenoid", 4): "the opening in the board under the orbit's arrow insert; the bulb stands in a socket below it",
 	("solenoid", 11): "the playfield lamps that the relay switches: 22 holes in the board with a lamp socket. The relay itself is in the backbox",
 }
-UNSETTLED = {("switch", 49): "four pictures of three machines show the switch at the front left, but all read it outside their controls and up to 0.05 apart"}
 # Parts for which the retained table's script has no object of their own.
 UNBOUND = {("switch", 49), ("solenoid", 11)}
 
 GAME = placements.Game(
-	machine_id=MACHINE_ID, title="Firepower II (Williams 1983)", driver="fpwr2_l2", definition=Path("machines/partial/williams/firepower-ii-1983.json"),
+	machine_id=MACHINE_ID, title="Firepower II (Williams 1983)", driver="fpwr2_l2", definition=Path("machines/author-ready/williams/firepower-ii-1983.json"),
 	geometry=Path("tools/seeds/williams/firepower-ii-1983-spatial.json"), geometry_sha256="a25b1c131e91ff80db2f7fb3a086f2bcd15f154474781fd95fcaf2a1ddb12198",
-	register=Path("tools/seeds/williams/firepower-ii-1983-photo-register.json"), register_sha256="6c502d5c16179765cbe5aeb37f304beb4d17423d1ea6a6de7dea7b3d89b54b8c",
+	register=Path("tools/seeds/williams/firepower-ii-1983-photo-register.json"), register_sha256="b62eb7dbff546e0b8f208fd4a81b7cbae2f4cb05984ec25726b30c70177cac78",
 	table=placements.Table(source=TABLE, folder=Path("williams/firepower-ii-1983/goldchicco-1.1"), filename="FirePower II (Williams 1983) 1.1.vpx",
 		sha256="225acbf289239139e069886ebc1c7ba9754905a348ca2aba9f1a3822b1564eeb", size=77561856, manifest_sha256="3331a0e3d69886c1c37f68ee5895469f7352e033611fa0164206e827a9337bc9",
 		file_count=1209, byte_count=82666546, script_sha256="7a177b7170ea7113eccd11ba0c8ba232b534dcd92162495dc44b77bfdcf17922", extracted="extracted"),
 	frame_picture="which the table draws edge to edge; photographs of two bare boards confirm it",
 	page_sources={"photos/pinside/": PHOTOS, "goldchicco-1.1/extracted/": TABLE},
-	picture_folders=(PICTURES,), plan=_plan(), projections=PROJECTIONS,
+	picture_folders=(PICTURES, TILT_READS), plan=_plan(), projections=PROJECTIONS,
 	extra_sources={key: (MANUAL,) if key in UNBOUND else (SCRIPT, MANUAL) for key in _plan()},
-	roles={("solenoid", 4): "emitter", ("solenoid", 11): "emitter"}, unsettled=UNSETTLED)
+	roles={("solenoid", 4): "emitter", ("solenoid", 11): "emitter"})
 SEEDS = {GAME.geometry: GAME.geometry_sha256, GAME.register: GAME.register_sha256}
 
 

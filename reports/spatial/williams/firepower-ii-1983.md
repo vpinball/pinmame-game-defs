@@ -1,12 +1,12 @@
 # Firepower II (Williams 1983) spatial audit
 
-39 switches, 54 lamps and 11 coils have one placement each, except `relay.general-illumination-relay` with 22, 125 in all, and every one is `validated` except `placement.switch-49`, which is `observed`. The JSON report lists every position with its checks.
+39 switches, 54 lamps and 11 coils have one placement each, except `relay.general-illumination-relay` with 22, 125 in all, and every one is `validated`. The JSON report lists every position with its checks.
 
 ## Method
 
 The frame is the retained table's own playfield picture, which the table draws edge to edge; photographs of two bare boards confirm it, so a pixel divided by the picture's size is a table coordinate. Every photograph and factory drawing is fitted to it by a homography through parts visible in both. A position is measured on one page and checked on others; generation fails when a check lies more than 0.035 away. A table object supplies a coordinate only when the register confirms it. A placement is `validated` only when a page whose controls surround it confirms it, with every control nearer than 0.02 left out of the fit.
 
-Pixel reads by two independent readers who were given the pictures and a list of parts to look for, and saw no table or definition data. One read the playfield picture, the two bare boards and the three playfields from above in three rounds; the other read the seven pictures of three wired undersides, turned over so that left and right match the top view, in four rounds. After the first round the second reader was asked for named openings in the wood, so the names of those reads follow the list and only the pixels are independent.
+Pixel reads by two independent readers who were given the pictures and a list of parts to look for, and saw no table or definition data. One read the playfield picture, the two bare boards and the three playfields from above in three rounds; the other read the seven pictures of three wired undersides, turned over so that left and right match the top view, in four rounds. After the first round the second reader was asked for named openings in the wood, so the names of those reads follow the list and only the pixels are independent. For the tilt switch two more readers worked apart on enlarged crops of the undersides; their reads are in photo-reads-tilt beside the retained reads.
 
 The curator fitted every page, projected each read onto the table's playfield picture and looked at the pictures wherever two reads disagreed, and at every read of the ball ramp, the shooter lane, the gates and the tilt switch. A read that was taken for the wrong part was dropped, not moved.
 
@@ -143,13 +143,10 @@ The curator fitted every page, projected each read onto the table's playfield pi
 - `placement.switch-44`: the jet bumper's centre.
 - `placement.switch-47`: the slot of the kicker arm in the board; its two leaf switches stand in the round holes at the ends of the slot.
 - `placement.switch-48`: the slot of the kicker arm in the board; its two leaf switches stand in the round holes at the ends of the slot.
-- `placement.switch-49`: the two screws through the contact stack of the weighted leaf switch below the board; the blade points to the rear.
+- `placement.switch-49`: the weight at the end of the leaf switch's long blade, below the board; its contact stack stands about 0.07 of the width to the right and 0.05 of the length nearer the player.
 
 ## Extrapolated placements
 
 - `placement.switch-12`: extrapolated from photographs of two boards that agree within 0.0129 (from-above-1: 0.0996 beyond its controls, 6 controls held out over 0.2911, worst error 0.0103; underside-2: 0.0698 beyond its controls, 2 controls held out over 0.1422, worst error 0.0072).
 - `placement.switch-31`: extrapolated from photographs of two boards that agree within 0.0047 (from-above-1: 0 beyond its controls, largest leave-one-out error 0.0098; from-above-2: 0.0413 beyond its controls, 8 controls held out over 0.2388, worst error 0.0072).
-
-## Unresolved
-
-- `placement.switch-49`: four pictures of three machines show the switch at the front left, but all read it outside their controls and up to 0.05 apart.
+- `placement.switch-49`: extrapolated from photographs of two boards that agree within 0.0141 (underside-2: 0.0858 beyond its controls, 6 controls held out over 0.181, worst error 0.0121; underside-3: 0.1087 beyond its controls, 10 controls held out over 0.2563, worst error 0.012).

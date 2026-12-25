@@ -172,7 +172,7 @@ UNUSED_SOLENOIDS = {
     12: ("BRN-YEL", "2P9-2, 8P3-12", "Q37"), 13: ("BRN-GRN", "2P9-3, 8P3-13", "Q39"),
     14: ("BRN-BLU", "2P9-4, 8P3-14", "Q41"),
 }
-MISSING = ["spatial_placement"]
+MISSING: list[str] = []
 SERVICE_ROLES = {-7: "service.advance", -6: "service.auto-manual", -5: "service.cpu-diagnostic", -4: "service.sound-diagnostic"}
 CABINET_ROLES = {1: "cabinet.tilt", 2: "cabinet.tilt", 3: "cabinet.start", 4: "cabinet.coin", 5: "cabinet.coin", 6: "cabinet.coin",
                  7: "cabinet.slam-tilt", 8: "service.high-score-reset"}
@@ -323,7 +323,7 @@ def inputs() -> list[dict[str, Any]]:
         label = f"Sound DIP {address}" if address <= 2 else f"Master Command {'F' if address <= 16 else 'D'}{address-8 if address <= 16 else address-16}"
         d = base(f"dip.{slug(label)}" if address <= 2 else f"virtual.{slug(label)}", label, "dip_switch" if address <= 2 else "virtual", "pinmame.input.dip", address, CORE, MANUAL,
                  availability="used" if address <= 2 else "optional")
-        d.update(spatial=na("dip_switch", CORE), physical={"location": "backbox sound board" if address <= 2 else "backbox CPU board",
+        d.update(spatial=na("dip_switch" if address <= 2 else "virtual", CORE), physical={"location": "backbox sound board" if address <= 2 else "backbox CPU board",
                  "switch_type": "dip" if address <= 2 else "other", "notes": (
                      "Fitted sound-board DIP. Public bank0 bits0/1 enter s67s_cmd_w."
                      if address <= 2 else
@@ -409,7 +409,7 @@ def outputs() -> list[dict[str, Any]]:
         else:
             d = base(solenoid_id(address), f"Unfitted/reserved solenoid {address}", "virtual", "pinmame.output.solenoid",
                      address, SOURCE, CORE, MANUAL, availability="unused")
-            d["spatial"] = na("unused", CORE, MANUAL)
+            d["spatial"] = na("virtual", CORE, MANUAL)
             d["physical"] = {"notes": "Table 4 says Not Used for 5-10/12-14. Test 02 still sweeps them. 23/24 are PIA special slots with no fitted driver in the six-circuit board drawing; the ROM sweeps them too. 51-60 are unavailable because this game declares no custom-solenoid callback. Non-observation is not the basis of these dispositions."}
             if address in UNUSED_SOLENOIDS:
                 wire, connection, transistor = UNUSED_SOLENOIDS[address]
@@ -590,9 +590,9 @@ def build(root: Path = ROOT) -> dict[str, Any]:
             "drivers": [{"id": "fpwr2_l2", "description": "Firepower II (L-2)", "manufacturer": "Williams", "year": "1983", "flags": 0,
                          "physical_compatibility": "identical", "variant_notes": "Production model 521, System 7, L-2; ROM member SHA-1 values verified. Physical CPU-board conversion wldtexas is separately owned by unknown-manufacturer.wild-texas (IPDB 5500); shared init does not merge the hardware."}],
             "inputs": inputs(), "outputs": outputs(), "displays": displays, "mechanisms": mechanisms(), "relationships": relationships,
-            "coverage": {"status": "partial", "missing": MISSING, "dimensions": {**{name: "validated" for name in (
+            "coverage": {"status": "author_ready", "missing": MISSING, "dimensions": {**{name: "validated" for name in (
                 "catalog_identity", "address_enumeration", "semantic_naming", "physical_wiring", "mechanisms", "variant_coverage",
-                "recreation_knowledge")}, "spatial_placement": "observed"}},
+                "recreation_knowledge", "spatial_placement")}}},
             "conflicts": [],
             "sources": sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}}, root)
 
@@ -607,8 +607,7 @@ def report_markdown(report: dict[str, Any]) -> str:
 
 KNOWLEDGE_TEXT = """# Firepower II (Williams, 1983)
 
-Coverage is **partial**: only the exact place of the playfield tilt switch 49 is
-open. Addresses, wiring, controller read paths, displays
+Coverage is **author-ready**. Addresses, wiring, controller read paths, displays
 and mechanisms come from the factory manual, the pinned source, photographs and
 isolated L-2 ROM runs. The placements come from photographs of two bare boards,
 three wired undersides and three playfields, fitted to the playfield picture of
@@ -796,12 +795,13 @@ bounds x 0..1000 and y 0..2000, normalized in player view. `spatial-method.md`
 describes the fits, names the part that stands for each device and lists what was
 not used.
 
-The playfield tilt 49 hangs below the board at the front left, near (0.2, 0.91). Its
-position is `observed`. The table's picture shows no hole or slot in the wood in
-front of it, so every picture of it is read outside its controls, and the pictures
-disagree by up to 0.05. A photograph of an underside that shows the tilt switch
-together with the front left corner, and a bare board or a scan that shows the
-holes there in the frame, would settle it.
+The playfield tilt 49 is a leaf switch below the board at the front left. The
+placement marks the weight at the end of its long blade, the part that moves when
+the board is struck. It lies outside the controls of every picture, but two
+machines show it in the same place within 0.0141 and both pictures pass the
+hold-out of the extrapolation rule. The contact stack stands about 0.07 of the
+width to the right of the weight and 0.05 of the length nearer the player; its
+place is only rough. The retained table draws nothing for this switch.
 
 Contacts are placed where they stand, not where the table's script senses the
 ball: 14, 15 and 19 at the holes under their gates, 18 at the hole beside the
@@ -902,25 +902,29 @@ def expected_artifacts(root: Path = ROOT) -> dict[Path, bytes]:
 
 def guard_destination(root: Path) -> None:
     for relative in [DEFINITION, CONVERSION]:
-        tail = relative.relative_to("machines/partial")
-        for directory in ["author-ready", "stubs"]:
+        own, tail = relative.parts[1], Path(*relative.parts[2:])
+        for directory in {"author-ready", "partial", "stubs"} - {own}:
             p = root / "machines" / directory / tail
             if p.exists():
-                raise RuntimeError(f"refusing stale/author-ready destination: {p}")
-        p = root / relative
-        if p.exists():
-            try:
-                status = load_json(p)["coverage"]["status"]
-            except (ValueError, KeyError, TypeError) as exc:
-                raise RuntimeError(f"curator drift: invalid destination {relative}") from exc
-            if status == "author_ready":
-                raise RuntimeError("refusing to overwrite an existing author-ready artifact")
+                raise RuntimeError(f"a stale {directory} copy of a {own} record exists: {p}")
+    p = root / CONVERSION
+    if p.exists():
+        try:
+            status = load_json(p)["coverage"]["status"]
+        except (ValueError, KeyError, TypeError) as exc:
+            raise RuntimeError(f"curator drift: invalid destination {CONVERSION}") from exc
+        if status == "author_ready":
+            raise RuntimeError("refusing to overwrite an existing author-ready artifact")
 
 
 def regenerate(root: Path = ROOT) -> None:
+    """Write every artifact. A changed author-ready definition is never overwritten: move it away first."""
     guard_destination(root)
     verify_external(root)
-    for relative, content in expected_artifacts(root).items():
+    artifacts = expected_artifacts(root)
+    if (root / DEFINITION).exists() and (root / DEFINITION).read_bytes() != artifacts[DEFINITION]:
+        raise RuntimeError(f"refusing to overwrite a changed author-ready definition: {DEFINITION}")
+    for relative, content in artifacts.items():
         path = root / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
