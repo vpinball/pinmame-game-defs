@@ -93,9 +93,9 @@ class PartyZoneDefinitionTests(PartyZoneTestCase):
 			for item in (*record["inputs"], *record["outputs"], *record["mechanisms"], *record["displays"]):
 				self.assertEqual("validated", item["provenance"]["status"], item["id"])
 				if "spatial" in item:
-					self.assertIn(item["spatial"]["status"], {"observed"} if item["id"] == "solenoid.comic-mouth" else {"validated", "not_applicable"}, item["id"])
+					self.assertIn(item["spatial"]["status"], {"observed"} if item["id"] in {"solenoid.comic-mouth", "solenoid.back-ball-popper", "switch.back-ball-popper"} else {"validated", "not_applicable"}, item["id"])
 			observed = [place["id"] for item in (*record["inputs"], *record["outputs"]) for place in item["spatial"].get("placements", []) if place["provenance"]["status"] != "validated"]
-			self.assertEqual(["placement.solenoid.6"], observed)
+			self.assertEqual(["placement.switch.41", "placement.solenoid.1", "placement.solenoid.6"], observed)
 
 	def test_full_address_enumeration(self) -> None:
 		matrix = {column * 10 + row for column in range(1, 9) for row in range(1, 9)}
@@ -218,16 +218,28 @@ class PartyZonePlacementTests(PartyZoneTestCase):
 	def test_every_playfield_device_is_placed(self) -> None:
 		for build in self.records:
 			for address, item in {**self.switches(build), **{1000 + key: value for key, value in self.lamps(build).items()}}.items():
-				if item["availability"] == "used" and item["spatial"]["status"] != "validated":
+				if item["availability"] == "used" and item["spatial"]["status"] != "validated" and address != 41:
 					self.assertIn(item["spatial"]["reason"], {"cabinet_or_service", "internal_nonvisual", "constant"}, address)
 			unplaced = {address for address, item in self.coils(build).items() if item["availability"] == "used" and item["kind"] != "virtual" and item["spatial"]["status"] != "validated"}
-			self.assertEqual({6, 7, 24} | ({31} if build == curator.CONVENTIONAL else set()), unplaced)
+			self.assertEqual({1, 6, 7, 24} | ({31} if build == curator.CONVENTIONAL else set()), unplaced)
 		for path in curator.SPATIAL_JSON_PATHS.values():
 			report = load_json(ROOT / path)
 			self.assertEqual("pinmame-spatial-blockers", report["format"])
-			self.assertEqual(["placement.solenoid.6"], report["blockers"][0]["placements"])
-			self.assertIn("Resolution path: ", report["blockers"][0]["reason"])
-			self.assertEqual([{"group": "pinmame.output.solenoid", "address": 6}], report["observed_output_bindings"])
+			self.assertEqual([["placement.switch.41", "placement.solenoid.1"], ["placement.solenoid.6"]], [blocker["placements"] for blocker in report["blockers"][:2]])
+			for blocker in report["blockers"][:2]:
+				self.assertIn("Resolution path: ", blocker["reason"])
+			self.assertEqual([{"group": "pinmame.output.solenoid", "address": address} for address in (1, 6)], report["observed_output_bindings"])
+			self.assertEqual([41], report["observed_input_addresses"])
+
+	def test_photographs_from_below_do_not_hold_the_back_popper(self) -> None:
+		seed, popper = load_json(ROOT / places.CAMERA_SEED), places.popper_spread()
+		self.assertEqual({"U", "X"}, set(popper["lenses"]))
+		self.assertGreater(popper["part"]["worst"], seed["limit"])
+		drawn = places._drawn(load_json(ROOT / places.CALLOUT_SEED), "solenoids", "1")
+		self.assertLess(math.dist(drawn, self.placements["placement.switch.41"]), 0.0035)
+		self.assertEqual(self.placements["placement.switch.41"], self.placements["placement.solenoid.1"])
+		control = min(item["xy"][1] for page in ("switches", "solenoids") for item in load_json(ROOT / places.CALLOUT_SEED)["pages"][page]["controls"])
+		self.assertAlmostEqual(0.1, control, 3)
 
 	def test_general_illumination(self) -> None:
 		for build in self.records:
@@ -250,8 +262,8 @@ class PartyZonePlacementTests(PartyZoneTestCase):
 
 	def test_published_places_agree_with_their_second_readings(self) -> None:
 		report = places.checked(self.placements)
-		self.assertEqual(129, report["callouts"]["checked"])
-		self.assertEqual(129, report["callouts"]["validated"])
+		self.assertEqual(128, report["callouts"]["checked"])
+		self.assertEqual(128, report["callouts"]["validated"])
 		self.assertLessEqual(max(report["openings"].values()), places.OPENING_LIMIT)
 
 	def test_a_moved_placement_is_refused(self) -> None:

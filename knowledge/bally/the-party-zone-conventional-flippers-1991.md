@@ -31,7 +31,8 @@ T.4, T.5, T.6 and T.8 and gave the same names, wire colours and outputs as `F-4`
 
 ## What stays open
 
-`spatial_placement`: only the place of the Comic's mouth (coil `6`); see the spatial report.
+`spatial_placement`: only the places of the back popper (switch `41`, coil `1`) and the Comic's mouth (coil `6`);
+see the spatial report.
 
 `identity`: OPDB has one record for The Party Zone, `G5oBw-ML3Kw`, and it does not tell the two builds
 apart; the Fliptronic record carries it. IPDB 1764 covers both. OPDB has to list the build first.

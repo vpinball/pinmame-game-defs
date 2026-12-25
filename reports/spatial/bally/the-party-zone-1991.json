@@ -1,5 +1,43 @@
 {
+  "back_popper_from_below": {
+    "lenses": {
+      "U": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 2.145,
+        "shortest": 1.043
+      },
+      "X": {
+        "ended_by": [
+          "edge",
+          "controls"
+        ],
+        "longest": 0.721,
+        "shortest": 0.5
+      }
+    },
+    "part": {
+      "height": 138,
+      "highest": 206,
+      "lowest": 37,
+      "mixed": 0.121,
+      "read_error_pixels": 1.0,
+      "read_twice": false,
+      "worst": 0.124,
+      "x": 0.582,
+      "y": -0.08
+    }
+  },
   "blockers": [
+    {
+      "placements": [
+        "placement.switch.41",
+        "placement.solenoid.1"
+      ],
+      "reason": "The popper hangs behind the wood's rear edge. Its place is the ring that the Switch Locations drawing draws there; the Solenoid/Flasher Locations drawing puts the ring 0.003 away. The controls of both drawings are openings of the wood and end 0.1 in front of the ring, so they do not enclose it. Two photographs from below show the popper, but every lens that their controls allow and a read one pixel off can put it 0.124 from the ring, against a limit of 0.03, and the table's kicker lies 0.045 from the ring. Resolution path: a photograph of the back panel from above, or an underside with known points of the cabinet behind the wood, that shows the popper and marks on both sides of it."
+    },
     {
       "placements": [
         "placement.solenoid.6"
@@ -19,9 +57,9 @@
     "y": "y/2024; 0=rear/backglass, 1=apron/player"
   },
   "coordinate_origins": {
-    "drawing_measurements": "The trough switches 76-78",
+    "drawing_measurements": "The trough switches 76-78 and the back popper",
     "object_centers": "Table objects: the standups, lanes, bumpers, slingshots, saucers, inserts, the rocket's dome, the dummy, the head and the flippers",
-    "photograph_measurements": "The register: every G.I. bulb, the flash bulbs under the wood and the outhole switch. The cameras: the Comic's lamps, jaw and flasher, the cottage's and the Ozone's flashers, the back popper and the switches 71 and 72"
+    "photograph_measurements": "The register: every G.I. bulb, the flash bulbs under the wood and the outhole switch. The cameras: the Comic's lamps, jaw and flasher, the cottage's and the Ozone's flashers and the switches 71 and 72"
   },
   "excluded_object_classes": [
     "The table's lights for flashers 17, 19, 20, 22 and 25-28, which are glow images away from the bulbs.",
@@ -41,7 +79,7 @@
   "machine_id": "bally.the-party-zone.1991",
   "manual_reconciliation": {
     "drawings": {
-      "checked": 129,
+      "checked": 128,
       "limit": 0.07,
       "not_validated": {},
       "pages": {
@@ -63,7 +101,7 @@
         },
         "solenoids": {
           "callout_fit_pairs": 27,
-          "callout_loo_max": 0.0604,
+          "callout_loo_max": 0.0605,
           "callout_pairs": 27,
           "control_loo_max": 0.0158,
           "control_rms": 0.0059,
@@ -78,9 +116,9 @@
           "locator": "Operations manual page 2-43 (PDF page 105), Solenoid/Flasher Locations, rendered at 300 dpi"
         },
         "switches": {
-          "callout_fit_pairs": 41,
-          "callout_loo_max": 0.0488,
-          "callout_pairs": 41,
+          "callout_fit_pairs": 40,
+          "callout_loo_max": 0.0505,
+          "callout_pairs": 40,
           "control_loo_max": 0.0213,
           "control_rms": 0.0067,
           "controls": 25,
@@ -101,8 +139,8 @@
       },
       "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
       "seed": "tools/seeds/bally/the-party-zone-1991-callouts.json",
-      "seed_sha256": "bb7b2587956bf8886715416f88fd4008be99b9d7a2ebd25362b053898b829ffa",
-      "validated": 129
+      "seed_sha256": "1297580786f16d808d08633de10763f8157fc7630f6ff518bdb426155fe2c66c",
+      "validated": 128
     }
   },
   "not_applicable_inputs": {
@@ -267,7 +305,14 @@
       }
     ]
   },
+  "observed_input_addresses": [
+    41
+  ],
   "observed_output_bindings": [
+    {
+      "address": 1,
+      "group": "pinmame.output.solenoid"
+    },
     {
       "address": 6,
       "group": "pinmame.output.solenoid"
@@ -276,15 +321,6 @@
   "photo_cameras": {
     "limit": 0.03,
     "parts": {
-      "back popper plunger": {
-        "height": -90,
-        "largest_pixels": 7.0,
-        "object": "drawn.41",
-        "offset": 0.019,
-        "photos": 2,
-        "x": 0.553,
-        "y": 0.019
-      },
       "cap front": {
         "height": 108,
         "largest_pixels": 7.3,
@@ -496,16 +532,6 @@
         "controls": 28,
         "largest_pixels": 4.0,
         "rms_pixels": 2.3
-      },
-      "U": {
-        "controls": 18,
-        "largest_pixels": 19.0,
-        "rms_pixels": 9.4
-      },
-      "X": {
-        "controls": 16,
-        "largest_pixels": 9.2,
-        "rms_pixels": 5.8
       }
     }
   },
@@ -3232,7 +3258,6 @@
     36,
     37,
     38,
-    41,
     42,
     43,
     44,
@@ -3525,10 +3550,6 @@
       "group": "pinmame.output.lamp"
     },
     {
-      "address": 1,
-      "group": "pinmame.output.solenoid"
-    },
-    {
       "address": 2,
       "group": "pinmame.output.solenoid"
     },
@@ -3722,7 +3743,6 @@
       "placement.switch.85": 0.0027
     },
     "photographs_of_machines": {
-      "back popper plunger": 0.0,
       "comic flasher socket": 0.0,
       "comic left ear": 0.004,
       "comic left ear, other machines": 0.005,
@@ -3740,8 +3760,8 @@
     }
   },
   "source_hashes": {
-    "callout_seed_sha256": "bb7b2587956bf8886715416f88fd4008be99b9d7a2ebd25362b053898b829ffa",
-    "camera_seed_sha256": "1305bbb39c8ddd4b747092b1dd7038a330fb30d092803b4d466085968a0ab25e",
+    "callout_seed_sha256": "1297580786f16d808d08633de10763f8157fc7630f6ff518bdb426155fe2c66c",
+    "camera_seed_sha256": "d3ed4004fb83c3e37778b48d8157e993e702fc496c217a7a1a0450b15d08e38b",
     "embedded_script_sha256": "a9038a3385630233e873b8a35914545e3a261714babbd25d5dcf75b680bcff85",
     "geometry_seed_sha256": "4a41e4faf69feb0fc37dffb563ac380d5fefa07c145f8027507cfe99dbe43f3e",
     "photo_register_seed_sha256": "9bb6d90b199a0d4091d5837c4c58e526ae2c4bed4d1871f0ad7a20de16beeaec",

@@ -34,7 +34,8 @@ name and drive every other switch, coil, flasher, lamp and G.I. string as `F-4` 
 
 ## What stays open
 
-`spatial_placement`: only the place of the Comic's mouth (coil `6`); see the spatial report.
+`spatial_placement`: only the places of the back popper (switch `41`, coil `1`) and the Comic's mouth (coil `6`);
+see the spatial report.
 
 ## Where the documents disagree
 

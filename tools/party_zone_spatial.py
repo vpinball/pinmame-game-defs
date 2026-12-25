@@ -2,7 +2,7 @@
 
 Four things place a part. The retained table's own object does where the bare boards and the manual's location drawings agree with
 it. A flat scan of a bare original board places every bulb hole. Photographs of assembled machines, whose cameras are fitted on
-the printed artwork, place what stands above the wood. The Switch Locations drawing places the three trough switches.
+the printed artwork, place what stands above the wood. The Switch Locations drawing places the three trough switches and, without controls around it, the back popper.
 Every published place is then compared with a second reading; ``checked`` refuses the record when one of them disagrees.
 """
 
@@ -18,6 +18,7 @@ from pinmame_game_defs.jsonio import file_sha256, load_json
 
 from build_external_evidence_manifest import check_manifest
 import drawing_callouts
+import photo_camera_stability
 import photo_cameras
 import playfield_register
 
@@ -82,7 +83,6 @@ ONE_GROUP = {
 	"placement.lamp.85": "comic right ear",
 	"placement.solenoid.20": "comic flasher socket",
 	"placement.solenoid.21": "ozone lamp",
-	"placement.switch.41": "back popper plunger",
 	"placement.switch.71": "cottage switch body",
 	"placement.switch.72": "ramp switch body",
 }
@@ -129,8 +129,21 @@ def evaluate_cameras(seed: dict[str, Any], callouts: dict[str, Any]) -> dict[str
 	table = table_objects(_seed(GEOMETRY_SEED))
 	objects = {name: tuple(point) for name, point in seed["frame_points"].items()}
 	objects.update({name: table[name] for name in seed["table_objects"]})
-	objects.update({"drawn.21": _drawn(callouts, "solenoids", "21"), "drawn.41": _drawn(callouts, "switches", "41")})
+	objects["drawn.21"] = _drawn(callouts, "solenoids", "21")
 	return photo_cameras.evaluate(seed, objects)
+
+
+@functools.lru_cache(maxsize=1)
+def popper_spread() -> dict[str, Any]:
+	"""How far the back popper can lie from its drawn ring on the two photographs from below, which do not settle it."""
+	seed, callouts = _seed(CAMERA_SEED), _seed(CALLOUT_SEED)
+	objects = {name: tuple(point) for name, point in seed["frame_points"].items()}
+	objects["drawn.41"] = _drawn(callouts, "switches", "41")
+	spreads = photo_camera_stability.spreads({**seed, **seed["unsettled"]}, objects)
+	[part] = spreads["parts"].values()
+	if part["worst"] <= seed["limit"]:
+		raise RuntimeError("The photographs from below hold the back popper; its place no longer has to be observed")
+	return {"lenses": spreads["lenses"], "part": part}
 
 
 @functools.lru_cache(maxsize=1)
@@ -160,23 +173,26 @@ def places() -> dict[tuple[str, int], list[tuple[str, Point, tuple[str, ...]]]]:
 
 	for address, entry in geometry["switches"].items():
 		identifier = f"placement.switch.{address}"
-		if identifier in ONE_GROUP or address == "75":
+		if identifier in ONE_GROUP or address in ("41", "75"):
 			continue
 		refs = (REGISTER_SOURCE,) if any(f"{kind} {address}" in holes for kind in ("slot", "opening")) else ()
 		put("switch", int(address), identifier, tuple(entry["normalized"]), *TABLE_REFS, *refs, *second(identifier))
-	for address in (41, 71, 72):
+	for address in (71, 72):
 		identifier = f"placement.switch.{address}"
 		put("switch", address, identifier, measured(identifier), CAMERA_SOURCE, CALLOUT_SOURCE)
 	put("switch", 75, "placement.switch.75", holes["outhole actuator"], REGISTER_SOURCE, CALLOUT_SOURCE)
 	for address in (76, 77, 78):
 		identifier = f"placement.switch.{address}"
 		put("switch", address, identifier, drawing_callouts.measured(callouts, identifier), CALLOUT_SOURCE, REGISTER_SOURCE)
+	# Adding zero turns a coordinate of -0.0 into 0.0.
+	x, y = drawing_callouts.measured(callouts, "placement.switch.41")
+	put("switch", 41, "placement.switch.41", (x, y + 0.0), CALLOUT_SOURCE)
+	put("solenoid", 1, "placement.solenoid.1", (x, y + 0.0), CALLOUT_SOURCE)
 
 	for address in (2, 3, 4, 5, 9, 10, 11, 12, 13, 15, 16, 18, 23, 45, 46, 47, 48):
 		identifier = f"placement.solenoid.{address}"
 		refs = (REGISTER_SOURCE,) if identifier in FLIPPER_HOLES else (CAMERA_SOURCE,) if address == 18 else ()
 		put("solenoid", address, identifier, tuple(geometry["solenoids"][str(address)]["normalized"]), *TABLE_REFS, *refs, *second(identifier))
-	put("solenoid", 1, "placement.solenoid.1", measured("placement.switch.41"), CAMERA_SOURCE, CALLOUT_SOURCE)
 	for address in (6, 17, 20, 21):
 		identifier = f"placement.solenoid.{address}"
 		put("solenoid", address, identifier, measured(identifier), CAMERA_SOURCE, *second(identifier))
@@ -199,7 +215,14 @@ def places() -> dict[tuple[str, int], list[tuple[str, Point, tuple[str, ...]]]]:
 
 
 # Placements that nothing settles, and why. They keep the best position there is and stay ``observed``.
+BACK_POPPER = ("placement.switch.41", "placement.solenoid.1")
 UNSETTLED = {
+	**dict.fromkeys(BACK_POPPER, (
+		"The popper hangs behind the wood's rear edge. Its place is the ring that the Switch Locations drawing draws there; the Solenoid/Flasher Locations drawing puts the ring 0.003 away. "
+		"The controls of both drawings are openings of the wood and end 0.1 in front of the ring, so they do not enclose it. Two photographs from below show the popper, but every lens that their "
+		"controls allow and a read one pixel off can put it {worst} from the ring, against a limit of {limit}, and the table's kicker lies 0.045 from the ring. "
+		"Resolution path: a photograph of the back panel from above, or an underside with known points of the cabinet behind the wood, that shows the popper and marks on both sides of it."
+	)),
 	"placement.solenoid.6": (
 		"The Comic's mouth is measured on photographs of two groups of machines. With the best lens of each photograph the two groups put it 0.017 "
 		"apart, but another lens that the photographs' controls allow, with reads one pixel off, puts them 0.032 apart, more than the limit of 0.03. "
@@ -304,7 +327,7 @@ def checked(placements: dict[str, Point]) -> dict[str, Any]:
 		"trough": trough_checks(register_seed, register, placements),
 		"photographs": photo_cameras.check_placements(camera_seed, cameras, placements),
 	}
-	seen = set(callouts["placements"]) | set(report["openings"]) | {f"placement.switch.{address}" for address in (76, 77, 78)}
+	seen = set(callouts["placements"]) | set(report["openings"]) | {f"placement.switch.{address}" for address in (41, 76, 77, 78)}
 	seen |= {part["placement"] for part in camera_seed["parts"].values() if "placement" in part}
 	seen |= {identifier for bulbs in GI_BULBS.values() for identifier in bulbs}
 	unseen = set(placements) - seen - {"placement.switch.52", "placement.switch.53"}
@@ -332,7 +355,7 @@ def sources(excerpt: Any) -> list[dict[str, Any]]:
 	rights = {"license": "NOASSERTION", "rights": "Rights not asserted; retained locally for curation and not redistributed"}
 	return [
 		_record(REGISTER_SOURCE, REGISTER_SEED, "Bulb holes, slots and openings of two bare boards, the trough of a stripped playfield and the trough of the Switch Locations drawing, read in pixels."),
-		_record(CAMERA_SOURCE, CAMERA_SEED, "Cameras fitted to thirteen photographs from above and two from below, and the parts above and below the wood located with them."),
+		_record(CAMERA_SOURCE, CAMERA_SEED, "Cameras fitted to thirteen photographs from above, and the parts above the wood located with them; two photographs from below, which do not settle the back popper."),
 		_record(CALLOUT_SOURCE, CALLOUT_SEED, "The callouts of the manual's Lamp, Switch and Solenoid/Flasher Locations drawings (printed 2-39, 2-41 and 2-43)."),
 		{
 			"id": PARTS_LIST_SOURCE,
@@ -377,6 +400,7 @@ def build_report(definition: dict[str, Any]) -> dict[str, Any]:
 	checks = checked(drawing_callouts.placements_of(definition))
 	geometry = _seed(GEOMETRY_SEED)
 	resolved_inputs: list[int] = []
+	observed_inputs: list[int] = []
 	resolved_outputs: list[dict[str, Any]] = []
 	observed_outputs: list[dict[str, Any]] = []
 	absent: dict[str, dict[str, list[Any]]] = {"inputs": {}, "outputs": {}}
@@ -390,12 +414,16 @@ def build_report(definition: dict[str, Any]) -> dict[str, Any]:
 					absent[side].setdefault(device["spatial"]["reason"], []).append(entry)
 				continue
 			count += len(device["spatial"]["placements"])
-			if side == "outputs" and device["spatial"]["status"] == "observed":
-				observed_outputs.append(entry)
+			if device["spatial"]["status"] == "observed":
+				(observed_inputs if side == "inputs" else observed_outputs).append(entry)
 			else:
 				(resolved_inputs if side == "inputs" else resolved_outputs).append(entry)
 	order = lambda item: item if isinstance(item, int) else (item["group"], item["address"])  # noqa: E731
-	blockers = [{"placements": [name], "reason": reason} for name, reason in UNSETTLED.items()]
+	popper = popper_spread()
+	reasons: dict[str, list[str]] = {}
+	for name, reason in UNSETTLED.items():
+		reasons.setdefault(reason, []).append(name)
+	blockers = [{"placements": names, "reason": reason.format(worst=popper["part"]["worst"], limit=_seed(CAMERA_SEED)["limit"])} for reason, names in reasons.items()]
 	if "identity" in definition["coverage"]["missing"]:
 		blockers.append("The record waits for an OPDB identity of its own; see its knowledge note.")
 	return {
@@ -431,9 +459,11 @@ def build_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"manual_reconciliation": {"drawings": checks["callouts"]},
 		"photo_register": checks["register"],
 		"photo_cameras": checks["cameras"],
+		"back_popper_from_below": popper,
 		"second_measurements": {"openings_of_the_bare_boards": checks["openings"], "ball_trough": checks["trough"], "photographs_of_machines": checks["photographs"]},
 		"placement_count": count,
 		"resolved_input_addresses": sorted(resolved_inputs),
+		"observed_input_addresses": sorted(observed_inputs),
 		"resolved_output_bindings": sorted(resolved_outputs, key=order),
 		"observed_output_bindings": sorted(observed_outputs, key=order),
 		"not_applicable_inputs": {reason: sorted(items) for reason, items in sorted(absent["inputs"].items())},
@@ -441,8 +471,8 @@ def build_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"projections": [{"group": group, "address": address, "reason": reason} for (group, address), reason in sorted(PROJECTIONS.items())],
 		"coordinate_origins": {
 			"object_centers": "Table objects: the standups, lanes, bumpers, slingshots, saucers, inserts, the rocket's dome, the dummy, the head and the flippers",
-			"photograph_measurements": "The register: every G.I. bulb, the flash bulbs under the wood and the outhole switch. The cameras: the Comic's lamps, jaw and flasher, the cottage's and the Ozone's flashers, the back popper and the switches 71 and 72",
-			"drawing_measurements": "The trough switches 76-78",
+			"photograph_measurements": "The register: every G.I. bulb, the flash bulbs under the wood and the outhole switch. The cameras: the Comic's lamps, jaw and flasher, the cottage's and the Ozone's flashers and the switches 71 and 72",
+			"drawing_measurements": "The trough switches 76-78 and the back popper",
 		},
 		"excluded_object_classes": [
 			"The table's lights for flashers 17, 19, 20, 22 and 25-28, which are glow images away from the bulbs.",
@@ -464,7 +494,7 @@ def render_report(definition: dict[str, Any], report: dict[str, Any]) -> str:
 		f"# {definition['machine']['name']} (Bally, 1991) spatial review",
 		"",
 		f"Machine `{definition['machine']['id']}`. Status: {report['status']}. Every switch, coil, motor, lamp, flasher and G.I. bulb of the playfield is placed, the "
-		"Comic's mouth `observed` only; the other devices carry a controlled `not_applicable` record.",
+		"back popper (switch 41 and coil 1) and the Comic's mouth (coil 6) `observed` only; the other devices carry a controlled `not_applicable` record.",
 		"",
 		f"The geometry source is the retained table (SHA-256 `{report['source_hashes']['table_sha256']}`), with playfield bounds 952 by 2024. Its object places are rounded to six "
 		"digits, measured places to three.",
@@ -475,10 +505,10 @@ def render_report(definition: dict[str, Any], report: dict[str, Any]) -> str:
 		f"sit in its holes; the two boards differ by at most {largest}. `gi-sockets-and-wires.md` gives the wires and glass colours that assign the {sum(len(item) for item in GI_BULBS.values())} "
 		"G.I. bulbs to their strings.",
 		f"- **Location drawings.** {drawings['validated']} of {drawings['checked']} callouts of the manual's three drawings agree with the published places within {drawings['limit']}.",
-		f"- **Parts above and below the wood.** {photo_count} photographs of assembled machines carry cameras fitted on the printed artwork or on drilled holes. Four parts were located by two groups of machines "
+		f"- **Parts above the wood.** {photo_count} photographs of assembled machines carry cameras fitted on the printed artwork. Four parts were located by two groups of machines "
 		f"apart, which differ by at most {max(groups.values())}. Parts whose place is known otherwise come out within {max(known.values())}. "
 		"These are the figures of the best lens of each photograph. Another lens that the controls allow, with reads one pixel off, sets the two groups 0.022 apart for lamp 83 at "
-		"the Comic's top and 0.026 for lamp 84 at its left ear, and the back popper 0.021 from its place; the callouts of the three agree as well. For the Comic's mouth it is 0.032, more "
+		"the Comic's top and 0.026 for lamp 84 at its left ear; the callouts of both agree as well. For the Comic's mouth it is 0.032, more "
 		"than the limit of 0.03, and the drawing disagrees, so the mouth is observed only.",
 		"- **Trough switches 76-78** come from the Switch Locations drawing. The three labels have no leaders, but they lie in the bare board's trough opening, one ball apart, and a switch wire is visible at 78.",
 		"- **The table's own places are not used** for the switches 41, 71, 72 and 75, the coils 1 and 6 and the flashers other than the rocket's. The table puts the cottage switch 71 about 0.07 from the real one.",
@@ -488,7 +518,8 @@ def render_report(definition: dict[str, Any], report: dict[str, Any]) -> str:
 		"- One photograph, of a stripped playfield, shows the body of switch 71. It is taken at the height of the Comic's flasher socket beside it; callout 71 ends 0.03 away.",
 		"- Switch 72 rests on three photographs of one machine. Callout 72 agrees with it.",
 		"- The drawing puts the back-panel parts about 0.04 further right (the Comic) or left (switch 31) than photographs and table do.",
-		"- The back popper hangs behind the wood's rear edge; two undersides locate its plunger, and its callouts end 0.02 away.",
+		"- The back popper hangs behind the wood's rear edge, where neither the drawings nor the photographs have a control; see the blockers. "
+		+ photo_camera_stability.describe_ranges(report["back_popper_from_below"]["lenses"]),
 		"- Holes 33 and 44 show no bulb on any picture. Their sockets have wires of the red string, and the parts list counts 54 sockets for the 45 holes and nine bracket bulbs.",
 		"",
 		"## Blockers",
@@ -509,7 +540,8 @@ def render_report(definition: dict[str, Any], report: dict[str, Any]) -> str:
 		"## Counts",
 		"",
 		f"- Placements: {report['placement_count']}",
-		f"- Input addresses with a place: {len(report['resolved_input_addresses'])}",
+		f"- Input addresses with a validated place: {len(report['resolved_input_addresses'])}",
+		f"- Input addresses with an observed place: {len(report['observed_input_addresses'])}",
 		f"- Outputs with a validated place: {len(report['resolved_output_bindings'])}",
 		f"- Outputs with an observed place: {len(report['observed_output_bindings'])}",
 	]
@@ -533,7 +565,7 @@ def verify_retained() -> None:
 	if manuals and file_sha256(manuals / "by-machine" / MACHINE_ID / PARTS_LIST_FILE) != PARTS_LIST_SHA256:
 		raise ValueError("The Party Zone's retained parts list changed")
 	roots = {"manuals": manuals, "review-artifacts": review, "vpx-sources": Path(os.environ["PINMAME_VPX_SOURCES_ROOT"]) if os.environ.get("PINMAME_VPX_SOURCES_ROOT") else None}
-	images = [page["image"] for page in _seed(REGISTER_SEED)["pages"].values()] + [photo["image"] for photo in _seed(CAMERA_SEED)["photos"].values()]
+	images = [page["image"] for page in _seed(REGISTER_SEED)["pages"].values()] + [photo["image"] for group in (_seed(CAMERA_SEED), _seed(CAMERA_SEED)["unsettled"]) for photo in group["photos"].values()]
 	for image in images:
 		root = roots[image["root"]]
 		if root and file_sha256(root / image["path"]) != image["sha256"]:

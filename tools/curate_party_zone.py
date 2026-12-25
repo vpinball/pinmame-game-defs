@@ -147,7 +147,7 @@ MATRIX_SWITCHES: dict[int, tuple[str, str, str | None, str | None, str, str | No
 	36: ("EDM Qual. 3", "leaf", None, "B-12912-21", "left 5-target bank (3rd)", "T.1 names it EDM QUAL. - 3."),
 	37: ("EDM Qual. 4", "leaf", None, "B-12912-21", "left 5-target bank (4th)", "T.1 names it EDM QUAL. - 4."),
 	38: ("EDM Qual. 5", "leaf", None, "B-12912-21", "left 5-target bank (bottom)", "T.1 names it EDM QUAL. - 5."),
-	41: ("Back Ball Popper", "microswitch", "5647-12693-24", "A-14863", "top center back panel ball popper cup", "T.1 names it BACK BALL POPPER. The popper hangs behind the playfield's rear edge; its place is the plunger's, seen from below on two machines."),
+	41: ("Back Ball Popper", "microswitch", "5647-12693-24", "A-14863", "top center back panel ball popper cup", "T.1 names it BACK BALL POPPER. The popper hangs behind the playfield's rear edge, at the ring that the Switch Locations drawing draws there; the place is only observed, because no control of the drawing lies behind the wood and photographs from below do not hold it."),
 	42: ("Right Ball Popper", "microswitch", "SW-1A-167", "A-11657", "upper right ball popper cup", "T.1 names it RT. BALL POPPER."),
 	43: ("Left Jet Bumper", "leaf", "SW-1A-187", "B-13267", "upper left jet bumper", "T.1 names it LEFT JET BUMPER and fires solenoid 11 on closure."),
 	44: ("Right Jet Bumper", "leaf", "SW-1A-187", "B-13267", "upper right jet bumper", "T.1 names it RIGHT JET BUMPER and fires solenoid 12 on closure."),
@@ -228,7 +228,7 @@ UNUSED_MATRIX_SWITCHES = {15, 25, 32, 33, 46, 47, 48, 86, 87, 88}
 # Solenoids 1-28: (label, kind, wire, conn, transistor, part, assy, qty, power_wire, power_conn, voltage, location, note)
 SOLENOIDS_1_28: dict[int, tuple[Any, ...]] = {
 	1: ("Back Ball Popper", "coil", "Violet-Brown", "J130-1", "Q82", "AE-26-1200", "A-14863", 1, "Violet-Yellow", "J107-3", 50,
-		"top center back panel", "T.4 01 BACK BALL POPPER. Operations Manual (pp. 2.28, 2.42, 2.43) prints AE-26-1200; Operator's Handbook (p. 4) prints AE-26-900. Placed at the plunger, seen from below on two machines."),
+		"top center back panel", "T.4 01 BACK BALL POPPER. Operations Manual (pp. 2.28, 2.42, 2.43) prints AE-26-1200; Operator's Handbook (p. 4) prints AE-26-900. Placed at the popper's ring on the Switch Locations drawing, behind the playfield's rear edge; only observed, like switch 41."),
 	2: ("Right Ball Popper", "coil", "Violet-Red", "J130-2", "Q80", "AE-26-1200", "D-11335-4", 1, "Violet-Yellow", "J107-3", 50,
 		"upper right playfield", "T.4 02 RT. BALL POPPER. Page 2.22 and 2.43 print D-11335-4; p. 2.4 prints D-11335-2."),
 	3: ("D.J. Mouth", "coil", "Violet-Orange", "J130-4", "Q78", "AE-26-1500", "A-15008", 1, "Violet-Yellow", "J107-3", 50,
@@ -1315,7 +1315,8 @@ name and drive every other switch, coil, flasher, lamp and G.I. string as `F-4` 
 
 ## What stays open
 
-`spatial_placement`: only the place of the Comic's mouth (coil `6`); see the spatial report.
+`spatial_placement`: only the places of the back popper (switch `41`, coil `1`) and the Comic's mouth (coil `6`);
+see the spatial report.
 """,
 	CONVENTIONAL: """## Two flipper builds
 
@@ -1343,7 +1344,8 @@ T.4, T.5, T.6 and T.8 and gave the same names, wire colours and outputs as `F-4`
 
 ## What stays open
 
-`spatial_placement`: only the place of the Comic's mouth (coil `6`); see the spatial report.
+`spatial_placement`: only the places of the back popper (switch `41`, coil `1`) and the Comic's mouth (coil `6`);
+see the spatial report.
 
 `identity`: OPDB has one record for The Party Zone, `G5oBw-ML3Kw`, and it does not tell the two builds
 apart; the Fliptronic record carries it. IPDB 1764 covers both. OPDB has to list the build first.
