@@ -13,13 +13,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -494,7 +492,7 @@
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -2898,7 +2896,7 @@
       "normally_closed": false,
       "physical": {
         "location": "lower playfield",
-        "notes": "Ball ramp left switch, closed by the second ball on the ramp. Photographs from below show a switch on the metal plate that closes the ramp's opening; its lever reaches the ball through a slot in the plate. Normally open: the drawing set's switch wiring sheet draws its TYPICAL matrix cell as an open contact in series with a diode, the cabinet sheet draws 7SW1-7SW10 open, s7.c reads the switch columns without inversion and pharo_l2 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the lever of the switch, which reaches into the ramp from the plate below it. Position not confirmed: two photographs from below show the switch's lever, at (0.807, 0.88) and (0.78, 0.868), but outside the controls of both, and their 0.0295 disagreement is more than the 0.02 that extrapolation allows; the table's object lies between them. Resolution path: a photograph of the ball ramp from below, or from above without the apron, that also shows controls around it."
+        "notes": "Ball ramp left switch, closed by the second ball on the ramp. Photographs from below show a switch on the metal plate that closes the ramp's opening; its lever reaches the ball through a slot in the plate. Normally open: the drawing set's switch wiring sheet draws its TYPICAL matrix cell as an open contact in series with a diode, the cabinet sheet draws 7SW1-7SW10 open, s7.c reads the switch columns without inversion and pharo_l2 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the body of the switch on the plate below the ramp; its wire lever reaches the ball at the open end of the plate's slot, about 0.03 of the width farther toward the shooter lane. Position extrapolated from photographs of two boards that agree within 0.0013 (ramp-under-a-lower: 0.1369 beyond its controls, 11 controls held out over 0.3324, worst error 0.0248; ramp-under-b-lower: 0.1369 beyond its controls, 10 controls held out over 0.3324, worst error 0.0169)."
       },
       "provenance": {
         "source_refs": [
@@ -2919,7 +2917,7 @@
                 "photos.pharaoh-pinside",
                 "script.pharaoh-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2927,7 +2925,7 @@
             "y": 0.875903
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 7 driver board",
@@ -13294,7 +13292,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.pharaoh.1981/spatial-method.md",
           "reviewed": false,
-          "sha256": "fa5c04033d184a8978313f95cf482db990113b690f8be6d9db5793fe9bc3df3a",
+          "sha256": "5f1e8dedcebee3ea3a0c6f261da3983a32a55a8c73e38346dae7e121bbae7435",
           "transcribed_by": "curator; source text and data files read directly"
         }
       ],
@@ -13326,7 +13324,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.pharaoh.1981/spatial-method.md",
           "reviewed": false,
-          "sha256": "fa5c04033d184a8978313f95cf482db990113b690f8be6d9db5793fe9bc3df3a",
+          "sha256": "5f1e8dedcebee3ea3a0c6f261da3983a32a55a8c73e38346dae7e121bbae7435",
           "transcribed_by": "curator; source text and data files read directly"
         }
       ],
@@ -13349,14 +13347,14 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.pharaoh.1981/spatial-method.md",
           "reviewed": false,
-          "sha256": "fa5c04033d184a8978313f95cf482db990113b690f8be6d9db5793fe9bc3df3a",
+          "sha256": "5f1e8dedcebee3ea3a0c6f261da3983a32a55a8c73e38346dae7e121bbae7435",
           "transcribed_by": "curator; source text and data files read directly"
         }
       ],
       "id": "photos.pharaoh-pinside",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "Owners' photographs of bare boards, drilled blanks, wired undersides and playfields with and without their plastics from Pinside forum posts and advertisements, retained at external:pinmame-manuals/by-machine/williams.pharaoh.1981/photos/pinside-threads, manifest SHA-256 56a6264ec12c7a902ff044cb943e32c52abac9e81f8663f184b5534ba5216d34. sources.json in the folder gives every picture's address and digest. The photo register names the pictures it measures.",
+      "locator": "Owners' photographs of bare boards, drilled blanks, wired undersides and playfields with and without their plastics from Pinside forum posts and advertisements, retained at external:pinmame-manuals/by-machine/williams.pharaoh.1981/photos/pinside-threads, manifest SHA-256 56a6264ec12c7a902ff044cb943e32c52abac9e81f8663f184b5534ba5216d34. sources.json in the folder gives every picture's address and digest. A further underside, of post 6651051, is retained the same way at external:pinmame-manuals/by-machine/williams.pharaoh.1981/photos/pinside-ramp-switch, manifest SHA-256 62031284271df8afcea1b2030e54972f20116740c76fac9153656a75d8a60db3, acquired 2026-12-25. The photo register names the pictures it measures.",
       "rights": "NOASSERTION; retained for local research, not redistributed",
       "sha256": "56a6264ec12c7a902ff044cb943e32c52abac9e81f8663f184b5534ba5216d34",
       "uri": "https://pinside.com/pinball/forum/topic/williams-pharaoh-dare-you-enter-to-tomb-of-the-mighty-pharaoh"

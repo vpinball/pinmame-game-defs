@@ -8,7 +8,7 @@ import photo_register_placements as placements
 
 MACHINE_ID = "williams.pharaoh.1981"
 EXCERPT = Path("evidence/excerpts/williams.pharaoh.1981/spatial-method.md")
-EXCERPT_SHA = "fa5c04033d184a8978313f95cf482db990113b690f8be6d9db5793fe9bc3df3a"
+EXCERPT_SHA = "5f1e8dedcebee3ea3a0c6f261da3983a32a55a8c73e38346dae7e121bbae7435"
 TABLE = "geometry.pharaoh-vr-room-2-0-3"
 EMBEDDED = "script.pharaoh-embedded"
 MANUAL = "manual.pharaoh-booklet"
@@ -16,6 +16,8 @@ DRAWINGS = "manual.pharaoh-drawing-set"
 PINSIDE = "photos.pharaoh-pinside"
 FOLDERS = {
 	"threads": ("PINMAME_MANUALS_ROOT", Path("by-machine/williams.pharaoh.1981/photos/pinside-threads"), "56a6264ec12c7a902ff044cb943e32c52abac9e81f8663f184b5534ba5216d34"),
+	"ramp switch": ("PINMAME_MANUALS_ROOT", Path("by-machine/williams.pharaoh.1981/photos/pinside-ramp-switch"), "62031284271df8afcea1b2030e54972f20116740c76fac9153656a75d8a60db3"),
+	"ramp switch reads": ("PINMAME_REVIEW_ARTIFACTS_ROOT", Path("pharaoh-1981/photo-reads-ramp-switch"), "4815eeed2f1055930f749ddeca6c69989da2468f4b976e098e243b8dd67fec79"),
 	"booklet": ("PINMAME_MANUALS_ROOT", Path("by-machine/williams.pharaoh.1981/register-pages"), "237a7984fe1d10f5f5383dcaf7e235b67b71bf0b832fbafe145bfe3d546cc7bb"),
 }
 
@@ -55,7 +57,7 @@ PROJECTIONS: dict[placements.Key, str] = {
 	("solenoid", 7): "the Hidden Tomb Shooter's slot, where the arm of coil 8L30 that this relay switches strikes the ball; Figure 2's leader ends elsewhere, perhaps at the relay itself",
 	**{("switch", n): "the eject hole; the contact that senses the ball is on the kicker assembly below it" for n in (34, 35)},
 	**{("solenoid", n): "the eject hole that the coil below it empties" for n in (13, 14)},
-	("switch", 38): "the lever of the switch, which reaches into the ramp from the plate below it",
+	("switch", 38): "the body of the switch on the plate below the ramp; its wire lever reaches the ball at the open end of the plate's slot, about 0.03 of the width farther toward the shooter lane",
 	("switch", 39): "the shooter end of the ball ramp, where the first ball rests; the switch below the board reaches it with a bent wire",
 	("solenoid", 2): "the shooter end of the ball ramp, where the thrower's arm strikes the ball",
 	("switch", 36): "the drain end of the long opening below the apron, where a drained ball rests",
@@ -67,14 +69,11 @@ PROJECTIONS: dict[placements.Key, str] = {
 		"three brackets above the board, each marked by its fixing screw; the front and the rear left bracket carry two bulbs each, and the bulbs stand a little way from the screw. No source prints a count"),
 	("solenoid", 5): "the ten sockets of the lower board's general illumination that the relay switches, as photographs of three undersides show them on one pair of bare wires. No source prints a count",
 }
-UNSETTLED: dict[placements.Key, str] = {
-	("switch", 38): ("two photographs from below show the switch's lever, at (0.807, 0.88) and (0.78, 0.868), but outside the controls of both, and their 0.0295 disagreement is more than the 0.02 that extrapolation allows; the table's object lies between them. "
-		"Resolution path: a photograph of the ball ramp from below, or from above without the apron, that also shows controls around it"),
-}
+UNSETTLED: dict[placements.Key, str] = {}
 GAME = placements.Game(
-	machine_id=MACHINE_ID, title="Pharaoh (Williams 1981)", driver="pharo_l2", definition=Path("machines/partial/williams/pharaoh-1981.json"),
+	machine_id=MACHINE_ID, title="Pharaoh (Williams 1981)", driver="pharo_l2", definition=Path("machines/author-ready/williams/pharaoh-1981.json"),
 	geometry=Path("tools/seeds/williams/pharaoh-1981-geometry.json"), geometry_sha256="5d4146c9dc48a6e1e0009b2e78dbaa9864be2f95f60a6f0b2affb1335eb8a6d1",
-	register=Path("tools/seeds/williams/pharaoh-1981-photo-register.json"), register_sha256="18fbdfd1e4f0c7c86205ae9c43370f58cc8437b039ce2b63f392ebf08f579cdd",
+	register=Path("tools/seeds/williams/pharaoh-1981-photo-register.json"), register_sha256="8f1e17cb256391baf8ada9e3e3fd8733e59382f2b568b765f9c1f1612df29de5",
 	table=placements.Table(source=TABLE, folder=Path("williams/pharaoh-1981/vr-room-2.0.3"), filename="Pharaoh (Williams 1981) w VR Room v2.0.3.vpx",
 		sha256="a1b6622a73d9d5164c1a3c7f1891e7e198d78c468d75a34a354a7057233d8737", size=94449664, manifest_sha256="7f39b6ab5f11063bd344a7ec5d5aed7a011f10b54478e4016231e0060b47851c",
 		file_count=2099, byte_count=126482772, script_sha256="a90ef335d6c998c887b7fa5ad92bca0cad0a5d3bffdfe472e2907e3058d39c7b"),

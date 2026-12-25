@@ -582,7 +582,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 576 | 1981 | Barracora | Williams | author_ready | 100% |
 | 577 | 1981 | HyperBall (L-4) | Williams | partial | 6% |
 | 578 | 1981 | Jungle Lord | Williams | partial | 94% |
-| 579 | 1981 | Pharaoh | Williams | partial | 94% |
+| 579 | 1981 | Pharaoh | Williams | author_ready | 100% |
 | 580 | 1981 | Solar Fire | Williams | partial | 13% |
 | 581 | 1981 | Earth Wind Fire | Zaccaria | partial | 13% |
 | 582 | 1981 | Locomotion | Zaccaria | partial | 13% |

@@ -1,10 +1,10 @@
 # Pharaoh (Williams, 1981)
 
-Coverage is **partial**: only the placement of switch 38 is not confirmed. Addresses, names, wiring, polarity, displays and mechanisms come
-from the instruction booklet (`16P-504-103`), the instruction and drawing set (`16P-504-101`), the
+Coverage is **author-ready**. Addresses, names, wiring, polarity, displays and mechanisms come from
+the instruction booklet (`16P-504-103`), the instruction and drawing set (`16P-504-101`), the
 pinned PinMAME source, four retained runs of the `pharo_l2` ROM and the pinned VR Room v2.0.3
 script. Placements are measured on playfield pictures that photographed bare boards confirm, or on
-photographs fitted to them, and each except switch 38 is confirmed on another picture.
+photographs fitted to them, and each is confirmed on another picture.
 
 ## Identity
 
@@ -127,16 +127,14 @@ relays, outhole release and ball roll tilt. Compact evidence lives in
 The retained VR Room table draws both boards on its own bounds, and photographs of bare boards confirm
 those pictures. A photo register fits owners' photographs and the booklet's Figures 2 and 3 to them:
 drilled blanks, stripped boards, wired undersides, and machines with and without their plastics. Every
-placement except one is confirmed on a second picture; `reports/spatial/williams/pharaoh-1981.md` lists
-the figures.
+placement is confirmed on a second picture; `reports/spatial/williams/pharaoh-1981.md` lists the figures.
 
-- **Switch 38 is the open point.** It is the left of the two ball ramp switches and is worked by the second
-  ball. Two photographs from below show its lever, but outside their controls and 0.0295 apart, so it
-  stays `observed` at the table's coordinate. A photograph of the ramp from below, or from above without
-  the apron, that also shows controls around it would settle it.
+- Switch 38 is the left of the two ball ramp switches and is worked by the second ball. It lies on the steel
+  plate below the ramp and is placed at its body, which photographs from below of two machines show in the
+  same place. Its wire lever reaches the ball about 0.03 of the board's width farther toward the shooter lane.
 - The front of the lower board is bare wood under the apron. The outhole, the shooter end of the ball ramp,
   the shooter lane's slot, the tilt's hole and three other parts at the edges lie outside the controls of the
-  photographs; two different boards agree on each, and the report gives the figures.
+  photographs, as does switch 38; two different boards agree on each, and the report gives the figures.
 - An insert lamp is placed at the insert's opening in the board; its bulb stands in a socket below it. Lamp
   45 has two sockets, one at each end of the oval inside the captive ball's lane.
 - Solenoids 4 and 5 are relays. Their placements are the general illumination bulbs that they switch: ten

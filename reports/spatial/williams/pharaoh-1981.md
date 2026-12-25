@@ -1,6 +1,6 @@
 # Pharaoh (Williams 1981) spatial audit
 
-31 switches, 50 lamps and 17 coils have one placement each, except `lamp.captive-ball-general-illumination` with 2 and `relay.lower-playfield-gen-illum-relay` with 10 and `relay.upper-playfield-gen-illum-relay` with 7, 114 in all, and every one is `validated` except `placement.switch-38`, which is `observed`. The JSON report lists every position with its checks.
+31 switches, 50 lamps and 17 coils have one placement each, except `lamp.captive-ball-general-illumination` with 2 and `relay.lower-playfield-gen-illum-relay` with 10 and `relay.upper-playfield-gen-illum-relay` with 7, 114 in all, and every one is `validated`. The JSON report lists every position with its checks.
 
 ## Method
 
@@ -39,6 +39,8 @@ Every read was fitted to the table's pictures. A control that its page's fit mis
 | `plastics-off-kicker-upper` | Pinside post 6325354: the right side of a machine with its plastics off | 14 | 0.0054 | 0.0083 |
 | `plastics-off-lower-lower` | Pinside post 6325354: the lower board of that machine with its plastics off | 80 | 0.0092 | 0.0094 |
 | `plastics-off-upper-upper` | Pinside post 6325354: the upper board of that machine with its plastics off | 72 | 0.0068 | 0.0081 |
+| `ramp-under-a-lower` | Pinside post 6651051: a wired underside | 21 | 0.0124 | 0.0154 |
+| `ramp-under-b-lower` | Pinside post 6835059: the same underside as upper-under-old, read again with more controls | 17 | 0.0117 | 0.0137 |
 | `stripped-pair-lower` | Pinside post 3620801: both boards of a machine without their parts | 87 | 0.0079 | 0.0084 |
 | `stripped-pair-upper` | Pinside post 3620801: both boards of a machine without their parts | 101 | 0.0083 | 0.0084 |
 | `upper-bare-upper` | Pinside post 8528919: a printed bare upper board | 145 | 0.009 | 0.01 |
@@ -152,7 +154,7 @@ Every read was fitted to the table's pictures. A control that its page's fit mis
 - `placement.switch-34`: the eject hole; the contact that senses the ball is on the kicker assembly below it.
 - `placement.switch-35`: the eject hole; the contact that senses the ball is on the kicker assembly below it.
 - `placement.switch-36`: the drain end of the long opening below the apron, where a drained ball rests.
-- `placement.switch-38`: the lever of the switch, which reaches into the ramp from the plate below it.
+- `placement.switch-38`: the body of the switch on the plate below the ramp; its wire lever reaches the ball at the open end of the plate's slot, about 0.03 of the width farther toward the shooter lane.
 - `placement.switch-39`: the shooter end of the ball ramp, where the first ball rests; the switch below the board reaches it with a bent wire.
 - `placement.switch-42`: the hole in the front of the board under the apron, at the left, where the tilt hangs.
 - `placement.switch-43`: the shooter's slot, over which the ball rests; its contact is below the board.
@@ -167,11 +169,8 @@ Every read was fitted to the table's pictures. A control that its page's fit mis
 - `placement.switch-16`: extrapolated from photographs of two boards that agree within 0.0034 (blanks-lower: 0.028 beyond its controls, 3 controls held out over 0.0594, worst error 0.0037; lower-bare-lower: 0.0294 beyond its controls, 3 controls held out over 0.0594, worst error 0.0091).
 - `placement.switch-17`: extrapolated from photographs of two boards that agree within 0.0062 (plastics-off-upper-upper: 0 beyond its controls, largest leave-one-out error 0.0094; assembled-upper-upper: 0.0496 beyond its controls, 7 controls held out over 0.1146, worst error 0.0189).
 - `placement.switch-36`: extrapolated from photographs of two boards that agree within 0.0029 (blanks-lower: 0.1088 beyond its controls, 37 controls held out over 0.22, worst error 0.0099; lower-bare-lower: 0.0521 beyond its controls, 13 controls held out over 0.1147, worst error 0.0118).
+- `placement.switch-38`: extrapolated from photographs of two boards that agree within 0.0013 (ramp-under-a-lower: 0.1369 beyond its controls, 11 controls held out over 0.3324, worst error 0.0248; ramp-under-b-lower: 0.1369 beyond its controls, 10 controls held out over 0.3324, worst error 0.0169).
 - `placement.switch-39`: extrapolated from photographs of two boards that agree within 0.0129 (blanks-lower: 0.1196 beyond its controls, 37 controls held out over 0.2448, worst error 0.01; stripped-pair-lower: 0.1196 beyond its controls, 33 controls held out over 0.2448, worst error 0.0091).
 - `placement.switch-40`: extrapolated from photographs of two boards that agree within 0.0132 (blanks-lower: 0.1767 beyond its controls, 56 controls held out over 0.3552, worst error 0.0215; stripped-pair-lower: 0.1767 beyond its controls, 45 controls held out over 0.3552, worst error 0.019).
 - `placement.switch-42`: extrapolated from photographs of two boards that agree within 0.0003 (blanks-lower: 0.0991 beyond its controls, 31 controls held out over 0.2037, worst error 0.012; lower-bare-lower: 0.0973 beyond its controls, 32 controls held out over 0.2037, worst error 0.0115).
 - `placement.switch-43`: extrapolated from photographs of two boards that agree within 0.0022 (blanks-lower: 0.0313 beyond its controls, 8 controls held out over 0.0785, worst error 0.0067; lower-bare-lower: 0.0026 beyond its controls, 2 controls held out over 0.0357, worst error 0.0061).
-
-## Unresolved
-
-- `placement.switch-38`: two photographs from below show the switch's lever, at (0.807, 0.88) and (0.78, 0.868), but outside the controls of both, and their 0.0295 disagreement is more than the 0.02 that extrapolation allows; the table's object lies between them. Resolution path: a photograph of the ball ramp from below, or from above without the apron, that also shows controls around it.

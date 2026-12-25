@@ -4,8 +4,7 @@ Authority: the instruction booklet (16P-504-103) and instruction and drawing set
 physical construction and wiring; the pinned PinMAME source for transport; the retained pharo_l2
 harness runs for observed ROM behavior; the pinned VR Room v2.0.3 script for runtime bindings.
 Placements come from the photo register over the playfield pictures of the retained VR Room v2.0.3
-table. The record stays partial while ``spatial.UNSETTLED`` names a placement that the register cannot
-confirm; any other placement that is not validated stops the build.
+table. A placement that the register cannot confirm stops the build.
 """
 from __future__ import annotations
 
@@ -51,7 +50,7 @@ NVRAM_SHA = "f51842c5280760e17cd4271d28cca9bbfbb486169ae84c095a3893364e2e4d1b"
 HARNESS = runtime_evidence.HARNESS
 HARNESS_MANIFEST_SHA = "b2a044fd86fdee9d384e9446fdc182a99e7aa4aacb4b493a1aeef159638ecc85"
 OPDB_SHA = "690f784a7968987e39ef20e1aff7bd15ea0d67385bafb5556a027802d2032c93"
-DEFINITION = Path("machines/partial/williams/pharaoh-1981.json")
+DEFINITION = Path("machines/author-ready/williams/pharaoh-1981.json")
 SEED = Path("tools/seeds/williams/pharaoh-1981.json")
 KNOWLEDGE = Path("knowledge/williams/pharaoh-1981.md")
 REPORT = Path("reports/spatial/williams/pharaoh-1981.json")
@@ -340,7 +339,7 @@ def inputs() -> list[dict[str, Any]]:
 		devices.append(d)
 	enter = base("switch.master-command-enter", "Master Command Enter", "switch", "pinmame.input.switch", -3, CORE, DRAWINGS, availability="unused")
 	enter["normally_closed"] = False
-	enter.update(roles=["service"], spatial=na("cabinet_or_service", CORE, DRAWINGS), physical={"location": "backbox CPU board", "switch_type": "button", "notes": (
+	enter.update(roles=["service"], spatial=na("unused", CORE, DRAWINGS), physical={"location": "backbox CPU board", "switch_type": "button", "notes": (
 		"CPU board SW2 ENTER momentary pushbutton, drawn directly above SW1 DIAGNOSTIC START inside a boxed block labelled NOT USED on the CPU Board Assembly Drawing (PDF p. 7; BOM item 55). "
 		"s7.c's s7_dips_r returns the CPU DIP nibbles only while this input is held; the instruction booklet performs all adjustments via Advance and Auto-Up/Manual-Down only.")})
 	devices.append(enter)
@@ -641,7 +640,8 @@ def sources(root: Path) -> list[dict[str, Any]]:
 		{"id": PINSIDE, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/williams-pharaoh-dare-you-enter-to-tomb-of-the-mighty-pharaoh", "sha256": spatial.FOLDERS["threads"][2], "acquired_at": PHOTOS_ACQUIRED,
 			"locator": (f"Owners' photographs of bare boards, drilled blanks, wired undersides and playfields with and without their plastics from Pinside forum posts and advertisements, retained at "
 				f"external:pinmame-manuals/{spatial.FOLDERS['threads'][1].as_posix()}, manifest SHA-256 {spatial.FOLDERS['threads'][2]}. sources.json in the folder gives every picture's address and "
-				"digest. The photo register names the pictures it measures."),
+				f"digest. A further underside, of post 6651051, is retained the same way at external:pinmame-manuals/{spatial.FOLDERS['ramp switch'][1].as_posix()}, manifest SHA-256 {spatial.FOLDERS['ramp switch'][2]}, acquired 2026-12-25. "
+				"The photo register names the pictures it measures."),
 			"license": "NOASSERTION", "attribution": "Pinside members; each post id is in its file name", "rights": "NOASSERTION; retained for local research, not redistributed",
 			"excerpts": [excerpt("spatial-method.md")]},
 	]
@@ -677,20 +677,20 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 				"variant_notes": "Community speech-ROM patch (2019) replacing only speech7.532 with speech7f.532 (SHA-1 fb7d9613eead268af43f4c8066e9f4e5d60cf49f); all four CPU ROMs, sound12.716, the other three speech ROMs, and the s7_mS7S/INITGAMEFULL hardware binding are identical to pharo_l2."},
 		],
 		"inputs": inputs(), "outputs": outputs(), "displays": displays, "mechanisms": mechanisms(), "relationships": relationships,
-		"coverage": {"status": "partial", "missing": ["spatial_placement"], "dimensions": {
+		"coverage": {"status": "author_ready", "missing": [], "dimensions": {
 			"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
-			"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "observed"}},
+			"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "validated"}},
 		"conflicts": [], "sources": sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}}
 	return spatial.apply(definition, root)
 
 
 KNOWLEDGE_TEXT = """# Pharaoh (Williams, 1981)
 
-Coverage is **partial**: only the placement of switch 38 is not confirmed. Addresses, names, wiring, polarity, displays and mechanisms come
-from the instruction booklet (`16P-504-103`), the instruction and drawing set (`16P-504-101`), the
+Coverage is **author-ready**. Addresses, names, wiring, polarity, displays and mechanisms come from
+the instruction booklet (`16P-504-103`), the instruction and drawing set (`16P-504-101`), the
 pinned PinMAME source, four retained runs of the `pharo_l2` ROM and the pinned VR Room v2.0.3
 script. Placements are measured on playfield pictures that photographed bare boards confirm, or on
-photographs fitted to them, and each except switch 38 is confirmed on another picture.
+photographs fitted to them, and each is confirmed on another picture.
 
 ## Identity
 
@@ -813,16 +813,14 @@ relays, outhole release and ball roll tilt. Compact evidence lives in
 The retained VR Room table draws both boards on its own bounds, and photographs of bare boards confirm
 those pictures. A photo register fits owners' photographs and the booklet's Figures 2 and 3 to them:
 drilled blanks, stripped boards, wired undersides, and machines with and without their plastics. Every
-placement except one is confirmed on a second picture; `reports/spatial/williams/pharaoh-1981.md` lists
-the figures.
+placement is confirmed on a second picture; `reports/spatial/williams/pharaoh-1981.md` lists the figures.
 
-- **Switch 38 is the open point.** It is the left of the two ball ramp switches and is worked by the second
-  ball. Two photographs from below show its lever, but outside their controls and 0.0295 apart, so it
-  stays `observed` at the table's coordinate. A photograph of the ramp from below, or from above without
-  the apron, that also shows controls around it would settle it.
+- Switch 38 is the left of the two ball ramp switches and is worked by the second ball. It lies on the steel
+  plate below the ramp and is placed at its body, which photographs from below of two machines show in the
+  same place. Its wire lever reaches the ball about 0.03 of the board's width farther toward the shooter lane.
 - The front of the lower board is bare wood under the apron. The outhole, the shooter end of the ball ramp,
   the shooter lane's slot, the tilt's hole and three other parts at the edges lie outside the controls of the
-  photographs; two different boards agree on each, and the report gives the figures.
+  photographs, as does switch 38; two different boards agree on each, and the report gives the figures.
 - An insert lamp is placed at the insert's opening in the board; its bulb stands in a socket below it. Lamp
   45 has two sockets, one at each end of the oval inside the captive ball's lane.
 - Solenoids 4 and 5 are relays. Their placements are the general illumination bulbs that they switch: ten
@@ -857,25 +855,21 @@ def expected_artifacts(root: Path = ROOT) -> dict[Path, bytes]:
 
 
 def guard_destination(root: Path) -> None:
-	tail = DEFINITION.relative_to("machines/partial")
-	for directory in ["author-ready", "stubs"]:
+	tail = DEFINITION.relative_to("machines/author-ready")
+	for directory in ["partial", "stubs"]:
 		path = root / "machines" / directory / tail
 		if path.exists():
-			raise RuntimeError(f"refusing stale or author-ready destination: {path}")
-	path = root / DEFINITION
-	if path.exists():
-		try:
-			status = load_json(path)["coverage"]["status"]
-		except (ValueError, KeyError, TypeError) as exc:
-			raise RuntimeError(f"curator drift: invalid destination {DEFINITION}") from exc
-		if status == "author_ready":
-			raise RuntimeError("refusing to overwrite an existing author-ready artifact")
+			raise RuntimeError(f"a stale {directory} copy of the author-ready record exists: {path}")
 
 
 def regenerate(root: Path = ROOT) -> None:
+	"""Write every artifact. A changed author-ready definition is never overwritten: move it away first."""
 	guard_destination(root)
 	verify_external(root)
-	for relative, content in expected_artifacts(root).items():
+	artifacts = expected_artifacts(root)
+	if (root / DEFINITION).exists() and (root / DEFINITION).read_bytes() != artifacts[DEFINITION]:
+		raise RuntimeError(f"refusing to overwrite a changed author-ready definition: {DEFINITION}")
+	for relative, content in artifacts.items():
 		path = root / relative
 		path.parent.mkdir(parents=True, exist_ok=True)
 		path.write_bytes(content)

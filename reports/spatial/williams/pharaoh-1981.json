@@ -149,6 +149,24 @@
       "placement_id": "placement.switch-36"
     },
     {
+      "disagreement": 0.0013,
+      "pages": {
+        "ramp-under-a-lower": {
+          "beyond_hull": 0.1369,
+          "held_out": 11,
+          "hold_out_distance": 0.3324,
+          "worst_held_out_error": 0.0248
+        },
+        "ramp-under-b-lower": {
+          "beyond_hull": 0.1369,
+          "held_out": 10,
+          "hold_out_distance": 0.3324,
+          "worst_held_out_error": 0.0169
+        }
+      },
+      "placement_id": "placement.switch-38"
+    },
+    {
       "disagreement": 0.0129,
       "pages": {
         "blanks-lower": {
@@ -221,7 +239,7 @@
       "placement_id": "placement.switch-43"
     }
   ],
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "machine_id": "williams.pharaoh.1981",
   "not_applicable": {
     "coil.bell": "cabinet_or_service",
@@ -310,7 +328,7 @@
     "switch.left-coin-switch": "cabinet_or_service",
     "switch.left-flipper-button": "virtual",
     "switch.left-magnet-button": "cabinet_or_service",
-    "switch.master-command-enter": "cabinet_or_service",
+    "switch.master-command-enter": "unused",
     "switch.plumb-bob-tilt": "cabinet_or_service",
     "switch.right-coin-switch": "cabinet_or_service",
     "switch.right-flipper-button": "virtual",
@@ -366,8 +384,10 @@
     "virtual.unused-solenoid-8": "virtual"
   },
   "picture_folders": {
+    "by-machine/williams.pharaoh.1981/photos/pinside-ramp-switch": "62031284271df8afcea1b2030e54972f20116740c76fac9153656a75d8a60db3",
     "by-machine/williams.pharaoh.1981/photos/pinside-threads": "56a6264ec12c7a902ff044cb943e32c52abac9e81f8663f184b5534ba5216d34",
-    "by-machine/williams.pharaoh.1981/register-pages": "237a7984fe1d10f5f5383dcaf7e235b67b71bf0b832fbafe145bfe3d546cc7bb"
+    "by-machine/williams.pharaoh.1981/register-pages": "237a7984fe1d10f5f5383dcaf7e235b67b71bf0b832fbafe145bfe3d546cc7bb",
+    "pharaoh-1981/photo-reads-ramp-switch": "4815eeed2f1055930f749ddeca6c69989da2468f4b976e098e243b8dd67fec79"
   },
   "placement_count": 114,
   "placements": [
@@ -2445,17 +2465,34 @@
       "address": 38,
       "basis": "table object, confirmed by the photo register",
       "device_id": "switch.ball-ramp-left-switch",
+      "extrapolation": {
+        "disagreement": 0.0013,
+        "pages": {
+          "ramp-under-a-lower": {
+            "beyond_hull": 0.1369,
+            "held_out": 11,
+            "hold_out_distance": 0.3324,
+            "worst_held_out_error": 0.0248
+          },
+          "ramp-under-b-lower": {
+            "beyond_hull": 0.1369,
+            "held_out": 10,
+            "hold_out_distance": 0.3324,
+            "worst_held_out_error": 0.0169
+          }
+        }
+      },
       "group": "switch",
       "placement_id": "placement.switch-38",
       "position": "Slot",
-      "projection": "the lever of the switch, which reaches into the ramp from the plate below it",
+      "projection": "the body of the switch on the plate below the ramp; its wire lever reaches the ball at the open end of the plate's slot, about 0.03 of the width farther toward the shooter lane",
       "role": "sensor",
       "source_refs": [
         "geometry.pharaoh-vr-room-2-0-3",
         "photos.pharaoh-pinside",
         "script.pharaoh-embedded"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.801227,
       "y": 0.875903
     },
@@ -2915,20 +2952,42 @@
       "checks": [
         {
           "enclosed": false,
-          "offset": 0.0295,
-          "page": "lower-under-front-lower"
+          "offset": 0.0013,
+          "page": "ramp-under-b-lower"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0239,
+          "page": "lower-under-swap-lower"
         },
         {
           "object": "Slot",
-          "offset": 0.0071
+          "offset": 0.0105
         }
       ],
-      "measured": {
-        "page": "upper-under-old-lower",
-        "x": 0.807,
-        "y": 0.88
+      "extrapolation": {
+        "disagreement": 0.0013,
+        "pages": {
+          "ramp-under-a-lower": {
+            "beyond_hull": 0.1369,
+            "held_out": 11,
+            "hold_out_distance": 0.3324,
+            "worst_held_out_error": 0.0248
+          },
+          "ramp-under-b-lower": {
+            "beyond_hull": 0.1369,
+            "held_out": 10,
+            "hold_out_distance": 0.3324,
+            "worst_held_out_error": 0.0169
+          }
+        }
       },
-      "status": "observed",
+      "measured": {
+        "page": "ramp-under-a-lower",
+        "x": 0.8,
+        "y": 0.886
+      },
+      "status": "validated",
       "x": 0.801227,
       "y": 0.875903
     },
@@ -8487,7 +8546,7 @@
     },
     {
       "placement_id": "placement.switch-38",
-      "projection": "the lever of the switch, which reaches into the ramp from the plate below it"
+      "projection": "the body of the switch on the plate below the ramp; its wire lever reaches the ball at the open end of the plate's slot, about 0.03 of the width farther toward the shooter lane"
     },
     {
       "placement_id": "placement.switch-39",
@@ -8727,6 +8786,22 @@
         "residual_max": 0.0068,
         "sha256": "630ccc5f68187c2f452cc72bf97a7774235735e8e0dd1ebfcd57d74715e67f76"
       },
+      "ramp-under-a-lower": {
+        "controls": 21,
+        "image": "by-machine/williams.pharaoh.1981/photos/pinside-ramp-switch/pinside_forum_6651051_acecf1345b7b.jpg",
+        "leave_one_out_max": 0.0154,
+        "locator": "Pinside post 6651051: a wired underside",
+        "residual_max": 0.0124,
+        "sha256": "e035f9ca194839860687e79f8dbdb0d8a38c5d7a154ab8fa5b3f81454eafa3ed"
+      },
+      "ramp-under-b-lower": {
+        "controls": 17,
+        "image": "by-machine/williams.pharaoh.1981/photos/pinside-threads/pinside_forum_6835059_9_f76e662c99ff.jpg",
+        "leave_one_out_max": 0.0137,
+        "locator": "Pinside post 6835059: the same underside as upper-under-old, read again with more controls",
+        "residual_max": 0.0117,
+        "sha256": "645cf9ef15fe872b786636fdb4f50c26e8a96699f304cd66e6f9dd2728bcbace"
+      },
       "stripped-pair-lower": {
         "controls": 87,
         "image": "by-machine/williams.pharaoh.1981/photos/pinside-threads/pinside_forum_3620801_14d6216caecf.jpg",
@@ -8789,20 +8864,15 @@
   },
   "seeds": {
     "tools/seeds/williams/pharaoh-1981-geometry.json": "5d4146c9dc48a6e1e0009b2e78dbaa9864be2f95f60a6f0b2affb1335eb8a6d1",
-    "tools/seeds/williams/pharaoh-1981-photo-register.json": "18fbdfd1e4f0c7c86205ae9c43370f58cc8437b039ce2b63f392ebf08f579cdd"
+    "tools/seeds/williams/pharaoh-1981-photo-register.json": "8f1e17cb256391baf8ada9e3e3fd8733e59382f2b568b765f9c1f1612df29de5"
   },
-  "status": "partial at machines/partial/williams/pharaoh-1981.json",
+  "status": "validated and promoted to machines/author-ready/williams/pharaoh-1981.json",
   "table": {
     "path": "williams/pharaoh-1981/vr-room-2.0.3/Pharaoh (Williams 1981) w VR Room v2.0.3.vpx",
     "sha256": "a1b6622a73d9d5164c1a3c7f1891e7e198d78c468d75a34a354a7057233d8737",
     "size": 94449664,
     "transformation": "x = raw_x / 952.0, y = raw_y / 1974.0, rounded to six places. raw_x and raw_y are the point pinmame_game_defs.spatial._item_point returns for the object."
   },
-  "unresolved": [
-    {
-      "placement_id": "placement.switch-38",
-      "reason": "two photographs from below show the switch's lever, at (0.807, 0.88) and (0.78, 0.868), but outside the controls of both, and their 0.0295 disagreement is more than the 0.02 that extrapolation allows; the table's object lies between them. Resolution path: a photograph of the ball ramp from below, or from above without the apron, that also shows controls around it"
-    }
-  ],
+  "unresolved": [],
   "version": 1
 }

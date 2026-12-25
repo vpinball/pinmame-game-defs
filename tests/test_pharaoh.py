@@ -138,7 +138,7 @@ PARTS = {
 	("switch", 34): "U big hole rear",
 	("switch", 35): "L big hole right lane",
 	("switch", 36): "L ramp slot left end",
-	("switch", 38): "plate switch: lever in slot",
+	("switch", 38): "switch: body",
 	("switch", 39): "L ramp slot right end",
 	("switch", 40): "L shooter lane slot",
 	("switch", 41): "U oval slot",
@@ -198,13 +198,13 @@ class PharaohCurationTests(unittest.TestCase):
 		claims = [m for m in catalog["machines"] if m["id"] == curator.MACHINE_ID]
 		self.assertEqual(len(claims), 1)
 		self.assertEqual(claims[0]["definition"], curator.DEFINITION.as_posix())
-		self.assertEqual(claims[0]["missing"], ["spatial_placement"])
-		self.assertEqual(claims[0]["completion_score"], 94)
+		self.assertEqual(claims[0]["missing"], [])
+		self.assertEqual(claims[0]["completion_score"], 100)
 		self.assertEqual(
 			{d["id"] for d in catalog["drivers"] if d["machine_id"] == curator.MACHINE_ID},
 			{"pharo_l2", "pharo_l2b"},
 		)
-		for directory in ["author-ready", "stubs"]:
+		for directory in ["partial", "stubs"]:
 			self.assertEqual(list((ROOT / "machines" / directory).glob("**/pharaoh*")), [])
 
 	def test_every_legal_address_has_a_disposition(self):
@@ -327,10 +327,10 @@ class PharaohCurationTests(unittest.TestCase):
 		self.assertEqual(mechs["mech.slaves-tomb-shooter"], ({"coil.slaves-tomb-ball-shooter"}, {"switch.slaves-tomb-shooter"}))
 		self.assertEqual(mechs["mech.hidden-tomb-shooter"], ({"relay.hidden-tomb-ball-shooter-relay"}, {"switch.hidden-tomb-shooter"}))
 
-	def test_schema_validation_and_partial_gate(self):
+	def test_schema_validation_and_author_ready_gate(self):
 		self.assertEqual(validate_machine(self.game, ROOT), [])
-		self.assertEqual(self.game["coverage"]["status"], "partial")
-		self.assertEqual(self.game["coverage"]["missing"], ["spatial_placement"])
+		self.assertEqual(self.game["coverage"]["status"], "author_ready")
+		self.assertEqual(self.game["coverage"]["missing"], [])
 		self.assertEqual(self.game["conflicts"], [])
 		self.assertEqual(
 			validate_against_schema(
@@ -341,21 +341,37 @@ class PharaohCurationTests(unittest.TestCase):
 			[],
 		)
 
-	def test_only_switch_38_is_not_confirmed(self):
+	def test_every_playfield_device_has_a_validated_placement(self):
 		placed = {d["id"]: d["spatial"] for key in ("inputs", "outputs") for d in self.game[key] if "placements" in d["spatial"]}
 		playfield = {self.switches[n]["id"] for n in range(13, 45) if n != 37} | {self.lamps[n]["id"] for n in range(8, 65) if n not in curator.BACKBOX_LAMPS}
 		playfield |= {self.coils[n]["id"] for n in (1, 2, *range(4, 8), *range(9, 15), 17, 18, 19, 21, 22)}
 		self.assertEqual(set(placed), playfield)
-		self.assertEqual({i for i, s in placed.items() if s["status"] != "validated" or any(p["provenance"]["status"] != "validated" for p in s["placements"])}, {"switch.ball-ramp-left-switch"})
+		self.assertEqual({i for i, s in placed.items() if s["status"] != "validated" or any(p["provenance"]["status"] != "validated" for p in s["placements"])}, set())
 		report = load_json(ROOT / curator.REPORT)
-		self.assertEqual((report["format"], report["counts"], report["placement_count"]), ("pinmame-spatial-blockers", {"lamp": 50, "solenoid": 17, "switch": 31}, 114))
-		(blocker,) = report["unresolved"]
-		self.assertEqual(blocker["placement_id"], "placement.switch-38")
-		for text in ("(0.807, 0.88)", "(0.78, 0.868)", "0.0295", "Resolution path: "):
-			self.assertIn(text, blocker["reason"])
-		self.assertIn(blocker["reason"], self.switches[38]["physical"]["notes"])
-		checks = {c["page"]: c for c in report["positions"]["Slot"]["checks"] if "page" in c}
-		self.assertEqual((report["positions"]["Slot"]["measured"]["x"], report["positions"]["Slot"]["measured"]["y"], checks["lower-under-front-lower"]["offset"]), (0.807, 0.88, 0.0295))
+		self.assertEqual((report["format"], report["counts"], report["placement_count"], report["unresolved"]), ("pinmame-spatial-audit", {"lamp": 50, "solenoid": 17, "switch": 31}, 114, []))
+
+	def test_switch_38_rests_on_the_undersides_of_two_machines(self):
+		seed = load_json(ROOT / spatial.GAME.register)
+		self.assertEqual(seed["positions"]["Slot"]["extrapolation"], ["ramp-under-a-lower", "ramp-under-b-lower"])
+		self.assertEqual([seed["pages"][key]["board"] for key in seed["positions"]["Slot"]["extrapolation"]], ["machine of post 6651051", "machine of post 6835059"])
+		slot = load_json(ROOT / curator.REPORT)["positions"]["Slot"]
+		self.assertEqual((slot["status"], slot["measured"]["x"], slot["measured"]["y"], slot["extrapolation"]["disagreement"]), ("validated", 0.8, 0.886, 0.0013))
+		self.assertEqual([(c.get("page"), c["offset"]) for c in slot["checks"]], [("ramp-under-b-lower", 0.0013), ("lower-under-swap-lower", 0.0239), (None, 0.0105)])
+		note = self.switches[38]["physical"]["notes"]
+		for text in ("the body of the switch on the plate below the ramp", "agree within 0.0013", "0.1369 beyond its controls"):
+			self.assertIn(text, note)
+		excerpt = (ROOT / spatial.EXCERPT).read_text(encoding="utf-8")
+
+		def place(key: str, read: str) -> tuple[float, float]:
+			page = seed["pages"][key]
+			return register.project(register.homography(register._pairs(seed, key, {})), tuple(page["reads"][read]["pixel"]))
+
+		cell = lambda point: f"({point[0]:.3f}, {point[1]:.3f})"
+		for key, post in (("ramp-under-a-lower", "6651051"), ("ramp-under-b-lower", "6835059"), ("lower-under-swap-lower", "9359876, a new board being fitted")):
+			tip = cell(place(key, "switch: lever tip")) if key != "lower-under-swap-lower" else "hidden"
+			self.assertIn(f"| post {post} | {cell(place(key, 'switch: body'))} | {tip} | {cell(place(key, 'plate: hole 1'))} |", excerpt)
+		for key in seed["positions"]["Slot"]["extrapolation"]:
+			self.assertLess(register.distance(place(key, "switch: body"), place(key, "switch: body, first reader")), 0.005, key)
 
 	def test_every_address_has_its_own_place(self):
 		"""No address may sit on the part of another one, whatever kind of device either is."""
@@ -425,18 +441,32 @@ class PharaohCurationTests(unittest.TestCase):
 		with self.assertRaisesRegex(ValueError, "ball-ramp-right"):
 			register.evaluate(moved, objects)
 
-	def test_switch_38_cannot_claim_the_extrapolation(self):
+	def test_switch_38_needs_both_undersides_to_agree(self):
 		geometry, seed = spatial.placements.read_seeds(spatial.GAME, ROOT)
-		claimed = copy.deepcopy(seed)
-		claimed["positions"]["Slot"]["extrapolation"] = ["upper-under-old-lower", "lower-under-front-lower"]
-		with self.assertRaisesRegex(ValueError, "Slot"):
-			register.evaluate(claimed, {name: (o["x"], o["y"]) for name, o in geometry["objects"].items()})
+		objects = {name: (o["x"], o["y"]) for name, o in geometry["objects"].items()}
+		moved = copy.deepcopy(seed)
+		moved["pages"]["ramp-under-b-lower"]["reads"]["switch: body"]["pixel"][0] += 20
+		with self.assertRaisesRegex(ValueError, "Slot.* apart"):
+			register.evaluate(moved, objects)
+		# The lever's tip lies too far beyond the controls of the second underside.
+		tip = copy.deepcopy(seed)
+		tip["positions"]["Slot"]["read"] = "switch: lever tip"
+		tip["positions"]["Slot"]["checks"] = [{"page": "ramp-under-b-lower", "read": "switch: lever tip"}]
+		with self.assertRaisesRegex(ValueError, "Slot: ramp-under-b-lower has no controls to hold out"):
+			register.evaluate(tip, objects)
+		same = copy.deepcopy(seed)
+		same["pages"]["ramp-under-a-lower"]["board"] = same["pages"]["ramp-under-b-lower"]["board"]
+		with self.assertRaisesRegex(ValueError, "Slot.*different boards"):
+			register.evaluate(same, objects)
 
 	def test_an_open_placement_must_be_named_and_a_settled_one_must_not(self):
-		with self.assertRaisesRegex(RuntimeError, "without an enclosed confirmation.*placement.switch-38"):
-			spatial.placements.report(dataclasses.replace(spatial.GAME, unsettled={}), self.game, ROOT)
+		known = spatial.placements.positions(spatial.GAME, ROOT)
+		known["positions"]["Slot"]["status"] = "observed"
+		with patch.object(spatial.placements, "positions", return_value=known):
+			with self.assertRaisesRegex(RuntimeError, "without an enclosed confirmation.*placement.switch-38"):
+				spatial.placements.report(spatial.GAME, self.game, ROOT)
 		with self.assertRaisesRegex(RuntimeError, "confirmed or unknown.*39"):
-			spatial.placements.report(dataclasses.replace(spatial.GAME, unsettled={**spatial.UNSETTLED, ("switch", 39): "stale"}), self.game, ROOT)
+			spatial.placements.report(dataclasses.replace(spatial.GAME, unsettled={("switch", 39): "stale"}), self.game, ROOT)
 
 	def test_every_open_bulb_of_a_relay_is_listed(self):
 		known = spatial.placements.positions(spatial.GAME, ROOT)
@@ -447,14 +477,16 @@ class PharaohCurationTests(unittest.TestCase):
 		with patch.object(spatial.placements, "positions", return_value=known):
 			with self.assertRaisesRegex(RuntimeError, "placement.solenoid-4-.*placement.solenoid-4-"):
 				spatial.placements.report(spatial.GAME, self.game, ROOT)
-			report = spatial.placements.report(dataclasses.replace(spatial.GAME, unsettled={**spatial.UNSETTLED, ("solenoid", 4): "open"}), self.game, ROOT)
-		self.assertEqual({p["placement_id"] for p in report["unresolved"]}, {"placement.switch-38"} | {f"placement.solenoid-4-{i}" for i, name in enumerate(spatial.GAME.plan["solenoid", 4], 1) if name in opened})
+			partial = {**self.game, "coverage": {**self.game["coverage"], "status": "partial"}}
+			report = spatial.placements.report(dataclasses.replace(spatial.GAME, unsettled={("solenoid", 4): "open"}), partial, ROOT)
+		self.assertEqual({p["placement_id"] for p in report["unresolved"]}, {f"placement.solenoid-4-{i}" for i, name in enumerate(spatial.GAME.plan["solenoid", 4], 1) if name in opened})
 
 	def test_a_promoted_record_cannot_carry_an_open_placement(self):
-		promoted = copy.deepcopy(self.game)
-		promoted["coverage"]["status"] = "author_ready"
-		with self.assertRaisesRegex(RuntimeError, "author_ready with unsettled placements"):
-			spatial.placements.report(spatial.GAME, promoted, ROOT)
+		known = spatial.placements.positions(spatial.GAME, ROOT)
+		known["positions"]["Slot"]["status"] = "observed"
+		with patch.object(spatial.placements, "positions", return_value=known):
+			with self.assertRaisesRegex(RuntimeError, "author_ready with unsettled placements"):
+				spatial.placements.report(dataclasses.replace(spatial.GAME, unsettled={("switch", 38): "open"}), self.game, ROOT)
 
 	def test_a_relay_plan_with_no_bulb_or_a_bulb_twice_is_refused(self):
 		for names in ((), ("gi-upper-kicker", "gi-upper-kicker")):
@@ -492,16 +524,22 @@ class PharaohCurationTests(unittest.TestCase):
 		for forbidden in ("barra_l1", "barracora", "williams.barracora", "16P-510"):
 			self.assertNotIn(forbidden, text.lower())
 
-	def test_guard_refuses_author_ready_overwrite(self):
+	def test_regeneration_refuses_a_stale_copy_and_a_changed_promoted_record(self):
+		for directory in ("partial", "stubs"):
+			with tempdir() as tmp:
+				stale = Path(tmp) / "machines" / directory / "williams/pharaoh-1981.json"
+				stale.parent.mkdir(parents=True)
+				stale.write_bytes(canonical_bytes(self.game))
+				with self.assertRaisesRegex(RuntimeError, f"a stale {directory} copy"):
+					curator.guard_destination(Path(tmp))
 		with tempdir() as tmp:
-			troot = Path(tmp)
-			dst = troot / curator.DEFINITION
-			dst.parent.mkdir(parents=True, exist_ok=True)
-			fake = copy.deepcopy(self.game)
-			fake["coverage"]["status"] = "author_ready"
-			dst.write_bytes(canonical_bytes(fake))
-			with self.assertRaisesRegex(RuntimeError, "author-ready"):
-				curator.guard_destination(troot)
+			record = Path(tmp) / curator.DEFINITION
+			record.parent.mkdir(parents=True)
+			record.write_bytes(b"changed")
+			with patch.object(curator, "verify_external"), patch.object(curator, "expected_artifacts", return_value={curator.DEFINITION: canonical_bytes(self.game)}):
+				with self.assertRaisesRegex(RuntimeError, "refusing to overwrite a changed author-ready definition"):
+					curator.regenerate(Path(tmp))
+			self.assertEqual(record.read_bytes(), b"changed")
 
 	def test_external_verification_skips_when_unset_and_verifies_when_set(self):
 		with patch.dict(os.environ, {}, clear=False):

@@ -178,7 +178,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 227 | Firepower II | `williams.firepower-ii.1983` | 94% |
 | 228 | Comet | `williams.comet.1985` | 94% |
 | 229 | Nascar | `stern.nascar.2005` | 94% |
-| 230 | Pharaoh | `williams.pharaoh.1981` | 94% |
+| 230 | Pharaoh | `williams.pharaoh.1981` | 100% |
 | 231 | Party Zone | `bally.the-party-zone.1991` | 94% |
 | 231 | Party Zone | `bally.the-party-zone-conventional-flippers.1991` | 88% |
 | 232 | Laser Cue | `williams.laser-cue.1984` | 100% |

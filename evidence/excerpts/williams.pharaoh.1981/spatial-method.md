@@ -41,7 +41,7 @@ The front of the lower board is not on the table's picture, so no photograph has
 | switch 33, solenoid 6 | the Slaves Tomb Shooter's slot | none |
 | switches 34, 35; solenoids 13, 14 | the eject hole | `Kicker34`, `Kicker35` |
 | switch 36, solenoid 1 | the drain end of the ball ramp's opening, on two bare boards | `Drain` checks it |
-| switch 38 | the lever of a switch on the plate below the ramp, on two undersides; not confirmed, see below | `Slot` |
+| switch 38 | the body of the switch on the plate below the ramp, on two undersides; see below | `Slot` |
 | switch 39, solenoid 2 | the shooter end of the ball ramp's opening, on two bare boards | `BallRelease` checks it |
 | switch 40 | the slot at the front of the shooter lane, open to the cut-out in front of it, on two bare boards | `sw40` checks it |
 | switch 41 | the slot in the oval lane of the captive ball | `SW41` |
@@ -59,7 +59,20 @@ Figure 3's leaders end within the limit of 0.035 of switches 13-32, 34, 35, 40, 
 
 ## Switch 38
 
-Two undersides show the plate and the lever: post 6835059 puts the lever at (0.807, 0.88), post 9013549 at (0.78, 0.868), and the table's `Slot` is at (0.801, 0.876). Both reads lie outside their pages' controls and are 0.0295 apart, more than the 0.02 that the extrapolation rule allows, so the placement stays `observed` at the table's coordinate. The two reads may not mark the same point: wires hide the lever in post 9013549. The plate is fastened through elongated holes, so its place can also differ between machines. No retained picture from above shows the lever.
+The switch lies on the steel plate below the ramp's opening. Its wire lever reaches the ball at the open end of the plate's long slot. The placement marks the switch's body, which three undersides show:
+
+| Underside | Switch's body | Tip of its lever | Plate's hole beside the slot |
+|---|---|---|---|
+| post 6651051 | (0.800, 0.886) | (0.832, 0.888) | (0.812, 0.914) |
+| post 6835059 | (0.798, 0.887) | (0.834, 0.891) | (0.813, 0.916) |
+| post 9359876, a new board being fitted | (0.821, 0.897) | hidden | (0.813, 0.915) |
+
+- Posts 6651051 and 6835059 are different machines and carry the placement under the extrapolation rule: the body lies outside the controls of both, they agree within 0.0013, and the spatial report gives the hold-out figures. A second reader's body lies within 0.005 of the first on each.
+- The table's `Slot` at (0.801, 0.876) is 0.0105 from the body, so it supplies the coordinate. The lever's tip lies about 0.03 farther toward the shooter lane. It is not the placement, because the controls of post 6835059 reach slightly too little to prove a point that far out.
+- On the new board the same plate sits in the same place within 0.003, but the switch hangs loosely across the slot, 0.024 from where the other two have it.
+- One control on both undersides is a nut that the flipper's crank partly covers. The new board shows the bare hole in the same place. Without that nut the body moves by up to 0.014, but the controls no longer reach far enough for the rule.
+
+An earlier read of the lever on post 9013549, 0.0295 from the one on post 6835059, was a misread: it lies on the switch's yellow terminal, and wires hide the open end of the slot there. That page is also no measure for the front of the board. Its controls are mostly lamp sockets standing off the wood, and its fit puts the drain end of the ramp's opening, known from bare boards, beyond the front edge of the photographed board.
 
 ## General illumination
 
