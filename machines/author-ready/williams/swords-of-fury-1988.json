@@ -13,13 +13,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -225,6 +223,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -282,6 +283,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.score-board"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -339,6 +343,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.start"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -396,6 +403,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -452,6 +462,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -509,6 +522,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -566,6 +582,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.slam-tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -623,6 +642,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.service"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -680,6 +702,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -784,7 +809,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Retained script binds Slot1; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.",
+        "notes": "Retained script binds Slot1; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). On the photographs that place 12 and 13 its actuator is hidden. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.",
         "part_number": "5647-12073-08",
         "switch_type": "leaf"
       },
@@ -847,7 +872,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Retained script binds Slot2; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.",
+        "notes": "The position is the tip of the middle trough switch's actuator, where it reaches into the trough, measured on photographs of the undersides of two machines that agree within 0.0083. Balls at rest touch and lie 50 table units apart. The measured points of 13 and 12 and the table's point of 11 put 13 and 11 103 units apart, two balls; the drawing's three leaders are 254 units apart and cannot all end on the switches. The factory drawing (operations manual PDF 42) ends callout 12's leader 0.093 away. The retained table has its Slot2 0.032 away.",
         "part_number": "5647-09957-00",
         "switch_type": "leaf"
       },
@@ -864,17 +889,15 @@
             "id": "switch-12.slot2",
             "provenance": {
               "source_refs": [
-                "vpx-table.swords-of-fury.bord-vr",
-                "vpx-script.swords-of-fury.bord-vr",
-                "manual.swords-of-fury.operations",
-                "evidence.swords-of-fury.drawing-callouts"
+                "evidence.swords-of-fury.photo-register",
+                "evidence.swords-of-fury.playfield-photographs-2"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.768382,
-            "y": 0.891109
+            "x": 0.798,
+            "y": 0.878
           }
         ],
         "status": "validated"
@@ -910,7 +933,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Retained script binds Slot3; the position is the table object's. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. The factory drawing (operations manual PDF 42) ends callout 13's leader 0.103 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "The position is the tip of the left trough switch's actuator, where it reaches into the trough, measured on photographs of the undersides of two machines that agree within 0.0041. Balls at rest touch and lie 50 table units apart. The measured points of 13 and 12 and the table's point of 11 put 13 and 11 103 units apart, two balls; the drawing's three leaders are 254 units apart and cannot all end on the switches. The factory drawing (operations manual PDF 42) ends callout 13's leader 0.154 away. The retained table has its Slot3 0.050 away.",
         "part_number": "5647-09957-00",
         "switch_type": "leaf"
       },
@@ -927,19 +950,18 @@
             "id": "switch-13.slot3",
             "provenance": {
               "source_refs": [
-                "vpx-table.swords-of-fury.bord-vr",
-                "vpx-script.swords-of-fury.bord-vr",
-                "manual.swords-of-fury.operations"
+                "evidence.swords-of-fury.photo-register",
+                "evidence.swords-of-fury.playfield-photographs-2"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.69655,
-            "y": 0.912425
+            "x": 0.743,
+            "y": 0.895
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11 CPU Board",
@@ -1035,7 +1057,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Retained script binds sw15; the position is the table object's. The factory drawing (operations manual PDF 42) draws no callout 15, so this placement stays observed.",
+        "notes": "The switch is screwed to a small plate beside the wire rails, and its wire reaches between them, where the ball rolls. Its white-violet and green wires are those of 15 in the printed matrix. The position is the middle between the plate's two screws, 152 units above the playfield, measured on photographs of two machines. The ball passes to the right of it, where the retained table has its trigger sw15, at (0.869, 0.135). The factory drawing has no callout for it.",
         "part_number": "5647-12073-01",
         "switch_type": "leaf"
       },
@@ -1052,19 +1074,18 @@
             "id": "switch-15.sw15",
             "provenance": {
               "source_refs": [
-                "vpx-table.swords-of-fury.bord-vr",
-                "vpx-script.swords-of-fury.bord-vr",
-                "manual.swords-of-fury.operations"
+                "evidence.swords-of-fury.photo-cameras",
+                "evidence.swords-of-fury.playfield-photographs-2"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.86858,
-            "y": 0.135003
+            "x": 0.78,
+            "y": 0.135
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11 CPU Board",
@@ -1097,7 +1118,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Retained script binds sw16; the position is the table object's. The factory drawing (operations manual PDF 42) draws no callout 16, so this placement stays observed.",
+        "notes": "The switch is screwed to a small plate beside the wire rails, and its wire reaches between them, where the ball rolls. Its white-gray and green wires are those of 16 in the printed matrix. The position is the middle between the plate's two screws, 149 units above the playfield, measured on photographs of three machines. The ball passes to the right of it, where the retained table has its trigger sw16, at (0.866, 0.247). The factory drawing has no callout for it.",
         "part_number": "5647-12073-01",
         "switch_type": "leaf"
       },
@@ -1114,19 +1135,18 @@
             "id": "switch-16.sw16",
             "provenance": {
               "source_refs": [
-                "vpx-table.swords-of-fury.bord-vr",
-                "vpx-script.swords-of-fury.bord-vr",
-                "manual.swords-of-fury.operations"
+                "evidence.swords-of-fury.photo-cameras",
+                "evidence.swords-of-fury.playfield-photographs-2"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.865942,
-            "y": 0.246748
+            "x": 0.773,
+            "y": 0.25
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11 CPU Board",
@@ -1479,7 +1499,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-22",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 22",
       "physical": {
         "location": "no fitted switch",
@@ -2159,7 +2179,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-33",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 33",
       "physical": {
         "location": "no fitted switch",
@@ -2209,7 +2229,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-34",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 34",
       "physical": {
         "location": "no fitted switch",
@@ -2259,7 +2279,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-35",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 35",
       "physical": {
         "location": "no fitted switch",
@@ -2309,7 +2329,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-36",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 36",
       "physical": {
         "location": "no fitted switch",
@@ -2426,7 +2446,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Retained script binds sw38; the position is the table object's. The factory drawing (operations manual PDF 42) ends callout 38's leader 0.108 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "The switch belongs to the wire gate that hangs across the mouth of the right ramp, under the MAGIC TUNNEL arch. Photographs of three machines, solved together, put the middle of the gate at (0.780, 0.414), 0.011 from the table trigger sw38, whose point is published. The factory drawing (operations manual PDF 42) ends callout 38's leader 0.108 to the right of it, on a small round part beside the lane.",
         "part_number": "5647-12133-08",
         "switch_type": "leaf"
       },
@@ -2443,11 +2463,13 @@
             "id": "switch-38.sw38",
             "provenance": {
               "source_refs": [
+                "evidence.swords-of-fury.photo-cameras",
+                "evidence.swords-of-fury.playfield-photographs",
+                "evidence.swords-of-fury.playfield-photographs-2",
                 "vpx-table.swords-of-fury.bord-vr",
-                "vpx-script.swords-of-fury.bord-vr",
-                "manual.swords-of-fury.operations"
+                "vpx-script.swords-of-fury.bord-vr"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2455,7 +2477,7 @@
             "y": 0.42509
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11 CPU Board",
@@ -2488,7 +2510,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Retained script binds sw39; the position is the table object's. The factory drawing (operations manual PDF 42) ends callout 39's leader 0.076 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "The spinner hangs across the left entry, with a helmeted face on its plate. Three photographs of the rebuilt machine, two of the complete game and one with its ramps off, put the middle of the plate's upper edge at (0.118, 0.540), 0.013 from the table's spinner sw39, whose point is published. The factory drawing (operations manual PDF 42) ends callout 39's leader 0.076 away, just beyond the limit of 0.07.",
         "part_number": "5647-12133-08",
         "switch_type": "leaf"
       },
@@ -2505,11 +2527,12 @@
             "id": "switch-39.sw39",
             "provenance": {
               "source_refs": [
+                "evidence.swords-of-fury.photo-cameras",
+                "evidence.swords-of-fury.playfield-photographs",
                 "vpx-table.swords-of-fury.bord-vr",
-                "vpx-script.swords-of-fury.bord-vr",
-                "manual.swords-of-fury.operations"
+                "vpx-script.swords-of-fury.bord-vr"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2517,7 +2540,7 @@
             "y": 0.527536
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11 CPU Board",
@@ -2607,7 +2630,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-41",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 41",
       "physical": {
         "location": "no fitted switch",
@@ -2657,7 +2680,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-42",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 42",
       "physical": {
         "location": "no fitted switch",
@@ -2707,7 +2730,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-43",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 43",
       "physical": {
         "location": "no fitted switch",
@@ -2757,7 +2780,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-44",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 44",
       "physical": {
         "location": "no fitted switch",
@@ -2807,7 +2830,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-45",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 45",
       "physical": {
         "location": "no fitted switch",
@@ -2862,7 +2885,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Retained script binds sw46; the position is the table object's. The factory drawing (operations manual PDF 42) ends callout 46's leader 0.129 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "The position is the switch's wire at the left edge of the centre ramp's upper end, 105 units above the playfield, measured on photographs of two machines. The table trigger sw46 lies 0.034 away. The factory drawing (operations manual PDF 42) ends callout 46's leader 0.110 away, at a rail in front of and left of the ramp's end.",
         "part_number": "5647-12073-01",
         "switch_type": "leaf"
       },
@@ -2879,19 +2902,18 @@
             "id": "switch-46.sw46",
             "provenance": {
               "source_refs": [
-                "vpx-table.swords-of-fury.bord-vr",
-                "vpx-script.swords-of-fury.bord-vr",
-                "manual.swords-of-fury.operations"
+                "evidence.swords-of-fury.photo-cameras",
+                "evidence.swords-of-fury.playfield-photographs-2"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.496077,
-            "y": 0.065468
+            "x": 0.521,
+            "y": 0.088
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11 CPU Board",
@@ -3045,7 +3067,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-49",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 49",
       "physical": {
         "location": "no fitted switch",
@@ -3095,7 +3117,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-50",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 50",
       "physical": {
         "location": "no fitted switch",
@@ -3145,7 +3167,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-51",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 51",
       "physical": {
         "location": "no fitted switch",
@@ -3195,7 +3217,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-52",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 52",
       "physical": {
         "location": "no fitted switch",
@@ -3245,7 +3267,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.matrix-53",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused Matrix Switch 53",
       "physical": {
         "location": "no fitted switch",
@@ -3563,6 +3585,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.flipper-lane-change"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -3679,6 +3704,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.flipper-lane-change"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -3721,7 +3749,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Two sources name the legs of the loop. The manual's matrix prints 61 as Top Loop \"Left\" and 62 as \"Right\", and in the ROM a pass that meets 62 first and 61 second collects the award of the lit right COLLECT lamp (56), while the opposite order does not. The retained table has the two objects crossed: its trigger sw61 stands at the right leg and sw62 at the left one. The published point is the table trigger at the left leg, its sw62. Nothing confirms it: no photograph found shows a switch at the left leg, and none stands there with the mini-playfield removed, so it probably mounts under that playfield. The factory drawing prints this switch's balloon as a second 63 and ends its leader at the edge of the right leg. A photograph of the mini-playfield's underside, or of the left leg with the mini-playfield fitted, would settle it.",
+        "notes": "The top loop has one gate with two switches, at the right leg. On a photograph of another machine one switch of the gate has white-green wires and the other white-blue ones, the row colours of 61 and 62 in the printed matrix, and both have green column wires. The names tell the side from which the ball comes: in the ROM a pass that closes 62 first, or 62 alone, collects the award of the lit right COLLECT lamp (56), and one that closes 61 first, or 61 alone, does not. The manual's matrix prints 61 as Top Loop \"Left\" and 62 as \"Right\". The retained table models two triggers instead, one at each leg, and has them crossed: its sw61 stands at the right leg and its sw62 at the left one. No photograph shows a switch at the left leg, and with the mini-playfield off nothing stands there. This switch shares the published point of 62. The factory drawing prints its balloon as a second 63 and ends the leader in the same leg, 0.08 to the right of the gate.",
         "part_number": "5647-12073-11",
         "switch_type": "leaf"
       },
@@ -3738,19 +3766,23 @@
             "id": "switch-61.sw62",
             "provenance": {
               "source_refs": [
+                "evidence.swords-of-fury.drawing-callouts",
+                "evidence.swords-of-fury.playfield-photographs",
+                "evidence.swords-of-fury.playfield-photographs-2",
                 "vpx-table.swords-of-fury.bord-vr",
                 "runtime.swords-of-fury.loop-order",
+                "runtime.swords-of-fury.loop-single-closures",
                 "manual.swords-of-fury.operations"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.40636,
+            "x": 0.625254,
             "y": 0.178556
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11 CPU Board",
@@ -3783,7 +3815,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Two sources name the legs of the loop. The manual's matrix prints 61 as Top Loop \"Left\" and 62 as \"Right\", and in the ROM a pass that meets 62 first and 61 second collects the award of the lit right COLLECT lamp (56), while the opposite order does not. The retained table has the two objects crossed: its trigger sw61 stands at the right leg and sw62 at the left one. The switch's gate plate hangs over the right leg. Four photographs of two machines, solved together, put it at (0.635, 0.187), and the factory drawing's callout 62 ends on this leg. The published point is the table trigger that stands there, its sw61.",
+        "notes": "The top loop has one gate with two switches, at the right leg. On a photograph of another machine one switch of the gate has white-green wires and the other white-blue ones, the row colours of 61 and 62 in the printed matrix, and both have green column wires. The names tell the side from which the ball comes: in the ROM a pass that closes 62 first, or 62 alone, collects the award of the lit right COLLECT lamp (56), and one that closes 61 first, or 61 alone, does not. The manual's matrix prints 61 as Top Loop \"Left\" and 62 as \"Right\". The retained table models two triggers instead, one at each leg, and has them crossed: its sw61 stands at the right leg and its sw62 at the left one. The published point is the table trigger at the gate, its sw61. The factory drawing's callout 62 ends 0.047 from it and confirms it. Four photographs of two machines put the gate's plate at (0.635, 0.187), but no second reading of them exists.",
         "part_number": "5647-12073-11",
         "switch_type": "leaf"
       },
@@ -3800,10 +3832,12 @@
             "id": "switch-62.sw61",
             "provenance": {
               "source_refs": [
-                "evidence.swords-of-fury.photo-cameras",
+                "evidence.swords-of-fury.drawing-callouts",
                 "evidence.swords-of-fury.playfield-photographs",
+                "evidence.swords-of-fury.playfield-photographs-2",
                 "vpx-table.swords-of-fury.bord-vr",
                 "runtime.swords-of-fury.loop-order",
+                "runtime.swords-of-fury.loop-single-closures",
                 "manual.swords-of-fury.operations"
               ],
               "status": "validated"
@@ -3977,6 +4011,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.advance"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4017,6 +4054,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.auto-up-manual-down"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4057,6 +4097,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.cpu-diagnostic"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4097,6 +4140,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.sound-diagnostic"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4739,7 +4785,7 @@
     },
     {
       "actuators": [],
-      "behavior": "Three spinners are23/24 in left loop and39 at left entry; pulse per actual rotation. Seven Avenger standups26..32 spring back after impact. Upper/lower right10-point contacts37/40 are separate from spinner39. Ramp/tube/return-lane switches pulse as balls pass, while resting lock/trough contacts hold. In the top loop 61 is the switch of the left leg and 62 that of the right one, and the ROM reads the direction from their order, so a recreation has to put them there; the retained table has the two triggers crossed. Passive gates, rubber, rails, the centre mini-post and manual plunger require table geometry but no additional controller actuators.",
+      "behavior": "Three spinners are23/24 in left loop and39 at left entry; pulse per actual rotation. Seven Avenger standups26..32 spring back after impact. Upper/lower right10-point contacts37/40 are separate from spinner39. Ramp/tube/return-lane switches pulse as balls pass, while resting lock/trough contacts hold. The top loop has one gate at its right leg with two switches: 62 closes first for a ball that comes from the right and 61 first for one from the left. The ROM reads the direction from the first closure and needs no second one, so a recreation can use one gate and close the switch of the side the ball comes from; the retained table uses two crossed triggers instead. Passive gates, rubber, rails, the centre mini-post and manual plunger require table geometry but no additional controller actuators.",
       "id": "mechanism.passive-ball-paths",
       "kind": "other",
       "label": "Spinners, Avenger Targets and Ramp/Loop Paths",
@@ -4749,7 +4795,9 @@
           "vpx-script.swords-of-fury.bord-vr",
           "pinmame.swords-of-fury.core",
           "runtime.swords-of-fury.service-and-gameplay",
-          "runtime.swords-of-fury.loop-order"
+          "runtime.swords-of-fury.loop-order",
+          "runtime.swords-of-fury.loop-single-closures",
+          "evidence.swords-of-fury.playfield-photographs-2"
         ],
         "status": "validated"
       },
@@ -5194,6 +5242,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5302,7 +5353,7 @@
       "label": "Top Center Flashers (Playfield and Insert Board)",
       "physical": {
         "location": "playfield and backbox insert board",
-        "notes": "Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Wiring table PDF 32 explicitly says (i,p), 1p,1i and 2P11/12-6, proving one playfield and one insert-board flasher. The abbreviated PDF 41 list says only (i); its omission does not negate the positive playfield branch. The playfield flasher stands on a raised socket at the rear centre. Two photographs place it at (0.543, 0.067), 0.006 from the brightest point of the table's rendered light picture for this output.",
+        "notes": "Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. Wiring table PDF 32 explicitly says (i,p), 1p,1i and 2P11/12-6, proving one playfield and one insert-board flasher. The abbreviated PDF 41 list says only (i); its omission does not negate the positive playfield branch. The playfield flasher stands on a raised socket at the rear centre. The position was measured on two photographs of one machine, without a second reading; callout 9 of the factory drawing (operations manual PDF 41) ends 0.032 from it and confirms it. The brightest point of the table's rendered light picture for this output lies 0.006 away.",
         "part_number": "#89",
         "quantity": 2
       },
@@ -5321,6 +5372,7 @@
             "id": "solenoid-9.socket",
             "provenance": {
               "source_refs": [
+                "evidence.swords-of-fury.drawing-callouts",
                 "evidence.swords-of-fury.photo-cameras",
                 "evidence.swords-of-fury.playfield-photographs",
                 "vpx-table.swords-of-fury.bord-vr",
@@ -5364,7 +5416,7 @@
       "label": "General Illumination (Playfield and Insert Board Relays)",
       "physical": {
         "location": "playfield and backbox insert board",
-        "notes": "General illumination, switched by one public drive through two relays 5580-09555-01 on C-11998-1 boards, one for the playfield and one for the backbox insert board (operations manual PDF 32: 1p,1i). Public 1 energizes the relays and turns the G.I. off; the retained PFGI callback inverts it. The quantity and the placements are the playfield's 21 bulbs: 18 in holes of the main playfield and three on the mini-playfield. The manual prints no G.I. location drawing. The 18 are counted on photographs of a rebuilt playfield with its G.I. lit and of its wired underside and on the scan of a bare one, and measured there; every check lies within 0.0174. The retained table models only 15 lights for them, in script collection GI, and three more outside it for the mini-playfield. solenoid-10.gi-11: The point lies outside the controls of the photographs and is accepted because two different boards agree within 0.0029 (scan: 0.0118 beyond its controls, 3 controls held out over 0.0422, worst error 0.0067; underside-2: 0.0083 beyond its controls, 2 controls held out over 0.1013, worst error 0.0015). solenoid-10.gi-17: The point lies outside the controls of the photographs and is accepted because two different boards agree within 0.0054 (scan: 0.0081 beyond its controls, 2 controls held out over 0.056, worst error 0.0022; underside-2: 0.0266 beyond its controls, 2 controls held out over 0.079, worst error 0.0023). solenoid-10.gi-18: The point lies outside the controls of the photographs and is accepted because two different boards agree within 0.0163 (scan: 0.0558 beyond its controls, 12 controls held out over 0.1231, worst error 0.0106; underside-2: 0 beyond its controls, largest leave-one-out error 0.0074). The three on the mini-playfield are seen on two machines, but only the table gives all three positions, so they stay observed: solving a photograph and its mirror image agrees only on the middle one. A straight view of the bare or fitted mini-playfield would settle them. The insert board's bulbs are in the backbox and are not counted here.",
+        "notes": "General illumination, switched by one public drive through two relays 5580-09555-01 on C-11998-1 boards, one for the playfield and one for the backbox insert board (operations manual PDF 32: 1p,1i). Public 1 energizes the relays and turns the G.I. off; the retained PFGI callback inverts it. The quantity and the placements are the playfield's 21 bulbs: 18 in holes of the main playfield and three on the mini-playfield. The manual prints no G.I. location drawing. The 18 are counted on photographs of a rebuilt playfield with its G.I. lit and of its wired underside and on the scan of a bare one, and measured there; every check lies within 0.0174. The retained table models only 15 lights for them, in script collection GI, and three more outside it for the mini-playfield. solenoid-10.gi-11: The point lies outside the controls of the photographs and is accepted because two different boards agree within 0.0029 (scan: 0.0118 beyond its controls, 3 controls held out over 0.0422, worst error 0.0067; underside-2: 0.0083 beyond its controls, 2 controls held out over 0.1013, worst error 0.0015). solenoid-10.gi-17: The point lies outside the controls of the photographs and is accepted because two different boards agree within 0.0054 (scan: 0.0081 beyond its controls, 2 controls held out over 0.056, worst error 0.0022; underside-2: 0.0266 beyond its controls, 2 controls held out over 0.079, worst error 0.0023). solenoid-10.gi-18: The point lies outside the controls of the photographs and is accepted because two different boards agree within 0.0163 (scan: 0.0558 beyond its controls, 12 controls held out over 0.1231, worst error 0.0106; underside-2: 0 beyond its controls, largest leave-one-out error 0.0074). The three on the mini-playfield stand along its left edge, about 88 units above the playfield. Two photographs of a mini-playfield out of its game, fitted to its print, place them, and single photographs of two others show the rear one within 0.018 and the front two within 0.011 of there. The print of the fitted mini-playfield lies within 0.010 of the table's on photographs of three machines. The table's lights for them, gi_016 to gi_018, lie 0.021 to 0.050 away. The insert board's bulbs are in the backbox and are not counted here.",
         "part_number": "5580-09555-01",
         "quantity": 21
       },
@@ -5635,46 +5687,49 @@
             "id": "solenoid-10.gi_016",
             "provenance": {
               "source_refs": [
-                "vpx-table.swords-of-fury.bord-vr",
-                "evidence.swords-of-fury.playfield-photographs"
+                "evidence.swords-of-fury.mini-cameras",
+                "evidence.swords-of-fury.playfield-photographs",
+                "evidence.swords-of-fury.playfield-photographs-2"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.035112,
-            "y": 0.086889
+            "x": 0.005,
+            "y": 0.066
           },
           {
             "id": "solenoid-10.gi_017",
             "provenance": {
               "source_refs": [
-                "vpx-table.swords-of-fury.bord-vr",
-                "evidence.swords-of-fury.playfield-photographs"
+                "evidence.swords-of-fury.mini-cameras",
+                "evidence.swords-of-fury.playfield-photographs",
+                "evidence.swords-of-fury.playfield-photographs-2"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.045206,
-            "y": 0.201442
+            "x": 0.025,
+            "y": 0.2
           },
           {
             "id": "solenoid-10.gi_018",
             "provenance": {
               "source_refs": [
-                "vpx-table.swords-of-fury.bord-vr",
-                "evidence.swords-of-fury.playfield-photographs"
+                "evidence.swords-of-fury.mini-cameras",
+                "evidence.swords-of-fury.playfield-photographs",
+                "evidence.swords-of-fury.playfield-photographs-2"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.051417,
-            "y": 0.229519
+            "x": 0.005,
+            "y": 0.248
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU controlled outputs",
@@ -5717,6 +5772,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backbox-flasher"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5768,6 +5826,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "internal.ac-select-relay"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5776,7 +5837,7 @@
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "internal_nonvisual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -6461,7 +6522,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6928,7 +6989,7 @@
       "label": "Shooter Lane Flasher",
       "physical": {
         "location": "playfield",
-        "notes": "Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. The table's glow lights are not sockets. The flash lamp stands on the diverter assembly beside the shooter lane. The position is the brightest point of the table's rendered light picture for this output, and it was not measured on a photograph. VR backglass effects attached to this callback are decorative proxies and are not additional physical flashers. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt. The factory drawing (operations manual PDF 41) ends callout 8C's leader 0.077 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Factory coil/relay/flasher listing and wiring schematic govern physical fitment; public address from the selected System 11 mux/special-line contract. The table's glow lights are not sockets. The flash lamp is the large bulb behind the MAGIC TUNNEL arch, under the right ramp. Photographs of two machines put it at (0.812, 0.376), 135 units above the playfield. The brightest point of the table's rendered light picture for this output lies 0.127 to the right, beside the shooter lane. VR backglass effects attached to this callback are decorative proxies and are not additional physical flashers. CPU connection and transistor repeat the printed shared A/C pair cell. Exact branch connectors and intermediate gray wire are preserved in the full wiring-table excerpt. The factory drawing (operations manual PDF 41) ends callout 8C's leader 0.079 away, beside the right lane, where the photographs show no lamp.",
         "part_number": "#89",
         "quantity": 1
       },
@@ -6947,18 +7008,18 @@
             "id": "solenoid-32.baked-glow",
             "provenance": {
               "source_refs": [
-                "vpx-table.swords-of-fury.bord-vr",
-                "manual.swords-of-fury.operations"
+                "evidence.swords-of-fury.photo-cameras",
+                "evidence.swords-of-fury.playfield-photographs-2"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.939,
-            "y": 0.373
+            "x": 0.812,
+            "y": 0.376
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU / Auxiliary Power Driver A/C bank",
@@ -7004,7 +7065,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7045,7 +7106,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7086,7 +7147,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7127,7 +7188,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7168,7 +7229,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7209,7 +7270,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7250,7 +7311,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7291,7 +7352,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7332,7 +7393,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7373,7 +7434,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7414,7 +7475,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7455,7 +7516,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7668,7 +7729,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7709,7 +7770,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7750,7 +7811,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7791,7 +7852,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7832,7 +7893,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7873,7 +7934,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7914,7 +7975,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7955,7 +8016,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7996,7 +8057,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8037,7 +8098,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8078,7 +8139,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8119,7 +8180,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8160,7 +8221,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8201,7 +8262,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8242,7 +8303,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8283,7 +8344,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8770,7 +8831,7 @@
         "group": "pinmame.output.lamp"
       },
       "id": "lamp.matrix-8",
-      "kind": "virtual",
+      "kind": "lamp",
       "label": "Unused Lamp 8 (Printed Blank)",
       "physical": {
         "location": "no fitted lamp",
@@ -9327,7 +9388,7 @@
       "label": "Drop Bank Red",
       "physical": {
         "location": "playfield",
-        "notes": "The lamp stands behind the translucent face of drop target M (switch 17) and shines through it. The position is the centre of the table's lit target face, droplamp1, which the script drives with this lamp. Three photographs of an assembled machine, solved together, put the face at (0.097, 0.077), 0.023 away, and the drawing's callout 17 ends on it.",
+        "notes": "The lamp stands behind the translucent face of drop target M (switch 17) and shines through it. The position is the centre of the table's lit target face, droplamp1, which the script drives with this lamp. The drawing's callout 17 ends on it and confirms it. Three photographs of one machine put the face at (0.097, 0.077), 0.023 away, but they do not hold a raised part this far from their controls firmly enough to confirm it.",
         "quantity": 1
       },
       "provenance": {
@@ -9343,6 +9404,7 @@
             "id": "lamp-17.droplamp1",
             "provenance": {
               "source_refs": [
+                "evidence.swords-of-fury.drawing-callouts",
                 "vpx-table.swords-of-fury.bord-vr",
                 "vpx-script.swords-of-fury.bord-vr",
                 "evidence.swords-of-fury.photo-cameras",
@@ -9390,7 +9452,7 @@
       "label": "Drop Bank Yellow",
       "physical": {
         "location": "playfield",
-        "notes": "The lamp stands behind the translucent face of drop target A (switch 18) and shines through it. The position is the centre of the table's lit target face, droplamp2, which the script drives with this lamp. Three photographs of an assembled machine, solved together, put the face at (0.154, 0.086), 0.025 away, and the drawing's callout 18 ends on it.",
+        "notes": "The lamp stands behind the translucent face of drop target A (switch 18) and shines through it. The position is the centre of the table's lit target face, droplamp2, which the script drives with this lamp. The drawing's callout 18 ends on it and confirms it. Three photographs of one machine put the face at (0.154, 0.086), 0.025 away, but they do not hold a raised part this far from their controls firmly enough to confirm it.",
         "quantity": 1
       },
       "provenance": {
@@ -9406,6 +9468,7 @@
             "id": "lamp-18.droplamp2",
             "provenance": {
               "source_refs": [
+                "evidence.swords-of-fury.drawing-callouts",
                 "vpx-table.swords-of-fury.bord-vr",
                 "vpx-script.swords-of-fury.bord-vr",
                 "evidence.swords-of-fury.photo-cameras",
@@ -9453,7 +9516,7 @@
       "label": "Drop Bank Blue",
       "physical": {
         "location": "playfield",
-        "notes": "The lamp stands behind the translucent face of drop target G (switch 19) and shines through it. The position is the centre of the table's lit target face, droplamp3, which the script drives with this lamp. Three photographs of an assembled machine, solved together, put the face at (0.213, 0.095), 0.026 away, and the drawing's callout 19 ends on it.",
+        "notes": "The lamp stands behind the translucent face of drop target G (switch 19) and shines through it. The position is the centre of the table's lit target face, droplamp3, which the script drives with this lamp. The drawing's callout 19 ends on it and confirms it. Three photographs of one machine put the face at (0.213, 0.095), 0.026 away, but they do not hold a raised part this far from their controls firmly enough to confirm it.",
         "quantity": 1
       },
       "provenance": {
@@ -9469,6 +9532,7 @@
             "id": "lamp-19.droplamp3",
             "provenance": {
               "source_refs": [
+                "evidence.swords-of-fury.drawing-callouts",
                 "vpx-table.swords-of-fury.bord-vr",
                 "vpx-script.swords-of-fury.bord-vr",
                 "evidence.swords-of-fury.photo-cameras",
@@ -9516,7 +9580,7 @@
       "label": "Drop Bank Orange",
       "physical": {
         "location": "playfield",
-        "notes": "The lamp stands behind the translucent face of drop target I (switch 20) and shines through it. The position is the centre of the table's lit target face, droplamp4, which the script drives with this lamp. Three photographs of an assembled machine, solved together, put the face at (0.271, 0.105), 0.028 away, and the drawing's callout 20 ends on it.",
+        "notes": "The lamp stands behind the translucent face of drop target I (switch 20) and shines through it. The position is the centre of the table's lit target face, droplamp4, which the script drives with this lamp. The drawing's callout 20 ends on it and confirms it. Three photographs of one machine put the face at (0.271, 0.105), 0.028 away, but they do not hold a raised part this far from their controls firmly enough to confirm it.",
         "quantity": 1
       },
       "provenance": {
@@ -9532,6 +9596,7 @@
             "id": "lamp-20.droplamp4",
             "provenance": {
               "source_refs": [
+                "evidence.swords-of-fury.drawing-callouts",
                 "vpx-table.swords-of-fury.bord-vr",
                 "vpx-script.swords-of-fury.bord-vr",
                 "evidence.swords-of-fury.photo-cameras",
@@ -9579,7 +9644,7 @@
       "label": "Drop Bank Red II",
       "physical": {
         "location": "playfield",
-        "notes": "The lamp stands behind the translucent face of drop target C (switch 21) and shines through it. The position is the centre of the table's lit target face, droplamp5, which the script drives with this lamp. Three photographs of an assembled machine, solved together, put the face at (0.326, 0.112), 0.029 away, and the drawing's callout 21 ends on it.",
+        "notes": "The lamp stands behind the translucent face of drop target C (switch 21) and shines through it. The position is the centre of the table's lit target face, droplamp5, which the script drives with this lamp. The drawing's callout 21 ends on it and confirms it. Three photographs of one machine put the face at (0.326, 0.112), 0.029 away, but they do not hold a raised part this far from their controls firmly enough to confirm it.",
         "quantity": 1
       },
       "provenance": {
@@ -9595,6 +9660,7 @@
             "id": "lamp-21.droplamp5",
             "provenance": {
               "source_refs": [
+                "evidence.swords-of-fury.drawing-callouts",
                 "vpx-table.swords-of-fury.bord-vr",
                 "vpx-script.swords-of-fury.bord-vr",
                 "evidence.swords-of-fury.photo-cameras",
@@ -9824,7 +9890,7 @@
         "group": "pinmame.output.lamp"
       },
       "id": "lamp.matrix-25",
-      "kind": "virtual",
+      "kind": "lamp",
       "label": "Unused Lamp 25 (Printed Blank)",
       "physical": {
         "location": "no fitted lamp",
@@ -10561,7 +10627,7 @@
       "label": "Right Ramp",
       "physical": {
         "location": "playfield",
-        "notes": "Factory lamp matrix and location drawing identify the load. The bulb is held by a raised bracket behind the MAGIC TUNNEL arch at the mouth of the right ramp. Its two wire pairs, yellow-green and red, are the column and row of 37 in the printed matrix; the other lamps of that column are inserts. The drawing has no callout for it, and the table's script has its light commented out. Two photographs of the assembled machine put the bulb at (0.818, 0.395), and two others taken before the arch was fitted put it 0.024 away, at (0.835, 0.412).",
+        "notes": "Factory lamp matrix and location drawing identify the load. The bulb is held by a raised bracket behind the MAGIC TUNNEL arch at the mouth of the right ramp. Its two wire pairs, yellow-green and red, are the column and row of 37 in the printed matrix; the other lamps of that column are inserts. The drawing has no callout for it, and the table's script has its light commented out. Two photographs of one machine put the bulb at (0.822, 0.387), 84 units above the playfield. Read at that height, each of two photographs of another complete machine shows it within 0.024 of there.",
         "quantity": 1
       },
       "provenance": {
@@ -10579,14 +10645,15 @@
               "source_refs": [
                 "evidence.swords-of-fury.photo-cameras",
                 "evidence.swords-of-fury.playfield-photographs",
+                "evidence.swords-of-fury.playfield-photographs-2",
                 "manual.swords-of-fury.operations"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.818,
-            "y": 0.395
+            "x": 0.822,
+            "y": 0.387
           }
         ],
         "status": "validated"
@@ -11118,7 +11185,7 @@
       "label": "Ball Deflect Top",
       "physical": {
         "location": "playfield",
-        "notes": "Factory lamp matrix and location drawing identify the load. The rear one of the three red-capped lamps on the ball deflector over the right-hand tubes. The drawing has no callout for it. The position is the centre of the table's ramplamp001, which the script drives with this lamp; two photographs of an assembled machine, solved together, put the cap at (0.852, 0.152), 0.038 away.",
+        "notes": "Factory lamp matrix and location drawing identify the load. The rear one of the three red-capped lamps on the ball deflector over the right-hand tubes. The drawing has no callout for it. The position is the centre of the table's ramplamp001, which the script drives with this lamp; photographs of three machines, solved together, put the cap at (0.867, 0.124), 0.007 away.",
         "quantity": 1
       },
       "provenance": {
@@ -11137,7 +11204,7 @@
                 "vpx-table.swords-of-fury.bord-vr",
                 "vpx-script.swords-of-fury.bord-vr",
                 "evidence.swords-of-fury.photo-cameras",
-                "evidence.swords-of-fury.playfield-photographs"
+                "evidence.swords-of-fury.playfield-photographs-2"
               ],
               "status": "validated"
             },
@@ -11180,7 +11247,7 @@
       "label": "Ball Deflect Middle",
       "physical": {
         "location": "playfield",
-        "notes": "Factory lamp matrix and location drawing identify the load. The middle one of the three red-capped lamps on the ball deflector over the right-hand tubes. The drawing has no callout for it. The position is the centre of the table's ramplamp002, which the script drives with this lamp; two photographs of an assembled machine, solved together, put the cap at (0.859, 0.246), 0.022 away.",
+        "notes": "Factory lamp matrix and location drawing identify the load. The middle one of the three red-capped lamps on the ball deflector over the right-hand tubes. The drawing has no callout for it. The position is the centre of the table's ramplamp002, which the script drives with this lamp; photographs of three machines, solved together, put the cap at (0.867, 0.229), 0.003 away.",
         "quantity": 1
       },
       "provenance": {
@@ -11199,7 +11266,7 @@
                 "vpx-table.swords-of-fury.bord-vr",
                 "vpx-script.swords-of-fury.bord-vr",
                 "evidence.swords-of-fury.photo-cameras",
-                "evidence.swords-of-fury.playfield-photographs"
+                "evidence.swords-of-fury.playfield-photographs-2"
               ],
               "status": "validated"
             },
@@ -11242,7 +11309,7 @@
       "label": "Ball Deflect Bottom",
       "physical": {
         "location": "playfield",
-        "notes": "Factory lamp matrix and location drawing identify the load. The front one of the three red-capped lamps on the ball deflector over the right-hand tubes. The drawing has no callout for it. The position is the centre of the table's ramplamp003, which the script drives with this lamp; two photographs of an assembled machine, solved together, put the cap at (0.871, 0.31), 0.013 away.",
+        "notes": "Factory lamp matrix and location drawing identify the load. The front one of the three red-capped lamps on the ball deflector over the right-hand tubes. The drawing has no callout for it. The position is the centre of the table's ramplamp003, which the script drives with this lamp; photographs of three machines, solved together, put the cap at (0.869, 0.323), 0.002 away.",
         "quantity": 1
       },
       "provenance": {
@@ -11261,7 +11328,7 @@
                 "vpx-table.swords-of-fury.bord-vr",
                 "vpx-script.swords-of-fury.bord-vr",
                 "evidence.swords-of-fury.photo-cameras",
-                "evidence.swords-of-fury.playfield-photographs"
+                "evidence.swords-of-fury.playfield-photographs-2"
               ],
               "status": "validated"
             },
@@ -11810,6 +11877,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-indicator"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11861,6 +11931,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-indicator"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11912,6 +11985,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-indicator"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11963,6 +12039,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-indicator"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -12014,6 +12093,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-indicator"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -12065,6 +12147,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-indicator"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -12116,6 +12201,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-indicator"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -12167,6 +12255,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass-indicator"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -12460,7 +12551,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.swords-of-fury.1988/playfield-photographs.md",
           "reviewed": true,
-          "sha256": "93a9a539babd5108d5738d5583e103a5d6d7b0f482c83c09a4e3d967318df8d8",
+          "sha256": "6a468ecb6998823365a51e3a354ed1e60b3465e4c99e1443c6fb2adaa08bad5e",
           "transcribed_by": "curator"
         }
       ],
@@ -12478,9 +12569,9 @@
       "id": "evidence.swords-of-fury.photo-register",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "Pixel reads of holes, sockets and inserts on six images, made without table data, and their homographies to the table (tools/playfield_register.py)",
-      "revision": "2026-12-24",
-      "sha256": "05551019918fce367f66b256396f33a15751709f74711aea52e6a7c6e096de49",
+      "locator": "Pixel reads of holes, sockets, inserts and trough switches on eight images, made without table data, and their homographies to the table (tools/playfield_register.py)",
+      "revision": "2026-12-25",
+      "sha256": "22cfb185c8454811e350a88f6844058b7262748d4e042cc6b3f899a2f0cf9154",
       "uri": "tools/seeds/williams/swords-of-fury-1988-photo-register.json"
     },
     {
@@ -12488,9 +12579,9 @@
       "id": "evidence.swords-of-fury.photo-cameras",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "Pixel reads of raised parts on five photographs and the cameras that place them (tools/photo_cameras.py)",
-      "revision": "2026-12-24",
-      "sha256": "f15f1fbb91f5d2f273a3dd448f17eaa4581740d554749a087285708164a730bc",
+      "locator": "Pixel reads of raised parts on eleven photographs of five machines, by two readers for every part the cameras confirm, and the cameras that place them (tools/photo_cameras.py, tools/swords_of_fury_cameras.py)",
+      "revision": "2026-12-25",
+      "sha256": "6886eb37c7ed06115c35e6a65981ced4495ecf3b4667a47fe77515ad52013a39",
       "uri": "tools/seeds/williams/swords-of-fury-1988-photo-cameras.json"
     },
     {
@@ -12500,7 +12591,7 @@
       "license": "NOASSERTION",
       "locator": "Callout check of the manual's coil (PDF 41), switch (PDF 42) and lamp (PDF 45) location drawings, read without table data (tools/drawing_callouts.py)",
       "revision": "2026-12-24",
-      "sha256": "fbc8fd189f7f8dab9de73f506d2c854d73da9fd853e2c07e07ded9f0b1101ed3",
+      "sha256": "afc6a842c4b0cb3fb2fc2315af073859cd32439d2f406ab31398ee0bc9054064",
       "uri": "tools/seeds/williams/swords-of-fury-1988-callouts.json"
     },
     {
@@ -12513,7 +12604,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.swords-of-fury.1988/loop-order.md",
           "reviewed": true,
-          "sha256": "848e5c7f78dff3e1708e3335faffe458749b89430e8abb493224c8d9cde78bfb",
+          "sha256": "50831d2b5ff985c971923f5676f81b78cdb2a54475a39705da24d7601b251b8f",
           "transcribed_by": "curator"
         }
       ],
@@ -12523,6 +12614,59 @@
       "locator": "swrds_l2, raw run of the loop-order scenario: which direction of the top loop collects the lit right award",
       "sha256": "cf1c24f415c65e9d77f51ba89a121c2b96fd59e8b20d61ff364b53919fedbb83",
       "uri": "external:pinmame-review-artifacts/williams.swords-of-fury.1988/runtime-research/runs/l2-loop-order.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "evidence.swords-of-fury.mini-cameras",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pixel reads of the three G.I. bulbs and of the print on photographs of four mini-playfields, and the cameras that place them (tools/swords_of_fury_cameras.py)",
+      "revision": "2026-12-25",
+      "sha256": "818a0610bfa990c326b6dd86412d00606c7b2cb97eca0e3cadf8ce6808b0a314",
+      "uri": "tools/seeds/williams/swords-of-fury-1988-mini-cameras.json"
+    },
+    {
+      "attribution": "The Pinside members of the numbered topics and advertisements",
+      "excerpts": [
+        {
+          "id": "playfield-photographs-2",
+          "locator": "What the photographs show, and the raised parts measured on them",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.swords-of-fury.1988/playfield-photographs-2.md",
+          "reviewed": true,
+          "sha256": "478478646402f77c13ed6b51dbe1cc29485f152bfcbca634692026de2055f7ec",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "evidence.swords-of-fury.playfield-photographs-2",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of assembled Swords of Fury games, of loose mini-playfields and of playfield undersides, pinned by the folder's canonical manifest",
+      "revision": "2026-12-25",
+      "rights": "NOASSERTION",
+      "sha256": "df07af919a87e658621f3dabc61c251aacf5e99cdb3a5d912d3ed6e385564d5c",
+      "uri": "external:pinmame-review-artifacts/williams.swords-of-fury.1988/playfield-photos-2/manifest.json"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "LibPinMAME harness; retained legal user ROM",
+      "excerpts": [
+        {
+          "id": "loop-single-closures",
+          "locator": "Eight passes of the top loop, six of them with one switch alone",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.swords-of-fury.1988/loop-single-closures.md",
+          "reviewed": true,
+          "sha256": "f02e51e227534af62a0f06903c2c55bde26a0774bb5b497fd192bcfd2f6ab5d7",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "runtime.swords-of-fury.loop-single-closures",
+      "kind": "runtime_scenario",
+      "license": "Derived factual observations; ROM bytes and NVRAM excluded.",
+      "locator": "swrds_l2, raw run of the loop-single-closures scenario: whether one closure is enough to tell the direction of a loop pass",
+      "sha256": "7a1742d527dd9aa8c853a670fe86231ee4187f729f3b3a97f1d251cf4eda7ad4",
+      "uri": "external:pinmame-review-artifacts/williams.swords-of-fury.1988/loop-single-closures/l2-loop-single-closures.json"
     }
   ]
 }

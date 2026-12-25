@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path, PurePosixPath
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,7 +58,7 @@ def _copy_seed_inputs() -> tuple[tempfile.TemporaryDirectory[str], Path, Path]:
 	"""Copy only authored seed inputs and their referenced repository excerpts into a temp root."""
 	temporary = tempfile.TemporaryDirectory()
 	root = Path(temporary.name)
-	for relative in (curator.SEED_RELATIVE_PATH, curator.KNOWLEDGE_SEED_RELATIVE_PATH, curator.EVIDENCE_BINDING_RELATIVE_PATH, curator.REGISTER_SEED_RELATIVE_PATH, curator.CAMERA_SEED_RELATIVE_PATH, curator.CALLOUT_SEED_RELATIVE_PATH):
+	for relative in (curator.SEED_RELATIVE_PATH, curator.KNOWLEDGE_SEED_RELATIVE_PATH, curator.EVIDENCE_BINDING_RELATIVE_PATH, curator.REGISTER_SEED_RELATIVE_PATH, curator.CAMERA_SEED_RELATIVE_PATH, curator.MINI_CAMERA_SEED_RELATIVE_PATH, curator.CALLOUT_SEED_RELATIVE_PATH):
 		destination = root / relative
 		destination.parent.mkdir(parents=True, exist_ok=True)
 		shutil.copyfile(ROOT / relative, destination)
@@ -239,17 +240,25 @@ class SwordsOfFuryMaterializerMutationTests(unittest.TestCase):
 			with self.assertRaisesRegex(RuntimeError, "excerpt.*SHA-256|excerpt.*sha256|excerpt.*hash|repository excerpt SHA-256 drifted"):
 				curator.check(root)
 
-	def test_partial_seed_cannot_overwrite_an_author_ready_record(self) -> None:
+	def test_a_partial_twin_or_an_author_ready_record_is_never_overwritten(self) -> None:
 		temporary, root, _excerpt = _copy_seed_inputs()
 		with temporary:
-			definition = curator.build(root)
-			self.assertEqual("partial", definition["coverage"]["status"])
-			author_ready = root / curator.AUTHOR_READY_RELATIVE_PATH
-			author_ready.parent.mkdir(parents=True, exist_ok=True)
-			author_ready.write_bytes(b"author-ready sentinel\n")
-			with self.assertRaisesRegex(RuntimeError, "author-ready Swords of Fury artifact"):
-				curator.generate(root)
-			self.assertEqual(b"author-ready sentinel\n", author_ready.read_bytes())
+			self.assertEqual("author_ready", curator.build(root)["coverage"]["status"])
+			for relative, status, message in (
+				(curator.PARTIAL_RELATIVE_PATH, "author_ready", "stale opposing-status artifact"),
+				(curator.AUTHOR_READY_RELATIVE_PATH, "partial", "author-ready Swords of Fury artifact"),
+			):
+				definition = _load_json(SEED_PATH)
+				if status == "partial":
+					definition["coverage"].update(status="partial", missing=["recreation_notes"])
+				_write_json(root / curator.SEED_RELATIVE_PATH, definition)
+				twin = root / relative
+				twin.parent.mkdir(parents=True, exist_ok=True)
+				twin.write_bytes(b"sentinel\n")
+				with self.subTest(status=status), self.assertRaisesRegex(RuntimeError, message):
+					curator.generate(root)
+				self.assertEqual(b"sentinel\n", twin.read_bytes())
+				twin.unlink()
 
 
 @unittest.skipUnless(
@@ -283,7 +292,7 @@ class SwordsOfFurySeededDefinitionTests(unittest.TestCase):
 		cls.lamps = _bindings(cls.definition, "outputs", curator.LAMP_GROUP)
 
 	def test_seeded_machine_matches_the_settled_identity_and_exact_address_contract(self) -> None:
-		self.assertEqual("partial", self.definition["coverage"]["status"])
+		self.assertEqual("author_ready", self.definition["coverage"]["status"])
 		self.assertEqual(
 			{"id": curator.MACHINE_ID, "manufacturer": "Williams", "year": 1988},
 			{key: self.definition["machine"][key] for key in ("id", "manufacturer", "year")},
@@ -325,7 +334,7 @@ class SwordsOfFurySeededDefinitionTests(unittest.TestCase):
 		self.assertEqual(21, gi_relay["physical"]["quantity"])
 		bulbs = {point["id"]: point["provenance"]["status"] for point in gi_relay["spatial"]["placements"]}
 		self.assertEqual(21, len(bulbs))
-		self.assertEqual({"solenoid-10.gi_016", "solenoid-10.gi_017", "solenoid-10.gi_018"}, {name for name, status in bulbs.items() if status != "validated"})
+		self.assertEqual({"validated"}, set(bulbs.values()))
 		self.assertEqual(2, self.solenoids[9]["physical"]["quantity"])
 		self.assertIn("playfield", self.solenoids[9]["physical"]["location"])
 		self.assertNotEqual("not_applicable", self.solenoids[9].get("spatial", {}).get("status"))
@@ -347,26 +356,39 @@ class SwordsOfFurySeededDefinitionTests(unittest.TestCase):
 				text = " ".join((lamp["label"], lamp.get("physical", {}).get("notes", ""))).casefold()
 				self.assertIn("blank", text)
 
-	def test_open_positions_are_exactly_the_ones_nothing_confirms(self) -> None:
-		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
-		open_points = {
-			point["id"]
+	def test_every_position_is_confirmed(self) -> None:
+		self.assertEqual([], self.definition["coverage"]["missing"])
+		self.assertEqual({"validated"}, {
+			point["provenance"]["status"]
 			for collection in ("inputs", "outputs")
 			for device in self.definition[collection]
 			for point in device.get("spatial", {}).get("placements", [])
-			if point["provenance"]["status"] != "validated"
-		}
-		self.assertEqual({
-			"switch-13.slot3", "switch-15.sw15", "switch-16.sw16", "switch-38.sw38", "switch-39.sw39", "switch-46.sw46", "switch-61.sw62",
-			"solenoid-10.gi_016", "solenoid-10.gi_017", "solenoid-10.gi_018", "solenoid-32.baked-glow",
-		}, open_points)
+		})
 
-	def test_crossed_table_objects_are_put_right(self) -> None:
+	def test_table_objects_that_stand_elsewhere_are_put_right(self) -> None:
 		point = lambda device: (device["spatial"]["placements"][0]["x"], device["spatial"]["placements"][0]["y"])
-		self.assertLess(point(self.switches[61])[0], point(self.switches[62])[0], "61 is the left leg of the top loop")
+		self.assertEqual(point(self.switches[61]), point(self.switches[62]), "one gate carries both loop switches")
+		self.assertGreater(point(self.switches[61])[0], 0.6, "the gate hangs over the right leg")
 		self.assertLess(point(self.lamps[38])[1], point(self.lamps[39])[1], "3X is the rear insert of the pair")
 		for address in (37, 40):
 			self.assertNotEqual((0.0, 0.0), point(self.switches[address]))
+		# Balls at rest touch: 13 and 11 stand two balls of 50 table units apart.
+		(ax, ay), (bx, by) = point(self.switches[13]), point(self.switches[11])
+		self.assertAlmostEqual(100, ((ax - bx) ** 2 * 952.9412 ** 2 + (ay - by) ** 2 * 1976.471 ** 2) ** 0.5, delta=5)
+
+	def test_a_camera_confirms_only_parts_that_were_read_twice_and_hold(self) -> None:
+		photo = curator.measure(self.definition, ROOT)["photo_measurement"]
+		self.assertEqual({
+			"red lamp rear", "red lamp middle", "red lamp front", "rear rail plate", "front rail plate", "centre ramp wire", "tunnel gate",
+			"hanging sign", "tunnel flash bulb", "tunnel lamp", "bulb rear", "bulb middle", "bulb front",
+		}, set(photo["stability"]))
+		self.assertTrue(all(item["holds"] and item["farthest"] <= 0.03 for item in photo["stability"].values()))
+		self.assertEqual({f"face {number}" for number in range(1, 6)} | {"loop gate", "rear flash socket"}, set(photo["cameras"]["parts"]) - set(photo["stability"]))
+		cameras = _load_json(ROOT / curator.CAMERA_SEED_RELATIVE_PATH)
+		cameras["parts"]["tunnel flash bulb"]["second_reads"]["open-ramps-side"][0] += 250
+		with mock.patch.object(curator, "_read_json", side_effect=lambda path, label, real=curator._read_json: (cameras, b"") if label == "photo camera seed" else real(path, label)):
+			with self.assertRaisesRegex(RuntimeError, "solenoid-32.baked-glow is validated, but the measurements do not confirm it"):
+				curator.measure(self.definition, ROOT)
 
 	def test_optional_score_board_contact_is_open_at_rest(self) -> None:
 		self.assertIs(False, self.switches[2]["normally_closed"])
@@ -375,21 +397,24 @@ class SwordsOfFurySeededDefinitionTests(unittest.TestCase):
 
 	def test_measurements_refuse_a_moved_or_overclaimed_placement(self) -> None:
 		curator.measure(self.definition, ROOT)
-		def changed(address: int, collection: dict[int, dict], change) -> dict:
+		def changed(address: int, collection: dict[int, dict], change, index: int = 0) -> dict:
 			definition = json.loads(json.dumps(self.definition))
 			wanted = collection[address]["id"]
 			device = next(item for item in definition["inputs"] + definition["outputs"] if item["id"] == wanted)
-			change(device["spatial"]["placements"][0])
+			change(device["spatial"]["placements"][index])
 			return definition
 		moved = lambda point: point.update(x=round(point["x"] + 0.004, 6))
-		claimed = lambda point: point["provenance"].update(status="validated")
+		unclaimed = lambda point: point["provenance"].update(status="observed")
 		for label, definition in (
 			("flash lamp 25 moved", changed(25, self.solenoids, moved)),
 			("raised lamp 37 moved", changed(37, self.lamps, moved)),
 			("G.I. bulb moved", changed(10, self.solenoids, moved)),
-			("switch 61 claimed", changed(61, self.switches, claimed)),
-			("switch 38 claimed", changed(38, self.switches, claimed)),
-			("flash lamp 32 claimed", changed(32, self.solenoids, claimed)),
+			("switch 61 moved off the gate", changed(61, self.switches, moved)),
+			("trough switch 13 moved", changed(13, self.switches, moved)),
+			("tube switch 15 moved", changed(15, self.switches, moved)),
+			("flash lamp 32 moved", changed(32, self.solenoids, moved)),
+			("mini-playfield bulb moved", changed(10, self.solenoids, moved, -1)),
+			("switch 38 unclaimed", changed(38, self.switches, unclaimed)),
 		):
 			with self.subTest(label=label), self.assertRaisesRegex(RuntimeError, "disagree with their measurements"):
 				curator.measure(definition, ROOT)
@@ -415,14 +440,29 @@ class SwordsOfFurySeededDefinitionTests(unittest.TestCase):
 			start = last["time_s"]
 		self.assertEqual([(61, False), (61, False), (62, True), (62, True), (62, True), (61, False), (61, False)], found)
 
+		# One closure alone decides as well, and of two the first one does.
+		run = _load_json(Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]) / curator.MACHINE_ID / "loop-single-closures/l2-loop-single-closures.json")
+		self.assertEqual(("swrds_l2", None), (run["game"], run["failure"]))
+		ends = {snapshot["label"]: snapshot for snapshot in run["snapshots"]}
+		start, found = ends["settle before the loop shots"]["time_s"], []
+		for label, last in ends.items():
+			if label.startswith("after pass"):
+				words = "".join(
+					"".join(SEGMENT_16.get(segment, "?") for segment in event.get("segments") or [])
+					for event in run["events"] if event["event"] == "display" and start < event["time_s"] <= last["time_s"]
+				)
+				found.append((label.split("(")[1].rstrip(")"), "OGRES" in words))
+				start = last["time_s"]
+		self.assertEqual([("61", False), ("62", True), ("61", False), ("62", True), ("62", True), ("61", False), ("62+61", True), ("61+62", False)], found)
+
 	@unittest.skipUnless(os.environ.get("PINMAME_MANUALS_ROOT") and os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "optional retained manuals and photographs are absent")
 	def test_measured_images_are_the_retained_ones(self) -> None:
 		import drawing_callouts
 
 		manuals, review = Path(os.environ["PINMAME_MANUALS_ROOT"]), Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
-		register, cameras, callouts = (_load_json(ROOT / path) for path in (curator.REGISTER_SEED_RELATIVE_PATH, curator.CAMERA_SEED_RELATIVE_PATH, curator.CALLOUT_SEED_RELATIVE_PATH))
+		register, cameras, mini, callouts = (_load_json(ROOT / path) for path in (curator.REGISTER_SEED_RELATIVE_PATH, curator.CAMERA_SEED_RELATIVE_PATH, curator.MINI_CAMERA_SEED_RELATIVE_PATH, curator.CALLOUT_SEED_RELATIVE_PATH))
 		self.assertGreater(drawing_callouts.verify_retained(callouts, ROOT, manuals, review), 3)
-		for item in (*register["pages"].values(), *cameras["photos"].values()):
+		for item in (*register["pages"].values(), *cameras["photos"].values(), *mini["photos"].values(), *mini["other_machines"].values()):
 			self.assertEqual(item["image"]["sha256"], _digest(review / item["image"]["path"]))
 
 	def test_source_excerpt_hashes_and_optional_images_are_exact(self) -> None:
@@ -438,9 +478,8 @@ class SwordsOfFurySeededDefinitionTests(unittest.TestCase):
 		self.assertGreater(checked, 0)
 
 	def test_generated_definition_and_spatial_reports_are_exact_seed_projections(self) -> None:
-		self.assertTrue(PARTIAL_PATH.is_file(), "Swords of Fury is required to remain partial")
-		self.assertFalse(AUTHOR_READY_PATH.exists(), "a partial Swords of Fury record must not retain an author-ready twin")
-		self.assertEqual(SEED_PATH.read_bytes(), PARTIAL_PATH.read_bytes())
+		self.assertFalse(PARTIAL_PATH.exists(), "an author-ready Swords of Fury record must not retain a partial twin")
+		self.assertEqual(SEED_PATH.read_bytes(), AUTHOR_READY_PATH.read_bytes())
 		self.assertEqual(KNOWLEDGE_SEED_PATH.read_bytes(), KNOWLEDGE_PATH.read_bytes())
 		curator.check(ROOT)
 		report = curator.build_spatial_report(self.definition)
@@ -449,8 +488,8 @@ class SwordsOfFurySeededDefinitionTests(unittest.TestCase):
 		self.assertEqual(curator.render_spatial_report(report).encode("utf-8"), SPATIAL_REPORT_MARKDOWN_PATH.read_bytes())
 		self.assertEqual(hashlib.sha256(SEED_PATH.read_bytes()).hexdigest(), report["definition_sha256"])
 		self.assertEqual(_load_json(EVIDENCE_BINDING_PATH), report["external_evidence"])
-		self.assertEqual("pinmame-spatial-blockers", report["format"])
-		self.assertIn("Partial", report["promotion_decision"]["decision"])
+		self.assertEqual("pinmame-spatial-audit", report["format"])
+		self.assertEqual([], report["promotion_decision"]["missing"])
 
 	def test_spatial_report_preserves_all_seeded_placements_including_displays(self) -> None:
 		report = curator.build_spatial_report(self.definition)

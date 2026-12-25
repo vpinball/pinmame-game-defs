@@ -17,5 +17,6 @@ After the ball is served, the top loop is passed seven times by pulsing 61 and 6
 | 6 | 61 | 62 | no |
 | 7 | 61 | 62 | no |
 
-Only a pass that meets 62 first collects, and only the right COLLECT lamp is lit. So a ball that enters on the right meets 62 first:
-62 is the switch of the right leg and 61 that of the left one, as the manual's matrix names them.
+Only a pass that meets 62 first collects, and only the right COLLECT lamp is lit. So 62 is the switch that a ball coming from the
+right closes first, and 61 that of a ball from the left, as the manual's matrix names them. `loop-single-closures.md` shows that the
+first closure alone decides.

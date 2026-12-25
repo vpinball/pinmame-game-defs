@@ -4,6 +4,7 @@ import os
 import unittest
 from pathlib import Path
 
+import curate_swords_of_fury as curator
 from pinmame_game_defs.spatial import extract_spatial_candidates
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,9 +20,8 @@ class SwordsOfFuryGeometryTests(unittest.TestCase):
 		# Positions measured on photographs are recomputed by the curator; these meshes have their origin at the table's corner.
 		register = json.loads((ROOT / "tools/seeds/williams/swords-of-fury-1988-photo-register.json").read_bytes())
 		cameras = json.loads((ROOT / "tools/seeds/williams/swords-of-fury-1988-photo-cameras.json").read_bytes())
-		measured = {name for name in register["positions"] if not name.startswith("lamp-")} | {"solenoid-9.socket", "lamp-37.bulb"}
-		baked = {"solenoid-32.baked-glow": cameras["baked_glow"]["baked-glow.32"]}
-		crossed = {"lamp-38.l38": "l39", "lamp-39.l39": "l38"}
+		measured = {name for name in register["positions"] if not name.startswith("lamp-")} | set(curator.PUBLISHED_AS_MEASURED)
+		crossed = {"lamp-38.l38": "l39", "lamp-39.l39": "l38", "switch-61.sw62": "sw61"}
 		checked = 0
 		for device in definition["inputs"] + definition["outputs"]:
 			for point in device.get("spatial", {}).get("placements", []):
@@ -29,15 +29,17 @@ class SwordsOfFuryGeometryTests(unittest.TestCase):
 					if point["id"] in measured:
 						continue
 					name = crossed.get(point["id"], point["id"].split(".")[-1])
-					if point["id"] in baked:
-						obj = baked[point["id"]]
-					elif "ramplamp" in name or "droplamp" in name:
+					if "ramplamp" in name or "droplamp" in name:
 						obj = self._mesh_centre(base / "extracted/gameitems", name)
 					else:
 						obj = objects[name]
 					self.assertEqual((obj["x"], obj["y"]), (point["x"], point["y"]))
 					checked += 1
 		self.assertGreater(checked, 60)
+		mini = json.loads((ROOT / curator.MINI_CAMERA_SEED_RELATIVE_PATH).read_bytes())
+		for name, point in {**cameras["table_switches"], **mini["table_gi"]}.items():
+			obj = objects[point.get("name", name.split(".")[-1])]
+			self.assertEqual((obj["x"], obj["y"]), (point["x"], point["y"]), name)
 
 	def _mesh_centre(self, folder, name):
 		item = json.loads((folder / f"Primitive.{name}.json").read_bytes())["Primitive"]

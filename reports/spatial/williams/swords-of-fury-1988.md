@@ -1,7 +1,7 @@
 # Spatial report — williams.swords-of-fury.1988
 
-Format: `pinmame-spatial-blockers` v1
-Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d6d153`
+Format: `pinmame-spatial-audit` v1
+Definition SHA-256: `b11b215ae3c736216533ebb09aede6d969e48e7df38eb388c7d70b3857818268`
 
 ## Coordinate convention
 
@@ -10,9 +10,9 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
 
 ## Coverage and promotion decision
 
-- Seed status: `partial`
-- Missing coverage: `["spatial_placement"]`
-- Decision: Partial: the seed remains unpromoted while coverage.missing is non-empty; this materializer does not make promotion decisions.
+- Seed status: `author_ready`
+- Missing coverage: `[]`
+- Decision: The seed declares author_ready; this materializer records that status but does not make a promotion decision.
 
 ## External evidence binding
 
@@ -120,10 +120,39 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
 - `review:vpm-script-libs/core.vbs` — 104981 bytes, SHA-256 `a228644ec9714e32c5c6764254b151dc3ec9df2c438dd5a7ce9e9f324cc56f69`
 - `review:vpm-script-libs/s11.vbs` — 6417 bytes, SHA-256 `5582155ffbdaeeeb3d86fcb54d7738d9ea5f9c24951b607e30a316f88dfd5f91`
 - `review:williams.swords-of-fury.1988/ipdb-page-2026-10-15.json` — 12516 bytes, SHA-256 `0b233d0cf08f9acc7d1d6ce69226461be471cd47da6b20f16b75c0a5d11f56cf`
+- `review:williams.swords-of-fury.1988/loop-single-closures/command.json` — 925 bytes, SHA-256 `01934b095bed3132799651d758a06bb536aba2e0e1bf2a112a7879c164b8b1f8`
+- `review:williams.swords-of-fury.1988/loop-single-closures/l2-loop-single-closures.json` — 1692627 bytes, SHA-256 `7a1742d527dd9aa8c853a670fe86231ee4187f729f3b3a97f1d251cf4eda7ad4`
+- `review:williams.swords-of-fury.1988/loop-single-closures/loop-single-closures.scenario.json` — 4091 bytes, SHA-256 `ccbb12a0f02ed4b4157c8b3d7e154a8fb711220b1f128fa6fa196e6e4b8c9fa9`
+- `review:williams.swords-of-fury.1988/loop-single-closures/manifest.json` — 568 bytes, SHA-256 `ffdaf8c30416233d692a7f524b28812b88a661996d98e3902147a5716ff64a08`
+- `review:williams.swords-of-fury.1988/loop-single-closures/run.log` — 0 bytes, SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
 - `review:williams.swords-of-fury.1988/photos/ipdb-31484-upper-playfield.jpg` — 233581 bytes, SHA-256 `4f8f501a6a59300255698995e8ec79feb3385a9f69b5872ecec022d36df1a65c`
 - `review:williams.swords-of-fury.1988/photos/ipdb-70430-partially-stripped-playfield.jpg` — 412335 bytes, SHA-256 `2f1f79f6e2d5a3fcffc3b2d5f3ecc8ec1299e3d4692b44ecb41cc5accfa93c73`
 - `review:williams.swords-of-fury.1988/photos/pinside-4086267.jpg` — 2011852 bytes, SHA-256 `d122ca3f314ae1f59c4b9d03a7747dce570810d3231896f32df4c64dca115261`
 - `review:williams.swords-of-fury.1988/pinside-gallery-2026-10-15.json` — 27836 bytes, SHA-256 `fb0df90116f55a4a470c66bfc4e0935a887de7ff0c7976bfa0fe53308927163d`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/1167749_109ca3abafe8.jpg` — 482975 bytes, SHA-256 `fefb7267d12ca40dcef55d601101b4aac168eacb6f532f334a17fd63b9fda712`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/2503820_07389202cd4c.jpg` — 232968 bytes, SHA-256 `c8e564adafb1e76ea252e7225d1f63fea03a8a92f76fd2f50c6f8444d9420543`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/2649057_be8862d47919.jpg` — 484958 bytes, SHA-256 `179f88404a2f2336480fbdd8500e7ac94b22252b564edd3a35cbb5c671c2f05f`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/2649057_e424f624fd52.jpg` — 475860 bytes, SHA-256 `aadbfafb9ab1051bddb56b8f8ae8016b4711e1dd8ee934010fdf1767edd74f9f`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/2876469_57c53bd43d6a.jpg` — 120876 bytes, SHA-256 `c1de65e30a0ee1ae2c34e1ff2a60d013e54cca2377efc5fcee2d375866c962d6`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/2876469_78d3abc0a86f.jpg` — 118580 bytes, SHA-256 `bcbad2cdf651b68efba9b135dfc515d9a26c84ebb8d66708991f6c3225e620c0`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/2961412_186401df6b7a.jpg` — 915441 bytes, SHA-256 `c89e62e22bbd6477760e4e3f0646717b2a99ff2eb9e124d1294dacfcdfb409e5`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/3113977_15efd6abeafe.jpg` — 1138082 bytes, SHA-256 `850ed609597fc6feffd43fbbc0c2574f1033a897de531ef367a43222bcd065c4`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/3113977_9e56ebc6defa.jpg` — 1082399 bytes, SHA-256 `5858a6d7272af2bbd862ec1ab4315fc9dd79a55b4643d3917f882cca24a55623`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/3113977_e2d43ddca3fa.jpg` — 1039255 bytes, SHA-256 `ba94056c804ef39dda40b2e68c341636b28fe6940d24fa353a810f8acfbb0979`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/instructions-reader-1.md` — 8732 bytes, SHA-256 `284c82461b80f96ee33510930692e524c9075d2d83bbc2e415783cde5f701e6b`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/instructions-reader-2.md` — 4553 bytes, SHA-256 `190b3f63f4a223879892cf26021a0eb648c443088c3cbbbe2c10fb7cd1bfcee0`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/instructions-readers-3-and-4.md` — 2963 bytes, SHA-256 `15c481c988447274bdd043b046d0c317f4ea4acb02d27711b8a8751600a2bae9`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/manifest.json` — 2968 bytes, SHA-256 `df07af919a87e658621f3dabc61c251aacf5e99cdb3a5d912d3ed6e385564d5c`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/market_139678_13_6c99280232f3.jpg` — 2189003 bytes, SHA-256 `cc3669097b0c0b4bc348aad27c16a2980cf17f6680c4ae05655961047defadc0`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/market_139678_5_26c6f2a57f5b.jpg` — 2798343 bytes, SHA-256 `c2fa2b7a82aa453b54a8e3e1a7eb404e7cd19a717cba48525d3ef53eafae54e6`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/market_163760_1_7e5ae39c1126.jpg` — 1900245 bytes, SHA-256 `34787ec83bc3f9ceefff3bde97fe33e775df6ffbc899f8e14b440e135c61ef20`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/market_176061_13_3a8139e8f598.jpg` — 2167108 bytes, SHA-256 `3c4c419bcd35d1d8c73fe76f1452dc44585bd48929ddb0f98cb83d174ad9dfc7`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/market_176061_7_9e0412fdfd02.jpg` — 1927011 bytes, SHA-256 `17e91fb8c2f2f6e51ba07494d436808624cbd54116187232e4713e324387a300`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/reader-1.json` — 20926 bytes, SHA-256 `ab284fb038201b65a379da8d76e425b6db0f9eb2a6371fbe67d681f8e0389cc0`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/reader-2.json` — 7869 bytes, SHA-256 `d3a86032b2e1731094848ce80608a1841d45851cc9f8712076b8c082b081f61f`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/reader-3.json` — 2006 bytes, SHA-256 `680a91e7f46f826baafe17add72c3abeadf1bc826be0de1294090f9cf74bbf43`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/reader-4.json` — 2063 bytes, SHA-256 `4d2bab5a75ffa6fb692a52cd49a53fa71e1d68fea87c0d4a0cf8f63274518824`
+- `review:williams.swords-of-fury.1988/playfield-photos-2/urls.tsv` — 5276 bytes, SHA-256 `c8b19f6dbf8009c3ebae2fc405ca59218adc0cba6fe1612cac8d3a48c4d0614c`
 - `review:williams.swords-of-fury.1988/playfield-photos/2871702-1.jpg` — 538235 bytes, SHA-256 `21584ff1d61fb28aaeaf27ed736b5c9d4df69cf5829be706669dd9a2dde7d874`
 - `review:williams.swords-of-fury.1988/playfield-photos/6227737-5.jpg` — 664961 bytes, SHA-256 `071b55668226aa2dccc913d7497a9335e0ca505427bd79923321cc4d02794197`
 - `review:williams.swords-of-fury.1988/playfield-photos/6506130-2.jpg` — 1070326 bytes, SHA-256 `6668805d83a5c4d773d7ca9f9c0da8dd8214328b9b10bf3e666f0cdf653a077d`
@@ -249,16 +278,24 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
   - tools/seeds/williams/swords-of-fury-runtime.json — Portable derived contract: all 17 raw/scenario hashes, four ROM diagnostic walks, all target/reset probes and L2 raw segment responses. Recompute using tools/verify_swords_of_fury_runtime.py; complementary schema-conformant evidence is runtime.swords-of-fury.service-and-gameplay.
 - `evidence.swords-of-fury.playfield-photographs` (human_review): `d0598802857c2e3b312af0977409a65cb8746ef186a0f7b1474a12a802b6ea7c`
   - external:pinmame-review-artifacts/williams.swords-of-fury.1988/playfield-photos/manifest.json — Photographs of Swords of Fury playfields from above and below and a flat scan of a bare one, pinned by the folder's canonical manifest
-  - `playfield-photographs` — `evidence/excerpts/williams.swords-of-fury.1988/playfield-photographs.md` SHA-256 `93a9a539babd5108d5738d5583e103a5d6d7b0f482c83c09a4e3d967318df8d8`
-- `evidence.swords-of-fury.photo-register` (human_review): `05551019918fce367f66b256396f33a15751709f74711aea52e6a7c6e096de49`
-  - tools/seeds/williams/swords-of-fury-1988-photo-register.json — Pixel reads of holes, sockets and inserts on six images, made without table data, and their homographies to the table (tools/playfield_register.py)
-- `evidence.swords-of-fury.photo-cameras` (human_review): `f15f1fbb91f5d2f273a3dd448f17eaa4581740d554749a087285708164a730bc`
-  - tools/seeds/williams/swords-of-fury-1988-photo-cameras.json — Pixel reads of raised parts on five photographs and the cameras that place them (tools/photo_cameras.py)
-- `evidence.swords-of-fury.drawing-callouts` (human_review): `fbc8fd189f7f8dab9de73f506d2c854d73da9fd853e2c07e07ded9f0b1101ed3`
+  - `playfield-photographs` — `evidence/excerpts/williams.swords-of-fury.1988/playfield-photographs.md` SHA-256 `6a468ecb6998823365a51e3a354ed1e60b3465e4c99e1443c6fb2adaa08bad5e`
+- `evidence.swords-of-fury.photo-register` (human_review): `22cfb185c8454811e350a88f6844058b7262748d4e042cc6b3f899a2f0cf9154`
+  - tools/seeds/williams/swords-of-fury-1988-photo-register.json — Pixel reads of holes, sockets, inserts and trough switches on eight images, made without table data, and their homographies to the table (tools/playfield_register.py)
+- `evidence.swords-of-fury.photo-cameras` (human_review): `6886eb37c7ed06115c35e6a65981ced4495ecf3b4667a47fe77515ad52013a39`
+  - tools/seeds/williams/swords-of-fury-1988-photo-cameras.json — Pixel reads of raised parts on eleven photographs of five machines, by two readers for every part the cameras confirm, and the cameras that place them (tools/photo_cameras.py, tools/swords_of_fury_cameras.py)
+- `evidence.swords-of-fury.drawing-callouts` (human_review): `afc6a842c4b0cb3fb2fc2315af073859cd32439d2f406ab31398ee0bc9054064`
   - tools/seeds/williams/swords-of-fury-1988-callouts.json — Callout check of the manual's coil (PDF 41), switch (PDF 42) and lamp (PDF 45) location drawings, read without table data (tools/drawing_callouts.py)
 - `runtime.swords-of-fury.loop-order` (runtime_scenario): `cf1c24f415c65e9d77f51ba89a121c2b96fd59e8b20d61ff364b53919fedbb83`
   - external:pinmame-review-artifacts/williams.swords-of-fury.1988/runtime-research/runs/l2-loop-order.json — swrds_l2, raw run of the loop-order scenario: which direction of the top loop collects the lit right award
-  - `loop-order` — `evidence/excerpts/williams.swords-of-fury.1988/loop-order.md` SHA-256 `848e5c7f78dff3e1708e3335faffe458749b89430e8abb493224c8d9cde78bfb`
+  - `loop-order` — `evidence/excerpts/williams.swords-of-fury.1988/loop-order.md` SHA-256 `50831d2b5ff985c971923f5676f81b78cdb2a54475a39705da24d7601b251b8f`
+- `evidence.swords-of-fury.mini-cameras` (human_review): `818a0610bfa990c326b6dd86412d00606c7b2cb97eca0e3cadf8ce6808b0a314`
+  - tools/seeds/williams/swords-of-fury-1988-mini-cameras.json — Pixel reads of the three G.I. bulbs and of the print on photographs of four mini-playfields, and the cameras that place them (tools/swords_of_fury_cameras.py)
+- `evidence.swords-of-fury.playfield-photographs-2` (human_review): `df07af919a87e658621f3dabc61c251aacf5e99cdb3a5d912d3ed6e385564d5c`
+  - external:pinmame-review-artifacts/williams.swords-of-fury.1988/playfield-photos-2/manifest.json — Photographs of assembled Swords of Fury games, of loose mini-playfields and of playfield undersides, pinned by the folder's canonical manifest
+  - `playfield-photographs-2` — `evidence/excerpts/williams.swords-of-fury.1988/playfield-photographs-2.md` SHA-256 `478478646402f77c13ed6b51dbe1cc29485f152bfcbca634692026de2055f7ec`
+- `runtime.swords-of-fury.loop-single-closures` (runtime_scenario): `7a1742d527dd9aa8c853a670fe86231ee4187f729f3b3a97f1d251cf4eda7ad4`
+  - external:pinmame-review-artifacts/williams.swords-of-fury.1988/loop-single-closures/l2-loop-single-closures.json — swrds_l2, raw run of the loop-single-closures scenario: whether one closure is enough to tell the direction of a loop pass
+  - `loop-single-closures` — `evidence/excerpts/williams.swords-of-fury.1988/loop-single-closures.md` SHA-256 `f02e51e227534af62a0f06903c2c55bde26a0774bb5b497fd192bcfd2f6ab5d7`
 
 ## Exact seeded placements
 
@@ -267,15 +304,15 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
 - `inputs:switch.slot1` (pinmame.input.switch 11): `validated`
   - `switch-11.slot1` — sensor at (0.838225, 0.870575), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `inputs:switch.slot2` (pinmame.input.switch 12): `validated`
-  - `switch-12.slot2` — sensor at (0.768382, 0.891109), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
-- `inputs:switch.slot3` (pinmame.input.switch 13): `observed`
-  - `switch-13.slot3` — sensor at (0.69655, 0.912425), observed; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+  - `switch-12.slot2` — sensor at (0.798, 0.878), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs-2`
+- `inputs:switch.slot3` (pinmame.input.switch 13): `validated`
+  - `switch-13.slot3` — sensor at (0.743, 0.895), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs-2`
 - `inputs:switch.sw14` (pinmame.input.switch 14): `validated`
   - `switch-14.sw14` — sensor at (0.938309, 0.87763), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
-- `inputs:switch.sw15` (pinmame.input.switch 15): `observed`
-  - `switch-15.sw15` — sensor at (0.86858, 0.135003), observed; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw16` (pinmame.input.switch 16): `observed`
-  - `switch-16.sw16` — sensor at (0.865942, 0.246748), observed; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+- `inputs:switch.sw15` (pinmame.input.switch 15): `validated`
+  - `switch-15.sw15` — sensor at (0.78, 0.135), validated; sources `evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs-2`
+- `inputs:switch.sw16` (pinmame.input.switch 16): `validated`
+  - `switch-16.sw16` — sensor at (0.773, 0.25), validated; sources `evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs-2`
 - `inputs:switch.matrix-17` (pinmame.input.switch 17): `validated`
   - `switch-17.sw17` — sensor at (0.091368, 0.052456), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `inputs:switch.matrix-18` (pinmame.input.switch 18): `validated`
@@ -308,14 +345,14 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
   - `switch-32.tsw32` — sensor at (0.869271, 0.513109), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `inputs:switch.sw37` (pinmame.input.switch 37): `validated`
   - `switch-37.sw37` — sensor at (0.715, 0.381), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
-- `inputs:switch.sw38` (pinmame.input.switch 38): `observed`
-  - `switch-38.sw38` — sensor at (0.776942, 0.42509), observed; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `inputs:switch.sw39` (pinmame.input.switch 39): `observed`
-  - `switch-39.sw39` — sensor at (0.114239, 0.527536), observed; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+- `inputs:switch.sw38` (pinmame.input.switch 38): `validated`
+  - `switch-38.sw38` — sensor at (0.776942, 0.42509), validated; sources `evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, evidence.swords-of-fury.playfield-photographs-2, vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr`
+- `inputs:switch.sw39` (pinmame.input.switch 39): `validated`
+  - `switch-39.sw39` — sensor at (0.114239, 0.527536), validated; sources `evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr`
 - `inputs:switch.sw40` (pinmame.input.switch 40): `validated`
   - `switch-40.sw40` — sensor at (0.829, 0.566), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
-- `inputs:switch.sw46` (pinmame.input.switch 46): `observed`
-  - `switch-46.sw46` — sensor at (0.496077, 0.065468), observed; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+- `inputs:switch.sw46` (pinmame.input.switch 46): `validated`
+  - `switch-46.sw46` — sensor at (0.521, 0.088), validated; sources `evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs-2`
 - `inputs:switch.sw47` (pinmame.input.switch 47): `validated`
   - `switch-47.sw47` — sensor at (0.821212, 0.008455), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `inputs:switch.sw48` (pinmame.input.switch 48): `validated`
@@ -330,10 +367,10 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
   - `switch-57.sw57` — sensor at (0.056278, 0.786747), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `inputs:switch.sw59` (pinmame.input.switch 59): `validated`
   - `switch-59.sw59` — sensor at (0.846704, 0.749111), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
-- `inputs:switch.sw61` (pinmame.input.switch 61): `observed`
-  - `switch-61.sw62` — sensor at (0.40636, 0.178556), observed; sources `vpx-table.swords-of-fury.bord-vr, runtime.swords-of-fury.loop-order, manual.swords-of-fury.operations`
+- `inputs:switch.sw61` (pinmame.input.switch 61): `validated`
+  - `switch-61.sw62` — sensor at (0.625254, 0.178556), validated; sources `evidence.swords-of-fury.drawing-callouts, evidence.swords-of-fury.playfield-photographs, evidence.swords-of-fury.playfield-photographs-2, vpx-table.swords-of-fury.bord-vr, runtime.swords-of-fury.loop-order, runtime.swords-of-fury.loop-single-closures, manual.swords-of-fury.operations`
 - `inputs:switch.sw62` (pinmame.input.switch 62): `validated`
-  - `switch-62.sw61` — sensor at (0.625254, 0.178556), validated; sources `evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, vpx-table.swords-of-fury.bord-vr, runtime.swords-of-fury.loop-order, manual.swords-of-fury.operations`
+  - `switch-62.sw61` — sensor at (0.625254, 0.178556), validated; sources `evidence.swords-of-fury.drawing-callouts, evidence.swords-of-fury.playfield-photographs, evidence.swords-of-fury.playfield-photographs-2, vpx-table.swords-of-fury.bord-vr, runtime.swords-of-fury.loop-order, runtime.swords-of-fury.loop-single-closures, manual.swords-of-fury.operations`
 - `inputs:switch.left-sling-shot` (pinmame.input.switch 63): `validated`
   - `switch-63.leftslingshot` — sensor at (0.222914, 0.703892), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `inputs:switch.right-sling-shot` (pinmame.input.switch 64): `validated`
@@ -351,8 +388,8 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
 - `outputs:coil.dt3up` (pinmame.output.solenoid 8): `validated`
   - `solenoid-8.sw19` — effect at (0.20729, 0.065983), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `outputs:coil.flash9` (pinmame.output.solenoid 9): `validated`
-  - `solenoid-9.socket` — emitter at (0.543, 0.067), validated; sources `evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, vpx-table.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
-- `outputs:coil.pfgi` (pinmame.output.solenoid 10): `observed`
+  - `solenoid-9.socket` — emitter at (0.543, 0.067), validated; sources `evidence.swords-of-fury.drawing-callouts, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, vpx-table.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+- `outputs:coil.pfgi` (pinmame.output.solenoid 10): `validated`
   - `solenoid-10.gi-1` — emitter at (0.78, 0.089), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
   - `solenoid-10.gi-2` — emitter at (0.545, 0.135), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
   - `solenoid-10.gi-3` — emitter at (0.781, 0.183), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
@@ -371,9 +408,9 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
   - `solenoid-10.gi-16` — emitter at (0.213, 0.741), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
   - `solenoid-10.gi-17` — emitter at (0.761, 0.788), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
   - `solenoid-10.gi-18` — emitter at (0.137, 0.792), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
-  - `solenoid-10.gi_016` — emitter at (0.035112, 0.086889), observed; sources `vpx-table.swords-of-fury.bord-vr, evidence.swords-of-fury.playfield-photographs`
-  - `solenoid-10.gi_017` — emitter at (0.045206, 0.201442), observed; sources `vpx-table.swords-of-fury.bord-vr, evidence.swords-of-fury.playfield-photographs`
-  - `solenoid-10.gi_018` — emitter at (0.051417, 0.229519), observed; sources `vpx-table.swords-of-fury.bord-vr, evidence.swords-of-fury.playfield-photographs`
+  - `solenoid-10.gi_016` — emitter at (0.005, 0.066), validated; sources `evidence.swords-of-fury.mini-cameras, evidence.swords-of-fury.playfield-photographs, evidence.swords-of-fury.playfield-photographs-2`
+  - `solenoid-10.gi_017` — emitter at (0.025, 0.2), validated; sources `evidence.swords-of-fury.mini-cameras, evidence.swords-of-fury.playfield-photographs, evidence.swords-of-fury.playfield-photographs-2`
+  - `solenoid-10.gi_018` — emitter at (0.005, 0.248), validated; sources `evidence.swords-of-fury.mini-cameras, evidence.swords-of-fury.playfield-photographs, evidence.swords-of-fury.playfield-photographs-2`
 - `outputs:coil.sol-kickback` (pinmame.output.solenoid 14): `validated`
   - `solenoid-14.sw57` — effect at (0.056278, 0.786747), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
 - `outputs:coil.dt1up` (pinmame.output.solenoid 15): `validated`
@@ -407,8 +444,8 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
   - `solenoid-30.socket` — emitter at (0.534, 0.454), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
 - `outputs:coil.flash31` (pinmame.output.solenoid 31): `validated`
   - `solenoid-31.socket` — emitter at (0.053, 0.584), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
-- `outputs:coil.flash32` (pinmame.output.solenoid 32): `observed`
-  - `solenoid-32.baked-glow` — emitter at (0.939, 0.373), observed; sources `vpx-table.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
+- `outputs:coil.flash32` (pinmame.output.solenoid 32): `validated`
+  - `solenoid-32.baked-glow` — emitter at (0.812, 0.376), validated; sources `evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs-2`
 - `outputs:lamp.matrix-1` (pinmame.output.lamp 1): `validated`
   - `lamp-1.l1` — emitter at (0.346988, 0.71185), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `outputs:lamp.matrix-2` (pinmame.output.lamp 2): `validated`
@@ -440,15 +477,15 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
 - `outputs:lamp.matrix-16` (pinmame.output.lamp 16): `validated`
   - `lamp-16.l16` — emitter at (0.453844, 0.624738), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `outputs:lamp.matrix-17` (pinmame.output.lamp 17): `validated`
-  - `lamp-17.droplamp1` — emitter at (0.088713, 0.055922), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+  - `lamp-17.droplamp1` — emitter at (0.088713, 0.055922), validated; sources `evidence.swords-of-fury.drawing-callouts, vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
 - `outputs:lamp.matrix-18` (pinmame.output.lamp 18): `validated`
-  - `lamp-18.droplamp2` — emitter at (0.147186, 0.062634), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+  - `lamp-18.droplamp2` — emitter at (0.147186, 0.062634), validated; sources `evidence.swords-of-fury.drawing-callouts, vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
 - `outputs:lamp.matrix-19` (pinmame.output.lamp 19): `validated`
-  - `lamp-19.droplamp3` — emitter at (0.208229, 0.06964), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+  - `lamp-19.droplamp3` — emitter at (0.208229, 0.06964), validated; sources `evidence.swords-of-fury.drawing-callouts, vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
 - `outputs:lamp.matrix-20` (pinmame.output.lamp 20): `validated`
-  - `lamp-20.droplamp4` — emitter at (0.26906, 0.076623), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+  - `lamp-20.droplamp4` — emitter at (0.26906, 0.076623), validated; sources `evidence.swords-of-fury.drawing-callouts, vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
 - `outputs:lamp.matrix-21` (pinmame.output.lamp 21): `validated`
-  - `lamp-21.droplamp5` — emitter at (0.325972, 0.083153), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+  - `lamp-21.droplamp5` — emitter at (0.325972, 0.083153), validated; sources `evidence.swords-of-fury.drawing-callouts, vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
 - `outputs:lamp.matrix-22` (pinmame.output.lamp 22): `validated`
   - `lamp-22.l22` — emitter at (0.45245, 0.820466), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `outputs:lamp.matrix-23` (pinmame.output.lamp 23): `validated`
@@ -478,7 +515,7 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
 - `outputs:lamp.matrix-36` (pinmame.output.lamp 36): `validated`
   - `lamp-36.l36` — emitter at (0.560955, 0.756455), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `outputs:lamp.matrix-37` (pinmame.output.lamp 37): `validated`
-  - `lamp-37.bulb` — emitter at (0.818, 0.395), validated; sources `evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, manual.swords-of-fury.operations`
+  - `lamp-37.bulb` — emitter at (0.822, 0.387), validated; sources `evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs, evidence.swords-of-fury.playfield-photographs-2, manual.swords-of-fury.operations`
 - `outputs:lamp.matrix-38` (pinmame.output.lamp 38): `validated`
   - `lamp-38.l38` — emitter at (0.758594, 0.575684), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `outputs:lamp.matrix-39` (pinmame.output.lamp 39): `validated`
@@ -496,11 +533,11 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
 - `outputs:lamp.matrix-45` (pinmame.output.lamp 45): `validated`
   - `lamp-45.l45` — emitter at (0.178469, 0.579769), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `outputs:lamp.matrix-46` (pinmame.output.lamp 46): `validated`
-  - `lamp-46.ramplamp001` — emitter at (0.866935, 0.11662), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs`
+  - `lamp-46.ramplamp001` — emitter at (0.866935, 0.11662), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs-2`
 - `outputs:lamp.matrix-47` (pinmame.output.lamp 47): `validated`
-  - `lamp-47.ramplamp002` — emitter at (0.866586, 0.22586), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs`
+  - `lamp-47.ramplamp002` — emitter at (0.866586, 0.22586), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs-2`
 - `outputs:lamp.matrix-48` (pinmame.output.lamp 48): `validated`
-  - `lamp-48.ramplamp003` — emitter at (0.866634, 0.322344), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs`
+  - `lamp-48.ramplamp003` — emitter at (0.866634, 0.322344), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, evidence.swords-of-fury.photo-cameras, evidence.swords-of-fury.playfield-photographs-2`
 - `outputs:lamp.matrix-49` (pinmame.output.lamp 49): `validated`
   - `lamp-49.l49` — emitter at (0.055519, 0.730424), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations, evidence.swords-of-fury.drawing-callouts`
 - `outputs:lamp.matrix-50` (pinmame.output.lamp 50): `validated`
@@ -521,9 +558,7 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
 ## Projection disclosures
 
 - `inputs:switch.drain` (pinmame.input.switch 10): Retained script binds Drain; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
-- `inputs:switch.slot1` (pinmame.input.switch 11): Retained script binds Slot1; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
-- `inputs:switch.slot2` (pinmame.input.switch 12): Retained script binds Slot2; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
-- `inputs:switch.slot3` (pinmame.input.switch 13): Retained script binds Slot3; the position is the table object's. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. The factory drawing (operations manual PDF 42) ends callout 13's leader 0.103 normalized from it, beyond the 0.07 limit, so this placement stays observed.
+- `inputs:switch.slot1` (pinmame.input.switch 11): Retained script binds Slot1; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). On the photographs that place 12 and 13 its actuator is hidden. Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware.
 - `inputs:switch.matrix-17` (pinmame.input.switch 17): Retained script binds sw17; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. Parts Information PDF 17 identifies the five-opto board as C-11844; Operations PDF 42 prints p/o C-111844, retained literally as a part-number disagreement. System 11 reads its unmasked matrix directly; the ROM-active level is public 1, so the matrix contact rests open. Keep asserted while target is down, release only after its individual reset completes; do not pulse a latched drop.
 - `inputs:switch.matrix-18` (pinmame.input.switch 18): Retained script binds sw18; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. Parts Information PDF 17 identifies the five-opto board as C-11844; Operations PDF 42 prints p/o C-111844, retained literally as a part-number disagreement. System 11 reads its unmasked matrix directly; the ROM-active level is public 1, so the matrix contact rests open. Keep asserted while target is down, release only after its individual reset completes; do not pulse a latched drop.
 - `inputs:switch.matrix-19` (pinmame.input.switch 19): Retained script binds sw19; the position is the table object's, checked against the switch's own callout on the factory drawing (operations manual PDF 42). Projection: hidden switch/contact is anchored to its own ball fixture, drop-target wall centroid or slingshot wall centroid; this does not locate the internal contact hardware. Parts Information PDF 17 identifies the five-opto board as C-11844; Operations PDF 42 prints p/o C-111844, retained literally as a part-number disagreement. System 11 reads its unmasked matrix directly; the ROM-active level is public 1, so the matrix contact rests open. Keep asserted while target is down, release only after its individual reset completes; do not pulse a latched drop.
@@ -649,42 +684,42 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
 - `outputs:virtual.solenoid-3` (pinmame.output.solenoid 3): unused
 - `outputs:coil.sol-knocker` (pinmame.output.solenoid 7): cabinet_or_service
 - `outputs:flasher.solenoid-11` (pinmame.output.solenoid 11): cabinet_or_service
-- `outputs:relay.solenoid-12` (pinmame.output.solenoid 12): cabinet_or_service
+- `outputs:relay.solenoid-12` (pinmame.output.solenoid 12): internal_nonvisual
 - `outputs:virtual.solenoid-13` (pinmame.output.solenoid 13): unused
 - `outputs:virtual.solenoid-23` (pinmame.output.solenoid 23): virtual
-- `outputs:virtual.solenoid-24` (pinmame.output.solenoid 24): unused
-- `outputs:virtual.solenoid-33` (pinmame.output.solenoid 33): unused
-- `outputs:virtual.solenoid-34` (pinmame.output.solenoid 34): unused
-- `outputs:virtual.solenoid-35` (pinmame.output.solenoid 35): unused
-- `outputs:virtual.solenoid-36` (pinmame.output.solenoid 36): unused
-- `outputs:virtual.solenoid-37` (pinmame.output.solenoid 37): unused
-- `outputs:virtual.solenoid-38` (pinmame.output.solenoid 38): unused
-- `outputs:virtual.solenoid-39` (pinmame.output.solenoid 39): unused
-- `outputs:virtual.solenoid-40` (pinmame.output.solenoid 40): unused
-- `outputs:virtual.solenoid-41` (pinmame.output.solenoid 41): unused
-- `outputs:virtual.solenoid-42` (pinmame.output.solenoid 42): unused
-- `outputs:virtual.solenoid-43` (pinmame.output.solenoid 43): unused
-- `outputs:virtual.solenoid-44` (pinmame.output.solenoid 44): unused
+- `outputs:virtual.solenoid-24` (pinmame.output.solenoid 24): virtual
+- `outputs:virtual.solenoid-33` (pinmame.output.solenoid 33): virtual
+- `outputs:virtual.solenoid-34` (pinmame.output.solenoid 34): virtual
+- `outputs:virtual.solenoid-35` (pinmame.output.solenoid 35): virtual
+- `outputs:virtual.solenoid-36` (pinmame.output.solenoid 36): virtual
+- `outputs:virtual.solenoid-37` (pinmame.output.solenoid 37): virtual
+- `outputs:virtual.solenoid-38` (pinmame.output.solenoid 38): virtual
+- `outputs:virtual.solenoid-39` (pinmame.output.solenoid 39): virtual
+- `outputs:virtual.solenoid-40` (pinmame.output.solenoid 40): virtual
+- `outputs:virtual.solenoid-41` (pinmame.output.solenoid 41): virtual
+- `outputs:virtual.solenoid-42` (pinmame.output.solenoid 42): virtual
+- `outputs:virtual.solenoid-43` (pinmame.output.solenoid 43): virtual
+- `outputs:virtual.solenoid-44` (pinmame.output.solenoid 44): virtual
 - `outputs:virtual.flipper-right-power` (pinmame.output.solenoid 45): virtual
 - `outputs:virtual.flipper-right-hold` (pinmame.output.solenoid 46): virtual
 - `outputs:virtual.flipper-left-power` (pinmame.output.solenoid 47): virtual
 - `outputs:virtual.flipper-left-hold` (pinmame.output.solenoid 48): virtual
-- `outputs:virtual.solenoid-49` (pinmame.output.solenoid 49): unused
-- `outputs:virtual.solenoid-50` (pinmame.output.solenoid 50): unused
-- `outputs:virtual.solenoid-51` (pinmame.output.solenoid 51): unused
-- `outputs:virtual.solenoid-52` (pinmame.output.solenoid 52): unused
-- `outputs:virtual.solenoid-53` (pinmame.output.solenoid 53): unused
-- `outputs:virtual.solenoid-54` (pinmame.output.solenoid 54): unused
-- `outputs:virtual.solenoid-55` (pinmame.output.solenoid 55): unused
-- `outputs:virtual.solenoid-56` (pinmame.output.solenoid 56): unused
-- `outputs:virtual.solenoid-57` (pinmame.output.solenoid 57): unused
-- `outputs:virtual.solenoid-58` (pinmame.output.solenoid 58): unused
-- `outputs:virtual.solenoid-59` (pinmame.output.solenoid 59): unused
-- `outputs:virtual.solenoid-60` (pinmame.output.solenoid 60): unused
-- `outputs:virtual.solenoid-61` (pinmame.output.solenoid 61): unused
-- `outputs:virtual.solenoid-62` (pinmame.output.solenoid 62): unused
-- `outputs:virtual.solenoid-63` (pinmame.output.solenoid 63): unused
-- `outputs:virtual.solenoid-64` (pinmame.output.solenoid 64): unused
+- `outputs:virtual.solenoid-49` (pinmame.output.solenoid 49): virtual
+- `outputs:virtual.solenoid-50` (pinmame.output.solenoid 50): virtual
+- `outputs:virtual.solenoid-51` (pinmame.output.solenoid 51): virtual
+- `outputs:virtual.solenoid-52` (pinmame.output.solenoid 52): virtual
+- `outputs:virtual.solenoid-53` (pinmame.output.solenoid 53): virtual
+- `outputs:virtual.solenoid-54` (pinmame.output.solenoid 54): virtual
+- `outputs:virtual.solenoid-55` (pinmame.output.solenoid 55): virtual
+- `outputs:virtual.solenoid-56` (pinmame.output.solenoid 56): virtual
+- `outputs:virtual.solenoid-57` (pinmame.output.solenoid 57): virtual
+- `outputs:virtual.solenoid-58` (pinmame.output.solenoid 58): virtual
+- `outputs:virtual.solenoid-59` (pinmame.output.solenoid 59): virtual
+- `outputs:virtual.solenoid-60` (pinmame.output.solenoid 60): virtual
+- `outputs:virtual.solenoid-61` (pinmame.output.solenoid 61): virtual
+- `outputs:virtual.solenoid-62` (pinmame.output.solenoid 62): virtual
+- `outputs:virtual.solenoid-63` (pinmame.output.solenoid 63): virtual
+- `outputs:virtual.solenoid-64` (pinmame.output.solenoid 64): virtual
 - `outputs:lamp.matrix-8` (pinmame.output.lamp 8): unused
 - `outputs:lamp.matrix-25` (pinmame.output.lamp 25): unused
 - `outputs:lamp.matrix-57` (pinmame.output.lamp 57): cabinet_or_service
@@ -702,7 +737,7 @@ Definition SHA-256: `2966f537f31ca3edeec0eaf94051e1e2de12147302ad1027f948417905d
 
 ## Factory drawing check
 
-Seed `tools/seeds/williams/swords-of-fury-1988-callouts.json`, SHA-256 `fbc8fd189f7f8dab9de73f506d2c854d73da9fd853e2c07e07ded9f0b1101ed3`.
+Seed `tools/seeds/williams/swords-of-fury-1988-callouts.json`, SHA-256 `afc6a842c4b0cb3fb2fc2315af073859cd32439d2f406ab31398ee0bc9054064`.
 
 ```json
 {
@@ -710,14 +745,20 @@ Seed `tools/seeds/williams/swords-of-fury-1988-callouts.json`, SHA-256 `fbc8fd18
   "limit": 0.07,
   "not_validated": {
     "solenoid-32.baked-glow": {
-      "callout_offset": 0.0768,
-      "control_offset": 0.057,
+      "callout_offset": 0.062,
+      "control_offset": 0.0794,
       "label": "8C",
       "page": "pdf-41"
     },
+    "switch-12.slot2": {
+      "callout_offset": 0.0934,
+      "control_offset": 0.0913,
+      "label": "12",
+      "page": "pdf-42"
+    },
     "switch-13.slot3": {
-      "callout_offset": 0.097,
-      "control_offset": 0.103,
+      "callout_offset": 0.1536,
+      "control_offset": 0.1524,
       "label": "13",
       "page": "pdf-42"
     },
@@ -732,28 +773,28 @@ Seed `tools/seeds/williams/swords-of-fury-1988-callouts.json`, SHA-256 `fbc8fd18
       "reason": "no callout of this label on the drawing"
     },
     "switch-38.sw38": {
-      "callout_offset": 0.1043,
+      "callout_offset": 0.102,
       "control_offset": 0.1082,
       "label": "38",
       "page": "pdf-42"
     },
     "switch-39.sw39": {
-      "callout_offset": 0.0741,
+      "callout_offset": 0.0762,
       "control_offset": 0.0764,
       "label": "39",
       "page": "pdf-42"
     },
     "switch-46.sw46": {
-      "callout_offset": 0.129,
-      "control_offset": 0.1254,
+      "callout_offset": 0.1098,
+      "control_offset": 0.1049,
       "label": "46",
       "page": "pdf-42"
     }
   },
   "pages": {
     "pdf-41": {
-      "callout_fit_pairs": 21,
-      "callout_loo_max": 0.0478,
+      "callout_fit_pairs": 22,
+      "callout_loo_max": 0.062,
       "callout_pairs": 22,
       "control_loo_max": 0.0164,
       "control_rms": 0.0017,
@@ -770,8 +811,8 @@ Seed `tools/seeds/williams/swords-of-fury-1988-callouts.json`, SHA-256 `fbc8fd18
       "locator": "operations manual PDF 41: coil and flasher locations drawing"
     },
     "pdf-42": {
-      "callout_fit_pairs": 31,
-      "callout_loo_max": 0.0617,
+      "callout_fit_pairs": 30,
+      "callout_loo_max": 0.058,
       "callout_pairs": 35,
       "control_loo_max": 0.0136,
       "control_rms": 0.0017,
@@ -809,20 +850,20 @@ Seed `tools/seeds/williams/swords-of-fury-1988-callouts.json`, SHA-256 `fbc8fd18
   "read_by": {
     "date": "2026-12-24",
     "transcription": "an independent reader working only from gridded enlargements of the page renders, without table data",
-    "verification": "the curator overlaid every page and corrected three reads, each marked in its note; two balloons on PDF 41 are misprints, settled by the part each leader ends on and by the balloon of the same number elsewhere: 20 at the bottom diverter (17) and 17 at the left outlane arrow (16)"
+    "verification": "the curator overlaid every page and corrected four reads, each marked in its note; two balloons on PDF 41 are misprints, settled by the part each leader ends on and by the balloon of the same number elsewhere: 20 at the bottom diverter (17) and 17 at the left outlane arrow (16)"
   },
   "retained_artifacts": {
     "directory": "williams.swords-of-fury.1988/playfield-photos",
     "manifest_sha256": "d0598802857c2e3b312af0977409a65cb8746ef186a0f7b1474a12a802b6ea7c"
   },
   "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
-  "validated": 100
+  "validated": 99
 }
 ```
 
 ## Photograph measurements
 
-Seeds `tools/seeds/williams/swords-of-fury-1988-photo-register.json`, SHA-256 `05551019918fce367f66b256396f33a15751709f74711aea52e6a7c6e096de49`, and `tools/seeds/williams/swords-of-fury-1988-photo-cameras.json`, SHA-256 `f15f1fbb91f5d2f273a3dd448f17eaa4581740d554749a087285708164a730bc`.
+Seeds `tools/seeds/williams/swords-of-fury-1988-photo-register.json`, SHA-256 `22cfb185c8454811e350a88f6844058b7262748d4e042cc6b3f899a2f0cf9154`, and `tools/seeds/williams/swords-of-fury-1988-photo-cameras.json`, SHA-256 `6886eb37c7ed06115c35e6a65981ced4495ecf3b4667a47fe77515ad52013a39`.
 
 - `lamp-11.l11`: (0.848, 0.707) on `top`; checks scan 0.0043, lit 0.0057, lamp-insert.11 0.001.
 - `lamp-12.l12`: (0.847, 0.678) on `top`; checks scan 0.0027, lit 0.0033, lamp-insert.12 0.0008.
@@ -853,23 +894,71 @@ Seeds `tools/seeds/williams/swords-of-fury-1988-photo-register.json`, SHA-256 `0
 - `solenoid-29.socket`: (0.217, 0.371) on `lit`; checks scan 0.0034, top 0.0045, underside-2 0.0145, underside-3 0.0186, table-hole.45 0.0015.
 - `solenoid-30.socket`: (0.534, 0.454) on `underside-2`; checks underside-1 0.017, underside-3 0.0002.
 - `solenoid-31.socket`: (0.053, 0.584) on `top`; checks scan 0.0039, lit 0.0037, underside-1 0.0199, underside-2 0.0191, underside-3 0.0137, table-hole.68 0.0017.
+- `switch-12.slot2`: (0.798, 0.878) on `underside-163760`; checks underside-139678 0.0078, underside-139678 0.0083.
+- `switch-13.slot3`: (0.743, 0.895) on `underside-163760`; checks underside-139678 0.0041, underside-139678 0.0041.
 - `switch-37.sw37`: (0.715, 0.381) on `top`; checks scan 0.0049, lit 0.0017, underside-3 0.0009, table-hole.47 0.0001.
 - `switch-40.sw40`: (0.829, 0.566) on `top`; checks scan 0.0021, lit 0.005, underside-1 0.0015, underside-2 0.0013, underside-3 0.0011, table-hole.64 0.0008.
 
 2 reads were tried as checks and left out because they miss by more than the limit of 0.02: `solenoid-10.gi-11` on `underside-1`, 0.0221; `solenoid-10.gi-18` on `lit`, 0.0281.
 
+- centre ramp wire: (0.521, 0.088), height 105, 2 photographs, largest error 4.6 pixels; 0.034 from table-switch.46.
 - face 1: (0.097, 0.077), height 182, 3 photographs, largest error 6.0 pixels; 0.023 from drop-lamp.17.
 - face 2: (0.154, 0.086), height 183, 3 photographs, largest error 5.7 pixels; 0.025 from drop-lamp.18.
 - face 3: (0.213, 0.095), height 186, 3 photographs, largest error 4.7 pixels; 0.026 from drop-lamp.19.
 - face 4: (0.271, 0.105), height 188, 3 photographs, largest error 3.7 pixels; 0.028 from drop-lamp.20.
 - face 5: (0.326, 0.112), height 188, 3 photographs, largest error 4.0 pixels; 0.029 from drop-lamp.21.
+- front rail plate: (0.773, 0.25), height 149, 3 photographs, largest error 4.8 pixels.
+- hanging sign: (0.118, 0.54), height 110, 3 photographs, largest error 6.2 pixels; 0.013 from table-switch.39.
 - loop gate: (0.635, 0.187), height 73, 4 photographs, largest error 14.0 pixels; 0.013 from loop-gate.62.
 - rear flash socket: (0.543, 0.067), height 71, 2 photographs, largest error 0.3 pixels; 0.006 from baked-glow.9.
-- red lamp front: (0.871, 0.31), height 168, 2 photographs, largest error 1.7 pixels; 0.013 from red-lamp.48.
-- red lamp middle: (0.859, 0.246), height 207, 2 photographs, largest error 1.7 pixels; 0.022 from red-lamp.47.
-- red lamp rear: (0.852, 0.152), height 218, 2 photographs, largest error 2.0 pixels; 0.038 from red-lamp.46.
-- tunnel bracket bulb: (0.835, 0.412), height 95, 2 photographs, largest error 9.6 pixels.
-- tunnel lamp: (0.818, 0.395), height 65, 2 photographs, largest error 1.0 pixels; 0.024 from tunnel bracket bulb.
+- rear rail plate: (0.78, 0.135), height 152, 2 photographs, largest error 2.8 pixels.
+- red lamp front: (0.869, 0.323), height 186, 3 photographs, largest error 12.0 pixels; 0.002 from red-lamp.48.
+- red lamp middle: (0.867, 0.229), height 194, 3 photographs, largest error 8.4 pixels; 0.003 from red-lamp.47.
+- red lamp rear: (0.867, 0.124), height 193, 3 photographs, largest error 4.5 pixels; 0.007 from red-lamp.46.
+- tunnel flash bulb: (0.812, 0.376), height 135, 2 photographs, largest error 8.5 pixels.
+- tunnel gate: (0.78, 0.414), height 16, 3 photographs, largest error 12.9 pixels; 0.011 from table-switch.38.
+- tunnel lamp: (0.822, 0.387), height 84, 2 photographs, largest error 0.5 pixels.
+
+### Mini-playfield
+
+Seed `tools/seeds/williams/swords-of-fury-1988-mini-cameras.json`, SHA-256 `818a0610bfa990c326b6dd86412d00606c7b2cb97eca0e3cadf8ce6808b0a314`.
+
+- bulb front: (0.005, 0.248), 14 above the print, largest error 4.6 pixels; 0.05 from table-gi.gi_018; 0.007 from the bulb on fourth-game.
+- bulb middle: (0.025, 0.2), -5 above the print, largest error 9.5 pixels; 0.021 from table-gi.gi_017; 0.011 from the bulb on fourth-game.
+- bulb rear: (0.005, 0.066), 16 above the print, largest error 0.1 pixels; 0.037 from table-gi.gi_016; 0.018 from the bulb on third-game.
+- The photographs of the loose mini-playfields do not fix the focal length, which is set to one long side. With 0.65 to 1.5 the bulbs move by at most 0.005 (bulb front), 0.009 (bulb middle), 0.015 (bulb rear).
+- 9 points of its print on the assembled games lie within 0.0098 of the table's, 81 to 97 above the playfield.
+
+### How far a raised part can move
+
+Every read moves in the worst direction by the largest distance between its two readings, at least one pixel, while the lenses change: the focal length as fitted and 3 and 5 percent shorter and longer, each with and without distortion, one change for all photographs (one lens), or as fitted without distortion and 5 percent shorter and longer with it, in every combination over the cameras (own lenses). Mixed reads takes every mixture of the two readings. A part holds when none of this takes it farther than the seed's limit of 0.07 from its published point.
+
+| Part | Read error in pixels | Cameras | One lens | Own lenses | Mixed reads | Heights | Farthest from the published point | Holds |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| bulb front | 7.3 | 1 | 0.008 | 0.008 | 0.002 | 12 to 17 | 0.008 | yes |
+| bulb middle | 2.2 | 1 | 0.003 | 0.003 | 0.002 | -7 to -3 | 0.004 | yes |
+| bulb rear | 2.2 | 1 | 0.007 | 0.007 | 0.002 | 14 to 19 | 0.007 | yes |
+| centre ramp wire | 1.0 | 2 | 0.005 | 0.005 | 0.0 | 102 to 112 | 0.005 | yes |
+| front rail plate | 2.2 | 3 | 0.003 | 0.003 | 0.0 | 147 to 156 | 0.003 | yes |
+| hanging sign | 2.2 | 2 | 0.016 | 0.016 | 0.001 | 96 to 120 | 0.027 | yes |
+| rear rail plate | 3.0 | 2 | 0.006 | 0.004 | 0.0 | 142 to 166 | 0.006 | yes |
+| red lamp front | 2.8 | 3 | 0.004 | 0.005 | 0.0 | 182 to 191 | 0.006 | yes |
+| red lamp middle | 1.0 | 3 | 0.005 | 0.004 | 0.0 | 190 to 204 | 0.007 | yes |
+| red lamp rear | 2.8 | 3 | 0.008 | 0.007 | 0.001 | 182 to 208 | 0.014 | yes |
+| tunnel flash bulb | 3.2 | 2 | 0.003 | 0.003 | 0.001 | 130 to 139 | 0.003 | yes |
+| tunnel gate | 2.0 | 3 | 0.005 | 0.004 | 0.001 | 15 to 17 | 0.014 | yes |
+| tunnel lamp | 3.2 | 1 | 0.004 | 0.002 | 0.001 | 81 to 85 | 0.004 | yes |
+
+No second reading exists of face 1, face 2, face 3, face 4, face 5, loop gate, rear flash socket; the cameras confirm none of them, the drawing's callouts do.
+
+- tunnel lamp, read at that height on another game's photographs: assembled-first 0.021 and 0.023 away; assembled-second 0.023 and 0.024 away.
+- advertised-139678: 40 insert windows, not used in the fit, lie 4.0 pixels from their images in the middle and 13.6 at most.
+- advertised-176061: 16 insert windows, not used in the fit, lie 5.9 pixels from their images in the middle and 19.2 at most.
+- clear-ramps-overhead: 14 insert windows, not used in the fit, lie 2.8 pixels from their images in the middle and 12.4 at most.
+- clear-ramps-right: 11 insert windows, not used in the fit, lie 4.2 pixels from their images in the middle and 18.0 at most.
+- clear-ramps-side: 14 insert windows, not used in the fit, lie 2.5 pixels from their images in the middle and 10.9 at most.
+- open-ramps-front: 16 insert windows, not used in the fit, lie 1.9 pixels from their images in the middle and 8.7 at most.
+- open-ramps-side: 12 insert windows, not used in the fit, lie 2.8 pixels from their images in the middle and 8.0 at most.
 
 ## Emitter policy
 

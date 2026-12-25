@@ -10,6 +10,7 @@ never creates a seed, and never makes a promotion decision.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -20,6 +21,7 @@ from typing import Any, Mapping
 import drawing_callouts
 import photo_cameras
 import playfield_register
+import swords_of_fury_cameras
 from build_external_evidence_manifest import check_manifest
 from pinmame_flipper_column import FLIPPER_COLUMN_ADDRESSES, LOWER_BUTTON_ADDRESSES
 from pinmame_game_defs.jsonio import canonical_bytes, write_json, write_text
@@ -35,6 +37,7 @@ KNOWLEDGE_SEED_RELATIVE_PATH = Path("tools/seeds/williams/swords-of-fury-1988.md
 EVIDENCE_BINDING_RELATIVE_PATH = Path("tools/seeds/williams/swords-of-fury-1988-evidence.json")
 REGISTER_SEED_RELATIVE_PATH = Path("tools/seeds/williams/swords-of-fury-1988-photo-register.json")
 CAMERA_SEED_RELATIVE_PATH = Path("tools/seeds/williams/swords-of-fury-1988-photo-cameras.json")
+MINI_CAMERA_SEED_RELATIVE_PATH = Path("tools/seeds/williams/swords-of-fury-1988-mini-cameras.json")
 CALLOUT_SEED_RELATIVE_PATH = Path("tools/seeds/williams/swords-of-fury-1988-callouts.json")
 KNOWLEDGE_RELATIVE_PATH = Path("knowledge/williams/swords-of-fury-1988.md")
 PARTIAL_RELATIVE_PATH = Path("machines/partial/williams/swords-of-fury-1988.json")
@@ -60,6 +63,20 @@ BACKBOX_ONLY_LAMPS = frozenset(range(57, 65))
 PRINTED_BLANK_LAMPS = frozenset({8, 25})
 # 18 sockets in the main playfield and three on the mini-playfield.
 PLAYFIELD_GI_BULBS = 21
+# Placements published where the photographs show the part; the other raised parts keep the table's point.
+PUBLISHED_AS_MEASURED = {
+	"solenoid-9.socket": "rear flash socket", "lamp-37.bulb": "tunnel lamp", "switch-15.sw15": "rear rail plate", "switch-16.sw16": "front rail plate",
+	"switch-46.sw46": "centre ramp wire", "solenoid-32.baked-glow": "tunnel flash bulb",
+	"solenoid-10.gi_016": "bulb rear", "solenoid-10.gi_017": "bulb middle", "solenoid-10.gi_018": "bulb front",
+}
+# Placements that share the place of another device: two effects projected onto a switch, and the second switch of the loop's gate.
+PLACED_WITH = {"solenoid-1.drain": "switch-10.drain", "solenoid-14.sw57": "switch-57.sw57", "switch-61.sw62": "switch-62.sw61"}
+STABILITY_TERMS = (
+	"Every read moves in the worst direction by the largest distance between its two readings, at least one pixel, while the lenses change: "
+	"the focal length as fitted and 3 and 5 percent shorter and longer, each with and without distortion, one change for all photographs (one lens), or as fitted without distortion "
+	"and 5 percent shorter and longer with it, in every combination over the cameras (own lenses). Mixed reads takes every mixture of the two readings. "
+	"A part holds when none of this takes it farther than the seed's limit of 0.07 from its published point."
+)
 EXTERNAL_ROOT_TAGS = frozenset({"vpx", "manuals", "review"})
 SHA256_PATTERN = re.compile(r"[0-9a-f]{64}\Z")
 
@@ -457,11 +474,34 @@ def verify_retained(
 	_verify_extraction(_validate_extraction(register["extraction"]), roots)
 
 
+@functools.lru_cache(maxsize=16)
+def _raised_parts(camera_text: str, mini_text: str, object_text: str, placement_text: str) -> str:
+	"""Locate every raised part and try how far it can move; the arguments are JSON texts so that a repeated call costs nothing."""
+	camera_seed, mini_seed = json.loads(camera_text), json.loads(mini_text)
+	objects, placements = ({name: tuple(point) for name, point in json.loads(text).items()} for text in (object_text, placement_text))
+	cameras = photo_cameras.evaluate(camera_seed, objects)
+	mini = swords_of_fury_cameras.mini_playfield(mini_seed, objects)
+	stability = {}
+	for seed in (camera_seed, mini_seed):
+		against = {name: placements[part["placement"]] for name, part in seed["parts"].items() if "placement" in part}
+		stability.update(swords_of_fury_cameras.stability(seed, objects, against))
+	return json.dumps({
+		"cameras": cameras, "offsets": photo_cameras.check_placements(camera_seed, cameras, placements),
+		"level_checks": swords_of_fury_cameras.level_checks(camera_seed, objects, cameras["parts"]),
+		"insert_check": swords_of_fury_cameras.insert_check(camera_seed, objects),
+		"mini_playfield": {**mini, "focal_trials": mini_seed["focal_trials"], "focal_moves": swords_of_fury_cameras.focal_trials(mini_seed, objects, mini["parts"])},
+		"mini_playfield_print": swords_of_fury_cameras.artwork_in_place(camera_seed, mini_seed["artwork_in_place"], objects),
+		"stability": stability,
+	})
+
+
 def measure(definition: Mapping[str, Any], root: Path = ROOT) -> dict[str, Any]:
 	"""Recompute the photograph and drawing measurements and require the seed's placements to state them."""
 	register_path, camera_path, callout_path = (_path(root, path) for path in (REGISTER_SEED_RELATIVE_PATH, CAMERA_SEED_RELATIVE_PATH, CALLOUT_SEED_RELATIVE_PATH))
 	register_seed, _ = _read_json(register_path, "photo register seed")
 	camera_seed, _ = _read_json(camera_path, "photo camera seed")
+	mini_path = _path(root, MINI_CAMERA_SEED_RELATIVE_PATH)
+	mini_seed, _ = _read_json(mini_path, "mini-playfield camera seed")
 	callout_seed, _ = _read_json(callout_path, "drawing callout seed")
 	placements = drawing_callouts.placements_of(definition)
 	states = {
@@ -471,7 +511,11 @@ def measure(definition: Mapping[str, Any], root: Path = ROOT) -> dict[str, Any]:
 		for placement in (device.get("spatial") or {}).get("placements") or []
 	}
 	objects = {f"table-hole.{name}": (hole["x"], hole["y"]) for name, hole in register_seed["table_holes"]["holes"].items()}
-	objects.update({name: (point["x"], point["y"]) for name, point in camera_seed["baked_glow"].items()})
+	for prefix, points in (
+		("table-cut.", register_seed["table_cuts"]["cuts"]), ("table-print.", camera_seed["table_prints"]["prints"]), ("mini-print.", mini_seed["mini_prints"]["prints"]),
+		("", camera_seed["baked_glow"]), ("", camera_seed["table_switches"]), ("", mini_seed["table_gi"]),
+	):
+		objects.update({f"{prefix}{name}": (point["x"], point["y"]) for name, point in points.items()})
 	for placement_id, point in placements.items():
 		device, name = placement_id.split(".", 1)
 		number = device.rpartition("-")[2]
@@ -493,18 +537,20 @@ def measure(definition: Mapping[str, Any], root: Path = ROOT) -> dict[str, Any]:
 		elif (item["x"], item["y"]) != tuple(placements[name]):
 			errors.append(f"{name} must be published at ({item['x']}, {item['y']})")
 		confirmed.add(name)
-	cameras = photo_cameras.evaluate(camera_seed, objects)
-	offsets = photo_cameras.check_placements(camera_seed, cameras, placements)
-	confirmed.update(part["placement"] for part in camera_seed["parts"].values() if "placement" in part)
-	for name, part in (("solenoid-9.socket", "rear flash socket"), ("lamp-37.bulb", "tunnel lamp")):
-		if tuple(placements[name]) != (cameras["parts"][part]["x"], cameras["parts"][part]["y"]):
+	raised = json.loads(_raised_parts(*(json.dumps(value, sort_keys=True) for value in (camera_seed, mini_seed, objects, placements))))
+	located = {**raised["cameras"]["parts"], **raised["mini_playfield"]["parts"]}
+	# A camera confirms a part only when a second reading exists and every tried lens and read keeps it within the limit.
+	for name, part in {**camera_seed["parts"], **mini_seed["parts"]}.items():
+		if "placement" in part and raised["stability"].get(name, {}).get("holds"):
+			confirmed.add(part["placement"])
+	for name, part in PUBLISHED_AS_MEASURED.items():
+		if tuple(placements[name]) != (located[part]["x"], located[part]["y"]):
 			errors.append(f"{name} must be published where the photographs place the {part}")
 	callouts = drawing_callouts.evaluate(callout_seed, placements, callout_seed["limit"])
 	confirmed.update(name for name, item in callouts["placements"].items() if item["agrees"])
-	# These two effects are projected onto a switch's place; see excluded_checks in the callout seed.
-	for effect, switch in (("solenoid-1.drain", "switch-10.drain"), ("solenoid-14.sw57", "switch-57.sw57")):
-		if placements[effect] == placements[switch] and switch in confirmed:
-			confirmed.add(effect)
+	for name, other in PLACED_WITH.items():
+		if placements[name] == placements[other] and other in confirmed:
+			confirmed.add(name)
 	for name, state in states.items():
 		if (state == "validated") != (name in confirmed):
 			errors.append(f"{name} is {state}, but the measurements {'confirm' if name in confirmed else 'do not confirm'} it")
@@ -515,8 +561,10 @@ def measure(definition: Mapping[str, Any], root: Path = ROOT) -> dict[str, Any]:
 		"photo_measurement": {
 			"register_seed": REGISTER_SEED_RELATIVE_PATH.as_posix(), "register_seed_sha256": _sha256_file(register_path), "register": register,
 			"not_used_as_checks": register_seed["not_used_as_checks"],
-			"camera_seed": CAMERA_SEED_RELATIVE_PATH.as_posix(), "camera_seed_sha256": _sha256_file(camera_path), "cameras": cameras,
-			"camera_placement_offsets": offsets,
+			"camera_seed": CAMERA_SEED_RELATIVE_PATH.as_posix(), "camera_seed_sha256": _sha256_file(camera_path), "cameras": raised["cameras"],
+			"mini_camera_seed": MINI_CAMERA_SEED_RELATIVE_PATH.as_posix(), "mini_camera_seed_sha256": _sha256_file(mini_path),
+			"camera_placement_offsets": raised["offsets"],
+			**{key: raised[key] for key in ("level_checks", "insert_check", "mini_playfield", "mini_playfield_print", "stability")},
 		},
 	}
 
@@ -763,6 +811,31 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		+ (f"; {part['offset']} from {part.get('object') or part['agrees_with']}" if "offset" in part else "") + "."
 		for name, part in photo["cameras"]["parts"].items()
 	)
+	lines.extend(["", "### Mini-playfield", "", f"Seed `{photo['mini_camera_seed']}`, SHA-256 `{photo['mini_camera_seed_sha256']}`.", ""])
+	lines.extend(
+		f"- {name}: ({part['x']}, {part['y']}), {part['height_above_the_print']} above the print, largest error {part['largest_pixels']} pixels; {part['offset']} from {part['object']}; "
+		+ ", ".join(f"{offset} from the bulb on {key}" for key, offset in part["other_machines"].items()) + "."
+		for name, part in photo["mini_playfield"]["parts"].items()
+	)
+	trials, moves = photo["mini_playfield"]["focal_trials"], photo["mini_playfield"]["focal_moves"]
+	lines.append(
+		f"- The photographs of the loose mini-playfields do not fix the focal length, which is set to one long side. With {min(trials)} to {max(trials)} the bulbs move by at most "
+		+ ", ".join(f"{move} ({name})" for name, move in moves.items()) + "."
+	)
+	printed = photo["mini_playfield_print"].values()
+	lines.append(
+		f"- {len(printed)} points of its print on the assembled games lie within {max(item['offset'] for item in printed)} of the table's, "
+		f"{min(item['height'] for item in printed)} to {max(item['height'] for item in printed)} above the playfield."
+	)
+	lines.extend(["", "### How far a raised part can move", "", STABILITY_TERMS, "", "| Part | Read error in pixels | Cameras | One lens | Own lenses | Mixed reads | Heights | Farthest from the published point | Holds |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"])
+	lines.extend(
+		f"| {name} | {item['read_error']} | {item['cameras']} | {item['one_lens']} | {item['own_lens']} | {item['mixed_reads']} | {item['heights'][0]} to {item['heights'][1]} | {item['farthest']} | {'yes' if item['holds'] else 'no'} |"
+		for name, item in sorted(photo["stability"].items())
+	)
+	unread = sorted(set(photo["cameras"]["parts"]) - set(photo["stability"]))
+	lines.extend(["", f"No second reading exists of {', '.join(unread)}; the cameras confirm none of them, the drawing's callouts do.", ""])
+	lines.extend(f"- {name}, read at that height on another game's photographs: " + "; ".join(f"{key} {offsets[0]} and {offsets[1]} away" for key, offsets in checks.items()) + "." for name, checks in photo["level_checks"].items())
+	lines.extend(f"- {key}: {item['inserts']} insert windows, not used in the fit, lie {item['median_pixels']} pixels from their images in the middle and {item['largest_pixels']} at most." for key, item in photo["insert_check"].items())
 	lines.extend(["", "## Emitter policy", "", report["emitter_policy"], ""])
 	return "\n".join(lines)
 

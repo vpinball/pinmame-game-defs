@@ -73,25 +73,11 @@ table's baked playfield picture. A position is measured on one image and checked
 The general illumination has 18 sockets in the main playfield. They are the ones wired with the bare bus wire on the undersides and
 lit in `8014707-1.jpg`. The retained table has 15 lights for them.
 
+Two trough switches are measured in the same way on two undersides with their mechanisms; see `playfield-photographs-2.md`.
+
 ## Raised parts
 
-Each part is placed where the sight lines of two or more photographs meet, with every camera fitted to the inserts and holes
-(`tools/photo_cameras.py`, seed `tools/seeds/williams/swords-of-fury-1988-photo-cameras.json`). Heights are in table units.
-
-| Part | x, y | Height | Photographs | Largest pixel error | Compared with |
-| --- | --- | --- | --- | --- | --- |
-| face 1 | 0.097, 0.077 | 182 | 3 | 6.0 | drop-lamp.17 0.023 |
-| face 2 | 0.154, 0.086 | 183 | 3 | 5.7 | drop-lamp.18 0.025 |
-| face 3 | 0.213, 0.095 | 186 | 3 | 4.7 | drop-lamp.19 0.026 |
-| face 4 | 0.271, 0.105 | 188 | 3 | 3.7 | drop-lamp.20 0.028 |
-| face 5 | 0.326, 0.112 | 188 | 3 | 4.0 | drop-lamp.21 0.029 |
-| red lamp rear | 0.852, 0.152 | 218 | 2 | 2.0 | red-lamp.46 0.038 |
-| red lamp middle | 0.859, 0.246 | 207 | 2 | 1.7 | red-lamp.47 0.022 |
-| red lamp front | 0.871, 0.31 | 168 | 2 | 1.7 | red-lamp.48 0.013 |
-| rear flash socket | 0.543, 0.067 | 71 | 2 | 0.3 | baked-glow.9 0.006 |
-| loop gate | 0.635, 0.187 | 73 | 4 | 14.0 | loop-gate.62 0.013 |
-| tunnel lamp | 0.818, 0.395 | 65 | 2 | 1.0 | tunnel bracket bulb 0.024 |
-| tunnel bracket bulb | 0.835, 0.412 | 95 | 2 | 9.6 | -  |
+The raised parts are listed in `playfield-photographs-2.md`, together with the photographs taken of other games.
 
 **Lamp 37.** A bracket at the mouth of the right ramp holds one bulb. On `8069417-1.jpg` one of its wire pairs is yellow-green and
 the other red, the column and row colours of lamp 37 in the printed matrix. On the complete game the bulb sits behind the MAGIC
@@ -100,9 +86,9 @@ TUNNEL arch.
 **Playfield multipliers.** The rear insert of the pair is lettered 3X and the front one 2X.
 
 **Mini-playfield.** Three bulbs stand on its left side (`6826018-1.jpg`, and mirrored in the retained IPDB picture of the upper
-playfield). Solving a photograph and its reflection agrees only on the middle bulb.
+playfield).
 
 **Top loop.** A gate plate hangs over the right leg on `8069417-1.jpg`, `gallery-2548053.jpg`, `8094926-1.jpg`, `8092303-3.jpg`,
-`6227737-5.jpg` and `6506130-2.jpg`. No picture shows a switch at the left leg. With the mini-playfield off (`gallery-2548047.jpg`,
-`gallery-2548048.jpg`, `gallery-2548053.jpg`) nothing stands there. The black switch with a wire actuator on `8069417-1.jpg` hangs
-loose by its wires, because the centre ramp that carries it is off.
+`6227737-5.jpg` and `6506130-2.jpg`; on `gallery-2548053.jpg` two switches are wired beside it. No picture
+shows a switch at the left leg, and with the mini-playfield off (`gallery-2548047.jpg`, `gallery-2548048.jpg`,
+`gallery-2548053.jpg`) nothing stands there.

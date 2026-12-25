@@ -1,6 +1,6 @@
 # Swords of Fury (Williams 1988)
 
-Coverage: **partial. Everything is settled except the positions of seven switches, three general-illumination bulbs and one flash lamp.**
+Coverage: **author ready.**
 
 ## Physical identity and software
 
@@ -28,7 +28,7 @@ The retained bord table binds `swrds_l2`, credits rothbauerw, Uncle Paulie, Sixt
 
 Output 11's table callback is commented out even though the factory fits the backglass swords flashers. Decorative VR effects on 25/30/32 and synthetic 46/47 do not establish extra backglass flashers. The bell-like sound at 7 is a table substitution for the factory knocker/optional ticket circuit. These are consumed-table omissions/substitutions, not unresolved disagreements about the physical machine.
 
-## Spatial evidence and remaining work
+## Spatial evidence
 
 The optional German score-board input 2 reads active at 1 in the ROM's Switch Levels test, and neither the driver nor the board read path inverts it, so its contact is open at rest. Holding it closed for a whole game stalls play in a harness run, so a game without the board must leave it at 0.
 
@@ -38,24 +38,23 @@ Four kinds of evidence place the devices, and the curator recomputes all of them
 
 - **Factory drawings.** The coil, switch and lamp location drawings (operations manual PDF 41, 42 and 45) were read without sight of the table. A table object is confirmed when its own callout ends within 0.07 of it. Two balloons on PDF 41 are misprints: 20 at the bottom diverter is 17, and 17 at the left outlane arrow is 16. The rear 63 on PDF 42 stands where 61 is missing.
 - **Holes and inserts in the wood.** A scan of a bare playfield and photographs of another one from above and below show the drilled holes. They place the 18 general-illumination sockets of the main playfield, the flash lamps 16, 25-31 and the 10-point switches 37 and 40, whose table objects have no position of their own. The holes cut into the table's baked playfield picture agree with them.
-- **Raised parts.** Where a part stands above the wood, the sight lines of several photographs are crossed: the faces of the five drop targets (lamps 17-21), the red-capped lamps 46-48, the bulb of lamp 37, the rear flash lamp 9 and the gate of loop switch 62.
-- **The ROM.** Passing the loop in both directions tells which switch is on which leg, see below.
+- **Undersides with their mechanisms.** Photographs of two games show the tips of the trough switches 12 and 13. The three switches stand one ball apart; the retained table and the drawing spread them wider.
+- **Raised parts.** Where a part stands above the wood, the sight lines of several photographs are crossed. This places the red-capped lamps 46-48, the bulbs of lamp 37 and flash lamp 32, the tube switches 15 and 16, the ramp switches 38 and 46, spinner 39 and the three bulbs of the mini-playfield. Every one of them was read twice, and the spatial report shows how little it moves when the reads and the lenses change. The faces of the five drop targets (lamps 17-21), the rear flash lamp 9 and the loop's gate were located the same way, but they rest on the drawing's callouts.
+- **The ROM.** Passing the loop in both directions tells which of its two switches belongs to which direction, see below.
 
-The retained table crosses two pairs. Its lights l38 and l39 stand under the wrong inserts: 3X (lamp 38) is the rear one, as the playfield's lettering and the drawing show. Its loop triggers sw61 and sw62 are on the wrong legs: the matrix names 61 the left and 62 the right one, and with the right COLLECT lamp lit the ROM pays only for a pass that meets 62 first.
+The retained table crosses two pairs. Its lights l38 and l39 stand under the wrong inserts: 3X (lamp 38) is the rear one, as the playfield's lettering and the drawing show. Its loop triggers sw61 and sw62 are on the wrong legs: with the right COLLECT lamp lit the ROM pays only for a pass that closes 62 first.
 
 The general illumination has 21 bulbs on the playfield side: 18 in the main playfield and three on the left of the mini-playfield. The retained table lights 15 for the main playfield.
 
 Coil effects are projections onto the part or ball that the coil moves. They do not locate a winding. Drop-target, trough and slingshot switches are projected onto their own fixture. FL_* light glows and f*_render flashers are not sockets.
 
-Still open:
+**The top loop has one gate, not two triggers.** It hangs over the right leg and carries both switches: the one with white-green wires is 61, the one with white-blue wires 62. A ball from the right closes 62 first, a ball from the left 61. The ROM takes the direction from the first closure and needs no second one.
 
-- **Switch 61, top loop left.** No photograph shows it, and with the mini-playfield off nothing stands at the left leg, so it probably mounts under that playfield. Pictures of six machines, the drawing and the parts manual did not settle it. A picture of the underside of a fitted mini-playfield, or of the left leg with it in place, would.
-- **Three mini-playfield bulbs.** Two machines show them, but the photographs agree only on the middle one. A straight view of the mini-playfield from above or below would settle them.
-- **Switches 13, 38, 39 and 46.** The drawing ends their leaders 0.07 to 0.13 away from the table's objects. For 38 it marks a hole beside the right lane, not the ramp's mouth. A picture of each switch would tell which is right.
-- **Tube switches 15 and 16.** The drawing has no callout for them.
-- **Flash lamp 32.** The table's rendered light picture and the drawing's 8C differ by 0.077. A picture of the diverter assembly from above would settle it.
+**The tube switches 15 and 16** are screwed to plates beside the wire rails, and only their wires reach between them. Their positions are the plates'. The ball rolls about 0.09 to the right, near x 0.867, where the retained table has its triggers.
 
-IPDB photos 70430 (Olivier Rannou, partly stripped playfield) and 31484 (James Greenhalgh, upper playfield) and Pinside gallery photo 4086267 (backglass) were inspected privately. The photographs that carry measurements are listed in the excerpt `playfield-photographs.md`. Photographs and original manuals and tables remain outside Git; only factual excerpts, compact derived evidence and hashes are committed.
+Where the published points disagree with the factory drawing by more than 0.07 (switches 12, 13, 38, 39 and 46, flash lamp 32), the photographs of the machines decide, and each device's note gives the distance.
+
+IPDB photos 70430 (Olivier Rannou, partly stripped playfield) and 31484 (James Greenhalgh, upper playfield) and Pinside gallery photo 4086267 (backglass) were inspected privately. The photographs that carry measurements are listed in the excerpts `playfield-photographs.md` and `playfield-photographs-2.md`. Photographs and original manuals and tables remain outside Git; only factual excerpts, compact derived evidence and hashes are committed.
 
 ## Mechanism recreation
 
@@ -65,7 +64,7 @@ The factory wiring table explicitly gives top-center output 9 two flashers (one 
 
 ## Portable evidence
 
-The machine source records link reviewed factual transcriptions under `evidence/excerpts/williams.swords-of-fury.1988/`. The compact `evidence/runtime/system-11/swords-of-fury-service-and-gameplay.json` pins 17 complete traces and scenarios. It preserves source/ROM/native identity and diagnostic text without ROM bytes. Run `tools/verify_swords_of_fury_runtime.py` with the review-artifacts root to independently reconstruct the controller contracts. The loop-direction run is kept beside them and described in the excerpt `loop-order.md`. The literal curator seed, the measurement seeds and the evidence binding register under `tools/seeds/williams/` reproduce the definition and pin all retained originals, complete extraction, manual renders and raw probes. Source roles remain distinct: factory physical construction, pinned emulator transport, ROM behavior, and observed/candidate table geometry.
+The machine source records link reviewed factual transcriptions under `evidence/excerpts/williams.swords-of-fury.1988/`. The compact `evidence/runtime/system-11/swords-of-fury-service-and-gameplay.json` pins 17 complete traces and scenarios. It preserves source/ROM/native identity and diagnostic text without ROM bytes. Run `tools/verify_swords_of_fury_runtime.py` with the review-artifacts root to independently reconstruct the controller contracts. The two loop-direction runs are kept beside them and described in the excerpts `loop-order.md` and `loop-single-closures.md`. The literal curator seed, the measurement seeds and the evidence binding register under `tools/seeds/williams/` reproduce the definition and pin all retained originals, complete extraction, manual renders and raw probes. Source roles remain distinct: factory physical construction, pinned emulator transport, ROM behavior, and observed/candidate table geometry.
 
 ### Outhole, Three-Ball Trough and Manual Shooter
 
@@ -113,4 +112,4 @@ One cabinet left button drives the lower-left and upper-left bats. Lower pair co
 
 ### Spinners, Avenger Targets and Ramp/Loop Paths
 
-Three spinners are 23/24 in left loop and 39 at left entry; pulse per actual rotation. Seven Avenger standups 26..32 spring back after impact. Upper/lower right 10-point contacts 37/40 are separate from spinner 39. Ramp/tube/return-lane switches pulse as balls pass, while resting lock/trough contacts hold. In the top loop 61 is the switch of the left leg and 62 that of the right one, and the ROM reads the direction from their order, so a recreation has to put them there; the retained table has the two triggers crossed. Passive gates, rubber, rails, the centre mini-post and manual plunger require table geometry but no additional controller actuators.
+Three spinners are 23/24 in left loop and 39 at left entry; pulse per actual rotation. Seven Avenger standups 26..32 spring back after impact. Upper/lower right 10-point contacts 37/40 are separate from spinner 39. Ramp/tube/return-lane switches pulse as balls pass, while resting lock/trough contacts hold. The top loop has one gate at its right leg with two switches: 62 closes first for a ball that comes from the right and 61 first for one from the left. The ROM reads the direction from the first closure and needs no second one, so a recreation can use one gate and close the switch of the side the ball comes from; the retained table uses two crossed triggers instead. Passive gates, rubber, rails, the centre mini-post and manual plunger require table geometry but no additional controller actuators.
