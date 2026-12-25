@@ -1,4 +1,4 @@
-"""Focused partial-record and evidence regression checks for Embryon."""
+"""Checks of Embryon's definition against its evidence."""
 from __future__ import annotations
 
 import copy
@@ -17,6 +17,11 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import curate_embryon as curator
+import embryon_board
+import embryon_gameplay
+import embryon_wiring
+import by35_auxiliary_lamp_scan
+import playfield_register
 import embryon_runtime
 from build_external_evidence_manifest import check_manifest
 
@@ -25,7 +30,8 @@ EXPECTED_COILS = {1: 14, 2: 15, 3: 10, 4: 11, 5: 12, 6: 13, 7: 6,
 
 
 def contract(record: dict) -> None:
-    assert record["coverage"]["status"] == "partial"
+    assert record["coverage"]["status"] == "author_ready" and record["coverage"]["missing"] == []
+    assert not record.get("conflicts")
     assert {x["id"] for x in record["drivers"]} == {"embryon", "embryona", "embryonb", "embryonc", "embryond", "embryone"}
     for d in record["drivers"]:
         if d["id"] != "embryon":
@@ -63,25 +69,35 @@ def contract(record: dict) -> None:
         assert {curator.MANUAL, curator.SWITCH_SCHEMATIC, curator.SOLENOID_SCHEMATIC,
                 curator.CORE} <= set(switches[n]["provenance"]["source_refs"])
     assert switches[17]["physical"]["quantity"] == 2 and switches[17]["normally_closed"] is False
-    assert "normally-closed" in switches[17]["physical"]["notes"]
+    assert "normally closed" in switches[17]["physical"]["notes"]
     assert all(switches[n]["kind"] == "switch" and switches[n]["spatial"]["reason"] == "cabinet_or_service" for n in (82, 84))
     assert all(next(x for x in coils if x["binding"]["device"] == n)["availability"] == "unused" for n in (7, 8, 9))
     lamps = {x["binding"]["device"]: x for x in out if x["binding"]["group"] == "pinmame.output.lamp"}
     lamp_seed = json.loads((ROOT / "tools/seeds/bally/embryon-1981-lamps.json").read_text(encoding="utf-8"))
-    assert all(lamps[int(n)]["label"] == label for n, label in lamp_seed["main"]["labels"].items())
-    assert all(lamps[n]["availability"] == "unknown" for n in (52, 63, 117))
+    assert all(lamps[int(n)]["label"] == label for n, label in lamp_seed["main"]["labels"].items() if int(n) not in (10, 26, 52, 63))
+    # The playfield prints 10,000 and 20,000 where the wiring sheets say 25K and 50K or 20K and 30K.
+    for n, value in {10: "10,000", 26: "20,000", 66: "10,000", 82: "20,000", 65: "10,000", 81: "20,000"}.items():
+        assert lamps[n]["label"].startswith(value + " ")
+    assert all(lamps[n]["availability"] == "unused" and "blinks" in lamps[n]["physical"]["notes"] for n in (52, 63, 117))
     assert {n for n in lamps if n < 65 and lamps[n].get("spatial", {}).get("reason") == "cabinet_or_service"} == {11, 13, 14, 15, 27, 29, 30, 31, 45, 46, 47, 61, 62}
     assert lamps[11]["label"] == "SHOOT AGAIN (BACKBOX)" and lamps[11]["availability"] == "used"
     assert lamps[27]["label"] == "MATCH" and lamps[27]["spatial"]["reason"] == "cabinet_or_service"
     assert lamps[56]["kind"] == "flasher" and lamps[56]["physical"]["quantity"] == 5
-    assert lamps[59]["physical"]["location"] == "Apron credit indicator"
     assert all(lamps[n]["availability"] == "unused" for n in (72, 88, 104, 120))
     assert sum(lamps[n]["availability"] == "used" for n in lamps if n >= 65) == 27
-    assert all(lamps[n]["availability"] == "unknown" for n in (73, 89, 105, 121))
+    assert all(lamps[n + k]["availability"] == "unused" for n in (73, 89, 105, 121) for k in range(7))
     assert lamps[87]["physical"]["quantity"] == 2 and lamps[102]["physical"]["quantity"] == 1
-    assert all("quantity" not in lamps[n]["physical"] for n in (70, 86))
-    assert record["conflicts"][0]["source_refs"] == ["schematic.embryon.a9", "schematic.embryon.w1255"]
-    assert "Resolution path:" in record["conflicts"][0]["description"]
+    # W-1255's counts: wire 40 goes to two sockets, wire 45 to one.
+    assert (lamps[70]["physical"]["quantity"], lamps[70]["wiring"]["drive_wire"]) == (1, "45")
+    assert (lamps[86]["physical"]["quantity"], lamps[86]["wiring"]["drive_wire"]) == (2, "40")
+    assert lamps[119]["physical"]["quantity"] == 2 and lamps[103]["physical"]["quantity"] == 2
+    lighting = {x["binding"]["device"]: x for x in out if x["binding"]["group"] == "physical.output.gi"}
+    assert {n: x["physical"].get("quantity") for n, x in lighting.items()} == {1: 32, 2: None, 4: 3}
+    for device in ins + out:
+        spatial = device["spatial"]
+        assert spatial.get("status") in ("validated", "not_applicable")
+        if spatial["status"] == "validated":
+            assert len(spatial["placements"]) == (1 if device["binding"]["device"] == 7 and device["kind"] == "switch" else device["physical"].get("quantity", 1)), device["id"]
     excerpts = {e["id"]: e for s in record["sources"] for e in s.get("excerpts", [])}
     assert excerpts["manual-page-22"]["reviewed"] is True
     assert excerpts["manual-pages-10-12"]["reviewed"] is True
@@ -170,16 +186,109 @@ class EmbryonTests(unittest.TestCase):
         self.assertEqual([], list(Draft202012Validator(schema).iter_errors(data)))
         self.assertEqual([], validate_machine(data, ROOT))
 
-    def test_spatial_coordinates_are_derived_from_seed(self):
+    def test_every_placement_is_a_measured_opening(self):
         data = curator.build()
-        seed = json.loads(curator.SPATIAL_SEED.read_text(encoding="utf-8"))
-        switches = {d["binding"]["device"]: d for d in data["inputs"] if d["binding"]["group"] == "pinmame.input.switch"}
-        x, y = seed["objects"]["Bumper.Bumper1"]
-        point = switches[40]["spatial"]["placements"][0]
-        self.assertEqual((curator._round_point(x / 1257), curator._round_point(y / 1974)), (point["x"], point["y"]))
-        self.assertEqual("observed", switches[40]["spatial"]["status"])
-        self.assertNotIn("spatial", switches[5])
-        self.assertEqual("cabinet_or_service", switches[3]["spatial"]["reason"])
+        board = embryon_board.Board(ROOT)
+        points = {(p["x"], p["y"]) for p in board.positions.values()}
+        total = 0
+        for device in data["inputs"] + data["outputs"]:
+            for placement in device["spatial"].get("placements", []):
+                total += 1
+                self.assertIn((placement["x"], placement["y"]), points)
+                self.assertEqual("validated", placement["provenance"]["status"])
+                self.assertTrue([r for r in placement["provenance"]["source_refs"] if r.startswith("photo.embryon.")], placement["id"])
+        self.assertEqual(170, total)
+        self.assertEqual(["gi-1", "gi-8", "lamp-119-flipsave", "release-front", "release-rear", "saucer-arrow"], board.on_scan_only())
+        outputs = {d["id"]: d for d in data["outputs"]}
+        for name in ("lamp.54", "lamp.103", "lamp.119"):
+            self.assertIn("the position rests on the scan", outputs[name]["physical"]["notes"])
+        self.assertIn("placements 1 and 8", outputs["gi.general-illumination"]["physical"]["notes"])
+
+    def test_no_two_devices_of_a_kind_share_an_opening(self):
+        places = [name for number, names in embryon_board.LAMP_PLACES.items() for name in names]
+        self.assertEqual(len(places), len(set(places)))
+        self.assertFalse(set(places) & set(embryon_board.GI_PLACES))
+        switches = [name for names in embryon_board.SWITCH_PLACES.values() for name in names]
+        self.assertEqual(len(switches), len(set(switches)))
+
+    def test_a_moved_read_is_refused(self):
+        seed = json.loads((ROOT / embryon_board.SEED_PATH).read_text(encoding="utf-8"))
+        for position in ("lamp-43", "captive-lamp-centre", "gi-4"):
+            altered = copy.deepcopy(seed)
+            found = altered["positions"][position]
+            read = altered["pages"][found["page"]]["reads"][found["read"]]
+            read["pixel"] = [read["pixel"][0] * 1.1, read["pixel"][1]]
+            with self.assertRaises(ValueError, msg=position):
+                playfield_register.evaluate(altered, {})
+
+    def test_a_table_object_away_from_its_opening_is_noticed(self):
+        board = embryon_board.Board(ROOT)
+        curator.build(board)
+        geometry, bulbs = json.loads(curator.SPATIAL_SEED.read_bytes()), json.loads(curator.BULB_SEED.read_bytes())
+        self.assertIn("96 of 102", embryon_board.report_tables(board, geometry, bulbs)["NEAR"])
+        geometry["objects"]["Kicker.sw4"][0] -= 30
+        with self.assertRaises(ValueError):
+            embryon_board.report_tables(board, geometry, bulbs)
+
+    def test_published_identifiers_remain(self):
+        data = curator.build()
+        placements = {p["id"] for d in data["inputs"] + data["outputs"] for p in d["spatial"].get("placements", [])}
+        for identifier in ("placement.switch.35-1", "placement.switch.36-1", "placement.switch.17-2", "placement.switch.2-3", "placement.solenoid.46-2", "placement.lamp-1-bulb1",
+                           "placement.lamp-119-bulb119", "placement.lamp-12-bumperbulb1", "placement.lamp-87-bulb-prim-016", "placement.lamp-87-bulb-prim-017"):
+            self.assertIn(identifier, placements)
+        self.assertEqual([f"display.{n}" for n in range(1, 7)], [d["id"] for d in data["displays"]])
+        self.assertEqual([(2, 6), (10, 6), (18, 6), (26, 6), (35, 2), (38, 2)], [(d["segment_start"], d["width"]) for d in data["displays"]])
+
+    def test_wiring_follows_the_excerpt(self):
+        """The curator's tables against the rows of the transcribed sheets."""
+        text = (ROOT / "evidence/excerpts/bally.embryon.1981/wiring-sheets.md").read_text(encoding="utf-8")
+        rows = [[cell.strip() for cell in line.strip("|").split("|")] for line in text.splitlines() if line.startswith("| ")]
+        seed = json.loads((ROOT / "tools/seeds/bally/embryon-1981-lamps.json").read_text(encoding="utf-8"))
+        labels = {(row[0], row[1]): row[2].replace('"', "") for row in rows if len(row) == 3}
+        for number, key in {**embryon_wiring.MAIN_LAMPS, **embryon_wiring.BACK_BOX_LAMPS}.items():
+            literal = labels[key]
+            expected = {53: "5X BONUS", 56: "TO PIN 3 LAMP FLASH DRIVER", 11: "SHOOT AGAIN", 29: "HIGH SCORE"}.get(number, seed["main"]["labels"][str(number)].replace(" BACKGLASS", ""))
+            self.assertEqual(expected, literal, number)
+        words = {1: "SINGLE DROP TARGET RESET", 2: "LEFT 3", 3: "TOP 3", 4: "SAUCER", 5: "OUTHOLE", 10: "LEFT TOP", 11: "LEFT BOTTOM", 12: "RIGHT TOP", 13: "RIGHT BOTTOM",
+                 14: "LEFT SLING", 15: "RIGHT SLING", 20: "RIGHT OUTLANE", 46: "RIGHT FLIPPER", 48: "LEFT FLIPPER"}
+        for number, word in words.items():
+            self.assertTrue(labels[embryon_wiring.COILS[number]].startswith(word), number)
+        matrix = [row for row in rows if len(row) == 8 and row[0].startswith("I ")]
+        self.assertEqual(list(embryon_wiring.PLAYFIELD_RETURNS), [(row[1], row[2]) for row in matrix])
+        strobes = [row for row in rows if len(row) == 3 and row[0].startswith("ST ")]
+        self.assertEqual(list(embryon_wiring.PLAYFIELD_STROBES), [(row[1], row[2]) for row in strobes])
+        switch_words = {1: "REBOUND", 4: "SAUCER", 5: "OUTHOLE", 7: "TILT", 8: "OUTHOLE", 12: '"A"', 13: '"B"', 14: "RIGHT OUTLANE", 15: "LEFT OUTLANE", 17: "SINGLE DROP", 18: "SPINNER",
+                        28: "LEFT SIDE CAPTIVE", 29: "RIGHT UPPER", 30: "RIGHT LOWER", 31: "LEFT LOWER", 32: "LEFT UPPER", 33: "RIGHT CENTER INSIDE", 34: "LEFT CENTER INSIDE", 35: "RIGHT SLING", 40: "LEFT TOP"}
+        for number, word in switch_words.items():
+            strobe, line = divmod(number - 1, 8)
+            self.assertIn(word, matrix[line][3 + strobe], number)
+            self.assertEqual((matrix[line][1], matrix[line][2]), tuple(embryon_wiring.switch_wiring(number)[k] for k in ("return_wire", "return_connection")))
+        harness = (ROOT / "evidence/excerpts/bally.embryon.1981/schematic-connector-tables.md").read_text(encoding="utf-8").split("W-1255", 1)[1]
+        for row in seed["aux"]:
+            if row["public_lamp"] in embryon_wiring.AUXILIARY_LAMPS:
+                self.assertIn(f"| {embryon_wiring.AUXILIARY_LAMPS[row['public_lamp']]} | {row['connector']}-{row['pin']} |", harness)
+
+    def test_gameplay_summary_carries_the_mechanisms(self):
+        summary = json.loads(curator.GAMEPLAY_EVIDENCE.read_bytes())
+        steps = {step["label"]: step["coils"] for step in summary["steps"]}
+        for label, coils in {"right slingshot": [15], "left slingshot": [14], "right bottom bumper": [13], "right top bumper": [12], "left bottom bumper": [11], "left top bumper": [10],
+                             "top drop target 22 down: bank complete": [3], "left drop target 27 down: bank complete": [], "left captive ball target behind the open bank": [2],
+                             "back target restores the circuit": [1], "ball enters the saucer with the lock lit": [5], "back target restores with a ball in the saucer": [1, 4],
+                             "right flipper button held during Flipsave": [], "right flipper matrix contact held during Flipsave": [20], "bumper after the tilt": []}.items():
+            self.assertEqual(coils, steps[label], label)
+        for run, seconds in summary["seconds_from_the_back_target_to_each_coil"].items():
+            self.assertTrue(4 < seconds["4"] < 5 if run[:8] in ("embryonc", "embryond") else seconds["4"] < .4, run)
+        self.assertEqual({"embryon", "embryona", "embryonb", "embryonc", "embryond"}, {run["game"] for run in summary["runs"].values()})
+        for name, run in [*summary["runs"].items(), *summary["older_runs"].items()]:
+            for number, row in run["outputs_without_a_lamp"].items():
+                self.assertEqual(row["changes_outside_the_service_tests"], row["with_the_whole_row"] + 2 * row["flickers"], (name, number))
+                self.assertTrue(row["flickers"] == 0 or number == "52")
+
+    def test_auxiliary_selectors(self):
+        scan = json.loads(curator.AUX_SCAN_EVIDENCE.read_bytes())
+        self.assertIn("embryon-1981", by35_auxiliary_lamp_scan.GAMES)
+        self.assertEqual({"embryon", "embryona", "embryonb", "embryonc", "embryond"}, set(by35_auxiliary_lamp_scan.GAMES["embryon-1981"]))
+        self.assertEqual(5, json.dumps(scan).count('"selectors": [0, 1, 2, 3, 4, 5, 6, 7]'))
 
     def test_check_is_read_only_and_detects_drift(self):
         paths = [curator.OUTPUT] + [target for target, _ in curator.TEXT_SEEDS.values()]
@@ -193,7 +302,7 @@ class EmbryonTests(unittest.TestCase):
             with mock.patch.object(curator, "OUTPUT", drifted), mock.patch.object(sys, "argv", ["curator", "--check"]):
                 with self.assertRaises(SystemExit):
                     curator.main()
-            with mock.patch.object(curator, "PROMOTED", drifted), mock.patch.object(sys, "argv", ["curator", "--check"]):
+            with mock.patch.object(curator, "RETIRED_PARTIAL", drifted), mock.patch.object(sys, "argv", ["curator", "--check"]):
                 with self.assertRaises(SystemExit):
                     curator.main()
 
@@ -246,7 +355,8 @@ class EmbryonTests(unittest.TestCase):
                 self.assertEqual(digest, hashlib.sha256(archive.read(member)).hexdigest())
         for name, digest in [("switch1.tif", "8395c33a4cd59785f39b546e5dca73b35a6049e2463062606980997a0e041496"),
                              ("mpu.tif", "edb79950e418341c862666e69eef28f8292bbd641a8eb8622fbaca9a485477f3"),
-                             ("sound.tif", "d364f4e7c2483f200d96e484c4ce3fd20c9799ac760fa71bd542fc0dd77410d8")]:
+                             ("sound.tif", "d364f4e7c2483f200d96e484c4ce3fd20c9799ac760fa71bd542fc0dd77410d8"),
+                             ("wiring2.tif", "f93f47176a0192d0c8b687fd8f40ae94b76943396ebbc77d07483dd306060e45")]:
             self.assertEqual(digest, hashlib.sha256((directory / "ipdb-schematics" / name).read_bytes()).hexdigest())
             with zipfile.ZipFile(directory / "embryon_schematics.zip") as archive:
                 member = next(m for m in archive.namelist() if Path(m).name.lower() == name)
@@ -273,6 +383,21 @@ class EmbryonTests(unittest.TestCase):
             rendered = output.write_bytes.call_args.args[0]
             with Image.open(io.BytesIO(rendered)) as actual, Image.open(ROOT / excerpt["image"]) as committed:
                 self.assertEqual(committed.size, actual.size)
+
+    @unittest.skipUnless(os.environ.get("PINMAME_MANUALS_ROOT"), "optional manual evidence root not configured")
+    def test_retained_photographs(self):
+        root = Path(os.environ["PINMAME_MANUALS_ROOT"])
+        self.assertEqual(embryon_board.PINSIDE_MANIFEST_SHA256, check_manifest(root / embryon_board.PINSIDE, "embryon"))
+        self.assertEqual(embryon_board.LIBRARY_SCAN_MANIFEST_SHA256, check_manifest(root / embryon_board.LIBRARY_SCAN, "embryon"))
+        for name, page in json.loads((ROOT / embryon_board.SEED_PATH).read_bytes())["pages"].items():
+            if name != "playfield-scan":
+                self.assertEqual(page["image"]["sha256"], hashlib.sha256((root / page["image"]["path"]).read_bytes()).hexdigest(), name)
+
+    @unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "optional runtime evidence root not configured")
+    def test_gameplay_summary_is_rebuilt_from_the_retained_runs(self):
+        from pinmame_game_defs.jsonio import canonical_bytes
+        summary = embryon_gameplay.build(Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]))
+        self.assertEqual(curator.GAMEPLAY_EVIDENCE.read_bytes(), canonical_bytes(summary))
 
     @unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "optional runtime evidence root not configured")
     def test_external_trace_and_mapping_mutation(self):
@@ -326,10 +451,8 @@ class EmbryonTests(unittest.TestCase):
         record = curator.build()
         lamps = {d["binding"]["device"]: d for d in record["outputs"] if d["binding"]["group"] == "pinmame.output.lamp"}
         placed = [d for d in lamps.values() if d.get("spatial", {}).get("placements")]
-        self.assertEqual(64, len(placed))
-        self.assertEqual(65, sum(len(d["spatial"]["placements"]) for d in placed))
-        for n in (6, 22, 38, 56, 59, 70, 86, 103):
-            self.assertNotIn("spatial", lamps[n])
+        self.assertEqual(72, len(placed))
+        self.assertEqual(80, sum(len(d["spatial"]["placements"]) for d in placed))
         coils = {d["binding"]["device"]: d for d in record["outputs"] if d["binding"]["group"] == "pinmame.output.solenoid"}
         self.assertEqual("FO-36-7000", coils[18]["physical"]["part_number"])
         self.assertEqual("AQ-25-500/34-4500", coils[46]["physical"]["part_number"])

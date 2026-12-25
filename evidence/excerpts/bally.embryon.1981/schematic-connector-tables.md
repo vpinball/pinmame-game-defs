@@ -175,7 +175,7 @@ derived from the emulator's decoder formula; they are not printed on the drawing
 | 15 | A9J2-4 | 25K LEFT DROP TARGETS |
 | 20 | A2J1-5 | FEATURE LAMP BUS |
 
-The two captive-ball descriptions on W-1255 differ from W-1207-8: J2-6 is (1) here versus (2) there, while J2-13 is (2) here versus (1) there. Preserve both; no resolution is asserted.
+The two captive-ball descriptions on W-1255 differ from W-1207-8: J2-6 is (1) here versus (2) there, while J2-13 is (2) here versus (1) there. Both readings are kept here. The colors of the two wires on photographed undersides settle the counts, as the notes of lamps 70 and 86 explain.
 
 ## A5 J4 input region — lamp.tif
 

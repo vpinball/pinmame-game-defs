@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the partial Embryon inventory from pinned, individually reviewed evidence.
+"""Build the Embryon definition from pinned, individually reviewed evidence.
 
-High auxiliary selectors and physical lamp counts remain unresolved; an emulator
-address's existence alone does not establish a physical lamp socket.
+The physical places come from ``embryon_board``, the wiring from ``embryon_wiring``, the lamps from
+``embryon_lamps`` and the notes from ``embryon_words``.
 """
 from __future__ import annotations
 
@@ -14,23 +14,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from pinmame_game_defs.spatial import _round_point
-from embryon_lamps import build_lamps, A5, A9, WIRING
-OUTPUT = ROOT / "machines/partial/bally/embryon-1981.json"
-PROMOTED = ROOT / "machines/author-ready/bally/embryon-1981.json"
+sys.path.insert(0, str(ROOT / "tools"))
+import embryon_board
+import embryon_wiring
+import embryon_words as words
+from embryon_lamps import build_lamps, A5, A9, AUX_SCAN, WIRING
+OUTPUT = ROOT / "machines/author-ready/bally/embryon-1981.json"
+RETIRED_PARTIAL = ROOT / "machines/partial/bally/embryon-1981.json"
 EXCERPT = ROOT / "evidence/excerpts/bally.embryon.1981/manual-page-22.md"
 EXCERPT_HASH = "c14ef79af27575a7ee6afb6294a572ce4e2d4a0196453efef549753d9b0af7e8"
 DIP_EXCERPT = ROOT / "evidence/excerpts/bally.embryon.1981/manual-pages-10-12.md"
-DIP_HASH = "fd7805687f001ed15fe41fd779db29e97a14986788232642019d3319c11a032c"
+DIP_HASH = "0e656994fde3a60cf8444100d071aa44e175eae6b4c58d9fcd2d085193447eef"
 IDENTITY_EXCERPT = ROOT / "evidence/excerpts/bally.embryon.1981/ipdb-identity.md"
 IDENTITY_HASH = "c141ea6d227a23f10bfb39af9471271a4fb2f489fec0f9316efc765d2911994b"
 TEXT_SEEDS = {
     ROOT / "tools/seeds/bally/embryon-1981-harness.json":
         (ROOT / "evidence/runtime/by35/embryon-1981-harness.json", "973da065183f08e72af6e1be27a15f732fd697e58d422f964064d0d9518c104c"),
     ROOT / "tools/seeds/bally/embryon-1981-knowledge.md":
-        (ROOT / "knowledge/bally/embryon-1981.md", "e9c92acb360054efaecf434c529fa298071632aa6a1f46c2ff01493d6c5eb2d1"),
+        (ROOT / "knowledge/bally/embryon-1981.md", "0ecf886758d7d3fd0c199a06e7f77465c2136033fc099a06e02a33e81f1c4ebc"),
     ROOT / "tools/seeds/bally/embryon-1981-spatial.md":
-        (ROOT / "reports/spatial/bally/embryon-1981.md", "823c10ee58ff5ae7acd87d92d01426bb4bf4fc00b4925f373c2b6a4b093a07d9"),
+        (ROOT / "reports/spatial/bally/embryon-1981.md", "e2da95dd857e041931d231a16e699a0df4efcd19d3a9f3b68511706fe3e7c372"),
 }
 MANUAL = "manual.embryon"
 CORE = "pinmame.embryon"
@@ -53,19 +56,25 @@ BULB_SEED = ROOT / "tools/seeds/bally/embryon-1981-bulbs.json"
 BULB_HASH = "0d51b6ea72f44fe2614c33bb7db8f5e411f0915c0e31b58f3b184b3b96deb759"
 EXTRA_EVIDENCE = {
     "manual-page-22.md": EXCERPT_HASH,
-    "main-lamp-map.md": "35f28f07e1ae6db44a1206345b0f01689e092d78b6c1b2a88e6db47d20e3752c",
-    "schematic-connector-tables.md": "63848f470be5deef8cc3f0e8abb55c7498c158bea067922aa30083db9b560f12",
+    "main-lamp-map.md": "eed9c4006786573c2b068729ec159183a99aaf44a7f02effbd2dab0215ebc31f",
+    "schematic-connector-tables.md": "20fce0d00600458c4e4d0154c673100a6568f1a1306d459a6a0a64eb42d04c86",
     "switch17-series.md": "6409bd5fdd46fda346bfa511b09235a37dd1313ee7ae93f7bb8af05c95688f86",
-    "runtime-bindings.md": "ed6b8339306a10f15139087ab98b39603a23af9aa10e1d2bde494d90854728d8",
+    "runtime-bindings.md": "31af93923fb45cd97ea27fc08089c05565467fdd31db2b4f267dd1750e98a99d",
     "manual-rules.md": "bf7cbd4125535a83888cbb4bbe3006943453b80fb4c94ce5ca1ea8f58316ddaf",
     "manual-parts.md": "b4fe5355f52abdbb7705d9d68060b8530dd0c5080df539093565e46d105c3678",
     "modeled-bulbs.md": "e79dc4b1a549fd0be174bab6565cf48bb98c4880dd7ed974a337734a5faf282f",
     "solenoid-fitment.md": "6a33002c610a4eef78d384bff00927a28aea92aede636aecee37f9676eb5c36b",
     "switch-column-fitment.md": "d2d844b9fae76d459b96ca98aa286f38cab23276cfffc4ba8e31272f7c3d6d66",
+    "wiring-sheets.md": "d462e39b3b738538dd9012f67abea7ac1fbb7f919465710ccc70a2f90e841f84",
     "service-polarity.md": "1be91e315ce7261a615a1d26d6c26861ac2ee193aa651ac7bbf6e351d141968a",
 }
 FLIP_EVIDENCE = ROOT / "tools/seeds/bally/embryon-1981-flipper-tilt.json"
 FLIP_HASH = "25ec5e35da735039d290f55a77e86f292394d71e6cd6885bb66385395dee57aa"
+BACKBOX_SCHEMATIC = "schematic.embryon.backbox"
+PROFILE = "controller-profile.pinmame-by35"
+GAMEPLAY = "runtime.embryon.gameplay"
+GAMEPLAY_EVIDENCE = ROOT / "tools/seeds/bally/embryon-1981-gameplay.json"
+AUX_SCAN_EVIDENCE = ROOT / "tools/seeds/bally/embryon-1981-auxiliary-lamp-scan.json"
 SPATIAL_SEED = ROOT / "tools/seeds/bally/embryon-1981-spatial.json"
 SPATIAL_HASH = "5a75c8017c9cc0d2cf5429dd60e6ace5ee63a258d4b003da94cdeb1039bc515c"
 RUNTIME_EVIDENCE = ROOT / "tools/seeds/bally/embryon-1981-solenoid-self-test.json"
@@ -133,7 +142,45 @@ def item(group: str, address: int, label: str, kind: str, availability: str,
             "provenance": provenance(*refs)}
 
 
-def build() -> dict:
+GAMEPLAY_RUNS = (GAMEPLAY + ".embryon-run-1", GAMEPLAY + ".embryon-run-2")
+ALWAYS_ON = "It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address."
+
+
+def general_illumination(board: embryon_board.Board, prov) -> list[dict]:
+    """The three uncontrolled lighting circuits: playfield, back box and coin door."""
+    transformer = {"board": "Transformer and rectifier A2, uncontrolled", "nominal_voltage_v": 5.9, "voltage_type": "ac"}
+    count = len(embryon_board.GI_PLACES)
+    rows = [
+        ("general-illumination", 1, "Playfield General Illumination", "Playfield", count, SWITCH_SCHEMATIC, None,
+         f"{ALWAYS_ON} The playfield sheet prints no count. The {count} sockets were counted on the undersides: every socket there belongs either to a switched lamp or to this list. Four of them share the slots of the slingshots with the leaf contacts.",
+         {"power_wire": "10 (A2J1-4), 70 (A2J1-1)", "power_connection": "A2J1-4, A2J1-1", "return_wire": "40 (A2J1-6), 50 (A2J1-3)", "return_connection": "A2J1-6, A2J1-3"}),
+        ("back-box", 2, "Back Box General Illumination", "Back box insert A1", None, BACKBOX_SCHEMATIC, "cabinet.backglass",
+         f"{ALWAYS_ON} The back box sheet leaves the count empty.",
+         {"power_wire": "10, 70", "power_connection": "A2J4-8, A2J4-9", "return_wire": "50, 40", "return_connection": "A2J4-1, A2J4-4"}),
+        ("coin-door", 4, "Coin Door General Illumination", "Coin door", 3, CABINET_SCHEMATIC, "cabinet.coin-door",
+         f"{ALWAYS_ON} The cabinet sheet draws three lamps.",
+         {"power_wire": "38", "power_connection": "A2J2-6", "return_wire": "41", "return_connection": "A2J2-3"}),
+    ]
+    result = []
+    for name, device, label, location, quantity, sheet_id, role, notes, wires in rows:
+        d = {"id": f"gi.{name}", "label": label, "kind": "gi", "availability": "used", "binding": {"group": "physical.output.gi", "device": device}, "aliases": [],
+             "physical": {"location": location, "notes": notes}, "provenance": provenance(sheet_id, PROFILE), "wiring": {**transformer, **wires}}
+        if quantity:
+            d["physical"]["quantity"] = quantity
+        if role:
+            d["roles"] = [role]
+            d["spatial"] = na("cabinet_or_service", sheet_id)
+        else:
+            board.place(d, embryon_board.GI_PLACES, "emitter", prov, None, sheet_id)
+            worst = max(check["offset"] for place in embryon_board.GI_PLACES for check in board.positions[place]["checks"])
+            scan_only = [str(index + 1) for index, place in enumerate(embryon_board.GI_PLACES) if place in board.on_scan_only()]
+            d["physical"]["notes"] = f"{notes} The positions are the openings of the sockets, read on the scan of an original playfield; photographs put each within {worst:.3f}. For placements {' and '.join(scan_only)} the controls of the photographs do not surround the point, so these rest on the scan; placement 22 lies outside them too, but photographs of two machines agree there within 0.003."
+            d["provenance"]["source_refs"].extend(["photo.embryon.underside", "photo.embryon.underside-front", "photo.embryon.underside-middle", "photo.embryon.underside-rear"])
+        result.append(d)
+    return result
+
+
+def build(board: embryon_board.Board | None = None) -> dict:
     for path, digest in [(BULB_SEED, BULB_HASH), (RESET_EVIDENCE, RESET_HASH)]:
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Pinned Embryon evidence changed: {path}")
@@ -152,7 +199,6 @@ def build() -> dict:
     for name, digest in EXTRA_EVIDENCE.items():
         if hashlib.sha256((EXCERPT.parent / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"excerpt missing or changed: {name}")
-    geometry = json.loads(SPATIAL_SEED.read_text(encoding="utf-8"))
     inp = []
     for n, label in enumerate(SWITCHES, 1):
         d = item("switch", n, label, "switch", "used", (MANUAL, CORE, SWITCH_SCHEMATIC))
@@ -161,17 +207,20 @@ def build() -> dict:
                          for v in dict.fromkeys((str(n), f"{n:02}", f"{n:03}"))]
         d["aliases"].append({"namespace": "manual.self-test", "value": f"{n:02}"})
         d["normally_closed"] = False
-        if n in (1, 2, 5, 7, 16):
-            d["physical"] = {"quantity": {1: 4, 2: 3, 5: 2, 7: 3, 16: 2}[n]}
-        if n in (3, 6, 7, 9, 10, 11, 16):
-            d["spatial"] = na("cabinet_or_service", MANUAL)
-        if n == 3:
-            d["physical"] = {"notes": "Assert this matrix input alongside synthetic right flipper button 82; FLIP_SW does not copy 82 to 3."}
-        if n == 17:
-            d["physical"] = {"quantity": 2, "notes": "Normally-open target-down contact in series with the normally-closed back-target contact. The composite matrix circuit rests open; the back target briefly breaks it when the drop is down."}
+        d["wiring"] = embryon_wiring.switch_wiring(n)
+        d["physical"] = {"notes": words.SWITCH_NOTES[n], "location": "Cabinet side" if n == 3 else "Cabinet or coin door" if n in embryon_wiring.CABINET_SWITCHES else "Playfield"}
+        if n in words.SWITCH_TYPES:
+            d["physical"]["switch_type"] = words.SWITCH_TYPES[n]
+        quantity = {1: 4, 2: 3, 5: 2, 7: 3, 16: 2, 17: 2, 35: 2, 36: 2}.get(n)
+        if quantity:
+            d["physical"]["quantity"] = quantity
+        if n in (3, 6, 9, 10, 11, 16):
+            d["spatial"] = na("cabinet_or_service", MANUAL, CABINET_SCHEMATIC)
+        if n in (3, 7, *embryon_wiring.CABINET_SWITCHES):
+            d["provenance"]["source_refs"].append(CABINET_SCHEMATIC)
         inp.append(d)
     for n in range(41, 49):
-        d = item("switch", n, f"Unwired switch column position {n}", "virtual", "unused", (CORE, MANUAL, SWITCH_SCHEMATIC, SOLENOID_SCHEMATIC))
+        d = item("switch", n, f"Unwired switch column position {n}", "switch", "unused", (CORE, MANUAL, SWITCH_SCHEMATIC, SOLENOID_SCHEMATIC))
         d["physical"] = {"notes": "Manual page 22 lists positions 1-40; Embryon's W-1192-29c fits only ST0-ST4. PinMAME can read a sixth column via PB7, but the machine uses that line for Flipsave output 20, with no sixth-column contacts fitted."}
         d["spatial"] = na("unused", MANUAL, SWITCH_SCHEMATIC)
         inp.append(d)
@@ -183,11 +232,13 @@ def build() -> dict:
         inp.append(d)
     for n in range(81, 89):
         used = n in (82, 84)
-        d = item("switch", n, {82: "Right flipper button", 84: "Left flipper button"}.get(n, f"Unused flipper column bit {n}"), "switch" if used else "virtual", "used" if used else "unused", (CORE, FLIP_RUN, "manual.embryon.color") if used else (CORE,))
+        d = item("switch", n, {82: "Right flipper button", 84: "Left flipper button"}.get(n, f"Unused flipper column bit {n}"), "switch", "used" if used else "unused", (CORE, FLIP_RUN, "manual.embryon.color") if used else (CORE,))
         d["spatial"] = na("cabinet_or_service", CORE, "manual.embryon.color") if used else na("unused", CORE)
         if used:
             d["normally_closed"] = False
-            d["physical"] = {"switch_type": "button", "notes": "Physical cabinet button, exposed in PinMAME's synthetic flipper input column."}
+            side, wire, pin = ("right", "10", "A3J2-1") if n == 82 else ("left", "20", "A3J2-2")
+            d["physical"] = {"switch_type": "button", "location": "Cabinet side", "notes": f"The contact of the {side} cabinet button that feeds the flipper, wired to the solenoid driver and not to the switch matrix. PinMAME reads it on its flipper column."}
+            d["wiring"] = {"board": "Solenoid driver A3", "control_wire": wire, "control_connection": pin, "return_wire": "70", "return_connection": "A2J2-2"}
         inp.append(d)
     for n in range(1, 33):
         label = DIP_LABELS.get(n)
@@ -195,7 +246,7 @@ def build() -> dict:
             chute = 1 if n <= 5 else 3 if n <= 13 else 2
             label = f"Coin chute {chute} pricing bit {n}"
         d = item("dip", n, label, "dip_switch", "used", (CORE, MANUAL))
-        d["physical"] = {"switch_type": "dip"}
+        d["physical"] = {"switch_type": "dip", "location": "MPU A4, back box", "notes": words.DIP_NOTES.get(n, "One of the switches that set the credits per coin of this chute; the manual gives a table of combinations and no meaning for a single switch.")}
         d["spatial"] = na("dip_switch", CORE)
         inp.append(d)
     out = []
@@ -205,11 +256,16 @@ def build() -> dict:
             d = item("solenoid", n, label, "relay" if n == 19 else "coil", "used", (MANUAL, RUN))
             d["provenance"] = provenance(MANUAL, RUN, SOLENOID_SCHEMATIC, status="validated")
             d["aliases"].append({"namespace": "manual.self-test", "value": f"{test:02}"})
+            d["physical"] = {"notes": words.COIL_NOTES[n], "location": {6: "Cabinet", 18: "Coin door", 19: "Solenoid driver A3, back box"}.get(n, "Playfield")}
+            if n in embryon_wiring.COILS:
+                d["wiring"] = embryon_wiring.coil_wiring(n)
+                d["provenance"]["source_refs"].append(CABINET_SCHEMATIC if n in (6, 18) else SWITCH_SCHEMATIC)
+            d["provenance"]["source_refs"].extend(GAMEPLAY_RUNS)
             if n in (6, 18, 19):
-                d["spatial"] = na("cabinet_or_service", MANUAL)
+                d["spatial"] = na("internal_nonvisual" if n == 19 else "cabinet_or_service", MANUAL)
         else:
-            d = item("solenoid", n, f"Unfitted output {n}", "virtual", "unused", (CORE, RUN, SOLENOID_SCHEMATIC))
-            d["spatial"] = na("no_physical_device", CORE)
+            d = item("solenoid", n, f"Unfitted output {n}", "coil", "unused", (CORE, RUN, SOLENOID_SCHEMATIC))
+            d["spatial"] = na("unused", SOLENOID_SCHEMATIC)
             if n == 17:
                 d["provenance"] = provenance(CORE, RUN, FLIP_RUN, RESET_RUN + "-1", RESET_RUN + "-2", SOLENOID_SCHEMATIC, status="validated")
                 d["physical"] = {"notes": "Embryon's solenoid sheet marks the PB4/CONT.2 load N/U. All four raw runs show a shared 17-20 boot pulse, each rising/falling callback set within 1 ms before scenario switch actions. Pinned by35.c:357-359 complements PIA1:B's high nibble (data ^= 0xf0) and maps the whole bank via (data & 0xf0)<<12; exact timestamps and source hash are in the compact solenoid seed. The no-load drawing plus explained public bank behavior supports unused 17. The precise firmware instruction and why the ROM initializes the bank are untraced; transitions do not establish physical fitment."}
@@ -221,86 +277,63 @@ def build() -> dict:
         if n in (45, 47):
             d["spatial"] = na("virtual", CORE)
         else:
-            d["physical"]["quantity"] = 2 if n == 46 else 1
+            d["physical"] = {"quantity": 2 if n == 46 else 1, "location": "Playfield", "notes": words.COIL_NOTES[n]}
+            d["wiring"] = embryon_wiring.coil_wiring(n)
+            d["provenance"]["source_refs"].extend([MANUAL, SWITCH_SCHEMATIC, CABINET_SCHEMATIC])
         out.append(d)
     out.extend(build_lamps(item, na, provenance))
     for d in inp:
         d["provenance"]["status"] = "validated"
         if d["binding"]["group"] == "pinmame.input.switch" and d["binding"]["device"] in (82, 84):
             d["provenance"] = provenance(CORE, FLIP_RUN, SOLENOID_SCHEMATIC, CABINET_SCHEMATIC, "manual.embryon.color", status="validated")
+        if d["binding"]["group"] == "pinmame.input.switch" and d["binding"]["device"] in words.SWITCH_ROLES:
+            d["roles"] = [words.SWITCH_ROLES[d["binding"]["device"]]]
     for d in out:
         if d["binding"]["group"] == "pinmame.output.solenoid" and d["binding"]["device"] in COIL_PARTS:
             d.setdefault("physical", {})["part_number"] = COIL_PARTS[d["binding"]["device"]]
             if MANUAL not in d["provenance"]["source_refs"]:
                 d["provenance"]["source_refs"].append(MANUAL)
+        if d["binding"]["group"] == "pinmame.output.solenoid" and d["binding"]["device"] in words.COIL_ROLES:
+            d["roles"] = [words.COIL_ROLES[d["binding"]["device"]]]
         if d["binding"]["group"] == "pinmame.output.solenoid" and d["binding"]["device"] in (18, 19):
-            d.setdefault("physical", {})["notes"] = "The modern table uses this output as a GI visual proxy. The machine's wiring identifies coin lockout (18) or the flipper-enable relay (19); fixed GI has no public output here."
             d["provenance"]["source_refs"].append(MODERN)
-    def place(device: dict, names: list[str], role: str) -> None:
-        b = geometry["bounds"]
-        placements = []
-        for index, name in enumerate(names):
-            x, y = geometry["objects"][name]
-            x = (x - b["left"]) / (b["right"] - b["left"])
-            y = (y - b["top"]) / (b["bottom"] - b["top"])
-            if not (0 <= x <= 1 and 0 <= y <= 1):
-                raise ValueError(f"out-of-bounds object {name}")
-            placements.append({"id": f"placement.{device['id']}-{index + 1}", "role": role,
-                               "space": "playfield", "x": _round_point(x), "y": _round_point(y),
-                               "provenance": provenance(GEOMETRY, SCRIPT, MANUAL, status="observed")})
-        device["spatial"] = {"status": "observed", "placements": placements}
+        d["provenance"]["status"] = "validated"
+    board = board or embryon_board.Board(ROOT)
 
-    input_places = {2: ["Trigger.sw2a", "Trigger.sw2b", "Trigger.sw2c"],
-                    4: ["Kicker.sw4"], 12: ["Trigger.sw12"], 13: ["Trigger.sw13"],
-                    14: ["Trigger.sw14"], 15: ["Trigger.sw15"], 18: ["Spinner.sw18"],
-                    19: ["Trigger.sw19"], 23: ["Trigger.sw23"], 24: ["Trigger.sw24"],
-                    37: ["Bumper.Bumper4"], 38: ["Bumper.Bumper3"],
-                    39: ["Bumper.Bumper2"], 40: ["Bumper.Bumper1"]}
-    input_places.update({17: ["Wall.t17", "Wall.t17x"], 35: ["Wall.RightSlingshot"],
-                         36: ["Wall.LeftSlingshot"]})
-    input_places.update({n: [f"Wall.t{n}"] for n in (20, 21, 22, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34)})
+    def prov(*refs: str, status: str) -> dict:
+        return provenance(*refs, status=status)
+
+    bulb_data = json.loads(BULB_SEED.read_bytes())
+    table_bulbs: dict[int, list[dict]] = {}
+    for row in bulb_data["bulbs"]:
+        table_bulbs.setdefault(row["output"], []).append(row)
     for device in inp:
         n = device["binding"]["device"]
-        if device["binding"]["group"] == "pinmame.input.switch" and n in input_places:
-            place(device, input_places[n], "sensor")
-    output_places = {4: ["Kicker.sw4"], 10: ["Bumper.Bumper1"], 11: ["Bumper.Bumper2"],
-                     12: ["Bumper.Bumper3"], 13: ["Bumper.Bumper4"],
-                     20: ["Flipper.RightLFlipper"], 46: ["Flipper.RightFlipper", "Flipper.RightUFlipper"],
-                     48: ["Flipper.LeftFlipper"]}
-    output_places.update({1: ["Wall.t17"], 2: ["Wall.t26"], 3: ["Wall.t21"],
-                          14: ["Wall.LeftSlingshot"], 15: ["Wall.RightSlingshot"]})
+        if device["binding"]["group"] == "pinmame.input.switch" and n in embryon_board.SWITCH_PLACES:
+            board.place(device, embryon_board.SWITCH_PLACES[n], "sensor", prov, None, SWITCH_SCHEMATIC, MANUAL)
     for device in out:
         n = device["binding"]["device"]
-        if device["binding"]["group"] == "pinmame.output.solenoid" and n in output_places:
-            place(device, output_places[n], "effect")
-    bulb_data = json.loads(BULB_SEED.read_bytes())
-    lamps = {d["binding"]["device"]: d for d in out if d["binding"]["group"] == "pinmame.output.lamp"}
-    for row in bulb_data["bulbs"]:
-        d = lamps[row["output"]]
-        if d["availability"] != "used" or ("spatial" in d and d["spatial"]["status"] == "not_applicable"):
-            raise ValueError(f"Bulb conflicts with physical disposition: {row['object']}")
-        x, y, _ = [(a + b) / 2 for a, b in zip(*row["bounds"])]
-        if not 0 <= x <= 1257 or not 0 <= y <= 1974:
-            raise ValueError(f"Bulb outside playfield: {row['object']}")
-        spatial = d.setdefault("spatial", {"status": "observed", "placements": []})
-        spatial["placements"].append({"id": f"placement.lamp-{row['output']}-{row['object'].lower().replace('_', '-')}",
-            "role": "emitter", "space": "playfield", "x": _round_point(x / 1257), "y": _round_point(y / 1974),
-            "provenance": provenance(MODERN_GEOMETRY, MODERN, A5 if row["output"] < 65 else A9, status="observed")})
-    for d in lamps.values():
-        if d.get("spatial", {}).get("placements"):
-            d.setdefault("physical", {})["quantity"] = len(d["spatial"]["placements"])
-            d["provenance"]["source_refs"].extend([MODERN, MODERN_GEOMETRY])
-            d["provenance"]["status"] = "observed"
+        if device["binding"]["group"] == "pinmame.output.solenoid" and n in embryon_board.COIL_PLACES:
+            board.place(device, embryon_board.COIL_PLACES[n], "effect", prov, None, SWITCH_SCHEMATIC, MANUAL)
+        if device["binding"]["group"] == "pinmame.output.lamp" and device["availability"] == "used" and "spatial" not in device:
+            names = embryon_board.LAMP_PLACES.get(n, (f"lamp-{n}",))
+            old = [f"placement.lamp-{n}-{row['object'].lower().replace('_', '-')}" for row in table_bulbs.get(n, [])]
+            identifiers = old + [f"placement.{device['id']}-{index + 1}" for index in range(len(old), len(names))]
+            board.place(device, names, "emitter", prov, identifiers, *((SWITCH_SCHEMATIC,) if n < 65 else (WIRING, A9)))
+            device["physical"].update(quantity=len(names), location="Playfield")
+    out.extend(general_illumination(board, prov))
     for d in inp + out:
         d["provenance"]["source_refs"] = list(dict.fromkeys(d["provenance"]["source_refs"]))
-        if d["id"] in ("switch.35", "switch.36", "solenoid.14", "solenoid.15"):
-            d.setdefault("physical", {})["notes"] = "Spatial anchor projects this sling assembly to the midpoint of its active rubber edge; it does not enumerate individual switch leaves or measure the coil shaft."
+        for record in (d, d.get("spatial", {})):
+            if "provenance" in record:
+                record["provenance"]["status"] = "validated"
     displays = []
     for index, (label, start, width) in enumerate([(f"Player {n}", 2 + (n-1)*8, 6) for n in range(1, 5)] + [("Credits", 35, 2), ("Match and ball in play", 38, 2)]):
         displays.append({"id": f"display.{index+1}", "label": label, "kind": "segment",
                          "controller_index": index, "segment_start": start, "width": width,
                          "physical_location": "cabinet_or_service", "spatial": na("cabinet_or_service", CORE, MANUAL),
-                         "provenance": provenance(CORE, MANUAL)})
+                         "provenance": provenance(CORE, MANUAL, *GAMEPLAY_RUNS, status="validated")})
+        displays[-1]["spatial"]["provenance"]["status"] = "validated"
     driver_data = [("embryon", "Embryon", "1981", "Bally"), ("embryona", "Embryon (Free Play)", "2004", "Bally / Oliver"),
                    ("embryonb", "Embryon (7-digit conversion rev. 1)", "2002", "Bally / Oliver"),
                    ("embryonc", "Embryon (7-digit conversion rev. 8)", "2004", "Bally / Oliver"),
@@ -310,10 +343,11 @@ def build() -> dict:
     for driver, description, year, manufacturer in driver_data:
         d = {"id": driver, "description": description, "year": year, "manufacturer": manufacturer,
              "flags": 0, "physical_compatibility": "identical" if driver == "embryon" else "compatible"}
+        d["variant_notes"] = words.VARIANT_NOTES[driver]
         if driver != "embryon":
-            d.update(clone_of="embryon", variant_notes="Seven-digit player displays replace the original six-digit layout.",
+            d.update(clone_of="embryon",
                      display_overrides=[{"target": f"display.{i+1}", "segment_start": 1+i*8, "width": 7,
-                                         "provenance": provenance(CORE)} for i in range(4)])
+                                         "provenance": provenance(CORE, status="validated")} for i in range(4)])
         drivers.append(d)
     sources = [
         {"id": CORE, "kind": "pinmame_core", "uri": "https://github.com/vpinball/pinmame", "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450", "locator": "src/wpc/by35games.c:1207-1259; by35.c:240-249 sixth-column read and 331-359 PIA1:B continuous-bank mapping (especially 357-359); by35.c SHA-256 91df5b0c8a8ba19c017fec5ea45b7a4e2b911f2a56b9a793de7ad1caddd6f6e2", "license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
@@ -341,9 +375,10 @@ def build() -> dict:
         sheet(A5, "lamp.tif", "7e618f66ec4844a71114e2af264aaa9f4d92b32342ee30789faf348ad320315f", "A5 decoder and connector branches", [excerpt("main-lamp-map.md", "A5 main decoder, loads and J4", True), excerpt("schematic-connector-tables.md", "A5 J1/J2/J3 connector labels")]),
         sheet(A9, "lampaux.tif", "21e883165297b2052e364249eac59d64a2b1aaad3cffdb30f0d6e8c7d34dc9f9", "A9 decoder and output labels", [excerpt("schematic-connector-tables.md", "A9 outputs")]),
         sheet(WIRING, "wiring1.tif", "470792c15ef8907ab1524634b99ce787472a10d3a0eed87125c518f3c18618f5", "W-1255 feature lamp harness", [excerpt("schematic-connector-tables.md", "W-1255 feature lamp harness")]),
-        sheet(SWITCH_SCHEMATIC, "switch.tif", "cd75ab89604b39a2b755f46ae2c3d4682ac50f982ef78b028e0cff92c2d0383f", "W-1192-29c switch wiring", [excerpt("switch17-series.md", "Single-drop and back-target series circuit", True), excerpt("switch-column-fitment.md", "W-1192-29c: five ST0-ST4 branches on A4J2 pins 1-5; Flipsave coil circuit", True)]),
+        sheet(SWITCH_SCHEMATIC, "switch.tif", "cd75ab89604b39a2b755f46ae2c3d4682ac50f982ef78b028e0cff92c2d0383f", "W-1192-29c switch wiring", [excerpt("switch17-series.md", "Single-drop and back-target series circuit", True), excerpt("switch-column-fitment.md", "W-1192-29c: five ST0-ST4 branches on A4J2 pins 1-5; Flipsave coil circuit", True), excerpt("wiring-sheets.md", "W-1192-29c, all rows", True)]),
+        sheet(BACKBOX_SCHEMATIC, "wiring2.tif", "f93f47176a0192d0c8b687fd8f40ae94b76943396ebbc77d07483dd306060e45", "W-1187-29c wire color code, insert lamps and general illumination", [excerpt("wiring-sheets.md", "W-1187-29c, color code and insert rows", True)]),
         sheet(SOLENOID_SCHEMATIC, "sol.tif", "cbda1f7f1c2f184f1ec339aa6ff0716ca40ae02684c8a06ceb5b5475dee7bd43", "Solenoid outputs and N/U positions", [excerpt("solenoid-fitment.md", "Decoder fitment", True)]),
-        sheet(CABINET_SCHEMATIC, "switch1.tif", "8395c33a4cd59785f39b546e5dca73b35a6049e2463062606980997a0e041496", "W-1186-12c TEST SW and RIGHT/LEFT FLIPPER SWITCH contacts", [excerpt("service-polarity.md", "W-1186-12c cabinet contacts", True)]),
+        sheet(CABINET_SCHEMATIC, "switch1.tif", "8395c33a4cd59785f39b546e5dca73b35a6049e2463062606980997a0e041496", "W-1186-12c TEST SW and RIGHT/LEFT FLIPPER SWITCH contacts", [excerpt("service-polarity.md", "W-1186-12c cabinet contacts", True), excerpt("wiring-sheets.md", "W-1186-12c, all rows", True)]),
         sheet(MPU_SCHEMATIC, "mpu.tif", "edb79950e418341c862666e69eef28f8292bbd641a8eb8622fbaca9a485477f3", "W-1181-3c S33 ACTIVITY above U9", [excerpt("service-polarity.md", "W-1181-3c S33 contact", True)]),
         sheet(SOUND_SCHEMATIC, "sound.tif", "d364f4e7c2483f200d96e484c4ce3fd20c9799ac760fa71bd542fc0dd77410d8", "W-1230-1 SW1 TEST SW beside U1", [excerpt("service-polarity.md", "W-1230-1 SW1 contact", True)]),
         {"id": "manual.embryon.color", "kind": "manual", "uri": "https://www.ipdb.org/files/783/Bally_1981_Embryon_English_Manual_in_color_with_paginated_schematics.pdf", "source_id": "783", "sha256": "55c800db586661821e84300aaf57fa24d825a492e78a94d41130b5916dcbe07b", "original_filename": "Bally_1981_Embryon_English_Manual_in_color_with_paginated_schematics.pdf", "acquired_at": "2026-11-06T18:12:29.351736Z", "locator": "IPDB game https://www.ipdb.org/machine.cgi?id=783; PDF 39 cabinet, 40 playfield, 51 solenoid, 47 main lamps, 50 auxiliary, 52 flasher; primary switch17 crop SHA-256 0f3c12798feb96f6450b63bf3a67259d6c7e72951830dc8a13dfe44740f62b0b", "license": "NOASSERTION", "attribution": "Bally Manufacturing; Internet Pinball Database", "excerpts": [excerpt("switch17-series.md", "PDF page 40 series circuit", True), excerpt("main-lamp-map.md", "PDF pages 40, 47 and 52 main and flasher wiring", True)]},
@@ -379,6 +414,16 @@ def build() -> dict:
         sources.append({"id": RESET_RUN + f"-{i}", "kind": "runtime_scenario",
             "uri": "external:review-artifacts/embryon-1981/" + run["raw_path"], "sha256": run["raw_sha256"],
             "locator": "Fresh state, two physical switch-17 break/restoration sequences; compact tools/seeds/bally/embryon-1981-single-drop.json SHA-256 " + RESET_HASH + "; boot bank 17-20: tools/seeds/bally/embryon-1981-solenoid-self-test.json:startup_continuous_bank SHA-256 " + RUNTIME_HASH})
+    gameplay = json.loads(GAMEPLAY_EVIDENCE.read_bytes())
+    for name, run in gameplay["runs"].items():
+        sources.append({"id": f"{GAMEPLAY}.{name}", "kind": "runtime_scenario", "uri": f"external:review-artifacts/embryon-1981-gameplay/{name}.json", "sha256": run["raw_sha256"],
+            "acquired_at": "2026-12-25T00:18:56Z", "locator": f"Fresh-state gameplay run of {run['game']}: every playfield switch, both locks, Flipsave, end of ball and tilt; scenario tools/harness-scenarios/by35/embryon-gameplay.json; summary {GAMEPLAY_EVIDENCE.relative_to(ROOT).as_posix()} by tools/embryon_gameplay.py"})
+    sources.append({"id": AUX_SCAN, "kind": "rom_static_analysis", "uri": "internal:" + AUX_SCAN_EVIDENCE.relative_to(ROOT).as_posix(), "sha256": hashlib.sha256(AUX_SCAN_EVIDENCE.read_bytes()).hexdigest(),
+        "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450", "acquired_at": "2026-12-24T23:55:00Z", "license": "NOASSERTION", "attribution": "Local analysis and runs of the user-authorized ROM corpus; ROM bytes remain external",
+        "locator": "tools/by35_auxiliary_lamp_scan.py over the program ROMs of embryon and embryona-embryond, whose CRC32 it checks: the lamp interrupt's loop strobes the auxiliary board with selectors 0-7 and is the only code that sends it lamp data. embryone's ROMs were not available"})
+    sources.append({"id": PROFILE, "kind": "human_review", "uri": "internal:controllers/pinmame/by35.json", "revision": "f17369b57ca2683db4d6ad2e0ee228ef8e156325", "acquired_at": "2026-12-24T13:39:06Z",
+        "license": "NOASSERTION", "attribution": "pinmame-game-defs contributors", "locator": "Controller profile pinmame.by35 as last changed at the revision given: the profile-local identities 1-4 for general illumination, which no controller output drives"})
+    sources.extend(embryon_board.photo_sources(ROOT))
     color_source = next(s for s in sources if s["id"] == "manual.embryon.color")
     # Literal render_excerpt_image.py stdout; pinned-toolchain byte reproduction
     # is retained externally in crop-reproduction/.
@@ -410,37 +455,46 @@ def build() -> dict:
         color_source["excerpts"].append(e)
     single_drop = next(d for d in inp if d["id"] == "switch.17")
     single_drop["provenance"]["source_refs"].extend([RESET_RUN + "-1", RESET_RUN + "-2"])
-    mechanisms = [
-        {"id": "mechanism.trough", "label": "Two-ball trough and outhole", "kind": "other", "actuators": ["solenoid.5"], "sensors": ["switch.5", "switch.8"], "behavior": "The retained script initializes a two-ball stack with switches 8 and 5 and serves on output 5; switch 5 is shared by two physical contacts.", "provenance": provenance(SCRIPT, MANUAL)},
-        {"id": "mechanism.saucer", "label": "Lock saucer", "kind": "kicker", "actuators": ["solenoid.4"], "sensors": ["switch.4"], "behavior": "Switch 4 senses the saucer; output 4 ejects the ball in the retained table.", "provenance": provenance(SCRIPT, MANUAL)},
-        {"id": "mechanism.top-bank", "label": "Top three drop targets", "kind": "drop_target_bank", "actuators": ["solenoid.3"], "sensors": ["switch.20", "switch.21", "switch.22"], "behavior": "The retained table resets the three individually sensed targets together on output 3.", "provenance": provenance(SCRIPT, MANUAL)},
-        {"id": "mechanism.left-bank", "label": "Left three drop targets", "kind": "drop_target_bank", "actuators": ["solenoid.2"], "sensors": ["switch.25", "switch.26", "switch.27"], "behavior": "The retained table resets the three individually sensed targets together on output 2.", "provenance": provenance(SCRIPT, MANUAL)},
-        {"id": "mechanism.single-drop", "label": "Single drop and back target", "kind": "drop_target_bank", "actuators": ["solenoid.1"], "sensors": ["switch.17"], "behavior": "The target-down NO contact is in series with the NC back contact. A back hit breaks and restores switch 17 while the drop is down; both fresh native runs pulse reset output 1 on restoration. The raised target then clears switch 17. The table's TRUE/FALSE pulse and forced raise are a workaround.", "provenance": provenance(SCRIPT, MANUAL, SWITCH_SCHEMATIC, RESET_RUN + "-1", RESET_RUN + "-2", status="observed")},
-        {"id": "mechanism.captive-balls", "label": "Captive and messenger balls", "kind": "other", "actuators": [], "sensors": ["switch.28", "switch.29", "switch.30", "switch.31", "switch.32", "switch.33", "switch.34"], "behavior": "Five captive balls accompany two free balls: one behind the left bank operates 28, one behind the single drop operates the back contact of 17, and a shared center ball transmits momentum to two inside balls at 33/34. Completing outside targets 29–32 enables letter awards on inside hits; simultaneous inside hits award two letters and a flash. Travel and animation timing remain table tuning.", "provenance": provenance(SCRIPT, MANUAL, "ipdb.embryon.783", status="observed")},
-        {"id": "mechanism.flippers", "label": "Flippers and Flipsave", "kind": "other", "actuators": ["solenoid.19", "solenoid.20", "solenoid.46", "solenoid.48"], "sensors": ["switch.3", "switch.82", "switch.84"], "behavior": "Output 19 enables flippers; synthetic pairs follow buttons, while 20 separately drives the right outlane Flipsave flipper.", "provenance": provenance(CORE, SCRIPT, MANUAL)},
-    ]
+    mechanisms = [{"id": f"mechanism.{name}", "label": label, "kind": kind, "actuators": actuators, "sensors": sensors, "behavior": behavior,
+                   "provenance": provenance(MANUAL, SCRIPT, SWITCH_SCHEMATIC, *GAMEPLAY_RUNS, *((RESET_RUN + "-1", RESET_RUN + "-2") if name == "single-drop" else (FLIP_RUN,) if name == "flippers" else ()), status="validated")}
+                  for name, label, kind, actuators, sensors, behavior in words.MECHANISMS]
     return {"format": "pinmame-machine-definition", "schema_version": 2,
-            "machine": {"id": "bally.embryon.1981", "name": "Embryon", "manufacturer": "Bally", "year": 1981, "kind": "physical_pinball", "model_number": "1222", "ipdb_id": 783, "opdb_id": "G4qk7-MNEjx", "playfield": {"width": 1257, "height": 1974, "units": "vpx", "provenance": provenance(GEOMETRY, status="observed")}},
-            "coverage": {"status": "partial", "missing": ["output_semantics", "mechanism_behavior", "variant_differences", "provenance", "spatial_placement", "unresolved_conflicts"],
-                         "dimensions": {"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "candidate", "physical_wiring": "conflicted", "mechanisms": "observed", "variant_coverage": "candidate", "recreation_knowledge": "observed", "spatial_placement": "observed"}},
+            "machine": {"id": "bally.embryon.1981", "name": "Embryon", "manufacturer": "Bally", "year": 1981, "kind": "physical_pinball", "model_number": "1222", "ipdb_id": 783, "opdb_id": "G4qk7-MNEjx", "playfield": {"width": 1257, "height": 1974, "units": "vpx", "provenance": provenance(GEOMETRY, status="validated")}},
+            "coverage": {"status": "author_ready", "missing": [],
+                         "dimensions": {name: "validated" for name in ("address_enumeration", "catalog_identity", "display_inventory", "mechanisms", "physical_wiring", "recreation_knowledge", "semantic_naming", "spatial_placement", "variant_coverage")}},
             "controller": {"platform": "pinmame.by35", "hardware_generation": "0x400000", "inversion_applied_by_emulator": True}, "drivers": drivers, "inputs": inp, "outputs": out, "displays": displays, "mechanisms": mechanisms, "relationships": [], "sources": sources,
-            "knowledge": {"path": "knowledge/bally/embryon-1981.md", "status": "partial"},
-            "conflicts": [{"id": "conflict.captive-ball-lamp-counts", "path": "outputs.lamp.70-and-86.physical.quantity", "description": "The A9 schematic labels right/left captive-ball lamp counts 2/1, while W-1255 labels them 1/2. Existing photographs do not identify circuit membership. Resolution path: an owner should trace A9J2-6 and A9J2-13 to their bulbs and count each circuit's fitted sockets.", "source_refs": [A9, WIRING]}]}
+            "knowledge": {"path": "knowledge/bally/embryon-1981.md", "status": "complete"}}
+
+
+def render_report(text: str) -> str:
+    """Fill the spatial report's tables from the register that ``build`` places the devices with."""
+    board = embryon_board.Board(ROOT)
+    build(board)
+    tables = embryon_board.report_tables(board, json.loads(SPATIAL_SEED.read_bytes()), json.loads(BULB_SEED.read_bytes()))
+    for name, value in tables.items():
+        if "{{" + name + "}}" not in text:
+            raise ValueError(f"the spatial report lacks the table {name}")
+        text = text.replace("{{" + name + "}}", value)
+    if "{{" in text:
+        raise ValueError("the spatial report names an unknown table")
+    return text
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--check", action="store_true", help="Refuse drift between the curator and the committed files")
+    mode.add_argument("--regenerate", action="store_true", help="Write the definition, the knowledge note, the spatial report and the runtime bundle")
     args = parser.parse_args()
-    if PROMOTED.exists():
-        raise SystemExit("Refusing to overwrite an author-ready definition")
+    if RETIRED_PARTIAL.exists():
+        raise SystemExit("The retired partial definition is still present")
     payload = (json.dumps(build(), indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
     outputs = {OUTPUT: payload}
     for seed, (target, digest) in TEXT_SEEDS.items():
         data = seed.read_bytes()
         if hashlib.sha256(data).hexdigest() != digest:
             raise SystemExit(f"Pinned seed changed: {seed}")
-        outputs[target] = data
+        outputs[target] = render_report(data.decode("utf-8")).encode("utf-8") if "/spatial/" in target.as_posix() else data
     if args.check:
         for target, data in outputs.items():
             if not target.is_file() or target.read_bytes() != data:
@@ -448,6 +502,7 @@ def main() -> None:
         print("Embryon artifacts are current")
     else:
         for target, data in outputs.items():
+            target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
 
 

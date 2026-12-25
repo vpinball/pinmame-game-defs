@@ -73,5 +73,5 @@ A5J4 source labels: 14 AD0, 15 AD1, 16 AD2, 17 AD3; 7 PD0, 6 PD1, 5 PD2,
 4 PD3; 13 STROBE1; 3 +5V; 12, 11, 2 and 1 GND; 8 KEY; 9 and 10 SPARE.
 A5J3-2 is printed N/U on the board sheet, but the game's W-1192-29c harness routes it
 to A10J1-3. A10 W-1252b has four #921 flasher lamps and one #44 lamp in the A10
-control circuit. The #44 lamp's physical purpose, visibility and socket location are unknown.
+control circuit. The sheets do not say where the #44 lamp is; photographs of the underside do.
 Public 59 is the apron credit indicator. Playfield and backbox letter bits are separate.

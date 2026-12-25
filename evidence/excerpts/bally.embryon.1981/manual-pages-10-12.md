@@ -1,6 +1,6 @@
 # Embryon adjustments: manual PDF pages 10–12
 
-Transcribed in a separate Terra session and checked cell by cell by the primary curator
+Transcribed in one pass and checked cell by cell in a second one
 against the native page scans, including all 32 dense pricing rows. `∅` denotes a
 genuinely blank printed cell. The normalized table joins the two printed halves of
 the center-chute table without changing their switch order.

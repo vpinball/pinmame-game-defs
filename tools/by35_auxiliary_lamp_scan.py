@@ -69,6 +69,13 @@ GAMES = {
 		"flashgfa": (("834-23_2.732", 0x0C7A0D91), ("7526fn.u6", 0x00258A56)),
 		"flashgva": (("834-23_2.732", 0x0C7A0D91), ("7526fn.u6", 0x00258A56)),
 	},
+	"embryon-1981": {
+		"embryon": (("841-06_2.732", 0x80AB18E7), ("720-52_6.732", 0x2A43D9FB)),
+		"embryona": (("841-06_2.732", 0x80AB18E7), ("7526fn.u6", 0x00258A56)),
+		"embryonb": (("embd71u2.bin", 0x8A25D7E9), ("embd71u6.bin", 0x20A3B3CE)),
+		"embryonc": (("embd78u2.bin", 0x7B399975), ("embd78u6.bin", 0xAA623412)),
+		"embryond": (("embd78u2.bin", 0x7B399975), ("embd79u6.bin", 0x5742794C)),
+	},
 	"fathom-1981": {
 		"fathom": (("842-08_2.732", 0x1180F284), ("720-53_6.732", 0xC2E92F80)),
 		"fathoma": (("842-08_2.732", 0x1180F284), ("7536fn.u6", 0x5C892AF6)),

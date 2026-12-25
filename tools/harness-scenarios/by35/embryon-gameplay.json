@@ -1,0 +1,664 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "initial_switches": [
+    {
+      "switch": 5,
+      "state": 1
+    },
+    {
+      "switch": 8,
+      "state": 1
+    }
+  ],
+  "notes": "Embryon whole-ball exercise: each playfield switch in turn, the three drop banks with their targets held down until the reset, letters to the saucer lock, its release by the single drop's back target, Flipsave, a drain and a tilt. Switches 8, 4, 17 and 20-27 are held by the host as the ball or the target would; no physical timing is inferred. One scenario for embryon, embryona, embryonb, embryonc and embryond.",
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot stabilization",
+      "seconds": 25
+    },
+    {
+      "type": "pulse",
+      "label": "coin 1",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "label": "coin 2",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "label": "start with one ball in the outhole and one beside it",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "served ball leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "waiting ball leaves the contact beside the outhole",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 0.1
+    },
+    {
+      "type": "set_switch",
+      "label": "waiting ball rolls into the outhole",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "spinner",
+      "switch": 18,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "10 point rebound",
+      "switch": 1,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "rollover button",
+      "switch": 2,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "top centre rollover",
+      "switch": 19,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "right slingshot",
+      "switch": 35,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "left slingshot",
+      "switch": 36,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "right bottom bumper",
+      "switch": 37,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "right top bumper",
+      "switch": 38,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "left bottom bumper",
+      "switch": 39,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "left top bumper",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "lane 1",
+      "switch": 23,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "lane 2",
+      "switch": 24,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "top centre rollover after lanes 1 and 2",
+      "switch": 19,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "set_switch",
+      "label": "top drop target 20 down",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.6
+    },
+    {
+      "type": "set_switch",
+      "label": "top drop target 21 down",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.6
+    },
+    {
+      "type": "set_switch",
+      "label": "top drop target 22 down: bank complete",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "top drop target 20 up",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.2
+    },
+    {
+      "type": "set_switch",
+      "label": "top drop target 21 up",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.2
+    },
+    {
+      "type": "set_switch",
+      "label": "top drop target 22 up",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.2
+    },
+    {
+      "type": "set_switch",
+      "label": "left drop target 25 down",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 0.6
+    },
+    {
+      "type": "set_switch",
+      "label": "left drop target 26 down",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0.6
+    },
+    {
+      "type": "set_switch",
+      "label": "left drop target 27 down: bank complete",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "left captive ball target behind the open bank",
+      "switch": 28,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "set_switch",
+      "label": "left drop target 25 up",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0.2
+    },
+    {
+      "type": "set_switch",
+      "label": "left drop target 26 up",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0.2
+    },
+    {
+      "type": "set_switch",
+      "label": "left drop target 27 up",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.2
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target down",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "back target opens the circuit",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.15
+    },
+    {
+      "type": "set_switch",
+      "label": "back target restores the circuit",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target raised",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "label": "round 1: outside target 29",
+      "switch": 29,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 1: outside target 30",
+      "switch": 30,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 1: outside target 31",
+      "switch": 31,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 1: outside target 32",
+      "switch": 32,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 1: right inside target",
+      "switch": 33,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 1: left inside target",
+      "switch": 34,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 2: outside target 29",
+      "switch": 29,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 2: outside target 30",
+      "switch": 30,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 2: outside target 31",
+      "switch": 31,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 2: outside target 32",
+      "switch": 32,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 2: right inside target",
+      "switch": 33,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 2: left inside target",
+      "switch": 34,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 3: outside target 29",
+      "switch": 29,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 3: outside target 30",
+      "switch": 30,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 3: outside target 31",
+      "switch": 31,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 3: outside target 32",
+      "switch": 32,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 3: right inside target",
+      "switch": 33,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 3: left inside target",
+      "switch": 34,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 4: outside target 29",
+      "switch": 29,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 4: outside target 30",
+      "switch": 30,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 4: outside target 31",
+      "switch": 31,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 4: outside target 32",
+      "switch": 32,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 4: right inside target",
+      "switch": 33,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "round 4: left inside target",
+      "switch": 34,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "set_switch",
+      "label": "ball enters the saucer with the lock lit",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "second ball leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "right flipper button with a ball in the saucer",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target down with a ball in the saucer",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "back target opens with a ball in the saucer",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.15
+    },
+    {
+      "type": "set_switch",
+      "label": "back target restores with a ball in the saucer",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 7
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target raised after the release",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "saucer empty",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "label": "lane A",
+      "switch": 12,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "lane B",
+      "switch": 13,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "right outlane with Flipsave lit",
+      "switch": 14,
+      "hold_ms": 100,
+      "settle_s": 1
+    },
+    {
+      "type": "set_switch",
+      "label": "right flipper button held during Flipsave",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.05
+    },
+    {
+      "type": "set_switch",
+      "label": "right flipper matrix contact held during Flipsave",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "right flipper matrix contact released",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0.05
+    },
+    {
+      "type": "set_switch",
+      "label": "right flipper button released",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "wait",
+      "label": "Flipsave runs out",
+      "seconds": 7
+    },
+    {
+      "type": "pulse",
+      "label": "left outlane",
+      "switch": 15,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "set_switch",
+      "label": "first ball drains into the outhole",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 2
+    },
+    {
+      "type": "set_switch",
+      "label": "second ball stops beside the outhole",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 12
+    },
+    {
+      "type": "set_switch",
+      "label": "next ball leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "waiting ball leaves the contact, ball 2",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 0.1
+    },
+    {
+      "type": "set_switch",
+      "label": "waiting ball in the outhole, ball 2",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "lane A, ball 2",
+      "switch": 12,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "rebound, ball 2",
+      "switch": 1,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "pulse",
+      "label": "tilt contact 1",
+      "switch": 7,
+      "hold_ms": 100,
+      "settle_s": 0.7
+    },
+    {
+      "type": "pulse",
+      "label": "tilt contact 2",
+      "switch": 7,
+      "hold_ms": 100,
+      "settle_s": 0.7
+    },
+    {
+      "type": "pulse",
+      "label": "tilt contact 3",
+      "switch": 7,
+      "hold_ms": 100,
+      "settle_s": 0.7
+    },
+    {
+      "type": "pulse",
+      "label": "tilt contact 4",
+      "switch": 7,
+      "hold_ms": 100,
+      "settle_s": 0.7
+    },
+    {
+      "type": "pulse",
+      "label": "bumper after the tilt",
+      "switch": 37,
+      "hold_ms": 100,
+      "settle_s": 0.9
+    },
+    {
+      "type": "set_switch",
+      "label": "left flipper button after the tilt",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "left flipper button released after the tilt",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "tilted ball drains beside the outhole",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 6
+    }
+  ]
+}

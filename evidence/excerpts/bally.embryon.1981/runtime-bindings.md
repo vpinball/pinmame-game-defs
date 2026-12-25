@@ -29,4 +29,5 @@ The address latches are updated separately at `by35.c:261` and `277`. A9's physi
 selector 7 has no SCR on any group, so public 72/88/104/120 are transport captures on
 a physically blank decoder row. Their startup and normal-operation activity is not
 a diagnostic-only lamp sweep. The retained non-service traces also activate N/U
-outputs 52/63/117; their firmware use has not been established, so they remain unknown.
+outputs 52/63/117: they change together with whole groups of fitted lamps, which
+`tools/seeds/bally/embryon-1981-gameplay.json` counts.
