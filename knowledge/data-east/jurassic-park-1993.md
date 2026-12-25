@@ -2,9 +2,8 @@
 
 This definition describes the production machine (IPDB 1343, model 500-5520-01, DataEast/Sega Version 3 CPU board, 128x32 dot-matrix
 display, DE2S sound) and all six pinned drivers: the production 5.13 set and its 3.05, 3.07, 5.01, German 5.01 and unofficial 6.00
-siblings, which share one game-data declaration and one wiring. It is partial: the I/O contract, names, wiring, polarity, mechanisms and
-runtime behaviour are enumerated and evidenced; the fitted GI sockets, the raw printer bits and the validation of every spatial placement
-are not.
+siblings, which share one game-data declaration and one wiring. It is partial for one reason: the places of the two switches on the subway below the
+board, 59 and 60, are only observed. Everything else, the I/O contract, names, wiring, polarity, mechanisms, runtime behaviour and the other placements, is settled.
 
 ## What the ROM itself proves
 
@@ -34,16 +33,21 @@ contact at the release position; the table starts 9-14 closed. 41 and 42 are the
 read-only copies of the host buttons 84 and 82, which a consumer must drive instead. The upper right flipper shares the right button and has no ROM output, EOS or button.
 
 Outputs 1-9 are left-set coils and 25-32 their right-set flash banks: drives 1-8 share transistors and the PPB left/right relay (public 10) routes
-them. Each right-set bank draws four bulbs; the manual's printed bulb text, the ROM's own names (4-ORBIT, 3-POPS 1-TREX, TOP RGT. RMP 1.3.5) and the
-table agree on where they are, except that the ROM counts one raptor-pit bulb fewer than the schematic in bank 1R. Only their playfield bulbs are placed. Output 11 is a physical general-illumination relay (K-1): asserting it cuts GI, although
+them. The schematic draws four bulbs in every right-set bank, and the printed bulb text, the ROM's own names (4-ORBIT, 3-POPS 1-TREX, TOP RGT. RMP 1.3.5) and the
+board's holes agree on where they are, except in bank 1R: it has two bulbs in the raptor pit and one insert bulb, as the ROM counts them and the board and the location drawing show. The
+fourth bulbs of 4R and 5R stand under the red domes in the rear corners. Only playfield bulbs are placed. Output 11 is a physical general-illumination relay (K-1): asserting it cuts GI, although
 PinMAME models it as a reversed #44 6.3 VAC brightness output. The manual fuses four 6.3 VAC GI strings (F1 Playfield, F2 Backbox Door & Speaker Panel, F3 Playfield
-& Coin Door, F4 Backbox Door) but gives no socket count. Outputs 12-15 are the T-Rex direction and motor relays and 13 the jaw coil; 16 is the trough lock-out; 17-21 the turbo
+& Coin Door, F4 Backbox Door). On the playfield, wired undersides show a violet string at the rear and right and a yellow one at the front, together 31 sockets, and two spotlights stand above
+the board: one on the gate over the right ramp's entrance, one on the T-Rex paddock's box. Outputs 12-15 are the T-Rex direction and motor relays and 13 the jaw coil; 16 is the trough lock-out; 17-21 the turbo
 bumpers and slingshots, and 22 the cabinet shaker. Output 23 is the game-on / switched-solenoid enable, 24, 33-36 and 50 dead addresses, 45-48 PinMAME's synthetic flipper
-states (only while 23 is on), 49 the shared simulator output and 51-64 return zero. The raw printer bits 37-44 are published but never observed and the manual documents no printer.
+states (only while 23 is on), 49 the shared simulator output and 51-64 return zero. Outputs 37-44 are the CPU board's printer port. The ROM can print its audits
+(Adjustment 53, PRINTER INTERFACE), but it sends a character only when a printer reports ready, and PinMAME models no such signal, so these lines stay 0.
 
 Lamps 1-64 are all fitted. The credit button lamp (9) is in the cabinet; 1, 10, 19, 28, 46, 55 and 64 print (2 Bulbs); 31, 32 and 62 are the turbo-bumper bulbs; 41-45 spell CHAOS.
 The retained table lights 31, 32 and 62 from the bumper solenoids as an effect, drives lamps through Controller.ChangedLamps with nFadeL/nFadeLm twins for glow, and models only a coloured
-glow for the left, center and right scoop and gate lamps (17, 18, 33, 34, 57, 58, 46), which therefore have no placement.
+glow for the scoop and gate lamps. On a real machine each scoop has two capped bulbs on its bracket, one above the other (left 18 over 17, center 34 over 33, right 58 over 57). The owners' machines
+differ in which cap is green on the right scoop, so tell the two apart by height. Lamp 46 is a pair on the gate over the right ramp's entrance. The second bulb of 37 stands on the T-Rex paddock's box, and the
+second bulb of 10 in a hole at the rear that it shares with a flash lamp of bank 8R. The four arch lamps 2, 47, 48 and 60 stand on a raised arch over the left return lane.
 
 ## Recreation notes
 
@@ -81,7 +85,7 @@ Ball Eject Assy (Saucer) 500-5664-00, coil 24-940 (090-5636-02); ROM TOP RGT EJE
 
 ## Right vertical up-kicker
 
-Super VUK 500-5116-04 with coil 23-800 (090-5001-01) and micro switch 180-5064-00 (the ROM calls the coil RIGHT VUK 50V and the schematic wires it at the 50 V J7 connector). The Laser Kick Test fires it, twice, when 61 closes.
+Super VUK 500-5116-04 with coil 23-800 (090-5001-01) and micro switch 180-5064-00 (the ROM calls the coil RIGHT VUK 50V and the schematic wires it at the 50 V J7 connector). It lifts the balls that the subway brings from the T-Rex and the right scoop. The Laser Kick Test fires it, twice, when 61 closes.
 
 ## Raptor pit kicker
 
@@ -89,11 +93,11 @@ Kickback Assy 500-5081-00 (coil 23-800 per its unique-parts page) is the raptor 
 
 ## Right ramp and diverter
 
-Diverter Plunger & Crank Arm Assembly 500-5661-00 (coil 27-1500, 090-5004-02) with the 515-5781-00 diverter arm steers balls at the right ramp, whose enter (33) and exit (34) switches count shots. The retained table drops the diverter's collision wall and rotates its arm while the coil is on. The ramp switches report ball passage, not diverter position; no home or limit sensor is fitted in the switch chart.
+Diverter Plunger & Crank Arm Assembly 500-5661-00 (coil 27-1500, 090-5004-02) with the 515-5781-00 diverter arm steers balls at the right ramp, whose enter (33) and exit (34) switches count shots. The retained table drops the diverter's collision wall and rotates its arm while the coil is on. The ramp switches report ball passage, not diverter position. Switch 33 is worked by a wire loop that swings in the ramp's entrance and 34 sits on a metal strap over the ramp's channel at its exit. No home or limit sensor is fitted in the switch chart.
 
-## Gravity scoop exits (T-Rex trough and right scoop)
+## Subway from the T-Rex and the right scoop to the right up-kicker
 
-Switches 59 (T.Rex Trough) and 60 (Right Scoop Trough), both part 180-5057-00, sit in exit paths. Closing either in the Laser Kick Test fired no coil, and the retained table only pulses them as a ball passes.
+Under Chute Assembly 500-5668-00 (printed page 69) is a clear plastic channel below the board. It starts under the T-Rex, where the Ball Hopper 515-5808-00 stands over its end, takes a side arm from the right scoop's hole and ends at the right up-kicker (switch 61, coil 5). Two micro switch assemblies 500-5442-00 with wire levers sit on it: 59 (T.Rex Trough) near the T-Rex end and 60 (Right Scoop Trough) in the side arm, both listed as part 180-5057-00. Balls roll through by gravity: closing either switch in the Laser Kick Test fired no coil, and the retained table only pulses them as a ball passes.
 
 ## Mosquito captive ball
 
@@ -141,4 +145,8 @@ Third flipper, coil 090-5041-00 (25-1800, BLK-YEL at flipper board CN2-1,2; the 
 
 ## Evidence and remaining work
 
-Factory transcriptions and crops: evidence/excerpts/data-east/jurassic-park-1993/. Exact object locators and hashes: tools/jurassic_park_geometry.json. Runtime readings, hashes and expected transitions: tools/jurassic_park_runtime.json, with the reusable scenarios tools/harness-scenarios/data-east/jupk-513-*.json and the DMD title adapter tools/jurassic_park_harness.py. Complete originals, extraction manifests, ROM inventory, fresh-state traces and native renders remain under the external working root. Remaining: the fitted GI sockets; the raw printer bits; a callout check or second table to validate the placements; the seven trough contacts' positions.
+Factory transcriptions and crops: evidence/excerpts/data-east/jurassic-park-1993/. Positions: reports/spatial/data-east/jurassic-park-1993.md, with the photo register and cameras in tools/seeds/data-east/jurassic-park-1993-photo-register.json and jurassic-park-1993-photo-cameras.json beside it. Runtime readings, hashes and expected transitions: tools/jurassic_park_runtime.json and tools/jurassic_park_printer.json, with the reusable scenarios tools/harness-scenarios/data-east/jupk-513-*.json and the DMD title adapter tools/jurassic_park_harness.py. Complete originals, extraction manifests, ROM inventory, fresh-state traces and native renders remain under the external working root.
+
+Remaining: the places of switches 59 and 60. Two machines' undersides show them on the clear subway, but nearly from the same side, so the photographs cannot give their height. With the height from the factory drawing, each picture puts switch 60 up to 0.026 from the published place, a little over the limit of 0.025. A sharp picture of the underside's rear half from another side, with the subway fitted, would settle both.
+
+The retained table draws three switches in the wrong place: 59 in the middle of the right half instead of beside the T-Rex, 33 in front of the ramp's entrance gate and 34 about 0.03 from the strap at the ramp's exit.

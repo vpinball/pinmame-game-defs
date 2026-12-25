@@ -18,6 +18,10 @@ Ball Eject Assy (Saucer) 500-5664-00: 090-5636-02 24-940 COIL, sleeve 260-0004-0
 
 1 Shooter Gun Assy. 500-5673-00; 14 Push Button Switch 180-0028-00; 15 Left Flipper Leaf Switch 180-5048-01; 15a Right Flipper Leaf Switch * 180-5122-00 (* not shown); 17 Plumb Bob Tilt Assembly 500-5023-00; 25 S.S.Flipper P.C.B. 520-5033-02.
 
+## PDF 95-96 / printed page 69: Under Chute Assembly 500-5668-00
+
+One drawing over two pages, with a side view of each end: 515-5808-00 Ball Hopper Under Ramp Assy.; 237-5809-00 (2) #6 x 1/2 Ph. Truss, printed at both ends; 500-5442-00 (2) Micro Switch Assy.; 249-5011-00 1/8 x 5/16 Brass Rivet; 040-5002-00 (2) Tie Holder; 040-5001-02 (2) Tie; 036-5305-00-20 Cable Assy.; 830-5451-20 Butyrate; 545-5127-00 Under Chute Plastic. One switch is drawn near the hopper's end, the other in the side arm.
+
 ## PDF 97-98 / printed page 70: Dino Assembly BOM
 
 1 041-5025-00 5VDC MOTOR-MULTI; 4 180-5040-00 MICRO SWITCH (4); 19 041-5026-00 BOWMAN 11 RPM 24 VAC; 24 535-6641-00 DINO JAW; 25 535-6643-00 DINO NECK; 29 090-5034-00 COIL-25-1240; 32 530-5013-01 PLUNGER; 39 180-5123-00 MICRO SWITCH ROLLER; 42 036-5300-00 DINO BASE CABLE; 43 036-5304-00 UP-DOWN CABLE.

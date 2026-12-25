@@ -1,0 +1,188 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jupk_513",
+  "notes": "Fresh empty CMOS. Adjustment 53 PRINTER INTERFACE prints the audits when Start is pressed; the printer data port (PIA2 port B, published at public solenoids 37-44 by the S11_PRINTERLINE flag) is watched for the ROM's writes. No printer answers the ROM's ready handshake in PinMAME.",
+  "watch_switches": [
+    -7,
+    -6,
+    3
+  ],
+  "actions": [
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "Black press 1 with the Green input low (FORWARD), toward the audits"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "Black press 2 with the Green input low (FORWARD), toward the audits"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "Black press 3 with the Green input low (FORWARD), toward the audits"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "hold the Green input high (REVERSE) so Black steps backwards"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "ADJUSTMENT 53 PRINTER INTERFACE"
+      ],
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "max_pulses": 20,
+      "label": "step backwards from the audits into the adjustments until Adjustment 53"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 300,
+      "settle_s": 0.2,
+      "snapshot_while_held": true,
+      "label": "Adjustment 53: press Start to print"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print, wait 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print, wait 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print, wait 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print, wait 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print, wait 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print, wait 6"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print, wait 7"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print, wait 8"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print, wait 9"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print, wait 10"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print, wait 11"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print, wait 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 300,
+      "settle_s": 0.2,
+      "snapshot_while_held": true,
+      "label": "Adjustment 53: press Start to print again"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print again, wait 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print again, wait 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print again, wait 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print again, wait 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print again, wait 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print again, wait 6"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print again, wait 7"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print again, wait 8"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print again, wait 9"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print again, wait 10"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print again, wait 11"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "Adjustment 53: press Start to print again, wait 12"
+    }
+  ]
+}

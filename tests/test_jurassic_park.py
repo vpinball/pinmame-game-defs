@@ -20,7 +20,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 import curate_jurassic_park as curator
 import jurassic_park_data as data
 import jurassic_park_harness as harness
+import jurassic_park_printer as printer
 import jurassic_park_runtime as runtime
+import jurassic_park_spatial as spatial
 
 KEY = "data-east.jurassic-park.1993"
 SCENARIOS = ["active-switch-test", "lamp-test", "coil-cycle", "coil-cycle-trex-homed", "laser-kick-test", "trex-test"]
@@ -55,14 +57,12 @@ class JurassicParkTests(unittest.TestCase):
         self.assertEqual((128, 32, 0), tuple(self.machine["displays"][0][k] for k in ["width", "height", "controller_index"]))
         self.assertEqual("0x4000", self.machine["controller"]["hardware_generation"])
         self.assertEqual("partial", self.machine["coverage"]["status"])
-        self.assertEqual({"output_semantics", "spatial_placement", "unresolved_conflicts"}, set(self.machine["coverage"]["missing"]))
-        self.assertEqual(["conflict.flash-bank-1r-bulb-count"], [c["id"] for c in self.machine["conflicts"]])
-        self.assertIn("Resolution path:", self.machine["conflicts"][0]["description"])
-        self.assertEqual("unresolved", self.machine["conflicts"][0]["status"])
+        self.assertEqual(["spatial_placement"], self.machine["coverage"]["missing"])
+        self.assertEqual([], self.machine["conflicts"])
         self.assertFalse((ROOT / "machines/author-ready/data-east/jurassic-park-1993.json").exists())
         self.assertEqual([], validate_machine(self.machine, ROOT))
         catalog = {m["id"]: m for m in load_json(ROOT / "catalog/pinmame.json")["machines"]}
-        self.assertEqual(81, catalog[KEY]["completion_score"])
+        self.assertEqual(94, catalog[KEY]["completion_score"])
 
     def test_complete_outer_namespaces_and_precise_dispositions(self):
         self.assertEqual(set(range(1, 65)) | {-7, -6} | set(range(81, 89)), set(self.switches))
@@ -73,9 +73,9 @@ class JurassicParkTests(unittest.TestCase):
         self.assertEqual({8, 28, 30, 51, 54, 62}, {n for n in range(1, 65) if self.switches[n]["availability"] == "unused"})
         self.assertEqual({82, 84}, {n for n in range(81, 89) if self.switches[n]["availability"] == "used"})
         self.assertTrue(all(d["availability"] == "used" for d in self.lamps.values()))
-        self.assertEqual({24, 33, 34, 35, 36, 49, 50, *range(51, 65)},
+        self.assertEqual({24, *range(33, 45), 49, 50, *range(51, 65)},
                          {n for n, d in self.solenoids.items() if d["availability"] == "unused"})
-        self.assertEqual(set(range(37, 45)), {n for n, d in self.solenoids.items() if d["availability"] == "unknown"})
+        self.assertEqual([], [n for n, d in self.solenoids.items() if d["availability"] == "unknown"])
         self.assertEqual({23, 45, 46, 47, 48}, {n for n, d in self.solenoids.items() if d["kind"] == "virtual" and d["availability"] == "used"})
 
     def test_switch_and_lamp_labels_follow_the_factory_tables_and_the_rom(self):
@@ -93,7 +93,7 @@ class JurassicParkTests(unittest.TestCase):
                          [data.LAMP_NAMES[n - 1] for n in (6, 20, 30, 48, 50)])
         self.assertEqual("Credit Button", self.lamps[9]["label"])
         self.assertEqual(data.TWO_BULB_LAMPS | {37}, {n for n, d in self.lamps.items() if d["physical"]["quantity"] == 2})
-        self.assertEqual(1, len(self.lamps[37]["spatial"]["placements"]))
+        self.assertEqual(2, len(self.lamps[37]["spatial"]["placements"]))
         self.assertIn("two separate 37 locations", self.lamps[37]["physical"]["notes"])
 
     def test_matrix_wiring_is_complete_and_keyed(self):
@@ -161,56 +161,100 @@ class JurassicParkTests(unittest.TestCase):
                           8: "090-5001-01", 9: "090-5001-01", 13: "090-5034-00", 16: "090-5034-00", 17: "090-5001-00",
                           18: "090-5001-00", 19: "090-5001-00", 20: "090-5001-02", 21: "090-5001-02"},
                          {n: d["physical"]["part_number"] for n, d in self.solenoids.items() if n <= 22 and "part_number" in d["physical"]})
-        self.assertEqual({"relay"}, {self.solenoids[n]["kind"] for n in (10, 11, 12, 14, 15)})
+        self.assertEqual({"relay"}, {self.solenoids[n]["kind"] for n in (10, 12, 14, 15)})
         self.assertEqual("motor", self.solenoids[22]["kind"])
         self.assertEqual({f"relationship.mux-{n}" for n in range(25, 33)}, {r["id"] for r in self.machine["relationships"] if "mux" in r["id"]})
         self.assertTrue(all(r["source"] == self.solenoids[10]["id"] for r in self.machine["relationships"] if "mux" in r["id"]))
+        self.assertEqual("gi", self.solenoids[11]["kind"])
         self.assertIn("reversed #44 6.3 VAC", self.solenoids[11]["physical"]["notes"])
         self.assertIn("F1 Playfield, F2 Backbox Door & Speaker Panel, F3 Playfield & Coin Door, F4 Backbox Door", self.solenoids[11]["physical"]["notes"])
 
-    def test_flash_banks_have_four_bulbs_and_only_playfield_bulbs_are_placed(self):
-        placed = {n: len(self.solenoids[n].get("spatial", {}).get("placements", [])) for n in range(25, 33)}
-        self.assertEqual({25: 1, 26: 1, 27: 4, 28: 3, 29: 3, 30: 1, 31: 4, 32: 1}, placed)
-        self.assertTrue(all(self.solenoids[n]["physical"]["quantity"] == 4 for n in range(25, 33)))
-        for n in range(25, 33):
-            for placement in self.solenoids[n]["spatial"]["placements"]:
-                self.assertEqual(("emitter", "observed"), (placement["role"], placement["provenance"]["status"]))
+    @staticmethod
+    def places(device: dict) -> list:
+        return [(p["x"], p["y"]) for p in device["spatial"]["placements"]]
 
-    def test_geometry_is_per_object_not_glow_or_flasher_sprite(self):
-        allowed_primitives = {"TrexPlastic", "TrexJaw"}
-        for name, obj in curator.GEOMETRY["objects"].items():
-            if obj["type"] == "Primitive":
-                self.assertIn(name, allowed_primitives)
-            self.assertNotEqual("Flasher", obj["type"])
-            self.assertEqual([round(obj["raw_xy"][0] / 952, 6), round(obj["raw_xy"][1] / 2162, 6)], obj["xy"], name)
-            self.assertTrue(all(0 <= v <= 1 for v in obj["xy"]), name)
-        for name, obj in curator.GEOMETRY["objects"].items():
-            if obj["type"] == "Light":
-                light = obj["light"]
-                # A bulb is an insert sprite or a modelled bulb mesh with a small falloff; never a glow or halo light.
-                self.assertTrue(light["image"] in {"PlayfieldLights", "JurassicParkRedraw-4", "pf0"} or light["show_bulb_mesh"], name)
-                self.assertLessEqual(light["falloff_radius"], 160.0, name)
-        self.assertEqual(2, len(self.lamps[55]["spatial"]["placements"]))
-        self.assertEqual(2, len(self.lamps[1]["spatial"]["placements"]))
-        self.assertEqual({17, 18, 33, 34, 46, 57, 58}, {n for n, d in self.lamps.items() if "spatial" not in d})
-        self.assertEqual("cabinet_or_service", self.lamps[9]["spatial"]["reason"])
-        self.assertTrue(all("spatial" not in self.switches[n] for n in range(9, 16)))
-        for switch, coil in ((43, 20), (44, 21)):
-            self.assertEqual([(p["x"], p["y"]) for p in self.solenoids[coil]["spatial"]["placements"]],
-                             [(p["x"], p["y"]) for p in self.switches[switch]["spatial"]["placements"]])
-        self.assertTrue(all(p["provenance"]["status"] == "observed" for d in self.machine["inputs"] + self.machine["outputs"]
-                            for p in (d.get("spatial") or {}).get("placements", [])))
+    def test_flash_banks_count_every_bulb_and_place_those_on_the_playfield(self):
+        self.assertEqual({25: 2, 26: 3, 27: 4, 28: 4, 29: 4, 30: 3, 31: 4, 32: 2}, {n: len(self.places(self.solenoids[n])) for n in range(25, 33)})
+        self.assertEqual({25: 3, **{n: 4 for n in range(26, 33)}}, {n: self.solenoids[n]["physical"]["quantity"] for n in range(25, 33)})
+        self.assertIn("are a misprint", self.solenoids[25]["physical"]["notes"])
+        # One hole at the rear holds a flash lamp of bank 8R and the second bulb of lamp 10.
+        self.assertIn(self.places(self.lamps[10])[1], self.places(self.solenoids[32]))
+
+    def test_illumination_places_every_playfield_bulb(self):
+        gi = self.solenoids[11]
+        self.assertEqual(33, gi["physical"]["quantity"])
+        self.assertEqual([f"device.gi.emitter-{n}" for n in range(1, 34)], [p["id"] for p in gi["spatial"]["placements"]])
+        self.assertEqual({"emitter"}, {p["role"] for p in gi["spatial"]["placements"]})
+        self.assertEqual(33, len(set(self.places(gi))))
+
+    def test_only_the_subway_switches_stay_observed(self):
+        open_ids = {p["id"] for d in self.machine["inputs"] + self.machine["outputs"] for p in d["spatial"].get("placements", []) if p["provenance"]["status"] != "validated"}
+        self.assertEqual({"switch.t-rex-trough.sensor-sw59", "switch.right-scoop-trough.sensor-sw60"}, open_ids)
+        self.assertEqual({"observed"}, {self.switches[n]["spatial"]["status"] for n in (59, 60)})
         report = load_json(ROOT / "reports/spatial/data-east/jurassic-park-1993.json")
         self.assertEqual("pinmame-spatial-blockers", report["format"])
-        self.assertEqual(curator.report(self.machine), report)
+        self.assertEqual(open_ids, {row["placement_id"] for row in report["unresolved"]})
+        self.assertTrue(all("Resolution path:" in row["reason"] for row in report["unresolved"]))
+        subway, limit = report["raised"]["subway"], report["raised"]["limit"]
+        # One photograph alone puts 60 too far away; 59 keeps the limit, but no rule covers a height taken from a drawing.
+        self.assertGreater(max(subway["60"]["worst"].values()), limit)
+        self.assertLessEqual(max(subway["59"]["worst"].values()), limit)
 
-    def test_trex_sensors_and_controls_project_onto_the_toy_pivot(self):
-        pivot = curator.OBJECTS["TrexPlastic"]["xy"]
-        for n in data.TREX_TEST_LABELS:
-            self.assertEqual([pivot], [[p["x"], p["y"]] for p in self.switches[n]["spatial"]["placements"]])
-        for n in (12, 14, 15):
-            self.assertEqual([pivot], [[p["x"], p["y"]] for p in self.solenoids[n]["spatial"]["placements"]])
-        self.assertEqual(curator.OBJECTS["TrexJaw"]["xy"], [self.solenoids[13]["spatial"]["placements"][0][k] for k in ("x", "y")])
+    def test_raised_parts_keep_the_limit_under_every_lens(self):
+        report = load_json(ROOT / "reports/spatial/data-east/jurassic-park-1993.json")
+        raised = report["raised"]
+        self.assertEqual(0.025, raised["limit"])
+        for row in raised["placements"]:
+            if row["part"] in raised["stability"]:
+                self.assertEqual("validated", row["status"])
+                self.assertLessEqual(raised["stability"][row["part"]]["worst"], raised["limit"], row["part"])
+        self.assertEqual({17, 18, 33, 34, 57, 58, 46, 37, 2, 47, 48, 60}, {row["address"] for row in raised["placements"] if row["group"] == "lamp"})
+        for top, bottom in ((18, 17), (34, 33), (58, 57)):
+            part = {row["address"]: row["part"] for row in raised["placements"] if row["group"] == "lamp"}
+            self.assertGreater(raised["parts"][part[top]]["height"], raised["parts"][part[bottom]]["height"])
+        self.assertEqual({"33", "34", "59"}, set(raised["table_objects_elsewhere"]))
+
+    def test_published_placements_keep_their_ids(self):
+        ids = [p["id"] for d in self.machine["inputs"] + self.machine["outputs"] for p in d["spatial"].get("placements", [])]
+        self.assertEqual((194, 194), (len(ids), len(set(ids))))
+        for expected in ("switch.shooter-lane.sensor-swpls", "device.trough-release.effect-ballrelease", "device.t-rex-mouth.effect-trex-jaw", "device.flasher-6-middle-left.emitter-l6ra",
+                         "lamp.outputs-55.emitter-l55a", "switch.right-vuk.sensor-vuk"):
+            self.assertIn(expected, ids)
+        front_left = next(p for p in self.solenoids[30]["spatial"]["placements"] if p["id"].endswith("-l6ra"))
+        self.assertGreater(front_left["y"], 0.6)
+        self.assertEqual("cabinet_or_service", self.lamps[9]["spatial"]["reason"])
+
+    def test_ball_trough_runs_from_the_left_to_the_staged_ball(self):
+        row = [self.places(self.switches[n])[0] for n in range(9, 16)]
+        self.assertEqual(sorted(row), row)
+        self.assertEqual(self.places(self.switches[15]), self.places(self.solenoids[2]))
+
+    def test_parts_of_one_mechanism_share_their_place(self):
+        for switch, coil in ((43, 20), (44, 21), (45, 17), (46, 18), (47, 19), (35, 4), (55, 7), (56, 1), (61, 5), (29, 9)):
+            self.assertEqual(self.places(self.switches[switch]), self.places(self.solenoids[coil]))
+        toy = {place for n in data.TREX_TEST_LABELS for place in self.places(self.switches[n])} | {place for n in (12, 13, 14, 15) for place in self.places(self.solenoids[n])}
+        self.assertEqual(1, len(toy))
+
+    def test_the_camera_seed_refuses_a_change(self):
+        with patch.object(spatial, "CAMERAS_SHA", "f" * 64):
+            with self.assertRaisesRegex(RuntimeError, "absent or changed"):
+                spatial.camera_seed(ROOT)
+
+    def test_a_subway_place_is_never_validated_by_a_drawings_depth(self):
+        rows = {row["address"]: row for row in spatial.raised_rows(ROOT) if row["group"] == "switch"}
+        self.assertEqual(("observed", "observed"), (rows[59]["status"], rows[60]["status"]))
+        self.assertIn("more than the 0.025 allowed", rows[60]["reason"])
+        self.assertIn("within the 0.025 allowed", rows[59]["reason"])
+
+    def test_printer_lines_never_move(self):
+        record = load_json(ROOT / "tools/jurassic_park_printer.json")
+        self.assertEqual([], record["run"]["printer_lines_that_moved"])
+        self.assertEqual(["PRESS START TO PRINT", "TRANSMITTING DATA", "CHECK CONNECTIONS"], [t["fourth_line"] for t in record["run"]["fourth_line_after_start"]])
+        self.assertEqual({2}, {len(rom["port_b_stores"]) for rom in record["cpu_roms"].values()})
+        self.assertEqual(record["run"]["scenario_sha256"], hashlib.sha256((ROOT / printer.SCENARIO).read_bytes()).hexdigest())
+        for n in printer.LINES:
+            self.assertEqual(("virtual", "unused"), (self.solenoids[n]["kind"], self.solenoids[n]["availability"]))
+            self.assertIn(curator.RT_PRINT, self.solenoids[n]["provenance"]["source_refs"])
 
     def test_runtime_summary_agrees_with_the_definition_tables(self):
         summary = self.runtime
@@ -337,15 +381,15 @@ class JurassicParkTests(unittest.TestCase):
 
     def test_reusable_scenarios_validate_and_the_title_adapter_fails_closed(self):
         schema = load_json(ROOT / "schemas/harness-scenario.schema.json")
-        for name in SCENARIOS:
+        for name in [*SCENARIOS, "printer-interface"]:
             scenario = load_json(ROOT / "tools/harness-scenarios/data-east" / f"jupk-513-{name}.json")
             Draft202012Validator(schema).validate(scenario)
             self.assertEqual("jupk_513", scenario["game"])
         # Direct cabinet writes are only valid with keyboard handling off: the active-switch run uses no named keys at all.
         active = load_json(ROOT / "tools/harness-scenarios/data-east/jupk-513-active-switch-test.json")
         self.assertEqual([], [a for a in active["actions"] if "key" in a])
-        self.assertEqual(19, len(harness.TEMPLATES))
-        self.assertEqual(19, len({digest for _, digest in harness.TEMPLATES.values()}))
+        self.assertEqual(20, len(harness.TEMPLATES))
+        self.assertEqual(20, len({digest for _, digest in harness.TEMPLATES.values()}))
         self.assertEqual("", harness.match_title(bytes(4096), 128, 32))
         self.assertEqual("", harness.match_title(bytes(4096), 128, 64))
         # A bitmap fingerprint ignores the row a line is drawn on and fails when one pixel changes.
@@ -374,13 +418,21 @@ class JurassicParkExternalTests(unittest.TestCase):
     def test_complete_retained_extraction_manual_and_runtime(self):
         curator.verify_external(self.working)
 
+    def test_printer_record_rebuilds_from_the_retained_run(self):
+        roms = Path(os.environ.get("PINMAME_ROMS_ROOT", "L:/Visual Pinball/VPinMAME/roms"))
+        if not all((roms / f"{driver}.zip").is_file() for driver in printer.CPU_ROMS):
+            self.skipTest("the CPU ROM archives are not available")
+        payload = json.dumps(printer.build(self.working / "review-artifacts" / KEY / "session-20261224" / "runtime", roms), indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+        self.assertEqual(payload.encode(), printer.OUTPUT.read_bytes())
+
     def test_templates_match_their_retained_exploratory_frames(self):
-        explore = self.working / "review-artifacts" / KEY / "session-20261001" / "explore2" / "dmd"
+        artifacts = self.working / "review-artifacts" / KEY
         templates = load_json(ROOT / "tools/jurassic_park_runtime.json")  # force the summary to be loadable
         self.assertTrue(templates)
         for title, (region, digest) in harness.TEMPLATES.items():
             hits = []
-            for path in explore.glob("*-black-*-display-0.pgm"):
+            pattern = "session-20261224/runtime/printer-interface/**/*.pgm" if "PRINTER" in title else "session-20261001/explore2/dmd/*-black-*-display-0.pgm"
+            for path in artifacts.glob(pattern):
                 raw = path.read_bytes()
                 header, _, rest = raw.split(b"\n", 3)[0], None, raw.split(b"\n", 3)[3]
                 frame = list(rest[-4096:])

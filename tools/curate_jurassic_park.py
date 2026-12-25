@@ -1,8 +1,7 @@
 """Deterministic, game-scoped curation of Data East Jurassic Park (1993).
 
 Factory tables are literal checked transcriptions in jurassic_park_data.py. Geometry is pinned to one
-retained complete extraction (jurassic_park_geometry.json, rebuilt by build_jurassic_park_geometry.py),
-runtime evidence to the retained fresh-state runs (jurassic_park_runtime.json, rebuilt by
+retained complete extraction, and positions come from jurassic_park_spatial.py; runtime evidence to the retained fresh-state runs (jurassic_park_runtime.json, rebuilt by
 jurassic_park_runtime.py). --check regenerates in memory and refuses all drift. External verification
 is separate and explicit; bare CI needs no private files.
 """
@@ -17,6 +16,7 @@ from pathlib import Path
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_bytes
 from pinmame_game_defs.workspace import pinmame_source_at
 from pinmame_flipper_column import flipper_column_inputs, flipper_column_relationships
+import jurassic_park_spatial as placed
 from jurassic_park_data import (
     AUX_COILS, ASSEMBLY_COILS, DIRECT_DRIVES, FLIPPER_CHART, LAMP_COLUMNS, LAMP_LABEL_OVERRIDES,
     LAMP_LIST_NAMES, LAMP_NAMES, LAMP_ROWS, LASER_KICK_PAIRS, LR_DRIVES, ROM_COIL_NAMES, ROM_LAMP_NAMES,
@@ -41,7 +41,9 @@ RT_LAMP = "runtime.jurassic-park.lamp-test"
 RT_COIL = "runtime.jurassic-park.coil-cycle"
 RT_LASER = "runtime.jurassic-park.laser-kick-test"
 RT_TREX = "runtime.jurassic-park.trex-test"
-RUNTIME_REFS = (RT_SWITCH, RT_LAMP, RT_COIL, RT_LASER, RT_TREX)
+RT_PRINT = "runtime.jurassic-park.printer-interface"
+PRINT_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
+TOPIC, MARKET, SCAN = placed.TOPIC, placed.MARKET, placed.SCAN
 REVISION = "8371478a7640f1896dcdf565aed340dc5df989ba"
 PIN_FILES = (
     ("core.h", "9d2fa69f7fa6963adc793b272bb5cbfbf94e929c0d7f6b928b1b02a8ee15b2b3",
@@ -60,7 +62,7 @@ TABLE_FILE = "data-east/jurassic-park-1993/tables/de-1.03-dcd0e2e88abe/Jurassic 
 TABLE_SHA = "dcd0e2e88abe9bf9956e2dba57bd8abd7891a668d49666c22ea0fd2b6e740ba9"
 SCRIPT_SHA = "8d5045162f3ad7011e924b424a12123ffc0fcee49c598a8d6b649cd993e21b8b"
 EXTRACTION_FILES, EXTRACTION_BYTES = 1045, 151666688
-EXTRACTION_MANIFEST = "96b1b1c5488bf15885bf47dfa54920e2e0dd2aeea0a8c23f2fb7c2f596586335"
+EXTRACTION_MANIFEST = placed.GAME.table.manifest_sha256
 CORPUS_SHA = "6bf0baeb0dd7098ec3eee893c6bdd76899a227a8c0c021cdae420940ad7b0a00"
 CORPUS_FILE = "Jurassic Park (Data East 1993)1.03.vbs"
 VPW_SHA = "07d5090461cd2c1f1f0b6e3d71e25a23ad635c10a3b0621dc430afbede510c49"
@@ -71,12 +73,11 @@ CORE_VBS_SHA = "a228644ec9714e32c5c6764254b151dc3ec9df2c438dd5a7ce9e9f324cc56f69
 MANUAL_FILENAME = "Data_East_1993_Jurassic_Park_Manual.pdf"
 MANUAL_SHA = "49857ebbca277bcb2539c289cf0b4077225752d9503027cbfe31b880843145fd"
 TRANSCRIBER = "the curator, 2026-10-01"
-GEOMETRY = load_json(ROOT / "tools/jurassic_park_geometry.json")
 LEGACY = load_json(ROOT / "tools/jurassic_park_legacy.json")
 RUNTIME = load_json(ROOT / "tools/jurassic_park_runtime.json")
 MANUAL_PROVENANCE = load_json(ROOT / "tools/jurassic_park_manual_provenance.json")
 RUNTIME_PROVENANCE = load_json(ROOT / "tools/jurassic_park_runtime_provenance.json")
-OBJECTS = GEOMETRY["objects"]
+PRINTER = load_json(ROOT / "tools/jurassic_park_printer.json")
 TREX_SENSORS = {31, 32, 36, 57, 58}
 UNUSED_SWITCHES = {n for n in range(1, 65) if SWITCH_NAMES[n - 1] == "Not Used"}
 PULSED_SWITCHES = {25, 26, 27, 37, 38, 39, 40, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 59, 60}
@@ -93,17 +94,6 @@ def prov(*refs: str, status: str = "validated") -> dict:
 
 def na(reason: str, *refs: str) -> dict:
     return {"status": "not_applicable", "reason": reason, "provenance": prov(*refs)}
-
-
-def place(identifier: str, role: str, name: str, *refs: str, suffix: str = "") -> dict:
-    obj = OBJECTS[name]
-    return {"id": f"{identifier}.{role}-{(suffix or name).lower()}", "role": role, "space": "playfield",
-            "x": obj["xy"][0], "y": obj["xy"][1], "provenance": prov(*refs, status="observed")}
-
-
-def spatial(identifier: str, role: str, names, *refs: str) -> dict:
-    return {"status": "observed",
-            "placements": [place(identifier, role, name, *(refs or (TABLE, SCRIPT, MANUAL))) for name in names]}
 
 
 def legacy(group: str, address: int, fallback: str) -> tuple[str, list]:
@@ -176,17 +166,6 @@ ROM_DIFFERENCE_NOTES = {
 }
 
 
-def switch_placement(address: int, identifier: str) -> dict | None:
-    if address in TREX_SENSORS:
-        return {"status": "observed", "placements": [{
-            "id": f"{identifier}.sensor-trex-pivot", "role": "sensor", "space": "playfield",
-            "x": OBJECTS[GEOMETRY["mechanisms"]["trex-pivot"]]["xy"][0],
-            "y": OBJECTS[GEOMETRY["mechanisms"]["trex-pivot"]]["xy"][1],
-            "provenance": prov(TABLE, SCRIPT, MANUAL, status="observed")}]}
-    name = GEOMETRY["switches"].get(str(address))
-    return spatial(identifier, "sensor", [name]) if name else None
-
-
 def inputs() -> list:
     records = []
     for address, label in enumerate(SWITCH_NAMES, 1):
@@ -223,7 +202,7 @@ def inputs() -> list:
             physical["notes"] += " " + SWITCH_NOTES[address]
         if address in {9, 10, 11, 12, 13, 14}:
             physical["notes"] += (" Six balls rest on 9-14; the retained table starts them closed (bsTrough.Initsw 0,14,13,12,11,10,9,0, Balls = 6). "
-                                  "No table object models the individual trough contacts, so none is placed.")
+                                  "9 is the switch at the left end of the row and 14 the one beside the staged ball.")
         if address in TREX_SENSORS:
             physical["notes"] += (
                 f" The ROM's T-REX TEST prints ON beside {TREX_TEST_LABELS[address]} when this address is held at 1. "
@@ -231,17 +210,9 @@ def inputs() -> list:
                 "closed (Init_Trex). The ROM's boot T-Rex diagnostic depends on it: with both closed it drives the up/down motor, then "
                 "pulses the rotation motor, jaw and direction relay; with them open it drives the up/down motor for about 3.4 s and "
                 "starts nothing else (coil-cycle and coil-cycle-trex-homed boot events).")
-            physical["notes"] += " Placement projects the sensor onto the T-Rex pivot (TrexPlastic), the toy's fixed object."
         d["physical"] = physical
         if address in CABINET_ONLY:
             d["spatial"] = na("cabinet_or_service", MANUAL, PIN)
-        elif not unused:
-            placement = switch_placement(address, d["id"])
-            if placement:
-                d["spatial"] = placement
-                if address not in TREX_SENSORS:
-                    d["physical"]["notes"] += (f" Geometry anchor: {GEOMETRY['switches'][str(address)]}; it is the object the "
-                                               "script's own handler binds, a sensor location on the named mechanism.")
         if address in {63, 64}:
             d["physical"]["notes"] += (
                 f" ROM-readable copy only; direct writes are overwritten by core_updateSw. A consumer drives host button "
@@ -290,7 +261,6 @@ DIRECT_BY_DRIVE = {row[0]: row for row in DIRECT_DRIVES}
 AUX_BY_COIL = {row[0]: row for row in AUX_COILS}
 HIGH_VOLTAGE_DRIVES = {3, 5, 9}
 RELAY_DRIVES = {10, 11, 12, 14, 15}
-COIL_OBJECT_EFFECTS = {int(n): name for n, name in GEOMETRY["coils"].items()}
 SOLENOID_KIND = {13: "coil", 16: "coil", 22: "motor"}
 
 SOLENOID_NOTES = {
@@ -317,7 +287,9 @@ SOLENOID_NOTES = {
          "playfield GI off and releases it to restore GI, i.e. the relay's asserted state cuts GI. PinMAME models it as "
          "a reversed #44 6.3 VAC brightness output. Detail A of the game illustration shows four 5A slow-blow GI "
          "fuses on the PPB board: F1 Playfield, F2 Backbox Door & Speaker Panel, F3 Playfield & Coin Door, F4 Backbox "
-         "Door; neither the manual nor the table gives a count of fitted GI sockets."),
+         "Door. The undersides of three machines show the playfield's two strings, a violet one at the rear and right and a yellow one at the front, "
+         "with 31 sockets in the board's holes and on the lane guides and slingshots, and photographs of assembled machines show two spotlights above the board. The "
+         "quantity is those 33 playfield bulbs. The backbox and the coin door have further bulbs, which are not counted here."),
     12: ("T-Rex rotation direction relay (ROM: RELAY: MOTOR L/R). The T-REX TEST latches it on for a right-flipper "
          "press and leaves it off for the left; it is only a direction select for motor 15."),
     13: ("T-Rex jaw coil (ROM: T-REX MOUTH); the T-REX TEST pulses it when the launch trigger (41) closes. Dino "
@@ -364,10 +336,7 @@ def coil_device(address: int) -> dict:
                                  "schematic prints coil type 23-840 and no unique-parts page names this assembly.")
         physical["notes"] += " " + SOLENOID_NOTES[address]
         d["physical"] = physical
-        if address in COIL_OBJECT_EFFECTS:
-            d["spatial"] = spatial(d["id"], "effect", [GEOMETRY["coils"][str(address)]])
-            d["physical"]["notes"] += " Placement projects the coil's effect onto its mechanism object, not a winding centre."
-        elif address == 8:
+        if address == 8:
             d["spatial"] = na("cabinet_or_service", MANUAL)
         return d
     if address in DIRECT_BY_DRIVE:
@@ -385,27 +354,11 @@ def coil_device(address: int) -> dict:
         if address in ASSEMBLY_COILS:
             assembly, printed, part = ASSEMBLY_COILS[address]
             d["physical"].update(part_number=part, assembly_part_number=assembly)
-        if address in COIL_OBJECT_EFFECTS:
-            d["spatial"] = spatial(d["id"], "effect", [GEOMETRY["coils"][str(address)]])
-            d["physical"]["notes"] += " Placement projects the coil's effect onto its mechanism object, not a winding centre."
-        elif address in (10, 11):
+        if address == 10:
             d["spatial"] = na("internal_nonvisual", MANUAL, PIN)
-        elif address in (12, 14, 15):
-            d["spatial"] = {"status": "observed", "placements": [{
-                "id": f"{d['id']}.effect-trex-pivot", "role": "effect", "space": "playfield",
-                "x": OBJECTS[GEOMETRY["mechanisms"]["trex-pivot"]]["xy"][0],
-                "y": OBJECTS[GEOMETRY["mechanisms"]["trex-pivot"]]["xy"][1],
-                "provenance": prov(TABLE, SCRIPT, MANUAL, status="observed")}]}
-            d["physical"]["notes"] += " Placement projects the control onto the T-Rex pivot (TrexPlastic), the toy's fixed object."
-        elif address == 13:
-            d["spatial"] = {"status": "observed", "placements": [{
-                "id": f"{d['id']}.effect-trex-jaw", "role": "effect", "space": "playfield",
-                "x": OBJECTS[GEOMETRY["mechanisms"]["trex-jaw"]]["xy"][0],
-                "y": OBJECTS[GEOMETRY["mechanisms"]["trex-jaw"]]["xy"][1],
-                "provenance": prov(TABLE, SCRIPT, MANUAL, status="observed")}]}
-            d["physical"]["notes"] += " Placement is the T-Rex jaw primitive (TrexJaw), the toy the coil moves."
-        elif address in (16,):
-            pass
+        elif address == 11:
+            d["kind"] = "gi"
+            d["physical"]["quantity"] = len(placed.ILLUMINATION) + 2
         return d
     n, name, control, connection, power_wire, power_connection, transistor, coil_type = AUX_BY_COIL[address]
     kind = SOLENOID_KIND.get(address, "coil")
@@ -427,10 +380,7 @@ def coil_device(address: int) -> dict:
     else:
         d["physical"]["assembly_part_number"] = "500-5228-00"
         d["physical"]["notes"] = ("Shaker motor assembly 500-5228-00 on motor board 520-5065-00. " + SOLENOID_NOTES[address])
-    if address in COIL_OBJECT_EFFECTS:
-        d["spatial"] = spatial(d["id"], "effect", [GEOMETRY["coils"][str(address)]])
-        d["physical"]["notes"] += " Placement projects the coil's effect onto its mechanism object, not a winding centre."
-    else:
+    if address == 22:
         d["spatial"] = na("cabinet_or_service", MANUAL)
     return d
 
@@ -444,30 +394,25 @@ def flasher_device(address: int) -> dict:
                    "control_connection": f"CPU {pin} to PPB J1-{n}", "power_wire": "ORG",
                    "power_connection": "PPB J6-4/5 (+32 VR)", "nominal_voltage_v": 32, "voltage_type": "dc"}
     d["physical"] = {
-        "quantity": 4, "location": f"{bulbs.lower()} (printed schematic)",
-        "notes": (f"Right-set bank {drive}R: four bulbs on lead {flash_wire}, supplied from PPB J6-4/5 (+32 VR) through "
+        "quantity": 3 if address == 25 else 4, "location": f"{bulbs.lower()} (printed schematic)",
+        "notes": (f"Right-set bank {drive}R: {'three' if address == 25 else 'four'} bulbs on lead {flash_wire}, supplied from PPB J6-4/5 (+32 VR) through "
                   f"drive {drive}'s resistor path; printed bulb text {bulbs}; ROM cycle test name {rom_fl}. Public {address} "
                   f"is drive {drive} republished while the left/right relay (10) is on; the bulb type is not printed in the "
                   "manual's bank schematic, so none is asserted (PinMAME models #89 32 VDC brightness for 25-32). "
-                  "Quantity counts the schematic's four bulb symbols per bank, which include backbox and insert bulbs; only the "
-                  "playfield bulbs are placed."),
+                  "Quantity counts the whole bank, backbox and insert bulbs included; only the playfield bulbs are placed."),
     }
     if address == 25:
-        d["physical"]["notes"] += (" The ROM text counts 2 raptor bulbs and 1 insert bulb and the PDF 34 location drawing shows two playfield "
-                                   "1R locations, where the schematic draws 3 raptor bulbs and 1 insert: the quantity of 4 is the schematic's "
-                                   "and is disputed (conflict.flash-bank-1r-bulb-count).")
+        d["physical"]["notes"] += (" The bank has three bulbs: two in the raptor pit and one behind the backbox insert, as the ROM's text counts them. The PDF 34 location "
+                                   "drawing shows the two playfield bulbs and the bare board has two holes for them; the schematic's '(3) RAPTOR PIT' and its fourth bulb symbol are a misprint.")
     if address == 28 or address == 29:
         d["physical"]["notes"] += (" The ROM names the six right-ramp flash lamps 1.3.5 (this bank) and 2.4.6 (the other); "
-                                   "the schematic's upper-right-playfield bulbs are those ramp bulbs.")
+                                   "the schematic's upper-right-playfield bulbs are those ramp bulbs. The fourth bulb stands under the red dome in the rear "
+                                   f"{'right' if address == 28 else 'left'} corner.")
     if address == 31:
-        d["physical"]["notes"] += " The ROM splits the four bulbs as three by the pop bumpers and one T-Rex bulb."
-    names = GEOMETRY["flashers"].get(str(address))
-    if names:
-        d["spatial"] = {"status": "observed", "placements": [
-            place(d["id"], "emitter", name, TABLE, SCRIPT, MANUAL) for name in names]}
-        d["physical"]["notes"] += (f" Spatial: {len(names)} playfield bulb position{'s' if len(names) > 1 else ''} taken from the "
-                                   f"script-driven Light object{'s' if len(names) > 1 else ''} {', '.join(names)}, never a glow, "
-                                   "reflection or shadow twin.")
+        d["physical"]["notes"] += (" The ROM splits the four bulbs as three by the pop bumpers and one T-Rex bulb. The PDF 34 location drawing prints one of its 7R labels at the "
+                                   "helicopter insert, where the bare boards have no hole for a flash lamp.")
+    if address == 32:
+        d["physical"]["notes"] += (" Two of the bulbs stand on top of the backbox. One of the other two shares its hole at the rear with the second bulb of lamp 10.")
     return d
 
 
@@ -485,9 +430,9 @@ def virtual_device(address: int) -> dict:
     meaningful = address in {23, 45, 46, 47, 48}
     label = VIRTUAL_NAMES.get(address, f"Unused output {address}")
     if 37 <= address <= 44:
-        label = f"Raw printer line bit {address - 37}"
+        label = f"CPU CN3 Printer Data Line {address - 37}"
     d = device("pinmame.output.solenoid", address, label, "virtual",
-               "used" if meaningful else ("unknown" if 37 <= address <= 44 else "unused"), PIN)
+               "used" if meaningful else "unused", PIN)
     d["spatial"] = na("virtual", PIN)
     d["physical"] = {"notes": (
         "Public compatibility namespace, not a fitted winding. Jurassic Park publishes 32 solenoids and no custom "
@@ -501,11 +446,11 @@ def virtual_device(address: int) -> dict:
         d["provenance"] = prov(PIN, SCRIPT, MANUAL, RT_SWITCH, RT_LASER)
     if 37 <= address <= 44:
         d["physical"]["notes"] = (
-            f"Raw printer-line transport bit {address - 37}: the driver sets S11_PRINTERLINE, so PinMAME publishes the CPU "
-            "board's printer byte here (non-inverted, s11.c). The ROM carries a PRINT OUT feature string, but the manual "
-            "(searched through its OCR text) documents no printer connector or device and no run observed a transition; whether the byte can reach a "
-            "fitted device is not settled, so the address stays unknown.")
-        d["provenance"] = prov(PIN, MANUAL, status="unknown")
+            f"Bit {address - 37} of the CPU board's printer port, PIA 2 port B, which PinMAME publishes here because the driver sets S11_PRINTERLINE (s11.c). No printer belongs to "
+            "the game. The ROM writes the port in two places only: once at power-up, where the write sets the direction register, and in the routine that prints audits. That routine "
+            "sends a character only after the printer's ready signal has come in on CA2, and PinMAME gives PIA 2 no CA2 input. In the retained run of Adjustment 53, PRINTER INTERFACE, "
+            "the ROM shows TRANSMITTING DATA, then CHECK CONNECTIONS, and none of 37-44 moves. The line therefore stays 0. The CPU ROMs of 3.05 and 3.07 were not at hand to check.")
+        d["provenance"] = prov(PIN, RT_PRINT)
     if 45 <= address <= 48:
         d["physical"]["notes"] = (
             "core_updateSw fabricates button-derived lower-flipper states while 23 enables the game; 46/48 combine power "
@@ -549,7 +494,7 @@ def lamp_device(address: int) -> dict:
     if address == 19:
         notes += " The ROM spells it HELIPAD X2 where the manual prints Helo."
     if address == 37:
-        notes += " The ROM names it PLFD T-REX X2 where the manual prints T-Rex Map; the table models one light for it and omits the second."
+        notes += " The ROM names it PLFD T-REX X2 where the manual prints T-Rex Map; the second bulb stands on the box of the T-Rex paddock."
     if address == 64:
         notes += " The manual prints Smart Bomb X2; the ROM names it SMART MISSILE X2."
     if address in TWO_BULB_LAMPS:
@@ -558,20 +503,9 @@ def lamp_device(address: int) -> dict:
         notes += (" The printed lamp list does not mark it (2 Bulbs), but the PDF 33 location drawing shows two separate 37 locations and "
                   "the ROM names it PLFD T-REX X2.")
     d["physical"] = {"quantity": quantity, "notes": notes}
-    names = GEOMETRY["lamps"].get(str(address))
     if address == 9:
         d["spatial"] = na("cabinet_or_service", MANUAL)
         d["physical"]["notes"] += " The credit-button lamp is in the cabinet's front button, not on the playfield."
-    elif names:
-        d["spatial"] = {"status": "observed", "placements": [
-            place(d["id"], "emitter", name, TABLE, SCRIPT, MANUAL) for name in names]}
-        d["physical"]["notes"] += (f" Spatial: {', '.join(names)} - the script-driven Light object{'s' if len(names) > 1 else ''} "
-                                   "UpdateLamps binds to this lamp, not its glow or halo twins.")
-        if quantity > len(names):
-            d["physical"]["notes"] += f" The table models {len(names)} of the {quantity} printed bulbs."
-    else:
-        d["physical"]["notes"] += (" No bulb of its own is modelled: the table lights this lamp with a coloured glow light only, "
-                                   "which is not a bulb position, so no placement is claimed.")
     if address in (31, 32, 62):
         d["physical"]["notes"] += (" The retained table also flashes this turbo-bumper bulb from the bumper's solenoid "
                                    f"callback (SetLamp {address}); that is a table effect, the ROM drives the lamp.")
@@ -646,7 +580,7 @@ def mechanisms(ins: list, outs: list) -> list:
          "switch 56 closes. The rules light it for Two Ball Play, Lite Extra Ball and the Escape Isla Nublar boat dock."),
         ("right-vuk", "Right vertical up-kicker", "kicker", [5], [61], "500-5116-04",
          "Super VUK 500-5116-04 with coil 23-800 (090-5001-01) and micro switch 180-5064-00 (the ROM calls the coil RIGHT VUK 50V "
-         "and the schematic wires it at the 50 V J7 connector). The Laser Kick Test fires it, twice, when 61 closes."),
+         "and the schematic wires it at the 50 V J7 connector). It lifts the balls that the subway brings from the T-Rex and the right scoop. The Laser Kick Test fires it, twice, when 61 closes."),
         ("raptor-pit", "Raptor pit kicker", "kicker", [9], [29], "500-5081-00",
          "Kickback Assy 500-5081-00 (coil 23-800 per its unique-parts page) is the raptor pit's kicker: a 50 V coil (ROM RAPTOR PIT 50V, "
          "schematic type 23-840, drive 9 through board transistor Q4) that kicks the ball "
@@ -656,10 +590,12 @@ def mechanisms(ins: list, outs: list) -> list:
          "Diverter Plunger & Crank Arm Assembly 500-5661-00 (coil 27-1500, 090-5004-02) with the 515-5781-00 diverter arm "
          "steers balls at the right ramp, whose enter (33) and exit (34) switches count shots. The retained table drops the "
          "diverter's collision wall and rotates its arm while the coil is on. The ramp switches report ball passage, not "
-         "diverter position; no home or limit sensor is fitted in the switch chart."),
-        ("scoop-exits", "Gravity scoop exits (T-Rex trough and right scoop)", "other", [], [59, 60], None,
-         "Switches 59 (T.Rex Trough) and 60 (Right Scoop Trough), both part 180-5057-00, sit in exit paths. Closing either in the "
-         "Laser Kick Test fired no coil, and the retained table only pulses them as a ball passes."),
+         "diverter position. Switch 33 is worked by a wire loop that swings in the ramp's entrance and 34 sits on a metal strap over the ramp's channel at its exit. No home or limit sensor is fitted in the switch chart."),
+        ("scoop-exits", "Subway from the T-Rex and the right scoop to the right up-kicker", "other", [], [59, 60], "500-5668-00",
+         "Under Chute Assembly 500-5668-00 (printed page 69) is a clear plastic channel below the board. It starts under the T-Rex, where the Ball Hopper 515-5808-00 "
+         "stands over its end, takes a side arm from the right scoop's hole and ends at the right up-kicker (switch 61, coil 5). Two micro switch assemblies "
+         "500-5442-00 with wire levers sit on it: 59 (T.Rex Trough) near the T-Rex end and 60 (Right Scoop Trough) in the side arm, both listed as part 180-5057-00. "
+         "Balls roll through by gravity: closing either switch in the Laser Kick Test fired no coil, and the retained table only pulses them as a ball passes."),
         ("captive-ball", "Mosquito captive ball", "toy", [], [48], None,
          "One captive ball rests in front of the mosquito target; switch 48 (180-5114-08) scores each hit and the rules crack a "
          "dinosaur egg (lamp 61) with every shot, with MOSQUITO MILLIONS lighting the target. The retained table models it as "
@@ -842,6 +778,10 @@ def transcriptions() -> dict[str, str]:
         "## PDF 36 / printed page 32: cabinet parts (switch lines)\n\n"
         "1 Shooter Gun Assy. 500-5673-00; 14 Push Button Switch 180-0028-00; 15 Left Flipper Leaf Switch 180-5048-01; 15a Right Flipper Leaf Switch * 180-5122-00 (* not shown); 17 Plumb Bob Tilt Assembly 500-5023-00; "
         "25 S.S.Flipper P.C.B. 520-5033-02.\n\n"
+        "## PDF 95-96 / printed page 69: Under Chute Assembly 500-5668-00\n\n"
+        "One drawing over two pages, with a side view of each end: 515-5808-00 Ball Hopper Under Ramp Assy.; 237-5809-00 (2) #6 x 1/2 Ph. Truss, printed at both ends; 500-5442-00 (2) Micro Switch Assy.; "
+        "249-5011-00 1/8 x 5/16 Brass Rivet; 040-5002-00 (2) Tie Holder; 040-5001-02 (2) Tie; 036-5305-00-20 Cable Assy.; 830-5451-20 Butyrate; 545-5127-00 Under Chute Plastic. One switch "
+        "is drawn near the hopper's end, the other in the side arm.\n\n"
         "## PDF 97-98 / printed page 70: Dino Assembly BOM\n\n"
         "1 041-5025-00 5VDC MOTOR-MULTI; 4 180-5040-00 MICRO SWITCH (4); 19 041-5026-00 BOWMAN 11 RPM 24 VAC; 24 535-6641-00 DINO JAW; 25 535-6643-00 DINO NECK; "
         "29 090-5034-00 COIL-25-1240; 32 530-5013-01 PLUNGER; 39 180-5123-00 MICRO SWITCH ROLLER; 42 036-5300-00 DINO BASE CABLE; 43 036-5304-00 "
@@ -872,17 +812,54 @@ def transcriptions() -> dict[str, str]:
         "mini-games (Electric Fences, Spitter Attack, 2 Ball Play at the boat dock, System Boot, Raptors Rampage, Lighting Extra Ball, Mosquito "
         "Millions, Feed T-Rex, Bone Busting, Escape Isla Nublar, Stampede, System Failure); captive-ball egg; ramp molecules; T-Rex paddock "
         "jackpot; Advance X; Hammonds Bunker; Death Save.\n")
-    result["geometry.md"] = (
-        "# Exact retained geometry\n\n"
-        f"Selected Dark & Friends table, sha256 {TABLE_SHA}. Full vpxtool git:v0.33.3 extraction: {EXTRACTION_FILES} files, "
-        f"{EXTRACTION_BYTES} bytes. Canonical manifest: {EXTRACTION_MANIFEST}. Manifest algorithm: every relative POSIX path sorted "
-        "case-sensitively, byte size and full-file SHA256; UTF8 compact JSON array of {path,sha256,size_bytes} with sorted keys, no final newline.\n\n"
-        "Bounds left 0, top 0, right 952, bottom 2162. x=raw_x/952; y=raw_y/2162; six-decimal rounding. Slingshots use the signed "
-        "shoelace area centroid of their wall; targets use the HitTarget position, bumpers, triggers and kickers their own center; lamps "
-        "and flash-lamp bulbs the center of the script-driven Light object. No Flasher sprite, glow, halo, reflection or shadow light is a "
-        "placement. Exact JSON paths, hashes and raw coordinates are in tools/jurassic_park_geometry.json (tools/build_jurassic_park_geometry.py).\n\n"
-        "Only one factory-layout table is retained, so no placement is cross-validated against a second table. The playfield artwork "
-        "image (images/playfield.png, 2048x4652) was read to settle the lamp 20 and 30 legends.\n")
+    result["photographs.md"] = (
+        "# What the photographs of Jurassic Park machines show\n\n"
+        "The pictures lie under `external:pinmame-manuals/by-machine/data-east.jurassic-park.1993/photos/`: `pinside-topic` (forum posts), `pinside-market` (machines offered for sale) and `playfield-scan`. "
+        "`sources.json` in each folder gives every picture's origin and digest. Pictures of one topic or listing show one machine.\n\n"
+        "| Machine | Pictures | What they show |\n| --- | --- | --- |\n"
+        "| restoration topic, posts 4111079, 4114361, 4187165, 4195998, 4202573, 4237739 and 4254599 | eight | the bare restored board, the same board lit from below, the trough's parts |\n"
+        "| post 4125098 | one | a wired underside, without the subway |\n"
+        "| post 4249640 | three | the assembled playfield from three sides: scoop lamps, gate lamps, arch lamps |\n"
+        "| listing 40874 | four | the assembled playfield; the front of the underside with the trough's switch plate |\n"
+        "| listing 40301 | three | a playfield without apron; the ramp's entrance |\n"
+        "| listing 32194 | three | both halves of a wired underside with the subway; the top |\n"
+        "| listing 32634 | one | a wired underside with the subway, blurred at the rear |\n"
+        "| listing 33488 | two | a wired underside with the subway |\n"
+        "| listings 40144, 40258, 28035 and 35635 | one each | assembled playfields: targets, ramp exit, T-Rex paddock |\n"
+        "| listings 17762 and 31180 | one each | retained; nothing was measured on them |\n\n"
+        "## Flash lamps and illumination\n\n"
+        "- The raptor pit has two holes for flash lamps. A third raptor bulb, which the schematic prints for bank 1R, has no hole on any board.\n"
+        "- The undersides show two illumination strings on the playfield: violet wires at the rear and right, yellow ones at the front. They feed 31 sockets in the holes and on the slingshots and lane guides that the register lists.\n"
+        "- Two spotlights stand above the board, one on the gate over the right ramp's entrance and one on the box of the T-Rex paddock.\n\n"
+        "## Lamps above the board\n\n"
+        "- Each scoop carries two bulbs under coloured caps on one bracket, one above the other. On the right scoop post 4249640 and listing 40874 carry the green and the clear cap the other way round.\n"
+        "- The gate over the right ramp's entrance carries two lamps, the two bulbs of lamp 46. The second bulb of lamp 37 stands on the paddock's box.\n"
+        "- The letters T, R, E and X stand on a raised arch over the left return lane.\n\n"
+        "## Below the board\n\n"
+        "- The clear subway runs from below the T-Rex to the right up-kicker, with a side arm from the right scoop. A switch with a white-orange wire sits near the T-Rex end, which is 59, and one with a white-yellow wire in the "
+        "side arm, which is 60.\n"
+        "- The trough's six switches sit in a row on one plate.\n")
+    result["spatial-method.md"] = (
+        "# Jurassic Park: spatial method and retained table\n\n"
+        "## Frame\n\n"
+        f"The frame is the Dark & Friends 1.03 table (SHA-256 `{TABLE_SHA}`; vpxtool git:v0.33.3 extraction, {EXTRACTION_FILES} files, {EXTRACTION_BYTES} bytes, manifest `{EXTRACTION_MANIFEST}`). Its bounds are "
+        "0, 0 to 952, 2162, and its picture `images/playfield.png` (2048x4652) covers them edge to edge. The author drew the picture over a real playfield, perhaps over the retained scan, so the two count as one source. "
+        "The picture was also read to settle the legends of lamps 20 and 30.\n\n"
+        "## Method\n\n"
+        "`tools/seeds/data-east/jurassic-park-1993-photo-register.json` holds every read, control and check of the flat parts, `-photo-cameras.json` those of the raised ones, and `-geometry.json` the table objects used, with their file "
+        "hashes. Flat parts are measured on the playfield picture and checked on the scan, on photographs of bare and assembled boards and wired undersides, and on the manual's lamp drawing. "
+        "Raised parts are located by fitted cameras. `reports/spatial/data-east/jurassic-park-1993.md` gives the results.\n\n"
+        "## What marks each device\n\n| Public address | Part measured |\n| --- | --- |\n"
+        "| lamps in the board | the window; the bulb stands in a socket below it |\n"
+        "| lamps 2, 47, 48, 60; switches 25-27, 38-40, 49, 50, 52, 53 | the table's object, confirmed by photographs |\n"
+        "| lamps 17, 18, 33, 34, 46, 57, 58, the second bulb of 37, two illumination spotlights | raised, by cameras |\n"
+        "| switches 9-14 | the switch's body on the trough plate, from undersides of two machines |\n"
+        "| switches 33, 34 | the pivot of the swinging wire loop; the strap that carries the switch |\n"
+        "| switches 59, 60 | the switch's body on the subway; observed only |\n"
+        "| switch 15, solenoid 2 | the rear right end of the trough, where the staged ball rests |\n"
+        "| switches 31, 32, 36, 57, 58; solenoids 12-15 | the opening in which the T-Rex stands |\n"
+        "| solenoid 16 | the lock ball coil, on two photographs of one machine and the manual's coil drawing |\n"
+        "| solenoid 11 | the 33 illumination bulbs on the playfield |\n")
     pin_files = "".join(f"- src/wpc/{name}: `{digest}`; lines {locator}.\n" for name, digest, locator in PIN_FILES)
     result["transport-and-runtime.md"] = (
         "# Exact runtime and transport contract\n\n"
@@ -913,6 +890,8 @@ def transcriptions() -> dict[str, str]:
         "T-REX TEST turns ON the label of 57/58/36/31/32; host left/right buttons produce 47/48 and 45/46. Host switch readback alone is never ROM "
         "evidence. Complete raw runs, snapshots and manifests remain external.\n\n"
         "Exact pinned transport files (full-file SHA256):\n\n" + pin_files + f"- src/wpc/degames.c: `{DEGAMES_SHA}`; lines 75-82, 967-1017.\n")
+    result["printer-port.md"] = ("# The printer port behind public 37-44\n\nTitle and messages were read from the retained frames; the ROM places are addresses only.\n\n```json\n"
+                                 + canonical_bytes(PRINTER).decode() + "```\n")
     summary = json.dumps(RUNTIME, indent=1, sort_keys=True, ensure_ascii=False)
     result["runtime-summary.md"] = ("# Checked runtime transitions and visually read ROM names\n\n```json\n" + summary + "\n```\n")
     for stem, title, payload in (
@@ -938,7 +917,7 @@ IMAGES = {
 def excerpt(name: str, locator: str, text: str) -> dict:
     return {"id": "excerpt.jurassic-park." + name.removesuffix(".md"), "locator": locator,
             "path": f"{EXCERPTS}/{name}", "sha256": hashlib.sha256(text.encode()).hexdigest(), "method": "manual",
-            "transcribed_by": TRANSCRIBER, "reviewed": True}
+            "transcribed_by": "the curator, 2026-12-25" if name in {"photographs.md", "spatial-method.md", "printer-port.md"} else TRANSCRIBER, "reviewed": True}
 
 
 def sources(texts: dict) -> list:
@@ -970,12 +949,12 @@ def sources(texts: dict) -> list:
 
     result = [
         source(MANUAL, "manual", f"external:manuals/by-machine/{KEY}/ipdb/{MANUAL_FILENAME}", MANUAL_SHA,
-               "PDF 30-35 / printed pages 26-31 diagnostics; PDF 36-47 parts; PDF 51 CPU connectors; PDF 97-100 dino and trough assemblies",
+               "PDF 30-35 / printed pages 26-31 diagnostics; PDF 36-47 parts; PDF 51 CPU connectors; PDF 95-100 under chute, dino and trough assemblies",
                [ex("switch-chart.md", "PDF 30-31 complete matrix and parts table, switch-location drawing"),
                 ex("lamp-chart.md", "PDF 32-33 complete lamp matrix, location list and drawing"),
                 ex("coil-chart.md", "PDF 34-35 coil, flash-lamp, auxiliary-solenoid and flipper tables"),
                 ex("coil-schematic.md", "PDF 35 coil / flash-lamp schematic and CPU CN12 block"),
-                ex("assembly-tables.md", "PDF 37, 40-47, 97-100 assemblies, bulbs, dino and trough BOMs"),
+                ex("assembly-tables.md", "PDF 37, 40-47, 95-100 assemblies, bulbs, under chute, dino and trough BOMs"),
                 ex("factory-notes.md", "PDF 2, 6, 7, 8-12, 29 front matter, test text and rules"), provenance_excerpt],
                "Data East USA, Inc.", original_filename=MANUAL_FILENAME, source_id="IPDB1343",
                acquired_at=manual_record["acquired_at"]),
@@ -989,8 +968,8 @@ def sources(texts: dict) -> list:
                  "PinMAME contributors", revision=REVISION)
           for identifier, (name, digest, locator) in zip(PIN_REFS[1:], PIN_FILES)],
         source(TABLE, "vpx_table", f"external:vpx-sources/{TABLE_FILE}", TABLE_SHA,
-               "complete vpxtool extraction; gamedata.json bounds; gameitems per jurassic_park_geometry.json",
-               [ex("geometry.md", "Exact extraction manifest and source JSON locators")],
+               "complete vpxtool extraction; gamedata.json bounds; gameitems per tools/seeds/data-east/jurassic-park-1993-geometry.json",
+               [ex("spatial-method.md", "Table identity, extraction manifest and the use of its objects")],
                "Dark & Friends (Dark, bodydump, Flupper1, HauntFreaks, randr, rothbauerw, Lobotomy; retained table metadata)",
                known_working=True, original_filename="Jurassic Park (Data East 1993)1.03.vpx"),
         source(SCRIPT, "vpx_script", f"external:vpx-sources/{TABLE_SUBDIR}/script.vbs", SCRIPT_SHA,
@@ -1020,6 +999,20 @@ def sources(texts: dict) -> list:
                 "fresh state, CYCLING COILS test and power-up T-Rex diagnostic; the T-Rex-homed twin is cited in runtime-summary.md"),
         runtime(RT_LASER, "laser_kick_test", "laser-kick-test", "fresh state, LASER KICK TEST closures"),
         runtime(RT_TREX, "trex_test", "trex-test", "fresh state, T-REX TEST closures and motor controls"),
+        source(RT_PRINT, "runtime_scenario", f"external:pinmame-review-artifacts/{KEY}/session-20261224/runtime/printer-interface/run.json", PRINTER["run"]["raw_sha256"],
+               f"fresh state, Adjustment 53 PRINTER INTERFACE, two Start presses; scenario {PRINTER['run']['scenario_sha256']}",
+               [ex("printer-port.md", "Run identity, messages, and the places in the CPU ROMs that write the port")], run_meta["attribution"], revision=PRINT_REVISION),
+        *[source(identifier, "human_review", uri, placed.FOLDERS[folder][2],
+                 f"{what}, retained at external:pinmame-manuals/{placed.FOLDERS[folder][1].as_posix()}. The digest is that of the folder's manifest; sources.json there gives every picture's {given}.",
+                 [ex("photographs.md", "Which picture shows which machine, and what was read from it"), ex("spatial-method.md", "Frame, register, cameras and the part that marks each device")],
+                 credit, acquired_at=acquired)
+          for identifier, folder, uri, what, given, credit, acquired in (
+              (TOPIC, "topic", "https://pinside.com/pinball/forum/topic/jurassic-park-restoration", "Owners' photographs from Pinside forum posts", "address and digest",
+               "Pinside members; the post number is in each file name", "2026-12-25T02:18:33Z"),
+              (MARKET, "market", "https://pinside.com/pinball/forum/topic/for-sale-jurassic-park-data-east-1993-2014", "Photographs of machines offered in the Pinside market", "address and digest",
+               "Pinside members; the listing number is in each file name", "2026-12-25T02:09:42Z"),
+              (SCAN, "scan", f"external:pinmame-manuals/{placed.FOLDERS['scan'][1].as_posix()}/manifest.json", "Scan of a bare playfield from the contributor's pinball resource library",
+               "origin and digest", "Unknown; the file names no author", "2026-12-24T00:00:00Z"))],
     ]
     return result
 
@@ -1042,9 +1035,7 @@ def build() -> dict:
     machine = {
         "format": "pinmame-machine-definition", "schema_version": 1,
         "machine": {"id": KEY, "name": "Jurassic Park", "manufacturer": "Data East", "year": 1993,
-                    "kind": "physical_pinball", "ipdb_id": 1343, "opdb_id": "G4ZVB-MJ5lE", "model_number": "500-5520-01",
-                    "playfield": {"width": 952, "height": 2162, "units": "vpx",
-                                  "provenance": prov(TABLE, status="observed")}},
+                    "kind": "physical_pinball", "ipdb_id": 1343, "opdb_id": "G4ZVB-MJ5lE", "model_number": "500-5520-01"},
         "controller": {"platform": "pinmame.dataeast", "hardware_generation": "0x4000", "inversion_applied_by_emulator": True},
         "drivers": [
             {"id": name, "description": description, "year": year, "manufacturer": "Data East", "flags": 0,
@@ -1059,71 +1050,19 @@ def build() -> dict:
         "mechanisms": mechanisms(ins, outs), "relationships": relationships(ins, outs),
         "sources": sources(texts),
         "knowledge": {"path": f"knowledge/{STEM}.md", "status": "complete"},
-        "coverage": {"status": "partial", "missing": ["output_semantics", "spatial_placement", "unresolved_conflicts"],
+        "coverage": {"status": "partial", "missing": ["spatial_placement"],
                      "dimensions": {"catalog_identity": "validated", "address_enumeration": "validated",
                                     "semantic_naming": "validated", "physical_wiring": "observed",
                                     "mechanisms": "observed", "variant_coverage": "validated",
                                     "recreation_knowledge": "validated", "spatial_placement": "observed",
                                     "runtime_observation": "observed", "causal_exercise": "observed"}},
-        "conflicts": [{
-            "id": "conflict.flash-bank-1r-bulb-count",
-            "path": "outputs.device.flasher-1-top-middle",
-            "description": ("The coil / flash-lamp schematic (PDF 35) draws four bulb symbols for bank 1R and prints '(3) RAPTOR PIT (1) INSERT'; "
-                            "the location drawing (PDF 34) shows two playfield 1R locations beside the raptor lane and the right ramp; the ROM's "
-                            "cycle test names it FL: 2-RAPTOR 1-INS. The bank therefore has either four bulbs or three, which decides how many "
-                            "emitters an author builds. Resolution path: count the 1R bulbs on a production machine or in teardown photographs of the "
-                            "raptor-pit area and backbox insert (IPDB's playfield photographs of IPDB 1343 are the first place to look)."),
-            "source_refs": [MANUAL, RT_COIL], "status": "unresolved"}],
+        "conflicts": [],
     }
-    return machine
+    return placed.apply(machine, ROOT)
 
 
 def report(machine: dict) -> dict:
-    unplaced = [d["id"] for d in machine["inputs"] + machine["outputs"]
-                if d.get("availability") == "used" and "spatial" not in d]
-    unknown = [d["id"] for d in machine["outputs"] if d.get("availability") == "unknown"]
-    gi = next(d["id"] for d in machine["outputs"] if d["binding"] == {"group": "pinmame.output.solenoid", "device": 11})
-    partial_flashers = [d["id"] for d in machine["outputs"] if d["binding"]["group"] == "pinmame.output.solenoid"
-                        and 25 <= d["binding"]["device"] <= 32]
-    return {
-        "format": "pinmame-spatial-blockers", "version": 1, "machine_id": KEY,
-        "decision": "partial; independent cross-provider review belongs to the coordinator",
-        "coordinate_convention": "x=0 left, 1 right; y=0 rear, 1 front", "bounds": GEOMETRY["bounds"],
-        "transform": "x=raw_x/952; y=raw_y/2162; round to 6 decimals. Slingshot walls use the signed area centroid.",
-        "selected_extraction": {"root": "external:vpx-sources/" + TABLE_SUBDIR, "files": EXTRACTION_FILES,
-                                "bytes": EXTRACTION_BYTES, "manifest_sha256": EXTRACTION_MANIFEST,
-                                "algorithm": "Sorted POSIX paths, sizes and full SHA256; compact sorted-key UTF8 JSON array, no newline."},
-        "object_evidence": GEOMETRY["objects"],
-        "manual_crosschecks": ["PDF 31 switch-location drawing: counts and sides of the placed switches",
-                               "PDF 33 lamp-location drawing: the two-bulb lamps 1, 10, 19, 28 and 55 each match two table lights",
-                               "PDF 34 coil / flash-lamp location drawing",
-                               "PDF 37 major-assembly drawing: assembly numbers and mechanism positions"],
-        "projections": {
-            "sensor_object": "A switch is placed on the object its script handler binds (triggers, kickers, bumpers, hit targets); slingshots on their wall's area centroid.",
-            "trex_pivot": "The five T-Rex sensors and the rotation, up/down and direction controls project onto the TrexPlastic toy pivot; the toy's switches are the table's position model, not objects.",
-            "coil_effect": "A coil's effect projects onto its mechanism object, not a winding centre.",
-            "lamp_bulb": "A lamp is placed at the script-driven Light object UpdateLamps binds, never its glow or halo twin.",
-            "flash_bank": "A flash bank is placed at the PlayfieldLights or dome-bulb Light objects its FlashN routine drives; banks the table models with fewer bulbs than the factory fits stay partial."},
-        "unplaced_records": unplaced,
-        "blockers": [
-            {"dimension": "spatial_placement", "records": unplaced,
-             "reason": ("Only one factory-layout table is retained, so no placement is cross-validated, and no drawing callout check "
-                        "has been made, so every placement stays observed. The seven trough contacts have no table object; the "
-                        "left, center and right scoop, T-Rex-scoop and gate lamps are glow-only in the table; the flash banks are "
-                        "partial (the table omits backbox and insert bulbs the factory fits)."),
-             "resolution": "A second retained factory-layout table, or a callout check of PDF 31, 33 and 34 against the table (tools/drawing_callouts.py), plus measured trough and scoop positions."},
-            {"dimension": "output_semantics", "records": [gi, *unknown],
-             "reason": ("GI relay identity, wiring and fuse groups are settled, but the fitted GI sockets, their count and their playfield, "
-                        "backbox and coin-door split are not; raw printer bits 37-44 are an unexplained PinMAME transport the manual "
-                        "does not document."),
-             "resolution": "Count the GI strings from the power-supply schematic pages or socket photographs (fuses F1-F4: Playfield; Backbox Door & Speaker Panel; Playfield & Coin Door; Backbox Door); run the ROM's print-out feature to see whether the printer byte is ever written."},
-        ],
-        "partial_flash_banks": partial_flashers,
-        "promotion": {"allowed": False, "missing": machine["coverage"]["missing"]},
-        "evidence_paths": {"manual": "external:manuals/by-machine/" + KEY,
-                           "vpx": "external:vpx-sources/data-east/jurassic-park-1993",
-                           "runtime": f"external:pinmame-review-artifacts/{KEY}/session-20261001/runtime"},
-    }
+    return placed.report(machine, ROOT)
 
 
 def knowledge(machine: dict) -> str:
@@ -1131,9 +1070,8 @@ def knowledge(machine: dict) -> str:
 
 This definition describes the production machine (IPDB 1343, model 500-5520-01, DataEast/Sega Version 3 CPU board, 128x32 dot-matrix
 display, DE2S sound) and all six pinned drivers: the production 5.13 set and its 3.05, 3.07, 5.01, German 5.01 and unofficial 6.00
-siblings, which share one game-data declaration and one wiring. It is partial: the I/O contract, names, wiring, polarity, mechanisms and
-runtime behaviour are enumerated and evidenced; the fitted GI sockets, the raw printer bits and the validation of every spatial placement
-are not.
+siblings, which share one game-data declaration and one wiring. It is partial for one reason: the places of the two switches on the subway below the
+board, 59 and 60, are only observed. Everything else, the I/O contract, names, wiring, polarity, mechanisms, runtime behaviour and the other placements, is settled.
 
 ## What the ROM itself proves
 
@@ -1163,16 +1101,21 @@ contact at the release position; the table starts 9-14 closed. 41 and 42 are the
 read-only copies of the host buttons 84 and 82, which a consumer must drive instead. The upper right flipper shares the right button and has no ROM output, EOS or button.
 
 Outputs 1-9 are left-set coils and 25-32 their right-set flash banks: drives 1-8 share transistors and the PPB left/right relay (public 10) routes
-them. Each right-set bank draws four bulbs; the manual's printed bulb text, the ROM's own names (4-ORBIT, 3-POPS 1-TREX, TOP RGT. RMP 1.3.5) and the
-table agree on where they are, except that the ROM counts one raptor-pit bulb fewer than the schematic in bank 1R. Only their playfield bulbs are placed. Output 11 is a physical general-illumination relay (K-1): asserting it cuts GI, although
+them. The schematic draws four bulbs in every right-set bank, and the printed bulb text, the ROM's own names (4-ORBIT, 3-POPS 1-TREX, TOP RGT. RMP 1.3.5) and the
+board's holes agree on where they are, except in bank 1R: it has two bulbs in the raptor pit and one insert bulb, as the ROM counts them and the board and the location drawing show. The
+fourth bulbs of 4R and 5R stand under the red domes in the rear corners. Only playfield bulbs are placed. Output 11 is a physical general-illumination relay (K-1): asserting it cuts GI, although
 PinMAME models it as a reversed #44 6.3 VAC brightness output. The manual fuses four 6.3 VAC GI strings (F1 Playfield, F2 Backbox Door & Speaker Panel, F3 Playfield
-& Coin Door, F4 Backbox Door) but gives no socket count. Outputs 12-15 are the T-Rex direction and motor relays and 13 the jaw coil; 16 is the trough lock-out; 17-21 the turbo
+& Coin Door, F4 Backbox Door). On the playfield, wired undersides show a violet string at the rear and right and a yellow one at the front, together 31 sockets, and two spotlights stand above
+the board: one on the gate over the right ramp's entrance, one on the T-Rex paddock's box. Outputs 12-15 are the T-Rex direction and motor relays and 13 the jaw coil; 16 is the trough lock-out; 17-21 the turbo
 bumpers and slingshots, and 22 the cabinet shaker. Output 23 is the game-on / switched-solenoid enable, 24, 33-36 and 50 dead addresses, 45-48 PinMAME's synthetic flipper
-states (only while 23 is on), 49 the shared simulator output and 51-64 return zero. The raw printer bits 37-44 are published but never observed and the manual documents no printer.
+states (only while 23 is on), 49 the shared simulator output and 51-64 return zero. Outputs 37-44 are the CPU board's printer port. The ROM can print its audits
+(Adjustment 53, PRINTER INTERFACE), but it sends a character only when a printer reports ready, and PinMAME models no such signal, so these lines stay 0.
 
 Lamps 1-64 are all fitted. The credit button lamp (9) is in the cabinet; 1, 10, 19, 28, 46, 55 and 64 print (2 Bulbs); 31, 32 and 62 are the turbo-bumper bulbs; 41-45 spell CHAOS.
 The retained table lights 31, 32 and 62 from the bumper solenoids as an effect, drives lamps through Controller.ChangedLamps with nFadeL/nFadeLm twins for glow, and models only a coloured
-glow for the left, center and right scoop and gate lamps (17, 18, 33, 34, 57, 58, 46), which therefore have no placement.
+glow for the scoop and gate lamps. On a real machine each scoop has two capped bulbs on its bracket, one above the other (left 18 over 17, center 34 over 33, right 58 over 57). The owners' machines
+differ in which cap is green on the right scoop, so tell the two apart by height. Lamp 46 is a pair on the gate over the right ramp's entrance. The second bulb of 37 stands on the T-Rex paddock's box, and the
+second bulb of 10 in a hole at the rear that it shares with a flash lamp of bank 8R. The four arch lamps 2, 47, 48 and 60 stand on a raised arch over the left return lane.
 
 ## Recreation notes
 
@@ -1185,11 +1128,15 @@ The retained Dark & Friends 1.03 table starts the T-Rex homed (36 and 57 closed)
         text += f"## {mechanism['label']}\n\n{mechanism['behavior']}\n\n"
     text += (
         "## Evidence and remaining work\n\n"
-        f"Factory transcriptions and crops: {EXCERPTS}/. Exact object locators and hashes: tools/jurassic_park_geometry.json. Runtime "
-        "readings, hashes and expected transitions: tools/jurassic_park_runtime.json, with the reusable scenarios tools/harness-scenarios/"
+        f"Factory transcriptions and crops: {EXCERPTS}/. Positions: reports/spatial/{STEM}.md, with the photo register and cameras in tools/seeds/{STEM}-photo-register.json "
+        f"and {STEM.rsplit('/', 1)[1]}-photo-cameras.json beside it. Runtime "
+        "readings, hashes and expected transitions: tools/jurassic_park_runtime.json and tools/jurassic_park_printer.json, with the reusable scenarios tools/harness-scenarios/"
         "data-east/jupk-513-*.json and the DMD title adapter tools/jurassic_park_harness.py. Complete originals, extraction manifests, ROM inventory, "
-        "fresh-state traces and native renders remain under the external working root. Remaining: the fitted GI sockets; the raw printer bits; "
-        "a callout check or second table to validate the placements; the seven trough contacts' positions.\n")
+        "fresh-state traces and native renders remain under the external working root.\n\n"
+        "Remaining: the places of switches 59 and 60. Two machines' undersides show them on the clear subway, but nearly from the same side, so the photographs cannot give their height. "
+        "With the height from the factory drawing, each picture puts switch 60 up to 0.026 from the published place, a little over the limit of 0.025. A sharp picture of the "
+        "underside's rear half from another side, with the subway fitted, would settle both.\n\n"
+        "The retained table draws three switches in the wrong place: 59 in the middle of the right half instead of beside the T-Rex, 33 in front of the ramp's entrance gate and 34 about 0.03 from the strap at the ramp's exit.\n")
     return text
 
 
@@ -1199,27 +1146,18 @@ def artifacts() -> dict[Path, bytes]:
         Path(f"machines/partial/{STEM}.json"): canonical_bytes(machine),
         Path(f"tools/seeds/{STEM}.json"): canonical_bytes(machine),
         Path(f"knowledge/{STEM}.md"): knowledge(machine).encode(),
-        Path(f"reports/spatial/{STEM}.json"): canonical_bytes(report(machine)),
     }
+    audit = report(machine)
+    result[Path(f"reports/spatial/{STEM}.json")] = canonical_bytes(audit)
+    result[Path(f"reports/spatial/{STEM}.md")] = placed.report_markdown(audit).encode()
     result.update({Path(f"{EXCERPTS}/{name}"): text.encode() for name, text in transcriptions().items()})
     return result
 
 
 def verify_external(working: Path) -> None:
     from build_external_evidence_manifest import check_manifest
-    extraction = working / "vpx-sources" / TABLE_SUBDIR
-    files = [{"path": p.relative_to(extraction).as_posix(), "size_bytes": p.stat().st_size,
-              "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
-             for p in sorted(extraction.rglob("*"), key=lambda p: p.relative_to(extraction).as_posix()) if p.is_file()]
-    digest = hashlib.sha256(json.dumps(files, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-    if digest != EXTRACTION_MANIFEST or len(files) != EXTRACTION_FILES or sum(f["size_bytes"] for f in files) != EXTRACTION_BYTES:
-        raise ValueError("Complete VPX extraction manifest drift")
-    for record in GEOMETRY["objects"].values():
-        if hashlib.sha256((extraction / record["file"]).read_bytes()).hexdigest() != record["sha256"]:
-            raise ValueError("Geometry source file drift")
-    table = working / "vpx-sources" / TABLE_FILE
-    if hashlib.sha256(table.read_bytes()).hexdigest() != TABLE_SHA:
-        raise ValueError("Retained table drift")
+    roots = {"PINMAME_VPX_SOURCES_ROOT": "vpx-sources", "PINMAME_MANUALS_ROOT": "manuals", "PINMAME_REVIEW_ARTIFACTS_ROOT": "review-artifacts"}
+    placed.verify_external(ROOT, lambda name: working / roots[name])
     manual = working / "manuals" / "by-machine" / KEY / "ipdb" / MANUAL_FILENAME
     if hashlib.sha256(manual.read_bytes()).hexdigest() != MANUAL_SHA:
         raise ValueError("Factory manual drift")
@@ -1230,7 +1168,7 @@ def verify_external(working: Path) -> None:
     for source in sources(transcriptions()):
         uri = source["uri"]
         if uri.startswith("external:"):
-            path = working / uri.removeprefix("external:").replace("pinmame-review-artifacts/", "review-artifacts/", 1)
+            path = working / uri.removeprefix("external:").replace("pinmame-review-artifacts/", "review-artifacts/", 1).replace("pinmame-manuals/", "manuals/", 1)
         elif source["id"] == PIN:
             path = pinmame_source_at(REVISION, ROOT) / "src/wpc/degames.c"
         elif source["id"] in PIN_REFS[1:]:
@@ -1248,6 +1186,8 @@ def verify_external(working: Path) -> None:
         raise ValueError("Runtime summary drift")
     if check_manifest(runtime, "jupk_513") != RUNTIME_PROVENANCE["manifest"]["sha256"]:
         raise ValueError("Runtime directory manifest drift")
+    if check_manifest(working / "review-artifacts" / KEY / "session-20261224" / "runtime", "jupk_513") != PRINTER["run"]["manifest_sha256"]:
+        raise ValueError("Printer run manifest drift")
     library = Path("E:/_vpe-2025/pinmame/build-p2k-current/Release/pinmame64.dll")
     if library.is_file() and hashlib.sha256(library.read_bytes()).hexdigest() != RUNTIME_PROVENANCE["library_sha256"]:
         raise ValueError("Retained pinned DLL drift")

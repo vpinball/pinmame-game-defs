@@ -2,7 +2,7 @@
 
 The Data East service menus are painted on the DMD, so the harness has no segment text to wait on.
 This bounded adapter fingerprints one text line of a frame: the first group of non-empty rows (or, for
-the T-Rex test, the first group inside a named region) is cropped to its own bounding box and hashed
+the T-Rex test and the printer adjustment, the first group inside a named region) is cropped to its own bounding box and hashed
 as a bitmap. That ignores the row a title is drawn on and everything below it, so a title still
 matches while its detail lines change. The templates were taken from the retained exploratory run
 ``explore2`` (fresh state, trough 9-14 and T-Rex 36/57 closed) and then visually read; an unknown
@@ -37,6 +37,8 @@ TEMPLATES = {
     'CYCLING COILS': (None, "bfb5450570882084b4622b7a87d782329cf345ac9168054049959244ad31a3d8"),
     'COIL TEST': (None, "fd4de7d82f387cbf1345223e209b3d5f45a9864925ba46907006bb168a10449b"),
     'DISPLAY VERSION': (None, "6ecbbfcd06381a0baf2449845e237e4f2117e9bc62e6a0e9dbaca2c4ef9128fb"),
+    # Every adjustment page starts with the same -ADJUSTMENT- line, so this one is told by its third line.
+    'ADJUSTMENT 53 PRINTER INTERFACE': ((0, 16, 128, 32), "b5e7ad619bf039e3ee3cb64f0ac4ce65baa3b3cb2d9b75b30eed53d119643fe4"),
 }
 
 
