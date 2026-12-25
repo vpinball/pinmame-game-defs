@@ -59,6 +59,22 @@ def derive(runtime_root: Path) -> dict[str, Any]:
 			"active_solenoid_transitions":[d["number"] for d in step["transitions"]["solenoids"] if any(d["states"])],
 			"active_lamp_transitions":[d["number"] for d in step["transitions"]["lamps"] if any(d["states"])],
 			"solenoid_transitions":step["transitions"]["solenoids"],"lamp_transitions":[d for d in step["transitions"]["lamps"] if d["number"]<18]})
+	serve=runs["ball-serve"]
+	if serve["initial_switches"]:
+		raise RuntimeError("the ball-serve run must start with the outhole open")
+	edges=[(e["time_s"],e["event"],e["state"]) for e in serve["events"] if (e["event"],e.get("number")) in (("lamp",4),("solenoid",9)) and e["time_s"]>1]
+	marks=[i for i,e in enumerate(edges) if e[1]=="lamp" and e[2]]
+	if len(marks)!=2 or [e[1:] for e in edges if e[1]=="lamp"]!=[("lamp",1),("lamp",0)]*2:
+		raise RuntimeError(f"unexpected lamp 4 activity: {edges}")
+	later=[]
+	for number,i in enumerate(marks):
+		# Lamp 4 on, one complete outhole pulse, lamp 4 off within 10 ms, then only further outhole pulses.
+		if [e[1:] for e in edges[i:i+4]]!=[("lamp",1),("solenoid",1),("solenoid",0),("lamp",0)] or edges[i+3][0]-edges[i+2][0]>.01:
+			raise RuntimeError(f"lamp 4 does not bracket the first outhole pulse: {edges[i:i+4]}")
+		end=marks[number+1] if number+1<len(marks) else len(edges)
+		later.append(sum(e[1:]==("solenoid",1) for e in edges[i+4:end]))
+	if later!=[4,7]:
+		raise RuntimeError(f"unexpected outhole retries: {later}")
 	named=[]
 	for action in gameplay:
 		named.append({"label":action["label"],"input_kind":"switch","input_address":action["host_stimulus_switch"],
@@ -68,7 +84,7 @@ def derive(runtime_root: Path) -> dict[str, Any]:
 	raw=[]
 	for info in facts["runtime_runs"]:
 		run=runs[info["name"]]
-		raw.append({"name":info["name"],"sha256":info["run_sha256"],"self_test_pulses":{"gameplay":0,"lamp-driver-test":1,"solenoid-test":2}[info["name"]],
+		raw.append({"name":info["name"],"sha256":info["run_sha256"],"self_test_pulses":{"gameplay":0,"lamp-driver-test":1,"solenoid-test":2,"ball-serve":0}[info["name"]],
 			"scenario_path":info["scenario_path"],"scenario_sha256":info["scenario_sha256"],"action_count":run["scenario"]["action_count"],
 			"nvram_initialization":"New empty state directory for this run; no inherited NVRAM.","initial_switches":run["initial_switches"],"watch_switches":run["watch_switches"],"snapshot_count":len(run["snapshots"])})
 	sequence=[p["public_solenoid"] for p in pairs]
@@ -84,7 +100,8 @@ def derive(runtime_root: Path) -> dict[str, Any]:
 				"lamp_addresses_seen":sorted({e["number"] for e in runs["lamp-driver-test"]["events"] if e["event"]=="lamp"}),
 				"display_indices_seen":sorted({e["index"] for e in service["events"] if e["event"]=="display_available" and e["type"] in (3,11)}),
 				"runs":{"solenoid-test":{"ordered_solenoid_on_sequence":sequence,"note":f"Status display entry7 glyph pairs, read0.25s after output: {pairs}. Binary mode, keyboard handling off, mechanics0. No physical timing inferred."},
-					"gameplay":{"named_action_observations":named,"note":"Direct host stimulus only; only output transitions/displays are ROM evidence. Lamp4 pulses at ball serve without an explained fitted load. Socket positions and physical quantities cannot be recovered from output activity."}}}}}
+					"gameplay":{"named_action_observations":named,"note":"Direct host stimulus only; only output transitions/displays are ROM evidence. Socket positions and physical quantities cannot be recovered from output activity."},
+					"ball-serve":{"note":f"Outhole switch 67 open at game start. Lamp 4 rises when the ROM begins a ball, on both balls, and falls within 10 ms after the first solenoid 9 pulse of that ball. The {later[0]} and {later[1]} later solenoid 9 pulses leave it off, and so do switches 4, 14, 44 and 54."}}}}}
 
 
 def main() -> None:

@@ -63,8 +63,8 @@ class HauntedHouseTests(unittest.TestCase):
 				expected.update(rule["values"] if "values" in rule else range(rule["minimum"],rule["maximum"]+1))
 			self.assertEqual(expected,set(devices),group)
 		self.assertEqual(1,len(by_address(self.definition,"outputs",c.GI)))
-		self.assertEqual("unknown",self.lamps[4]["availability"])
-		self.assertEqual({4},{a for a,d in self.lamps.items() if d["availability"]=="unknown"})
+		self.assertEqual([],[a for a,d in self.lamps.items() if d["availability"]=="unknown"])
+		self.assertEqual(("unused","not_applicable","validated"),(self.lamps[4]["availability"],self.lamps[4]["spatial"]["status"],self.lamps[4]["provenance"]["status"]))
 
 	def test_physical_switch_assignments_and_shared_contacts(self) -> None:
 		for address in (4,6,16,26,36,45,46,65,67):
@@ -72,7 +72,7 @@ class HauntedHouseTests(unittest.TestCase):
 		self.assertIn("cellar",self.inputs[21]["physical"]["location"])
 		self.assertIn("Right Side Kicker",self.inputs[65]["label"])
 		self.assertNotIn("Shooter",self.inputs[65]["label"])
-		self.assertEqual({42:2,44:2,51:3,66:2},{a:self.inputs[a]["physical"]["quantity"] for a in (42,44,51,66)})
+		self.assertEqual({42:2,44:2,51:4,66:3},{a:self.inputs[a]["physical"]["quantity"] for a in (42,44,51,66)})
 		self.assertEqual(2,self.inputs[57]["physical"]["quantity"])
 		self.assertTrue(all(self.inputs[a]["availability"]=="unused" for a in range(70,78)))
 		for address in (0,1,2,3,4,5,6):
@@ -184,13 +184,11 @@ class HauntedHouseTests(unittest.TestCase):
 		read=next(r for r in bad["frames"]["upper"]["reads"] if r["label"]=="L40")
 		read["point"]="balloon_center"
 		self.assertNotIn("lamp:40",plan(self.facts,bad)["measurements"])
-		self.assertNotIn("spatial",self.lamps[21])
-		self.assertEqual("observed",self.lamps[16]["spatial"]["status"])
-		self.assertIn("vpx.haunted-house.vpw-table",self.lamps[16]["spatial"]["placements"][0]["provenance"]["source_refs"])
+		self.assertEqual("observed",{d["controller_index"]:d for d in self.definition["displays"]}[8]["spatial"]["placements"][0]["provenance"]["status"])
 		self.assertIn("drawing-projection",self.inputs[67]["spatial"]["placements"][0]["id"])
 
 	def test_partial_gate_cannot_be_bypassed_with_status_edit(self) -> None:
-		self.assertEqual(["output_semantics","provenance","spatial_placement"],self.definition["coverage"]["missing"])
+		self.assertEqual(["spatial_placement"],self.definition["coverage"]["missing"])
 		self.assertEqual("partial",self.definition["coverage"]["status"])
 		bad=copy.deepcopy(self.definition)
 		bad["coverage"].update(status="author_ready",missing=[])
@@ -198,7 +196,39 @@ class HauntedHouseTests(unittest.TestCase):
 		self.assertTrue(any("unknown" in e or "validated" in e or "spatial" in e for e in errors),errors)
 		report=load_json(ROOT/c.REPORT)
 		self.assertEqual("pinmame-spatial-blockers",report["format"])
-		self.assertIn(self.lamps[4]["id"],report["unplaced"])
+		self.assertEqual([],report["unplaced"])
+		observed={p["id"] for k in ("inputs","outputs","displays") for d in self.definition[k] for p in d.get("spatial",{}).get("placements",[]) if p["provenance"]["status"]!="validated"}
+		self.assertEqual(observed,{u["placement_id"] for u in report["measurement"]["unresolved"]})
+		self.assertEqual((130,111),(report["placement_count"],report["validated_count"]))
+		self.assertEqual({5,6,16,25,26,36},{a for a,d in self.inputs.items() if d.get("spatial",{}).get("status")=="observed"})
+
+	def test_illumination_strings_and_sockets(self) -> None:
+		gi=by_address(self.definition,"outputs",c.GI)[0]
+		self.assertEqual(("gi","used",34),(gi["kind"],gi["availability"],gi["physical"]["quantity"]))
+		strings={}
+		for p in gi["spatial"]["placements"]:
+			strings.setdefault(p["id"].split(".")[-1].split("-")[0],[]).append(p)
+		self.assertEqual({"main":8,"attic":8,"cellar":10,"window":8},{k:len(v) for k,v in strings.items()})
+		# The attic string hangs on the main string's side of the U contact.
+		self.assertRegex(gi["physical"]["notes"],r"Upstairs .* and main .* are lit while the U relay \(lamp 17\) is released")
+		self.assertEqual({"l21":2,"l25":2,"l26":2},{f"l{n}":len(self.lamps[n]["spatial"]["placements"]) for n in (21,25,26)})
+
+	def test_register_guards_against_one_board_and_disagreeing_photographs(self) -> None:
+		import haunted_house_spatial as hs
+		known=hs.positions(ROOT)
+		self.assertTrue(all(v["boards"]>1 for v in known.values() if v["status"]=="validated"))
+		self.assertGreater(known["window-left-3"]["checks"]["mG"],.02)
+		self.assertEqual({"observed"},{known[f"cellar-drop-{i}"]["status"] for i in range(1,6)})
+		self.assertFalse(hs._settled_by_table("cellar-drop-1",known["cellar-drop-1"],(.5,.6)))
+		self.assertFalse(hs._settled_by_table("window-left-3",known["window-left-3"],(known["window-left-3"]["x"],known["window-left-3"]["y"])))
+		# The two round targets on different levels are different positions.
+		self.assertGreater(abs(self.inputs[15]["spatial"]["placements"][0]["x"]-self.inputs[33]["spatial"]["placements"][0]["x"]),.4)
+		frame=hs.seed(ROOT,"cellar")["frame"]
+		there=hs.to_table(frame,(.3,.7))
+		self.assertTrue(all(abs(a-b)<1e-9 for a,b in zip((.3,.7),hs.from_table(frame,there))))
+		self.assertAlmostEqual(frame["pivot_y"]/2186,hs.to_table(frame,(0,(frame["pivot_y"]-frame["top"])/(frame["bottom"]-frame["top"])))[1])
+		with mock.patch.dict(hs.SEEDS,{"main":(hs.SEEDS["main"][0],"1"*64)}),self.assertRaisesRegex(RuntimeError,"absent or changed"):
+			hs.seed(ROOT,"main")
 
 	def test_check_refuses_drift_and_existing_author_ready_artifact(self) -> None:
 		with tempfile.TemporaryDirectory() as name:
@@ -278,6 +308,27 @@ class HauntedHouseRetainedRuntimeTests(unittest.TestCase):
 			p=fake/info["raw_run_relative_path"];p.parent.mkdir(parents=True);p.write_text("{}",encoding="utf-8")
 			with self.assertRaisesRegex(RuntimeError,"changed raw trace"):
 				derive(fake)
+
+	def test_ball_serve_run_must_show_the_lamp_4_pattern(self) -> None:
+		import haunted_house_runtime_evidence as evidence
+		root=Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]).parent/"runtime-evidence"
+		real=evidence.load_json
+		def changed(path: Path):
+			data=real(path)
+			if "ball-serve" in str(path) and "events" in data:
+				data["events"]=[e for e in data["events"] if not (e["event"]=="lamp" and e["number"]==4 and e["time_s"]>30)]
+			return data
+		with mock.patch.object(evidence,"load_json",changed),self.assertRaisesRegex(RuntimeError,"lamp 4"):
+			derive(root)
+
+
+@unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT") and os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"),"retained roots not configured")
+class HauntedHouseRetainedPictureTests(unittest.TestCase):
+	def test_register_pictures_folders_and_cellar_rectangle(self) -> None:
+		import haunted_house_spatial as hs
+		hs.verify_external(ROOT,os.environ.get)
+		with mock.patch.object(hs,"PHOTO_MANIFEST","1"*64),self.assertRaisesRegex(RuntimeError,"retained folder"):
+			hs.verify_external(ROOT,os.environ.get)
 
 
 if __name__=="__main__":

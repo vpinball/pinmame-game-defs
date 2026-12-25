@@ -1,6 +1,6 @@
 # Haunted House (Gottlieb, 1982)
 
-This definition remains **partial**. The controller address space, production and firmware variants, physical switch assignments, controlled loads, displays and mechanisms are now documented from Haunted House's own sources. Public lamp 4 still pulses at ball serve without an explained fitted load. Several physical lamp/GI sockets lack defensible positions, and all current positions remain observed. The exact missing dimensions are in the definition; the companion spatial report lists the unplaced devices and projection limits.
+This definition remains **partial**. The controller address space, production and firmware variants, physical switch assignments, controlled loads, displays and mechanisms are now documented from Haunted House's own sources. Most positions are measured on photographs of several boards. The places of six switches, twelve general-illumination sockets and the Monster Bonus display are not confirmed yet; the spatial report lists them.
 
 ## Physical identity and evidence
 
@@ -13,7 +13,8 @@ Evidence retained outside Git:
 - The final-edition instruction manual from Pinside, SHA-256 168a1bc2e2198b03154835d45471eb5b3910f1619930c5c3fd48f9b86ad8c21f, under `manuals/by-machine/gottlieb.haunted-house.1982/`. All 63 pages were rendered/OCRed. Mapping cells were visually checked on native renders; OCR was a search aid.
 - Two separately copied/extracted local cyberpez VPXs under `vpx-sources/gottlieb/haunted-house-1982/`. Their filename labels do not establish release versions; embedded version metadata is blank. Both use 1116×2186 bounds. Exact original/table/script hashes and reproducible extraction manifests are pinned in the evidence seed and source records. The related builds supplement one another; they are not presumed independent physical measurements.
 - The pinned VPW2.1.1 script corpus, standalone-script comparisons, pinned PinMAME 46e1a01a source, IPDB identity/photos and the modification authors' own documents.
-- Fresh-state native ROM traces under `runtime-evidence/haunted-house-1982/`, with compact reproducible evidence in the repository. Exact emulator, ROM archive/member, run and scenario hashes are retained. No ROM, NVRAM, complete manual, VPX, source photograph or full trace is committed.
+- Photographs of old and new boards by several owners, from Pinside topics and advertisements, under `review-artifacts/gottlieb.haunted-house.1982/`. They are the photographers' copyright and are not in the repository.
+- Fresh-state native ROM traces under `runtime-evidence/haunted-house-1982/` and `runtime-evidence/haunted-house-1982-ball-serve/`, with compact reproducible evidence in the repository. Exact emulator, ROM archive/member, run and scenario hashes are retained. No ROM, NVRAM, complete manual, VPX, source photograph or full trace is committed.
 
 Reviewed factual transcriptions and drawing crops are under `evidence/excerpts/gottlieb.haunted-house.1982/`. The definition's source records link every excerpt and digest. Manual wiring establishes physical construction; scripts establish runtime bindings; PinMAME establishes public transport. A script helper's name is not physical evidence.
 
@@ -65,7 +66,7 @@ Public 3 operates the main Shoot Again bulb and the lightbox bulb printed L2 thr
 
 Public 48–51 are the complements of 44–47. Physical roll-down-arrow lamp 51 is on the real Q-bar output; it is complementary to roundabout 47, not an extra independent latch. 48–50 have no fitted load identified on the game drawing and are retained as virtual inverse states. 52–60 mirror solenoids 1–9 only in physical-output mode; binary lamp state stays 0. 61–63 are constant-zero reserved slots.
 
-The all-driver test sweeps unfitted latch positions. Lamp 4/Q5/A3J2-2 also pulses during ordinary ball serve, with no load named by the game's wiring/assignment pages. Neither a lamp-test sweep nor an unexplained normal-play pulse establishes fitment, so this one address stays unknown rather than being silently called a bulb or unused.
+The all-driver test sweeps unfitted latch positions too, so a pulse there proves no load. Lamp 4 (Q5, A3J2-2) has none: no sheet gives pins 2 to 5 of A3J2 a wire, and the plug of a photographed machine has none there. The ROM still uses its latch as a mark. It sets lamp 4 when it begins a ball and clears it after that ball's first outhole pulse, whether or not switch 67 is closed. A recreation can ignore it.
 
 ## Mechanisms, ball movement and recreation behaviour
 
@@ -79,11 +80,20 @@ The Secret Passage target is passive: ball force rocks the face about its shaft/
 
 Red cabinet buttons operate the four main flippers. Green buttons operate the attic pair and the cellar pair under relay enable. The later VPW script keeps those controls separate; its optional coupled-control mode is user convenience. The older retained table reroutes red callbacks by lamp 17, which must not override the physical apron instructions and factory four-button wiring. All eight windings and EOS contacts are locally switched hardware.
 
-Four bumper boards react to local switches: two main bumpers share 44, attic 43 and cellar 1. Shared scoring 42 has two attic 10-point leaves; 51 has two cellar 10-point leaves plus a kicking-rubber contact; 66 has main 10-point and kicking-rubber contacts. Preserve all contacts and their different physical roles. These reflex coils have no individual CPU solenoid callback. Controller scoring state alone must not be used to fabricate a CPU driver.
+Four bumper boards react to local switches: two main bumpers share 44, attic 43 and cellar 1. Shared scoring 42 has two attic 10-point leaves; 51 has two cellar 10-point leaves and the two parallel contacts of a kicking rubber; 66 has one main 10-point leaf and the two parallel contacts of the main kicking rubber. Preserve all contacts and their different physical roles. These reflex coils have no individual CPU solenoid callback. Controller scoring state alone must not be used to fabricate a CPU driver.
 
 ## Illumination
 
-Q/T control physical common supplies, and U changes main/cellar illumination. The cellar's eight #313 bulbs are mounted under the main board around the viewing glass; a lower-floor render light is not their socket count or position. Attic illumination, bumper lamps, coin-door lamps and backbox lamps remain distinct branches. The lightbox's autonomous A11 timer/counter/decoder produces its animation without extra CPU lamp addresses; its parts sheet names 55 #44 and 3 #455 bulbs.
+Four strings make up the general illumination, and U moves the light between the levels:
+
+| String | Bulbs | Lit while |
+| --- | ---: | --- |
+| Main playfield, 6.3 V AC | 8, two of them in the bumper caps | U released (lamp 17 off) |
+| Attic, 6.3 V AC | 8, one of them in the bumper cap | U released; it hangs on the same contact as the main string |
+| Cellar, 6.3 V AC | 10, one of them in the bumper cap | U energized (lamp 17 on) |
+| #313 bulbs under the main board, four along each side of the cellar window, 24 V DC | 8 | U energized and the game relay Q on |
+
+All four go dark when the tilt relay T pulls in. The sheet prints a count only for the #313 bulbs; the others are counted on photographs. One of the attic's eight is the insert before the first round target, which looks like the lamps of targets 2, 3 and 4 but has no driver. Coin-door and backbox lamps are separate branches. The lightbox's autonomous A11 timer/counter/decoder produces its animation without extra CPU lamp addresses; its parts sheet names 55 #44 and 3 #455 bulbs.
 
 At 46e1a01a PinMAME GI 0 is an inverted physical-GI model of the T relay; binary GI 0 stays 0. It does not encode U's three-level wiring or this game's T-controlled 6VDC lamp-supply cut. The driver explicitly leaves that controlled-lamp power interruption unemulated, so a recreation must apply the documented physical supply gating without inverting the public matrix twice.
 
@@ -101,14 +111,15 @@ The official author sources are [PROM revisions](https://www.flipprojets.fr/Prom
 
 ## Spatial evidence and remaining work
 
-Global normalized coordinates use x0 left/x1 right and y0 rear/y1 apron. Exact bound collision objects supply observed sensor/mechanism anchors. Cellar items are projected vertically into that same global plan view, despite the opposite local playing direction. Reset effects are projected onto their own bank; they are not observations of winding centres.
+Global normalized coordinates use x0 left/x1 right and y0 rear/y1 apron. The table's playfield pictures are the common frame of each level, and owners' photographs of old and new boards from above and below are fitted to them. The cellar is placed in the player's view of the whole table; its picture leans 11 degrees there. Coil and relay placements mark the effect at the hole, bank or opening, not the winding. The spatial report lists every page, fit and check, and `spatial-method.md` describes what was measured.
 
-Independent factory-drawing reads reconcile each physical level separately. Main controls span more than half the full field; inset control spans and all extrapolations are disclosed. Only distinct lamp symbols are measured; circled or leaderless L labels do not locate a socket. A separately documented display rectangle locates the Monster Bonus; the outhole sensor/effect use their own drawn bar, not Kicker1. Drawing measurements are rounded to three decimals and remain observed. The report retains all raw pixels, control objects, affine coefficients, errors and exclusions.
+Still observed, and the only thing that keeps the record partial:
 
-The manual's L8 balloon between the flippers disagrees with the physical Shoot Again legend and runtime binding; it is excluded. Local animation numbers 100/111, insert/glow centres, desktop-only lower-light offsets, out-of-bounds TrapDoor helpers and the GILower singleton are also excluded. No clamp, average or reflection is presented as a physical socket.
+- The four trough switches 6, 16, 26 and 36 keep the table's ball-path triggers. They hang well below the board, and cameras fitted to the undersides of two machines did not give a stable place.
+- Targets 5 and 25: only one machine's photographs show them.
+- Twelve sockets of the general illumination: seven of the eight #313 bulbs beside the window, four attic bulbs and the one at the cellar's left target.
+- The Monster Bonus display, which rests on the factory drawing and one photograph.
 
-To promote: explain lamp 4's ball-serve pulse and physical fitment from a game-specific wiring/firmware proof; resolve all remaining controlled-lamp/GI socket positions and quantities against physical evidence; and validate the observed spatial records against the runbook's independent-table/drawing requirements. An emulator transition cannot identify an unseen lamp socket. The definition must remain partial until these requirements are met.
+Two sharp photographs of one machine from different sides, with a dozen drilled holes around the part in view, would settle each of them. So would a factory assembly drawing with dimensions.
 
-The coordinator also retained the official VPW2.1 table and a world-space OBJ export as supplementary evidence. Its 368 Light records have no `show_bulb_mesh` flag set. The exported Parts meshes contain many welded pieces whose physical roles are unclassified; neither a nearby lightmap nor an unclassified mesh fragment proves a socket. That source is pinned as a supplementary lead, without using it to fill the remaining lamp/GI positions.
-
-The trap-door effect is an observed projection onto the specifically animated BM_pTrapDoor plate/linkage model, whose world-space bounds centre is recomputed from the OBJ. Four bumper-skirt/collision controls verify the coordinate frame. Manual construction and the physical photo identify the mechanism; the coordinate is explicitly its effect anchor, never an observed coil winding or the primitive's stored pivot. This follows the same mechanism-projection policy used for the K relay and bank resets.
+The manual's location drawing prints L8 between the flippers, where the machine has Shoot Again (lamp 3). Lamp 8 is the Extra Ball insert at the right bottom target. The scripts' local lamp numbers 100 and 111, their glow lights, and the hidden kickers and out-of-bounds trap-door helper of the table place no physical part.

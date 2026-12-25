@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+import haunted_house_spatial as spatial
 from pinmame_game_defs.jsonio import canonical_bytes, load_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +34,8 @@ MANUAL, CORE, SCRIPT, TABLE, VPW, PHOTO, RUNTIME = (
 	"manual.haunted-house", "pinmame.haunted-house.core", "vpx.haunted-house.script",
 	"vpx.haunted-house.table", "vpx.haunted-house.vpw-script", "ipdb.haunted-house.photos", "runtime.haunted-house",
 )
-MISSING = ["output_semantics", "provenance", "spatial_placement"]
+BALL_SERVE = "runtime.haunted-house.ball-serve"
+MISSING = ["spatial_placement"]
 
 # Address | literal physical function | level | part | branch wire | bound collision objects.
 # Shared numbers retain every contact; these are not copied from another System 80 game.
@@ -121,6 +123,9 @@ LAMP_ROWS = """
 51|Roll Down Target|main|A3J3-N|877
 """
 
+# The two parallel contacts of a kicking rubber count separately; the published ids keep the older count.
+CONTACT_LABELS = {51: "10 Point and Kicking Rubber (four contacts)", 66: "10 Point and Kicking Rubber (three contacts)"}
+
 
 def rows(text: str) -> dict[int, list[str]]:
 	return {int(parts[0]): parts[1:] for line in text.strip().splitlines() if (parts := line.split("|"))}
@@ -174,16 +179,19 @@ def input_devices(facts: dict[str, Any]) -> list[dict[str, Any]]:
 			d.update(normally_closed=False, physical={"location": f"{level} playfield", "part_number": part, "switch_type": "leaf", "quantity": len(names),
 				"notes": "Printed 37 matrix contact is normally open; the unmasked System 80 RIOT read returns its closed contact at public 1. Printed 49/53 supplies the physical assignment. "
 				+ ("Cellar devices are projected vertically onto global player view; their local playing direction faces the other way. " if level == "cellar" else "")
-				+ ("Shared matrix address: retain every listed scoring contact. " if len(names) > 1 else "")},
+				+ ("Shared matrix address: retain every scoring contact. " if len(names) > 1 else "")},
 				wiring={"board": "A1 control board", "drive_connection": f"A1J6-{address//10+1}", "drive_wire": f"4{address//10}{address//10}", "return_connection": f"A1J6-{address%10+10}", "return_wire": f"6{address%10}{address%10}", "control_wire": wire},
 				spatial=table_location(identifier, "sensor", names, facts))
+			if address in CONTACT_LABELS:
+				d["label"] = f"{level.title()}: {CONTACT_LABELS[address]}"
+				d["physical"]["notes"] += "The kicking rubber has two contacts in parallel, one on either side of its coil."
 			if address in (0, 10, 20, 30, 40, 2, 12, 22, 32):
 				d["physical"]["notes"] += "Hold closed while down; clear only when the reset physically raises this target."
 			if address in (31, 41, 45, 46, 65, 67):
 				d["physical"]["notes"] += "Occupancy follows the ball, not an arbitrary fixed pulse; the older script clears some occupied switches inside kick callbacks."
 			if address == 67:
 				d["initial_active"] = True
-				d["physical"]["notes"] += " Fresh probe starts with the single ball at the outhole. Kicker1 is a table trough surrogate; its stored centre is not the physical outhole."
+				d["physical"]["notes"] += " Fresh probe starts with the single ball at the outhole. Kicker1 is a hidden trough helper of the table; its place is not the outhole."
 				# The table models a hidden transport trough at the right edge. It does
 				# not provide the switch's actual physical centre at the drain.
 				d.pop("spatial")
@@ -239,9 +247,9 @@ def output_devices(facts: dict[str, Any]) -> list[dict[str, Any]]:
 			if part is not None:
 				d["physical"]["part_number"] = part
 			if address == 5:
-				d["physical"]["notes"] += " The reset effect is projected onto its own bank's target geometry, not an observed winding centre."
+				d["physical"]["notes"] += " The place is that of the reset effect at the bank, not of the winding."
 			elif address in (1, 2, 6):
-				d["physical"]["notes"] += " The effect is projected onto its own sensor, not an observed winding centre."
+				d["physical"]["notes"] += " The place is that of the effect, not of the winding."
 			if address == 8:
 				d["physical"]["notes"] = "Printed 14 Note A and ROM Step 17 identify the knocker as public solenoid 8. PDF 46/printed 42 cabinet wiring shows A3J5-8 and wire 888 on the 24 V DC circuit. The general coil chart lists A-5195 for knockers but warns that coil usage may vary by game; an exact winding part is not established by the game-specific coil table."
 				d["spatial"] = na("cabinet_or_service")
@@ -249,7 +257,7 @@ def output_devices(facts: dict[str, Any]) -> list[dict[str, Any]]:
 				# The reset-bank anchor is one target, not four coils; kickers use their own sensors.
 				d["spatial"] = table_location(d["id"],"effect",[objects.split(",")[0]],facts)
 			elif address == 9:
-				d["physical"]["notes"] += " The script's Kicker1 is a hidden trough surrogate, so its coordinates are deliberately not used for the real outhole winding."
+				d["physical"]["notes"] += " The script's Kicker1 is a hidden trough surrogate, so its place is not used. The place is that of the effect, not of the winding."
 		elif address in (3,4,7):
 			chute = {3:"left",4:"right",7:"center"}[address]
 			d = device(f"coil.optional-{chute}-coin-counter",f"Optional {chute.title()} Mechanical Coin Counter","coil",SOL,address,availability="optional")
@@ -264,19 +272,19 @@ def output_devices(facts: dict[str, Any]) -> list[dict[str, Any]]:
 		0:("relay.game-over-q","Q Game-Over Relay","relay","A-16890","A3J3-A-bar","288","","Switches common playfield power and the match/ball-in-play lightbox branches; energized during play."),
 		1:("relay.tilt-t","T Tilt Relay","relay","A-16890","A3J3-B-bar","277","","Interrupts the playfield AC GI and this game's controlled-lamp +6V DC; PinMAME does not emulate that DC cut. Tilt legend is on the other contact."),
 		2:("coil.coin-lockout","Coin Lockout Coil","coil",None,"A3J5-2","877","","Lamp 2 is the coin-lockout circuit, not the attic first-target insert. The older script's local SetLamp100 drives a render light named L2; 100 is not a public lamp. PDF 29/printed 25 identifies Z1 Q3, A3 Q3 and A3J5-2; that driver region omits the winding and its wiring and supply. PDF 46/printed 42 traces wire 877 through A12J7/P7-8 to the front-door coil, whose other end is pin 7/wire 222; PDF 45/printed 41 identifies wire 222 as +24V DC. The winding part number remains unknown."),
-		12:("relay.cellar-up-kicker-k","Cellar Up-Kicker K Relay","relay","A-20558","A3J3-25","100","sw31","The L12 load is K relay; its normally open contact switches +38V DC onto the separate A-21741 cellar up-kicker coil. Project the effect onto SW31; do not call A-21741 a direct lamp-driver winding."),
-		13:("coil.cellar-drop-reset","Cellar Five-Target Reset","coil","A-17891","A3J3-24","111","sw00","Lamp-driver control through booster Q3 (2N5875 or 2N5879) to the five-target reset. Projection onto the bank, not its winding centre."),
+		12:("relay.cellar-up-kicker-k","Cellar Up-Kicker K Relay","relay","A-20558","A3J3-25","100","sw31","The L12 load is K relay; its normally open contact switches +38V DC onto the separate A-21741 cellar up-kicker coil. The place is that of the up-kicker's effect; A-21741 is not a winding on the lamp driver."),
+		13:("coil.cellar-drop-reset","Cellar Five-Target Reset","coil","A-17891","A3J3-24","111","sw00","Lamp-driver control through booster Q3 (2N5875 or 2N5879) to the five-target reset. The place is that of the reset effect at the bank, not of the winding."),
 		15:("coil.right-side-kicker","Right Side Kicker","coil","A-5195","A3J3-23","133","sw65","Lamp-driver control through booster Q1 to the right-side kicking device; it is not an automatic shooter-lane plunger."),
-		16:("coil.trap-door","Trap Door Coil","coil","A-17875","A3J3-13","144","BM_pTrapDoor","Lamp-driver control through booster Q2 to the hinged trap door. The local coil-side TRAP DOOR SW. contact is not matrix 36. No position sensor is published. Its effect is projected onto the world-mesh bounds of its own closed plate/linkage in retained VPW2.1, corroborated by the manual assembly and physical photo; this is not a winding-centre measurement or the primitive's stored pivot."),
+		16:("coil.trap-door","Trap Door Coil","coil","A-17875","A3J3-13","144","BM_pTrapDoor","Lamp-driver control through booster Q2 to the hinged trap door. The local coil-side TRAP DOOR SW. contact is not matrix 36. No position sensor is published. The place is that of the effect, not of the winding."),
 		17:("relay.playfield-u","U Playfield Selection Relay","relay","A-16890","A3J3-14","155","","Selects main versus cellar illumination and flipper circuits; lamp 17=1 is the cellar interval in the script and ROM probe. Attic green-button flippers are separate hardware circuits. The relay's location is not a bulb coordinate."),
 	}
 	for address in range(64):
 		if address in lamps:
 			label,level,connector,wire = lamps[address]
 			d = device(f"lamp.{level}-{slug(label)}",f"{level.title()}: {label}","lamp",LAMP,address)
-			d.update(physical={"location":f"{level} playfield","part_number":"#44 bulb","notes":"Printed 38/39 wiring and printed 49/53 assignment. A rendered insert or glow alone does not place the physical socket; unverified socket positions remain absent."},wiring={"board":"A3 driver board","drive_connection":connector,"drive_wire":wire,"driver_transistor":f"Q{address+1}","nominal_voltage_v":6,"voltage_type":"dc"})
+			d.update(physical={"location":f"{level} playfield","part_number":"#44 bulb","notes":"Printed 38/39 wiring and printed 49/53 assignment."},wiring={"board":"A3 driver board","drive_connection":connector,"drive_wire":wire,"driver_transistor":f"Q{address+1}","nominal_voltage_v":6,"voltage_type":"dc"})
 			if address == 3:
-				d["physical"].update(quantity=2,location="main playfield and backbox",notes="One Z1 Q4 latch and common A3 Q4 collector drive playboard L3 and lightbox L2 in parallel. Public 3 controls both; public 2 is the separate coin lockout. Only a proven playfield bulb would receive a placement.")
+				d["physical"].update(quantity=2,location="main playfield and backbox",notes="One Z1 Q4 latch and common A3 Q4 collector drive playboard L3 and lightbox L2 in parallel. Public 3 controls both; public 2 is the separate coin lockout. The placement is that of the playfield bulb.")
 			if address == 51:
 				d["physical"]["notes"] += " Physical Q-bar output Q52: this is the complement of public 47, not an independent 52nd latch."
 			if address == 8:
@@ -304,17 +312,19 @@ def output_devices(facts: dict[str, Any]) -> list[dict[str, Any]]:
 			if address in (10,11):
 				d["aliases"] = [a for a in d["aliases"] if a["namespace"] != "manual.address"] + [{"namespace":"manual.address","value":f"L{21-address}"}]
 		elif address == 4:
-			d = device("control.unresolved-lamp-4","Unresolved lamp-driver output 4","control_signal",LAMP,4,availability="unknown",refs=(MANUAL,CORE,RUNTIME))
-			d["provenance"]["status"] = "observed"
-			d["physical"] = {"notes":"A3J2-2/Q5 has no load named on this game's complete wiring or assignment pages, but the ROM pulses public 4 at ball serve as well as in the all-driver chase. The retained evidence does not explain that normal-play state. Fitment remains unknown; a test pulse is not proof of a fitted lamp."}
+			d = device("control.unresolved-lamp-4","Unfitted Ball-Start Output 4","control_signal",LAMP,4,availability="unused",refs=(MANUAL,CORE,BALL_SERVE))
+			d["physical"] = {"notes":"No load is fitted: the lightbox and playfield sheets give A3J2 only pins 1 and 6 to 10 a wire, the cabinet sheets do not show the connector, and the plug of a photographed machine has no wire at pins 2 to 5. The ROM still uses the latch as a mark of its own: it sets it when it begins a ball and clears it 6 to 7 ms after the first outhole pulse of that ball, whether or not the outhole switch is closed. Later outhole pulses and the playfield switches do not raise it."}
+			d["spatial"] = na("unused",MANUAL,BALL_SERVE)
 			d["wiring"] = {"board":"A3 driver board","drive_connection":"A3J2-2","driver_transistor":"Q5 MPS-A13"}
 		else:
 			mirror = 48 <= address <= 50 or 52 <= address <= 60
 			d = device(f"virtual.lamp-{address}",f"{'Inverted latch copy' if address<52 and mirror else 'Physical-output solenoid mirror' if mirror else 'Unfitted/reserved lamp position'} {address}","virtual",LAMP,address,availability="used" if 48<=address<=50 else "optional" if mirror else "unused",refs=(CORE,MANUAL))
 			d.update(physical={"notes":f"Complement of public lamp {address-4}, with no fitted load on this game's diagram." if 48<=address<=50 else f"Mirrors solenoid {address-51} only in physical-output mode; binary lamp state remains 0. No second physical actuator." if mirror else "No fitted game load on the complete wiring and assignment pages. The all-driver service chase sweeps even unfitted latch positions; 61–63 are constant-zero reserved slots."},spatial=na("virtual" if mirror else "unused",CORE,MANUAL))
 		result.append(d)
-	d = device("virtual.gi-0","PinMAME Tilt-Relay GI Model","virtual",GI,0,availability="optional",refs=(CORE,MANUAL))
-	d.update(physical={"notes":"One inverted #44 physical-GI model follows lamp 1 at 46e1a01a; binary GI is constant 0. It cannot represent the actual U-relay selection, the eight #313 cellar lights, all main/attic sockets or the controlled-lamp power cut. Recreate those from the physical relay circuits."},spatial=na("virtual",CORE))
+	d = device("virtual.gi-0","General Illumination of the Three Levels","gi",GI,0,refs=(MANUAL,CORE))
+	d["physical"] = {"location":"main, attic and cellar playfield","part_number":"#44 and #313 bulbs","quantity":len(spatial.SOCKETS),
+		"notes":"Four strings, all dark while the tilt relay T is energized. Upstairs (placements attic-1 to -8) and main (main-1 to -8), 6.3 V AC, are lit while the U relay (lamp 17) is released; the cellar string (cellar-1 to -10), 6.3 V AC, and the eight #313 bulbs beside the cellar window (window-1 to -8), switched +24 V DC, are lit while U is energized. The #313 string also needs the game relay Q. "
+		"PinMAME publishes one channel, the reverse of lamp 1, in physical output mode only; the binary callback stays 0. It knows nothing of U, so take the change between the levels from lamp 17. The sheet prints a count only for the #313 bulbs; the other sockets are counted on the photographs and include the bulb of each pop bumper."}
 	result.append(d)
 	return result
 
@@ -344,7 +354,7 @@ def mechanisms(definition: dict[str, Any]) -> list[dict[str, Any]]:
 		("outhole-and-shooter","Single-Ball Outhole and Manual Shooter","kicker",["coil.outhole"],[67],"The main drain closes 67 at the outhole. Solenoid 9 ejects the single ball into the manual shooter lane. No separate trough stack, automatic shooter coil or motor is documented. Table Kicker1..Kicker6 transport and configurable MaxBalls are recreation helpers; do not count them as fitted devices."),
 		("local-reflex-devices","Hardware-Wired Bumpers and Kicking Devices","other",[],[1,11,14,24,25,42,43,44,51,66],"Four pop-bumper driver boards respond to local switches: two main bumpers share 44, attic 43, cellar 1. Main kicking devices correspond to 14/24/25 and the kicking-rubber portion of 66; cellar kicking target 11 and the kicking-rubber portion of 51 are locally powered. Other 42/51/66 leaves only score. These coils are not public CPU solenoids; use physical switch/relay causality rather than inventing controller outputs. Their supply-enabling relays belong to the illumination/selection mechanism, not duplicate actuator instances."),
 		("eight-flippers","Eight Flippers and Four Cabinet Buttons","other",[],[112,114],"Four main flippers are operated by the red cabinet buttons; two attic and two cellar flippers use the green buttons, with relay contacts enabling the cellar during cellar play. PinMAME exposes only the synthetic red-button pair 112/114 and outputs 45–48. Green inputs and EOS contacts are hardware-only, with no separate CPU address. The older retained table optionally couples button pairs and routes callbacks differently; the later VPW script and physical apron instructions describe the separate green controls."),
-		("illumination-selection","Three-Level Illumination and U Relay","other",["relay.game-over-q","relay.tilt-t","relay.playfield-u"],[],"Printed 39 switches main/cellar AC illumination through U and cuts playfield supply with T. Eight #313 lamps illuminate the cellar from the underside of the main playfield around the viewing glass; they are not a singleton floor light. Attic illumination, bumper lamps and lightbox name/scene lamps have separate physical branches. A11 is an autonomous 555/counter/decoder lightbox sequencer, not a bank of extra controller lamp callbacks. Physical socket positions/count reconciliation remain incomplete."),
+		("illumination-selection","Three-Level Illumination and U Relay","other",["relay.game-over-q","relay.tilt-t","relay.playfield-u"],[],"Printed 39 switches main/cellar AC illumination through U and cuts playfield supply with T. Eight #313 lamps illuminate the cellar from the underside of the main playfield around the viewing glass; they are not a singleton floor light. The attic string hangs on the same U contact as the main one, so it goes dark in the cellar too. Lightbox name and scene lamps have branches of their own. A11 is an autonomous 555/counter/decoder lightbox sequencer, not a bank of extra controller lamp callbacks."),
 	]
 	result=[]
 	photo_refs={"secret-passage":"ipdb.haunted-house.photo-59175","trap-door":"ipdb.haunted-house.photo-59181","illumination-selection":"ipdb.haunted-house.photo-59173"}
@@ -392,11 +402,11 @@ def add_drawing_locations(definition: dict[str, Any], facts: dict[str, Any]) -> 
 				continue
 			m=measurements[key]
 			d["spatial"]={"status":"observed","placements":[{"id":f"{d['id']}.drawing-projection","role":"display" if collection=="displays" else "sensor" if collection=="inputs" else "emitter" if d["kind"]=="lamp" else "effect","space":"playfield","x":m["xy"][0],"y":m["xy"][1],"provenance":prov(MANUAL,TABLE,CORE,status="observed")}]}
-			if "physical" in d:
+			if "physical" in d and (kind, d["binding"]["device"]) not in spatial.PLAN:
 				d["physical"]["notes"]+=" Factory-drawing measurement: "+m["basis"]+(" Extrapolated outside the control convex hull; remains observed." if m["extrapolated"] else " Within the control convex hull; remains observed.")
 
 
-def build() -> dict[str, Any]:
+def build(measured: bool = True) -> dict[str, Any]:
 	facts = load_json(ROOT / FACTS)
 	drivers = copy.deepcopy(facts["drivers"])
 	for d in drivers:
@@ -418,11 +428,13 @@ def build() -> dict[str, Any]:
 			note+="Full differences and author sources are in the knowledge note."
 			d.update(physical_compatibility="compatible" if voice else "identical",variant_notes=note)
 	definition = {"format":"pinmame-machine-definition","schema_version":2,
-		"machine":{"id":MACHINE_ID,"name":"Haunted House","manufacturer":"Gottlieb","year":1982,"kind":"physical_pinball","model_number":"669","ipdb_id":1133,"opdb_id":"G5BP6-MJK4Z","playfield":{"width":1116,"height":2186,"units":"vpx","provenance":prov(TABLE,status="observed")}},
+		"machine":{"id":MACHINE_ID,"name":"Haunted House","manufacturer":"Gottlieb","year":1982,"kind":"physical_pinball","model_number":"669","ipdb_id":1133,"opdb_id":"G5BP6-MJK4Z","playfield":{"width":1116,"height":2186,"units":"vpx","provenance":prov(TABLE)}},
 		"controller":{"platform":"pinmame.gts80","hardware_generation":"0x200000000","inversion_applied_by_emulator":True},
-		"coverage":{"status":"partial","missing":MISSING,"dimensions":{"catalog_identity":"validated","address_enumeration":"validated","semantic_naming":"observed","physical_wiring":"observed","mechanisms":"validated","variant_coverage":"validated","recreation_knowledge":"validated","spatial_placement":"observed"}},
+		"coverage":{"status":"partial","missing":MISSING,"dimensions":{"catalog_identity":"validated","address_enumeration":"validated","semantic_naming":"validated","physical_wiring":"validated","mechanisms":"validated","variant_coverage":"validated","recreation_knowledge":"validated","spatial_placement":"observed"}},
 		"drivers":drivers,"inputs":input_devices(facts),"outputs":output_devices(facts),"displays":displays(facts),"mechanisms":[],"relationships":[],"sources":source_records(facts),"knowledge":{"path":KNOWLEDGE,"status":"partial"},"conflicts":[]}
 	add_drawing_locations(definition,facts)
+	if measured:
+		spatial.apply(definition,ROOT)
 	definition["mechanisms"] = mechanisms(definition)
 	outputs = {(d["binding"]["group"],d["binding"]["device"]):d["id"] for d in definition["outputs"]}
 	for a,b in ((44,48),(45,49),(46,50),(47,51)):
@@ -435,21 +447,28 @@ def build() -> dict[str, Any]:
 def spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	facts=load_json(ROOT/FACTS)
 	devices=definition["inputs"]+definition["outputs"]+definition["displays"]
+	before=build(measured=False)
+	measured=spatial.report(definition,spatial.rows(before,ROOT),ROOT)
+	placements=[p for d in devices for p in d.get("spatial",{}).get("placements",[])]
+	display=next(d for d in definition["displays"] if d.get("spatial",{}).get("placements"))
+	measured["unresolved"].append({"placement_id":display["spatial"]["placements"][0]["id"],"reason":f"the factory drawing shows the display, but its fit rests on one drawing and one photograph of one board. {spatial.RESOLUTION}"})
+	observed={p["id"] for p in placements if p["provenance"]["status"]!="validated"}
+	if {u["placement_id"] for u in measured["unresolved"]}!=observed:
+		raise RuntimeError(f"unexplained observed placements: {sorted(observed ^ {u['placement_id'] for u in measured['unresolved']})}")
 	return {"format":"pinmame-spatial-blockers","version":1,"machine_id":MACHINE_ID,"coverage_status":"partial","coordinate_convention":"global player view: x0 left/x1 right; y0 rear/y1 apron", "normalization":{"left":0,"top":0,"right":1116,"bottom":2186,"formula":"round(x/1116,6), round(y/2186,6)"},
-		"sources":facts["external_inputs"],"table_points":facts["table_points"],"world_mesh_controls":facts["world_mesh_controls"],"factory_drawing_projections":drawing_projections(facts),"placement_count":sum(len(d.get("spatial",{}).get("placements",[])) for d in devices),
-		"projections":{"cellar":"Vertical projection of the bound collision geometry into the main player's plan view; local cellar playing direction is reversed. No Z coordinate or second coordinate space is invented.","actuators":"K relay effect at its own cellar up-kicker; drop resets at their own bank's first target; main hole/kicker effects at their own sensor geometry. Trap-door effect at its closed plate/linkage world-mesh bounds centre; its mesh coordinate frame is checked against four independently placed bumper objects. These are mechanism anchors, not observed winding centres.","troughs":"Bound below-playfield ball-path triggers are observed projections, not an entrance-hole measurement."},
-		"not_socket_evidence":["script-local SetLamp100 and 111","insert/glow/lightmap centres without physical socket corroboration","script Kicker1..6 hidden trough transport","TrapDoor kicker outside table bounds","single GILower render light","desktop-only lower insert offsets"],
-		"unplaced":[d["id"] for d in devices if "spatial" not in d],
-		"blockers":["Public lamp 4 pulses at ball serve but has no explained physical load.","Remaining controlled-lamp and GI sockets need defensible geometry. Existing locations are observed, including explicitly disclosed mechanism effects, drawing projections and extrapolations; render surrogates do not fill gaps."],
-		"promotion_decision":"Remain partial. Source-verified controller structure and mechanisms do not validate every fitted socket, modification or unexplained output."}
+		"sources":facts["external_inputs"],"table_points":facts["table_points"],"world_mesh_controls":facts["world_mesh_controls"],"factory_drawing_projections":drawing_projections(facts),"placement_count":len(placements),"validated_count":len(placements)-len(observed),
+		"projections":{"cellar":"The cellar's places are given in the player's view of the whole table. A ball in the cellar rolls the other way.","actuators":"Relay and coil placements mark the effect at the hole, bank or opening, not the winding.","troughs":"Switches 6, 16, 26 and 36 keep the table's ball-path triggers."},
+		"not_socket_evidence":["script-local SetLamp100 and 111","glow and lightmap centres","script Kicker1..6 hidden trough transport","TrapDoor kicker outside table bounds","single GILower render light","desktop-only lower insert offsets"],
+		"measurement":measured,"unplaced":[d["id"] for d in devices if "spatial" not in d],
+		"blockers":[f"{len(observed)} placements are observed: trough switches 6, 16, 26 and 36, targets 5 and 25, {sum('gi-0' in i for i in observed)} sockets of the general illumination and the Monster Bonus display. The section Unresolved gives the reason and the way to settle each."],
+		"promotion_decision":"Remain partial until the observed placements are confirmed."}
 
 
 def render_report(report: dict[str, Any]) -> str:
-	lines=["# Haunted House spatial evidence", "", "Status: **partial**. Coordinates use global player view, x left to right and y rear to apron.", "", f"{report['placement_count']} observed placements. Exact object coordinates and source hashes are in the companion JSON.", "", "## Projection policy", ""]
+	lines=["# Haunted House spatial evidence", "", "Status: **partial**. Coordinates use global player view, x left to right and y rear to apron.", "", f"{report['placement_count']} placements, {report['validated_count']} of them validated. Exact object coordinates and source hashes are in the companion JSON.", "", "## Projection policy", ""]
 	lines += [f"- **{k}:** {v}" for k,v in report["projections"].items()]
-	lines += ["", "## Remaining blockers", ""]+[f"- {x}" for x in report["blockers"]]
-	lines += ["", "## Devices without a defensible placement", ""]+[f"- `{x}`" for x in report["unplaced"]]
-	return "\n".join(lines)+"\n"
+	lines += ["", "## Remaining blockers", ""]+[f"- {x}" for x in report["blockers"]]+[""]+spatial.markdown(report["measurement"])
+	return "\n".join(lines).rstrip("\n")+"\n"
 
 
 def verify_external_inputs() -> None:
@@ -469,6 +488,7 @@ def verify_external_inputs() -> None:
 			from build_external_evidence_manifest import check_manifest
 			if check_manifest(path.parent,"hh") != item["sha256"]:
 				raise RuntimeError(f"extraction manifest drift: {path.parent}")
+	spatial.verify_external(ROOT,os.environ.get)
 	review_root=os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
 	if review_root:
 		from haunted_house_runtime_evidence import derive

@@ -516,7 +516,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 510 | 1982 | Caveman | Gottlieb | partial | 13% |
 | 511 | 1982 | Devil's Dare | Gottlieb | author_ready | 100% |
 | 512 | 1982 | Eclipse | Gottlieb | partial | 13% |
-| 513 | 1982 | Haunted House | Gottlieb | partial | 81% |
+| 513 | 1982 | Haunted House | Gottlieb | partial | 94% |
 | 514 | 1982 | Punk! | Gottlieb | partial | 13% |
 | 515 | 1982 | Rocky | Gottlieb | partial | 13% |
 | 516 | 1982 | Spirit | Gottlieb | partial | 69% |

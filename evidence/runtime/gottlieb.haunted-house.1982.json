@@ -104,6 +104,9 @@
         "9": 9
       },
       "runs": {
+        "ball-serve": {
+          "note": "Outhole switch 67 open at game start. Lamp 4 rises when the ROM begins a ball, on both balls, and falls within 10 ms after the first solenoid 9 pulse of that ball. The 4 and 7 later solenoid 9 pulses leave it off, and so do switches 4, 14, 44 and 54."
+        },
         "gameplay": {
           "named_action_observations": [
             {
@@ -565,7 +568,7 @@
               ]
             }
           ],
-          "note": "Direct host stimulus only; only output transitions/displays are ROM evidence. Lamp4 pulses at ball serve without an explained fitted load. Socket positions and physical quantities cannot be recovered from output activity."
+          "note": "Direct host stimulus only; only output transitions/displays are ROM evidence. Socket positions and physical quantities cannot be recovered from output activity."
         },
         "solenoid-test": {
           "note": "Status display entry7 glyph pairs, read0.25s after output: [{'public_solenoid': 1, 'status_digit_segments': [6], 'displayed_number': 1}, {'public_solenoid': 2, 'status_digit_segments': [91], 'displayed_number': 2}, {'public_solenoid': 5, 'status_digit_segments': [109], 'displayed_number': 5}, {'public_solenoid': 6, 'status_digit_segments': [124], 'displayed_number': 6}, {'public_solenoid': 8, 'status_digit_segments': [127], 'displayed_number': 8}, {'public_solenoid': 9, 'status_digit_segments': [103], 'displayed_number': 9}]. Binary mode, keyboard handling off, mechanics0. No physical timing inferred.",
@@ -661,6 +664,26 @@
         "watch_switches": [
           7,
           47,
+          67
+        ]
+      },
+      {
+        "action_count": 12,
+        "initial_switches": [],
+        "name": "ball-serve",
+        "nvram_initialization": "New empty state directory for this run; no inherited NVRAM.",
+        "scenario_path": "tools/harness-scenarios/gts80/haunted-house-ball-serve.json",
+        "scenario_sha256": "b34392c659bf212b623c3628f962e509592d2669f1e5090590bc9a4cce82dea4",
+        "self_test_pulses": 0,
+        "sha256": "3165f5645758d69708d575eb87d212a49e453fa3a939e02babfd0df03c08f374",
+        "snapshot_count": 13,
+        "watch_switches": [
+          4,
+          14,
+          27,
+          44,
+          47,
+          54,
           67
         ]
       }

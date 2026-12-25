@@ -1,0 +1,94 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "hh",
+  "notes": "Fresh-state direct-input probe of public lamp 4 around the ball serve. A game is started with the outhole switch 67 open, so that no ball can be served; 67 is closed six seconds later. The ball then scores on several switches, drains without a tilt and is served again. Host switch writes are stimuli, not ROM evidence.",
+  "initial_switches": [],
+  "watch_switches": [
+    67
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "boot from fresh NVRAM"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "right coin chute"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "right coin chute again"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 6,
+      "label": "start with the outhole open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 4,
+      "label": "ball reaches the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball leaves the outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left return rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "first kicking target"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "main pop bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "right outside rollover"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 8,
+      "label": "ball drains"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 2,
+      "label": "second ball leaves the outhole"
+    }
+  ]
+}
