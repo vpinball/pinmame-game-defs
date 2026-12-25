@@ -14,8 +14,9 @@ and a harness run of each pairs the name with the public address it drives or re
 of Kiwi's VPX v1.1.1 table, whose embedded script binds every controller address exactly as the pinned v1.1.1 script
 does. The object coordinates are literals here, and ``verify_retained_table`` re-derives each one from the retained
 extraction and OBJ export. ``apply_card`` compares them with the machine's own SWITCH LOCATIONS card, read without table
-data into ``tools/seeds/gottlieb/gladiators-1993-card.json``, and validates each one that lies on its drawn part; the rest
-stay ``observed``.
+data into ``tools/seeds/gottlieb/gladiators-1993-card.json``, and validates each one that lies on its drawn part.
+``apply_photographs`` places the parts that ``tools/gladiators_register.py`` measures on photographs of real boards and machines;
+the rest stay ``observed``.
 """
 
 from __future__ import annotations
@@ -32,7 +33,9 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, wri
 if str(Path(__file__).resolve().parent) not in sys.path:
 	sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gladiators_register
 import photo_fit
+from playfield_register import extrapolation_figures
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,9 +98,13 @@ VPXTOOL_VERSION = "vpxtool git:v0.33.3"
 # Photographs of real machines, retained under the review-artifacts root with their pages, times and digests.
 PHOTOGRAPH_DIRECTORY = "gottlieb.gladiators.1993/photographs-2026-12-24"
 PHOTOGRAPH_MANIFEST_SHA256 = "d978fc4d979d9fcc4c18d81255d267cb6841891acec35f2810c586b705949ada"
+# Flat pictures of boards and undersides, and photographs of complete machines, that tools/gladiators_register.py measures.
+MEASURED_DIRECTORY = "gottlieb.gladiators.1993/machine-photographs-2026-12-25"
+MEASURED_MANIFEST_SHA256 = "528fdf8518c4c2b9b091d0db805d4d97320cbf82610e13f9822d1ccc107c39c7"
 SWITCH_CARD_SOURCE = "manual.gladiators.switch-location-card"
 FUSE_CARD_SOURCE = "manual.gladiators.playboard-fuse-card"
 PHOTOGRAPH_SOURCE = "photographs.gladiators.2026-12-24"
+MEASURED_SOURCE = "photographs.gladiators.2026-12-25"
 SWITCH_CARD_SHA256 = "f14a49dc08cdef2a515d6244a0cdce0001b744659b1acf1cb861c9d49eebaa62"
 FUSE_CARD_SHA256 = "ffafabc6ba5932ebcd530eff39f227c6ceaff08eb00f09eafd1fd2362db2231c"
 CARD_LIMIT = 0.02
@@ -406,11 +413,9 @@ SWITCH_PROJECTIONS = {
 		"Projected onto the catapult ramp (Primitive RMotor, world mesh centre), the moving rail the script turns about its "
 		"top end and whose home step writes this switch (.AddSw 30, 0, 0); the sensor has no object of its own."
 	)),
-	33: ("BallRelease", (
-		"Projected onto the ball release (Kicker BallRelease), the trough exit the script's four-ball stack kicks from; the "
-		"script keeps the trough as a virtual stack and has no object for this switch."
-	)),
 }
+# A switch the table has no object for and photographs place: until they do, it stands at this object.
+SWITCH_WITHOUT_OBJECT = {33: ("BallRelease", "The script keeps the trough as a virtual stack and has no object for this switch.")}
 SOLENOID_OBJECTS = {
 	1: "Bumper1", 2: "Bumper2", 3: "Bumper3", 4: "LeftKicking", 5: "RightKicking", 6: "sw31", 7: "sw21", 10: "sw25",
 	11: "sw22", 12: "sw32", 13: "Perno", 14: "fl14", 15: "fl15", 16: "fl16", 17: "fl17", 18: "l197", 23: "RMotor",
@@ -758,6 +763,21 @@ def source_records() -> list[dict[str, Any]]:
 			],
 		},
 		{
+			"id": MEASURED_SOURCE, "kind": "human_review",
+			"uri": f"external:pinmame-review-artifacts/{MEASURED_DIRECTORY}/manifest.json", "sha256": MEASURED_MANIFEST_SHA256,
+			"acquired_at": "2026-12-25T21:28:57Z",
+			"locator": (
+				"Twelve photographs from Pinside topics and market listings: seven undersides of six machines, a stripped bare "
+				"board and four complete machines. README.md beside them gives each picture's page. "
+				"tools/seeds/gottlieb/gladiators-1993-photo-register.json and gladiators-1993-cameras.json hold the pixel reads "
+				"and tools/gladiators_register.py measures the parts."
+			),
+			"license": "NOASSERTION", "attribution": "Pinside members", "rights": "NOASSERTION",
+			"excerpts": [
+				_excerpt("excerpt.gladiators.measured-photographs", "What the measured photographs show", "measured-photographs.md", "manual", "curator, read from the retained photographs"),
+			],
+		},
+		{
 			"id": VPM_LIBRARY_SOURCE, "kind": "vpx_script", "uri": VPM_LIBRARY_URI, "original_filename": "gts3.vbs", "sha256": VPM_GTS3_SHA256,
 			"locator": (
 				"The VPinMAME script library the known-working script loads (LoadVPM \"01560000\", \"gts3.VBS\", 3.26), retained "
@@ -934,8 +954,8 @@ def input_devices() -> list[dict[str, Any]]:
 			notes += f" Placed at the retained table's {object_label(name)}, which the script binds to this address."
 			extra["spatial"] = located(identifier, "sensor", [name])
 			refs += tuple(ref for ref in object_refs(name) if ref not in refs)
-		elif address in SWITCH_PROJECTIONS:
-			name, reason = SWITCH_PROJECTIONS[address]
+		elif address in SWITCH_PROJECTIONS or address in SWITCH_WITHOUT_OBJECT:
+			name, reason = {**SWITCH_PROJECTIONS, **SWITCH_WITHOUT_OBJECT}[address]
 			notes += f" {reason}"
 			extra["spatial"] = located(identifier, "sensor", [name])
 			refs += tuple(ref for ref in object_refs(name) if ref not in refs)
@@ -1105,8 +1125,10 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				" PinMAME's System 3 init types it as the 'T' relay, general illumination. The ROM calls it the tilt relay: it "
 				"switches the playfield G.I. off when energized, which the known-working script reproduces. The placements are "
 				f"the {len(GI_BULBS)} bulb lights Bulb1-Bulb{len(GI_BULBS)} of the retained table, which the script's GIRelay "
-				"switches with this relay; without a manual no G.I. bulb count or layout is known, and a table's grouping is not "
-				"the machine's wiring, so they stay observed without a quantity. The table omits lamps real machines carry: a "
+				"switches with this relay. Photographs of other machines show a lamp socket at fourteen of them. The Lamp Matrix "
+				"Test names every matrix lamp, and none of them stands there, which leaves the general illumination; nobody has "
+				"followed the strings on a photograph. Without a manual no G.I. bulb count is known, so the output has no "
+				"quantity. The table omits lamps real machines carry: a "
 				"photographed bottom pop bumper holds a bulb at its centre, and the rear light strip has ten small sockets. Neither "
 				"is in the lamp matrix, and no source shows which circuit feeds them."
 			)
@@ -1471,6 +1493,70 @@ def apply_card(definition: dict[str, Any], seed: dict[str, Any]) -> dict[str, fl
 	return offsets
 
 
+def measured() -> tuple[dict[str, Any], dict[str, Any]]:
+	"""The photograph register's seed and result; the dome that checks its cameras is the table's, which the switch card confirms."""
+	seed = gladiators_register.load()
+	if seed["machine_id"] != MACHINE_ID or "device.spot-target-flasher.emitter" not in load_json(CARD_SEED_PATH)["checks"]:
+		raise RuntimeError("the Gladiators photograph seed does not belong to this machine and its checked dome")
+	return seed, gladiators_register.measure(seed, gladiators_register.load(gladiators_register.CAMERAS), norm(*object_point("fl14")))
+
+
+def _measured_note(item: dict[str, Any]) -> str:
+	if "height" in item:
+		return (
+			f"located above the board by cameras fitted to {item['photos']} photographs of complete machines (its reads lie within "
+			f"{item['largest_pixels']} pixels of their common point, and other lenses and reads move it by up to {item['moves']})"
+		)
+	largest = max(check["offset"] for check in item["checks"])
+	count = len({check["page"] for check in item["checks"]})
+	photographs = "one photograph shows" if count == 1 else f"{count} photographs show"
+	where = "where the table's drilled playfield picture has its hole" if item["page"] == gladiators_register.FRAME else f"where the photograph {item['page']} shows it"
+	text = f"{where}, and {photographs + ' it' if item['page'] == gladiators_register.FRAME else ('another photograph shows it' if count == 1 else f'{count} other photographs show it')} within {largest:.4f} of there"
+	if "extrapolation" in item:
+		text += (
+			f". It lies beyond the controls of the photographs that settle it ({extrapolation_figures(item['extrapolation'])}); the two "
+			f"differ by {item['extrapolation']['disagreement']:.4f}"
+		)
+	return text
+
+
+def apply_photographs(definition: dict[str, Any], result: dict[str, Any]) -> None:
+	"""Move every placement the photographs measure to where they show it, and validate it."""
+	located_items = {
+		item["id"]: (device, item) for collection in ("inputs", "outputs") for device in definition[collection]
+		for item in (device.get("spatial") or {}).get("placements", [])
+	}
+	places = gladiators_register.places(result)
+	missing = sorted(set(places) - set(located_items))
+	if missing:
+		raise RuntimeError(f"Gladiators photographs name unknown placements: {missing}")
+	several: dict[str, list[str]] = {}
+	for name, place in places.items():
+		device, item = located_items[name]
+		if item["provenance"]["status"] != "observed":
+			raise RuntimeError(f"Gladiators placement {name} is already validated")
+		moved = photo_fit.distance((item["x"], item["y"]), (place["x"], place["y"]))
+		item.update(x=place["x"], y=place["y"], provenance=provenance(VPX_EXTRACTION_SOURCE, MEASURED_SOURCE))
+		if MEASURED_SOURCE not in device["provenance"]["source_refs"]:
+			device["provenance"]["source_refs"].append(MEASURED_SOURCE)
+		if all(other["provenance"]["status"] == "validated" for other in device["spatial"]["placements"]):
+			device["spatial"]["status"] = "validated"
+		if len(device["spatial"]["placements"]) > 1:
+			several.setdefault(device["id"], []).append(f"{name.rsplit('.', 1)[1]} ({place['x']}, {place['y']}): {_measured_note(place)}")
+			continue
+		notes = device["physical"]["notes"].replace("Placed at the retained table's", "The retained table has it at its")
+		if "acts_on" in place:
+			notes += f" The placement is that of {place['acts_on']}, the part it acts on: {_measured_note(place)}."
+		else:
+			notes += f" Its placement is {_measured_note(place)}."
+			if device["binding"]["device"] not in SWITCH_WITHOUT_OBJECT:
+				notes += f" That is {moved:.4f} from the table's object."
+		device["physical"]["notes"] = notes
+	for device in definition["outputs"]:
+		if device["id"] in several:
+			device["physical"]["notes"] += " Measured on photographs, by placement number: " + "; ".join(several[device["id"]]) + "."
+
+
 def build() -> dict[str, Any]:
 	definition = {
 		"format": "pinmame-machine-definition",
@@ -1503,6 +1589,7 @@ def build() -> dict[str, Any]:
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	apply_card(definition, load_json(CARD_SEED_PATH))
+	apply_photographs(definition, measured()[1])
 	if duplicates:
 		raise RuntimeError(f"Gladiators device identifiers are not unique: {duplicates}")
 	labels = [device["label"] for device in definition["outputs"] if device["binding"]["group"] == "pinmame.output.lamp"]
@@ -1519,17 +1606,23 @@ SPATIAL_BLOCKERS = [
 	"Left Horseshoe opto 80 and Left Ramp #1 opto 90: the card draws one bracket with two sensor boxes and one pair of "
 	"screws at the left ramp's turn, and prints both numbers there. It does not show which sensor is which, so the table's "
 	"positions stay observed. The same photograph would settle them.",
-	"Switches 10, 11, 15, 21, 25, 30, 32, 33, 35, 91, 95, 100, 101 and 104, the outhole 23 and the coils that share those "
-	"parts: the card prints the number without a part it clearly names, so nothing checks the table's position. Photographs "
-	"show the catapult's home switch (30) at the rear of the catapult, not at the ramp's centre where it is projected.",
-	"Lamps 27, 30, 31, 32 and 37 are missing from the card or drawn at an earlier place, and it does not draw the left "
-	"billboard's lamps 94-97.",
-	"Solenoid 31 (Tilt Relay, playfield G.I.): the 19 placements are the bulb lights the table's GIRelay switches. Their "
-	"number is not the machine's: a photographed pop bumper holds a bulb and the rear light strip ten small sockets that the "
-	"table lacks, and no source names their circuit.",
+	"Switches 10, 11, 21, 30, 91, 100 and 101 and the coils that share the two rear pop bumpers and the top hole: the card "
+	"prints the number without a part it clearly names. Every underside photographed squarely stops short of the rear end or "
+	"has the harness over it. Two oblique ones show the bumper coils, which hang far below the board, and a camera fitted to "
+	"them moves by more than .02 with its lens. Photographs show the catapult's home switch (30) at the rear of the "
+	"catapult, not at the ramp's centre where it is projected. A square photograph of the rear end of the underside, with "
+	"the board out of the cabinet, would settle them.",
+	"Lamp 94, the left billboard's first lamp: four photographs show it beside lamps 95-97 and the cameras put it at (.072, .387), "
+	"but nothing that could check them there stands further left. A photograph of the sign from above, or its bracket's "
+	"holes on a bare board, would settle it.",
+	"Tilt relay 31 (playfield G.I.), bulbs 14, 15, 17, 18 and 19: one photograph alone shows a socket at 14, beyond its controls, and the "
+	"others lie at the rear end that no square photograph reaches. A photographed pop bumper holds a bulb and the rear light "
+	"strip ten small sockets that the table lacks, and no source names their circuit.",
 	"Lightstrip flashers 19-21: the photographed strip has three flash sockets, but not where the strip's ends sit or which "
 	"socket is #1.",
-	"Spinner flasher 18, plunger gate 13 and ramp motor relay 23 have no part on the card to check them against.",
+	"Plunger gate 13, ramp motor relay 23, ball release 28 and outhole kicker 29 are projected onto the parts they move. One "
+	"photograph shows the two trough coils, at about (.85, .94) and (.60, .95). A second machine's trough from below would "
+	"settle those two.",
 ]
 
 
@@ -1577,6 +1670,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 				for item in (device.get("spatial") or {}).get("placements", [])
 			}).values()), 4),
 		},
+		"photograph_check": {"source_ref": MEASURED_SOURCE, **gladiators_register.report(*measured())},
 		"placement_count": placement_count,
 		"placement_status_counts": dict(sorted(statuses.items())),
 		"resolved_input_addresses": sorted(located_inputs),
@@ -1626,11 +1720,41 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"flashers 8, 9, 22 and 24 (whose bulbs photographs show on the lightbox insert panel), the credit-button "
 		"lamp, the lightbox and game-over relays, the shaker motor, the knocker, the coin meter, the cabinet and "
 		"flipper-button switches, the test inputs and the DMD.",
-		f"- {report['placement_status_counts']['validated']} placements are validated against the machine's own printed SWITCH "
+		f"- {CARD_CHECKS} placements are validated against the machine's own printed SWITCH "
 		f"LOCATIONS card. A reader without table data read its inserts, domes and switch parts; each placement lies within "
 		f"{CARD_LIMIT} normalized of its own drawn part, with every insert measured by a fit on all the others (largest offset "
 		f"{report['card_check']['largest_offset']}). The card shows where an insert is, not which lamp lights it; that comes "
 		"from the ROM's names and the script.",
+		f"- {len(gladiators_register.places(measured()[1]))} more are measured on photographs of real boards and machines by "
+		"`tools/gladiators_register.py`. Each photograph is fitted to inserts and holes of the table's drilled playfield picture; "
+		"a stripped real board fits that picture within "
+		f"{report['photograph_check']['pages']['board-gr']['leave_one_out_max']}. Three billboard lamps, two spot targets and the "
+		"three drop targets stand above the board and are located by cameras fitted to photographs of four machines. The sections "
+		"below give the figures.",
+		"- The outhole switch 23 and the trough switch 33 moved most, to the blades that undersides show beside their printed numbers.",
+		"",
+		"## Measured on flat photographs",
+		"",
+		"| Placement | x, y | Checks | Largest offset | Controls |",
+		"| --- | --- | --- | --- | --- |",
+	]
+	for name, item in report["photograph_check"]["measured"].items():
+		reach = "enclosed" if item["enclosed"] else f"beyond: {extrapolation_figures(item['extrapolation'])}; the two differ by {item['extrapolation']['disagreement']:.4f}"
+		lines.append(f"| `{name}` | {item['x']}, {item['y']} | {item['checks']} | {item['largest_offset']} | {reach} |")
+	lines += [
+		"",
+		"## Located above the board",
+		"",
+		"| Placement | x, y | Height | Photographs | Reads agree within | Moves with lens and reads |",
+		"| --- | --- | --- | --- | --- | --- |",
+	]
+	for name, item in report["photograph_check"]["raised"].items():
+		lines.append(f"| `{name}` | {item['x']}, {item['y']} | {item['height']} | {item['photos']} | {item['largest_pixels']} px | {item['moves']} |")
+	dome = report["photograph_check"]["checked_dome"]
+	lines += [
+		"",
+		f"The dome of flasher 14, which the switch card confirms, checks the cameras: they put it {dome['offset']} from its place. The two "
+		"coils that act on a measured part, the right upkicker 12 and the 3-bank reset 10, take that part's place.",
 		"",
 		"## Explicit projections",
 		"",
@@ -1662,8 +1786,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"mechanisms are covered, and polarity is settled for every switch by the read path, the ROM's Switch Matrix Test and "
 		"the known-working script. Promotion to `author_ready` is refused because the placements named above still rest on "
 		"one community table's geometry and the light strip is unplaced, so `coverage.missing` is "
-		"`[\"spatial_placement\"]`. The instruction manual's location drawings, or photographs of the rear of the playfield "
-		"with the ramps off, would close the gap.",
+		"`[\"spatial_placement\"]`. The instruction manual's location drawings, or square photographs of the rear of the "
+		"playfield from above with the ramps off and from below, would close the gap.",
 		"",
 	]
 	return "\n".join(lines)

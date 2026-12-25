@@ -862,7 +862,7 @@
       "label": "Drop Target #1",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 1, return 5. In the Switch Matrix Test, holding public 15 at 1 alone displayed SWITCH:15 and the ROM's name \"DROP TARGET #1\" (run switch-matrix). The known-working script treats it as actuated at 1: the dtBank drop target object writes it, 1 while the target is down (line 310). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's HitTarget sw15, which the script binds to this address."
+        "notes": "Strobe 1, return 5. In the Switch Matrix Test, holding public 15 at 1 alone displayed SWITCH:15 and the ROM's name \"DROP TARGET #1\" (run switch-matrix). The known-working script treats it as actuated at 1: the dtBank drop target object writes it, 1 while the target is down (line 310). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. The retained table has it at its HitTarget sw15, which the script binds to this address. Its placement is located above the board by cameras fitted to 2 photographs of complete machines (its reads lie within 1.4 pixels of their common point, and other lenses and reads move it by up to 0.009). That is 0.0057 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -871,7 +871,8 @@
           "runtime.gladiators.gladiatr-service-tests",
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -881,19 +882,18 @@
             "id": "switch.matrix-15.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.485631,
-            "y": 0.449381
+            "x": 0.485,
+            "y": 0.455
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -1146,7 +1146,7 @@
       "label": "Outhole",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 2, return 3. In the Switch Matrix Test, holding public 23 at 1 alone displayed SWITCH:23 and the ROM's name \"OUTHOLE\" (run switch-matrix). In play, when it rose to 1 during a game the ROM reset the 3-bank (10), energized the ramp motor relay (23) and the ball release (28), then fired 29, OUTHOLE, and energized the game-over relay (32) (run gameplay). The known-working script treats it as actuated at 1: bsTrough.InitSw names it the stack's entry switch, 1 while a drained ball waits in the outhole (line 262). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. The machine holds four balls (the power-up screen reads Install 4 Balls; the script's bsTrough holds four, line 266). Placed at the retained table's Kicker Drain, which the script binds to this address."
+        "notes": "Strobe 2, return 3. In the Switch Matrix Test, holding public 23 at 1 alone displayed SWITCH:23 and the ROM's name \"OUTHOLE\" (run switch-matrix). In play, when it rose to 1 during a game the ROM reset the 3-bank (10), energized the ramp motor relay (23) and the ball release (28), then fired 29, OUTHOLE, and energized the game-over relay (32) (run gameplay). The known-working script treats it as actuated at 1: bsTrough.InitSw names it the stack's entry switch, 1 while a drained ball waits in the outhole (line 262). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. The machine holds four balls (the power-up screen reads Install 4 Balls; the script's bsTrough holds four, line 266). The retained table has it at its Kicker Drain, which the script binds to this address. Its placement is where the photograph underside-qr shows it, and 3 other photographs show it within 0.0074 of there. That is 0.0417 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -1155,7 +1155,8 @@
           "runtime.gladiators.gladiatr-service-tests",
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1165,19 +1166,18 @@
             "id": "switch.matrix-23.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.476891,
-            "y": 0.939408
+            "x": 0.517,
+            "y": 0.928
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -1250,7 +1250,7 @@
       "label": "Drop Target #2",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 2, return 5. In the Switch Matrix Test, holding public 25 at 1 alone displayed SWITCH:25 and the ROM's name \"DROP TARGET #2\" (run switch-matrix). The known-working script treats it as actuated at 1: the dtBank drop target object writes it, 1 while the target is down (line 310). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's HitTarget sw25, which the script binds to this address."
+        "notes": "Strobe 2, return 5. In the Switch Matrix Test, holding public 25 at 1 alone displayed SWITCH:25 and the ROM's name \"DROP TARGET #2\" (run switch-matrix). The known-working script treats it as actuated at 1: the dtBank drop target object writes it, 1 while the target is down (line 310). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. The retained table has it at its HitTarget sw25, which the script binds to this address. Its placement is located above the board by cameras fitted to 2 photographs of complete machines (its reads lie within 2.0 pixels of their common point, and other lenses and reads move it by up to 0.009). That is 0.0043 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -1259,7 +1259,8 @@
           "runtime.gladiators.gladiatr-service-tests",
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1269,19 +1270,18 @@
             "id": "switch.matrix-25.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.546837,
-            "y": 0.457145
+            "x": 0.545,
+            "y": 0.461
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -1483,7 +1483,7 @@
       "label": "Right Upkicker",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 3, return 2. In the Switch Matrix Test, holding public 32 at 1 alone displayed SWITCH:32 and the ROM's name \"RIGHT UPKICKER\" (run switch-matrix). In play, held at 1 for 1.5 s during a game, the ROM fired 12, RIGHT UPKICKER, twice (run gameplay). The known-working script treats it as actuated at 1: the bsRP saucer holds it at 1 while a ball sits in Kicker sw32 (line 300). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. The ROM's coil 12 kicks the ball out (run gameplay, above). Placed at the retained table's Kicker sw32, which the script binds to this address."
+        "notes": "Strobe 3, return 2. In the Switch Matrix Test, holding public 32 at 1 alone displayed SWITCH:32 and the ROM's name \"RIGHT UPKICKER\" (run switch-matrix). In play, held at 1 for 1.5 s during a game, the ROM fired 12, RIGHT UPKICKER, twice (run gameplay). The known-working script treats it as actuated at 1: the bsRP saucer holds it at 1 while a ball sits in Kicker sw32 (line 300). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. The ROM's coil 12 kicks the ball out (run gameplay, above). The retained table has it at its Kicker sw32, which the script binds to this address. Its placement is where the table's drilled playfield picture has its hole, and one photograph shows it within 0.0080 of there. That is 0.0008 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -1492,7 +1492,8 @@
           "runtime.gladiators.gladiatr-service-tests",
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1502,19 +1503,18 @@
             "id": "switch.matrix-32.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.784664,
-            "y": 0.5395
+            "x": 0.784,
+            "y": 0.539
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -1534,7 +1534,7 @@
       "label": "Trough",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 3, return 3. In the Switch Matrix Test, holding public 33 at 1 alone displayed SWITCH:33 and the ROM's name \"TROUGH\" (run switch-matrix). The known-working script treats it as actuated at 1: bsTrough.InitSw names it the stack's first position, 1 while the trough holds a ball (line 262). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. Projected onto the ball release (Kicker BallRelease), the trough exit the script's four-ball stack kicks from; the script keeps the trough as a virtual stack and has no object for this switch."
+        "notes": "Strobe 3, return 3. In the Switch Matrix Test, holding public 33 at 1 alone displayed SWITCH:33 and the ROM's name \"TROUGH\" (run switch-matrix). The known-working script treats it as actuated at 1: bsTrough.InitSw names it the stack's first position, 1 while the trough holds a ball (line 262). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. The script keeps the trough as a virtual stack and has no object for this switch. Its placement is where the photograph underside-qr shows it, and 2 other photographs show it within 0.0111 of there. It lies beyond the controls of the photographs that settle it (underside-ce: 0.1226 beyond its controls, 4 controls held out over 0.3799, worst error 0.0152; underside-qr: 0 beyond its controls, largest leave-one-out error 0.0081); the two differ by 0.0048."
       },
       "provenance": {
         "source_refs": [
@@ -1543,7 +1543,8 @@
           "runtime.gladiators.gladiatr-service-tests",
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1553,19 +1554,18 @@
             "id": "switch.matrix-33.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.860294,
-            "y": 0.847826
+            "x": 0.765,
+            "y": 0.873
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -1623,7 +1623,7 @@
       "label": "Drop Target #3",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 3, return 5. In the Switch Matrix Test, holding public 35 at 1 alone displayed SWITCH:35 and the ROM's name \"DROP TARGET #3\" (run switch-matrix). The known-working script treats it as actuated at 1: the dtBank drop target object writes it, 1 while the target is down (line 310). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's HitTarget sw35, which the script binds to this address."
+        "notes": "Strobe 3, return 5. In the Switch Matrix Test, holding public 35 at 1 alone displayed SWITCH:35 and the ROM's name \"DROP TARGET #3\" (run switch-matrix). The known-working script treats it as actuated at 1: the dtBank drop target object writes it, 1 while the target is down (line 310). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. The retained table has it at its HitTarget sw35, which the script binds to this address. Its placement is located above the board by cameras fitted to 2 photographs of complete machines (its reads lie within 1.1 pixels of their common point, and other lenses and reads move it by up to 0.009). That is 0.0045 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -1632,7 +1632,8 @@
           "runtime.gladiators.gladiatr-service-tests",
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -1642,19 +1643,18 @@
             "id": "switch.matrix-35.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.606876,
-            "y": 0.464589
+            "x": 0.604,
+            "y": 0.468
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -3575,7 +3575,7 @@
       "label": "Left Spot Target #2",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 9, return 5. In the Switch Matrix Test, holding public 95 at 1 alone displayed SWITCH:95 and the ROM's name \"LEFT SPOT TARGET #2\" (run switch-matrix). The known-working script treats it as actuated at 1: sw95_Hit pulses it (line 684). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's HitTarget sw95, which the script binds to this address."
+        "notes": "Strobe 9, return 5. In the Switch Matrix Test, holding public 95 at 1 alone displayed SWITCH:95 and the ROM's name \"LEFT SPOT TARGET #2\" (run switch-matrix). The known-working script treats it as actuated at 1: sw95_Hit pulses it (line 684). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. The retained table has it at its HitTarget sw95, which the script binds to this address. Its placement is located above the board by cameras fitted to 4 photographs of complete machines (its reads lie within 5.4 pixels of their common point, and other lenses and reads move it by up to 0.004). That is 0.0019 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -3584,7 +3584,8 @@
           "runtime.gladiators.gladiatr-service-tests",
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3594,19 +3595,18 @@
             "id": "switch.matrix-95.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.092297,
-            "y": 0.509574
+            "x": 0.091,
+            "y": 0.511
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -3912,7 +3912,7 @@
       "label": "Left Spot Target #1",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 10, return 4. In the Switch Matrix Test, holding public 104 at 1 alone displayed SWITCH:A4 and the ROM's name \"LEFT SPOT TARGET #1\" (run switch-matrix). The known-working script treats it as actuated at 1: sw104_Hit pulses it (line 685). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's HitTarget sw104, which the script binds to this address."
+        "notes": "Strobe 10, return 4. In the Switch Matrix Test, holding public 104 at 1 alone displayed SWITCH:A4 and the ROM's name \"LEFT SPOT TARGET #1\" (run switch-matrix). The known-working script treats it as actuated at 1: sw104_Hit pulses it (line 685). Gladiators' game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees, and the Switch Matrix Test reads ALL SWITCHES OPEN with every address at 0: the matrix contact rests open and closes when the device is actuated. The retained table has it at its HitTarget sw104, which the script binds to this address. Its placement is located above the board by cameras fitted to 4 photographs of complete machines (its reads lie within 5.8 pixels of their common point, and other lenses and reads move it by up to 0.005). That is 0.0015 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -3921,7 +3921,8 @@
           "runtime.gladiators.gladiatr-service-tests",
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3931,19 +3932,18 @@
             "id": "switch.matrix-104.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.064026,
-            "y": 0.520911
+            "x": 0.063,
+            "y": 0.522
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -5385,7 +5385,7 @@
       "kind": "coil",
       "label": "3-Bank Drop Target Reset",
       "physical": {
-        "notes": "The Relay & Solenoid Test names driver 9 \"3 BANK RESET\", and the credit button fired public 10 there (run solenoids; the displayed driver number is the public address minus one). In play it fired at power-up in every run that booted to attract mode and again when the ROM served a ball after the drain; holding 15, 25 and 35 at 1 together for six seconds during the first ball drew no reset (run gameplay). The known-working script binds SolCallback(10) to dtcbank (line 710), which raises the dtBank drop targets 15, 25 and 35 (lines 757-759). The machine's playboard fuse card lists it as 3 BANK RESET(Q10) on fuse F26 with coil 26926. Projected onto the bank's middle drop target; the reset coil sits below the bank and has no object of its own (HitTarget sw25).",
+        "notes": "The Relay & Solenoid Test names driver 9 \"3 BANK RESET\", and the credit button fired public 10 there (run solenoids; the displayed driver number is the public address minus one). In play it fired at power-up in every run that booted to attract mode and again when the ROM served a ball after the drain; holding 15, 25 and 35 at 1 together for six seconds during the first ball drew no reset (run gameplay). The known-working script binds SolCallback(10) to dtcbank (line 710), which raises the dtBank drop targets 15, 25 and 35 (lines 757-759). The machine's playboard fuse card lists it as 3 BANK RESET(Q10) on fuse F26 with coil 26926. Projected onto the bank's middle drop target; the reset coil sits below the bank and has no object of its own (HitTarget sw25). The placement is that of switch.matrix-25.sensor, the part it acts on: located above the board by cameras fitted to 2 photographs of complete machines (its reads lie within 2.0 pixels of their common point, and other lenses and reads move it by up to 0.009).",
         "part_number": "26926"
       },
       "provenance": {
@@ -5396,7 +5396,8 @@
           "vpx-script.gladiators-kiwi-1-1-1",
           "manual.gladiators.playboard-fuse-card",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -5406,19 +5407,18 @@
             "id": "device.3-bank-drop-target-reset.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.546837,
-            "y": 0.457145
+            "x": 0.545,
+            "y": 0.461
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "driver_transistor": "Q10"
@@ -5497,7 +5497,7 @@
       "kind": "coil",
       "label": "Right Upkicker Coil",
       "physical": {
-        "notes": "The Relay & Solenoid Test names driver 11 \"RIGHT UPKICKER\", and the credit button fired public 12 there (run solenoids; the displayed driver number is the public address minus one). In play it fired twice while switch 32 was held at 1 for 1.5 s, and in each ball search (runs gameplay, mechanism-sensors). The known-working script binds SolCallback(12) to SolBallReleaseRP (line 712), which kicks the ball out of the bsRP saucer at Kicker sw32. The machine's playboard fuse card lists it as RIGHT UPKICKER(Q12) on fuse F28 with coil 26450. Projected onto the right upkicker the script ejects from; the coil has no object of its own (Kicker sw32).",
+        "notes": "The Relay & Solenoid Test names driver 11 \"RIGHT UPKICKER\", and the credit button fired public 12 there (run solenoids; the displayed driver number is the public address minus one). In play it fired twice while switch 32 was held at 1 for 1.5 s, and in each ball search (runs gameplay, mechanism-sensors). The known-working script binds SolCallback(12) to SolBallReleaseRP (line 712), which kicks the ball out of the bsRP saucer at Kicker sw32. The machine's playboard fuse card lists it as RIGHT UPKICKER(Q12) on fuse F28 with coil 26450. Projected onto the right upkicker the script ejects from; the coil has no object of its own (Kicker sw32). The placement is that of switch.matrix-32.sensor, the part it acts on: where the table's drilled playfield picture has its hole, and one photograph shows it within 0.0080 of there.",
         "part_number": "26450"
       },
       "provenance": {
@@ -5508,7 +5508,8 @@
           "vpx-script.gladiators-kiwi-1-1-1",
           "manual.gladiators.playboard-fuse-card",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -5518,19 +5519,18 @@
             "id": "device.right-upkicker-coil.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.784664,
-            "y": 0.5395
+            "x": 0.784,
+            "y": 0.539
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "driver_transistor": "Q12"
@@ -5815,7 +5815,7 @@
       "kind": "flasher",
       "label": "Spinner Flasher",
       "physical": {
-        "notes": "The Relay & Solenoid Test names driver 17 \"SPINNER 67\", and the credit button fired public 18 there (run solenoids; the displayed driver number is the public address minus one). The ROM's name ends in 67, the #67 flasher bulb; PinMAME's gladiatr block (gts3.c lines 708-715) models it as a #89 bulb among its 'Playfield & Backbox flashers'. The known-working script drives its flasher lamp 198 from it and draws it with the playfield flashers (lines 714-721 and 1121-1141). Placed at the retained table's Light l197, a bulb light beside the spinner (the script drives it as its lamp 198)."
+        "notes": "The Relay & Solenoid Test names driver 17 \"SPINNER 67\", and the credit button fired public 18 there (run solenoids; the displayed driver number is the public address minus one). The ROM's name ends in 67, the #67 flasher bulb; PinMAME's gladiatr block (gts3.c lines 708-715) models it as a #89 bulb among its 'Playfield & Backbox flashers'. The known-working script drives its flasher lamp 198 from it and draws it with the playfield flashers (lines 714-721 and 1121-1141). The retained table has it at its Light l197, a bulb light beside the spinner (the script drives it as its lamp 198). Its placement is where the table's drilled playfield picture has its hole, and 3 photographs show it within 0.0052 of there. It lies beyond the controls of the photographs that settle it (board-gr: 0.0356 beyond its controls, 5 controls held out over 0.0792, worst error 0.0028; underside-wm: 0.019 beyond its controls, 2 controls held out over 0.1234, worst error 0.0042); the two differ by 0.0039. That is 0.0001 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -5824,7 +5824,8 @@
           "runtime.gladiators.gladiatr-service-tests",
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -5834,19 +5835,18 @@
             "id": "device.spinner-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.853992,
-            "y": 0.431082
+            "x": 0.854,
+            "y": 0.431
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -6365,7 +6365,7 @@
       "label": "Tilt Relay (T)",
       "physical": {
         "location": "relay in the cabinet or backbox; the placements are the playfield G.I. it switches",
-        "notes": "The Relay & Solenoid Test names driver 30 \"TILT RELAY (T)\", and the credit button fired public 31 there (run solenoids; the displayed driver number is the public address minus one). The known-working script binds SolCallback(31) to GIRelay (line 730), which turns the playfield G.I. (its lamps 150 and 151) off while the relay is on (lines 839-844). PinMAME's System 3 init types it as the 'T' relay, general illumination. The ROM calls it the tilt relay: it switches the playfield G.I. off when energized, which the known-working script reproduces. The placements are the 19 bulb lights Bulb1-Bulb19 of the retained table, which the script's GIRelay switches with this relay; without a manual no G.I. bulb count or layout is known, and a table's grouping is not the machine's wiring, so they stay observed without a quantity. The table omits lamps real machines carry: a photographed bottom pop bumper holds a bulb at its centre, and the rear light strip has ten small sockets. Neither is in the lamp matrix, and no source shows which circuit feeds them."
+        "notes": "The Relay & Solenoid Test names driver 30 \"TILT RELAY (T)\", and the credit button fired public 31 there (run solenoids; the displayed driver number is the public address minus one). The known-working script binds SolCallback(31) to GIRelay (line 730), which turns the playfield G.I. (its lamps 150 and 151) off while the relay is on (lines 839-844). PinMAME's System 3 init types it as the 'T' relay, general illumination. The ROM calls it the tilt relay: it switches the playfield G.I. off when energized, which the known-working script reproduces. The placements are the 19 bulb lights Bulb1-Bulb19 of the retained table, which the script's GIRelay switches with this relay. Photographs of other machines show a lamp socket at fourteen of them. The Lamp Matrix Test names every matrix lamp, and none of them stands there, which leaves the general illumination; nobody has followed the strings on a photograph. Without a manual no G.I. bulb count is known, so the output has no quantity. The table omits lamps real machines carry: a photographed bottom pop bumper holds a bulb at its centre, and the rear light strip has ten small sockets. Neither is in the lamp matrix, and no source shows which circuit feeds them. Measured on photographs, by placement number: 1 (0.161, 0.779): where the table's drilled playfield picture has its hole, and 3 photographs show it within 0.0101 of there; 2 (0.726, 0.785): where the table's drilled playfield picture has its hole, and 2 photographs show it within 0.0060 of there; 3 (0.22, 0.738): where the table's drilled playfield picture has its hole, and 2 photographs show it within 0.0175 of there; 4 (0.69, 0.738): where the table's drilled playfield picture has its hole, and one photograph shows it within 0.0030 of there; 5 (0.052, 0.566): where the table's drilled playfield picture has its hole, and 3 photographs show it within 0.0117 of there. It lies beyond the controls of the photographs that settle it (underside-ll: 0.0637 beyond its controls, 2 controls held out over 0.156, worst error 0.0119; board-gr: 0.0546 beyond its controls, 3 controls held out over 0.1185, worst error 0.004); the two differ by 0.0053; 6 (0.077, 0.489): where the table's drilled playfield picture has its hole, and 2 photographs show it within 0.0032 of there; 7 (0.8, 0.464): where the table's drilled playfield picture has its hole, and 5 photographs show it within 0.0084 of there; 8 (0.563, 0.437): where the table's drilled playfield picture has its hole, and 3 photographs show it within 0.0106 of there; 9 (0.865, 0.377): where the table's drilled playfield picture has its hole, and 4 photographs show it within 0.0108 of there. It lies beyond the controls of the photographs that settle it (underside-qr: 0.0921 beyond its controls, 4 controls held out over 0.1873, worst error 0.0077; board-gr: 0.0068 beyond its controls, 2 controls held out over 0.0565, worst error 0.002); the two differ by 0.0067; 10 (0.703, 0.378): where the table's drilled playfield picture has its hole, and 3 photographs show it within 0.0153 of there; 11 (0.166, 0.296): where the table's drilled playfield picture has its hole, and 3 photographs show it within 0.0119 of there; 12 (0.795, 0.288): where the table's drilled playfield picture has its hole, and 3 photographs show it within 0.0166 of there; 13 (0.657, 0.234): where the table's drilled playfield picture has its hole, and 2 photographs show it within 0.0052 of there. It lies beyond the controls of the photographs that settle it (underside-qr: 0.0697 beyond its controls, 4 controls held out over 0.1873, worst error 0.0077; underside-ce: 0.0716 beyond its controls, 2 controls held out over 0.273, worst error 0.0089); the two differ by 0.0007; 16 (0.807, 0.144): where the table's drilled playfield picture has its hole, and 2 photographs show it within 0.0063 of there."
       },
       "provenance": {
         "source_refs": [
@@ -6375,7 +6375,8 @@
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
           "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-          "photographs.gladiators.2026-12-24"
+          "photographs.gladiators.2026-12-24",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6385,196 +6386,183 @@
             "id": "device.tilt-relay-t.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.160714,
-            "y": 0.779371
+            "x": 0.161,
+            "y": 0.779
           },
           {
             "id": "device.tilt-relay-t.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.72584,
-            "y": 0.784921
+            "x": 0.726,
+            "y": 0.785
           },
           {
             "id": "device.tilt-relay-t.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.220063,
-            "y": 0.737512
+            "x": 0.22,
+            "y": 0.738
           },
           {
             "id": "device.tilt-relay-t.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.690126,
-            "y": 0.737512
+            "x": 0.69,
+            "y": 0.738
           },
           {
             "id": "device.tilt-relay-t.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.051996,
-            "y": 0.566374
+            "x": 0.052,
+            "y": 0.566
           },
           {
             "id": "device.tilt-relay-t.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.077731,
-            "y": 0.488899
+            "x": 0.077,
+            "y": 0.489
           },
           {
             "id": "device.tilt-relay-t.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.80042,
-            "y": 0.46346
+            "x": 0.8,
+            "y": 0.464
           },
           {
             "id": "device.tilt-relay-t.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.562763,
-            "y": 0.436517
+            "x": 0.563,
+            "y": 0.437
           },
           {
             "id": "device.tilt-relay-t.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.864496,
-            "y": 0.376966
+            "x": 0.865,
+            "y": 0.377
           },
           {
             "id": "device.tilt-relay-t.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.702731,
-            "y": 0.378353
+            "x": 0.703,
+            "y": 0.378
           },
           {
             "id": "device.tilt-relay-t.emitter.11",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.166492,
-            "y": 0.29556
+            "x": 0.166,
+            "y": 0.296
           },
           {
             "id": "device.tilt-relay-t.emitter.12",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.795168,
-            "y": 0.287697
+            "x": 0.795,
+            "y": 0.288
           },
           {
             "id": "device.tilt-relay-t.emitter.13",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.656775,
-            "y": 0.234274
+            "x": 0.657,
+            "y": 0.234
           },
           {
             "id": "device.tilt-relay-t.emitter.14",
@@ -6610,16 +6598,15 @@
             "id": "device.tilt-relay-t.emitter.16",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.806723,
-            "y": 0.144311
+            "x": 0.807,
+            "y": 0.144
           },
           {
             "id": "device.tilt-relay-t.emitter.17",
@@ -8078,7 +8065,7 @@
       "kind": "lamp",
       "label": "Left Blue #5",
       "physical": {
-        "notes": "Strobe 2, row 7. In the Lamp Matrix Test LAMP:27 blinks this public address while the display names it LEFT BLUE #5 (run lamp-matrix); a quoted name is the insert's printed text. The known-working script's UpdateLamps binds its object l27 to it. Placed at the retained table's Light l27. The factory switch card draws only four of the five pairs in this column, so the card does not check it."
+        "notes": "Strobe 2, row 7. In the Lamp Matrix Test LAMP:27 blinks this public address while the display names it LEFT BLUE #5 (run lamp-matrix); a quoted name is the insert's printed text. The known-working script's UpdateLamps binds its object l27 to it. The retained table has it at its Light l27. The factory switch card draws only four of the five pairs in this column, so the card does not check it. Its placement is where the table's drilled playfield picture has its hole, and 4 photographs show it within 0.0105 of there. That is 0.0035 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -8087,7 +8074,8 @@
           "runtime.gladiators.gladiatr-service-tests",
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -8097,19 +8085,18 @@
             "id": "lamp.matrix-27.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.419434,
-            "y": 0.653425
+            "x": 0.419,
+            "y": 0.65
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -8128,7 +8115,7 @@
       "kind": "lamp",
       "label": "Begin Round",
       "physical": {
-        "notes": "Strobe 3, row 0. In the Lamp Matrix Test LAMP:30 blinks this public address while the display names it \"BEGIN ROUND\" (run lamp-matrix); a quoted name is the insert's printed text. The known-working script's UpdateLamps binds its object l30 to it. Placed at the retained table's Light l30. The factory switch card draws this insert further to the rear than photographs of production machines show it, so the card does not check it."
+        "notes": "Strobe 3, row 0. In the Lamp Matrix Test LAMP:30 blinks this public address while the display names it \"BEGIN ROUND\" (run lamp-matrix); a quoted name is the insert's printed text. The known-working script's UpdateLamps binds its object l30 to it. The retained table has it at its Light l30. The factory switch card draws this insert further to the rear than photographs of production machines show it, so the card does not check it. Its placement is where the table's drilled playfield picture has its hole, and 4 photographs show it within 0.0115 of there. It lies beyond the controls of the photographs that settle it (underside-qr: 0.0247 beyond its controls, 2 controls held out over 0.181, worst error 0.0044; underside-ll: 0.1839 beyond its controls, 5 controls held out over 0.4115, worst error 0.0162); the two differ by 0.0039. That is 0.0033 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -8137,7 +8124,8 @@
           "runtime.gladiators.gladiatr-service-tests",
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -8147,19 +8135,18 @@
             "id": "lamp.matrix-30.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.941895,
-            "y": 0.649332
+            "x": 0.942,
+            "y": 0.646
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -8178,7 +8165,7 @@
       "kind": "lamp",
       "label": "Adv. Multiplier",
       "physical": {
-        "notes": "Strobe 3, row 1. In the Lamp Matrix Test LAMP:31 blinks this public address while the display names it \"ADV. MULTIPLIER\" (run lamp-matrix); a quoted name is the insert's printed text. The known-working script's UpdateLamps binds its object l31 to it. Placed at the retained table's Light l31. The factory switch card draws this insert further to the rear than photographs of production machines show it, so the card does not check it."
+        "notes": "Strobe 3, row 1. In the Lamp Matrix Test LAMP:31 blinks this public address while the display names it \"ADV. MULTIPLIER\" (run lamp-matrix); a quoted name is the insert's printed text. The known-working script's UpdateLamps binds its object l31 to it. The retained table has it at its Light l31. The factory switch card draws this insert further to the rear than photographs of production machines show it, so the card does not check it. Its placement is where the table's drilled playfield picture has its hole, and 3 photographs show it within 0.0025 of there. It lies beyond the controls of the photographs that settle it (underside-wm: 0.13 beyond its controls, 5 controls held out over 0.3857, worst error 0.0091; underside-gl: 0.128 beyond its controls, 8 controls held out over 0.2777, worst error 0.0058); the two differ by 0.0033. That is 0.0033 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -8187,7 +8174,8 @@
           "runtime.gladiators.gladiatr-service-tests",
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -8197,19 +8185,18 @@
             "id": "lamp.matrix-31.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.94165,
-            "y": 0.606331
+            "x": 0.942,
+            "y": 0.603
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -8228,7 +8215,7 @@
       "kind": "lamp",
       "label": "Spell Weapon",
       "physical": {
-        "notes": "Strobe 3, row 2. In the Lamp Matrix Test LAMP:32 blinks this public address while the display names it \"SPELL WEAPON\" (run lamp-matrix); a quoted name is the insert's printed text. The known-working script's UpdateLamps binds its object l32 to it. Placed at the retained table's Light l32. The factory switch card draws this insert further to the rear than photographs of production machines show it, so the card does not check it."
+        "notes": "Strobe 3, row 2. In the Lamp Matrix Test LAMP:32 blinks this public address while the display names it \"SPELL WEAPON\" (run lamp-matrix); a quoted name is the insert's printed text. The known-working script's UpdateLamps binds its object l32 to it. The retained table has it at its Light l32. The factory switch card draws this insert further to the rear than photographs of production machines show it, so the card does not check it. Its placement is where the table's drilled playfield picture has its hole, and 2 photographs show it within 0.0046 of there. It lies beyond the controls of the photographs that settle it (underside-qr: 0.0357 beyond its controls, 2 controls held out over 0.0766, worst error 0.0045; underside-dz-rear: 0.0196 beyond its controls, 2 controls held out over 0.1853, worst error 0.0156); the two differ by 0.0051. That is 0.0031 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -8237,7 +8224,8 @@
           "runtime.gladiators.gladiatr-service-tests",
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -8247,19 +8235,18 @@
             "id": "lamp.matrix-32.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.941895,
-            "y": 0.563114
+            "x": 0.942,
+            "y": 0.56
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -8486,7 +8473,7 @@
       "kind": "lamp",
       "label": "Right Yellow #5",
       "physical": {
-        "notes": "Strobe 3, row 7. In the Lamp Matrix Test LAMP:37 blinks this public address while the display names it RIGHT YELLOW #5 (run lamp-matrix); a quoted name is the insert's printed text. The known-working script's UpdateLamps binds its object l37 to it. Placed at the retained table's Light l37. The factory switch card draws only four of the five pairs in this column, so the card does not check it."
+        "notes": "Strobe 3, row 7. In the Lamp Matrix Test LAMP:37 blinks this public address while the display names it RIGHT YELLOW #5 (run lamp-matrix); a quoted name is the insert's printed text. The known-working script's UpdateLamps binds its object l37 to it. The retained table has it at its Light l37. The factory switch card draws only four of the five pairs in this column, so the card does not check it. Its placement is where the table's drilled playfield picture has its hole, and 4 photographs show it within 0.0125 of there. That is 0.0033 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -8495,7 +8482,8 @@
           "runtime.gladiators.gladiatr-service-tests",
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
-          "vpx-extraction.gladiators-kiwi-1-1-1-vr"
+          "vpx-extraction.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -8505,19 +8493,18 @@
             "id": "lamp.matrix-37.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.488037,
-            "y": 0.653318
+            "x": 0.488,
+            "y": 0.65
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -10858,7 +10845,7 @@
       "kind": "lamp",
       "label": "Left Billboard \"1M\"",
       "physical": {
-        "notes": "Strobe 9, row 5. In the Lamp Matrix Test LAMP:95 blinks this public address while the display names it L BILLBOARD \"1M\" (run lamp-matrix); a quoted name is the insert's printed text. PinMAME's gladiatr block types it as a strobed LED among its Left Billboard LEDs (CORE_MODOUT_LED_STROBE_1_10MS, gts3.c lines 712-714); the known-working script lights an LED object LEDR95 beside its lamp. The known-working script's UpdateLamps binds its object f95 to it. The script draws the billboard lamps as flasher objects (Flashm, lines 1033-1047). Placed at the retained table's Primitive LEDR95 (world mesh centre), the LED bulb on the raised billboard the script also flashes from this lamp (FlashDL); the f95 flasher sprite is a render helper."
+        "notes": "Strobe 9, row 5. In the Lamp Matrix Test LAMP:95 blinks this public address while the display names it L BILLBOARD \"1M\" (run lamp-matrix); a quoted name is the insert's printed text. PinMAME's gladiatr block types it as a strobed LED among its Left Billboard LEDs (CORE_MODOUT_LED_STROBE_1_10MS, gts3.c lines 712-714); the known-working script lights an LED object LEDR95 beside its lamp. The known-working script's UpdateLamps binds its object f95 to it. The script draws the billboard lamps as flasher objects (Flashm, lines 1033-1047). The retained table has it at its Primitive LEDR95 (world mesh centre), the LED bulb on the raised billboard the script also flashes from this lamp (FlashDL); the f95 flasher sprite is a render helper. Its placement is located above the board by cameras fitted to 4 photographs of complete machines (its reads lie within 8.8 pixels of their common point, and other lenses and reads move it by up to 0.009). That is 0.0166 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -10868,7 +10855,8 @@
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
           "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-          "vpx-obj-export.gladiators-kiwi-1-1-1-vr"
+          "vpx-obj-export.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -10878,20 +10866,18 @@
             "id": "lamp.matrix-95.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1",
-                "vpx-obj-export.gladiators-kiwi-1-1-1-vr"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.092533,
-            "y": 0.361314
+            "x": 0.102,
+            "y": 0.375
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -10910,7 +10896,7 @@
       "kind": "lamp",
       "label": "Left Billboard \"2M\"",
       "physical": {
-        "notes": "Strobe 9, row 6. In the Lamp Matrix Test LAMP:96 blinks this public address while the display names it L BILLBOARD \"2M\" (run lamp-matrix); a quoted name is the insert's printed text. PinMAME's gladiatr block types it as a strobed LED among its Left Billboard LEDs (CORE_MODOUT_LED_STROBE_1_10MS, gts3.c lines 712-714); the known-working script lights an LED object LEDR96 beside its lamp. The known-working script's UpdateLamps binds its object f96 to it. The script draws the billboard lamps as flasher objects (Flashm, lines 1033-1047). Placed at the retained table's Primitive LEDR96 (world mesh centre), the LED bulb on the raised billboard the script also flashes from this lamp (FlashDL); the f96 flasher sprite is a render helper."
+        "notes": "Strobe 9, row 6. In the Lamp Matrix Test LAMP:96 blinks this public address while the display names it L BILLBOARD \"2M\" (run lamp-matrix); a quoted name is the insert's printed text. PinMAME's gladiatr block types it as a strobed LED among its Left Billboard LEDs (CORE_MODOUT_LED_STROBE_1_10MS, gts3.c lines 712-714); the known-working script lights an LED object LEDR96 beside its lamp. The known-working script's UpdateLamps binds its object f96 to it. The script draws the billboard lamps as flasher objects (Flashm, lines 1033-1047). The retained table has it at its Primitive LEDR96 (world mesh centre), the LED bulb on the raised billboard the script also flashes from this lamp (FlashDL); the f96 flasher sprite is a render helper. Its placement is located above the board by cameras fitted to 4 photographs of complete machines (its reads lie within 8.9 pixels of their common point, and other lenses and reads move it by up to 0.009). That is 0.0167 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -10920,7 +10906,8 @@
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
           "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-          "vpx-obj-export.gladiators-kiwi-1-1-1-vr"
+          "vpx-obj-export.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -10930,20 +10917,18 @@
             "id": "lamp.matrix-96.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1",
-                "vpx-obj-export.gladiators-kiwi-1-1-1-vr"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.131593,
-            "y": 0.349204
+            "x": 0.141,
+            "y": 0.363
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -10962,7 +10947,7 @@
       "kind": "lamp",
       "label": "Left Billboard \"Extra\"",
       "physical": {
-        "notes": "Strobe 9, row 7. In the Lamp Matrix Test LAMP:97 blinks this public address while the display names it L BILLBOARD \"EXTRA\" (run lamp-matrix); a quoted name is the insert's printed text. PinMAME's gladiatr block types it as a strobed LED among its Left Billboard LEDs (CORE_MODOUT_LED_STROBE_1_10MS, gts3.c lines 712-714); the known-working script lights an LED object LEDR97 beside its lamp. The known-working script's UpdateLamps binds its object f97 to it. The script draws the billboard lamps as flasher objects (Flashm, lines 1033-1047). Placed at the retained table's Primitive LEDR97 (world mesh centre), the LED bulb on the raised billboard the script also flashes from this lamp (FlashDL); the f97 flasher sprite is a render helper."
+        "notes": "Strobe 9, row 7. In the Lamp Matrix Test LAMP:97 blinks this public address while the display names it L BILLBOARD \"EXTRA\" (run lamp-matrix); a quoted name is the insert's printed text. PinMAME's gladiatr block types it as a strobed LED among its Left Billboard LEDs (CORE_MODOUT_LED_STROBE_1_10MS, gts3.c lines 712-714); the known-working script lights an LED object LEDR97 beside its lamp. The known-working script's UpdateLamps binds its object f97 to it. The script draws the billboard lamps as flasher objects (Flashm, lines 1033-1047). The retained table has it at its Primitive LEDR97 (world mesh centre), the LED bulb on the raised billboard the script also flashes from this lamp (FlashDL); the f97 flasher sprite is a render helper. Its placement is located above the board by cameras fitted to 4 photographs of complete machines (its reads lie within 6.5 pixels of their common point, and other lenses and reads move it by up to 0.008). That is 0.0204 from the table's object."
       },
       "provenance": {
         "source_refs": [
@@ -10972,7 +10957,8 @@
           "vpx-script.gladiators-kiwi-1-1-1",
           "vpx-table.gladiators-kiwi-1-1-1-vr",
           "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-          "vpx-obj-export.gladiators-kiwi-1-1-1-vr"
+          "vpx-obj-export.gladiators-kiwi-1-1-1-vr",
+          "photographs.gladiators.2026-12-25"
         ],
         "status": "validated"
       },
@@ -10982,20 +10968,18 @@
             "id": "lamp.matrix-97.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.gladiators-kiwi-1-1-1-vr",
                 "vpx-extraction.gladiators-kiwi-1-1-1-vr",
-                "vpx-script.gladiators-kiwi-1-1-1",
-                "vpx-obj-export.gladiators-kiwi-1-1-1-vr"
+                "photographs.gladiators.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.16393,
-            "y": 0.339188
+            "x": 0.178,
+            "y": 0.354
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -11968,6 +11952,28 @@
       "rights": "NOASSERTION",
       "sha256": "d978fc4d979d9fcc4c18d81255d267cb6841891acec35f2810c586b705949ada",
       "uri": "external:pinmame-review-artifacts/gottlieb.gladiators.1993/photographs-2026-12-24/manifest.json"
+    },
+    {
+      "acquired_at": "2026-12-25T21:28:57Z",
+      "attribution": "Pinside members",
+      "excerpts": [
+        {
+          "id": "excerpt.gladiators.measured-photographs",
+          "locator": "What the measured photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.gladiators.1993/measured-photographs.md",
+          "reviewed": true,
+          "sha256": "63773aa6614b9441b19dd5b92bced995ebb7f01519c66c53a3809b25e2412263",
+          "transcribed_by": "curator, read from the retained photographs"
+        }
+      ],
+      "id": "photographs.gladiators.2026-12-25",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Twelve photographs from Pinside topics and market listings: seven undersides of six machines, a stripped bare board and four complete machines. README.md beside them gives each picture's page. tools/seeds/gottlieb/gladiators-1993-photo-register.json and gladiators-1993-cameras.json hold the pixel reads and tools/gladiators_register.py measures the parts.",
+      "rights": "NOASSERTION",
+      "sha256": "528fdf8518c4c2b9b091d0db805d4d97320cbf82610e13f9822d1ccc107c39c7",
+      "uri": "external:pinmame-review-artifacts/gottlieb.gladiators.1993/machine-photographs-2026-12-25/manifest.json"
     },
     {
       "attribution": "VPinMAME / Visual Pinball script-library maintainers",

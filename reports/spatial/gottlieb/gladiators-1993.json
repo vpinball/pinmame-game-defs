@@ -2,11 +2,11 @@
   "blockers": [
     "Right Horseshoe opto 81: the switch card prints its number near the left ramp's exit without drawing a sensor, and the left ramp or the rear sign hides that part of the loop in every photograph found. A photograph of the rear left corner with the left ramp off, or the manual's parts pages, would settle it.",
     "Left Horseshoe opto 80 and Left Ramp #1 opto 90: the card draws one bracket with two sensor boxes and one pair of screws at the left ramp's turn, and prints both numbers there. It does not show which sensor is which, so the table's positions stay observed. The same photograph would settle them.",
-    "Switches 10, 11, 15, 21, 25, 30, 32, 33, 35, 91, 95, 100, 101 and 104, the outhole 23 and the coils that share those parts: the card prints the number without a part it clearly names, so nothing checks the table's position. Photographs show the catapult's home switch (30) at the rear of the catapult, not at the ramp's centre where it is projected.",
-    "Lamps 27, 30, 31, 32 and 37 are missing from the card or drawn at an earlier place, and it does not draw the left billboard's lamps 94-97.",
-    "Solenoid 31 (Tilt Relay, playfield G.I.): the 19 placements are the bulb lights the table's GIRelay switches. Their number is not the machine's: a photographed pop bumper holds a bulb and the rear light strip ten small sockets that the table lacks, and no source names their circuit.",
+    "Switches 10, 11, 21, 30, 91, 100 and 101 and the coils that share the two rear pop bumpers and the top hole: the card prints the number without a part it clearly names. Every underside photographed squarely stops short of the rear end or has the harness over it. Two oblique ones show the bumper coils, which hang far below the board, and a camera fitted to them moves by more than .02 with its lens. Photographs show the catapult's home switch (30) at the rear of the catapult, not at the ramp's centre where it is projected. A square photograph of the rear end of the underside, with the board out of the cabinet, would settle them.",
+    "Lamp 94, the left billboard's first lamp: four photographs show it beside lamps 95-97 and the cameras put it at (.072, .387), but nothing that could check them there stands further left. A photograph of the sign from above, or its bracket's holes on a bare board, would settle it.",
+    "Tilt relay 31 (playfield G.I.), bulbs 14, 15, 17, 18 and 19: one photograph alone shows a socket at 14, beyond its controls, and the others lie at the rear end that no square photograph reaches. A photographed pop bumper holds a bulb and the rear light strip ten small sockets that the table lacks, and no source names their circuit.",
     "Lightstrip flashers 19-21: the photographed strip has three flash sockets, but not where the strip's ends sit or which socket is #1.",
-    "Spinner flasher 18, plunger gate 13 and ramp motor relay 23 have no part on the card to check them against."
+    "Plunger gate 13, ramp motor relay 23, ball release 28 and outhole kicker 29 are projected onto the parts they move. One photograph shows the two trough coils, at about (.85, .94) and (.60, .95). A second machine's trough from below would settle those two."
   ],
   "card_check": {
     "checked": 97,
@@ -245,21 +245,531 @@
       "group": "pinmame.output.solenoid"
     }
   ],
+  "photograph_check": {
+    "checked_dome": {
+      "height": 112,
+      "largest_pixels": 6.7,
+      "object": "picture.fl14",
+      "offset": 0.002,
+      "photos": 3,
+      "x": 0.048,
+      "y": 0.493
+    },
+    "follow_a_measured_part": {
+      "device.3-bank-drop-target-reset.effect": "switch.matrix-25.sensor",
+      "device.right-upkicker-coil.effect": "switch.matrix-32.sensor"
+    },
+    "limit": 0.02,
+    "measured": {
+      "device.spinner-flasher.emitter": {
+        "checks": 3,
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0039,
+          "pages": {
+            "board-gr": {
+              "beyond_hull": 0.0356,
+              "held_out": 5,
+              "hold_out_distance": 0.0792,
+              "worst_held_out_error": 0.0028
+            },
+            "underside-wm": {
+              "beyond_hull": 0.019,
+              "held_out": 2,
+              "hold_out_distance": 0.1234,
+              "worst_held_out_error": 0.0042
+            }
+          }
+        },
+        "largest_offset": 0.0052,
+        "page": "table-picture",
+        "read": "spin-dome",
+        "x": 0.854,
+        "y": 0.431
+      },
+      "device.tilt-relay-t.emitter.1": {
+        "checks": 3,
+        "enclosed": true,
+        "largest_offset": 0.0101,
+        "page": "table-picture",
+        "read": "gi-1",
+        "x": 0.161,
+        "y": 0.779
+      },
+      "device.tilt-relay-t.emitter.10": {
+        "checks": 3,
+        "enclosed": true,
+        "largest_offset": 0.0153,
+        "page": "table-picture",
+        "read": "gi-10",
+        "x": 0.703,
+        "y": 0.378
+      },
+      "device.tilt-relay-t.emitter.11": {
+        "checks": 3,
+        "enclosed": true,
+        "largest_offset": 0.0119,
+        "page": "table-picture",
+        "read": "gi-11",
+        "x": 0.166,
+        "y": 0.296
+      },
+      "device.tilt-relay-t.emitter.12": {
+        "checks": 3,
+        "enclosed": true,
+        "largest_offset": 0.0166,
+        "page": "table-picture",
+        "read": "gi-12",
+        "x": 0.795,
+        "y": 0.288
+      },
+      "device.tilt-relay-t.emitter.13": {
+        "checks": 2,
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0007,
+          "pages": {
+            "underside-ce": {
+              "beyond_hull": 0.0716,
+              "held_out": 2,
+              "hold_out_distance": 0.273,
+              "worst_held_out_error": 0.0089
+            },
+            "underside-qr": {
+              "beyond_hull": 0.0697,
+              "held_out": 4,
+              "hold_out_distance": 0.1873,
+              "worst_held_out_error": 0.0077
+            }
+          }
+        },
+        "largest_offset": 0.0052,
+        "page": "table-picture",
+        "read": "gi-13",
+        "x": 0.657,
+        "y": 0.234
+      },
+      "device.tilt-relay-t.emitter.16": {
+        "checks": 2,
+        "enclosed": true,
+        "largest_offset": 0.0063,
+        "page": "table-picture",
+        "read": "gi-16",
+        "x": 0.807,
+        "y": 0.144
+      },
+      "device.tilt-relay-t.emitter.2": {
+        "checks": 2,
+        "enclosed": true,
+        "largest_offset": 0.006,
+        "page": "table-picture",
+        "read": "gi-2",
+        "x": 0.726,
+        "y": 0.785
+      },
+      "device.tilt-relay-t.emitter.3": {
+        "checks": 2,
+        "enclosed": true,
+        "largest_offset": 0.0175,
+        "page": "table-picture",
+        "read": "gi-3",
+        "x": 0.22,
+        "y": 0.738
+      },
+      "device.tilt-relay-t.emitter.4": {
+        "checks": 1,
+        "enclosed": true,
+        "largest_offset": 0.003,
+        "page": "table-picture",
+        "read": "gi-4",
+        "x": 0.69,
+        "y": 0.738
+      },
+      "device.tilt-relay-t.emitter.5": {
+        "checks": 3,
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0053,
+          "pages": {
+            "board-gr": {
+              "beyond_hull": 0.0546,
+              "held_out": 3,
+              "hold_out_distance": 0.1185,
+              "worst_held_out_error": 0.004
+            },
+            "underside-ll": {
+              "beyond_hull": 0.0637,
+              "held_out": 2,
+              "hold_out_distance": 0.156,
+              "worst_held_out_error": 0.0119
+            }
+          }
+        },
+        "largest_offset": 0.0117,
+        "page": "table-picture",
+        "read": "gi-5",
+        "x": 0.052,
+        "y": 0.566
+      },
+      "device.tilt-relay-t.emitter.6": {
+        "checks": 2,
+        "enclosed": true,
+        "largest_offset": 0.0032,
+        "page": "table-picture",
+        "read": "gi-6",
+        "x": 0.077,
+        "y": 0.489
+      },
+      "device.tilt-relay-t.emitter.7": {
+        "checks": 5,
+        "enclosed": true,
+        "largest_offset": 0.0084,
+        "page": "table-picture",
+        "read": "gi-7",
+        "x": 0.8,
+        "y": 0.464
+      },
+      "device.tilt-relay-t.emitter.8": {
+        "checks": 3,
+        "enclosed": true,
+        "largest_offset": 0.0106,
+        "page": "table-picture",
+        "read": "gi-8",
+        "x": 0.563,
+        "y": 0.437
+      },
+      "device.tilt-relay-t.emitter.9": {
+        "checks": 4,
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0067,
+          "pages": {
+            "board-gr": {
+              "beyond_hull": 0.0068,
+              "held_out": 2,
+              "hold_out_distance": 0.0565,
+              "worst_held_out_error": 0.002
+            },
+            "underside-qr": {
+              "beyond_hull": 0.0921,
+              "held_out": 4,
+              "hold_out_distance": 0.1873,
+              "worst_held_out_error": 0.0077
+            }
+          }
+        },
+        "largest_offset": 0.0108,
+        "page": "table-picture",
+        "read": "gi-9",
+        "x": 0.865,
+        "y": 0.377
+      },
+      "lamp.matrix-27.emitter": {
+        "checks": 4,
+        "enclosed": true,
+        "largest_offset": 0.0105,
+        "page": "table-picture",
+        "read": "L27",
+        "x": 0.419,
+        "y": 0.65
+      },
+      "lamp.matrix-30.emitter": {
+        "checks": 4,
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0039,
+          "pages": {
+            "underside-ll": {
+              "beyond_hull": 0.1839,
+              "held_out": 5,
+              "hold_out_distance": 0.4115,
+              "worst_held_out_error": 0.0162
+            },
+            "underside-qr": {
+              "beyond_hull": 0.0247,
+              "held_out": 2,
+              "hold_out_distance": 0.181,
+              "worst_held_out_error": 0.0044
+            }
+          }
+        },
+        "largest_offset": 0.0115,
+        "page": "table-picture",
+        "read": "L30",
+        "x": 0.942,
+        "y": 0.646
+      },
+      "lamp.matrix-31.emitter": {
+        "checks": 3,
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0033,
+          "pages": {
+            "underside-gl": {
+              "beyond_hull": 0.128,
+              "held_out": 8,
+              "hold_out_distance": 0.2777,
+              "worst_held_out_error": 0.0058
+            },
+            "underside-wm": {
+              "beyond_hull": 0.13,
+              "held_out": 5,
+              "hold_out_distance": 0.3857,
+              "worst_held_out_error": 0.0091
+            }
+          }
+        },
+        "largest_offset": 0.0025,
+        "page": "table-picture",
+        "read": "L31",
+        "x": 0.942,
+        "y": 0.603
+      },
+      "lamp.matrix-32.emitter": {
+        "checks": 2,
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0051,
+          "pages": {
+            "underside-dz-rear": {
+              "beyond_hull": 0.0196,
+              "held_out": 2,
+              "hold_out_distance": 0.1853,
+              "worst_held_out_error": 0.0156
+            },
+            "underside-qr": {
+              "beyond_hull": 0.0357,
+              "held_out": 2,
+              "hold_out_distance": 0.0766,
+              "worst_held_out_error": 0.0045
+            }
+          }
+        },
+        "largest_offset": 0.0046,
+        "page": "table-picture",
+        "read": "L32",
+        "x": 0.942,
+        "y": 0.56
+      },
+      "lamp.matrix-37.emitter": {
+        "checks": 4,
+        "enclosed": true,
+        "largest_offset": 0.0125,
+        "page": "table-picture",
+        "read": "L37",
+        "x": 0.488,
+        "y": 0.65
+      },
+      "switch.matrix-23.sensor": {
+        "checks": 3,
+        "enclosed": true,
+        "largest_offset": 0.0074,
+        "page": "underside-qr",
+        "read": "blade-23",
+        "x": 0.517,
+        "y": 0.928
+      },
+      "switch.matrix-32.sensor": {
+        "checks": 1,
+        "enclosed": true,
+        "largest_offset": 0.008,
+        "page": "table-picture",
+        "read": "upkicker-r",
+        "x": 0.784,
+        "y": 0.539
+      },
+      "switch.matrix-33.sensor": {
+        "checks": 2,
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0048,
+          "pages": {
+            "underside-ce": {
+              "beyond_hull": 0.1226,
+              "held_out": 4,
+              "hold_out_distance": 0.3799,
+              "worst_held_out_error": 0.0152
+            },
+            "underside-qr": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0081
+            }
+          }
+        },
+        "largest_offset": 0.0111,
+        "page": "underside-qr",
+        "read": "blade-33",
+        "x": 0.765,
+        "y": 0.873
+      }
+    },
+    "pages": {
+      "board-gr": {
+        "board": "bare board of post 6417373",
+        "controls": 29,
+        "image_sha256": "6e8c55ac38f6bd594ff54c02a87fa419e2505a4981eea2c7b1686b4aaf491f83",
+        "leave_one_out_max": 0.0033,
+        "residual_max": 0.0027
+      },
+      "table-picture": {
+        "board": "playfield picture of the retained table",
+        "controls": 0,
+        "image_sha256": "3be729456c795ac18443dcec849297106ef6dfbff1d6153e34070e36ea144e9c"
+      },
+      "underside-ce": {
+        "board": "machine of listing for-sale-gladiators-23",
+        "controls": 10,
+        "image_sha256": "47f7077df4120a0a6465b85b041cecf8e5ee7e8b7a9ad56dd84a17e9c996a4e1",
+        "leave_one_out_max": 0.0071,
+        "residual_max": 0.0028
+      },
+      "underside-dz-front": {
+        "board": "machine of listing for-sale-gladiators-43",
+        "controls": 17,
+        "image_sha256": "6822edc8d9d0dfe8da089a9a425933a0bf7a812fecaea496fd5017c3ec65ad76",
+        "leave_one_out_max": 0.0205,
+        "residual_max": 0.0152
+      },
+      "underside-dz-rear": {
+        "board": "machine of listing for-sale-gladiators-43",
+        "controls": 19,
+        "image_sha256": "4c7c0b47751bc17d41c8e25b6461138ea0c1cdf66c855264d3e53f100de8d8e5",
+        "leave_one_out_max": 0.0175,
+        "residual_max": 0.0146
+      },
+      "underside-gl": {
+        "board": "machine of listing for-sale-gladiators-7",
+        "controls": 15,
+        "image_sha256": "9cd0b6ad760a60538d21160825a34f5c3afafa64a92f1128c3e708faa1f7dc06",
+        "leave_one_out_max": 0.0086,
+        "residual_max": 0.0048
+      },
+      "underside-ll": {
+        "board": "machine of listing for-sale-gladiators-33",
+        "controls": 14,
+        "image_sha256": "bf3c196d5ebfafb3dcdcce823ac0f017f2db82154169cfc8e5df7ceb4543363b",
+        "leave_one_out_max": 0.0122,
+        "residual_max": 0.0099
+      },
+      "underside-qr": {
+        "board": "machine of listing for-sale-gladiators-19",
+        "controls": 22,
+        "image_sha256": "fcb4a3995e140a3546d06cace30b31ea015debe0791808860403611a53d100de",
+        "leave_one_out_max": 0.0081,
+        "residual_max": 0.0074
+      },
+      "underside-wm": {
+        "board": "machine of listing for-sale-gladiators-30",
+        "controls": 16,
+        "image_sha256": "329e3541bb047fd67636856ff44b9d3de7b2283c0b3264f252a570be7aa92fef",
+        "leave_one_out_max": 0.0086,
+        "residual_max": 0.0042
+      }
+    },
+    "photographs": {
+      "top-cd": {
+        "controls": 36,
+        "largest_pixels": 7.7,
+        "rms_pixels": 1.7
+      },
+      "top-ec": {
+        "controls": 28,
+        "largest_pixels": 2.7,
+        "rms_pixels": 1.3
+      },
+      "top-gl": {
+        "controls": 33,
+        "largest_pixels": 1.1,
+        "rms_pixels": 0.6
+      },
+      "top-tk": {
+        "controls": 14,
+        "largest_pixels": 1.7,
+        "rms_pixels": 1.1
+      }
+    },
+    "raised": {
+      "lamp.matrix-95.emitter": {
+        "height": 181,
+        "largest_pixels": 8.8,
+        "moves": 0.009,
+        "photos": 4,
+        "x": 0.102,
+        "y": 0.375
+      },
+      "lamp.matrix-96.emitter": {
+        "height": 181,
+        "largest_pixels": 8.9,
+        "moves": 0.009,
+        "photos": 4,
+        "x": 0.141,
+        "y": 0.363
+      },
+      "lamp.matrix-97.emitter": {
+        "height": 161,
+        "largest_pixels": 6.5,
+        "moves": 0.008,
+        "photos": 4,
+        "x": 0.178,
+        "y": 0.354
+      },
+      "switch.matrix-104.sensor": {
+        "height": 25,
+        "largest_pixels": 5.8,
+        "moves": 0.005,
+        "photos": 4,
+        "x": 0.063,
+        "y": 0.522
+      },
+      "switch.matrix-15.sensor": {
+        "height": 30,
+        "largest_pixels": 1.4,
+        "moves": 0.009,
+        "photos": 2,
+        "x": 0.485,
+        "y": 0.455
+      },
+      "switch.matrix-25.sensor": {
+        "height": 27,
+        "largest_pixels": 2.0,
+        "moves": 0.009,
+        "photos": 2,
+        "x": 0.545,
+        "y": 0.461
+      },
+      "switch.matrix-35.sensor": {
+        "height": 27,
+        "largest_pixels": 1.1,
+        "moves": 0.009,
+        "photos": 2,
+        "x": 0.604,
+        "y": 0.468
+      },
+      "switch.matrix-95.sensor": {
+        "height": 24,
+        "largest_pixels": 5.4,
+        "moves": 0.004,
+        "photos": 4,
+        "x": 0.091,
+        "y": 0.511
+      }
+    },
+    "seeds": [
+      "tools/seeds/gottlieb/gladiators-1993-photo-register.json",
+      "tools/seeds/gottlieb/gladiators-1993-cameras.json"
+    ],
+    "source_ref": "photographs.gladiators.2026-12-25"
+  },
   "placement_count": 153,
   "placement_status_counts": {
-    "observed": 56,
-    "validated": 97
+    "observed": 23,
+    "validated": 130
   },
   "projections": [
     {
       "address": 30,
       "group": "pinmame.input.switch",
       "reason": "Projected onto the catapult ramp (Primitive RMotor, world mesh centre), the moving rail the script turns about its top end and whose home step writes this switch (.AddSw 30, 0, 0); the sensor has no object of its own."
-    },
-    {
-      "address": 33,
-      "group": "pinmame.input.switch",
-      "reason": "Projected onto the ball release (Kicker BallRelease), the trough exit the script's four-ball stack kicks from; the script keeps the trough as a virtual stack and has no object for this switch."
     },
     {
       "address": 4,

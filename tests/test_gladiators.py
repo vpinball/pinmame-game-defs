@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import curate_gladiators  # noqa: E402
+import gladiators_register  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "gottlieb" / "gladiators-1993.json"
@@ -64,6 +65,8 @@ class GladiatorsDefinitionTests(unittest.TestCase):
 		cls.named = cls.runtime["runtime"]["observations"]["named_output_addresses"]
 		cls.profile = load(PROFILE_PATH)
 		cls.card = load(curate_gladiators.CARD_SEED_PATH)
+		cls.photo_seed, cls.photo_result = curate_gladiators.measured()
+		cls.measured = gladiators_register.places(cls.photo_result)
 
 	def test_curator_reproduces_every_artifact(self) -> None:
 		curate_gladiators.check(ROOT)
@@ -172,7 +175,12 @@ class GladiatorsDefinitionTests(unittest.TestCase):
 		for placement in placements:
 			with self.subTest(placement=placement["id"]):
 				checked = placement["id"] in self.card["checks"]
-				self.assertEqual("validated" if checked else "observed", placement["provenance"]["status"])
+				measured = self.measured.get(placement["id"])
+				self.assertEqual("validated" if checked or measured else "observed", placement["provenance"]["status"])
+				self.assertFalse(checked and measured)
+				self.assertEqual(bool(measured), curate_gladiators.MEASURED_SOURCE in placement["provenance"]["source_refs"])
+				if measured:
+					self.assertEqual((measured["x"], measured["y"]), (placement["x"], placement["y"]))
 				self.assertEqual(checked, curate_gladiators.SWITCH_CARD_SOURCE in placement["provenance"]["source_refs"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1)
 		omitted = sorted(
@@ -209,7 +217,63 @@ class GladiatorsDefinitionTests(unittest.TestCase):
 		switches = {address for address in self.switches if f"switch.matrix-{address}.sensor" in checked}
 		self.assertEqual({12, 13, 14, 20, 22, 24, 31, 92, 93, 94, 102, 103}, switches)
 		coils = {address for address, coil in self.solenoids.items() if coil.get("spatial", {}).get("status") == "validated"}
-		self.assertEqual({3, 4, 5, 6, 11, 14, 15, 16, 17}, coils)
+		self.assertEqual({3, 4, 5, 6, 10, 11, 12, 14, 15, 16, 17, 18}, coils)
+
+	def test_the_photographs_settle_these_parts_and_no_more(self) -> None:
+		self.assertEqual(33, len(self.measured))
+		bulbs = {int(name.rsplit(".", 1)[1]) for name in self.measured if name.startswith("device.tilt-relay-t.")}
+		self.assertEqual(set(range(1, 14)) | {16}, bulbs)
+		self.assertEqual("observed", self.solenoids[31]["spatial"]["status"])
+		self.assertEqual({15, 23, 25, 32, 33, 35, 95, 104}, {int(name.split("-")[1].split(".")[0]) for name in self.measured if name.startswith("switch.")})
+		self.assertEqual({27, 30, 31, 32, 37, 95, 96, 97}, {int(name.split("-")[1].split(".")[0]) for name in self.measured if name.startswith("lamp.")})
+		open_ids = {
+			placement["id"] for device in self.definition["inputs"] + self.definition["outputs"]
+			for placement in (device.get("spatial") or {}).get("placements", []) if placement["provenance"]["status"] == "observed"
+		}
+		self.assertEqual({
+			*(f"switch.matrix-{address}.sensor" for address in (10, 11, 21, 30, 80, 81, 90, 91, 100, 101)),
+			*(f"device.tilt-relay-t.emitter.{number}" for number in (14, 15, 17, 18, 19)), "lamp.matrix-94.emitter",
+			"device.top-left-pop-bumper.effect", "device.top-right-pop-bumper.effect", "device.top-hole-kicker.effect", "device.plunger-gate.effect",
+			"device.ramp-motor-relay-b.effect", "device.ball-release.effect", "device.outhole-kicker.effect",
+		}, open_ids)
+
+	def test_parts_beyond_the_controls_rest_on_two_machines(self) -> None:
+		pages = self.photo_seed["pages"]
+		beyond = {name for name, item in self.photo_result["positions"].items() if not item["enclosed"]}
+		self.assertEqual({
+			"device.tilt-relay-t.emitter.5", "device.tilt-relay-t.emitter.9", "device.tilt-relay-t.emitter.13", "device.spinner-flasher.emitter",
+			"lamp.matrix-30.emitter", "lamp.matrix-31.emitter", "lamp.matrix-32.emitter", "switch.matrix-33.sensor",
+		}, beyond)
+		for name in beyond:
+			claim = self.photo_result["positions"][name]["extrapolation"]
+			self.assertEqual(2, len({pages[key]["board"] for key in claim["pages"]}), name)
+			self.assertLessEqual(claim["disagreement"], 0.02)
+
+	def test_the_photograph_register_refuses_moved_reads(self) -> None:
+		dome = curate_gladiators.norm(*curate_gladiators.object_point("fl14"))
+		cameras = gladiators_register.load(gladiators_register.CAMERAS)
+
+		def refused(change, message: str, where: tuple[float, float] = dome) -> None:
+			seed, photos = copy.deepcopy(self.photo_seed), copy.deepcopy(cameras)
+			change(seed, photos)
+			with self.assertRaisesRegex(ValueError, message):
+				gladiators_register.measure(seed, photos, where)
+
+		def shift(reads: dict, name: str, pixels: float) -> None:
+			read = reads[name]["pixel"] if isinstance(reads[name], dict) else reads[name]
+			read[0] += pixels
+
+		refused(lambda seed, _: shift(seed["pages"]["underside-ce"]["reads"], "blade-33", 60), "matrix-33")
+		refused(lambda seed, _: seed["positions"]["lamp.matrix-31.emitter"].pop("extrapolation"), "matrix-31")
+		refused(lambda _, photos: shift(photos["photos"]["top-gl"]["reads"], "drop-2-top", 80), "drop-2")
+		refused(lambda _, photos: photos["parts"].pop("spot-95"), "spot-95|listed parts")
+		refused(lambda _, photos: photos["parts"]["dome-star-14"]["reads"].update({"top-tk": "dome-star-14"}), "washed-out")
+		refused(lambda *_: None, "dome-star-14|miss the dome", (dome[0] + 0.05, dome[1]))
+
+	def test_the_raised_parts_hold_with_other_lenses(self) -> None:
+		dome = curate_gladiators.norm(*curate_gladiators.object_point("fl14"))
+		moved = gladiators_register.stability(self.photo_seed, gladiators_register.load(gladiators_register.CAMERAS), dome)
+		self.assertEqual(gladiators_register.MOVED, moved)
 
 	def test_each_switch_part_on_the_card_carries_that_switch_number(self) -> None:
 		for name, check in self.card["checks"].items():
@@ -294,7 +358,7 @@ class GladiatorsDefinitionTests(unittest.TestCase):
 				count += 1
 				path = ROOT / excerpt["path"]
 				self.assertEqual(excerpt["sha256"], hashlib.sha256(path.read_bytes()).hexdigest(), excerpt["path"])
-		self.assertEqual(7, count)
+		self.assertEqual(8, count)
 
 	def test_no_other_machine_identity_leaks_in(self) -> None:
 		catalog = load(ROOT / "catalog" / "pinmame.json")
@@ -333,6 +397,22 @@ class GladiatorsRetainedEvidenceTests(unittest.TestCase):
 		excerpt = (EXCERPTS / "machine-photographs.md").read_text(encoding="utf-8")
 		for name in re.findall(r"`([a-z0-9-]+\.jpe?g)`", excerpt):
 			self.assertIn(name, files)
+
+	def test_the_measured_photographs_are_retained(self) -> None:
+		roots = {root: Path(os.environ[variable]) for root, variable in gladiators_register.ROOT_VARIABLES.items() if os.environ.get(variable)}
+		if len(roots) != 2 or not (roots["review-artifacts"] / curate_gladiators.MEASURED_DIRECTORY).is_dir() or not (roots["vpx-sources"] / curate_gladiators.TABLE_RELATIVE_PATH).is_file():
+			self.skipTest("the retained Gladiators photographs or table are not present")
+		directory = roots["review-artifacts"] / curate_gladiators.MEASURED_DIRECTORY
+		manifest = (directory / "manifest.json").read_bytes()
+		self.assertEqual(curate_gladiators.MEASURED_MANIFEST_SHA256, hashlib.sha256(manifest).hexdigest())
+		files = {entry["path"]: entry["sha256"] for entry in json.loads(manifest)["files"]}
+		for name, digest in files.items():
+			self.assertEqual(digest, hashlib.sha256((directory / name).read_bytes()).hexdigest(), name)
+		gladiators_register.verify_images(seed := gladiators_register.load(), roots)
+		gladiators_register.verify_images({"pages": gladiators_register.load(gladiators_register.CAMERAS)["photos"]}, roots)
+		used = {page["image"]["path"].rsplit("/", 1)[1] for page in seed["pages"].values() if page["image"]["root"] == "review-artifacts"}
+		used |= {photo["image"]["path"].rsplit("/", 1)[1] for photo in gladiators_register.load(gladiators_register.CAMERAS)["photos"].values()}
+		self.assertEqual(set(files) - {"README.md", "reads.json"}, used)
 
 	def test_placements_match_the_retained_table(self) -> None:
 		value = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
