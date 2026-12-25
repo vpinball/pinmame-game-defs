@@ -1,8 +1,7 @@
 # Phantom of the Opera (Data East, 1990)
 
-The definition remains **partial**. It now distinguishes the complete controller address space,
-physical circuits, script workarounds and measured table candidates. Remaining requirements are
-listed by dimension in the adjacent spatial report; observed geometry does not grant author readiness.
+The definition remains **partial**, because some parts have no confirmed place. Every address
+and mechanism is settled. The spatial report lists each place, how it was confirmed, and what is open.
 
 ## Physical identity and firmware
 
@@ -35,11 +34,13 @@ The CPU Board Assembly Drawing independently labels J8, and the complete CPU Jum
 documents it installed for Phantom CPU Ver 2, ROMs 5B,5C. The documented factory PA7 level is
 therefore low; removing J8 lets RA4 pull it high. PinMAME configuration bit 0 supplies those raw
 levels through `pia2a_r`: value 0 corresponds to grounded J8 and value 1 to the removed jumper.
-This is a physical CPU jumper in the backbox, not a DIP-switch bank. Its firmware purpose remains
-unresolved: the inherited Williams Country/W7 name does not establish Phantom's meaning.
-The definition now includes `input_semantics` among its missing requirements and keeps this
-device's semantic provenance candidate. Its documented factory installation is not a survey of
-every surviving board. Use PinMAME's public state as delivered; never apply another platform-wide inversion.
+This is a physical CPU jumper in the backbox, not a DIP-switch bank. The checked
+firmware, 2.9 and 3.2, makes no use of it; 3.1 was not at hand. Both read the port at two places only: `$436E` acknowledges an
+interrupt, and the next instruction overwrites the value; `$42BE` blinks the board's lamp in the
+fatal error loop. Two instrumented runs per CPU, with the bit at 0 and at 1, went through the same
+states. The inherited Williams Country/W7 name does not apply. The documented factory installation is
+not a survey of every surviving board. Use PinMAME's public state as delivered; never apply another
+platform-wide inversion.
 
 Drive the left cabinet flipper at 84 and right at 82. `core_updateSw` copies these to matrix 15/16 on
 every update; direct writes to 15/16 are overwritten. It also fabricates left 47/48 and right 45/46
@@ -78,12 +79,14 @@ not a physical electrical interlock or a fourth trough sensor.
 
 The left VUK/lock has two ball contacts 28/29 and release 27. The table keeps them in `bsSaucer`,
 releases one ball per command through sw28 and uses `Kicker1` to raise it into the left wire ramp.
-That helper adds no physical actuator. The two physical sensor centers are not both established
-by the single retained kicker coordinate.
+That helper adds no physical actuator. The manual's switch drawing puts both switches at the ball's
+hole, so both have its place.
 
 The organ/cavern and Magic Mirror route through below-playfield subway assemblies. Top super VUK
 switch 36/output 28 and right super VUK switch 44/output 29 are separate occupied catch/eject pairs.
-Organ Cave 37 and Mirror Ramp 45 are path contacts. The table implements the hidden passages with
+Organ Cave 37 and Mirror Ramp 45 are path contacts on the ball's channels below the board. The table's
+triggers stand elsewhere: 37 is 0.25 and 45 is 0.12 of the playfield away from the real switch.
+The table implements the hidden passages with
 enabled invisible triggers and `DestroyBall/CreateBall` transfers through helpers; these approximate
 continuous physical ball travel. It clears 36/44 as an eject begins and raises the new ball before
 kicking it. Table heights, increments, angles and velocities are recreation tuning.
@@ -135,24 +138,46 @@ matrix printing Right Circle. Lamps 39/40/47/48 belong to the backbox insert pan
 PHANTOM on the upright rear playfield panel; they are not backbox devices.
 
 The table reads `ChangedLamps` into its fading arrays and explicitly binds its insert lights; it
-does not use `vpmMapLights`. Its matrix lights have no shown bulb meshes. They are retained as
-insert-center projection candidates. Rear f49-f55 are Flasher sprites and cannot establish sockets.
+does not use `vpmMapLights`. Its matrix lights have no shown bulb meshes. Each lamp has the place
+of its window in the board, which photographs of two bare boards confirm. Rear f49-f55 are pictures and
+cannot establish sockets, so lamps 49-55 have no place.
 The extra `NfadeL53`,`S108b1` organ glow and direct animation writes are a lighting defect, not another
 physical lamp 53. Its inactive pseudolamp 115 path and render helpers add no physical bulbs.
 
 The own-game flash schematic establishes totals and the backbox inset separates 16 insert-panel
 flasher sockets from the remaining playfield bulbs. Circuit 1 is all three backbox mask bulbs;
-2/4/5/6/7/8/15 mix playfield and backbox, while 3/9/12/13 are playfield only. The exact per-circuit
-totals and split live on each output. The table's few Light objects and five Flupper dome anchors
-simplify those circuits. No glow or dome origin is counted as an additional socket.
+2/4/5/6/7/8/15 mix playfield and backbox, while 3/9/12/13 are playfield only. Circuit 4 has a second
+backbox bulb outside that inset, behind the speaker panel. The totals and split live on each output.
 
-The twelve observed VPX GI bulb-mesh placements are the shown-bulb members of paired table lights.
-Odd-numbered glow doubles, lone `GI_25` and bumper glows are excluded. The source's 32 collection
-members do not give a physical quantity. The full playfield, apron, cabinet, backbox and rear GI
-socket survey is still missing. The manual's parallel bulb symbols on two fused branches are not
-two bulbs per branch or an inventory.
-The observed status applies to the retained table's visible meshes; it does not validate factory
-socket identities, quantities or a complete physical inventory.
+The sockets on the playfield, traced by their wires on photographs of the undersides:
+
+| Circuit | Sockets |
+| --- | --- |
+| 2 | the left candelabra, the round window in front of it, and one bulb behind the back panel |
+| 3 | four under the Phantom's face |
+| 4 | the right candelabra and the round window in front of it |
+| 5 | under the Double Score window |
+| 6 | two on brackets beside the hole under the magic mirror |
+| 7 | under the Jackpot window and under the window of the box |
+| 8 | the two domes on the organ's hood |
+| 9 | two on long brackets under the organ's trap door, and two windows in the right rear corner |
+| 12 | holes 1, 3, 5 and 7 of the row under the left ramp, counted from the rear |
+| 13 | holes 2, 4 and 6 of that row, and the amber dome in the left rear corner |
+| 15 | the red dome on the left side, and the amber dome in the right rear corner |
+
+Circuits 12 and 13 alternate along the ramp, so firing them in turn makes a light run along it.
+
+Relay 11 switches at least twenty bulbs on the playfield: three at each slingshot, two at each side, one in the
+left rear corner, four at the top lanes, two under windows in the right rear corner, and one in each jet
+bumper. The back panel and the organ's hood have more, and so do the backbox and the cabinet; they are
+not counted. The table has one light too many, at (0.066, 0.544): the board has circuit 15's red dome there.
+The manual's parallel bulb symbols on two fused branches are not two bulbs per branch.
+
+## Ball trough by its wires
+
+The two microswitches beside the trough are 11 and 12, the leaf switch nearest the shooter lane is 13,
+and the separate switch at the front end is 10. Their return wires, white-orange, white-yellow and white-red,
+name the first two and the last on a photograph.
 
 ## Knocker and unused branches
 
@@ -162,23 +187,24 @@ N.U. and drawing no load. The isolated R08 label on the coil-location drawing id
 knocker and does not outweigh the connector and direct inspection evidence. The table's 32 knocker
 sound is a recreation addition. Physical absence is settled separately from the public address:
 the ROM service sweep names R06/R07/R08 UNUSED COIL and pulses them, explaining public 30-32
-without physical fitment. Public 20 remains unknown: no SP6 load is fitted and the recorded
-service/gameplay probes did not publish it, but a quiet PIA line alone is not proof of a dead address.
+without physical fitment. Public 20 is unused: no SP6 load is fitted, and nothing found in the code
+or in the runs turns on the line behind it, as follows.
 
 A bounded static ROM pass now accounts for the known control-register writes. PIA1 CRA is `$2401`;
 the normal configuration routine writes it from shadow `$0102`, initialized to `$38`. Its `$38/$3C`
 values hold CA2 high/inactive. An adjacent indexed PIA test can toggle CA2, but its straight-line
 sequence disables the special-solenoid gate first, and normal reset jumps over that test.
-The remaining gap is indirect event dispatch at ROM `$45ED` (`JSR 0,X`) and indexed-store ranges
-that could reach the shadow or CRA. The pinned ROM-analysis excerpt records the exact target,
-tool, addresses, source contract, conditional inferences and unresolved frontier. This is static
-analysis; it does not claim ROM execution, complete reachability, or a new unused classification.
+That jump makes the test unreachable at reset. Instrumented runs of the 2.9 and the 3.2 CPU went through
+attract mode, every contact, a game and the service menu. They followed every indirect call and recorded
+every indexed store: none reached the shadow or the register, and the line stayed off. That does not
+rule out a path that no run took, and the 3.1 CPU was not at hand. `cpu-runs.md` gives the method and the figures.
 
 ## Retained evidence and reproduction
 
 The manual is the original IPDB 1777 PDF, hash `1feebf59ab838056591fd67853bd2b54a9524447038e2a7a2c7ad3fe4765cd09`.
 The exact VPU 1.25 VPX hashes to `e609fdfe0c358957ac2314f298cc6236523a62cd5cd6b979d0c1bc4f475e3bd9`;
 its embedded script hashes to `e373bf66dab343166e954fb2a7ed9c1ee0d8627ae5e125b13e4339b46757d5f6`.
+The photographs are listed, with addresses and digests, in the evidence folder's `sources.json`.
 The full case-sensitive extraction manifest covers 2699 files/272164712 bytes and hashes to
 `029e0bdb66b39060e5de73294a1f9cd5b72f5615ea1ecab2c10ec282091e0c12`. It is reproducibly recomputed
 by `tools/build_external_evidence_manifest.py`, excluding only its manifest files. Full manuals,

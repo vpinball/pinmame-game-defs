@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
 
 import curate_phantom_of_the_opera as curator
+import phantom_of_the_opera_spatial as spatial
 from build_external_evidence_manifest import check_manifest
 from pinmame_game_defs.jsonio import content_sha256
 
@@ -76,7 +77,6 @@ class PhantomDefinitionTests(unittest.TestCase):
         cls.machine = read_json(MACHINE)
         cls.report = read_json(REPORT)
         cls.manual = read_json(ROOT / curator.MANUAL_DATA)
-        cls.places = read_json(ROOT / curator.PLACES)
         cls.switches = bindings(cls.machine, "inputs", "pinmame.input.switch")
         cls.lamps = bindings(cls.machine, "outputs", "pinmame.output.lamp")
         cls.solenoids = bindings(cls.machine, "outputs", "pinmame.output.solenoid")
@@ -116,15 +116,16 @@ class PhantomDefinitionTests(unittest.TestCase):
         self.assertIn("J8", dip["label"])
         self.assertEqual("CPU board in backbox", dip["physical"]["location"])
         self.assertEqual("dip_switch", dip["spatial"]["reason"])
-        self.assertEqual("candidate", dip["provenance"]["status"])
-        self.assertIn("input_semantics", machine["coverage"]["missing"])
+        self.assertEqual("validated", dip["provenance"]["status"])
+        self.assertIn(curator.CPU_RUNS, dip["provenance"]["source_refs"])
+        self.assertNotIn("input_semantics", machine["coverage"]["missing"])
         notes = dip["physical"]["notes"]
-        for fact in ("J8 installed", "PA7 pin 9", "RA4 4.7K", "value 0", "purpose remains unresolved"):
+        for fact in ("J8 installed", "PA7 pin 9", "RA4 4.7K", "value 0", "2.9 and 3.2, makes no use of it"):
             self.assertIn(fact, notes)
         for false_claim in ("no W7 country jumper", "not a fitted physical DIP or country jumper"):
             self.assertNotIn(false_claim, notes)
 
-    def test_factory_jumper_is_physical_with_unresolved_firmware_purpose(self):
+    def test_factory_jumper_is_physical_and_ignored_by_the_firmware(self):
         self.assert_factory_jumper_contract(self.machine)
         table = self.manual["cpu_jumper_table"]
         self.assertEqual(9, len(table))
@@ -201,7 +202,7 @@ class PhantomDefinitionTests(unittest.TestCase):
             aliases = {(a["namespace"], a["value"]) for a in output["aliases"]}
             self.assertIn(("manual.address", f"SP{sp}"), aliases)
             self.assertEqual(transistor, output["wiring"]["driver_transistor"])
-            self.assertEqual("unknown" if sp == 6 else "used",
+            self.assertEqual("unused" if sp == 6 else "used",
                              output["availability"])
         matrix = {f"switch.matrix-{n}" for n in (21, 22, 46, 47, 48)}
         special = {f"coil.driver-{n}" for n in (17, 18, 19, 21, 22)}
@@ -236,8 +237,7 @@ class PhantomDefinitionTests(unittest.TestCase):
                           motor["wiring"]["voltage_type"]))
         self.assertEqual("500-5212-00-08",
                          motor["physical"]["assembly_part_number"])
-        self.assertEqual({20}, {n for n, d in self.solenoids.items()
-                                if d["availability"] == "unknown"})
+        self.assertFalse([n for n, d in self.solenoids.items() if d["availability"] == "unknown"])
         for n in (30, 31, 32):
             self.assertEqual("unused", self.solenoids[n]["availability"])
             self.assertEqual("no_physical_device",
@@ -247,9 +247,9 @@ class PhantomDefinitionTests(unittest.TestCase):
                              for d in self.machine["outputs"]))
 
     def test_flashers_match_printed_totals_and_backbox_inset(self):
-        backbox = {1: 3, 2: 1, 3: 0, 4: 1, 5: 3, 6: 2,
+        backbox = {1: 3, 2: 1, 3: 0, 4: 2, 5: 3, 6: 2,
                    7: 2, 8: 2, 9: 0, 12: 0, 13: 0, 15: 2}
-        self.assertEqual(16, sum(backbox.values()))
+        self.assertEqual(17, sum(backbox.values()))
         for n, count in backbox.items():
             output = self.solenoids[n]
             total = 3 if n == 1 else 4
@@ -263,49 +263,83 @@ class PhantomDefinitionTests(unittest.TestCase):
         self.assertEqual("cabinet_or_service",
                          self.solenoids[1]["spatial"]["reason"])
 
-    def test_output20_static_boundary_keeps_unknown(self):
+    def test_output20_is_unused_and_its_state_explained(self):
         output = self.solenoids[20]
-        self.assertEqual("unknown", output["availability"])
-        self.assertIn(curator.ROM_ANALYSIS, output["provenance"]["source_refs"])
+        self.assertEqual("unused", output["availability"])
+        self.assertEqual("validated", output["provenance"]["status"])
+        self.assertLessEqual({curator.ROM_ANALYSIS, curator.CPU_RUNS}, set(output["provenance"]["source_refs"]))
+        for fact in ("fits no coil", "$2401", "$38 and $3C", "$0102", "Reset jumps over the self-test"):
+            self.assertIn(fact, output["physical"]["notes"])
         sources = {s["id"]: s for s in self.machine["sources"]}
-        source = sources[curator.ROM_ANALYSIS]
-        self.assertEqual("human_review", source["kind"])
-        self.assertEqual(curator.PIN, source["revision"])
-        excerpt = (ROOT / source["excerpts"][0]["path"]).read_text(encoding="utf-8")
-        for address in ("$2401", "$0102", "$4C96", "$4CA3", "$45ED"):
-            self.assertIn(address, excerpt)
-        self.assertIn("Dynamic targets and indexed-store base/value ranges were not resolved", excerpt)
-        blocker = next(b for b in self.report["blockers"] if b["dimension"] == "output_semantics")
-        self.assertEqual(["coil.driver-20"], blocker["devices"])
-        self.assertIn("$45ED", blocker["would_resolve"])
+        for source_id, addresses in ((curator.ROM_ANALYSIS, ("$2401", "$0102", "$4C96", "$4CA3", "$45ED")),
+                                     (curator.CPU_RUNS, ("$2800", "$42BE", "$436E", "$2401", "$0102", "$42E2"))):
+            excerpt = (ROOT / sources[source_id]["excerpts"][0]["path"]).read_text(encoding="utf-8")
+            for address in addresses:
+                self.assertIn(address, excerpt)
 
-    def test_lamps_and_candidate_geometry(self):
+    def test_every_insert_lamp_has_a_confirmed_window(self):
         self.assertEqual("Right Circle", self.manual["lamp_matrix"][24])
         self.assertEqual("Left Circle", self.lamps[25]["label"])
         self.assertEqual("unused", self.lamps[56]["availability"])
         self.assertEqual("unused", self.lamps[56]["spatial"]["reason"])
         for n in (39, 40, 47, 48):
-            self.assertEqual("cabinet_or_service",
-                             self.lamps[n]["spatial"]["reason"])
+            self.assertEqual("cabinet_or_service", self.lamps[n]["spatial"]["reason"])
         for n in range(49, 56):
-            self.assertNotIn("placements", self.lamps[n].get("spatial", {}))
+            self.assertNotIn("spatial", self.lamps[n])
             self.assertIn("rear", self.lamps[n]["physical"]["location"].lower())
-        inserts = {*range(1, 39), *range(41, 47), *range(57, 65)}
-        self.assertEqual(inserts, set(map(int, self.places["lamps"])))
-        for n in inserts:
-            spatial = self.lamps[n]["spatial"]
-            self.assertEqual("candidate", spatial["status"])
-            self.assertEqual(1, len(spatial["placements"]))
-            self.assertEqual("candidate",
-                             spatial["placements"][0]["provenance"]["status"])
+        self.assertEqual({*range(1, 39), *range(41, 47), *range(57, 65)}, set(spatial.WINDOWS))
+        for n in spatial.WINDOWS:
+            [placement] = self.lamps[n]["spatial"]["placements"]
+            self.assertEqual("validated", self.lamps[n]["spatial"]["status"])
+            self.assertEqual(f"lamp.matrix-{n}.placement-1", placement["id"])
+            self.assertIn(spatial.PHOTOS, placement["provenance"]["source_refs"])
+
+    def test_illumination_keeps_its_ids_and_drops_the_flash_lamp_hole(self):
         gi = self.solenoids[11]
         self.assertNotIn("quantity", gi["physical"])
-        self.assertEqual(12, len(gi["spatial"]["placements"]))
-        blockers = {b["dimension"]: b for b in self.report["blockers"]}
-        self.assertIn("coil.driver-11", blockers["spatial_placement"]["devices"])
+        places = {p["id"]: (p["x"], p["y"]) for p in gi["spatial"]["placements"]}
+        self.assertEqual({f"coil.driver-11.placement-{n}" for n in range(1, 22) if n != 9}, set(places))
+        # The published sockets keep their numbers: rear left corner, left side, right side.
+        for number, x, y in ((12, .082, .065), (10, .053, .486), (7, .864, .576)):
+            self.assertEqual((x, y), places[f"coil.driver-11.placement-{number}"])
+        [dome, *_] = self.solenoids[15]["spatial"]["placements"]
+        self.assertEqual((.053, .542), (dome["x"], dome["y"]))
+
+    def test_flash_circuits_have_a_place_for_every_known_socket(self):
+        counts = {n: len(self.solenoids[n]["spatial"]["placements"]) for n in curator.BACKBOX_FLASH if n != 1}
+        self.assertEqual({2: 2, 3: 1, 4: 2, 5: 1, 6: 2, 7: 2, 8: 2, 9: 4, 12: 4, 13: 4, 15: 2}, counts)
+        shared = {2: 1, 3: 3}  # one bulb behind the back panel, and four sockets under one window
+        for n, count in counts.items():
+            self.assertEqual(self.solenoids[n]["physical"]["quantity"] - curator.BACKBOX_FLASH[n], count + shared.get(n, 0), n)
+
+    def test_open_places_are_named_and_not_validated(self):
+        rows = {row["placement_id"]: row for row in self.report["unresolved"]}
+        observed = {p["id"] for d in [*self.switches.values(), *self.lamps.values(), *self.solenoids.values()]
+                    for p in d.get("spatial", {}).get("placements", []) if p["provenance"]["status"] != "validated"}
+        self.assertEqual(observed, set(rows))
+        self.assertTrue(all("Resolution path: " in row["reason"] for row in rows.values()))
+        without = {d["id"] for kind in ("inputs", "outputs") for d in self.machine[kind] if "spatial" not in d}
+        self.assertEqual({"switch.matrix-52", "switch.matrix-53", *(f"lamp.matrix-{n}" for n in range(49, 56))}, without)
+        self.assertEqual(without, set(self.report["unplaced_devices"]))
+        [blocker] = self.report["blockers"]
+        self.assertLessEqual({p.rsplit(".", 1)[0] for p in observed} | without, set(blocker["devices"]))
+
+    def test_the_subway_switches_leave_the_tables_triggers(self):
+        objects = read_json(ROOT / spatial.GAME.geometry)["objects"]
+        for n, least in ((37, .2), (45, .1)):
+            [placement] = self.switches[n]["spatial"]["placements"]
+            trigger = objects[f"sw{n}"]
+            self.assertGreater(((placement["x"] - trigger["x"]) ** 2 + (placement["y"] - trigger["y"]) ** 2) ** .5, least)
+
+    def test_the_drawing_has_to_confirm_the_spinner(self):
+        found = spatial.spinner(ROOT)
+        self.assertLess(found["offset"], .025)
+        with mock.patch.object(spatial, "SPINNER", ("sw23", "switch-drawing", "bumper-right")):
+            with self.assertRaisesRegex(RuntimeError, "does not confirm the spinner"):
+                spatial.spinner(ROOT)
 
     def test_partial_gate_and_catalog_reconciliation(self):
-        missing = {"input_semantics", "output_semantics", "spatial_placement"}
+        missing = {"spatial_placement"}
         self.assertEqual("partial", self.machine["coverage"]["status"])
         self.assertEqual(missing, set(self.machine["coverage"]["missing"]))
         self.assertEqual(missing, {b["dimension"] for b in self.report["blockers"]})
@@ -334,7 +368,6 @@ class PhantomDefinitionTests(unittest.TestCase):
         self.assertEqual("46e1a01a0f73dc5ce163d98db1ae435883ecc450",
                          sources[CORE]["revision"])
         self.assertEqual(PINS[MANUAL], self.manual["manual_sha256"])
-        self.assertEqual(PINS[SCRIPT], self.places["source_sha256"])
         excerpt_paths = set()
         for source in sources.values():
             for excerpt in source.get("excerpts", []):
@@ -411,7 +444,7 @@ class PhantomCuratorGuards(unittest.TestCase):
 
     def test_check_rejects_bad_pins_and_incomplete_matrix(self):
         original_load = curator.load_json
-        for mutation in ("manual_pin", "script_pin", "matrix", "manual_mapping", "motor_part", "jumper_factory"):
+        for mutation in ("manual_pin", "matrix", "manual_mapping", "motor_part", "jumper_factory"):
             def load(path):
                 data = original_load(path)
                 if path == ROOT / curator.MANUAL_DATA:
@@ -426,9 +459,6 @@ class PhantomCuratorGuards(unittest.TestCase):
                         data["playfield_parts"][0][2] = "wrong"
                     if mutation == "jumper_factory":
                         data["cpu_jumper_table"][-1][3] = "J8 removed"
-                if path == ROOT / curator.PLACES and mutation == "script_pin":
-                    data = copy.deepcopy(data)
-                    data["source_sha256"] = "0" * 64
                 return data
 
             with self.subTest(mutation=mutation), \
@@ -462,6 +492,11 @@ class PhantomRetainedEvidenceTests(unittest.TestCase):
         self.assertEqual(curator.ROM_ANALYSIS_SHA,
                          check_manifest(root / SLUG / "output20-re", "poto_a32"))
 
+    def test_cpu_run_manifest(self):
+        root = retained_root(self, "PINMAME_REVIEW_ARTIFACTS_ROOT")
+        self.assertEqual(curator.CPU_RUNS_SHA,
+                         check_manifest(root / SLUG / curator.CPU_RUNS_FOLDER, "poto_a32"))
+
     def test_vpx_hashes_and_full_extraction_manifest(self):
         base = retained_root(self, "PINMAME_VPX_SOURCES_ROOT") / "data-east" / SLUG
         for name, expected in (
@@ -488,50 +523,10 @@ class PhantomRetainedEvidenceTests(unittest.TestCase):
         self.assertEqual(PINS["human-review.phantom-knocker-owners"],
                          digest(root / SLUG / "pinside-knocker-page.json"))
 
-    def test_raw_objects_reproduce_coordinates(self):
-        base = retained_root(self, "PINMAME_VPX_SOURCES_ROOT") / "data-east" / SLUG
-        extraction = base / "extracted"
-        game = read_json(extraction / "gamedata.json")
-        self.assertEqual((0, 0, 952, 2162),
-                         tuple(game[k] for k in ("left", "top", "right", "bottom")))
-        machine = read_json(MACHINE)
-        lamps = bindings(machine, "outputs", "pinmame.output.lamp")
-        switches = bindings(machine, "inputs", "pinmame.input.switch")
-        places = read_json(ROOT / curator.PLACES)
-
-        def point(path, kind, field):
-            obj = read_json(extraction / "gameitems" / path)[kind]
-            raw = obj[field]
-            return (round((raw["x"] - game["left"]) /
-                          (game["right"] - game["left"]), 6),
-                    round((raw["y"] - game["top"]) /
-                          (game["bottom"] - game["top"]), 6))
-
-        for n in map(int, places["lamps"]):
-            placement = lamps[n]["spatial"]["placements"][0]
-            self.assertEqual(point(f"Light.l{n}.json", "Light", "center"),
-                             (placement["x"], placement["y"]), n)
-        for n, filename, kind, field in (
-            (14, "Trigger.sw14.json", "Trigger", "center"),
-            (33, "HitTarget.sw33.json", "HitTarget", "position"),
-            (46, "Bumper.Bumper1.json", "Bumper", "center"),
-            (47, "Bumper.Bumper3.json", "Bumper", "center"),
-            (48, "Bumper.Bumper2.json", "Bumper", "center"),
-        ):
-            placement = switches[n]["spatial"]["placements"][0]
-            self.assertEqual(point(filename, kind, field),
-                             (placement["x"], placement["y"]), n)
-        gi = bindings(machine, "outputs", "pinmame.output.solenoid")[11]
-        actual = [(p["x"], p["y"]) for p in gi["spatial"]["placements"]]
-        expected = [point(item["file"], "Light", "center")
-                    for item in places["gi_bulb_candidates"]]
-        self.assertEqual(expected, actual)
-        solenoids = bindings(machine, "outputs", "pinmame.output.solenoid")
-        for n, filename, kind in ((16, "Plunger.Plunger1.json", "Plunger"),
-                                  (26, "Kicker.BallRelease.json", "Kicker")):
-            placement = solenoids[n]["spatial"]["placements"][0]
-            self.assertEqual(point(filename, kind, "center"),
-                             (placement["x"], placement["y"]), n)
+    def test_register_pictures_reads_and_table_objects(self):
+        variables = ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")
+        roots = {variable: retained_root(self, variable) for variable in variables}
+        spatial.verify_external(ROOT, roots.get)
 
 
 if __name__ == "__main__":

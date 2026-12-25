@@ -140,7 +140,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 189 | Catacomb | `stern.catacomb.1981` | 100% |
 | 190 | Transporter the Rescue | `bally.transporter-the-rescue.1989` | 94% |
 | 191 | Skateball | `bally.skateball.1980` | 100% |
-| 192 | Phantom of the Opera | `data-east.phantom-of-the-opera.1990` | 81% |
+| 192 | Phantom of the Opera | `data-east.phantom-of-the-opera.1990` | 94% |
 | 193 | Haunted House | `gottlieb.haunted-house.1982` | 94% |
 | 195 | Cyclone | `williams.cyclone.1988` | 100% |
 | 196 | Grand Lizard | `williams.grand-lizard.1986` | 100% |

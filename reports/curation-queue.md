@@ -243,7 +243,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 237 | 1990 | The Bally Game Show | Bally | partial | 13% |
 | 238 | 1990 | Back to the Future | Data East | partial | 19% |
 | 239 | 1990 | King Kong | Data East | partial | 19% |
-| 240 | 1990 | Phantom of the Opera | Data East | partial | 81% |
+| 240 | 1990 | Phantom of the Opera | Data East | partial | 94% |
 | 241 | 1990 | The Simpsons | Data East | partial | 19% |
 | 242 | 1990 | Bell Ringer | Gottlieb | partial | 6% |
 | 243 | 1990 | Deadly Weapon | Gottlieb | partial | 13% |

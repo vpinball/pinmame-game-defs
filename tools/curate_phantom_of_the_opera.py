@@ -2,7 +2,7 @@
 
 The manual transcription and resolved VPX candidates are compact, committed inputs.
 External evidence is optional for reproduction, but, when supplied, is verified fail-closed.
-No coordinate from a render helper is silently promoted to a physical socket.
+The places come from tools/phantom_of_the_opera_spatial.py.
 """
 
 from __future__ import annotations
@@ -18,11 +18,11 @@ from pinmame_game_defs.coverage import (build_coverage_report, build_curation_qu
 from pinmame_game_defs.jsonio import content_sha256, load_json, write_text
 from pinmame_game_defs.priorities import refresh_pinside_top100
 from pinmame_game_defs.registry import rebuild_catalog
-from pinmame_game_defs.spatial import _round_point
 from pinmame_flipper_column import flipper_column_inputs, flipper_column_relationships, vpm_staged_flipper_notes
 from build_external_evidence_manifest import check_manifest
 from build_phantom_organ_evidence import build as build_organ_evidence
 from build_phantom_runtime_evidence import build as build_service_evidence
+import phantom_of_the_opera_spatial as spatial
 
 ROOT = Path(__file__).resolve().parents[1]
 ID = "data-east.phantom-of-the-opera.1990"
@@ -30,7 +30,6 @@ SLUG = "phantom-of-the-opera-1990"
 MACHINE = Path(f"machines/partial/data-east/{SLUG}.json")
 SEED = Path(f"tools/seeds/data-east/{SLUG}.json")
 MANUAL_DATA = Path(f"tools/seeds/data-east/{SLUG}-manual.json")
-PLACES = Path(f"tools/seeds/data-east/{SLUG}-places.json")
 KNOWLEDGE_SEED = Path("tools/phantom_of_the_opera_knowledge.md")
 KNOWLEDGE = Path(f"knowledge/data-east/{SLUG}.md")
 REPORT = Path(f"reports/spatial/data-east/{SLUG}.json")
@@ -55,14 +54,7 @@ MANIFEST_SHA = "029e0bdb66b39060e5de73294a1f9cd5b72f5615ea1ecab2c10ec282091e0c12
 CORE_VBS_SHA = "a228644ec9714e32c5c6764254b151dc3ec9df2c438dd5a7ce9e9f324cc56f69"
 DE_VBS_SHA = "8858b4509a600f77a8a5844f138ed1c71f19b023550660efd62e308588e84d04"
 PIN_SIDE_SHA = "ad9d5ebc5811d7a869f7aedbb0daa0a38f49c890638fd10dbfd46d3d0bb7161c"
-MISSING = ["input_semantics", "output_semantics", "spatial_placement"]
-PLAYFIELD_BOUNDS = {"left": 0, "top": 0, "right": 952, "bottom": 2162}
-PLAYFIELD_WIDTH = PLAYFIELD_BOUNDS["right"] - PLAYFIELD_BOUNDS["left"]
-PLAYFIELD_HEIGHT = PLAYFIELD_BOUNDS["bottom"] - PLAYFIELD_BOUNDS["top"]
-EFFECT_ANCHORS = {
-    16: {"object": "Plunger1", "x": 51.902588, "y": 1884.659},
-    26: {"object": "BallRelease", "x": 833.5977, "y": 1858.1306},
-}
+MISSING = ["spatial_placement"]
 ORGAN = "runtime.phantom.organ-probe"
 ORGAN_EVIDENCE = Path("evidence/runtime/data-east/phantom-of-the-opera-organ.json")
 ORGAN_SHA = "1335a3e09e2ff856107338331d11dcce73bd1c830358203b0651db8f2d5d60a8"
@@ -71,16 +63,18 @@ SERVICE_EVIDENCE = Path("evidence/runtime/data-east/phantom-of-the-opera-service
 SERVICE_SHA = "446feefe90ce811853a3b23f7419f1366de5298518ab4cdacdf8d835c4046f15"
 ROM_ANALYSIS = "human-review.phantom-output20-rom-analysis"
 ROM_ANALYSIS_SHA = "6a038fd88ead731c1d6a885304359ca2b301441f42de46caeb6fc1bc3462b06e"
+CPU_RUNS = "rom-static.phantom-cpu-runs"
+CPU_RUNS_FOLDER = "cpu-runs-2026-12-26"
+CPU_RUNS_SHA = "fd8b82169aab0fcbe657da9c34a37de8a19ce2dc5cdbaccb6376e7c9f04e57cb"
+PHOTOS = spatial.PHOTOS
 READINGS = Path(f"tools/seeds/data-east/{SLUG}-service-readings.json")
 INPUT_HASHES = {
     MANUAL_DATA: "2917ec81b87aea75a265fe83d202534b0d63fc4062abd1bb20f72390a8e8cfb1",
-    PLACES: "7fba13141ae38b7f94981cf113a74432143a86af3b4e06fb9caa888873441965",
     READINGS: "f8d8d01926a2db0d060e18b3c93ecb6726025596e7a687d782cbd57822ec0741",
 }
 SPECIAL_PUBLIC = {17: 1, 18: 3, 19: 4, 20: 6, 21: 5, 22: 2}
-SPECIAL_SWITCH = {1: 48, 2: 47, 3: 21, 4: 46, 5: 22}
 BACKBOX_LAMPS = {39, 40, 47, 48}
-BACKBOX_FLASH = {1: 3, 2: 1, 3: 0, 4: 1, 5: 3, 6: 2, 7: 2, 8: 2, 9: 0, 12: 0, 13: 0, 15: 2}
+BACKBOX_FLASH = {1: 3, 2: 1, 3: 0, 4: 2, 5: 3, 6: 2, 7: 2, 8: 2, 9: 0, 12: 0, 13: 0, 15: 2}
 FLASH = set(BACKBOX_FLASH)
 
 
@@ -110,20 +104,6 @@ def aliases(namespace: str, number: int, manual: str | None = None) -> list[dict
     if manual is not None:
         result.append({"namespace": "manual.address", "value": manual})
     return result
-
-
-def located(device_id: str, candidates: list[dict], role: str, *, status: str = "observed") -> dict:
-    return {
-        "status": status,
-        "placements": [{
-            "id": f"{device_id}.placement-{i}",
-            "role": role,
-            "space": "playfield",
-            "x": _round_point((p["x"] - PLAYFIELD_BOUNDS["left"]) / PLAYFIELD_WIDTH),
-            "y": _round_point((p["y"] - PLAYFIELD_BOUNDS["top"]) / PLAYFIELD_HEIGHT),
-            "provenance": prov(TABLE, SCRIPT, MANUAL, status=status)
-        } for i, p in enumerate(candidates, 1)]
-    }
 
 
 def matrix_excerpt(data: dict, which: str) -> str:
@@ -291,7 +271,7 @@ Sources: manual PDF 2 / red insert printed i, CPU Jumper Table; PDF 42 / printed
 
 CPU PIA11B PA7 pin 9 connects both to a +5V pull-up through RA4, 4.7K, and to two circle terminals with a dashed jumper link to ground, labelled J8. The rotated designator reads J8; the CPU Board Assembly Drawing independently labels that jumper position J8. RA3, 4.7K x8, is the neighboring port-B pull-up array, not the PA7 resistor. With J8 installed the net is grounded; with it removed RA4 pulls it high. The complete CPU Jumper Table below explicitly lists J8 installed for Phantom of the Opera, CPU Ver 2, ROMs 5B,5C. This is documented factory configuration, not a survey of every surviving board.
 
-The inherited s11 machine driver declares one DIP-style bit, and pia2a_r returns core_getDip(0)<<7. Thus public bit 0 at value 0 supplies low PA7, corresponding to the documented grounded J8 configuration; value 1 supplies high PA7, corresponding electrically to removing J8. S11_COMPORTS declares a Country input; DE_COMPORTS used by poto does not. Neither this transport nor the jumper drawing establishes Phantom's firmware purpose. Do not rename J8 as Williams W7 or assert a Country function without game-specific evidence. The definition retains an input_semantics blocker for the unresolved firmware interpretation.
+The inherited s11 machine driver declares one DIP-style bit, and pia2a_r returns core_getDip(0)<<7. Thus public bit 0 at value 0 supplies low PA7, corresponding to the documented grounded J8 configuration; value 1 supplies high PA7, corresponding electrically to removing J8. S11_COMPORTS declares a Country input; DE_COMPORTS used by poto does not. Neither this transport nor the jumper drawing establishes Phantom's firmware purpose. Do not rename J8 as Williams W7 or assert a Country function without game-specific evidence. The CPU runs in cpu-runs.md show that the checked firmware, 2.9 and 3.2, does nothing with the input.
 
 The cabinet drawing depicts open STEP and Forward/Reverse contacts into CN14 (STEP pin 4, BLU; Forward/Reverse pin 3, GRN; common ground pin 2, WHT). The CPU logic sheet 1 inverts both through LS02 gates before the PIA control inputs. The emulator presents public Advance inverted to PIA2 CA1 and Up/Down directly to CB1; consume its public states as delivered. Physical normally-open construction is separate from the maintained/toggled service convention.
 """
@@ -330,7 +310,7 @@ Observed static bytes, decoded without byte columns: reset initializes shadow $0
 
 The adjacent indexed PIA test can write $31/$39/$35/$3D through STA 0,X at $4294. Starting PIA1 at X=$2403 eventually reaches CRA $2401. Its preceding PIA0 CB2 test ends high, disabling ssEn before the straight-line PIA1 test; the ending high request also clears the stored special bit. This sequence does not establish a published output 20 pulse. Normal reset skips the test with a jump at $4242 to $42CC; alternate reachability and interleaving were not proved.
 
-Coverage limit: vector-seeded direct flow covers 623 instruction starts and reaches event dispatch $45ED, JSR 0,X, with the target loaded from an event structure. Dynamic targets and indexed-store base/value ranges were not resolved. Extended-address scans do not rule out an indirect write to $0102 or $2401. Availability remains unknown. The remaining proof is to resolve those dispatch targets and indexed writes; quiet service/gameplay traces and physical non-fitment alone do not prove unused state. ROM bytes and raw byte columns are not redistributed.
+Coverage limit of this pass: vector-seeded direct flow covers 623 instruction starts and reaches event dispatch $45ED, JSR 0,X, with the target loaded from an event structure. Dynamic targets and indexed-store base/value ranges were not resolved. Extended-address scans do not rule out an indirect write to $0102 or $2401. The CPU runs in cpu-runs.md follow those dispatch targets and indexed writes. ROM bytes and raw byte columns are not redistributed.
 """
 
 
@@ -511,6 +491,32 @@ def sources(data: dict) -> list[dict]:
         source_excerpt(EXCERPTS / "controller-contract.md", ex[EXCERPTS / "controller-contract.md"],
                        data["locators"]["controller"] + "; PDF42/printed38 cabinet"))
     result.append({
+        "id": PHOTOS,
+        "kind": "human_review",
+        "uri": "https://pinside.com/pinball/forum/topic/phantom-of-the-opera-restoration",
+        "sha256": spatial.FOLDER_SHA,
+        "locator": "Owners' photographs from Pinside forum topics and advertisements, retained at external:pinmame-manuals/" + spatial.FOLDER.as_posix() + ". The digest is that of the folder's manifest; sources.json there gives every picture's page, address, time and digest.",
+        "license": "NOASSERTION",
+        "rights": "NOASSERTION",
+        "attribution": "Pinside members; sources.json names the topic or advertisement of each picture",
+        "acquired_at": "2026-12-25T22:00:00Z",
+        "excerpts": [source_excerpt(EXCERPTS / "owner-photographs.md", (ROOT / EXCERPTS / "owner-photographs.md").read_text(encoding="utf-8"),
+                                    "What each picture shows: flash lamp sockets and their wires, general illumination, trough and organ switches")]
+    })
+    result.append({
+        "id": CPU_RUNS,
+        "kind": "rom_static_analysis",
+        "uri": f"external:pinmame-review-artifacts/{SLUG}/{CPU_RUNS_FOLDER}/manifest.json",
+        "sha256": CPU_RUNS_SHA,
+        "revision": PIN,
+        "locator": "poto_a29 and poto_a32: every read of PIA2 port A, every store to PIA1 CRA $2401 and its shadow $0102, every target of the indirect calls and every indexed store, from an instrumented run of the CPU code; and two LibPinMAME service walks of poto_a32 that differ in configuration bit 0",
+        "license": "NOASSERTION",
+        "attribution": "project curator, from authorized local ROMs; no ROM redistribution",
+        "acquired_at": "2026-12-26T00:00:00Z",
+        "excerpts": [source_excerpt(EXCERPTS / "cpu-runs.md", (ROOT / EXCERPTS / "cpu-runs.md").read_text(encoding="utf-8"),
+                                    "Method, checks and results for the jumper J8 and for output 20")]
+    })
+    result.append({
         "id": ORGAN,
         "kind": "runtime_scenario",
         "uri": ORGAN_EVIDENCE.as_posix(),
@@ -547,7 +553,7 @@ def sources(data: dict) -> list[dict]:
     return result
 
 
-def inputs(data: dict, places: dict) -> list[dict]:
+def inputs(data: dict) -> list[dict]:
     descriptions = {int(row[0].rstrip("*")): row for row in data["switch_descriptions"]}
     result = []
     for n, printed in enumerate(data["switch_matrix"], 1):
@@ -595,11 +601,6 @@ def inputs(data: dict, places: dict) -> list[dict]:
             if n in {1, 3, 4, 5, 6, 7, 15, 16}:
                 item["physical"]["location"] = "cabinet"
                 item["spatial"] = na("cabinet_or_service", MANUAL, CORE)
-            elif str(n) in places["switches"]:
-                p = places["switches"][str(n)]
-                item["spatial"] = located(item["id"], [p], "sensor")
-                item["physical"][
-                    "notes"] += f" VPX anchor {p['object']} ({p['file']}); sensor/effect projection where the object represents a ball-contact assembly rather than the contact body."
             if n in (11, 12, 13, 53): item["initial_active"] = True
             if n == 52: item["initial_active"] = False
             if n in (15, 16):
@@ -610,13 +611,14 @@ def inputs(data: dict, places: dict) -> list[dict]:
                     "notes"] += " The two printed contacts are a special-coil trigger and a matrix point switch. One public matrix input does not count both physical contacts as two colocated matrix sensors."
             if n in (28, 29):
                 item["physical"][
-                    "notes"] += " The two physical left-VUK ball contacts are represented by bsSaucer slots 1/2; only its mouth sw28 is modelled. Switch 29 has no independent retained-table sensor coordinate."
-            if n in (36, 44):
-                item["physical"][
-                    "notes"] += " The table's occupied VUK kicker is a defensible projection for the internal ball contact, not a measured switch-body mounting point."
+                    "notes"] += " The two physical left-VUK ball contacts are represented by bsSaucer slots 1/2; the table models only its mouth sw28."
             if n in (37, 45):
                 item["physical"][
-                    "notes"] += " The invisible enabled subway trigger is collision geometry bound by executable code, not a visible socket; its sensor coordinate remains observed."
+                    "notes"] += f" The table's trigger for this switch stands {'0.25' if n == 37 else '0.12'} away from the real switch, which hangs on the ball's channel below the board."
+            if n in (10, 11, 12, 13):
+                item["physical"][
+                    "notes"] += " Photographs of the trough identify this switch by " + ("its wires." if n != 13 else "its leaf construction and its place nearest the shooter lane.")
+                item["provenance"]["source_refs"].append(PHOTOS)
             if n in (1, 7):
                 item["physical"][
                     "notes"] += " The table vpmNudge.TiltSwitch=7 asserts Slam Tilt for a nudge rather than physical Plumb Tilt 1; this table defect does not rename the hardware contacts."
@@ -645,7 +647,7 @@ def inputs(data: dict, places: dict) -> list[dict]:
         })
     result.append({
         "id": "dip.emulator-configuration-0",
-        "label": "CPU PA7 Jumper J8 (firmware purpose unresolved)",
+        "label": "CPU PA7 Jumper J8",
         "kind": "dip_switch",
         "binding": {
             "group": "pinmame.input.dip",
@@ -656,10 +658,10 @@ def inputs(data: dict, places: dict) -> list[dict]:
         "physical": {
             "quantity": 1,
             "location": "CPU board in backbox",
-            "notes": "The own-game schematic draws J8 from PIA11B PA7 pin 9 to ground, with a parallel RA4 4.7K pull-up to +5V. The CPU Jumper Table documents J8 installed for Phantom CPU Ver 2, ROMs 5B,5C, hence a grounded PA7 factory configuration. The inherited pia2a_r returns core_getDip(0)<<7: public configuration bit 0 at value 0 matches that grounded net, and value 1 matches the removed-jumper high level. This is a jumper position, not a physical DIP-switch bank. Its firmware purpose remains unresolved; DE_COMPORTS declares no Country port and the inherited Williams Country/W7 label is not game-specific evidence. Documented factory installation is not a claim about every surviving board."
+            "notes": "The own-game schematic draws J8 from PIA11B PA7 pin 9 to ground, with a parallel RA4 4.7K pull-up to +5V. The CPU Jumper Table documents J8 installed for Phantom CPU Ver 2, ROMs 5B,5C, hence a grounded PA7 factory configuration. The inherited pia2a_r returns core_getDip(0)<<7: public configuration bit 0 at value 0 matches that grounded net, and value 1 matches the removed-jumper high level. This is a jumper position, not a physical DIP-switch bank. The checked firmware, 2.9 and 3.2, makes no use of it; 3.1 was not at hand. Both read the port at two places only: to acknowledge an interrupt, after which the value is overwritten at once, and to blink the board's lamp in the fatal error loop. Runs with bit 0 at 0 and at 1 are identical. DE_COMPORTS declares no Country port, and the inherited Williams Country/W7 label does not apply. Leave the bit at 0. Documented factory installation is not a claim about every surviving board."
         },
         "spatial": na("dip_switch", CORE, MANUAL),
-        "provenance": prov(CORE, MANUAL, status="candidate")
+        "provenance": prov(CORE, MANUAL, CPU_RUNS)
     })
     result += flipper_column_inputs(
         flip_swno=(15, 16),
@@ -676,7 +678,7 @@ def inputs(data: dict, places: dict) -> list[dict]:
     return result
 
 
-def outputs(data: dict, places: dict) -> list[dict]:
+def outputs(data: dict) -> list[dict]:
     result = []
     for n, label in enumerate(data["lamp_descriptions"], 1):
         unused = n == 56
@@ -718,12 +720,7 @@ def outputs(data: dict, places: dict) -> list[dict]:
             elif 49 <= n <= 55:
                 item['physical']['location'] = 'upright rear playfield panel'
                 item['physical'][
-                    'notes'] += ' The own-game location drawing orders seven PHANTOM sockets on the rear panel. The table drives Flasher sprites f49-f55, which do not establish socket centers; no invented coordinates are assigned.'
-            else:
-                p = places['lamps'][str(n)]
-                item['spatial'] = located(item['id'], [p], 'emitter', status='candidate')
-                item['physical'][
-                    'notes'] += f" Table {p['object']} is the script-bound insert light; it has no shown bulb mesh. This coordinate is an insert-center projection candidate, not an observed socket."
+                    'notes'] += ' The own-game location drawing orders seven PHANTOM sockets on the rear panel. The table draws the letters as pictures f49-f55, which do not show where the sockets are.'
         if n == 25:
             item['physical'][
                 'notes'] += ' The description lists and left-side location drawing settle the matrix Right Circle misprint as Left Circle.'
@@ -778,19 +775,17 @@ def outputs(data: dict, places: dict) -> list[dict]:
                 item['physical']['location'] = 'backbox' if back == r[
                     8] else 'playfield and backbox' if back else 'playfield'
                 item['physical'][
-                    'notes'] += f" Printed bulbs {r[7]}, total {r[8]}; backbox inset assigns {back}, leaving {r[8]-back} on the playfield. Table lighting simplifies the multi-bulb circuit; render lights and dome anchors do not supply missing socket positions."
+                    'notes'] += f" Printed bulbs {r[7]}, total {r[8]}; {'the backbox inset draws one behind the ballerina, and a photograph shows one behind the speaker panel' if n == 4 else f'the backbox inset assigns {back}'}, leaving {r[8]-back} on the playfield."
                 if back == r[8]: item['spatial'] = na('cabinet_or_service', MANUAL)
+                else: item['provenance']['source_refs'].append(PHOTOS)
             elif n == 10:
                 item['physical'][
                     'notes'] += ' K1 selects the alternate branch of shared drivers 1-8/25-32. The table also toggles GI from this callback; the physical wiring identifies 11 alone as the GI relay.'
                 item['spatial'] = na('internal_nonvisual', MANUAL, CORE)
             elif n == 11:
                 item['physical'][
-                    'notes'] += ' The power-supply relay switches GI inversely (on means dark in the script). Its playfield/backbox/cabinet factory-socket inventory remains incomplete; no quantity is inferred from 32 collection entries. The twelve observed VPX bulb-mesh placements retain one member per render pair; GI_25 and bumper glows are excluded. Observing those meshes does not validate a complete physical socket inventory.'
-                item['spatial'] = located(item['id'],
-                                          places['gi_bulb_candidates'],
-                                          'emitter',
-                                          status='observed')
+                    'notes'] += ' The power-supply relay switches GI inversely (on means dark in the script). The twenty bulbs below the playfield and in the jet bumpers are identified on photographs. The back panel, the organ hood, the backbox and the cabinet have more, which are not counted, so no quantity is given. The table has a light at (0.066, 0.544), where the board has the hole of a flash lamp of circuit 15; its published placement 9 is withdrawn.'
+                item['provenance']['source_refs'].append(PHOTOS)
             elif n == 14:
                 motor_part = next(row[2] for row in data['playfield_parts'] if row[0] == 1)
                 item['physical'].update(part_number=motor_part,
@@ -802,12 +797,6 @@ def outputs(data: dict, places: dict) -> list[dict]:
                 item['wiring'].update(nominal_voltage_v=25, voltage_type='ac')
             else:
                 item['physical'].update(part_number=r[7], quantity=1)
-                p = EFFECT_ANCHORS[n] if n in EFFECT_ANCHORS else places['switches'][str({
-                    25: 10, 27: 28, 28: 36, 29: 44
-                }[n])]
-                item['spatial'] = located(item['id'], [p], 'effect')
-                item['physical'][
-                    'notes'] += f" Effect/assembly projection on {p['object']}; not an observed under-playfield coil-body mount."
                 if n == 26:
                     item['physical']['assembly_part_number'] = '500-5012-00'
                     item['physical'][
@@ -822,13 +811,14 @@ def outputs(data: dict, places: dict) -> list[dict]:
             item['label'] = r[1] if sp != 6 else 'Unfitted Special-Solenoid Driver SP6'
             item['aliases'] = aliases('pinmame.solenoid', n, r[0])
             item['provenance'] = prov(MANUAL, CORE)
-            item['availability'] = 'unknown' if sp == 6 else 'used'
+            item['availability'] = 'unused' if sp == 6 else 'used'
             item['kind'] = 'virtual' if sp == 6 else 'coil'
             item['physical'] = {
                 'notes': f"Printed {r[0]}; s11.c handler slots 0-5 name SP6,SP5,SP2,SP3,SP1,SP4 and apply the Data East permutation 3,4,5,1,0,2. This derives public {n} from the own-game wiring, not from sequential SP numbering. INITGAMES11 leaves ssSw empty, so PinMAME does not synthesize switch-triggered alpha firings. The table performs its own sling/bumper physics."
             }
             item['wiring'] = {'board': 'CPU Board', 'driver_transistor': r[6]}
             if sp != 6:
+                item.pop('spatial')
                 item['physical'].update(part_number=r[7], quantity=1)
                 item['wiring'].update(control_wire=r[2],
                                       control_connection=r[3],
@@ -836,12 +826,12 @@ def outputs(data: dict, places: dict) -> list[dict]:
                                       drive_connection=r[5],
                                       power_wire='RED',
                                       power_connection='PS CN3-6')
-                item['spatial'] = located(item['id'], [places['switches'][str(SPECIAL_SWITCH[sp])]], 'effect')
                 item['physical'][
                     'notes'] += ' The contact/coil on the named bumper or sling is a physical direct reflex; the public address may remain quiet in play. The special drawing prints CN16 on its trigger header where the own-game table/backbox list print CN18; wiring-note disagreement only.'
             else:
                 item['physical'][
-                    'notes'] += ' The manual fits no coil. Bounded ROM analysis accounts for CRA $2401 stores from shadow $0102 initialized to $38: $38/$3C hold CA2 inactive. The adjacent indexed PIA test is gated off in its straight-line sequence. Event dispatch $45ED and indexed-store ranges remain unresolved, so no-load and quiet traces are not promoted to constant-zero proof.'
+                    'notes'] += ' The manual fits no coil. The line behind this address is CA2 of PIA1. The only direct stores to its register, CRA $2401, stand at $4C96 and $4CA3; they write $38 and $3C, which hold the line off, from shadow $0102, whose only direct store is in the reset routine. Reset jumps over the self-test that could switch the line. In instrumented runs of the 2.9 and the 3.2 CPU through attract mode, a game and the service menu, no indexed store reached the register or its shadow, and the address was never published on; nor was it in the LibPinMAME walks through the service menu of 3.2. A path that no run took is not ruled out. 3.1 was not at hand.'
+                item['provenance']['source_refs'].append(CPU_RUNS)
                 item['provenance']['source_refs'].append(ROM_ANALYSIS)
                 item['spatial'] = na('no_physical_device', MANUAL, CORE)
         elif n == 23:
@@ -883,7 +873,7 @@ def mechanisms() -> list[dict]:
          "Upper-right ramp/hood pivots on its hinge and is moved by a rotary crank/25VAC motor through relay 14. Open 52 and Closed 53 are open midway, close before their respective endpoints and must not both close. The retained table starts closed (53 active), toggles direction in its animation on 14 pulses, and opens the collision path into the cavern. Its counter 0..60 is table tuning, not physical cam marks. Manual Organ Test pulses the relay while Start is held. Five fresh-state synthetic probes establish: startup with Closed 53 already active does not move; startup midway powers 14 until 53; completing 41-43 powers 14 until Open 52, then a timed return stops on 53. With both host limit inputs held open, three automatic attempts each stop after about six host-clock seconds rather than running indefinitely. In Organ Test, Start held produces repeated short pulses independent of those limits. Candidate cam width and powered speed were varied; neither is a physical measurement."
          ),
         ('left-vuk', 'Two-ball Left VUK / Lock', 'kicker', [27], [28, 29],
-         "Two ball-presence contacts in one left-side stack; bsSaucer slots 1/2 assert 28/29, capacity two, one ball released by 27. Its mouth feeds the left wire ramp through a separate VPX raise helper; helper Kicker1 is not another physical actuator. Default empty. Exact physical sensor offsets remain unlocated."
+         "Two ball-presence contacts in one left-side stack; bsSaucer slots 1/2 assert 28/29, capacity two, one ball released by 27. Its mouth feeds the left wire ramp through a separate VPX raise helper; helper Kicker1 is not another physical actuator. Default empty. The manual's switch drawing puts both contacts at the ball's hole."
          ),
         ('trough', 'Three-ball Trough and Outhole', 'kicker', [25, 26], [10, 11, 12, 13, 14],
          "Outhole 10 is recovered by 25 into the three-ball trough 11/12/13; 26 feeds the manual shooter lane 14. The table starts three balls in its stack (13,12,11 active), destroys drain balls into that model and maps 25 to its stack input. The two physical coils remain distinct. Script ballreleasehack is a recreation workaround, not physical wiring."
@@ -976,7 +966,7 @@ def attach_service_readings(machine: dict) -> dict:
 
 
 def build_machine() -> dict:
-    data, places = load_json(ROOT / MANUAL_DATA), load_json(ROOT / PLACES)
+    data = load_json(ROOT / MANUAL_DATA)
     original = {
         "machine": {
             "id": ID,
@@ -1015,17 +1005,11 @@ def build_machine() -> dict:
                                                  16: 'switch.matrix-16'
                                              },
                                              refs=(CORE, ))
-    return attach_service_readings({
+    machine = attach_service_readings({
         'format': 'pinmame-machine-definition',
         'schema_version': 2,
         'machine': {
-            **original['machine'], 'model_number': '500-5508-01',
-            'playfield': {
-                'width': PLAYFIELD_WIDTH,
-                'height': PLAYFIELD_HEIGHT,
-                'units': 'vpx',
-                'provenance': prov(TABLE)
-            }
+            **original['machine'], 'model_number': '500-5508-01'
         },
         'controller': {
             'platform': 'pinmame.dataeast',
@@ -1038,17 +1022,17 @@ def build_machine() -> dict:
             'dimensions': {
                 'catalog_identity': 'validated',
                 'address_enumeration': 'validated',
-                'semantic_naming': 'candidate',
+                'semantic_naming': 'validated',
                 'physical_wiring': 'validated',
                 'mechanisms': 'validated',
                 'variant_coverage': 'validated',
                 'recreation_knowledge': 'validated',
-                'spatial_placement': 'candidate'
+                'spatial_placement': 'observed'
             }
         },
         'drivers': drivers,
-        'inputs': inputs(data, places),
-        'outputs': outputs(data, places),
+        'inputs': inputs(data),
+        'outputs': outputs(data),
         'displays': [{
             'id': f'display.segment-{i}',
             'label': f'Player {1 if i==0 else 3}/{2 if i==0 else 4} alphanumeric row',
@@ -1069,90 +1053,35 @@ def build_machine() -> dict:
         },
         'conflicts': []
     })
+    return spatial.apply(machine, ROOT)
 
 
 def build_report(machine: dict) -> dict:
-    placed = [
-        d['id'] for d in machine['inputs'] + machine['outputs'] if d.get('spatial', {}).get('placements')
+    data = spatial.report(machine, ROOT)
+    data['rejected_helpers'] = [
+        'off-table L39/L40/L47/L48/S101a', 'f49-f55 back-wall Flasher sprites', 'S108b1 organ glow from matrix53',
+        'the G.I. light at (0.066, 0.544)', 'the triggers sw37 and sw45',
+        'Flupper flare/bloom/light render components as extra bulbs', 'Kicker1/Kicker2/Kicker3 as extra physical actuators'
     ]
-    unplaced = [d['id'] for d in machine['inputs'] + machine['outputs'] if 'spatial' not in d]
-    return {
-        'format': 'pinmame-spatial-blockers',
-        'version': 1,
-        'machine_id': ID,
-        'coordinate_convention': 'x0 left, x1 right; y0 rear/backglass, y1 front/apron',
-        'bounds': dict(PLAYFIELD_BOUNDS),
-        'normalization': 'round((x-left)/(right-left),6), round((y-top)/(bottom-top),6); no axis flip',
-        'evidence': {
-            'table_sha256': TABLE_SHA,
-            'script_sha256': SCRIPT_SHA,
-            'manual_sha256': MANUAL_SHA,
-            'extraction_manifest_sha256': MANIFEST_SHA,
-            'extraction_files': 2699,
-            'extraction_bytes': 272164712,
-            'manifest_algorithm': 'tools/build_external_evidence_manifest.py:canonical_bytes(build_manifest(directory,poto_a32))+LF',
-            'sources': {
-                'vpx': 'external:pinmame-vpx-sources/data-east/phantom-of-the-opera-1990',
-                'manual': 'external:pinmame-manuals/by-machine/' + ID + '/ipdb-1777/' + MANUAL_FILE
-            }
-        },
-        'placed_devices': placed,
-        'unplaced_devices': unplaced,
-        'projections': [{
-            'class': 'assembly-effect',
-            'devices': ['coil.driver-' + str(n) for n in (16, 17, 18, 19, 21, 22, 25, 26, 27, 28, 29)],
-            'status': 'observed',
-            'rule': 'coil effect projected onto its own script-bound ball-contact assembly; no coil-body mount claimed'
-        }, {
-            'class': 'internal-ball-contact',
-            'devices': ['switch.matrix-' + str(n) for n in (10, 28, 36, 44)],
-            'status': 'observed',
-            'rule': 'ball contact projected onto its own assembly mouth/kicker; no independent hidden contact geometry'
-        }, {
-            'class': 'insert-center',
-            'devices': ['lamp.matrix-' + str(n) for n in [*range(1, 39), *range(41, 47), *range(57, 65)]],
-            'status': 'candidate',
-            'rule': 'script-bound Light is an insert overlay without shown bulb mesh, so it is not validated as a socket'
-        }],
-        'rejected_helpers': [
-            'off-table L39/L40/L47/L48/S101a', 'f49-f55 back-wall Flasher sprites',
-            'S108b1 organ glow from matrix53', 'GI odd render doubles,GI_25 and bumper glows',
-            'Flupper flare/bloom/light render components as extra bulbs',
-            'Kicker1/Kicker2/Kicker3 as extra physical actuators'
-        ],
-        'blockers': [{
-            'dimension': 'input_semantics',
-            'devices': ['dip.emulator-configuration-0'],
-            'reason': 'J8 is a real CPU PA7 ground-jumper position, documented installed for this game; its physical circuit and factory low level are known. The firmware interpretation of PA7/configuration bit 0 is unresolved, so an inherited Country/W7 identity is not asserted.',
-            'would_resolve': 'Game-specific CPU/firmware documentation or ROM dataflow from PIA2 port A at $2800, bit 7, establishing the consuming branch and meaning for the supported production firmware. A board photo can corroborate a surviving board installation, but does not establish firmware purpose.'
-        }, {
-            'dimension': 'output_semantics',
-            'devices': ['coil.driver-20'],
-            'reason': 'SP6 is physically unfitted. Known direct CRA $2401 writes from shadow $0102 initialized to $38 request inactive CA2; the adjacent indexed PIA-test sequence is gated off. Bounded static analysis did not resolve indirect event dispatch or every indexed-store range. Retained runtime traces did not publish 20, which is not unused proof.',
-            'would_resolve': 'Resolve event-dispatch targets at ROM $45ED (JSR 0,X) and indexed-store base/value ranges that could modify shadow $0102 or PIA1 CRA $2401; establish whether a reachable enabled path can request low CA2. The known direct stores at $4C96/$4CA3 are already accounted for in the pinned ROM-analysis excerpt.'
-        }, {
-            'dimension': 'spatial_placement',
-            'devices': list(dict.fromkeys(unplaced + ['coil.driver-11']
-                           + ['coil.driver-' + str(n) for n in sorted(FLASH - {1})])),
-            'reason': 'Three trough sensors, separate left-stack sensor 29, organ motor/limits, rear PHANTOM sockets, all individual flasher sockets and complete GI socket survey lack registered physical coordinates. Insert-overlay candidates and 12 observed VPX bulb meshes do not establish a complete factory-socket inventory.',
-            'would_resolve': 'Registered own-game drawings/photographs or measured socket survey, including underside/apron and rear-panel bulbs; reconcile each candidate and quantity to the physical circuit.'
-        }],
-        'promotion_decision': {
-            'status': 'partial',
-            'author_ready': False,
-            'reason': 'Do not promote observed geometry into author-ready physical completeness.'
-        }
+    data['blockers'] = [{
+        'dimension': 'spatial_placement',
+        'devices': sorted({row['placement_id'].rsplit('.', 1)[0] for row in data['unresolved']} | set(data['unplaced_devices']) | {'coil.driver-2', 'coil.driver-11'}),
+        'reason': "The parts in the list of unresolved placements have one source each. The organ's two limit switches and the seven PHANTOM lamps have no place. One bulb of flash circuit 2 and an unknown number of general illumination bulbs stand behind the back panel, and more on the organ's hood.",
+        'would_resolve': 'A photograph of the rear of the back panel with its wires on any machine; two sharp photographs from different sides of the ramp, the closed organ and the corner domes on each of two machines; photographs of a wired playfield from below, square to the front right corner, to the organ motor and to the mirror.'
+    }]
+    data['promotion_decision'] = {
+        'status': 'partial',
+        'author_ready': False,
+        'reason': 'Parts with one source and parts without a place remain.'
     }
+    return data
 
 
 def desired() -> dict[Path, str]:
     m = build_machine()
     r = build_report(m)
-    md = f'# Phantom of the Opera spatial blockers\n\nThe record remains **partial**. Coordinates use the exact retained table bounds {PLAYFIELD_WIDTH}×{PLAYFIELD_HEIGHT}; x runs left to right and y rear to apron.\n\n'
-    md += '\n\n'.join(
-        '**' + b['dimension'] + '**: ' + b['reason'] + ' Resolution: ' + b['would_resolve']
-        for b in r['blockers']
-    ) + '\n\nAll raw object candidates, rejected helpers, projection classes and extraction hashes are in the adjacent JSON report and pinned places seed. No Flasher sprite, insert overlay or GI render double is silently promoted to a physical socket.\n'
+    md = spatial.report_markdown(r).rstrip('\n') + '\n\n## What is missing\n\n' + '\n\n'.join(
+        b['reason'] + ' Resolution path: ' + b['would_resolve'] for b in r['blockers']) + '\n'
     return {
         MACHINE: text_json(m),
         SEED: text_json(m),
@@ -1183,10 +1112,13 @@ def verify_external() -> None:
         if not p.is_file() or sha(p) != PIN_SIDE_SHA: raise ValueError('owner capture mismatch: ' + str(p))
         if check_manifest(Path(review) / SLUG / 'output20-re', 'poto_a32') != ROM_ANALYSIS_SHA:
             raise ValueError('retained output-20 analysis manifest mismatch')
+        if check_manifest(Path(review) / SLUG / CPU_RUNS_FOLDER, 'poto_a32') != CPU_RUNS_SHA:
+            raise ValueError('retained CPU run manifest mismatch')
         if build_organ_evidence(Path(review) / SLUG / 'organ') != load_json(ROOT / ORGAN_EVIDENCE):
             raise ValueError('retained organ evidence disagrees with compact artifact')
         if build_service_evidence(Path(review)) != load_json(ROOT / SERVICE_EVIDENCE):
             raise ValueError('retained service evidence disagrees with compact artifact')
+    spatial.verify_external(ROOT, lambda variable: Path(os.environ[variable]) if os.environ.get(variable) else None)
 
 
 def main() -> int:
@@ -1196,8 +1128,7 @@ def main() -> int:
     if (ROOT / 'machines/author-ready/data-east' / f'{SLUG}.json').exists():
         raise ValueError('refusing to overwrite or accept an author-ready artifact')
     data = load_json(ROOT / MANUAL_DATA)
-    places = load_json(ROOT / PLACES)
-    if data['manual_sha256'] != MANUAL_SHA or places['source_sha256'] != SCRIPT_SHA:
+    if data['manual_sha256'] != MANUAL_SHA:
         raise ValueError('pinned curator inputs disagree')
     if len(data['switch_matrix']) != 64 or len(data['lamp_matrix']) != 64:
         raise ValueError('incomplete matrix transcription')
