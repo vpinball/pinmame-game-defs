@@ -1,0 +1,119 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 10 coin chute I",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 10 coin chute I again",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 6 credit button",
+      "settle_s": 5.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 60,
+      "label": "trip 200 ms: first button",
+      "settle_s": 0.14,
+      "switch": 2,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 60,
+      "label": "trip 200 ms: second button",
+      "settle_s": 4.0,
+      "switch": 2,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 60,
+      "label": "trip 400 ms: first button",
+      "settle_s": 0.34,
+      "switch": 2,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 60,
+      "label": "trip 400 ms: second button",
+      "settle_s": 4.0,
+      "switch": 2,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 60,
+      "label": "trip 700 ms: first button",
+      "settle_s": 0.64,
+      "switch": 2,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 60,
+      "label": "trip 700 ms: second button",
+      "settle_s": 4.0,
+      "switch": 2,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 60,
+      "label": "trip 1000 ms: first button",
+      "settle_s": 0.94,
+      "switch": 2,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 60,
+      "label": "trip 1000 ms: second button",
+      "settle_s": 4.0,
+      "switch": 2,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 60,
+      "label": "trip 1500 ms: first button",
+      "settle_s": 1.44,
+      "switch": 2,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 60,
+      "label": "trip 1500 ms: second button",
+      "settle_s": 4.0,
+      "switch": 2,
+      "type": "pulse"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 8
+    }
+  ],
+  "notes": "Hoop-trip probe from empty NVRAM: two coins and the credit button, then five trips through the hoop, each two 60 ms closures of public 2 with the second 200, 400, 700, 1000 and 1500 ms after the first, to see from which gap on the ROM counts the second button as another pass.",
+  "version": 1,
+  "watch_switches": [
+    8
+  ]
+}

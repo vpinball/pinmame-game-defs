@@ -110,14 +110,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# The Simpsons Pinball Party did too.
 		# Shrek did as well.
 		# TX-Sector moved from partial to author_ready.
+		# Silverball Mania moved from partial to author_ready.
 		self.assertEqual(
 			{
-				"author_ready_count": 100,
+				"author_ready_count": 101,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
-				"partial_count": 719,
+				"partial_count": 718,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

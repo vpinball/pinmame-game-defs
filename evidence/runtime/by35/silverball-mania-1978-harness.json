@@ -1,0 +1,1870 @@
+{
+  "driver_ids": [
+    "slbmania",
+    "slbmanib"
+  ],
+  "extractor": {
+    "id": "tools/by35_runtime_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.silverball-mania.1978"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game <driver> --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/by35/<scenario>.json --output <external-run.json>. ROM archives of the other drivers, SHA-256: slbmanib cca8a54dd3fb7dc9d330baa1d5ff404036ddc06744da4bbf7e078a6ff013f979. Every closure is a host stimulus. The claims each run is checked against are in tools/seeds/bally/silverball-mania-1978-runtime.json (SHA-256 77fc7945bd120bdc88e38d554ed9cf060ef5f9eeaaecb8017dc2573a506f9dea).",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "slbmania",
+    "observations": {
+      "display_indices_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "lamp_decoder_holes_not_seen": [
+        16,
+        32,
+        48,
+        64
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 10 coin chute I",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 10 coin chute I again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 6 credit button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            14,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 37 left slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 36 right slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 40 left thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 39 right thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 38 center thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 34 50-point rebounds and top bumpers",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 25 right spinner",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 33 left spinner",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 1 bottom center lane, kicker down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 4 top center lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 1 bottom center lane, kicker up",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 1 bottom center lane again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 3 top right lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 5 top left lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 2 hoop rollover button raises the kicker",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 84 left flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 84 left flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 82 right flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 82 right flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 83 upper left flipper position held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 83 upper left flipper position released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 81 upper right flipper position held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 81 upper right flipper position released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 8 ball drains with the kicker up",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            14,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 8 ball 2 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 7 tilt",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 82 right flipper button held after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 82 right flipper button released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 4 top center lane after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 8 tilted ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            14,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "slbmania-gameplay: public 16 slam",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 10 coin chute I",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 10 coin chute I again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 6 credit button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            14,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 2 hoop rollover button, pass 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 2 hoop rollover button, pass 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 2 hoop rollover button, pass 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 2 hoop rollover button, pass 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 2 hoop rollover button, pass 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 2 hoop rollover button, pass 6",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 2 hoop rollover button, pass 7",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 28 center target N with the extra ball arrow lit",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 8 ball drains with shoot again lit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            14,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 8 extra ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 8 extra ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            14,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 8 ball 2 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 8 ball 2 drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            14,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 8 ball 3 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 8 ball 3 drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            14,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 35 service switch on the panel, press 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 35 service switch on the panel, press 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 35 service switch on the panel, press 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 35 service switch on the panel, press 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 35 service switch on the panel, press 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 35 service switch on the panel, press 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 35 service switch on the panel, press 7",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 35 service switch on the panel, press 8",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 35 service switch on the panel, press 9",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 35 service switch on the panel, press 10",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 35 service switch on the panel, press 11",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "slbmania-hoop-and-service: public 35 service switch on the panel, press 12",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "physical_service_solenoid_to_public": {
+        "1": 7,
+        "10": 18,
+        "11": 19,
+        "2": 6,
+        "3": 14,
+        "4": 12,
+        "5": 11,
+        "6": 13,
+        "7": 9,
+        "8": 8,
+        "9": 10
+      },
+      "runs": {
+        "slbmania-gameplay": {
+          "note": "Two coins on 10 and the credit button 6 with the ball held on the outhole 8: the start pulses 14 and 7 and raises 19. In play, slingshots 37 and 36 fire 11 and 12 (20 points); thumper bumpers 40, 39 and 38 fire 9, 8 and 10 (100 points); 34 scores 50; spinners 25 and 33 score 100. The bottom center lane 1 with the kicker down scores 500 and fires nothing. The top center lane 4 fires 13, flashes lamp 25, spots a letter and scores 5,000. Lane 1 with the kicker up fires 14 and scores 5,000; the next closure scores 500 again. Lanes 3 and 5 score 500. A hoop button (2) fires 13, lights 2X (10), spots a letter and scores 5,000. Holding 84 raises 47 and 48, holding 82 raises 45 and 46; 81 and 83 change no output. A drain with the kicker up pulses 14 before 7. The tilt 7 drops 19, pulses 14 and lights 61; the flipper button then raises nothing. The slam 16 restarts the program, which repeats the power-on pulse of 17 to 20."
+        },
+        "slbmania-hoop-and-service": {
+          "note": "Seven closures of hoop button 2: the first four light 2X (10), 3X (26), 4X (42) and 5X (11) in turn, the fifth lights the extra ball arrow (44) and leaves 5X on. Each fires 13, spots one letter and scores 5,000. The center target 28 with 44 lit scores 26,000 and puts 44 out; lamp 43 stays off. The drain scores eight letters times five, 40,000. On the service switch 35 the first eight presses change no lamp, the ninth flashes the ten back-glass letters (12, 14, 15, 28, 30, 31, 46, 47, 62, 63) and the tenth puts them out."
+        },
+        "slbmania-hoop-trips": {
+          "note": "Two closures of 2 per trip, the second 200, 400, 700, 1000 and 1500 ms after the first. Up to 700 ms the ROM counts one pass: one multiplier step, one letter, 5,000 points, one pulse of 13. From 1000 ms on it counts two."
+        },
+        "slbmania-lanes": {
+          "note": "The center lane lamp 9 and the side lanes' lamp 52 are lit in turn: 34, 38, 25 and 33 exchange them here, 39 and 40 do not. A lane whose lamp is lit spots a letter. The side lanes 3 and 5 score 500 either way; the center lane 4 fires 13 and scores 5,000 either way. The first completion of the fifteen letters lights the left spinner lamp 60. The next closure of 34 exchanged it for the right spinner lamp 56, and a later one changed it back. (In this run of the seven-digit conversion that later closure exchanged only the lane lamps.) A spinner whose lamp is lit scores 1,000 per closure, the other 100."
+        },
+        "slbmania-letters": {
+          "note": "The fifteen letter switches 24, 23, 22, 21, 20, 19, 18, 17, 32, 31, 30, 29, 28, 27 and 26 closed in order, four times over. Each lights its center letter, puts out its own target or lane lamp and scores 1,000. The first completion relights the targets and lights 41 and the left spinner lamp 60. The second puts 41 out and lights 57. The third lights the kicker special 58. With 58 lit and the kicker up, the bottom center lane fires 14 and puts out 25 and 58. A letter already lit scores 500. No completion and no kicker special fired the knocker or added a score: the option switches stood at PinMAME's defaults, with S6 and S7 both off, a setting the manual does not print."
+        },
+        "slbmania-solenoid-test": {
+          "note": "Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 kick and down (14), 4 right slingshot (12), 5 left slingshot (11), 6 up kicker (13), 7 left, 8 right and 9 center thumper bumper (9, 8, 10), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, then pulses the kick-and-down coil (14) and raises 18."
+        },
+        "slbmania-spinners": {
+          "note": "After the first completion of the fifteen letters, 27 closures. Each of the eighteen closures of 34, and one each of 36, 37 and 38, exchanges the lane lamps 9 and 52 and the spinner lamps 56 and 60 together. A spinner closure (25, 33) exchanges the lane lamps only. The outer thumper bumpers (39, 40) and the top lanes (3, 4, 5) exchange neither."
+        },
+        "slbmania-switch-test": {
+          "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. It fires the slingshot and thumper bumper coils for their switches: 36 to 12, 37 to 11, 38 to 10, 39 to 8 and 40 to 9."
+        },
+        "slbmanib-gameplay": {
+          "note": "The seven-digit conversion showed the same coils, lamps and scores at every step."
+        },
+        "slbmanib-hoop-and-service": {
+          "note": "The seven-digit conversion showed the same coils, lamps and scores at every step."
+        },
+        "slbmanib-hoop-trips": {
+          "note": "The seven-digit conversion showed the same coils, lamps and scores at every step."
+        },
+        "slbmanib-lanes": {
+          "note": "The seven-digit conversion showed the same coils, lamps and scores at every step."
+        },
+        "slbmanib-letters": {
+          "note": "The seven-digit conversion showed the same coils, lamps and scores at every step."
+        },
+        "slbmanib-solenoid-test": {
+          "note": "The seven-digit conversion showed the same coils, lamps and scores at every step."
+        },
+        "slbmanib-spinners": {
+          "note": "The seven-digit conversion showed the same coils, lamps and scores at every step."
+        },
+        "slbmanib-switch-test": {
+          "note": "The seven-digit conversion showed the same coils, lamps and scores at every step."
+        }
+      },
+      "solenoid_addresses_seen": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "slbmania-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmania-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-gameplay.json",
+        "scenario_sha256": "2fe10f83760e3b6fd9c4caefa6c82569039cb77e81e74888111ab1cdb347fe59",
+        "self_test_pulses": 0,
+        "sha256": "93901192af265f3046d7ce1bf6360a8d30741f1ae71d030c1d959506e6adf861",
+        "snapshot_count": 37,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          16,
+          25,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 32,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "slbmania-hoop-and-service",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmania-hoop-and-service.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-hoop-and-service.json",
+        "scenario_sha256": "9f13ac0093e1fb685fbde7361b581b63e82fd92167d5e2fe2324a954c6e9720c",
+        "self_test_pulses": 0,
+        "sha256": "cfe7f64e3e5dcc90acf8f67dd122a09abd8f96dd5e71b017025a55b4bb906144",
+        "snapshot_count": 33,
+        "watch_switches": [
+          2,
+          6,
+          8,
+          10,
+          28,
+          35
+        ]
+      },
+      {
+        "action_count": 15,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "slbmania-hoop-trips",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmania-hoop-trips.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-hoop-trips.json",
+        "scenario_sha256": "850522037fbb6c8d88bd827933c15a436f9d21d3b6d35b28701e0b30d5394f33",
+        "self_test_pulses": 0,
+        "sha256": "5e9823fba4658b75b2151640b8363d4f117714d645fe36ed54ed5a4c46f802d9",
+        "snapshot_count": 16,
+        "watch_switches": [
+          2,
+          6,
+          8,
+          10
+        ]
+      },
+      {
+        "action_count": 45,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "slbmania-lanes",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmania-lanes.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-lanes.json",
+        "scenario_sha256": "1eb335ab4f57bff0ee73f35a7110c9e87f94e78eefacd8381a4558df51f469a0",
+        "self_test_pulses": 0,
+        "sha256": "731407b440d403166544865c22cf83aeccb8cfda083311768c5b6f9eb8b52d13",
+        "snapshot_count": 46,
+        "watch_switches": [
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          38,
+          39,
+          40
+        ]
+      },
+      {
+        "action_count": 70,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "slbmania-letters",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmania-letters.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-letters.json",
+        "scenario_sha256": "d544433106a52ee62816cb329209cfce3f5a2524fb66358eeccec225761f330a",
+        "self_test_pulses": 0,
+        "sha256": "a116eb324f0a0de217380f341a2bd44488ded56a82f4347c7af3eeb3b90ad0be",
+        "snapshot_count": 71,
+        "watch_switches": [
+          1,
+          4,
+          6,
+          8,
+          10,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "slbmania-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmania-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-solenoid-test.json",
+        "scenario_sha256": "45ea37e7eeee373f423606bae7c8734e02c6f56328a66bcb7c06555d3b14db98",
+        "self_test_pulses": 3,
+        "sha256": "038a602724f89c8d35007f0ac18c7cd73ce84782be047dd74fbc890063a131fe",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 48,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "slbmania-spinners",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmania-spinners.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-spinners.json",
+        "scenario_sha256": "095324c95a0f151f95517d492ce5dddbe6b7eeee01b16366a1b68c33d7823ca4",
+        "self_test_pulses": 0,
+        "sha256": "c668b1148f9971c71b8d054add0c5df6c8b420ac9855a915b9290cfff3baf8bc",
+        "snapshot_count": 49,
+        "watch_switches": [
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40
+        ]
+      },
+      {
+        "action_count": 103,
+        "name": "slbmania-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmania-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-switch-test.json",
+        "scenario_sha256": "265b651b5bb6586565bc4e5f4cbf22d0c8fa34aa1a6232259ff3c7e19088eedb",
+        "self_test_pulses": 5,
+        "sha256": "9eb20b0b469b3c6ba4e33249cdc04df0f648de34a9dc2b5b94be2c2903074d09",
+        "snapshot_count": 104,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "slbmanib-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmanib-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-gameplay.json",
+        "scenario_sha256": "2fe10f83760e3b6fd9c4caefa6c82569039cb77e81e74888111ab1cdb347fe59",
+        "self_test_pulses": 0,
+        "sha256": "802576ba7416c61944f9594de2b17b2128e761dab45363bf3c510312875b46f6",
+        "snapshot_count": 37,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          16,
+          25,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 32,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "slbmanib-hoop-and-service",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmanib-hoop-and-service.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-hoop-and-service.json",
+        "scenario_sha256": "9f13ac0093e1fb685fbde7361b581b63e82fd92167d5e2fe2324a954c6e9720c",
+        "self_test_pulses": 0,
+        "sha256": "290d870ebc93cd954fb6ab2d96e60f7490ac0daf178cde189721b38e9d36250f",
+        "snapshot_count": 33,
+        "watch_switches": [
+          2,
+          6,
+          8,
+          10,
+          28,
+          35
+        ]
+      },
+      {
+        "action_count": 15,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "slbmanib-hoop-trips",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmanib-hoop-trips.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-hoop-trips.json",
+        "scenario_sha256": "850522037fbb6c8d88bd827933c15a436f9d21d3b6d35b28701e0b30d5394f33",
+        "self_test_pulses": 0,
+        "sha256": "5646aaf98b373a9194436d0642ac5b2fefd7d3a809e43473eef5b30ab43f0b5e",
+        "snapshot_count": 16,
+        "watch_switches": [
+          2,
+          6,
+          8,
+          10
+        ]
+      },
+      {
+        "action_count": 45,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "slbmanib-lanes",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmanib-lanes.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-lanes.json",
+        "scenario_sha256": "1eb335ab4f57bff0ee73f35a7110c9e87f94e78eefacd8381a4558df51f469a0",
+        "self_test_pulses": 0,
+        "sha256": "a618feec10e5d9e08575cd5a1bb8c4ee9e326d0f35cadb1e218ad5979ff8ce32",
+        "snapshot_count": 46,
+        "watch_switches": [
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          38,
+          39,
+          40
+        ]
+      },
+      {
+        "action_count": 70,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "slbmanib-letters",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmanib-letters.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-letters.json",
+        "scenario_sha256": "d544433106a52ee62816cb329209cfce3f5a2524fb66358eeccec225761f330a",
+        "self_test_pulses": 0,
+        "sha256": "9094d2b9220f6992189c737f1bb8f9fab21723b51b6b2b6ac6f06b76d164fd0d",
+        "snapshot_count": 71,
+        "watch_switches": [
+          1,
+          4,
+          6,
+          8,
+          10,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "slbmanib-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmanib-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-solenoid-test.json",
+        "scenario_sha256": "45ea37e7eeee373f423606bae7c8734e02c6f56328a66bcb7c06555d3b14db98",
+        "self_test_pulses": 3,
+        "sha256": "6e02543bec5a52b7adb187b0a7e3a9b221c6907ecffa249f26054bd572e02e4f",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 48,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "slbmanib-spinners",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmanib-spinners.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-spinners.json",
+        "scenario_sha256": "095324c95a0f151f95517d492ce5dddbe6b7eeee01b16366a1b68c33d7823ca4",
+        "self_test_pulses": 0,
+        "sha256": "2df5815f742c2735581b02512c23e5e7a9d6e10a736b81e4df04113346019f9b",
+        "snapshot_count": 49,
+        "watch_switches": [
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40
+        ]
+      },
+      {
+        "action_count": 103,
+        "name": "slbmanib-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/silverball-mania-1978/harness/slbmanib-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/slbmania-switch-test.json",
+        "scenario_sha256": "265b651b5bb6586565bc4e5f4cbf22d0c8fa34aa1a6232259ff3c7e19088eedb",
+        "self_test_pulses": 5,
+        "sha256": "336026b7db959f695a5367001dabad7ef7525b6b3d19710e02f8ec831ea6e1e6",
+        "snapshot_count": 104,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      }
+    ],
+    "rom_archive_sha256": "1502748af814eee50842f3bdc5050403570833910f1d5f34dd6112be9d373958"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is the SHA-256 of the directory's manifest.json, built by tools/build_external_evidence_manifest.py over every other file below source.path. Individual run hashes are in runtime.raw_runs.",
+    "path": "external:pinmame-review-artifacts/silverball-mania-1978/harness",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "5eb40e46ebc5162216db0b904c7bc4e960095ee5c94821ae10656e5f5bcb4661"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}
