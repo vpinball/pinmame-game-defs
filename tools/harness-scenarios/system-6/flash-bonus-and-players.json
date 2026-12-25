@@ -1,0 +1,832 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Flash with direct public switch writes only. Four coins and four presses of the credit button start a four-player game. Player 1 takes the rollovers from 4 down to 1, advances the bonus one step at a time with the outside upper left star rollover until it no longer moves, and completes the 3-bank five times. Then every ball of every player scores one standup and drains, so each player's score display and the player, ball, match and game-over lamps are seen. The host moves the ball and the targets. Run from an NVRAM initialized by one prior power-up.",
+  "initial_switches": [
+    {
+      "switch": 48,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    31,
+    48
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6.0,
+      "label": "boot and settle into game over with the ball in the outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "coin 1 on the right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "coin 2 on the right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "coin 3 on the right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "coin 4 on the right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 4.0,
+      "label": "credit button: player 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "credit button: player 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "credit button: player 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "credit button: player 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the outhole empties; player 1's ball is plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "\"4\" rollover, taken from 4 down to 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "\"3\" rollover, taken from 4 down to 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "\"2\" rollover, taken from 4 down to 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "\"1\" rollover, taken from 4 down to 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 15"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 18"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 19"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 27"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "outside upper left star rollover, bonus advance 28"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank left target falls, completion 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank center target falls, completion 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank right target falls, completion 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "3-bank series switch closes, completion 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "left target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "center target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "right target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "series switch opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank left target falls, completion 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank center target falls, completion 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank right target falls, completion 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "3-bank series switch closes, completion 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "left target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "center target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "right target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "series switch opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank left target falls, completion 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank center target falls, completion 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank right target falls, completion 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "3-bank series switch closes, completion 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "left target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "center target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "right target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "series switch opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank left target falls, completion 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank center target falls, completion 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank right target falls, completion 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "3-bank series switch closes, completion 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "left target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "center target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "right target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "series switch opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank left target falls, completion 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank center target falls, completion 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "3-bank right target falls, completion 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "3-bank series switch closes, completion 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "left target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "center target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "right target reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "series switch opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 14.0,
+      "label": "ball 1 of player 1 drains into the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the outhole empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "top right standup, ball 1 of player 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "ball 1 of player 2 drains into the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the outhole empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "top right standup, ball 1 of player 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "ball 1 of player 3 drains into the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the outhole empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "top right standup, ball 1 of player 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "ball 1 of player 4 drains into the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the outhole empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "top right standup, ball 2 of player 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "ball 2 of player 1 drains into the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the outhole empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "top right standup, ball 2 of player 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "ball 2 of player 2 drains into the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the outhole empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "top right standup, ball 2 of player 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "ball 2 of player 3 drains into the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the outhole empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "top right standup, ball 2 of player 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "ball 2 of player 4 drains into the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the outhole empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "top right standup, ball 3 of player 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "ball 3 of player 1 drains into the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the outhole empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "top right standup, ball 3 of player 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "ball 3 of player 2 drains into the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the outhole empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "top right standup, ball 3 of player 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "ball 3 of player 3 drains into the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the outhole empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "top right standup, ball 3 of player 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "ball 3 of player 4 drains into the outhole"
+    },
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "game over"
+    }
+  ]
+}

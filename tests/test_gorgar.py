@@ -55,6 +55,8 @@ class GorgarTest(unittest.TestCase):
 	def test_full_controller_inventory(self):
 		profile = load_json(ROOT / "controllers/pinmame/system-6.json")
 		for group in profile["groups"]:
+			if not group["transports"]:
+				continue  # The profile's own identities for uncontrolled illumination, which this record does not list.
 			expected = {
 				n for rule in group["address_rules"] for n in range(rule["minimum"], rule["maximum"] + 1)
 			}

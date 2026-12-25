@@ -168,7 +168,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Star Wars Episode I now has a game-specific manual/photo/runtime seed.
 		# Silverball Mania now has a game-specific manual/table/photo/runtime seed.
 		# Future Spa now has a game-specific manual/table/photo/runtime seed.
-		self.assertEqual(560, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# Flash now has a game-specific manual/table/photo/runtime seed.
+		self.assertEqual(559, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -218,7 +219,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Star Wars Episode I likewise replaces its promotion identity-only marker.
 		# Silverball Mania likewise replaces its promotion identity-only marker.
 		# Future Spa likewise replaces its promotion identity-only marker.
-		self.assertEqual(560, int(output.split("check OK: ")[1].split(" ")[0]))
+		# Flash likewise replaces its promotion identity-only marker.
+		self.assertEqual(559, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:

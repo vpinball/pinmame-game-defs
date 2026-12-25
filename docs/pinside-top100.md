@@ -211,7 +211,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 260 | Silverball Mania | `bally.silverball-mania.1978` | 100% |
 | 261 | South Park | `sega.south-park.1999` | 94% |
 | 261 | CSI: Crime Scene Investigation | `stern.csi-crime-scene-investigation.2008` | 19% |
-| 263 | Flash | `williams.flash.1979` | 13% |
+| 263 | Flash | `williams.flash.1979` | 100% |
 | 264 | Riverboat Gambler | `williams.riverboat-gambler.1990` | 19% |
 | 265 | Wipe Out | `gottlieb.wipe-out.1993` | 13% |
 | 266 | Airborne | `capcom.airborne.1996` | 19% |

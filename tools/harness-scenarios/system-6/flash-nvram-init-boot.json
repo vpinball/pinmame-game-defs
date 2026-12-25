@@ -1,0 +1,12 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Flash first power-up from empty CMOS: the game stops on its game-identification screen. This run writes the NVRAM and configuration files every later Flash run starts from.",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "observe boot"
+    }
+  ]
+}

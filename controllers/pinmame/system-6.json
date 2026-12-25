@@ -109,6 +109,20 @@
       },
       "notes": "#### Matrix addressing\n\n`PIA 2` port B selects lamp columns and port A drives the rows active-low: `s6_lampcol_w` stores the column byte as written, and `s6_lamprow_w` stores the row byte inverted (`~data`). `core_setLamp` places column bit `c` at `lampMatrix[c]`, and the public lamp number read back through `vp_getLamp` is `lamp2m(n) - 8 = n - 1`. So public lamp = `(column - 1) * 8 + row`, with column 1 at `1-8` and column 8 at `57-64`. System 6 declares no auxiliary lamp columns.\n\n#### General illumination\n\nSystem 6 has no general-illumination controller channel. `coreGlobals.gi[]` is written only by WPC, Whitestar and SAM drivers, and `s6.c` never touches it. Most System 6 games feed their general illumination from an unswitched transformer winding. Blackout (game 495) does not: its normally closed Special Relay contact (6L15, driven by solenoid 15) is in series with the 6.3 VAC G.I. winding, so the ROM darkens the G.I. by energizing solenoid 15. That is an ordinary solenoid output, not a G.I. channel.",
       "notes_format": "markdown"
+    },
+    {
+      "id": "physical.output.gi",
+      "direction": "controlled_device",
+      "kind": "gi",
+      "label": "Uncontrolled physical general illumination",
+      "address_rules": [
+        {
+          "minimum": 1,
+          "maximum": 3
+        }
+      ],
+      "transports": {},
+      "notes": "Profile-local physical identities for the transformer-fed general illumination strings a machine documents: 1 is the playfield, 2 the back box insert and 3 the coin door. They are not PinMAME output addresses and have no controller transport. The machine definition supplies their wiring and socket evidence."
     }
   ],
   "sources": [

@@ -81,9 +81,10 @@ CORPUS_REPOSITORIES = (
 # Jungle Lord's curation replaces its 44 imported candidate devices from two corpus scripts.
 # Silverball Mania's curation replaces its 29 imported candidate devices from one corpus script.
 # Future Spa's curation replaces its 67 imported candidate devices from two corpus scripts.
-EXPECTED_ATTACHED_MACHINES = 211
-EXPECTED_ATTACHED_DEVICES = 9190
-EXPECTED_ATTACHED_SCRIPTS = 247
+# Flash's curation replaces its 38 imported candidate devices from two corpus scripts.
+EXPECTED_ATTACHED_MACHINES = 210
+EXPECTED_ATTACHED_DEVICES = 9152
+EXPECTED_ATTACHED_SCRIPTS = 245
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:

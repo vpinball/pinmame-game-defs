@@ -1,0 +1,515 @@
+{
+  "drivers": [
+    {
+      "description": "Flash (Sys.6 L-1)",
+      "flags": 0,
+      "id": "flash_l1",
+      "manufacturer": "Williams",
+      "physical_compatibility": "identical",
+      "variant_notes": "Game PROM 1486 1 with the green System 6 flipper ROMs. It runs on a System 6 CPU board, which later machines are reported to have.",
+      "year": "1978"
+    },
+    {
+      "clone_of": "flash_l1",
+      "description": "Flash (Sys.6 L-1 Free Play Fix)",
+      "flags": 0,
+      "id": "flash_l1ff",
+      "manufacturer": "Williams",
+      "physical_compatibility": "identical",
+      "variant_notes": "L-1 with a patched green flipper ROM 1 that keeps the credit knocker in free play. Not run here: the set is not in the ROM library used.",
+      "year": "1978"
+    },
+    {
+      "clone_of": "flash_l1",
+      "description": "Flash (Sys.4 L-2)",
+      "flags": 0,
+      "id": "flash_l2",
+      "manufacturer": "Williams",
+      "physical_compatibility": "compatible",
+      "variant_notes": "Game PROM 0486 2 with the yellow System 4 flipper ROMs, the program that the January 1979 handbook documents. It needs a System 4 CPU board. The playfield, cabinet and sound ROM are the same, and the runs show the same inputs, lamps, coils and scoring. It pulses public solenoids 18 and 17 at test steps 17 and 18, and uses the unfitted lamp position 46 for the outer lanes.",
+      "year": "1978"
+    },
+    {
+      "clone_of": "flash_l1",
+      "description": "Flash (Sys.6 T-1 Ted Estes)",
+      "flags": 0,
+      "id": "flash_t1",
+      "manufacturer": "Williams",
+      "physical_compatibility": "identical",
+      "variant_notes": "Ted Estes's green flipper ROM 2 with the L-1 game and sound ROMs. The runs show the same inputs, lamps, coils and scoring as L-1.",
+      "year": "1978"
+    },
+    {
+      "clone_of": "flash_l1",
+      "description": "Flash (Sys.6 T-1 Ted Estes, Free Play Fix)",
+      "flags": 0,
+      "id": "flash_t1ff",
+      "manufacturer": "Williams",
+      "physical_compatibility": "identical",
+      "variant_notes": "T-1 with the patched green flipper ROM 1 of L-1FF. Not run here: the set is not in the ROM library used.",
+      "year": "1978"
+    }
+  ],
+  "external": {
+    "manuals": {
+      "by-machine/williams.flash.1979/Williams_1978_Flash_Catalog_Supplement_486_with_New_Parts_Assemblies_February_1979.pdf": "88b14d49bae94ddc84c63f32f885a708c8999725289b862e3a39fbeae5a9a44f",
+      "by-machine/williams.flash.1979/Williams_1978_Flash_Driver_Board_Assy_Drawing_8_16_77_in_color_and_CPU_Board_Schematic_7_8_77.pdf": "239f7107714d3f01a15065ef98459c683004f7abca74f9dfe2df827e45d2309b",
+      "by-machine/williams.flash.1979/Williams_1978_Flash_Electronic_Components_Complete_Assemblies_Used_On_Flash_January_1979.pdf": "24091b910501f4320f27fcd442198885f5032aa758f3d66db56a0c5ef672db93",
+      "by-machine/williams.flash.1979/Williams_1978_Flash_Instruction_Manual_Supplement_undated_Sound_Board_modifications_for_replacemen.pdf": "8ff3beb6936efca771a45ed55b428a33ecb86773c023b34f20b943e0d7433701",
+      "by-machine/williams.flash.1979/Williams_1978_Flash_Manual_Amendment_WMA486_1_undated_revised_Master_Display_Board_drawings.pdf": "14e8a427e4ffe3e136a0593330697a93470ccdaecf73b85675c9fa4ae6ebebf0",
+      "by-machine/williams.flash.1979/Williams_1978_Flash_Manual_Amendment_WMA486_2_undated_revised_CPU_Board_drawings.pdf": "caddef7a272bf861947e160a13dc8b7162d6c17a5173aa5b553873219339929e",
+      "by-machine/williams.flash.1979/Williams_1978_Flash_Manual_Amendment_WMA486_2_undated_revised_game_adjustments.pdf": "e6d8d9cf8c2b879e2d6626283bde7c3a03e31c08ad2e5cb4022c07580d9cb300",
+      "by-machine/williams.flash.1979/Williams_1978_Flash_Manual_March_1979_no_schematics.pdf": "8e876f8fc53e3d901cb51fa7279e18dca2f602abf9cfb6cd0b9bc82389d556db",
+      "by-machine/williams.flash.1979/Williams_1979_Flash_Operators_Handbook.pdf": "a569552f2f24f77797f036225fdd13e044371d2caba63d2a822e7d992977ee4b"
+    },
+    "review_folders": {
+      "williams.flash.1979/ipdb-images": "ad7b9f02dfb631cd409e3b7d6cbeda3a1482df570214d6ba213531ceb92e4e36",
+      "williams.flash.1979/rom-reading": "204f4ab050c7b1278c69372a48cacf17234bf36c78b5dad0abcd5ea769bec442"
+    },
+    "vpx": {
+      "williams/flash-1979/Flash (1979).vpx": "88e561ba0dbdd42ad3fe12682184c7997f14c8de353efc7788ed750e208e89a8",
+      "williams/flash-1979/Flash (1979)/script.vbs": "d4b703862be884bcb967388f6b1cc132d7464642e9522650fb27a694ca3671d6"
+    }
+  },
+  "knowledge": "# Flash (Williams, 1979)\n\nCoverage is **author ready**. The definition covers every switch, lamp, coil, display and mechanism of Williams model 486 and places each playfield part, including the 31 bulbs of the illumination string, from photographs of two machines and a reproduction board.\n\n## Machine and firmware\n\nWilliams made a sample run of Flash in late 1978 and the production from January to July 1979, 19,505 units by the pinball database. The first machines have a System 4 CPU board. Later ones are reported to have System 6 boards. Both boards publish the same addresses in PinMAME, so one record on the System 6 profile holds all five sets:\n\n| Set | Program | Board |\n| --- | --- | --- |\n| `flash_l1` | game PROM 1486 1, green flipper ROMs | System 6 |\n| `flash_l1ff` | L-1 with a patched green ROM 1 that keeps the knocker in free play | System 6 |\n| `flash_l2` | game PROM 0486 2, yellow flipper ROMs | System 4 |\n| `flash_t1` | L-1 with Ted Estes's green ROM 2 | System 6 |\n| `flash_t1ff` | T-1 with the patched green ROM 1 | System 6 |\n\nL-1, L-2 and T-1 were run here and show the same inputs, lamps, coils and scoring. L-1FF and T-1FF were not run because the ROM library used does not hold them. PinMAME's notes name one more early program, 0486 1, which it does not include.\n\nL-2 differs from the others in two harmless ways. Its solenoid test pulses public 18 at step 17 and 17 at step 18. And it uses the unfitted lamp position 46 for the outer special lanes, where the others use 47 for all four front lanes.\n\n## Ball path\n\nOne ball rests in the outhole, a slanted opening at the front edge right of the middle, and closes switch 48. At the start of a game the ROM lifts both target banks with 2, 3 and 4 and then serves the ball with coil 1. The player shoots it with a manual plunger into the top arch, past the two star buttons at the upper left, 9 outside and 10 inside, or into the four lanes 12 to 15. A drain counts the bonus down, lifts the banks and serves the next ball.\n\nThe eject hole 27 lies at the right edge behind the rail with the three standups 24 to 26. Coil 5 throws the ball back into play.\n\n## Target banks\n\nThe 5-bank on the left rail counts from the rear: 32 to 36, with 37 as the series contact. Coil 2 lifts targets 1 to 3 and coil 3 lifts 4 and 5; the ROM fires both together. The 3-bank above the middle counts from the right: 28, 29, 30, with 31 as the series contact and coil 4. Keep each target's switch closed while it is down, close the series switch when all are down, and open them all when the coil fires.\n\nA rubber stands behind the 5-bank. Two leaf contacts, at the rear and the front half of the bank, share switch 38. A ball that passes over the lowered targets scores 10 points there.\n\n## Rules that a table can check\n\n- Bonus: any lane, any 5-bank target one step, an outer lane two, a lit return lane three; at most 30,000. The ladder is 2 to 10, then 12 and 13. The multiplier 2X (14) comes with the third of the lanes 1 to 4, 3X (15) with the fourth.\n- 5-bank completion: the first lights the upper left arrows, the spinner, the three right stars and the eject hole's 10,000 (34, 43, 44, 45), the second the eject hole's Extra Ball (35), the third both outer lanes (21, 22) and all five arrows.\n- 3-bank completion: 1,000, 5,000, 10,000 and 20,000 light Thunder (17), Lightning (18), Tempest (19) and Super Flash (20). The fifth scores 50,000 and puts them out.\n- The left target 39 lights the three bumper caps, the right target 40 both return lanes (23, 24).\n- The eject hole pays 5,000 or its highest lit value, and an extra ball when lit; the ROM then lights both Shoot Again lamps, 16 and 63.\n- While a ball is in play the ROM steps one lit arrow along each bank. Hitting the lit target scores 5,000 at the 5-bank and 3,000 at the 3-bank.\n- The playfield tilt 47 drops the flipper enable relay at once and lights 61.\n\nThe operator's Play adjustment decides which eject hole lamps start lit and whether they return for the next ball.\n\n## Flippers and special solenoids\n\nThere are three flippers. The upper right one has no button and no PinMAME output of its own: a contact on the lower right flipper's switch assembly A-8160 closes its circuit. Move it with public outputs 45 and 46, together with the lower right one. The pivots are measured at .281, .863 (left), .623, .863 (right) and .779, .446 (upper right).\n\nThe jet bumpers and kickers fire from their own contacts on the driver board while the game-on relay 23 is set. PinMAME derives 17 to 21 from the scoring switches 19, 18, 20, 42 and 41. The manual numbers the first special line on the board 18, Left Jet, and the second 17, Right Jet. In play, public 17 is always the right jet and 18 the left.\n\n## Lamps and illumination\n\n- The curved blue FLASH window below the 3-bank is lit by two No. 89 bulbs on solenoid 6. The ROM flashes them at every bank completion and in the attract mode, and the handbook says that they glow dimly all the time.\n- Lamps 43, 44 and 45 have two bulbs each on the playfield: both upper left arrows; the spinner's arrow and the upper right star; the center right and lower right star. The backbox legends Game Over, Same Player Shoots Again and High Score have two bulbs each.\n- Lamp 56 lights the credit window in the apron.\n- The general illumination hangs on one 6.3 VAC feed that nothing switches. The playfield has 31 bulbs, the insert door 33 and the coin door two. The two star buttons at the upper left are lit from below by this string and not by the lamp matrix. An owner's reproduction board has one more bulb in the bore at the rear right; both machines leave that bore empty.\n- Positions 1, 11 and 46 to 49 have no lamp. The ROM still moves some of them: 11 is the tenth step of the bonus ladder, 46 to 48 pulse with bonus steps. Ignore them in a table. The [ROM reading](../../evidence/excerpts/williams.flash.1979/rom-reading.md) lists what they do.\n\n## Sound\n\nThe sound board has one option switch, which selects synthesized sounds or musical notes. PinMAME presents it as public DIP 2: 0 for notes, 1 for sounds. DIP 1 does nothing in this game, which has no speech board. With synthesized sounds a background tone rises in pitch over about two and a half minutes of play.\n\n## What the retained table gets wrong\n\nJPSalas's table 1.3.0 supplies the frame and checks most positions. Do not copy these points from it:\n\n- It lights the bumper caps from the wrong lamps. 40 is the rear left bumper, 41 the rear right and 42 the front one.\n- It has lamps 44 and 45 the other way round and lights the two upper left stars from 43. Those two stars burn all the time.\n- Its script lifts targets 5, 4 and 3 with coil 2 and the rest with coil 3. The manual says 1 to 3 and 4, 5.\n- It has a second wall behind the 3-bank that reports switch 38. The machine has both contacts of 38 behind the 5-bank.\n- It leaves out the credit lamp 56. Its script gives the playfield tilt 47 to nudging (`vpmNudge.TiltSwitch = 47`), and no part on the table stands for it.\n\n## Evidence\n\nThe [excerpts](../../evidence/excerpts/williams.flash.1979/) hold the matrices, solenoid table, connector charts, parts and rules of the March 1979 manual and the January 1979 handbook. The connector chart of plug 2P5 marks pin 8 \"Not Used\" although it carries lamp column 1; the excerpt explains why. The [runtime evidence](../../evidence/runtime/williams.flash.1979/) records the self tests and games of the three sets. The [spatial report](../../reports/spatial/williams/flash-1979.md) lists every position with its checks, and [the photographs](../../evidence/excerpts/williams.flash.1979/owner-photographs.md) are described apart.\n\nSeven parts lie outside the reference points of the photographs: lamps 16 and 56, the outhole with switch 48 and coil 1, the playfield tilt 47, and illumination sockets 1, 3 and 5. Photographs of two boards agree on each, within 0.0102 at the tilt and within 0.007 at the others, and the report prints the errors of the control points that each photograph predicts over the same or a longer distance.\n",
+  "sources": [
+    {
+      "acquired_at": "2026-12-25T21:30:00Z",
+      "attribution": "Williams Electronics, Inc.; Internet Pinball Database",
+      "excerpts": [
+        {
+          "id": "excerpt.switch-matrix",
+          "locator": "March 1979 manual, page 28, Figure 11; page 19, Figure 8; handbook, page 6, Figure A and page 7, Table 4.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/switch-matrix.md",
+          "reviewed": true,
+          "sha256": "b64c386d28aefe167482ab8c11ac6d478066cf5995ae4ef39da05eb47771d6ef",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        },
+        {
+          "id": "excerpt.lamp-matrix",
+          "locator": "March 1979 manual, page 27, Figure 10.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/lamp-matrix.md",
+          "reviewed": true,
+          "sha256": "da7840e9428c1784cc14a6afdd4f7b99a25e0a823b16e8bee74a087c04d43c5c",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        },
+        {
+          "id": "excerpt.solenoid-connections",
+          "locator": "March 1979 manual, page 29, Figure 12, with pages 32 to 36; handbook, page 5, Table 3.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/solenoid-connections.md",
+          "reviewed": true,
+          "sha256": "88650af9a52f41a3f0687d8f13ae44d9260ca172809b85d001d6768ba2ae8505",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        },
+        {
+          "id": "excerpt.connectors",
+          "locator": "March 1979 manual, pages 31 to 36, connector charts.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/connectors.md",
+          "reviewed": true,
+          "sha256": "62bfed0d52a861c30386346e90e726836bee1d22d3a5456ed96f457aa473574f",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        },
+        {
+          "id": "excerpt.service-and-operation",
+          "locator": "March 1979 manual, pages 5 to 18 and 21 to 24; handbook, pages 1 to 7.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/service-and-operation.md",
+          "reviewed": true,
+          "sha256": "4e54a2735b2cab593e7302cda9d0682783164e2d970ad1c5384253e83560fee7",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        },
+        {
+          "id": "excerpt.parts",
+          "locator": "March 1979 manual, page 38, Figure 14; Catalog Supplement 486, pages 1 to 5; component booklet.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/parts.md",
+          "reviewed": true,
+          "sha256": "29b09a679e531a649eafc2dd39271d1fe0d856ad6d3061c38769c8ce5d968889",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        },
+        {
+          "id": "excerpt.spatial-method",
+          "locator": "Retained table, photographs and drawings, as listed in the excerpt.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/spatial-method.md",
+          "reviewed": true,
+          "sha256": "3c6ef177e96ae2c710065742555cf492e94a5c98905d542c804e94bcb04c03e9",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        }
+      ],
+      "id": "manual.flash-manual",
+      "kind": "manual",
+      "license": "NOASSERTION",
+      "locator": "Flash Instruction Manual, March 1979. Factory document linked on https://www.ipdb.org/machine.cgi?id=871. Retained unchanged as external:pinmame-manuals/by-machine/williams.flash.1979/Williams_1978_Flash_Manual_March_1979_no_schematics.pdf.",
+      "original_filename": "Williams_1978_Flash_Manual_March_1979_no_schematics.pdf",
+      "revision": "March 1979",
+      "rights": "NOASSERTION; original copyright retained. Source file held outside Git.",
+      "sha256": "8e876f8fc53e3d901cb51fa7279e18dca2f602abf9cfb6cd0b9bc82389d556db",
+      "source_id": "ipdb:871",
+      "uri": "https://www.ipdb.org/files/871/Williams_1978_Flash_Manual_March_1979_no_schematics.pdf"
+    },
+    {
+      "acquired_at": "2026-12-25T21:30:00Z",
+      "attribution": "Williams Electronics, Inc.; Internet Pinball Database",
+      "excerpts": [
+        {
+          "id": "excerpt.switch-matrix",
+          "locator": "March 1979 manual, page 28, Figure 11; page 19, Figure 8; handbook, page 6, Figure A and page 7, Table 4.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/switch-matrix.md",
+          "reviewed": true,
+          "sha256": "b64c386d28aefe167482ab8c11ac6d478066cf5995ae4ef39da05eb47771d6ef",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        },
+        {
+          "id": "excerpt.solenoid-connections",
+          "locator": "March 1979 manual, page 29, Figure 12, with pages 32 to 36; handbook, page 5, Table 3.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/solenoid-connections.md",
+          "reviewed": true,
+          "sha256": "88650af9a52f41a3f0687d8f13ae44d9260ca172809b85d001d6768ba2ae8505",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        },
+        {
+          "id": "excerpt.service-and-operation",
+          "locator": "March 1979 manual, pages 5 to 18 and 21 to 24; handbook, pages 1 to 7.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/service-and-operation.md",
+          "reviewed": true,
+          "sha256": "4e54a2735b2cab593e7302cda9d0682783164e2d970ad1c5384253e83560fee7",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        }
+      ],
+      "id": "manual.flash-handbook",
+      "kind": "manual",
+      "license": "NOASSERTION",
+      "locator": "Flash Operators Handbook, January 1979. Factory document linked on https://www.ipdb.org/machine.cgi?id=871. Retained unchanged as external:pinmame-manuals/by-machine/williams.flash.1979/Williams_1979_Flash_Operators_Handbook.pdf.",
+      "original_filename": "Williams_1979_Flash_Operators_Handbook.pdf",
+      "revision": "16P-486-102",
+      "rights": "NOASSERTION; original copyright retained. Source file held outside Git.",
+      "sha256": "a569552f2f24f77797f036225fdd13e044371d2caba63d2a822e7d992977ee4b",
+      "source_id": "ipdb:871",
+      "uri": "https://www.ipdb.org/files/871/Williams_1979_Flash_Operators_Handbook.pdf"
+    },
+    {
+      "acquired_at": "2026-12-25T21:30:00Z",
+      "attribution": "Williams Electronics, Inc.; Internet Pinball Database",
+      "excerpts": [
+        {
+          "id": "excerpt.parts",
+          "locator": "March 1979 manual, page 38, Figure 14; Catalog Supplement 486, pages 1 to 5; component booklet.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/parts.md",
+          "reviewed": true,
+          "sha256": "29b09a679e531a649eafc2dd39271d1fe0d856ad6d3061c38769c8ce5d968889",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        }
+      ],
+      "id": "manual.flash-catalog",
+      "kind": "manual",
+      "license": "NOASSERTION",
+      "locator": "Catalog Supplement 486 with new parts and assemblies, February 1979. Factory document linked on https://www.ipdb.org/machine.cgi?id=871. Retained unchanged as external:pinmame-manuals/by-machine/williams.flash.1979/Williams_1978_Flash_Catalog_Supplement_486_with_New_Parts_Assemblies_February_1979.pdf.",
+      "original_filename": "Williams_1978_Flash_Catalog_Supplement_486_with_New_Parts_Assemblies_February_1979.pdf",
+      "revision": "486, February 1979",
+      "rights": "NOASSERTION; original copyright retained. Source file held outside Git.",
+      "sha256": "88b14d49bae94ddc84c63f32f885a708c8999725289b862e3a39fbeae5a9a44f",
+      "source_id": "ipdb:871",
+      "uri": "https://www.ipdb.org/files/871/Williams_1978_Flash_Catalog_Supplement_486_with_New_Parts_Assemblies_February_1979.pdf"
+    },
+    {
+      "acquired_at": "2026-12-25T21:30:00Z",
+      "attribution": "Williams Electronics, Inc.; Internet Pinball Database",
+      "excerpts": [
+        {
+          "id": "excerpt.parts",
+          "locator": "March 1979 manual, page 38, Figure 14; Catalog Supplement 486, pages 1 to 5; component booklet.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/parts.md",
+          "reviewed": true,
+          "sha256": "29b09a679e531a649eafc2dd39271d1fe0d856ad6d3061c38769c8ce5d968889",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        }
+      ],
+      "id": "manual.flash-components",
+      "kind": "manual",
+      "license": "NOASSERTION",
+      "locator": "Electronic Components and Complete Assemblies used on Flash, January 1979. Factory document linked on https://www.ipdb.org/machine.cgi?id=871. Retained unchanged as external:pinmame-manuals/by-machine/williams.flash.1979/Williams_1978_Flash_Electronic_Components_Complete_Assemblies_Used_On_Flash_January_1979.pdf.",
+      "original_filename": "Williams_1978_Flash_Electronic_Components_Complete_Assemblies_Used_On_Flash_January_1979.pdf",
+      "revision": "January 1979",
+      "rights": "NOASSERTION; original copyright retained. Source file held outside Git.",
+      "sha256": "24091b910501f4320f27fcd442198885f5032aa758f3d66db56a0c5ef672db93",
+      "source_id": "ipdb:871",
+      "uri": "https://www.ipdb.org/files/871/Williams_1978_Flash_Electronic_Components_Complete_Assemblies_Used_On_Flash_January_1979.pdf"
+    },
+    {
+      "acquired_at": "2026-12-25T20:00:00Z",
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.flash-drivers",
+      "kind": "pinmame_core",
+      "license": "BSD-3-Clause",
+      "locator": "INITGAMEFULL(flash), the ROM version notes, the S6_ROMSTART entries and GAMEDEF/CLONEDEF of flash_l1, flash_l1ff, flash_t1 and flash_t1ff.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "f46e6ab0b1c6ce9dd184849b9dd70d3908f7c92236e44a904fce02c526725d82",
+      "uri": "https://github.com/vpinball/pinmame/blob/46e1a01a0f73dc5ce163d98db1ae435883ecc450/src/wpc/s6games.c"
+    },
+    {
+      "acquired_at": "2026-12-25T20:00:00Z",
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.flash-l2-driver",
+      "kind": "pinmame_core",
+      "license": "BSD-3-Clause",
+      "locator": "INITGAMEFULL(flash), S4_ROMSTART and CLONEDEF of flash_l2.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "5f0af50102be2783af8f30713be7757544680e3f218d8ec1da850483cebf5e0c",
+      "uri": "https://github.com/vpinball/pinmame/blob/46e1a01a0f73dc5ce163d98db1ae435883ecc450/src/wpc/s4games.c"
+    },
+    {
+      "acquired_at": "2026-12-25T20:00:00Z",
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.system-6",
+      "kind": "pinmame_core",
+      "license": "BSD-3-Clause",
+      "locator": "s6_6digit_disp, s6_swrow_r, s6_gameon_w, s6_vblank, s6_dips_r and s6_mS6S.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8a409aed0d8b9eadb47f81875644fd8a4c1bec6c998afd1597cf7c427ae953f2",
+      "uri": "https://github.com/vpinball/pinmame/blob/46e1a01a0f73dc5ce163d98db1ae435883ecc450/src/wpc/s6.c"
+    },
+    {
+      "acquired_at": "2026-12-25T20:00:00Z",
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.system-4",
+      "kind": "pinmame_core",
+      "license": "BSD-3-Clause",
+      "locator": "s4_disp, the switch, lamp and solenoid handlers and the S4 input ports.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "b8112b90fec1b22b1f1aab176aa2b13aa40955ef6158401f81244b73fe49edcc",
+      "uri": "https://github.com/vpinball/pinmame/blob/46e1a01a0f73dc5ce163d98db1ae435883ecc450/src/wpc/s4.c"
+    },
+    {
+      "acquired_at": "2026-12-25T20:00:00Z",
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.sound-board",
+      "kind": "pinmame_core",
+      "license": "BSD-3-Clause",
+      "locator": "s67s_cmd_w: the sound command and the two option bits from core_getDip(0) on port B.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "5d9d431416150e22fddf850b59e377d7f923fa7bda067e830729891670eff82f",
+      "uri": "https://github.com/vpinball/pinmame/blob/46e1a01a0f73dc5ce163d98db1ae435883ecc450/src/wpc/wmssnd.c"
+    },
+    {
+      "acquired_at": "2026-12-26T00:00:00Z",
+      "attribution": "pinmame-game-defs contributors",
+      "id": "controller-profile.pinmame-system-6",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Controller profile pinmame.system-6, group physical.output.gi: profile-local identities 1 to 3 for the general illumination strings, which no controller output drives.",
+      "revision": "1",
+      "uri": "internal:controllers/pinmame/system-6.json"
+    },
+    {
+      "acquired_at": "2026-12-25T22:22:00Z",
+      "attribution": "JPSalas, based on the script by desktruk and gaston",
+      "excerpts": [
+        {
+          "id": "excerpt.spatial-method",
+          "locator": "Retained table, photographs and drawings, as listed in the excerpt.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/spatial-method.md",
+          "reviewed": true,
+          "sha256": "3c6ef177e96ae2c710065742555cf492e94a5c98905d542c804e94bcb04c03e9",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        }
+      ],
+      "id": "vpx.flash-table",
+      "kind": "vpx_table",
+      "license": "NOASSERTION",
+      "locator": "Local archived VPX, version 1.3.0, May 2016, 9756672 bytes, 952 by 1974 VPX bounds. vpxtool extraction: 631 files, 13927616 bytes; canonical manifest SHA-256 c6bb6dfc2ea42082ba443db01680b00927c0c076cc89e48efa2930bd796d5e84.",
+      "original_filename": "Flash (1979).vpx",
+      "sha256": "88e561ba0dbdd42ad3fe12682184c7997f14c8de353efc7788ed750e208e89a8",
+      "uri": "external:pinmame-vpx-sources/williams/flash-1979/Flash (1979).vpx"
+    },
+    {
+      "acquired_at": "2026-12-25T22:22:00Z",
+      "attribution": "JPSalas, based on the script by desktruk and gaston",
+      "excerpts": [
+        {
+          "id": "excerpt.spatial-method",
+          "locator": "Retained table, photographs and drawings, as listed in the excerpt.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/spatial-method.md",
+          "reviewed": true,
+          "sha256": "3c6ef177e96ae2c710065742555cf492e94a5c98905d542c804e94bcb04c03e9",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        }
+      ],
+      "id": "vpx.flash-script",
+      "kind": "vpx_script",
+      "license": "NOASSERTION",
+      "locator": "Embedded script, flash_l1 and S4.vbs: ball stack, drop banks and series inputs, solenoid callbacks, UpdateLamps, flipper subs.",
+      "original_filename": "script.vbs",
+      "sha256": "d4b703862be884bcb967388f6b1cc132d7464642e9522650fb27a694ca3671d6",
+      "uri": "external:pinmame-vpx-sources/williams/flash-1979/Flash (1979)/script.vbs"
+    },
+    {
+      "acquired_at": "2026-07-07T06:37:05Z",
+      "attribution": "Authors credited in Flash (Williams 1979).vbs and repository contributors",
+      "id": "vpx-script.840724d25a3a2f9f",
+      "kind": "vpx_script",
+      "license": "NOASSERTION",
+      "locator": "vpx-standalone-scripts: Flash (Williams 1979)/Flash (Williams 1979).vbs. Kickers, targets, solenoid callbacks and lamp assignments. The retained SHA-256 is the repository checkout's CRLF materialization; the linked Git blob is the identical LF-normalized text (SHA-256 62a12426cd3f516a63b6727c32127948d3eea2ab19356bc47c0fd1310d7babb0).",
+      "revision": "15d112648a1b94b9f59eb8b3c335d57283653c50",
+      "sha256": "840724d25a3a2f9fea5f16dab2595ff6dca496cb55acf6f5f7ff60bea162012c",
+      "uri": "https://github.com/jsm174/vpx-standalone-scripts/blob/15d112648a1b94b9f59eb8b3c335d57283653c50/Flash%20%28Williams%201979%29/Flash%20%28Williams%201979%29.vbs"
+    },
+    {
+      "acquired_at": "2026-07-07T06:37:05Z",
+      "attribution": "Authors credited in Flash (Williams 1979) v600.vbs and repository contributors",
+      "id": "vpx-script.c4ee2f5734dc02f5",
+      "kind": "vpx_script",
+      "license": "NOASSERTION",
+      "locator": "vpxtable-scripts: Flash (Williams 1979) v600.vbs. Kickers, targets, solenoid callbacks and lamp assignments.",
+      "revision": "0c036bb61b4b4e8c778c37559f6795df8cd1521e",
+      "sha256": "c4ee2f5734dc02f5f56fac6edb511bb5b4c98ef87258c559b7a89527c06b2f88",
+      "uri": "https://github.com/sverrewl/vpxtable_scripts/blob/0c036bb61b4b4e8c778c37559f6795df8cd1521e/Flash%20%28Williams%201979%29%20v600.vbs"
+    },
+    {
+      "acquired_at": "2026-12-25T21:00:00Z",
+      "attribution": "Pinside member who restored the machine; the post number is in each file name",
+      "excerpts": [
+        {
+          "id": "excerpt.owner-photographs",
+          "locator": "Pictures named in the excerpt.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "8b76c9cc57424c1728d892d97967b29ccc892ff96994b503772bdd26fbdfdf51",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        },
+        {
+          "id": "excerpt.spatial-method",
+          "locator": "Retained table, photographs and drawings, as listed in the excerpt.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/spatial-method.md",
+          "reviewed": true,
+          "sha256": "3c6ef177e96ae2c710065742555cf492e94a5c98905d542c804e94bcb04c03e9",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        }
+      ],
+      "id": "photos.flash-restoration",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Owner's photographs of one restoration topic: the original playfield before and after stripping, a reproduction board, the insert door and the coin door. Retained at external:pinmame-review-artifacts/williams.flash.1979/pinside-1979-williams-flash-restoration-1, manifest SHA-256 c9ad074100ea2ec98c9f38196eee19794c8664d941b9aa13a5871bf084c7510b.",
+      "rights": "NOASSERTION; retained for local research, not redistributed",
+      "sha256": "c9ad074100ea2ec98c9f38196eee19794c8664d941b9aa13a5871bf084c7510b",
+      "uri": "https://pinside.com/pinball/forum/topic/1979-williams-flash-restoration-1"
+    },
+    {
+      "acquired_at": "2026-12-25T21:00:00Z",
+      "attribution": "Pinside members; the topic and the post or advertisement number are in each file name",
+      "excerpts": [
+        {
+          "id": "excerpt.owner-photographs",
+          "locator": "Pictures named in the excerpt.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "8b76c9cc57424c1728d892d97967b29ccc892ff96994b503772bdd26fbdfdf51",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        },
+        {
+          "id": "excerpt.spatial-method",
+          "locator": "Retained table, photographs and drawings, as listed in the excerpt.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/spatial-method.md",
+          "reviewed": true,
+          "sha256": "3c6ef177e96ae2c710065742555cf492e94a5c98905d542c804e94bcb04c03e9",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        }
+      ],
+      "id": "photos.flash-machines",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of other machines from forum topics and market advertisements. The register uses the two of advertisement 164036. Retained at external:pinmame-review-artifacts/williams.flash.1979/pinside-other-machines, manifest SHA-256 4f220ac628192175c190a1958387684e3a321a32808912a08b79b41e4dec8049.",
+      "rights": "NOASSERTION; retained for local research, not redistributed",
+      "sha256": "4f220ac628192175c190a1958387684e3a321a32808912a08b79b41e4dec8049",
+      "uri": "https://pinside.com/pinball/market/classifieds/ad/164036"
+    },
+    {
+      "acquired_at": "2026-12-25T21:00:00Z",
+      "attribution": "Photographers credited on the database page",
+      "excerpts": [
+        {
+          "id": "excerpt.owner-photographs",
+          "locator": "Pictures named in the excerpt.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "8b76c9cc57424c1728d892d97967b29ccc892ff96994b503772bdd26fbdfdf51",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        }
+      ],
+      "id": "photos.flash-ipdb",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "The pictures of database entry 871. The record uses 4, the factory photograph, 25, the back of a glass, and 26, a lit insert door. Retained at external:pinmame-review-artifacts/williams.flash.1979/ipdb-images, manifest SHA-256 ad7b9f02dfb631cd409e3b7d6cbeda3a1482df570214d6ba213531ceb92e4e36.",
+      "rights": "NOASSERTION; retained for local research, not redistributed",
+      "sha256": "ad7b9f02dfb631cd409e3b7d6cbeda3a1482df570214d6ba213531ceb92e4e36",
+      "uri": "https://www.ipdb.org/machine.cgi?id=871"
+    },
+    {
+      "acquired_at": "2026-12-25T22:30:00Z",
+      "attribution": "PinMAME game definition curator",
+      "id": "runtime.flash-l1",
+      "kind": "runtime_scenario",
+      "locator": "Flash L-1: solenoid and switch tests, one full game, bonus multipliers and four players. Raw runs under external:pinmame-review-artifacts/williams.flash.1979/harness. Host stimuli supply the switch closures.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "e624d2ecebb32d5c9fb7df7a72e1d387265ca94487554e77528e79ce18406207",
+      "uri": "repo:evidence/runtime/williams.flash.1979/flash_l1.json"
+    },
+    {
+      "acquired_at": "2026-12-25T22:30:00Z",
+      "attribution": "PinMAME game definition curator",
+      "id": "runtime.flash-l2",
+      "kind": "runtime_scenario",
+      "locator": "Flash L-2, the System 4 set: solenoid and switch tests, one full game, bonus multipliers and four players. Raw runs under external:pinmame-review-artifacts/williams.flash.1979/harness. Host stimuli supply the switch closures.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "f9685dbc5f4ec1c4ec4290313c613e9604ef0c95b3c60de0ac73008173a42d1a",
+      "uri": "repo:evidence/runtime/williams.flash.1979/flash_l2.json"
+    },
+    {
+      "acquired_at": "2026-12-25T22:30:00Z",
+      "attribution": "PinMAME game definition curator",
+      "id": "runtime.flash-t1",
+      "kind": "runtime_scenario",
+      "locator": "Flash T-1: solenoid and switch tests and one full game. Raw runs under external:pinmame-review-artifacts/williams.flash.1979/harness. Host stimuli supply the switch closures.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "0140da62f2dc69ee85886e8740868f7292aa32079f22ab32a3a326ed04f07326",
+      "uri": "repo:evidence/runtime/williams.flash.1979/flash_t1.json"
+    },
+    {
+      "acquired_at": "2026-12-26T00:00:00Z",
+      "attribution": "Local analysis of the user-authorized ROM corpus; ROM bytes remain external",
+      "excerpts": [
+        {
+          "id": "excerpt.rom-reading",
+          "locator": "sound1.716 $7B06 to $7B83; harness runs of L-1, L-2 and T-1.",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.flash.1979/rom-reading.md",
+          "reviewed": true,
+          "sha256": "c03b58045bef0474a9ed5579bd0d5f84f2a4ca2a87665873472f341490045655",
+          "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        }
+      ],
+      "id": "rom-static.flash",
+      "kind": "rom_static_analysis",
+      "license": "NOASSERTION",
+      "locator": "Listing of the sound program's command handler. The ROM is identified by CRC32 and SHA-1 in sound-rom-command-handler.txt.",
+      "sha256": "204f4ab050c7b1278c69372a48cacf17234bf36c78b5dad0abcd5ea769bec442",
+      "uri": "external:pinmame-review-artifacts/williams.flash.1979/rom-reading/manifest.json"
+    }
+  ]
+}

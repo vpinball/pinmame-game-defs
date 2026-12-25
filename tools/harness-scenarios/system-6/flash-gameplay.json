@@ -1,0 +1,974 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Flash gameplay with direct public switch writes only. The ball rests in the outhole (switch 48). A coin and the credit button start a game; the jet bumper and kicker switches and both flipper buttons are pulsed alone; each scoring switch is pulsed before and after the 1-4 rollovers; each drop-target bank is completed with its targets held down and its series switch closed last; the eject hole is entered with its first lamp lit and again after the banks; the ball drains; the tilt switches end the run. The host moves the ball and the targets; that movement is not ROM evidence. Run from an NVRAM initialized by one prior power-up.",
+  "initial_switches": [
+    {
+      "switch": 48,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    18,
+    19,
+    20,
+    27,
+    31,
+    37,
+    41,
+    42,
+    48
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6.0,
+      "label": "boot and settle into game over with the ball in the outhole"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 4,
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "max_pulses": 1,
+      "label": "coin on the right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 0.0,
+      "label": "credit button: start a one-player game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10.0,
+      "label": "the ball release serves the outhole ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the outhole empties; the ball is plunged"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 18,
+      "channel": "solenoid",
+      "addresses": [
+        18
+      ],
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "max_pulses": 1,
+      "label": "left jet bumper switch"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 19,
+      "channel": "solenoid",
+      "addresses": [
+        17
+      ],
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "max_pulses": 1,
+      "label": "right jet bumper switch"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 20,
+      "channel": "solenoid",
+      "addresses": [
+        19
+      ],
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "max_pulses": 1,
+      "label": "lower jet bumper switch"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 41,
+      "channel": "solenoid",
+      "addresses": [
+        21
+      ],
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "max_pulses": 1,
+      "label": "left kicker switch"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 42,
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "max_pulses": 1,
+      "label": "right kicker switch"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 82,
+      "channel": "solenoid",
+      "addresses": [
+        45
+      ],
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "max_pulses": 1,
+      "label": "right flipper button"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 84,
+      "channel": "solenoid",
+      "addresses": [
+        47
+      ],
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "max_pulses": 1,
+      "label": "left flipper button"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "outside upper left star rollover, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "inside upper left star rollover, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "upper left standup, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "top right standup, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "right side standup, upper, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "right side standup, center, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "right side standup, lower, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "5-bank standup, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "upper right star rollover, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "center right star rollover, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "lower right star rollover, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "spinner, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "left target, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "right target, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "left flipper return lane, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "right flipper return lane, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "left special lane, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "right special lane, before any lane or bank is made"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "\"1\" rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "\"2\" rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "\"3\" rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "\"4\" rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 60,
+      "settle_s": 2.0,
+      "label": "spinner after the 1-4 rollovers"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "upper right star rollover after the 1-4 rollovers"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "center right star rollover after the 1-4 rollovers"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "outside upper left star rollover after the 1-4 rollovers"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "left target after the 1-4 rollovers"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "right target after the 1-4 rollovers"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 6.0,
+      "label": "ball in the eject hole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "the eject hole empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 1, target on switch 32 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 1, target on switch 33 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 1, target on switch 34 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 1, target on switch 35 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 1, target on switch 36 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "5-bank, completion 1, series switch closes with every target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 1, target on switch 32 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 1, target on switch 33 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 1, target on switch 34 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 1, target on switch 35 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 1, target on switch 36 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "5-bank, completion 1, series switch opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "5-bank standup after completion 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 2, target on switch 32 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 2, target on switch 33 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 2, target on switch 34 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 2, target on switch 35 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 2, target on switch 36 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "5-bank, completion 2, series switch closes with every target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 2, target on switch 32 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 2, target on switch 33 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 2, target on switch 34 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 2, target on switch 35 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 2, target on switch 36 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "5-bank, completion 2, series switch opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "5-bank standup after completion 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 3, target on switch 32 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 3, target on switch 33 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 3, target on switch 34 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 3, target on switch 35 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 3, target on switch 36 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "5-bank, completion 3, series switch closes with every target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 3, target on switch 32 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 3, target on switch 33 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 3, target on switch 34 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 3, target on switch 35 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 3, target on switch 36 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "5-bank, completion 3, series switch opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "5-bank standup after completion 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 4, target on switch 32 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 4, target on switch 33 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 4, target on switch 34 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 4, target on switch 35 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "5-bank, completion 4, target on switch 36 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "5-bank, completion 4, series switch closes with every target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 4, target on switch 32 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 4, target on switch 33 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 4, target on switch 34 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 4, target on switch 35 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "5-bank, completion 4, target on switch 36 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "5-bank, completion 4, series switch opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "5-bank standup after completion 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "3-bank, completion 1, target on switch 30 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "3-bank, completion 1, target on switch 29 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "3-bank, completion 1, target on switch 28 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "3-bank, completion 1, series switch closes with every target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "3-bank, completion 1, target on switch 30 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "3-bank, completion 1, target on switch 29 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "3-bank, completion 1, target on switch 28 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "3-bank, completion 1, series switch opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "3-bank, completion 2, target on switch 30 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "3-bank, completion 2, target on switch 29 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "3-bank, completion 2, target on switch 28 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "3-bank, completion 2, series switch closes with every target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "3-bank, completion 2, target on switch 30 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "3-bank, completion 2, target on switch 29 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "3-bank, completion 2, target on switch 28 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "3-bank, completion 2, series switch opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "3-bank, completion 3, target on switch 30 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "3-bank, completion 3, target on switch 29 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "3-bank, completion 3, target on switch 28 falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "3-bank, completion 3, series switch closes with every target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "3-bank, completion 3, target on switch 30 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "3-bank, completion 3, target on switch 29 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "3-bank, completion 3, target on switch 28 is reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "3-bank, completion 3, series switch opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 6.0,
+      "label": "ball in the eject hole after the banks"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "the eject hole empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "left special lane after the banks"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "right special lane after the banks"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 12.0,
+      "label": "ball drains into the outhole: bonus count and next ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the outhole empties"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "left jet bumper on the next ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 3.0,
+      "label": "playfield tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 3.0,
+      "label": "plumb bob tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 3.0,
+      "label": "plumb bob tilt again"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 4.0,
+      "label": "plumb bob tilt a third time"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "left jet bumper switch after the tilt"
+    }
+  ]
+}
