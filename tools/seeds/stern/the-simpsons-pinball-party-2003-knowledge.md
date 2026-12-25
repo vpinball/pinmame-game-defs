@@ -303,8 +303,7 @@ recorded place, if the bulb sits 5 to 9.5 mm deep. That depth is an estimate
 from the manual's drawings.
 
 The five reflector lamps can be aimed: the right-return one points in different
-directions on different machines. Photographs do not hold the recorded places,
-so the five are observed only. `reflector-photographs.json` holds the readings; for each lamp:
+directions on different machines. So the five are observed only. For each lamp:
 
 {{OPEN_REFLECTORS}}
 

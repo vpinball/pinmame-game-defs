@@ -18,6 +18,7 @@ from typing import Any
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 from drawing_callouts import apply as apply_drawing_fit, fit as drawing_fit
 from simpsons_party_photogrammetry import replay as replay_photogrammetry
+from simpsons_party_krusty_reflector import measure as measure_krusty, verify as verify_krusty
 from simpsons_party_reflectors import verify as verify_reflectors
 from simpsons_party_spotlights import project as project_spotlight
 from simpsons_party_right_return import replay as replay_right_return
@@ -98,6 +99,8 @@ PARTY_GI_PATH = ROOT / "tools/seeds/stern/the-simpsons-pinball-party-2003/party-
 PARTY_GI_SOURCE = "human-review.simpsons-party.party-horizontal-lamp"
 REFLECTORS_PATH = ROOT / "tools/seeds/stern/the-simpsons-pinball-party-2003/reflector-photographs.json"
 REFLECTORS_SOURCE = "human-review.simpsons-party.reflector-photographs"
+KRUSTY_PATH = ROOT / "tools/seeds/stern/the-simpsons-pinball-party-2003/krusty-reflector-cameras.json"
+KRUSTY_SOURCE = "human-review.simpsons-party.krusty-reflector"
 UK_POSTS_PATH = ROOT / "tools/seeds/stern/the-simpsons-pinball-party-2003/uk-posts.json"
 UK_POSTS_SOURCE = "human-review.simpsons-party.uk-post-save-drawing"
 KNOWLEDGE_PATH = ROOT / "knowledge/stern/the-simpsons-pinball-party-2003.md"
@@ -763,8 +766,15 @@ def completion_sources() -> list[dict[str, Any]]:
 			"id": REFLECTORS_SOURCE, "kind": "human_review",
 			"uri": "internal:" + REFLECTORS_PATH.relative_to(ROOT).as_posix(),
 			"sha256": _file_sha256(REFLECTORS_PATH),
-			"locator": "The recorded places of the five #555 reflector lamps compared with photographs: four of them triangulated on one machine (post 15408), the right-side one checked on a second (post148-9), the right-return one read on four single photographs of other machines. One reader and one lens model per photograph, so errors of about .01 are expected. The record moves no coordinate; it says why the five placements are observed and what would settle each.",
+			"locator": "The recorded places of the five #555 reflector lamps compared with photographs: three of them triangulated on one machine (post 15408), the right-return one also read on four single photographs of other machines. One reader and one lens model per photograph, so errors of about .01 are expected. The one beside the Krusty target and the fifth are measured in seeds of their own. The record says why the five placements are observed and what would settle each.",
 			"license": "NOASSERTION", "attribution": "Photographs by High_End_Pins, hawkeyexx, Dancingbear and contributors to Pinside's archive; derived measurements by pinmame-game-defs curation",
+		},
+		{
+			"id": KRUSTY_SOURCE, "kind": "human_review",
+			"uri": "internal:" + KRUSTY_PATH.relative_to(ROOT).as_posix(),
+			"sha256": _file_sha256(KRUSTY_PATH),
+			"locator": "The reflector lamp beside the Krusty target on nine photographs of one machine (post 15408), solved with every lens their controls allow, and on one photograph of a second machine (post148-9). The holder's rivet and clip were read by two readers on every photograph, the collar by one of them and the bulb by both on two of its four. The place is midway between the reflector's collar and the globe of the replacement LED, with a .02 allowance for that distance, the reads, the lenses and the second machine.",
+			"license": "NOASSERTION", "attribution": "Photographs by High_End_Pins and hawkeyexx; derived measurements by pinmame-game-defs curation",
 		},
 		{
 			"id": UK_POSTS_SOURCE, "kind": "human_review",
@@ -840,7 +850,7 @@ def completion_sources() -> list[dict[str, Any]]:
 			"id": SPOTLIGHT_SOURCE, "kind": "human_review",
 			"uri": "internal:" + SPOTLIGHTS_PATH.relative_to(ROOT).as_posix(),
 			"sha256": "5768f7107211921be12f4a0da37f7ce2e4af5cb603960f33fe82705de8b683b5",
-			"locator": "Four physical reflector/socket axes from exact VPW world vertices (Primitive24/98/108/116), not whole-assembly centroids. Factory #555 bulbs use manufacturer CEC light-center-length16.5mm and documented VPX units. Projection bounds use the entire modeled seating interval plus10% scale allowance; rounded .01 with .02 normalized uncertainty, conditional on the recorded model/seat assumptions. The allowance holds no term for a photograph, and photographs of real machines put the lamps .01 to .045 away, so the four placements are observed only. No original filament is directly observed.",
+			"locator": "Four physical reflector/socket axes from exact VPW world vertices (Primitive24/98/108/116), not whole-assembly centroids. Factory #555 bulbs use manufacturer CEC light-center-length16.5mm and documented VPX units. Projection bounds use the entire modeled seating interval plus10% scale allowance; rounded .01 with .02 normalized uncertainty, conditional on the recorded model/seat assumptions. The allowance holds no term for a photograph, and photographs of real machines put the lamps .01 to .045 away, so the placements are observed only. Primitive98, beside the Krusty target, is .045 off and its place comes from the photographs instead. No original filament is directly observed.",
 			"license": "NOASSERTION", "attribution": "Stern hardware identity; VPW geometry; CEC Industries #555 specification; Visual Pinball unit documentation; local derived projection",
 		},
 		{
@@ -1993,6 +2003,9 @@ def gi_outputs() -> list[dict[str, Any]]:
 		add(f"backpanel-{index:02d}", xy, PHYSICAL_REVIEW_SOURCE)
 	spots = load_json(SPOTLIGHTS_PATH)
 	for record in spots["records"]:
+		if record["object"] == "Primitive98":
+			add("spot-primitive98", measure_krusty(load_json(KRUSTY_PATH))["lamp_xy"], KRUSTY_SOURCE, REFLECTORS_SOURCE, status="observed")
+			continue
 		add("spot-" + record["object"].lower(), project_spotlight(record, spots)["coarse_xy"], SPOTLIGHT_SOURCE, VPW_GEOMETRY_SOURCE, REFLECTORS_SOURCE, status="observed")
 	add("spot-monorail-support", replay_photogrammetry(load_json(PHOTOGRAMMETRY_PATH), "gi5")["coarse_xy"], PHOTOGRAMMETRY_SOURCE, REFLECTORS_SOURCE, status="observed")
 	add("right-return-bayonet", replay_right_return(load_json(RIGHT_RETURN_PATH))["coarse_xy"], RIGHT_RETURN_SOURCE)
@@ -2030,11 +2043,13 @@ def gi_outputs() -> list[dict[str, Any]]:
 		"bulb, 5-9.5 mm, is an estimate from the drawings. It is not the V01 bayonet, "
 		"reflector or GI31 wiring passage. "
 		"The five #555 reflector lamps are observed, not validated, because the reflectors can "
-		"be aimed and photographs of real machines do not hold the recorded places. The places "
-		"of four come from the later table's model of the reflectors; their .02 allowance covers "
+		"be aimed. The places "
+		"of three come from the later table's model of the reflectors; their .02 allowance covers "
 		"the bulb's seat, scale and rounding but no photograph. On one machine the lamps stand "
-		"about .045 (right return), .04 (right side, near Krusty), .01 and .015 (the two at the "
-		"front of the upper playfield, right and left) from those places. The fifth rests on "
+		"about .045 (right return), .01 and .015 (the two at the "
+		"front of the upper playfield, right and left) from those places. The one beside the "
+		"Krusty target is placed from photographs, at (.875,.334), and two machines agree on it "
+		"within .006; the table's model has it .045 further right. The fifth rests on "
 		"photographs of one machine; its .01 allowance was too small, as reading, lens and the "
 		"shift to an original filament add up to about .016. "
 		"Original incandescent filaments are not observed."
@@ -2513,6 +2528,7 @@ def verify_proposal(definition: dict[str, Any]) -> None:
 	for record in spots["records"]:
 		project_spotlight(record, spots)
 	verify_reflectors(load_json(REFLECTORS_PATH))
+	verify_krusty(load_json(KRUSTY_PATH))
 	replay_right_return(load_json(RIGHT_RETURN_PATH))
 	replay_left_socket(load_json(LEFT_SOCKET_PATH))
 	replay_left_return(load_json(LEFT_RETURN_PATH))
