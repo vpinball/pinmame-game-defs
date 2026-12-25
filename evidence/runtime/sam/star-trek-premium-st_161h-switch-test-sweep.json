@@ -1,0 +1,130 @@
+{
+  "driver_ids": [
+    "st_161h"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.star-trek-premium-limited-edition.2013"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game st_161h --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/nba-2009-switch-test-sweep.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Every switch write is a host stimulus.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "st_161h",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / (BEAM) ME UP / LAST SW. #1 / GRN-BRN / WHT-BRN",
+          "label": "hold 1 (held)",
+          "nonzero_pixels": 702,
+          "pixel_sha256": "56e9a06be7f51b7d792fbddea0c72f1ec4ac452f54ca1ba3cd16c9391b8f93ba"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / BEAM (ME) UP / LAST SW. #2 / GRN-BRN / WHT-RED",
+          "label": "hold 2 (held)",
+          "nonzero_pixels": 703,
+          "pixel_sha256": "cb058fc4b2f38e83b35da7c7bb112c73bab5948485afd3bc8ae7c0a0e0461962"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / BEAM ME (UP) / LAST SW. #4 / GRN-BRN / WHT-YEL",
+          "label": "hold 4 (held)",
+          "nonzero_pixels": 694,
+          "pixel_sha256": "3f408d2d8e756ff96ef9e9f1f95520bc6a8814c1912eaf6f8aa06237ac647ea2"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / (T)REK / LAST SW. #24 / GRN-RED / WHT-GRY",
+          "label": "hold 24 (held)",
+          "nonzero_pixels": 655,
+          "pixel_sha256": "67360604ea03a63c46acb2b26f0a93d0db103ec74b8955957dc85fbdd3c6346d"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / T(R)EK / LAST SW. #25 / GRN-RED / TAN-BLK",
+          "label": "hold 25 (held)",
+          "nonzero_pixels": 657,
+          "pixel_sha256": "5ec3dbfe83284eb22d24e43a09d3d46a52e5fb981f42e36871194c224b24fcbc"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / TR(E)K / LAST SW. #28 / GRN-RED / TAN-YEL",
+          "label": "hold 28 (held)",
+          "nonzero_pixels": 656,
+          "pixel_sha256": "2880d50ac2729f899fffa09ebe1769af904936f9bfd6e3686a927a13561999bf"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / TRE(K) / LAST SW. #29 / GRN-RED / TAN-GRN",
+          "label": "hold 29 (held)",
+          "nonzero_pixels": 662,
+          "pixel_sha256": "e6c428b2b301b16e493c3ffca153ea97cc0500c7b6ba89aba26f273e48ded65f"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / UPPER FLIPPER LANE / LAST SW. #44 / GRN-ORG / TAN-YEL",
+          "label": "hold 44 (held)",
+          "nonzero_pixels": 756,
+          "pixel_sha256": "03165ef1036b84d16b8bd5f28b500a1003c4f152d1937f0abdd01c0a030736e2"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / LEFT ORBIT / LAST SW. #52 / GRN-YEL / WHT-YEL",
+          "label": "hold 52 (held)",
+          "nonzero_pixels": 683,
+          "pixel_sha256": "82b4338d7ad7406d63e51a5ef35433463ad34334faaa436c375fb087b6b8644d"
+        }
+      ],
+      "named_action_observations": []
+    },
+    "raw_runs": [
+      {
+        "action_count": 91,
+        "initial_switches": [],
+        "name": "switch-test-sweep-st_161h",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-premium-2013/harness/switch-test-sweep-st_161h/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/nba-2009-switch-test-sweep.json",
+        "scenario_sha256": "0c81e1bbb182ebbf97c71bb55509f78be38b52fe345105bf332c7d770cdeaf06",
+        "self_test_pulses": 0,
+        "sha256": "4cd204997ca38f3e7c438ed9511a3548b7c4506291da0c1d72586369600e7742",
+        "snapshot_count": 176
+      }
+    ],
+    "rom_archive_sha256": "949829c7f6c9bbc29ce090d30fb7a6fb1b3d77ad702f885d97d821079ea58b34"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The interpreted texts are readings by eye of the frames whose pixel SHA-256 they stand beside. Directory manifest switch-test-sweep-st_161h/manifest.json SHA-256 98e8decc25b06d9167370bae6150d83c4238af5c4d9ab74521046dfd5b582d87.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/star-trek-premium-2013/harness/switch-test-sweep-st_161h",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "4cd204997ca38f3e7c438ed9511a3548b7c4506291da0c1d72586369600e7742"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

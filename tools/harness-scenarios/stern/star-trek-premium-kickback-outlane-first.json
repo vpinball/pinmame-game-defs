@@ -1,0 +1,171 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "notes": "Boot a Star Trek Premium/Limited Edition S.A.M. ROM from an empty NVRAM with four balls on trough switches 18-21, start a game, choose the offered mission and play the ball onto the slingshots. Then pulse the left outlane first, then the lane behind the upper flipper, both return lanes and the right outlane, wait 15 s and pulse the left outlane and the upper flipper lane again. Every switch write is a host stimulus; the question is which switch makes the ROM fire the kickback, public coil 54.",
+ "actions": [
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 18 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 19,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 19 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 20,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 20 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 21,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 21 closed"
+  },
+  {
+   "type": "wait",
+   "seconds": 30,
+   "label": "boot stabilization"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 1"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 2"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 3"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 4"
+  },
+  {
+   "type": "pulse",
+   "switch": 16,
+   "hold_ms": 500,
+   "settle_s": 6,
+   "label": "Start button"
+  },
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 0,
+   "settle_s": 0.05,
+   "label": "trough: the served ball leaves and switch 18 opens"
+  },
+  {
+   "type": "set_switch",
+   "switch": 23,
+   "state": 1,
+   "settle_s": 3,
+   "label": "ball in shooter lane"
+  },
+  {
+   "type": "pulse",
+   "switch": 71,
+   "hold_ms": 300,
+   "settle_s": 3,
+   "label": "Fire button: mission choice"
+  },
+  {
+   "type": "set_switch",
+   "switch": 23,
+   "state": 0,
+   "settle_s": 3,
+   "label": "ball plunged out of the shooter lane"
+  },
+  {
+   "type": "pulse",
+   "switch": 26,
+   "hold_ms": 100,
+   "settle_s": 2,
+   "label": "left slingshot: ball in play"
+  },
+  {
+   "type": "pulse",
+   "switch": 27,
+   "hold_ms": 100,
+   "settle_s": 2,
+   "label": "right slingshot: ball in play"
+  },
+  {
+   "type": "pulse",
+   "switch": 24,
+   "hold_ms": 100,
+   "settle_s": 2,
+   "label": "left outlane, (T)REK"
+  },
+  {
+   "type": "pulse",
+   "switch": 44,
+   "hold_ms": 100,
+   "settle_s": 2,
+   "label": "lane behind the upper flipper"
+  },
+  {
+   "type": "pulse",
+   "switch": 25,
+   "hold_ms": 100,
+   "settle_s": 2,
+   "label": "left return lane, T(R)EK"
+  },
+  {
+   "type": "pulse",
+   "switch": 28,
+   "hold_ms": 100,
+   "settle_s": 2,
+   "label": "right return lane, TR(E)K"
+  },
+  {
+   "type": "pulse",
+   "switch": 29,
+   "hold_ms": 100,
+   "settle_s": 2,
+   "label": "right outlane, TRE(K)"
+  },
+  {
+   "type": "wait",
+   "seconds": 15,
+   "label": "15 s without a switch"
+  },
+  {
+   "type": "pulse",
+   "switch": 24,
+   "hold_ms": 100,
+   "settle_s": 2,
+   "label": "left outlane, (T)REK, 15 s after the kick"
+  },
+  {
+   "type": "pulse",
+   "switch": 44,
+   "hold_ms": 100,
+   "settle_s": 2,
+   "label": "lane behind the upper flipper, 15 s after the kick"
+  }
+ ]
+}

@@ -16,7 +16,7 @@ All matrix positions 1-64, dedicated D1-D24, and DIP inputs are enumerated. The 
 
 ## Lamps
 
-Manual physical lamp numbers are diagnostic identities, while the JSON binding is the PinMAME `ChangedLamps` callback address observed in the working script. Physical lamps 1-49 are RGB node-board devices; their public channels are not their printed numbers. For example physical lamp 1 maps red/green/blue to public 84/85/86. Physical 50 and 51 map to 276/277. The RGB warp emblem 52 maps to 278/279/280. Start, tournament, and fire-button channels occupy public 76-80. Warp chasers map to 292-299 in script order. Cabinet Enterprise is public 75; cabinet phaser diagnostics 79-100 map to public 51-72. Always bind to public addresses and retain the printed number only as `manual.address`.
+Manual physical lamp numbers are diagnostic identities, while the JSON binding is the PinMAME `ChangedLamps` callback address observed in the working script. Physical lamps 1-49 are RGB node-board devices; their public channels are not their printed numbers. For example physical lamp 1 maps red/green/blue to public 84/85/86. Physical 50 and 51 map to 276/277. The RGB warp emblem 52 maps to 278/279/280. Start, tournament, and fire-button channels occupy public 76-80. Warp chasers map to 292-299 in script order. Cabinet Enterprise is public 50: the single lamp test lights that address at position 78, and public 75 at none of its 100 positions. Cabinet phaser diagnostics 79-100 map to public 51-72. Always bind to public addresses and retain the printed number only as `manual.address`. The manual's lamp list marks the warp chasers (70-77) and the cabinet side lamps (78-100) `(LE)`, so leave them out of a Premium.
 
 ## Center memory target and magnet lock
 
@@ -32,14 +32,14 @@ The ship is a latched animated mechanism, not a decorative flasher. PWM output 5
 
 ## Gates, kickback, laser, and standard devices
 
-Outputs 51/52 control the left/right orbit gates. Output 54 is the bottom right-drain kickback paired with switch 44; output 7 is instead the Vengeance kicker. Output 22 drives the laser projector without a position sensor. The machine has three flippers, three pops, two slings, a spinner at switch 12, three ramps, four balls, a six-target red bank, a center three-bank, a left two-bank, and the four TREK targets. Output 8 is the optional shaker and output 24 the optional coin meter.
+Outputs 51/52 control the left/right orbit gates. Output 54 is the kickback at the end of the left outlane. The ROM fires it when the outlane's (T)REK switch 24 closes while the kickback lamp is lit or still flashing; output 7 is instead the Vengeance kicker. Switch 44 has nothing to do with it: the manual's matrix calls it `BEHIND UPPER FLIPPER` and the ROM `UPPER FLIPPER LANE`, although the location drawing labels it `RT-DRAIN`. Output 22 drives the laser projector without a position sensor. The machine has three flippers, three pops, two slings, a spinner at switch 12, three ramps, four balls, a six-target red bank, a center three-bank, a left two-bank, and the four TREK lane rollovers. BEAM, ME and UP are lane rollovers too. Output 8 is the optional shaker and output 24 the optional coin meter.
 
 ## Recreation checklist
 
 - Construct all physical inputs and outputs, including explicit unused controller addresses, four node boards, auxiliary board, GI group, and native 128x32 DMD.
 - Initialize four physical trough balls on switches 18-21 and keep downstream jam opto 22 clear until ejection; do not reproduce the older v1.10 table's switch-18 drain and 19-22 ball-chain simplification.
 - Preserve PWM for the center magnet and Vengeance actuator; do not reduce either to a simple pulse.
-- Model the memory target, multi-ball magnet hold, rotating VUK route, Vengeance latch/crash/return sequence, orbit gates, bottom kickback, laser motor, upper flipper, and all sensed ball paths.
+- Model the memory target, multi-ball magnet hold, rotating VUK route, Vengeance latch/crash/return sequence, orbit gates, left-outlane kickback, laser motor, upper flipper, and all sensed ball paths.
 - Use public JSON callback bindings for node LEDs and auxiliary outputs; use manual numbers only in service/diagnostic UI.
 - Treat VPX force, angle, animation, and capture values as proven authoring baselines and refine only the physical geometry without changing controller causality.
 
@@ -60,3 +60,4 @@ The page-152 GI drawing proves 34 playfield emitters: 31 sockets plus three illu
 - `vpx-table.star-trek-enterprise-le-geometry`: exact `Star Trek Enterprise Limited Edition (Stern 2012).vpx`, 66,732,032 bytes, SHA-256 `46e4642ebcfcbedc59c3cf950b92ccc0dcc68818752110004c4164cb1d54cc8e`; retained beside the Neo table and used only for missing geometry that is locally registered into the Neo frame by a shared physical anchor.
 - `vpx.star-trek-le-1.10`: known-working script at vpxtable_scripts revision `0c036bb61b4b4e8c778c37559f6795df8cd1521e`, SHA-256 `3337481b28144a67f1df3c3650355be91699104930d8b3cc8503e14225a9d4ff`.
 - `pinmame.core.4ec52ff0ac13`: pinned SAM implementation, four node boards, custom outputs, display, and driver configuration.
+- `runtime.star-trek-premium.*`: st_161h harness runs of the single lamp test (all 100 positions), the switch test, and two games that pulse the lane switches in different orders to find the one that fires the kickback.

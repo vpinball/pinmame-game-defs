@@ -1,0 +1,1115 @@
+{
+  "driver_ids": [
+    "st_161h"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.star-trek-premium-limited-edition.2013"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game st_161h --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/star-trek-premium-lamp-sweep.json --dmd-dir <external-dmd-dir> --output <external-run.json>. The positions are the manual's lamp numbers; position 101 shows LAMP #1 again. Public 75 lights at none of them.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "st_161h",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / KICKBACK / LAMP #26",
+          "label": "advance lamp test 26",
+          "nonzero_pixels": 296,
+          "pixel_sha256": "0a834dc3fdc4a55adb5cd62db82bbbb034c14590ab41ccffdd67605ce308c3f4"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / WARP CHASER 6 / LAMP #75",
+          "label": "advance lamp test 75",
+          "nonzero_pixels": 328,
+          "pixel_sha256": "964eeaab33aa6003cbbe7a796410baeb3671d3277d386d2eba79ccd865dc76da"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / WARP CHASER 8 / LAMP #77",
+          "label": "advance lamp test 77",
+          "nonzero_pixels": 325,
+          "pixel_sha256": "858f68fd2d7bcfaa197ee3d0e711e18f6e8674554eea3009c155238e172f85b8"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CABINET SIDE ENTERPRISE (X2) / LAMP #78",
+          "label": "advance lamp test 78",
+          "nonzero_pixels": 446,
+          "pixel_sha256": "75420689bab8f322c15bef41b865c7996d0d4539364b7b3b3bf0f2a266688bbe"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CABINET SIDE PHASER 1 (X2) (FRONT) / LAMP #79",
+          "label": "advance lamp test 79",
+          "nonzero_pixels": 475,
+          "pixel_sha256": "2b698ac4f9e50441940e163128ff3a8aa49de6274590d1b38e279bd6d39ea6b3"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CABINET SIDE PHASER 22 (X2) (BACK) / LAMP #100",
+          "label": "advance lamp test 100",
+          "nonzero_pixels": 490,
+          "pixel_sha256": "8fde9b77fc23c3cbc4a52c46f3c23586028e9d864eb095aa7a7becced309c91c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LEFT RAMP EMBLEM / LAMP #1",
+          "label": "advance lamp test 101",
+          "nonzero_pixels": 346,
+          "pixel_sha256": "20e10aee28eac44b9246b5c8b60970ec32876c08c1c89ae386565bb727166070"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 1: public 84, 85, 86 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 2: public 81, 87, 88 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 3: public 82, 83, 89 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 4: public 90, 91, 92 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 5: public 93, 94, 95 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 6: public 96, 97, 98 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 7: public 99, 100, 101 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 8: public 102, 103, 104 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 9: public 113, 114, 115 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 10: public 116, 117, 118 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 11: public 119, 120, 121 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 12: public 122, 123, 124 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 13: public 125, 126, 127 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 14: public 128, 129, 130 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 15: public 131, 132, 133 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 16: public 134, 135, 136 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 17: public 146, 147, 148 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 18: public 149, 150, 151 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 19: public 152, 153, 154 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 20: public 155, 156, 157 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 21: public 158, 159, 160 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 22: public 161, 162, 163 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 23: public 164, 165, 166 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 24: public 167, 168, 169 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 25: public 170, 171, 172 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 26: public 177, 178, 179 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 27: public 180, 181, 182 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 28: public 183, 184, 185 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 29: public 186, 187, 188 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 30: public 189, 190, 191 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 31: public 192, 193, 194 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 32: public 195, 196, 197 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 33: public 198, 199, 200 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 34: public 214, 215, 216 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 35: public 211, 217, 218 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 36: public 212, 213, 219 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 37: public 220, 221, 222 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 38: public 223, 224, 225 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 39: public 226, 227, 228 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 40: public 229, 230, 231 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 41: public 232, 233, 234 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 42: public 235, 236, 237 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 43: public 238, 239, 240 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 44: public 241, 242, 243 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 45: public 244, 245, 246 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 46: public 247, 248, 249 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 47: public 250, 251, 252 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 48: public 253, 254, 255 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 49: public 256, 257, 258 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 50: public 276 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 51: public 277 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 52: public 278, 279, 280 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 53: public 281, 282, 283 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 54: public 284, 285, 286 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 55: public 287, 288, 289 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 56: public 290 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 57: public 291 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 58: public 308, 309, 310 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 59: public 311, 312, 313 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 60: public 314, 315, 316 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 61: public 317, 318, 319 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 62: public 320, 321, 322 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 63: public 300, 301, 302 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 64: public 303, 304, 305 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 65: public 80 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 66: public 78 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 67: public 77 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 68: public 76 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 69: public 79 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 70: public 295 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 71: public 292 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 72: public 293 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 73: public 294 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 74: public 299 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 75: public 296 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 76: public 297 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 77: public 298 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 78: public 50 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 79: public 51 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 80: public 52 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 81: public 53 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 82: public 54 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 83: public 55 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 84: public 56 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 85: public 57 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 86: public 58 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 87: public 59 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 88: public 60 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 89: public 61 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 90: public 62 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 91: public 63 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 92: public 64 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 93: public 65 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 94: public 66 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 95: public 67 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 96: public 68 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 97: public 69 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 98: public 70 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 99: public 71 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 100: public 72 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 110,
+        "initial_switches": [],
+        "name": "lamp-test-sweep-st_161h",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-premium-2013/harness/lamp-test-sweep-st_161h/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/star-trek-premium-lamp-sweep.json",
+        "scenario_sha256": "6c9918ccdcb8719c7e0fe2112204337274ee4815c84e75b785cf7c4bd3d1d76d",
+        "self_test_pulses": 0,
+        "sha256": "5abf312546e22758f63937682dce5ae28466f87f1183fb82249bbab7c15a0417",
+        "snapshot_count": 111
+      }
+    ],
+    "rom_archive_sha256": "949829c7f6c9bbc29ce090d30fb7a6fb1b3d77ad702f885d97d821079ea58b34"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The interpreted texts are readings by eye of the frames whose pixel SHA-256 they stand beside. Directory manifest lamp-test-sweep-st_161h/manifest.json SHA-256 215a3885ef5c472f58574f2227eb09bc0f1f01d1dbe0ddd76ae704fc1556b476.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/star-trek-premium-2013/harness/lamp-test-sweep-st_161h",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "5abf312546e22758f63937682dce5ae28466f87f1183fb82249bbab7c15a0417"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

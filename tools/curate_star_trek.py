@@ -19,9 +19,12 @@ CATALOG_SOURCE = f"pinmame.catalog.{PINMAME_REVISION[:12]}"
 CORE_SOURCE = f"pinmame.core.{PINMAME_REVISION[:12]}"
 PREMIUM_MANUAL = "manual.star-trek-premium-le"
 VPX_SOURCE = "vpx.star-trek-le-1.10"
+PREMIUM_LAMP_TEST = "runtime.star-trek-premium.lamp-test-sweep"
+PREMIUM_SWITCH_TEST = "runtime.star-trek-premium.switch-test-sweep"
+KICKBACK_RUNS = ("runtime.star-trek-premium.kickback-outlane-last", "runtime.star-trek-premium.kickback-outlane-first")
 
 STAR_TREK_PREMIUM_EXCERPTS = [
-	{"id": "excerpt.star-trek-premium.switch-table", "locator": "Star-Trek-LE-Manual.pdf PDF page 68, crop box 0.05,0.06,0.95,0.92; complete switch matrix, dedicated switches, and DIP positions.", "path": "evidence/excerpts/stern.star-trek-premium-limited-edition.2013/switch-table.md", "sha256": "9a6f9558d763734cbc2dff148e54687c0d02f786e39ff9e0d5cd1a84229fe6be", "image": "evidence/excerpts/stern.star-trek-premium-limited-edition.2013/switch-table.webp", "image_sha256": "3303660129679699aa1147945bc0bcd4f7dfdb977ffb0b67dfae405cc0554b9c", "image_derivation": "Star-Trek-LE-Manual.pdf page 68, crop box 0.05,0.06,0.95,0.92, scanned page rendered at its native resolution (embedded image xref 307, 1053px across 10.97in), rendered at 71 dpi, capped to 700px wide, grayscale, 701x518 WebP quality 40", "method": "manual", "transcribed_by": "curator, read from the rendered source crop", "reviewed": True},
+	{"id": "excerpt.star-trek-premium.switch-table", "locator": "Star-Trek-LE-Manual.pdf PDF page 68, crop box 0.05,0.06,0.95,0.92; complete switch matrix, dedicated switches, and DIP positions.", "path": "evidence/excerpts/stern.star-trek-premium-limited-edition.2013/switch-table.md", "sha256": "e9e2c92b8f23f4bdca910d22608c9fb698411c0060db0d6788ed14cc8870a77d", "image": "evidence/excerpts/stern.star-trek-premium-limited-edition.2013/switch-table.webp", "image_sha256": "3303660129679699aa1147945bc0bcd4f7dfdb977ffb0b67dfae405cc0554b9c", "image_derivation": "Star-Trek-LE-Manual.pdf page 68, crop box 0.05,0.06,0.95,0.92, scanned page rendered at its native resolution (embedded image xref 307, 1053px across 10.97in), rendered at 71 dpi, capped to 700px wide, grayscale, 701x518 WebP quality 40", "method": "manual", "transcribed_by": "curator, read from the rendered source crop", "reviewed": True},
 	{"id": "excerpt.star-trek-premium.board-inventory", "locator": "Star-Trek-LE-Manual.pdf PDF page 114, crop box 0.05,0.06,0.95,0.92; CPU/I/O board and boot-ROM inventory table.", "path": "evidence/excerpts/stern.star-trek-premium-limited-edition.2013/board-inventory.md", "sha256": "50591eb9220b1f9c63ca2a08a92c3fc915656341e63f55a77fc220adfbb32614", "image": "evidence/excerpts/stern.star-trek-premium-limited-edition.2013/board-inventory.webp", "image_sha256": "6f5251990147784e53830c325d0da45fc6a3a9f2ce702d833a399cd01b42a760", "image_derivation": "Star-Trek-LE-Manual.pdf page 114, crop box 0.05,0.06,0.95,0.92, scanned page rendered at its native resolution (embedded image xref 515, 815px across 8.49in), rendered at 92 dpi, capped to 700px wide, grayscale, 701x865 WebP quality 40", "method": "manual", "transcribed_by": "curator, read from the rendered source crop", "reviewed": True},
 	{"id": "excerpt.star-trek-premium.opto-boards", "locator": "Star-Trek-LE-Manual.pdf PDF page 153, crop box 0.05,0.06,0.95,0.92; Pro/LE opto amplifier boards 1 and 2.", "path": "evidence/excerpts/stern.star-trek-premium-limited-edition.2013/opto-boards.md", "sha256": "0784cfcba615529345c4d19ce1e6bd055c27dab98c47d2ab4bc4a7ab8f8434e7", "image": "evidence/excerpts/stern.star-trek-premium-limited-edition.2013/opto-boards.webp", "image_sha256": "b88a56ab7665c037418fc071b6e1f33607eda5fb20e1e034a6461b86a7b84eb4", "image_derivation": "Star-Trek-LE-Manual.pdf page 153, crop box 0.05,0.06,0.95,0.92, scanned page rendered at its native resolution (embedded image xref 699, 815px across 8.49in), rendered at 92 dpi, capped to 700px wide, grayscale, 701x865 WebP quality 40", "method": "manual", "transcribed_by": "curator, read from the rendered source crop", "reviewed": True},
 ]
@@ -50,8 +53,8 @@ MATRIX_RETURN = [
 MATRIX_DRIVE = [("GRN-BRN", "J1-P1"), ("GRN-RED", "J1-P3"), ("GRN-ORG", "J1-P4"), ("GRN-YEL", "J1-P5")]
 
 SWITCHES = {
-	1: ("(BEAM) ME UP target", "microswitch", True), 2: ("BEAM (ME) UP target", "microswitch", True),
-	4: ("BEAM ME (UP) target", "microswitch", True), 7: ("Right 3-bank top", "microswitch", True),
+	1: ("BEAM lane", "microswitch", True), 2: ("ME lane", "microswitch", True),
+	4: ("UP lane", "microswitch", True), 7: ("Right 3-bank top", "microswitch", True),
 	8: ("Right 3-bank center", "microswitch", True), 9: ("Right 3-bank bottom", "microswitch", True),
 	10: ("Left eject", "microswitch", False), 11: ("Center drop target", "microswitch", False),
 	12: ("Spinner", "other", True), 13: ("Warp ramp entrance", "opto", True),
@@ -59,36 +62,43 @@ SWITCHES = {
 	16: ("Start", "button", False), 18: ("Trough #4 left", "microswitch", False),
 	19: ("Trough #3", "microswitch", False), 20: ("Trough #2", "microswitch", False),
 	21: ("Trough #1", "microswitch", False), 22: ("Trough jam", "opto", False),
-	23: ("Shooter lane", "microswitch", False), 24: ("(T)REK target", "microswitch", True),
-	25: ("T(R)EK target", "microswitch", True), 26: ("Left slingshot", "leaf", True),
-	27: ("Right slingshot", "leaf", True), 28: ("TR(E)K target", "microswitch", True),
-	29: ("TRE(K) target", "microswitch", True), 30: ("Left pop bumper", "leaf", True),
+	23: ("Shooter lane", "microswitch", False), 24: ("(T)REK lane", "microswitch", True),
+	25: ("T(R)EK lane", "microswitch", True), 26: ("Left slingshot", "leaf", True),
+	27: ("Right slingshot", "leaf", True), 28: ("TR(E)K lane", "microswitch", True),
+	29: ("TRE(K) lane", "microswitch", True), 30: ("Left pop bumper", "leaf", True),
 	31: ("Right pop bumper", "leaf", True), 32: ("Bottom pop bumper", "leaf", True),
 	33: ("Center lock bottom", "opto", False), 34: ("Center lock top", "opto", False),
 	35: ("Left ramp exit", "opto", True), 36: ("Warp ramp exit", "opto", True),
 	37: ("Right ramp entrance", "opto", True), 38: ("Right ramp exit", "opto", True),
 	39: ("Center 3-bank top", "microswitch", True), 40: ("Center 3-bank center", "microswitch", True),
 	41: ("Center 3-bank bottom", "microswitch", True), 42: ("Left 2-bank top", "microswitch", True),
-	43: ("Left 2-bank bottom", "microswitch", True), 44: ("Right drain", "leaf", False),
+	43: ("Left 2-bank bottom", "microswitch", True), 44: ("Upper flipper lane", "leaf", False),
 	45: ("Red target 1", "microswitch", True), 46: ("Red target 2", "microswitch", True),
 	47: ("Red target 3", "microswitch", True), 48: ("Red target 4", "microswitch", True),
 	49: ("Red target 5", "microswitch", True), 50: ("Red target 6", "microswitch", True),
 	51: ("Right orbit", "leaf", True), 52: ("Left orbit", "leaf", True),
 	53: ("Vengeance crash opto", "opto", False),
 }
+# These devices keep the identifiers that both editions were published with; their labels were corrected later.
+SWITCH_IDS = {
+	1: "switch.beam-me-up-target-1", 2: "switch.beam-me-up-target-2", 4: "switch.beam-me-up-target-4",
+	24: "switch.t-rek-target", 25: "switch.t-r-ek-target", 28: "switch.tr-e-k-target", 29: "switch.tre-k-target",
+}
+# Switch 44 was first published under an identifier that named another place; it stays reachable as an alias.
+FORMER_SWITCH_IDS = {44: "switch.right-drain"}
+
+
 def matrix_switch(number: int, manual: str, validated: bool, switches: dict[int, tuple[str, str, bool]] = SWITCHES, vpx_source: str = VPX_SOURCE) -> dict[str, object]:
 	spec = switches.get(number)
 	used = spec is not None
 	label = spec[0] if spec else f"Unused matrix switch {number}"
 	row, column = divmod(number - 1, 16)
 	sources = (manual, vpx_source) if validated and used else (manual,)
-	device_id = f"switch.{slug(label)}"
-	if number in (1, 2, 4):
-		device_id = f"{device_id}-{number}"
+	device_id = SWITCH_IDS.get(number, f"switch.{slug(label)}") if used else f"switch.{slug(label)}"
 	return {
 		"id": device_id, "label": label, "kind": "switch",
 		"binding": {"group": "pinmame.input.switch", "device": number},
-		"aliases": aliases("pinmame.switch", number, str(number)),
+		"aliases": aliases("pinmame.switch", number, str(number)) + ([{"namespace": "legacy.device-id", "value": FORMER_SWITCH_IDS[number]}] if used and number in FORMER_SWITCH_IDS else []),
 		"normally_closed": False, "pulse": bool(spec[2]) if spec else False,
 		"availability": "used" if used else "unused",
 		"physical": {"switch_type": spec[1] if spec else "unknown"},
@@ -231,7 +241,7 @@ RGB_PUBLIC = {
 	54: (284, 286, 285), 55: (287, 289, 288), 58: (308, 309, 310), 59: (311, 312, 313), 60: (314, 315, 316),
 	61: (317, 319, 318), 62: (320, 322, 321), 63: (300, 302, 301), 64: (303, 305, 304),
 }
-SINGLE_PUBLIC = {50: 276, 51: 277, 56: 290, 57: 291, 65: 80, 66: 78, 67: 77, 68: 76, 69: 79, 70: 295, 71: 292, 72: 293, 73: 294, 74: 299, 75: 296, 76: 297, 77: 298, 78: 75, **{number: number - 28 for number in range(79, 101)}}
+SINGLE_PUBLIC = {50: 276, 51: 277, 56: 290, 57: 291, 65: 80, 66: 78, 67: 77, 68: 76, 69: 79, 70: 295, 71: 292, 72: 293, 73: 294, 74: 299, 75: 296, 76: 297, 77: 298, 78: 50, **{number: number - 28 for number in range(79, 101)}}
 
 
 def lamps(manual: str, validated: bool) -> list[dict[str, object]]:
@@ -276,7 +286,7 @@ def premium_mechanisms() -> list[dict[str, object]]:
 		mechanism("mechanism.center-lock", "Center magnet lock", "toy", ["device.center-lock-magnet"], ["switch.center-lock-bottom", "switch.center-lock-top"], "Output 3 is a PWM-capable magnet behind the memory target. The working table uses a centered capture field of radius 135 and permits multiple-ball capture; switches 33 and 34 track balls in the center lock lane.", m, True),
 		mechanism("mechanism.vengeance", "Animated Vengeance battleship", "motorized", ["device.vengeance-ship-actuator", "device.vengeance-ship-latch", "device.vengeance-super-speed-kickback"], ["switch.vengeance-crash-opto"], "PWM output 53 drives the ship down and into a shake/crash phase; output 56 releases or restores its latch, and switch 53 reports the crashed/latched state. Output 7 fires the captured ball back at super speed. The working animation advances at 100 Hz through down steps 2-50, shake steps 101-154, and return steps 201-250.", m, True, [{"id": "position.raised", "label": "Raised", "sensors": []}, {"id": "position.crashed", "label": "Crashed and latched", "sensors": ["switch.vengeance-crash-opto"]}]),
 		mechanism("mechanism.orbit-gates", "Left and right orbit control gates", "gate", ["device.left-orbit-control-gate", "device.right-orbit-control-gate"], ["switch.left-orbit", "switch.right-orbit"], "Outputs 51 and 52 independently control the left and right orbit gates; switches 52 and 51 respectively report ball travel through the adjacent orbits.", m, True),
-		mechanism("mechanism.kickback", "Bottom drain kickback", "kicker", ["device.bottom-drain-kickback"], ["switch.right-drain"], "Output 54 returns a ball entering right-drain switch 44. Do not confuse it with output 7, which is the Vengeance super-speed kickback.", m, True),
+		mechanism("mechanism.kickback", "Bottom drain kickback", "kicker", ["device.bottom-drain-kickback"], ["switch.t-rek-target"], "The kicker stands at the end of the left outlane. In a game the ROM fires output 54 when the outlane's (T)REK switch 24 closes while the kickback lamp (manual 26) is lit. The lamp then flashes, and a second closure while it still flashed fired the kicker again. After it had gone dark a closure fired nothing. The upper flipper lane, both return lanes and the right outlane never fire it, in either of two switch orders. Do not confuse it with output 7, which is the Vengeance super-speed kickback.", m, True, extra_sources=KICKBACK_RUNS),
 		mechanism("mechanism.flippers", "Three flippers", "other", ["device.left-flipper", "device.right-flipper", "device.upper-right-flipper"], ["switch.left-flipper-button", "switch.left-flipper-end-of-stroke", "switch.right-flipper-button", "switch.right-flipper-end-of-stroke", "switch.upper-right-flipper-button"], "Lower outputs 15/16 use buttons 84/82 and normally-closed EOS inputs 83/81. Upper-right output 12 uses dedicated button 86.", m, True),
 		mechanism("mechanism.pop-bumpers", "Three pop bumpers", "kicker", ["device.left-pop-bumper", "device.right-pop-bumper", "device.bottom-pop-bumper"], ["switch.left-pop-bumper", "switch.right-pop-bumper", "switch.bottom-pop-bumper"], "Switches 30, 31, and 32 pulse outputs 9, 10, and 11 respectively.", m, True),
 		mechanism("mechanism.slingshots", "Left and right slingshots", "kicker", ["device.left-slingshot", "device.right-slingshot"], ["switch.left-slingshot", "switch.right-slingshot"], "Switches 26/27 pulse outputs 13/14.", m, True),
@@ -340,7 +350,7 @@ All matrix positions 1-64, dedicated D1-D24, and DIP inputs are enumerated. The 
 
 ## Lamps
 
-Manual physical lamp numbers are diagnostic identities, while the JSON binding is the PinMAME `ChangedLamps` callback address observed in the working script. Physical lamps 1-49 are RGB node-board devices; their public channels are not their printed numbers. For example physical lamp 1 maps red/green/blue to public 84/85/86. Physical 50 and 51 map to 276/277. The RGB warp emblem 52 maps to 278/279/280. Start, tournament, and fire-button channels occupy public 76-80. Warp chasers map to 292-299 in script order. Cabinet Enterprise is public 75; cabinet phaser diagnostics 79-100 map to public 51-72. Always bind to public addresses and retain the printed number only as `manual.address`.
+Manual physical lamp numbers are diagnostic identities, while the JSON binding is the PinMAME `ChangedLamps` callback address observed in the working script. Physical lamps 1-49 are RGB node-board devices; their public channels are not their printed numbers. For example physical lamp 1 maps red/green/blue to public 84/85/86. Physical 50 and 51 map to 276/277. The RGB warp emblem 52 maps to 278/279/280. Start, tournament, and fire-button channels occupy public 76-80. Warp chasers map to 292-299 in script order. Cabinet Enterprise is public 50: the single lamp test lights that address at position 78, and public 75 at none of its 100 positions. Cabinet phaser diagnostics 79-100 map to public 51-72. Always bind to public addresses and retain the printed number only as `manual.address`. The manual's lamp list marks the warp chasers (70-77) and the cabinet side lamps (78-100) `(LE)`, so leave them out of a Premium.
 
 ## Center memory target and magnet lock
 
@@ -356,14 +366,14 @@ The ship is a latched animated mechanism, not a decorative flasher. PWM output 5
 
 ## Gates, kickback, laser, and standard devices
 
-Outputs 51/52 control the left/right orbit gates. Output 54 is the bottom right-drain kickback paired with switch 44; output 7 is instead the Vengeance kicker. Output 22 drives the laser projector without a position sensor. The machine has three flippers, three pops, two slings, a spinner at switch 12, three ramps, four balls, a six-target red bank, a center three-bank, a left two-bank, and the four TREK targets. Output 8 is the optional shaker and output 24 the optional coin meter.
+Outputs 51/52 control the left/right orbit gates. Output 54 is the kickback at the end of the left outlane. The ROM fires it when the outlane's (T)REK switch 24 closes while the kickback lamp is lit or still flashing; output 7 is instead the Vengeance kicker. Switch 44 has nothing to do with it: the manual's matrix calls it `BEHIND UPPER FLIPPER` and the ROM `UPPER FLIPPER LANE`, although the location drawing labels it `RT-DRAIN`. Output 22 drives the laser projector without a position sensor. The machine has three flippers, three pops, two slings, a spinner at switch 12, three ramps, four balls, a six-target red bank, a center three-bank, a left two-bank, and the four TREK lane rollovers. BEAM, ME and UP are lane rollovers too. Output 8 is the optional shaker and output 24 the optional coin meter.
 
 ## Recreation checklist
 
 - Construct all physical inputs and outputs, including explicit unused controller addresses, four node boards, auxiliary board, GI group, and native 128x32 DMD.
 - Initialize four physical trough balls on switches 18-21 and keep downstream jam opto 22 clear until ejection; do not reproduce the older v1.10 table's switch-18 drain and 19-22 ball-chain simplification.
 - Preserve PWM for the center magnet and Vengeance actuator; do not reduce either to a simple pulse.
-- Model the memory target, multi-ball magnet hold, rotating VUK route, Vengeance latch/crash/return sequence, orbit gates, bottom kickback, laser motor, upper flipper, and all sensed ball paths.
+- Model the memory target, multi-ball magnet hold, rotating VUK route, Vengeance latch/crash/return sequence, orbit gates, left-outlane kickback, laser motor, upper flipper, and all sensed ball paths.
 - Use public JSON callback bindings for node LEDs and auxiliary outputs; use manual numbers only in service/diagnostic UI.
 - Treat VPX force, angle, animation, and capture values as proven authoring baselines and refine only the physical geometry without changing controller causality.
 
@@ -372,6 +382,7 @@ Outputs 51/52 control the left/right orbit gates. Output 54 is the bottom right-
 - `manual.star-trek-premium-le`: official Stern `Star-Trek-LE-Manual.pdf`, SHA-256 `ca2007093bb4c1425d728a46e548d3af5a3d8fdd844c41dab48cd4ddbacb985d`; I/O and wiring tables on PDF pages 68-77, 114-119, and 153-155.
 - `vpx.star-trek-le-1.10`: known-working script at vpxtable_scripts revision `0c036bb61b4b4e8c778c37559f6795df8cd1521e`, SHA-256 `3337481b28144a67f1df3c3650355be91699104930d8b3cc8503e14225a9d4ff`.
 - `pinmame.core.4ec52ff0ac13`: pinned SAM implementation, four node boards, custom outputs, display, and driver configuration.
+- `runtime.star-trek-premium.*`: st_161h harness runs of the single lamp test (all 100 positions), the switch test, and two games that pulse the lane switches in different orders to find the one that fires the kickback.
 """
 
 

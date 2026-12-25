@@ -13,7 +13,8 @@ for import_root in (ROOT / "src", TOOLS):
 
 from pinmame_game_defs.jsonio import write_json, write_text
 
-from curate_star_trek import CORE_SOURCE, PREMIUM_KNOWLEDGE, PREMIUM_MANUAL, VPX_SOURCE, build_premium
+from curate_star_trek import CORE_SOURCE, PREMIUM_KNOWLEDGE, PREMIUM_LAMP_TEST, PREMIUM_MANUAL, PREMIUM_SWITCH_TEST, VPX_SOURCE, build_premium
+from sam_service_evidence import source_records
 
 
 PARTIAL_PATH = ROOT / "machines/partial/stern/star-trek-premium-limited-edition-2013.json"
@@ -199,6 +200,7 @@ BACKBOX_FLASHER_QUANTITIES = {60: 2, 61: 2, 62: 1, 63: 1, 64: 1}
 DIRECT_NEO_SOURCES = (PREMIUM_MANUAL, VPX_SOURCE, NEO_TABLE_SOURCE)
 REGISTERED_ENTERPRISE_SOURCES = (PREMIUM_MANUAL, VPX_SOURCE, NEO_TABLE_SOURCE, ENTERPRISE_TABLE_SOURCE)
 REGISTERED_ENTERPRISE_INPUTS = {18, 19, 20, 21}
+LANE_ROLLOVERS = {1, 2, 4, 24, 25, 28, 29}
 
 
 def _provenance(*source_refs: str) -> dict[str, object]:
@@ -267,7 +269,12 @@ def apply_spatial(definition: dict[str, object]) -> None:
 		elif address in INPUT_POSITIONS:
 			sources = REGISTERED_ENTERPRISE_SOURCES if address in REGISTERED_ENTERPRISE_INPUTS else DIRECT_NEO_SOURCES
 			_located(device, "sensor", INPUT_POSITIONS[address], sources)
-			if address in {18, 19, 20, 21}:
+			if address in LANE_ROLLOVERS:
+				_append_note(device, "A rollover in a lane, not a target: the matrix lists part 500-6227 for it, while the standup targets have 515-7498 to 515-7581 parts, and the location drawing sets it in a lane.")
+			elif address == 44:
+				device["provenance"]["source_refs"].append(PREMIUM_SWITCH_TEST)
+				_append_note(device, "The rollover in the lane behind the upper-right flipper. The matrix calls it BEHIND UPPER FLIPPER and the ROM's switch test UPPER FLIPPER LANE; the location drawing sets it in that lane but labels it RT-DRAIN.")
+			elif address in {18, 19, 20, 21}:
 				_append_note(device, "The official manual and exact Neo table prove the physical four-position trough order and initial 18-21 occupancy. The older table's switch 18 is its drain and is rejected; its four ball positions 19-22 are translated into the canonical Neo frame and mapped in order to physical switches 18-21 by aligning its switch-22 trough-out with Neo BallRelease at (0.849790, 0.906658). Do not reproduce v1.10's virtual switch-18 drain and 19-22 ball chain.")
 			elif address == 22:
 				_append_note(device, "The official manual requires the downstream trough-jam opto and the exact Neo script pulses switch 22 on ejection, but Neo does not model a direct sensor object. This is an approximate regional marker on the short corridor between Neo BallRelease and shooter-lane switch 23, not an exact sensor center; practical uncertainty is about plus or minus 0.045 normalized x and 0.02 normalized y.")
@@ -343,6 +350,10 @@ def apply_spatial(definition: dict[str, object]) -> None:
 			elif physical_number in {65, 66, 67, 68, 69, 78} or 79 <= physical_number <= 100:
 				device.setdefault("roles", ["cabinet.lighting"])
 				_not_applicable(device, "cabinet_or_service", PREMIUM_MANUAL)
+				if physical_number == 78:
+					device["provenance"]["source_refs"].append(PREMIUM_LAMP_TEST)
+					device["physical"]["notes"] += "."
+					_append_note(device, "The ROM's single lamp test names position 78 CABINET SIDE ENTERPRISE (X2) and lights public 50.")
 				if physical_number in {66, 67, 68}:
 					_append_note(device, "Physical lamps 66-68 are the red, green, and blue channels of one cabinet Fire-button assembly, not three separately placed buttons.")
 			else:
@@ -393,7 +404,7 @@ SPATIAL_KNOWLEDGE = _replace_once(
 
 def promote() -> None:
 	definition = build_premium()
-	definition["sources"].extend([NEO_TABLE_SOURCE_RECORD, ENTERPRISE_TABLE_SOURCE_RECORD])
+	definition["sources"].extend([NEO_TABLE_SOURCE_RECORD, ENTERPRISE_TABLE_SOURCE_RECORD, *source_records("star-trek-premium").values()])
 	manual_source = next(source for source in definition["sources"] if source["id"] == PREMIUM_MANUAL)
 	manual_source["locator"] = "Star-Trek-LE-Manual.pdf, PDF pages 68-77, 114-119, 152-155"
 	definition["schema_version"] = 2

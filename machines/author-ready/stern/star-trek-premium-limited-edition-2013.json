@@ -156,9 +156,10 @@
       },
       "id": "switch.beam-me-up-target-1",
       "kind": "switch",
-      "label": "(BEAM) ME UP target",
+      "label": "BEAM lane",
       "normally_closed": false,
       "physical": {
+        "notes": "A rollover in a lane, not a target: the matrix lists part 500-6227 for it, while the standup targets have 515-7498 to 515-7581 parts, and the location drawing sets it in a lane.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -215,9 +216,10 @@
       },
       "id": "switch.beam-me-up-target-2",
       "kind": "switch",
-      "label": "BEAM (ME) UP target",
+      "label": "ME lane",
       "normally_closed": false,
       "physical": {
+        "notes": "A rollover in a lane, not a target: the matrix lists part 500-6227 for it, while the standup targets have 515-7498 to 515-7581 parts, and the location drawing sets it in a lane.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -322,9 +324,10 @@
       },
       "id": "switch.beam-me-up-target-4",
       "kind": "switch",
-      "label": "BEAM ME (UP) target",
+      "label": "UP lane",
       "normally_closed": false,
       "physical": {
+        "notes": "A rollover in a lane, not a target: the matrix lists part 500-6227 for it, while the standup targets have 515-7498 to 515-7581 parts, and the location drawing sets it in a lane.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1465,9 +1468,10 @@
       },
       "id": "switch.t-rek-target",
       "kind": "switch",
-      "label": "(T)REK target",
+      "label": "(T)REK lane",
       "normally_closed": false,
       "physical": {
+        "notes": "A rollover in a lane, not a target: the matrix lists part 500-6227 for it, while the standup targets have 515-7498 to 515-7581 parts, and the location drawing sets it in a lane.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1524,9 +1528,10 @@
       },
       "id": "switch.t-r-ek-target",
       "kind": "switch",
-      "label": "T(R)EK target",
+      "label": "T(R)EK lane",
       "normally_closed": false,
       "physical": {
+        "notes": "A rollover in a lane, not a target: the matrix lists part 500-6227 for it, while the standup targets have 515-7498 to 515-7581 parts, and the location drawing sets it in a lane.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1703,9 +1708,10 @@
       },
       "id": "switch.tr-e-k-target",
       "kind": "switch",
-      "label": "TR(E)K target",
+      "label": "TR(E)K lane",
       "normally_closed": false,
       "physical": {
+        "notes": "A rollover in a lane, not a target: the matrix lists part 500-6227 for it, while the standup targets have 515-7498 to 515-7581 parts, and the location drawing sets it in a lane.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1762,9 +1768,10 @@
       },
       "id": "switch.tre-k-target",
       "kind": "switch",
-      "label": "TRE(K) target",
+      "label": "TRE(K) lane",
       "normally_closed": false,
       "physical": {
+        "notes": "A rollover in a lane, not a target: the matrix lists part 500-6227 for it, while the standup targets have 515-7498 to 515-7581 parts, and the location drawing sets it in a lane.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -2638,6 +2645,10 @@
         {
           "namespace": "manual.address",
           "value": "44"
+        },
+        {
+          "namespace": "legacy.device-id",
+          "value": "switch.right-drain"
         }
       ],
       "availability": "used",
@@ -2645,17 +2656,19 @@
         "device": 44,
         "group": "pinmame.input.switch"
       },
-      "id": "switch.right-drain",
+      "id": "switch.upper-flipper-lane",
       "kind": "switch",
-      "label": "Right drain",
+      "label": "Upper flipper lane",
       "normally_closed": false,
       "physical": {
+        "notes": "The rollover in the lane behind the upper-right flipper. The matrix calls it BEHIND UPPER FLIPPER and the ROM's switch test UPPER FLIPPER LANE; the location drawing sets it in that lane but labels it RT-DRAIN.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.star-trek-premium-le",
-          "vpx.star-trek-le-1.10"
+          "vpx.star-trek-le-1.10",
+          "runtime.star-trek-premium.switch-test-sweep"
         ],
         "status": "validated"
       },
@@ -2663,7 +2676,7 @@
       "spatial": {
         "placements": [
           {
-            "id": "switch.right-drain.sensor",
+            "id": "switch.upper-flipper-lane.sensor",
             "provenance": {
               "source_refs": [
                 "manual.star-trek-premium-le",
@@ -5371,19 +5384,21 @@
       "actuators": [
         "device.bottom-drain-kickback"
       ],
-      "behavior": "Output 54 returns a ball entering right-drain switch 44. Do not confuse it with output 7, which is the Vengeance super-speed kickback.",
+      "behavior": "The kicker stands at the end of the left outlane. In a game the ROM fires output 54 when the outlane's (T)REK switch 24 closes while the kickback lamp (manual 26) is lit. The lamp then flashes, and a second closure while it still flashed fired the kicker again. After it had gone dark a closure fired nothing. The upper flipper lane, both return lanes and the right outlane never fire it, in either of two switch orders. Do not confuse it with output 7, which is the Vengeance super-speed kickback.",
       "id": "mechanism.kickback",
       "kind": "kicker",
       "label": "Bottom drain kickback",
       "provenance": {
         "source_refs": [
           "manual.star-trek-premium-le",
-          "vpx.star-trek-le-1.10"
+          "vpx.star-trek-le-1.10",
+          "runtime.star-trek-premium.kickback-outlane-last",
+          "runtime.star-trek-premium.kickback-outlane-first"
         ],
         "status": "validated"
       },
       "sensors": [
-        "switch.right-drain"
+        "switch.t-rek-target"
       ]
     },
     {
@@ -9826,23 +9841,37 @@
         {
           "namespace": "pinmame.lamp",
           "value": "50"
+        },
+        {
+          "namespace": "manual.address",
+          "value": "78"
         }
       ],
-      "availability": "unused",
+      "availability": "used",
       "binding": {
         "device": 50,
         "group": "pinmame.output.lamp"
       },
-      "id": "lamp.unused-50",
+      "id": "lamp.physical-78-single-color",
       "kind": "lamp",
-      "label": "Unused lamp channel 50",
+      "label": "Cabinet Enterprise",
+      "physical": {
+        "location": "Playfield, apron, cabinet, or backbox as shown on the lamp-location and cabinet-wiring diagrams",
+        "notes": "Physical diagnostic lamp 78; single-color channel. The ROM's single lamp test names position 78 CABINET SIDE ENTERPRISE (X2) and lights public 50.",
+        "quantity": 2
+      },
       "provenance": {
         "source_refs": [
           "manual.star-trek-premium-le",
-          "pinmame.core.4ec52ff0ac13"
+          "vpx.star-trek-le-1.10",
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.star-trek-premium.lamp-test-sweep"
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.lighting"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9850,7 +9879,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "cabinet_or_service",
         "status": "not_applicable"
       }
     },
@@ -10937,36 +10966,23 @@
         {
           "namespace": "pinmame.lamp",
           "value": "75"
-        },
-        {
-          "namespace": "manual.address",
-          "value": "78"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": 75,
         "group": "pinmame.output.lamp"
       },
-      "id": "lamp.physical-78-single-color",
+      "id": "lamp.unused-75",
       "kind": "lamp",
-      "label": "Cabinet Enterprise",
-      "physical": {
-        "location": "Playfield, apron, cabinet, or backbox as shown on the lamp-location and cabinet-wiring diagrams",
-        "notes": "Physical diagnostic lamp 78; single-color channel",
-        "quantity": 2
-      },
+      "label": "Unused lamp channel 75",
       "provenance": {
         "source_refs": [
           "manual.star-trek-premium-le",
-          "vpx.star-trek-le-1.10",
           "pinmame.core.4ec52ff0ac13"
         ],
         "status": "validated"
       },
-      "roles": [
-        "cabinet.lighting"
-      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -10974,7 +10990,7 @@
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -24013,7 +24029,7 @@
           "method": "manual",
           "path": "evidence/excerpts/stern.star-trek-premium-limited-edition.2013/switch-table.md",
           "reviewed": true,
-          "sha256": "9a6f9558d763734cbc2dff148e54687c0d02f786e39ff9e0d5cd1a84229fe6be",
+          "sha256": "e9e2c92b8f23f4bdca910d22608c9fb698411c0060db0d6788ed14cc8870a77d",
           "transcribed_by": "curator, read from the rendered source crop"
         },
         {
@@ -24102,6 +24118,46 @@
       "rights": "NOASSERTION",
       "sha256": "46e4642ebcfcbedc59c3cf950b92ccc0dcc68818752110004c4164cb1d54cc8e",
       "uri": "external:pinmame-vpx-sources/stern/star-trek-premium-limited-edition-2013/source/Star Trek Enterprise Limited Edition (Stern 2012).vpx"
+    },
+    {
+      "attribution": "Generated locally with LibPinMAME from the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.star-trek-premium.lamp-test-sweep",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "st_161h single lamp test, all 100 positions, with the public lamp addresses that light at each",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "b9f1b0c9251b31b67fcafb91b067a69408db88b69a27aad20f93650513eac35e",
+      "uri": "internal:evidence/runtime/sam/star-trek-premium-st_161h-lamp-test-sweep.json"
+    },
+    {
+      "attribution": "Generated locally with LibPinMAME from the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.star-trek-premium.switch-test-sweep",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "st_161h switch test with every public switch held in turn; the lane switches' screens",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "acf2f7d4f7fdf44873075eebf24e43c04d5471c096da483b2cdd93ffadc9e593",
+      "uri": "internal:evidence/runtime/sam/star-trek-premium-st_161h-switch-test-sweep.json"
+    },
+    {
+      "attribution": "Generated locally with LibPinMAME from the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.star-trek-premium.kickback-outlane-last",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "st_161h game: upper flipper lane, both return lanes, right outlane, then left outlane; only the left outlane's switch 24 fires output 54",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "4c39a932b15b353148a46105adc8fd02626d790221b758c1b6df2a5dce765ccb",
+      "uri": "internal:evidence/runtime/sam/star-trek-premium-st_161h-kickback-outlane-last.json"
+    },
+    {
+      "attribution": "Generated locally with LibPinMAME from the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.star-trek-premium.kickback-outlane-first",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "st_161h game: left outlane first, then upper flipper lane, both return lanes and right outlane; only the left outlane's switch 24 fires output 54",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "ae846b7c222702b4d915ea4efde8a82c74557cc6d00be5295ad4887d2e2db2f4",
+      "uri": "internal:evidence/runtime/sam/star-trek-premium-st_161h-kickback-outlane-first.json"
     }
   ]
 }

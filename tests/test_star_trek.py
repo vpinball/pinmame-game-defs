@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import ast
+import re
 import importlib.util
 import json
 import tempfile
@@ -96,6 +97,35 @@ class StarTrekDefinitionTests(unittest.TestCase):
 		self.assertEqual(["switch.center-lock-bottom", "switch.center-lock-top"], by_id["mechanism.center-lock"]["sensors"])
 		self.assertIn("device.rotating-vuk", by_id["mechanism.left-eject"]["actuators"])
 		self.assertIn("100 Hz", by_id["mechanism.vengeance"]["behavior"])
+
+	def test_premium_lane_rollovers_are_not_called_targets(self) -> None:
+		switches = bindings(self.premium, "inputs", "pinmame.input.switch")
+		self.assertEqual({1: "BEAM lane", 2: "ME lane", 4: "UP lane", 24: "(T)REK lane", 25: "T(R)EK lane", 28: "TR(E)K lane", 29: "TRE(K) lane", 44: "Upper flipper lane"}, {address: switches[address]["label"] for address in (1, 2, 4, 24, 25, 28, 29, 44)})
+		for definition in (self.premium, self.pro):
+			lane = bindings(definition, "inputs", "pinmame.input.switch")[44]
+			self.assertEqual("switch.upper-flipper-lane", lane["id"])
+			self.assertIn({"namespace": "legacy.device-id", "value": "switch.right-drain"}, lane["aliases"])
+		self.assertEqual((0.868172, 0.617935), tuple(switches[44]["spatial"]["placements"][0][axis] for axis in ("x", "y")))
+		self.assertIn("BEHIND UPPER FLIPPER", switches[44]["physical"]["notes"])
+
+	def test_premium_kickback_is_fired_by_the_left_outlane(self) -> None:
+		kickback = next(item for item in self.premium["mechanisms"] if item["id"] == "mechanism.kickback")
+		self.assertEqual((["device.bottom-drain-kickback"], ["switch.t-rek-target"]), (kickback["actuators"], kickback["sensors"]))
+		for order in ("last", "first"):
+			run = load_json(ROOT / "evidence" / "runtime" / "sam" / f"star-trek-premium-st_161h-kickback-outlane-{order}.json")["runtime"]
+			firing = {item["input_address"] for item in run["observations"]["named_action_observations"] if 54 in item["transitioned_solenoid_addresses"]}
+			pulsed = {item["input_address"] for item in run["observations"]["named_action_observations"]}
+			self.assertEqual({24}, firing)
+			self.assertLessEqual({24, 25, 28, 29, 44}, pulsed)
+
+	def test_premium_cabinet_enterprise_lights_at_public_50(self) -> None:
+		lamps = bindings(self.premium, "outputs", "pinmame.output.lamp")
+		self.assertEqual("Cabinet Enterprise", lamps[50]["label"])
+		self.assertEqual("unused", lamps[75]["availability"])
+		sweep = load_json(ROOT / "evidence" / "runtime" / "sam" / "star-trek-premium-st_161h-lamp-test-sweep.json")["runtime"]["observations"]["named_action_observations"]
+		self.assertEqual(100, len(sweep))
+		tested = {int(value) for item in sweep for value in re.findall(r"\d+", item["label"].partition("public ")[2])}
+		self.assertEqual({address for address, lamp in lamps.items() if lamp["availability"] == "used"}, tested)
 
 	def test_premium_spatial_inventory_is_complete_and_keeps_nonplayfield_devices_outside_playfield_space(self) -> None:
 		devices = [*self.premium["inputs"], *self.premium["outputs"]]

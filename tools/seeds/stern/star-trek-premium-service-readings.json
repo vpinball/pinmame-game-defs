@@ -1,0 +1,227 @@
+{
+	"format": "sam-service-readings",
+	"stem": "star-trek-premium",
+	"machine_id": "stern.star-trek-premium-limited-edition.2013",
+	"driver": "st_161h",
+	"folder": "star-trek-premium-2013/harness",
+	"runs": [
+		{
+			"kind": "lamp-test-sweep",
+			"scenario": "star-trek-premium-lamp-sweep.json",
+			"locator": "st_161h single lamp test, all 100 positions, with the public lamp addresses that light at each",
+			"note": "The positions are the manual's lamp numbers; position 101 shows LAMP #1 again. Public 75 lights at none of them.",
+			"frames": [
+				{
+					"label": "advance lamp test 26",
+					"text": "SINGLE LAMP TEST / KICKBACK / LAMP #26",
+					"lamps": [177, 179]
+				},
+				{
+					"label": "advance lamp test 75",
+					"text": "SINGLE LAMP TEST / WARP CHASER 6 / LAMP #75",
+					"lamps": [296]
+				},
+				{
+					"label": "advance lamp test 77",
+					"text": "SINGLE LAMP TEST / WARP CHASER 8 / LAMP #77",
+					"lamps": [298]
+				},
+				{
+					"label": "advance lamp test 78",
+					"text": "SINGLE LAMP TEST / CABINET SIDE ENTERPRISE (X2) / LAMP #78",
+					"lamps": [50]
+				},
+				{
+					"label": "advance lamp test 79",
+					"text": "SINGLE LAMP TEST / CABINET SIDE PHASER 1 (X2) (FRONT) / LAMP #79",
+					"lamps": [51]
+				},
+				{
+					"label": "advance lamp test 100",
+					"text": "SINGLE LAMP TEST / CABINET SIDE PHASER 22 (X2) (BACK) / LAMP #100"
+				},
+				{
+					"label": "advance lamp test 101",
+					"text": "SINGLE LAMP TEST / LEFT RAMP EMBLEM / LAMP #1"
+				}
+			],
+			"lamp_map": {
+				"1": [84, 85, 86],
+				"2": [81, 87, 88],
+				"3": [82, 83, 89],
+				"4": [90, 91, 92],
+				"5": [93, 94, 95],
+				"6": [96, 97, 98],
+				"7": [99, 100, 101],
+				"8": [102, 103, 104],
+				"9": [113, 114, 115],
+				"10": [116, 117, 118],
+				"11": [119, 120, 121],
+				"12": [122, 123, 124],
+				"13": [125, 126, 127],
+				"14": [128, 129, 130],
+				"15": [131, 132, 133],
+				"16": [134, 135, 136],
+				"17": [146, 147, 148],
+				"18": [149, 150, 151],
+				"19": [152, 153, 154],
+				"20": [155, 156, 157],
+				"21": [158, 159, 160],
+				"22": [161, 162, 163],
+				"23": [164, 165, 166],
+				"24": [167, 168, 169],
+				"25": [170, 171, 172],
+				"26": [177, 178, 179],
+				"27": [180, 181, 182],
+				"28": [183, 184, 185],
+				"29": [186, 187, 188],
+				"30": [189, 190, 191],
+				"31": [192, 193, 194],
+				"32": [195, 196, 197],
+				"33": [198, 199, 200],
+				"34": [214, 215, 216],
+				"35": [211, 217, 218],
+				"36": [212, 213, 219],
+				"37": [220, 221, 222],
+				"38": [223, 224, 225],
+				"39": [226, 227, 228],
+				"40": [229, 230, 231],
+				"41": [232, 233, 234],
+				"42": [235, 236, 237],
+				"43": [238, 239, 240],
+				"44": [241, 242, 243],
+				"45": [244, 245, 246],
+				"46": [247, 248, 249],
+				"47": [250, 251, 252],
+				"48": [253, 254, 255],
+				"49": [256, 257, 258],
+				"50": [276],
+				"51": [277],
+				"52": [278, 279, 280],
+				"53": [281, 282, 283],
+				"54": [284, 285, 286],
+				"55": [287, 288, 289],
+				"56": [290],
+				"57": [291],
+				"58": [308, 309, 310],
+				"59": [311, 312, 313],
+				"60": [314, 315, 316],
+				"61": [317, 318, 319],
+				"62": [320, 321, 322],
+				"63": [300, 301, 302],
+				"64": [303, 304, 305],
+				"65": [80],
+				"66": [78],
+				"67": [77],
+				"68": [76],
+				"69": [79],
+				"70": [295],
+				"71": [292],
+				"72": [293],
+				"73": [294],
+				"74": [299],
+				"75": [296],
+				"76": [297],
+				"77": [298],
+				"78": [50],
+				"79": [51],
+				"80": [52],
+				"81": [53],
+				"82": [54],
+				"83": [55],
+				"84": [56],
+				"85": [57],
+				"86": [58],
+				"87": [59],
+				"88": [60],
+				"89": [61],
+				"90": [62],
+				"91": [63],
+				"92": [64],
+				"93": [65],
+				"94": [66],
+				"95": [67],
+				"96": [68],
+				"97": [69],
+				"98": [70],
+				"99": [71],
+				"100": [72]
+			}
+		},
+		{
+			"kind": "switch-test-sweep",
+			"scenario": "nba-2009-switch-test-sweep.json",
+			"locator": "st_161h switch test with every public switch held in turn; the lane switches' screens",
+			"note": "Every switch write is a host stimulus.",
+			"frames": [
+				{
+					"label": "hold 1 (held)",
+					"text": "SWITCH TEST / (BEAM) ME UP / LAST SW. #1 / GRN-BRN / WHT-BRN"
+				},
+				{
+					"label": "hold 2 (held)",
+					"text": "SWITCH TEST / BEAM (ME) UP / LAST SW. #2 / GRN-BRN / WHT-RED"
+				},
+				{
+					"label": "hold 4 (held)",
+					"text": "SWITCH TEST / BEAM ME (UP) / LAST SW. #4 / GRN-BRN / WHT-YEL"
+				},
+				{
+					"label": "hold 24 (held)",
+					"text": "SWITCH TEST / (T)REK / LAST SW. #24 / GRN-RED / WHT-GRY"
+				},
+				{
+					"label": "hold 25 (held)",
+					"text": "SWITCH TEST / T(R)EK / LAST SW. #25 / GRN-RED / TAN-BLK"
+				},
+				{
+					"label": "hold 28 (held)",
+					"text": "SWITCH TEST / TR(E)K / LAST SW. #28 / GRN-RED / TAN-YEL"
+				},
+				{
+					"label": "hold 29 (held)",
+					"text": "SWITCH TEST / TRE(K) / LAST SW. #29 / GRN-RED / TAN-GRN"
+				},
+				{
+					"label": "hold 44 (held)",
+					"text": "SWITCH TEST / UPPER FLIPPER LANE / LAST SW. #44 / GRN-ORG / TAN-YEL"
+				},
+				{
+					"label": "hold 52 (held)",
+					"text": "SWITCH TEST / LEFT ORBIT / LAST SW. #52 / GRN-YEL / WHT-YEL"
+				}
+			]
+		},
+		{
+			"kind": "kickback-outlane-last",
+			"scenario": "star-trek-premium-kickback-outlane-last.json",
+			"locator": "st_161h game: upper flipper lane, both return lanes, right outlane, then left outlane; only the left outlane's switch 24 fires output 54",
+			"note": "Every switch write is a host stimulus.",
+			"fires": {
+				"54": [
+					"left outlane, (T)REK"
+				]
+			},
+			"watched_lamps": [177, 179],
+			"lamps_after": {
+				"right outlane, TRE(K)": [177, 179]
+			}
+		},
+		{
+			"kind": "kickback-outlane-first",
+			"scenario": "star-trek-premium-kickback-outlane-first.json",
+			"locator": "st_161h game: left outlane first, then upper flipper lane, both return lanes and right outlane; only the left outlane's switch 24 fires output 54",
+			"note": "Every switch write is a host stimulus.",
+			"fires": {
+				"54": [
+					"left outlane, (T)REK",
+					"left outlane, (T)REK, 15 s after the kick"
+				]
+			},
+			"watched_lamps": [177, 179],
+			"lamps_after": {
+				"right slingshot: ball in play": [177, 179]
+			}
+		}
+	]
+}
