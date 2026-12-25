@@ -106,10 +106,10 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Shrek's promotion moves one more to author_ready.
 		self.assertEqual(
 			{
-				"author_ready_count": 101,
+				"author_ready_count": 102,
 				"driver_count": 2981,
-				"game_count": 820,
-				"machine_count": 843,
+				"game_count": 821,
+				"machine_count": 844,
 				"non_game_count": 23,
 				"partial_count": 716,
 				"root_driver_count": 819,

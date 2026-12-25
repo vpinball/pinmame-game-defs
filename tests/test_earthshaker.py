@@ -5,7 +5,9 @@ import json
 import os
 import sys
 import unittest
+from copy import deepcopy
 from pathlib import Path
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +15,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 PARTIAL_PATH = ROOT / "machines" / "partial" / "williams" / "earthshaker-1989.json"
 AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "williams" / "earthshaker-1989.json"
+PROTOTYPE_PATH = ROOT / "machines" / "partial" / "williams" / "earthshaker-prototype-1989.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "earthshaker-1989.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "williams" / "earthshaker-1989.md"
 CONTROLLER_PATH = ROOT / "controllers" / "pinmame" / "system-11.json"
@@ -21,8 +24,9 @@ SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports" / "spatial" / "williams" / "eart
 LA3_RUNTIME_PATH = ROOT / "evidence" / "runtime" / "system-11" / "earthshaker-la3-service-and-mechanisms.json"
 PA1_RUNTIME_PATH = ROOT / "evidence" / "runtime" / "system-11" / "earthshaker-pa1-prototype-service.json"
 
-DRIVER_IDS = {"esha_la3", "esha_l4c", "esha_ma3", "esha_pr4", "esha_lg1", "esha_lg2", "esha_la1", "esha_pa4", "esha_pa1"}
-UNUSED_SWITCHES = {47, 48, 49, 51, 59, 60, 61, 62, 63, 64}
+DRIVER_IDS = {"esha_la3", "esha_l4c", "esha_ma3", "esha_pr4", "esha_lg1", "esha_lg2", "esha_la1"}
+PROTOTYPE_DRIVER_IDS = {"esha_pa4", "esha_pa1"}
+UNUSED_SWITCHES = {25, 26, 47, 48, 49, 51, 59, 60, 61, 62, 63, 64}
 # The pinned LibPinMAME build (revision 8371478a) and the ROM archives the runtime evidence was produced from.
 PINNED_LIBRARY_SHA256 = "ddee814f9dd321d03f7e6978f93096fe830e029e61d0399846e7e44428b7ce4e"
 ROM_ARCHIVE_SHA256 = {
@@ -53,34 +57,34 @@ def _point(device: dict[str, object]) -> tuple[float, float]:
 class EarthshakerDefinitionTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls) -> None:
-		cls.definition = load_json(PARTIAL_PATH)
+		cls.definition = load_json(AUTHOR_READY_PATH)
 		cls.switches = bindings(cls.definition, "inputs", "pinmame.input.switch")
 		cls.dips = bindings(cls.definition, "inputs", "pinmame.input.dip")
 		cls.solenoids = bindings(cls.definition, "outputs", "pinmame.output.solenoid")
 		cls.lamps = bindings(cls.definition, "outputs", "pinmame.output.lamp")
 
-	def test_identity_and_honest_partial_status(self) -> None:
+	def test_identity_and_status(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual("williams.earthshaker.1989", machine["id"])
 		self.assertEqual((1989, 753, "GRw0r-Mp42p", "physical_pinball"), (machine["year"], machine["ipdb_id"], machine["opdb_id"], machine["kind"]))
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["spatial_placement", "variant_differences"], self.definition["coverage"]["missing"])
+		self.assertEqual("author_ready", self.definition["coverage"]["status"])
+		self.assertEqual([], self.definition["coverage"]["missing"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("pinmame.system-11", self.definition["controller"]["platform"])
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+		self.assertFalse(PARTIAL_PATH.exists())
 		self.assertTrue(KNOWLEDGE_PATH.is_file())
 
 	def test_driver_tree_matches_pinned_catalog(self) -> None:
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
-		self.assertEqual(DRIVER_IDS, {driver["id"] for driver in catalog["drivers"] if driver["id"].startswith("esha_")})
+		self.assertEqual(DRIVER_IDS | PROTOTYPE_DRIVER_IDS, {driver["id"] for driver in catalog["drivers"] if driver["id"].startswith("esha_")})
 		drivers = {driver["id"]: driver for driver in self.definition["drivers"]}
 		self.assertEqual(DRIVER_IDS, set(drivers))
 		self.assertNotIn("clone_of", drivers["esha_la3"])
-		self.assertEqual({"compatible"}, {drivers[driver_id]["physical_compatibility"] for driver_id in ("esha_pa1", "esha_pa4")})
-		self.assertEqual({"identical"}, {driver["physical_compatibility"] for driver_id, driver in drivers.items() if driver_id not in ("esha_pa1", "esha_pa4")})
-		self.assertIn("BUILDING MOTOR", drivers["esha_pa1"]["variant_notes"])
-		machine = next(record for record in catalog["machines"] if record["id"] == "williams.earthshaker.1989")
-		self.assertEqual("machines/partial/williams/earthshaker-1989.json", machine["definition"])
+		self.assertEqual({"identical"}, {driver["physical_compatibility"] for driver in drivers.values()})
+		records = {record["id"]: record for record in catalog["machines"]}
+		self.assertEqual("machines/author-ready/williams/earthshaker-1989.json", records["williams.earthshaker.1989"]["definition"])
+		self.assertEqual(100, records["williams.earthshaker.1989"]["completion_score"])
+		self.assertEqual("machines/partial/williams/earthshaker-prototype-1989.json", records["williams.earthshaker-prototype.1989"]["definition"])
 
 	def test_controller_profile_admits_every_binding(self) -> None:
 		profile = load_json(CONTROLLER_PATH)
@@ -100,12 +104,15 @@ class EarthshakerDefinitionTests(unittest.TestCase):
 		self.assertIn("matrix switch 58", self.switches[84]["physical"]["notes"])
 		for address in (81, 83):
 			self.assertIn("this table never writes the address", self.switches[address]["physical"]["notes"])
-		self.assertEqual({5, 25, 26}, {address for address, switch in self.switches.items() if switch["availability"] == "optional"})
+		self.assertEqual({5}, {address for address, switch in self.switches.items() if switch["availability"] == "optional"})
 		for address in range(1, 59):
 			self.assertIn("esha_la3 switch table names it", self.switches[address]["physical"]["notes"], address)
 		self.assertIn("BLDNG. 1 UNUSED", self.switches[25]["physical"]["notes"])
 		self.assertEqual(["internal.ac-relay-feedback"], self.switches[2]["roles"])
 		self.assertFalse(any(switch.get("normally_closed") for switch in self.switches.values()))
+		for address in (82, 84):
+			self.assertIs(False, self.switches[address]["normally_closed"])
+			self.assertIn("Cabinet Wiring page (printed 72)", self.switches[address]["physical"]["notes"])
 		self.assertEqual(("Right Coin Chute", "Left Coin Chute"), (self.switches[4]["label"], self.switches[6]["label"]))
 
 	def test_drop_target_optos_follow_rom_polarity(self) -> None:
@@ -139,16 +146,17 @@ class EarthshakerDefinitionTests(unittest.TestCase):
 		self.assertEqual("motor", self.solenoids[22]["kind"])
 		self.assertEqual(["cabinet.shaker"], self.solenoids[22]["roles"])
 		self.assertEqual("unused", self.solenoids[8]["availability"])
-		self.assertEqual(("relay", "optional"), (self.solenoids[9]["kind"], self.solenoids[9]["availability"]))
-		self.assertEqual(("not_applicable", "internal_nonvisual"), (self.solenoids[9]["spatial"]["status"], self.solenoids[9]["spatial"]["reason"]))
+		self.assertEqual(("relay", "unused"), (self.solenoids[9]["kind"], self.solenoids[9]["availability"]))
+		self.assertEqual(("not_applicable", "unused"), (self.solenoids[9]["spatial"]["status"], self.solenoids[9]["spatial"]["reason"]))
 		self.assertEqual({"virtual"}, {self.solenoids[address]["kind"] for address in [23, 24, *range(33, 51)]})
 		self.assertEqual("used", self.solenoids[23]["availability"])
 		self.assertEqual({"used"}, {self.solenoids[address]["availability"] for address in range(45, 49)})
-		self.assertEqual({2}, {self.solenoids[address]["physical"]["quantity"] for address in (14, 16, 26, 27, 32)})
-		self.assertEqual({1}, {self.solenoids[address]["physical"]["quantity"] for address in (25, 28, 29, 30, 31)})
-		self.assertEqual(2, len(self.solenoids[32]["spatial"]["placements"]))
-		for address in (14, 16, 26, 27):
-			self.assertEqual(1, len(self.solenoids[address]["spatial"]["placements"]), address)
+		self.assertEqual({2}, {self.solenoids[address]["physical"]["quantity"] for address in (14, 16, 25, 26, 27, 32)})
+		self.assertEqual({1}, {self.solenoids[address]["physical"]["quantity"] for address in (28, 29, 30, 31)})
+		for address in range(1, 33):
+			quantity = self.solenoids[address].get("physical", {}).get("quantity")
+			if self.solenoids[address]["kind"] == "flasher":
+				self.assertEqual(quantity, len(self.solenoids[address]["spatial"]["placements"]), address)
 		self.assertEqual(
 			["relationship.ac-relay-switch-2", "relationship.flipper-column-82-to-matrix-57", "relationship.flipper-column-84-to-matrix-58"],
 			[relationship["id"] for relationship in self.definition["relationships"]],
@@ -162,8 +170,8 @@ class EarthshakerDefinitionTests(unittest.TestCase):
 		self.assertLess(ramp_2[1], ramp_1[1])
 
 	def test_general_illumination_placements(self) -> None:
-		self.assertEqual(13, len(self.solenoids[10]["spatial"]["placements"]))
-		self.assertEqual(18, len(self.solenoids[15]["spatial"]["placements"]))
+		self.assertEqual(12, len(self.solenoids[10]["spatial"]["placements"]))
+		self.assertEqual(19, len(self.solenoids[15]["spatial"]["placements"]))
 		self.assertEqual(("not_applicable", "cabinet_or_service"), (self.solenoids[11]["spatial"]["status"], self.solenoids[11]["spatial"]["reason"]))
 
 	def test_lamps(self) -> None:
@@ -176,14 +184,10 @@ class EarthshakerDefinitionTests(unittest.TestCase):
 		left, centre, right = (next(iter(column)) for column in columns)
 		self.assertLess(left[0], centre[0])
 		self.assertLess(centre[0], right[0])
-		# The shared point is the window primitives' origin, not a socket, so it must not claim validation.
+		# Cameras of two machines put the windows at the table's window meshes.
 		for address in range(17, 26):
-			spatial = self.lamps[address]["spatial"]
-			self.assertEqual("observed", spatial["status"], address)
-			self.assertEqual({"observed"}, {placement["provenance"]["status"] for placement in spatial["placements"]}, address)
-		for address in (25, 26):
-			self.assertEqual("observed", self.switches[address]["spatial"]["status"], address)
-			self.assertNotIn("normally_closed", self.switches[address], address)
+			refs = self.lamps[address]["spatial"]["placements"][0]["provenance"]["source_refs"]
+			self.assertIn("evidence.earthshaker.photo-cameras", refs, address)
 		for address in (49, 57):
 			self.assertIn("bulb-cover", self.lamps[address]["physical"]["notes"], address)
 		self.assertIn("zone-8 marker", self.lamps[16]["physical"]["notes"])
@@ -222,30 +226,81 @@ class EarthshakerDefinitionTests(unittest.TestCase):
 	def test_every_device_is_spatially_recorded(self) -> None:
 		for device in self.definition["inputs"] + self.definition["outputs"] + self.definition["displays"]:
 			self.assertIn("spatial", device, device["id"])
+			for placement in device["spatial"].get("placements", []):
+				self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
+
+	def test_subway_trough_and_fault_switches_stand_where_the_photographs_show_them(self) -> None:
+		for address, point in {38: (0.881, 0.276), 39: (0.908, 0.569), 42: (0.668, 0.058)}.items():
+			self.assertEqual(point, _point(self.switches[address]), address)
+		self.assertEqual(_point(self.switches[40]), _point(self.solenoids[6]))
+		self.assertEqual(_point(self.switches[10]), _point(self.solenoids[1]))
+		right, middle, left = (_point(self.switches[address]) for address in (11, 12, 13))
+		self.assertGreater(right[0], middle[0])
+		self.assertGreater(middle[0], left[0])
 
 	def test_seed_and_curator_are_deterministic(self) -> None:
-		self.assertEqual(PARTIAL_PATH.read_bytes(), SEED_PATH.read_bytes())
+		self.assertEqual(AUTHOR_READY_PATH.read_bytes(), SEED_PATH.read_bytes())
 		import curate_earthshaker as curator
 
 		curator.check(ROOT)
 
-	def test_spatial_blockers_match_curator(self) -> None:
+	def test_spatial_report_matches_curator(self) -> None:
 		import curate_earthshaker as curator
 
-		report = curator.build_spatial_report(curator.build())
+		report = curator.build_spatial_report()
 		self.assertEqual(report, load_json(SPATIAL_REPORT_PATH))
-		self.assertEqual("pinmame-spatial-blockers", report["format"])
-		self.assertEqual([], report["unresolved"])
-		self.assertEqual([14, 16, 26, 27], [entry["address"] for entry in report["partly_placed"]])
-		self.assertEqual([[25, 26], list(range(17, 26))], [entry["addresses"] for entry in report["observed_only"]])
+		self.assertEqual("pinmame-spatial-audit", report["format"])
+		self.assertEqual(([], []), (report["unresolved"], report["observed_only"]))
+		self.assertEqual({}, report["callout_check"]["not_validated"])
 		self.assertEqual(curator.render_spatial_report(report), SPATIAL_REPORT_MARKDOWN_PATH.read_text(encoding="utf-8"))
+
+	def test_points_outside_the_controls_need_two_boards(self) -> None:
+		photo = load_json(SPATIAL_REPORT_PATH)["photo_measurement"]
+		outside = {name for name, item in photo["register"]["positions"].items() if not item["enclosed"]}
+		self.assertEqual(outside, set(photo["extrapolated"]))
+		notes = json.dumps(self.definition)
+		for name, figures in photo["extrapolated"].items():
+			self.assertIn(f"{name}: {figures}", notes)
+		for name, item in photo["stability"].items():
+			self.assertLessEqual(item["worst"], 0.07 if name in ("outhole switch lever", "shooter lane switch foot screw") else 0.02, name)
+
+	def test_measurements_refuse_a_moved_unconfirmed_or_overclaimed_placement(self) -> None:
+		import earthshaker_spatial as spatial
+
+		def refuse(message: str, change) -> None:
+			definition = deepcopy(self.definition)
+			placements = {placement["id"]: placement for device in definition["inputs"] + definition["outputs"] for placement in device["spatial"].get("placements", [])}
+			change(placements)
+			with self.assertRaisesRegex((RuntimeError, ValueError), message):
+				spatial.apply(definition)
+
+		refuse("lamp.matrix-6.emitter is published", lambda placements: placements["lamp.matrix-6.emitter"].update(x=0.76))
+		refuse("switch.matrix-38.sensor is published", lambda placements: placements["switch.matrix-38.sensor"].update(x=0.851))
+		refuse("is not placed with", lambda placements: placements["switch.matrix-40.sensor"].update(x=0.8))
+		refuse("confirms", lambda placements: placements["switch.matrix-37.sensor"].update(x=0.5))
+		register = spatial.read_seed("photo-register")
+		del register["positions"]["switch.matrix-16.sensor"]["extrapolation"]
+		seeds = {"photo-register": register, "photo-cameras": spatial.read_seed("photo-cameras"), "callouts": spatial.read_seed("callouts")}
+		spatial._measured.cache_clear()
+		self.addCleanup(spatial._measured.cache_clear)
+		with mock.patch.object(spatial, "read_seed", side_effect=lambda name: deepcopy(seeds[name])):
+			with self.assertRaisesRegex(RuntimeError, "no photograph's controls enclose switch.matrix-16.sensor"):
+				spatial.apply(deepcopy(self.definition))
+			for photo in seeds["photo-cameras"]["photos"].values():
+				if "subway-switch-lever" in photo.get("second_reads", {}):
+					photo["second_reads"]["subway-switch-lever"][0] += 200
+			spatial._measured.cache_clear()
+			with self.assertRaisesRegex(RuntimeError, "subway switch lever moves by"):
+				spatial.measured()
 
 	def test_committed_excerpts_exist_hash_match_and_fit_budget(self) -> None:
 		manual = next(source for source in self.definition["sources"] if source["kind"] == "manual")
-		self.assertEqual(9, len(manual["excerpts"]))
+		self.assertEqual(10, len(manual["excerpts"]))
 		self.assertIn("excerpt.earthshaker.game-play", {excerpt["id"] for excerpt in manual["excerpts"]})
 		rom = next(source for source in self.definition["sources"] if source["kind"] == "rom_static_analysis")
-		for excerpt in manual["excerpts"] + rom["excerpts"]:
+		photographs = next(source for source in self.definition["sources"] if source["id"] == "evidence.earthshaker.playfield-photographs")
+		self.assertIn(photographs["sha256"], (ROOT / photographs["excerpts"][0]["path"]).read_text(encoding="utf-8"))
+		for excerpt in manual["excerpts"] + rom["excerpts"] + photographs["excerpts"]:
 			path = ROOT / excerpt["path"]
 			self.assertEqual(excerpt["sha256"], hashlib.sha256(path.read_bytes()).hexdigest(), excerpt["path"])
 			self.assertTrue(excerpt["reviewed"])
@@ -280,6 +335,7 @@ class EarthshakerDefinitionTests(unittest.TestCase):
 		self.assertEqual(PINNED_LIBRARY_SHA256, runtime["emulator"]["sha256"])
 		self.assertEqual(ROM_ARCHIVE_SHA256["esha_la3"], runtime["rom_archive_sha256"])
 		pa1 = load_json(PA1_RUNTIME_PATH)
+		self.assertEqual(["williams.earthshaker-prototype.1989"], pa1["machine_ids"])
 		pa1_runs = pa1["runtime"]["observations"]["runs"]
 		self.assertEqual(PINNED_LIBRARY_SHA256, pa1["runtime"]["emulator"]["sha256"])
 		self.assertEqual(ROM_ARCHIVE_SHA256["esha_pa1"], pa1["runtime"]["rom_archive_sha256"])
@@ -316,6 +372,46 @@ class EarthshakerDefinitionTests(unittest.TestCase):
 		self.assertGreater(max(ignored_first_stop_edges), 2.0)
 
 
+class SinkingBuildingDefinitionTests(unittest.TestCase):
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.definition = load_json(PROTOTYPE_PATH)
+		cls.switches = bindings(cls.definition, "inputs", "pinmame.input.switch")
+		cls.solenoids = bindings(cls.definition, "outputs", "pinmame.output.solenoid")
+
+	def test_the_first_machines_are_their_own_record(self) -> None:
+		import curate_earthshaker as curator
+
+		self.assertEqual("williams.earthshaker-prototype.1989", self.definition["machine"]["id"])
+		self.assertEqual(753, self.definition["machine"]["ipdb_id"])
+		self.assertNotIn("opdb_id", self.definition["machine"])
+		self.assertEqual(PROTOTYPE_DRIVER_IDS, {driver["id"] for driver in self.definition["drivers"]})
+		self.assertEqual(set(), PROTOTYPE_DRIVER_IDS & set(curator.DRIVER_IDS))
+		self.assertEqual("partial", self.definition["coverage"]["status"])
+		self.assertEqual(["identity", "polarity", "mechanism_behavior", "spatial_placement"], self.definition["coverage"]["missing"])
+		family = load_json(ROOT / "families" / "opdb" / "grw0r.json")
+		self.assertEqual({"williams.earthshaker.1989": "Production", "williams.earthshaker-prototype.1989": "Sinking building"}, {member["machine_id"]: member["edition"] for member in family["members"]})
+		catalog = load_json(ROOT / "catalog" / "pinmame.json")
+		owners = {driver["id"]: driver["machine_id"] for driver in catalog["drivers"] if driver["id"].startswith("esha_")}
+		self.assertEqual({driver: "williams.earthshaker-prototype.1989" if driver in PROTOTYPE_DRIVER_IDS else "williams.earthshaker.1989" for driver in DRIVER_IDS | PROTOTYPE_DRIVER_IDS}, owners)
+
+	def test_only_this_record_fits_the_building_drive(self) -> None:
+		self.assertEqual(("relay", "used"), (self.solenoids[9]["kind"], self.solenoids[9]["availability"]))
+		for address in (25, 26):
+			self.assertEqual("used", self.switches[address]["availability"], address)
+			self.assertNotIn("normally_closed", self.switches[address], address)
+		building = next(mechanism for mechanism in self.definition["mechanisms"] if mechanism["id"] == "mechanism.sinking-building")
+		self.assertEqual(["switch.matrix-25", "switch.matrix-26"], building["sensors"])
+		self.assertEqual("observed", building["provenance"]["status"])
+		production = load_json(AUTHOR_READY_PATH)
+		self.assertNotIn("mechanism.sinking-building", {mechanism["id"] for mechanism in production["mechanisms"]})
+
+	def test_no_position_claims_more_than_observation(self) -> None:
+		for device in self.definition["inputs"] + self.definition["outputs"]:
+			for placement in device["spatial"].get("placements", []):
+				self.assertEqual("observed", placement["provenance"]["status"], placement["id"])
+
+
 @unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained VPX evidence root not configured")
 class EarthshakerRetainedTableTests(unittest.TestCase):
 	def test_retained_extraction_matches_manifest(self) -> None:
@@ -347,6 +443,12 @@ class EarthshakerRetainedManualTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review artifacts root not configured")
 class EarthshakerRetainedRuntimeTests(unittest.TestCase):
+	@unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained VPX evidence root not configured")
+	def test_measured_images_are_the_retained_ones(self) -> None:
+		import earthshaker_spatial as spatial
+
+		spatial.verify_external(Path(os.environ["PINMAME_VPX_SOURCES_ROOT"]), Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]))
+
 	def test_retained_raw_runs_match_evidence_hashes(self) -> None:
 		root = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]).resolve() / "earthshaker"
 		for evidence_path, directory, game in ((LA3_RUNTIME_PATH, "harness-runs-la3", "esha_la3"), (PA1_RUNTIME_PATH, "harness-runs-pa1", "esha_pa1")):

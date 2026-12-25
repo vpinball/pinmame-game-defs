@@ -1,4 +1,77 @@
 {
+  "callout_check": {
+    "checked": 102,
+    "limit": 0.07,
+    "not_validated": {},
+    "pages": {
+      "pdf-69": {
+        "callout_fit_pairs": 22,
+        "callout_loo_max": 0.0473,
+        "callout_pairs": 22,
+        "control_loo_max": 0.013,
+        "control_rms": 0.0036,
+        "controls": 8,
+        "image": {
+          "path": "williams.earthshaker.1989/playfield-photos-2026-12-25/p69.png",
+          "pixels": [
+            2550,
+            3300
+          ],
+          "root": "review_artifacts",
+          "sha256": "85717ef58816a5aeecb0ce4dd2ed911df9e305333900e0f82e2b1916492955c2"
+        },
+        "locator": "operations manual PDF page 69, printed 65: solenoid and flasher locations"
+      },
+      "pdf-70": {
+        "callout_fit_pairs": 33,
+        "callout_loo_max": 0.0454,
+        "callout_pairs": 33,
+        "control_loo_max": 0.0096,
+        "control_rms": 0.004,
+        "controls": 8,
+        "image": {
+          "path": "williams.earthshaker.1989/playfield-photos-2026-12-25/p70.png",
+          "pixels": [
+            2550,
+            3300
+          ],
+          "root": "review_artifacts",
+          "sha256": "6384faa3feaa731f531f6831e5df2ba7659aa49d81074366dadb28541d1c5adb"
+        },
+        "locator": "PDF page 70, printed 66: switch locations"
+      },
+      "pdf-73": {
+        "callout_fit_pairs": 47,
+        "callout_loo_max": 0.0426,
+        "callout_pairs": 47,
+        "control_loo_max": 0.0148,
+        "control_rms": 0.0035,
+        "controls": 8,
+        "image": {
+          "path": "williams.earthshaker.1989/playfield-photos-2026-12-25/p73.png",
+          "pixels": [
+            2550,
+            3300
+          ],
+          "root": "review_artifacts",
+          "sha256": "92147b23249469afda5e9b0a54dddbffc7386cdf63ba5ec628707c5fd50046b6"
+        },
+        "locator": "PDF page 73, printed 69: lamp locations"
+      }
+    },
+    "read_by": {
+      "date": "2026-12-25",
+      "transcription": "an independent reader working only from gridded enlargements of the page images, without table data; a second one read the same pages and agrees"
+    },
+    "retained_artifacts": {
+      "directory": "williams.earthshaker.1989/playfield-photos-2026-12-25",
+      "manifest_sha256": "84ca3f6f53623301e60967ed9c492f9e2f54d1acf8b576467e476eccc7fad694"
+    },
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "seed": "tools/seeds/williams/earthshaker-1989-callouts.json",
+    "seed_sha256": "76d04e3cc541d4615ca423fef30a35b652da25904179239e9811bfcf387f0fce",
+    "validated": 102
+  },
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 2162.0,
@@ -26,7 +99,7 @@
     "total_bytes": 258155460,
     "vpxtool_version": "vpxtool git:v0.33.3"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "machine_id": "williams.earthshaker.1989",
   "not_applicable_inputs": {
     "cabinet_or_service": [
@@ -54,6 +127,8 @@
       2
     ],
     "unused": [
+      25,
+      26,
       47,
       48,
       49,
@@ -117,10 +192,6 @@
     ],
     "internal_nonvisual": [
       {
-        "address": 9,
-        "group": "pinmame.output.solenoid"
-      },
-      {
         "address": 12,
         "group": "pinmame.output.solenoid"
       }
@@ -128,6 +199,10 @@
     "unused": [
       {
         "address": 8,
+        "group": "pinmame.output.solenoid"
+      },
+      {
+        "address": 9,
         "group": "pinmame.output.solenoid"
       }
     ],
@@ -214,82 +289,3313 @@
       }
     ]
   },
-  "observed_only": [
-    {
-      "addresses": [
-        25,
-        26
-      ],
-      "group": "pinmame.input.switch",
-      "reason": "Prototype building-height optos anchored at the building primitives' shared origin; no source draws the positioner board."
-    },
-    {
-      "addresses": [
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25
-      ],
-      "group": "pinmame.output.lamp",
-      "reason": "Building windows placed at their window meshes' centres, one point per column; the lamp-board sockets behind them are not surveyed."
-    }
-  ],
+  "observed_only": [],
   "ordering_decisions": [
     "Jet-bumper switches follow the manual's drawing (54 top, 53 right, 52 left), the ROM's names, and the lamp and coil drawings, not the retained script, whose Bumper1/Bumper3 handlers swap 52 and 54.",
     "Coin chutes follow the switches list and the ROM (4 right, 6 left) over the matrix table's reversed pair.",
-    "Right-ramp flashers follow the coil drawing (08C twice at the top, then 07C, then 06C down the right side), which agrees with the retained script's dome bindings."
+    "Right-ramp flashers follow the coil drawing (08C twice at the top, then 07C, then 06C down the right side), which agrees with the retained script's dome bindings.",
+    "Flasher 14's second lamp is under the sun insert, as the undersides of two machines and the retained table show; the coil drawing's second leader ends on the lock arrow.",
+    "The table light GI_26 is no G.I. bulb: two photographs show circuit 32's flash lamp, with orange and black wires, over that hole."
   ],
-  "partly_placed": [
-    {
-      "address": 14,
-      "group": "pinmame.output.solenoid",
-      "placed": 1,
-      "printed_quantity": 2,
-      "reason": "the location drawing gives two callout-14 leaders; the first ends on the center arrow insert where the table's f114 light sits, and the second on lamp 45's own insert (the lamp drawing's lamp-45 leader reaches the same insert), where the table models no flasher. The table's second bound light, f114a, sits on an unlabelled round insert that neither drawing gives a callout, so it is not used"
+  "photo_measurement": {
+    "camera_offsets": {
+      "bottom popper entry switch": 0.0,
+      "fault switch": 0.0,
+      "outhole switch lever": 0.055,
+      "shooter lane switch foot screw": 0.042,
+      "subway switch lever": 0.0,
+      "trough switch 1 wire": 0.003,
+      "trough switch 2 wire": 0.005,
+      "trough switch 3 wire": 0.003,
+      "window 1": 0.009,
+      "window 2": 0.014,
+      "window 3": 0.017,
+      "window 4": 0.01,
+      "window 5": 0.014,
+      "window 6": 0.015,
+      "window 7": 0.01,
+      "window 8": 0.012,
+      "window 9": 0.015
     },
-    {
-      "address": 16,
-      "group": "pinmame.output.solenoid",
-      "placed": 1,
-      "printed_quantity": 2,
-      "reason": "the table models one dome (the on-ramp flasher at the upper left, where the manual's callout 16 leads); the jet-bumper bulb has no drawn or modelled location"
+    "camera_seed": "tools/seeds/williams/earthshaker-1989-photo-cameras.json",
+    "camera_seed_sha256": "ed1a2eb64cab0e51bb0c1f9f852863a3312c0197e931d9b65fa1a4738e691e62",
+    "cameras": {
+      "limit": 0.07,
+      "parts": {
+        "bottom popper entry switch": {
+          "height": -86,
+          "largest_pixels": 7.8,
+          "photos": 3,
+          "x": 0.908,
+          "y": 0.569
+        },
+        "fault switch": {
+          "height": -85,
+          "largest_pixels": 4.4,
+          "photos": 3,
+          "x": 0.668,
+          "y": 0.058
+        },
+        "outhole switch lever": {
+          "height": 23,
+          "largest_pixels": 13.0,
+          "object": "table-trigger.sw10",
+          "offset": 0.055,
+          "photos": 4,
+          "x": 0.554,
+          "y": 0.947
+        },
+        "shooter lane switch foot screw": {
+          "height": 14,
+          "largest_pixels": 6.9,
+          "object": "table-trigger.sw50",
+          "offset": 0.042,
+          "photos": 3,
+          "x": 0.966,
+          "y": 0.865
+        },
+        "subway switch lever": {
+          "height": -71,
+          "largest_pixels": 10.4,
+          "photos": 4,
+          "x": 0.881,
+          "y": 0.276
+        },
+        "trough switch 1 wire": {
+          "height": 14,
+          "largest_pixels": 4.1,
+          "photos": 2,
+          "x": 0.866,
+          "y": 0.868
+        },
+        "trough switch 2 wire": {
+          "height": 16,
+          "largest_pixels": 3.8,
+          "photos": 2,
+          "x": 0.805,
+          "y": 0.88
+        },
+        "trough switch 3 wire": {
+          "height": 17,
+          "largest_pixels": 2.7,
+          "photos": 2,
+          "x": 0.749,
+          "y": 0.897
+        },
+        "window 1": {
+          "height": 73,
+          "largest_pixels": 2.3,
+          "object": "table-window.left",
+          "offset": 0.009,
+          "photos": 3,
+          "x": 0.394,
+          "y": 0.217
+        },
+        "window 2": {
+          "height": 76,
+          "largest_pixels": 1.3,
+          "object": "table-window.centre",
+          "offset": 0.013,
+          "photos": 3,
+          "x": 0.438,
+          "y": 0.226
+        },
+        "window 3": {
+          "height": 78,
+          "largest_pixels": 1.5,
+          "object": "table-window.right",
+          "offset": 0.016,
+          "photos": 3,
+          "x": 0.482,
+          "y": 0.235
+        },
+        "window 4": {
+          "height": 116,
+          "largest_pixels": 2.3,
+          "object": "table-window.left",
+          "offset": 0.01,
+          "photos": 3,
+          "x": 0.393,
+          "y": 0.217
+        },
+        "window 5": {
+          "height": 118,
+          "largest_pixels": 1.6,
+          "object": "table-window.centre",
+          "offset": 0.014,
+          "photos": 3,
+          "x": 0.438,
+          "y": 0.226
+        },
+        "window 6": {
+          "height": 119,
+          "largest_pixels": 2.0,
+          "object": "table-window.right",
+          "offset": 0.016,
+          "photos": 3,
+          "x": 0.483,
+          "y": 0.234
+        },
+        "window 7": {
+          "height": 159,
+          "largest_pixels": 2.6,
+          "object": "table-window.left",
+          "offset": 0.01,
+          "photos": 3,
+          "x": 0.393,
+          "y": 0.217
+        },
+        "window 8": {
+          "height": 159,
+          "largest_pixels": 3.0,
+          "object": "table-window.centre",
+          "offset": 0.013,
+          "photos": 3,
+          "x": 0.439,
+          "y": 0.225
+        },
+        "window 9": {
+          "height": 159,
+          "largest_pixels": 3.2,
+          "object": "table-window.right",
+          "offset": 0.015,
+          "photos": 3,
+          "x": 0.484,
+          "y": 0.234
+        }
+      },
+      "photos": {
+        "board-1-assembled-front": {
+          "controls": 58,
+          "largest_pixels": 11.1,
+          "rms_pixels": 4.5
+        },
+        "board-1-assembled-side": {
+          "controls": 28,
+          "largest_pixels": 11.3,
+          "rms_pixels": 5.8
+        },
+        "board-1-underside-rear": {
+          "controls": 17,
+          "largest_pixels": 10.3,
+          "rms_pixels": 4.2
+        },
+        "board-5-assembled": {
+          "controls": 12,
+          "largest_pixels": 11.9,
+          "rms_pixels": 6.6
+        },
+        "board-6-underside": {
+          "controls": 47,
+          "largest_pixels": 7.2,
+          "rms_pixels": 2.7
+        },
+        "board-6-underside-rear": {
+          "controls": 16,
+          "largest_pixels": 8.2,
+          "rms_pixels": 5.1
+        },
+        "board-6-underside-wired": {
+          "controls": 34,
+          "largest_pixels": 7.6,
+          "rms_pixels": 3.6
+        },
+        "board-7-underside": {
+          "controls": 51,
+          "largest_pixels": 10.2,
+          "rms_pixels": 4.2
+        },
+        "board-8-underside": {
+          "controls": 47,
+          "largest_pixels": 8.2,
+          "rms_pixels": 3.8
+        }
+      }
     },
-    {
-      "address": 26,
-      "group": "pinmame.output.solenoid",
-      "placed": 1,
-      "printed_quantity": 2,
-      "reason": "the table models one dome (the center-ramp flasher where callout 02C leads); the building bulb has no drawn or modelled location"
+    "drawing_only": [
+      "device.3-bank-drop-target-reset.effect",
+      "device.ball-release-shooter-lane-feeder.effect",
+      "device.bottom-ball-popper.effect",
+      "device.captive-ball-flasher.emitter",
+      "device.center-ramp-1-and-building-flashers.emitter",
+      "device.center-ramp-2-and-spinner-flashers.emitter",
+      "device.center-ramp-3-flasher.emitter",
+      "device.center-ramp-4-flasher.emitter",
+      "device.eject-hole.effect",
+      "device.left-jet-bumper.effect",
+      "device.left-slingshot.effect",
+      "device.on-ramp-and-jet-bumper-flashers.emitter",
+      "device.right-jet-bumper.effect",
+      "device.right-ramp-1-flasher.emitter",
+      "device.right-ramp-2-flasher.emitter",
+      "device.right-ramp-3-flashers.emitter.1",
+      "device.right-ramp-3-flashers.emitter.2",
+      "device.right-slingshot.effect",
+      "device.top-ball-popper.effect",
+      "device.top-jet-bumper.effect",
+      "lamp.matrix-32.emitter",
+      "lamp.matrix-41.emitter",
+      "lamp.matrix-42.emitter",
+      "lamp.matrix-43.emitter",
+      "lamp.matrix-49.emitter",
+      "lamp.matrix-57.emitter",
+      "switch.matrix-19.sensor",
+      "switch.matrix-20.sensor",
+      "switch.matrix-21.sensor",
+      "switch.matrix-22.sensor",
+      "switch.matrix-23.sensor",
+      "switch.matrix-24.sensor",
+      "switch.matrix-27.sensor",
+      "switch.matrix-28.sensor",
+      "switch.matrix-29.sensor",
+      "switch.matrix-30.sensor",
+      "switch.matrix-31.sensor",
+      "switch.matrix-32.sensor",
+      "switch.matrix-37.sensor",
+      "switch.matrix-41.sensor",
+      "switch.matrix-43.sensor",
+      "switch.matrix-44.sensor",
+      "switch.matrix-45.sensor",
+      "switch.matrix-46.sensor",
+      "switch.matrix-52.sensor",
+      "switch.matrix-53.sensor",
+      "switch.matrix-54.sensor"
+    ],
+    "extrapolated": {
+      "device.lower-playfield-g-i-relay.emitter.13": "two boards agree within 0.0004; board-1-top: 0.0036 beyond its controls, 2 controls held out over 0.1125, worst error 0.0053; board-2-underside-front: 0.0204 beyond its controls, 2 controls held out over 0.0755, worst error 0.0052",
+      "device.lower-playfield-g-i-relay.emitter.14": "two boards agree within 0.0054; board-1-underside-middle: 0.0197 beyond its controls, 6 controls held out over 0.0755, worst error 0.0047; board-2-underside-middle: 0.0191 beyond its controls, 5 controls held out over 0.0389, worst error 0.0038",
+      "device.lower-playfield-g-i-relay.emitter.16": "two boards agree within 0.0054; board-1-top: 0.0041 beyond its controls, 2 controls held out over 0.1031, worst error 0.0037; board-2-underside-middle: 0.0523 beyond its controls, 2 controls held out over 0.1174, worst error 0.0063",
+      "device.lower-playfield-g-i-relay.emitter.18": "two boards agree within 0.002; board-1-top: 0.0004 beyond its controls, 2 controls held out over 0.1015, worst error 0.002; board-2-underside-middle: 0.0067 beyond its controls, 2 controls held out over 0.1661, worst error 0.0051",
+      "device.lower-playfield-g-i-relay.emitter.3": "two boards agree within 0.0019; board-1-top: 0.0061 beyond its controls, 2 controls held out over 0.1125, worst error 0.0053; board-6-underside: 0.004 beyond its controls, 2 controls held out over 0.0568, worst error 0.0029",
+      "device.lower-playfield-g-i-relay.emitter.4": "two boards agree within 0.0015; board-1-top: 0.0012 beyond its controls, 2 controls held out over 0.1486, worst error 0.0029; board-2-underside-middle: 0.0163 beyond its controls, 2 controls held out over 0.0809, worst error 0.0042",
+      "device.upper-playfield-g-i-relay.emitter.13": "two boards agree within 0.0009; board-1-top: 0.0139 beyond its controls, 2 controls held out over 0.1031, worst error 0.0036; board-6-underside: 0.0148 beyond its controls, 2 controls held out over 0.1031, worst error 0.005",
+      "device.upper-playfield-g-i-relay.emitter.8": "two boards agree within 0.0049; board-1-rear-second-view: 0.0907 beyond its controls, 2 controls held out over 0.1926, worst error 0.0035; board-6-underside: 0.0368 beyond its controls, 2 controls held out over 0.2103, worst error 0.0035",
+      "switch.matrix-16.sensor": "two boards agree within 0.0038; board-1-top: 0.1161 beyond its controls, 7 controls held out over 0.2783, worst error 0.0046; board-6-underside: 0.0376 beyond its controls, 7 controls held out over 0.0813, worst error 0.0021",
+      "switch.matrix-17.sensor": "two boards agree within 0.004; board-1-top: 0.103 beyond its controls, 6 controls held out over 0.275, worst error 0.004; board-6-underside: 0.0477 beyond its controls, 5 controls held out over 0.1484, worst error 0.0036"
     },
-    {
-      "address": 27,
-      "group": "pinmame.output.solenoid",
-      "placed": 1,
-      "printed_quantity": 2,
-      "reason": "the table models one dome (beside the top jet bumper and spinner, where callout 03C leads); the second bulb has no drawn or modelled location"
-    }
-  ],
-  "placement_count": 154,
+    "not_used_as_checks": [],
+    "placed_with": {
+      "device.outhole-kicker.effect": "switch.matrix-10.sensor",
+      "switch.matrix-40.sensor": "device.bottom-ball-popper.effect"
+    },
+    "register": {
+      "limit": 0.02,
+      "pages": {
+        "board-1-rear-first-view": {
+          "controls": 10,
+          "leave_one_out_max": 0.01,
+          "residual_max": 0.0041
+        },
+        "board-1-rear-second-view": {
+          "controls": 14,
+          "leave_one_out_max": 0.0064,
+          "residual_max": 0.0042
+        },
+        "board-1-top": {
+          "controls": 28,
+          "leave_one_out_max": 0.0059,
+          "residual_max": 0.0055
+        },
+        "board-1-underside-front": {
+          "controls": 21,
+          "leave_one_out_max": 0.011,
+          "residual_max": 0.0058
+        },
+        "board-1-underside-middle": {
+          "controls": 28,
+          "leave_one_out_max": 0.0059,
+          "residual_max": 0.0055
+        },
+        "board-1-underside-rear": {
+          "controls": 18,
+          "leave_one_out_max": 0.0054,
+          "residual_max": 0.0048
+        },
+        "board-2-underside-front": {
+          "controls": 20,
+          "leave_one_out_max": 0.0062,
+          "residual_max": 0.0041
+        },
+        "board-2-underside-middle": {
+          "controls": 26,
+          "leave_one_out_max": 0.0064,
+          "residual_max": 0.0057
+        },
+        "board-2-underside-right": {
+          "controls": 13,
+          "leave_one_out_max": 0.0098,
+          "residual_max": 0.0037
+        },
+        "board-3-rear": {
+          "controls": 8,
+          "leave_one_out_max": 0.0024,
+          "residual_max": 0.0015
+        },
+        "board-4-underside-rear": {
+          "controls": 10,
+          "leave_one_out_max": 0.0026,
+          "residual_max": 0.0008
+        },
+        "board-6-underside": {
+          "controls": 52,
+          "leave_one_out_max": 0.0111,
+          "residual_max": 0.0099
+        },
+        "board-6-underside-rear": {
+          "controls": 21,
+          "leave_one_out_max": 0.0095,
+          "residual_max": 0.0076
+        },
+        "scan": {
+          "controls": 0
+        }
+      },
+      "positions": {
+        "device.california-fault.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "board-1-rear-first-view"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "board-1-rear-second-view"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "slot-5",
+          "x": 0.542,
+          "y": 0.066
+        },
+        "device.captive-ball-flasher.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0042,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0095,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0057,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-right-yellow-trapezoid",
+          "x": 0.707,
+          "y": 0.577
+        },
+        "device.center-ramp-1-and-building-flashers.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0171,
+              "page": "board-1-rear-first-view"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0108,
+              "page": "board-3-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "board-1-rear-second-view",
+          "read": "lamp-socket-mouth",
+          "x": 0.599,
+          "y": 0.173
+        },
+        "device.center-ramp-2-and-spinner-flashers.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0072,
+              "page": "board-1-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-3000-upper",
+          "x": 0.291,
+          "y": 0.223
+        },
+        "device.jackpot-and-sun-flashers.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0067,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0133,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0125,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0082,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-JACK",
+          "x": 0.482,
+          "y": 0.469
+        },
+        "device.jackpot-and-sun-flashers.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0057,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0055,
+              "page": "board-2-underside-right"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.003,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-sun",
+          "x": 0.458,
+          "y": 0.536
+        },
+        "device.lower-playfield-g-i-relay.emitter.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0011,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0027,
+              "page": "board-1-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-34",
+          "x": 0.73,
+          "y": 0.492
+        },
+        "device.lower-playfield-g-i-relay.emitter.10": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0037,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0122,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0089,
+              "page": "board-2-underside-right"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0012,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-43",
+          "x": 0.839,
+          "y": 0.641
+        },
+        "device.lower-playfield-g-i-relay.emitter.11": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.003,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0012,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-35",
+          "x": 0.842,
+          "y": 0.502
+        },
+        "device.lower-playfield-g-i-relay.emitter.12": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0035,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0015,
+              "page": "board-1-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-33",
+          "x": 0.757,
+          "y": 0.462
+        },
+        "device.lower-playfield-g-i-relay.emitter.13": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0019,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0014,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0032,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0017,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0096,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0008,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0004,
+            "pages": {
+              "board-1-top": {
+                "beyond_hull": 0.0036,
+                "held_out": 2,
+                "hold_out_distance": 0.1125,
+                "worst_held_out_error": 0.0053
+              },
+              "board-2-underside-front": {
+                "beyond_hull": 0.0204,
+                "held_out": 2,
+                "hold_out_distance": 0.0755,
+                "worst_held_out_error": 0.0052
+              }
+            }
+          },
+          "page": "scan",
+          "read": "hole-56",
+          "x": 0.694,
+          "y": 0.822
+        },
+        "device.lower-playfield-g-i-relay.emitter.14": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0011,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0023,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0021,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0002,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.004,
+              "page": "board-2-underside-middle"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0054,
+            "pages": {
+              "board-1-underside-middle": {
+                "beyond_hull": 0.0197,
+                "held_out": 6,
+                "hold_out_distance": 0.0755,
+                "worst_held_out_error": 0.0047
+              },
+              "board-2-underside-middle": {
+                "beyond_hull": 0.0191,
+                "held_out": 5,
+                "hold_out_distance": 0.0389,
+                "worst_held_out_error": 0.0038
+              }
+            }
+          },
+          "page": "scan",
+          "read": "hole-50",
+          "x": 0.221,
+          "y": 0.824
+        },
+        "device.lower-playfield-g-i-relay.emitter.15": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0039,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0034,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0039,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-32",
+          "x": 0.221,
+          "y": 0.448
+        },
+        "device.lower-playfield-g-i-relay.emitter.16": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0016,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0008,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0071,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0039,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0014,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0054,
+            "pages": {
+              "board-1-top": {
+                "beyond_hull": 0.0041,
+                "held_out": 2,
+                "hold_out_distance": 0.1031,
+                "worst_held_out_error": 0.0037
+              },
+              "board-2-underside-middle": {
+                "beyond_hull": 0.0523,
+                "held_out": 2,
+                "hold_out_distance": 0.1174,
+                "worst_held_out_error": 0.0063
+              }
+            }
+          },
+          "page": "scan",
+          "read": "hole-29",
+          "x": 0.062,
+          "y": 0.408
+        },
+        "device.lower-playfield-g-i-relay.emitter.17": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0059,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0026,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-31",
+          "x": 0.226,
+          "y": 0.427
+        },
+        "device.lower-playfield-g-i-relay.emitter.18": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0012,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.001,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0064,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0016,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0098,
+              "page": "board-2-underside-right"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.002,
+            "pages": {
+              "board-1-top": {
+                "beyond_hull": 0.0004,
+                "held_out": 2,
+                "hold_out_distance": 0.1015,
+                "worst_held_out_error": 0.002
+              },
+              "board-2-underside-middle": {
+                "beyond_hull": 0.0067,
+                "held_out": 2,
+                "hold_out_distance": 0.1661,
+                "worst_held_out_error": 0.0051
+              }
+            }
+          },
+          "page": "scan",
+          "read": "hole-30",
+          "x": 0.062,
+          "y": 0.461
+        },
+        "device.lower-playfield-g-i-relay.emitter.19": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0059,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0012,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0062,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0019,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-46",
+          "x": 0.113,
+          "y": 0.762
+        },
+        "device.lower-playfield-g-i-relay.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0036,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.011,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0023,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.004,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0005,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-44",
+          "x": 0.863,
+          "y": 0.653
+        },
+        "device.lower-playfield-g-i-relay.emitter.3": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0018,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0052,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0024,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0042,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0134,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0008,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0019,
+            "pages": {
+              "board-1-top": {
+                "beyond_hull": 0.0061,
+                "held_out": 2,
+                "hold_out_distance": 0.1125,
+                "worst_held_out_error": 0.0053
+              },
+              "board-6-underside": {
+                "beyond_hull": 0.004,
+                "held_out": 2,
+                "hold_out_distance": 0.0568,
+                "worst_held_out_error": 0.0029
+              }
+            }
+          },
+          "page": "scan",
+          "read": "hole-55",
+          "x": 0.769,
+          "y": 0.798
+        },
+        "device.lower-playfield-g-i-relay.emitter.4": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0018,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0022,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0017,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0017,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0024,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0015,
+            "pages": {
+              "board-1-top": {
+                "beyond_hull": 0.0012,
+                "held_out": 2,
+                "hold_out_distance": 0.1486,
+                "worst_held_out_error": 0.0029
+              },
+              "board-2-underside-middle": {
+                "beyond_hull": 0.0163,
+                "held_out": 2,
+                "hold_out_distance": 0.0809,
+                "worst_held_out_error": 0.0042
+              }
+            }
+          },
+          "page": "scan",
+          "read": "hole-49",
+          "x": 0.156,
+          "y": 0.804
+        },
+        "device.lower-playfield-g-i-relay.emitter.5": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0013,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0144,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0051,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0137,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0046,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0093,
+              "page": "board-2-underside-right"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-41",
+          "x": 0.089,
+          "y": 0.634
+        },
+        "device.lower-playfield-g-i-relay.emitter.6": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.002,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0049,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-48",
+          "x": 0.244,
+          "y": 0.77
+        },
+        "device.lower-playfield-g-i-relay.emitter.7": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0028,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0028,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0011,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.008,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-54",
+          "x": 0.668,
+          "y": 0.77
+        },
+        "device.lower-playfield-g-i-relay.emitter.8": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0011,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "board-2-underside-right"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-38",
+          "x": 0.092,
+          "y": 0.575
+        },
+        "device.lower-playfield-g-i-relay.emitter.9": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0103,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0015,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0013,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0029,
+              "page": "board-2-underside-right"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-40",
+          "x": 0.108,
+          "y": 0.622
+        },
+        "device.on-ramp-and-jet-bumper-flashers.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0016,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0183,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0183,
+              "page": "board-4-underside-rear"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0091,
+              "page": "board-6-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-3000-lower",
+          "x": 0.189,
+          "y": 0.295
+        },
+        "device.upper-playfield-g-i-relay.emitter.1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0018,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0009,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.004,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-27",
+          "x": 0.846,
+          "y": 0.423
+        },
+        "device.upper-playfield-g-i-relay.emitter.10": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0007,
+              "page": "board-1-top"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-16",
+          "x": 0.487,
+          "y": 0.251
+        },
+        "device.upper-playfield-g-i-relay.emitter.11": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0026,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0016,
+              "page": "board-1-rear-first-view"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "board-1-rear-second-view"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-14",
+          "x": 0.712,
+          "y": 0.174
+        },
+        "device.upper-playfield-g-i-relay.emitter.12": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "board-1-rear-first-view"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0045,
+              "page": "board-1-rear-second-view"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-7",
+          "x": 0.681,
+          "y": 0.022
+        },
+        "device.upper-playfield-g-i-relay.emitter.13": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0016,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0045,
+              "page": "board-1-rear-first-view"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0015,
+              "page": "board-1-rear-second-view"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.002,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0009,
+            "pages": {
+              "board-1-top": {
+                "beyond_hull": 0.0139,
+                "held_out": 2,
+                "hold_out_distance": 0.1031,
+                "worst_held_out_error": 0.0036
+              },
+              "board-6-underside": {
+                "beyond_hull": 0.0148,
+                "held_out": 2,
+                "hold_out_distance": 0.1031,
+                "worst_held_out_error": 0.005
+              }
+            }
+          },
+          "page": "scan",
+          "read": "hole-2",
+          "x": 0.053,
+          "y": 0.13
+        },
+        "device.upper-playfield-g-i-relay.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0111,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0045,
+              "page": "board-1-rear-second-view"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "board-6-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0028,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-18",
+          "x": 0.67,
+          "y": 0.253
+        },
+        "device.upper-playfield-g-i-relay.emitter.3": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0013,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0016,
+              "page": "board-1-rear-first-view"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "board-1-rear-second-view"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.003,
+              "page": "board-6-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0023,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-10",
+          "x": 0.698,
+          "y": 0.085
+        },
+        "device.upper-playfield-g-i-relay.emitter.5": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0012,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0111,
+              "page": "board-6-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0095,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-4",
+          "x": 0.196,
+          "y": 0.098
+        },
+        "device.upper-playfield-g-i-relay.emitter.6": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0002,
+              "page": "board-1-top"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-17",
+          "x": 0.511,
+          "y": 0.266
+        },
+        "device.upper-playfield-g-i-relay.emitter.7": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0083,
+              "page": "board-6-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0075,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-5",
+          "x": 0.324,
+          "y": 0.078
+        },
+        "device.upper-playfield-g-i-relay.emitter.8": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0053,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0007,
+              "page": "board-1-rear-first-view"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0034,
+              "page": "board-1-rear-second-view"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.004,
+              "page": "board-6-underside"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0034,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0049,
+            "pages": {
+              "board-1-rear-second-view": {
+                "beyond_hull": 0.0907,
+                "held_out": 2,
+                "hold_out_distance": 0.1926,
+                "worst_held_out_error": 0.0035
+              },
+              "board-6-underside": {
+                "beyond_hull": 0.0368,
+                "held_out": 2,
+                "hold_out_distance": 0.2103,
+                "worst_held_out_error": 0.0035
+              }
+            }
+          },
+          "page": "scan",
+          "read": "hole-11",
+          "x": 0.94,
+          "y": 0.13
+        },
+        "device.upper-playfield-g-i-relay.emitter.9": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0012,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0036,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0036,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-25",
+          "x": 0.824,
+          "y": 0.339
+        },
+        "lamp.matrix-1.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0016,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0051,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0071,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0082,
+              "page": "board-2-underside-middle"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-25K",
+          "x": 0.539,
+          "y": 0.73
+        },
+        "lamp.matrix-10.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.002,
+              "page": "board-2-underside-middle"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-3X",
+          "x": 0.385,
+          "y": 0.803
+        },
+        "lamp.matrix-11.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0012,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0037,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0028,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0031,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0015,
+              "page": "board-2-underside-middle"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-4X",
+          "x": 0.456,
+          "y": 0.807
+        },
+        "lamp.matrix-12.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0015,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0005,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0026,
+              "page": "board-2-underside-middle"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-5X",
+          "x": 0.528,
+          "y": 0.803
+        },
+        "lamp.matrix-13.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0012,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0035,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0057,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0012,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0011,
+              "page": "board-2-underside-middle"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-bonus-right-extra-ball",
+          "x": 0.592,
+          "y": 0.786
+        },
+        "lamp.matrix-14.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0015,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0028,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0011,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0031,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "board-2-underside-middle"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-bonus-top",
+          "x": 0.455,
+          "y": 0.777
+        },
+        "lamp.matrix-15.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0068,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0057,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-zone-arrow-lower-left",
+          "x": 0.213,
+          "y": 0.668
+        },
+        "lamp.matrix-16.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-special-left",
+          "x": 0.065,
+          "y": 0.688
+        },
+        "lamp.matrix-2.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0036,
+              "page": "board-1-underside-middle"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-50K",
+          "x": 0.571,
+          "y": 0.701
+        },
+        "lamp.matrix-26.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0089,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0052,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-zone-arrow-mid-right-1",
+          "x": 0.651,
+          "y": 0.518
+        },
+        "lamp.matrix-27.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0061,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0047,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-zone-arrow-mid-right-2",
+          "x": 0.671,
+          "y": 0.54
+        },
+        "lamp.matrix-28.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0076,
+              "page": "board-1-top"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-right-blue-trapezoid",
+          "x": 0.773,
+          "y": 0.583
+        },
+        "lamp.matrix-29.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0081,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.005,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-zone-arrow-lower-right",
+          "x": 0.681,
+          "y": 0.668
+        },
+        "lamp.matrix-3.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0035,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.009,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0016,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0039,
+              "page": "board-2-underside-right"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-100K",
+          "x": 0.603,
+          "y": 0.671
+        },
+        "lamp.matrix-30.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0026,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-light-spinner",
+          "x": 0.799,
+          "y": 0.676
+        },
+        "lamp.matrix-31.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-special-right",
+          "x": 0.865,
+          "y": 0.704
+        },
+        "lamp.matrix-33.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0063,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0093,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0071,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0072,
+              "page": "board-2-underside-middle"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-ramp-miles-8",
+          "x": 0.383,
+          "y": 0.729
+        },
+        "lamp.matrix-34.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0101,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0126,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.008,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0068,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0049,
+              "page": "board-2-underside-right"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-ramp-miles-7",
+          "x": 0.36,
+          "y": 0.703
+        },
+        "lamp.matrix-35.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0085,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0059,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0044,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0058,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0011,
+              "page": "board-2-underside-right"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-ramp-miles-6",
+          "x": 0.334,
+          "y": 0.677
+        },
+        "lamp.matrix-36.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0027,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0034,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "board-2-underside-right"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-ramp-miles-5",
+          "x": 0.309,
+          "y": 0.65
+        },
+        "lamp.matrix-37.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0027,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "board-2-underside-right"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-ramp-miles-4",
+          "x": 0.284,
+          "y": 0.622
+        },
+        "lamp.matrix-38.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0007,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0058,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0046,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0016,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0041,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0092,
+              "page": "board-2-underside-right"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0069,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-ramp-miles-3",
+          "x": 0.218,
+          "y": 0.619
+        },
+        "lamp.matrix-39.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0041,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0071,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0048,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.004,
+              "page": "board-2-underside-right"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-ramp-miles-1",
+          "x": 0.254,
+          "y": 0.593
+        },
+        "lamp.matrix-4.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0011,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0043,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0102,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0054,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "board-2-underside-right"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-150K",
+          "x": 0.635,
+          "y": 0.642
+        },
+        "lamp.matrix-40.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0015,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0052,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0078,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0064,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0007,
+              "page": "board-2-underside-right"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-ramp-miles-2",
+          "x": 0.326,
+          "y": 0.599
+        },
+        "lamp.matrix-44.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0067,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0082,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-JACK",
+          "x": 0.482,
+          "y": 0.469
+        },
+        "lamp.matrix-45.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0039,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0143,
+              "page": "board-1-underside-middle"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-ramp-row-middle",
+          "x": 0.584,
+          "y": 0.444
+        },
+        "lamp.matrix-46.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0066,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0072,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0138,
+              "page": "board-1-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-MILLION",
+          "x": 0.671,
+          "y": 0.421
+        },
+        "lamp.matrix-47.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0091,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0058,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0087,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0108,
+              "page": "board-2-underside-middle"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-red-lane-yellow-lower",
+          "x": 0.54,
+          "y": 0.4
+        },
+        "lamp.matrix-48.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0059,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0114,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0096,
+              "page": "board-1-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-red-lane-yellow-upper",
+          "x": 0.559,
+          "y": 0.35
+        },
+        "lamp.matrix-5.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0053,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0046,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0106,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0063,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0043,
+              "page": "board-2-underside-middle"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.004,
+              "page": "board-2-underside-right"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-200K",
+          "x": 0.667,
+          "y": 0.613
+        },
+        "lamp.matrix-50.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0043,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.003,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-zone-arrow-mid-left-2",
+          "x": 0.292,
+          "y": 0.522
+        },
+        "lamp.matrix-51.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-arrow-trapezoid-mid-left",
+          "x": 0.347,
+          "y": 0.489
+        },
+        "lamp.matrix-52.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0077,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-zone-arrow-mid-left-1",
+          "x": 0.326,
+          "y": 0.444
+        },
+        "lamp.matrix-53.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0073,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0104,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0056,
+              "page": "board-2-underside-middle"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-zone-arrow-upper-1",
+          "x": 0.623,
+          "y": 0.358
+        },
+        "lamp.matrix-54.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.005,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "board-6-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0051,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-upper-right-red-trapezoid-bottom",
+          "x": 0.689,
+          "y": 0.322
+        },
+        "lamp.matrix-55.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0016,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "board-6-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0059,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-upper-right-red-trapezoid-top",
+          "x": 0.715,
+          "y": 0.278
+        },
+        "lamp.matrix-56.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0065,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0123,
+              "page": "board-1-underside-rear"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0045,
+              "page": "board-2-underside-middle"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-zone-arrow-upper-2",
+          "x": 0.667,
+          "y": 0.366
+        },
+        "lamp.matrix-6.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0042,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0057,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-right-yellow-trapezoid",
+          "x": 0.707,
+          "y": 0.577
+        },
+        "lamp.matrix-7.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0083,
+              "page": "board-1-rear-second-view"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-3000-upper",
+          "x": 0.291,
+          "y": 0.223
+        },
+        "lamp.matrix-8.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0016,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0017,
+              "page": "board-1-rear-second-view"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0091,
+              "page": "board-6-underside"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "board-6-underside-rear"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-3000-lower",
+          "x": 0.189,
+          "y": 0.295
+        },
+        "lamp.matrix-9.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0136,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0033,
+              "page": "board-1-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0034,
+              "page": "board-1-underside-middle"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "board-2-underside-front"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0035,
+              "page": "board-2-underside-middle"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "insert-2X",
+          "x": 0.319,
+          "y": 0.786
+        },
+        "switch.matrix-14.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0004,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "slot-23",
+          "x": 0.733,
+          "y": 0.743
+        },
+        "switch.matrix-15.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0006,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "slot-24",
+          "x": 0.799,
+          "y": 0.735
+        },
+        "switch.matrix-16.sensor": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0049,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0027,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0038,
+            "pages": {
+              "board-1-top": {
+                "beyond_hull": 0.1161,
+                "held_out": 7,
+                "hold_out_distance": 0.2783,
+                "worst_held_out_error": 0.0046
+              },
+              "board-6-underside": {
+                "beyond_hull": 0.0376,
+                "held_out": 7,
+                "hold_out_distance": 0.0813,
+                "worst_held_out_error": 0.0021
+              }
+            }
+          },
+          "page": "scan",
+          "read": "slot-25",
+          "x": 0.864,
+          "y": 0.757
+        },
+        "switch.matrix-17.sensor": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0021,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0029,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.004,
+            "pages": {
+              "board-1-top": {
+                "beyond_hull": 0.103,
+                "held_out": 6,
+                "hold_out_distance": 0.275,
+                "worst_held_out_error": 0.004
+              },
+              "board-6-underside": {
+                "beyond_hull": 0.0477,
+                "held_out": 5,
+                "hold_out_distance": 0.1484,
+                "worst_held_out_error": 0.0036
+              }
+            }
+          },
+          "page": "scan",
+          "read": "slot-19",
+          "x": 0.065,
+          "y": 0.774
+        },
+        "switch.matrix-18.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0015,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "slot-20",
+          "x": 0.165,
+          "y": 0.744
+        },
+        "switch.matrix-33.sensor": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0063,
+              "page": "board-1-rear-first-view"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0034,
+              "page": "board-1-rear-second-view"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "slot-2",
+          "x": 0.142,
+          "y": 0.145
+        },
+        "switch.matrix-34.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0076,
+              "page": "board-1-rear-second-view"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "slot-3",
+          "x": 0.246,
+          "y": 0.113
+        },
+        "switch.matrix-35.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0012,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0035,
+              "page": "board-1-rear-second-view"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "slot-1",
+          "x": 0.142,
+          "y": 0.085
+        },
+        "switch.matrix-36.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "board-1-rear-second-view"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "slot-4",
+          "x": 0.374,
+          "y": 0.091
+        },
+        "switch.matrix-55.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-45",
+          "x": 0.235,
+          "y": 0.719
+        },
+        "switch.matrix-55.sensor.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0008,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-47",
+          "x": 0.262,
+          "y": 0.761
+        },
+        "switch.matrix-56.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-52",
+          "x": 0.673,
+          "y": 0.719
+        },
+        "switch.matrix-56.sensor.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0037,
+              "page": "board-1-top"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "board-6-underside"
+            }
+          ],
+          "enclosed": true,
+          "page": "scan",
+          "read": "hole-53",
+          "x": 0.647,
+          "y": 0.76
+        }
+      }
+    },
+    "register_offsets": {
+      "device.california-fault.effect": 0.0,
+      "device.captive-ball-flasher.emitter.2": 0.0,
+      "device.center-ramp-1-and-building-flashers.emitter.2": 0.0,
+      "device.center-ramp-2-and-spinner-flashers.emitter.2": 0.0,
+      "device.jackpot-and-sun-flashers.emitter": 0.004,
+      "device.jackpot-and-sun-flashers.emitter.2": 0.0,
+      "device.lower-playfield-g-i-relay.emitter.1": 0.003,
+      "device.lower-playfield-g-i-relay.emitter.10": 0.001,
+      "device.lower-playfield-g-i-relay.emitter.11": 0.001,
+      "device.lower-playfield-g-i-relay.emitter.12": 0.0,
+      "device.lower-playfield-g-i-relay.emitter.13": 0.004,
+      "device.lower-playfield-g-i-relay.emitter.14": 0.0,
+      "device.lower-playfield-g-i-relay.emitter.15": 0.001,
+      "device.lower-playfield-g-i-relay.emitter.16": 0.001,
+      "device.lower-playfield-g-i-relay.emitter.17": 0.001,
+      "device.lower-playfield-g-i-relay.emitter.18": 0.001,
+      "device.lower-playfield-g-i-relay.emitter.19": 0.0,
+      "device.lower-playfield-g-i-relay.emitter.2": 0.001,
+      "device.lower-playfield-g-i-relay.emitter.3": 0.008,
+      "device.lower-playfield-g-i-relay.emitter.4": 0.001,
+      "device.lower-playfield-g-i-relay.emitter.5": 0.001,
+      "device.lower-playfield-g-i-relay.emitter.6": 0.002,
+      "device.lower-playfield-g-i-relay.emitter.7": 0.001,
+      "device.lower-playfield-g-i-relay.emitter.8": 0.001,
+      "device.lower-playfield-g-i-relay.emitter.9": 0.001,
+      "device.on-ramp-and-jet-bumper-flashers.emitter.2": 0.0,
+      "device.upper-playfield-g-i-relay.emitter.1": 0.0,
+      "device.upper-playfield-g-i-relay.emitter.10": 0.001,
+      "device.upper-playfield-g-i-relay.emitter.11": 0.001,
+      "device.upper-playfield-g-i-relay.emitter.12": 0.0,
+      "device.upper-playfield-g-i-relay.emitter.13": 0.001,
+      "device.upper-playfield-g-i-relay.emitter.2": 0.001,
+      "device.upper-playfield-g-i-relay.emitter.3": 0.001,
+      "device.upper-playfield-g-i-relay.emitter.5": 0.0,
+      "device.upper-playfield-g-i-relay.emitter.6": 0.001,
+      "device.upper-playfield-g-i-relay.emitter.7": 0.0,
+      "device.upper-playfield-g-i-relay.emitter.8": 0.001,
+      "device.upper-playfield-g-i-relay.emitter.9": 0.001,
+      "lamp.matrix-1.emitter": 0.004,
+      "lamp.matrix-10.emitter": 0.004,
+      "lamp.matrix-11.emitter": 0.007,
+      "lamp.matrix-12.emitter": 0.005,
+      "lamp.matrix-13.emitter": 0.004,
+      "lamp.matrix-14.emitter": 0.003,
+      "lamp.matrix-15.emitter": 0.012,
+      "lamp.matrix-16.emitter": 0.003,
+      "lamp.matrix-2.emitter": 0.002,
+      "lamp.matrix-26.emitter": 0.001,
+      "lamp.matrix-27.emitter": 0.002,
+      "lamp.matrix-28.emitter": 0.004,
+      "lamp.matrix-29.emitter": 0.013,
+      "lamp.matrix-3.emitter": 0.003,
+      "lamp.matrix-30.emitter": 0.002,
+      "lamp.matrix-31.emitter": 0.003,
+      "lamp.matrix-33.emitter": 0.004,
+      "lamp.matrix-34.emitter": 0.003,
+      "lamp.matrix-35.emitter": 0.003,
+      "lamp.matrix-36.emitter": 0.001,
+      "lamp.matrix-37.emitter": 0.003,
+      "lamp.matrix-38.emitter": 0.004,
+      "lamp.matrix-39.emitter": 0.005,
+      "lamp.matrix-4.emitter": 0.003,
+      "lamp.matrix-40.emitter": 0.004,
+      "lamp.matrix-44.emitter": 0.005,
+      "lamp.matrix-45.emitter": 0.005,
+      "lamp.matrix-46.emitter": 0.002,
+      "lamp.matrix-47.emitter": 0.006,
+      "lamp.matrix-48.emitter": 0.006,
+      "lamp.matrix-5.emitter": 0.002,
+      "lamp.matrix-50.emitter": 0.004,
+      "lamp.matrix-51.emitter": 0.004,
+      "lamp.matrix-52.emitter": 0.006,
+      "lamp.matrix-53.emitter": 0.003,
+      "lamp.matrix-54.emitter": 0.004,
+      "lamp.matrix-55.emitter": 0.004,
+      "lamp.matrix-56.emitter": 0.005,
+      "lamp.matrix-6.emitter": 0.004,
+      "lamp.matrix-7.emitter": 0.002,
+      "lamp.matrix-8.emitter": 0.004,
+      "lamp.matrix-9.emitter": 0.005,
+      "switch.matrix-14.sensor": 0.001,
+      "switch.matrix-15.sensor": 0.001,
+      "switch.matrix-16.sensor": 0.001,
+      "switch.matrix-17.sensor": 0.0,
+      "switch.matrix-18.sensor": 0.001,
+      "switch.matrix-33.sensor": 0.001,
+      "switch.matrix-34.sensor": 0.001,
+      "switch.matrix-35.sensor": 0.001,
+      "switch.matrix-36.sensor": 0.001,
+      "switch.matrix-55.sensor": 0.0,
+      "switch.matrix-55.sensor.2": 0.0,
+      "switch.matrix-56.sensor": 0.0,
+      "switch.matrix-56.sensor.2": 0.0
+    },
+    "register_seed": "tools/seeds/williams/earthshaker-1989-photo-register.json",
+    "register_seed_sha256": "c5b6d182190531b05e772a08026602310ea6d725d7cbb3097732e4f8fe0b4fce",
+    "stability": {
+      "bottom popper entry switch": {
+        "highest": -70,
+        "lowest": -103,
+        "mixed": 0.005,
+        "read_error_pixels": 3.0,
+        "worst": 0.009
+      },
+      "fault switch": {
+        "highest": -83,
+        "lowest": -91,
+        "mixed": 0.003,
+        "read_error_pixels": 2.2,
+        "worst": 0.005
+      },
+      "outhole switch lever": {
+        "highest": 54,
+        "lowest": -2,
+        "mixed": 0.056,
+        "read_error_pixels": 1.0,
+        "worst": 0.057
+      },
+      "shooter lane switch foot screw": {
+        "highest": 28,
+        "lowest": 4,
+        "mixed": 0.049,
+        "read_error_pixels": 1.0,
+        "worst": 0.051
+      },
+      "subway switch lever": {
+        "highest": -68,
+        "lowest": -75,
+        "mixed": 0.003,
+        "read_error_pixels": 2.2,
+        "worst": 0.005
+      },
+      "trough switch 1 wire": {
+        "highest": 30,
+        "lowest": -10,
+        "mixed": 0.007,
+        "read_error_pixels": 2.2,
+        "worst": 0.01
+      },
+      "trough switch 2 wire": {
+        "highest": 32,
+        "lowest": -5,
+        "mixed": 0.006,
+        "read_error_pixels": 1.0,
+        "worst": 0.008
+      },
+      "trough switch 3 wire": {
+        "highest": 35,
+        "lowest": -8,
+        "mixed": 0.007,
+        "read_error_pixels": 1.0,
+        "worst": 0.007
+      },
+      "window 1": {
+        "highest": 81,
+        "lowest": 66,
+        "mixed": 0.013,
+        "read_error_pixels": 1.9,
+        "worst": 0.014
+      },
+      "window 2": {
+        "highest": 84,
+        "lowest": 70,
+        "mixed": 0.017,
+        "read_error_pixels": 1.5,
+        "worst": 0.018
+      },
+      "window 3": {
+        "highest": 84,
+        "lowest": 73,
+        "mixed": 0.019,
+        "read_error_pixels": 1.0,
+        "worst": 0.02
+      },
+      "window 4": {
+        "highest": 125,
+        "lowest": 110,
+        "mixed": 0.014,
+        "read_error_pixels": 1.1,
+        "worst": 0.015
+      },
+      "window 5": {
+        "highest": 125,
+        "lowest": 113,
+        "mixed": 0.017,
+        "read_error_pixels": 1.5,
+        "worst": 0.019
+      },
+      "window 6": {
+        "highest": 125,
+        "lowest": 115,
+        "mixed": 0.019,
+        "read_error_pixels": 1.0,
+        "worst": 0.02
+      },
+      "window 7": {
+        "highest": 168,
+        "lowest": 153,
+        "mixed": 0.015,
+        "read_error_pixels": 1.2,
+        "worst": 0.016
+      },
+      "window 8": {
+        "highest": 167,
+        "lowest": 154,
+        "mixed": 0.017,
+        "read_error_pixels": 1.2,
+        "worst": 0.018
+      },
+      "window 9": {
+        "highest": 166,
+        "lowest": 155,
+        "mixed": 0.019,
+        "read_error_pixels": 1.2,
+        "worst": 0.02
+      }
+    },
+    "stability_terms": "Reads moved by the distance between the two readers' reads, at least one pixel, all at once in the worst directions, with every photograph's lens 5 percent longer or shorter and with or without distortion, in every combination; mixed takes every mixture of the two readings. Tried as well, with moves that differ from the ones in the table: one lens for all photographs of one owner, and lenses as far from the best one as the controls allow (lens_range controls), which are focal lengths from 0.5 to 1.05 lengths of the picture's long side; the lower end of board 7's range is the shortest ordinary lens and not set by its controls. There too, no part passed its limit, 0.02 for a part without a table object and 0.07 for the two that check one: the windows and the bottom popper entry switch moved by 0.02 at most."
+  },
+  "placement_count": 159,
   "projections": [
     {
-      "address": 25,
+      "address": 10,
       "group": "pinmame.input.switch",
-      "reason": "Building Height 1 is an optotransistor on the prototype Bldg Positioner Bd (p/o C-12406), which no retained source draws; it is anchored at the Institute building it senses. The anchor is the InstituteBackWall primitive's origin, which the building's baked meshes share, not a sensor position, so the placement is observed only."
-    },
-    {
-      "address": 26,
-      "group": "pinmame.input.switch",
-      "reason": "Building Height 2 shares switch 25's anchor for the same reason."
+      "reason": "Placed at the retained table object Kicker.sw10, the drain. On four photographs of the underside the switch's lever bends over the closed end of the outhole slot, about 0.055 to the right of it."
     },
     {
       "address": 37,
       "group": "pinmame.input.switch",
       "reason": "The Top Ball Popper switch (A-11658) sits in the popper assembly under its cap; anchored at the retained TopVUK kicker, which the script closes 37 from."
+    },
+    {
+      "address": 38,
+      "group": "pinmame.input.switch",
+      "reason": "A micro-switch on a bent bracket on the clear plastic subway, wired WHT-BLU and GRN-BLK on two photographed machines; its lever reaches into a slot of the subway. The position is where the lever leaves the switch, from four photographs of the underside, about 70 table units below the playfield. The retained trigger sw38 stands at the hole the ball drops through, 0.14 to the left."
+    },
+    {
+      "address": 39,
+      "group": "pinmame.input.switch",
+      "reason": "A micro-switch of the same kind on the subway, just before the bottom popper and half hidden by the popper's bracket, wired WHT-VIO and GRN-BLK. The position is the middle of its body, from photographs of three machines, about 85 table units below the playfield. The retained trigger sw39 stands 0.08 to the left."
     },
     {
       "address": 40,
@@ -299,17 +3605,17 @@
     {
       "address": 42,
       "group": "pinmame.input.switch",
-      "reason": "Fault Open is the roller micro-switch (item 12, 5647-12073-06) inside the Zone Opener Assembly (C-12429) under the California/Nevada fault; no retained object models it, so it is anchored at the California map primitive (CalPrim) the fault coil slides."
+      "reason": "Fault Open is the roller micro-switch (item 12, 5647-12073-06) on the upright plate of the Zone Opener Assembly (C-12429), below the rear of the playfield. The retained table has no object for it. Two cameras of one owner's stripped underside and one of another owner's give the same switch body, about 85 table units below the playfield."
     },
     {
       "address": 55,
       "group": "pinmame.input.switch",
-      "reason": "The slingshot switch pair (A-4834-H; B-8734-1) is inside the slingshot; anchored at the drag-point centroid of the retained LeftSlingShot wall."
+      "reason": "The slingshot has two leaf switches (A-4834-H; B-8734-1) wired in parallel, one near each end of the rubber; each placement is the playfield hole its switch stands in."
     },
     {
       "address": 56,
       "group": "pinmame.input.switch",
-      "reason": "Anchored at the drag-point centroid of the retained RightSlingShot wall."
+      "reason": "The slingshot has two leaf switches wired in parallel, one near each end of the rubber; each placement is the playfield hole its switch stands in."
     },
     {
       "address": 3,
@@ -319,12 +3625,12 @@
     {
       "address": 4,
       "group": "pinmame.output.solenoid",
-      "reason": "California Fault placed on the California map primitive the zone opener slides."
+      "reason": "California Fault placed at the cut-out through which the zone opener moves the California map."
     },
     {
       "address": 17,
       "group": "pinmame.output.lamp",
-      "reason": "Building windows 17-25 are placed at their window meshes' centres (one point per column, rows differ only in height); the derivation is in each lamp's note."
+      "reason": "Building windows 17-25 are placed at their window meshes' centres (one point per column, rows differ only in height); the bulbs stand behind them."
     }
   ],
   "resolved_input_addresses": [
@@ -343,8 +3649,6 @@
     22,
     23,
     24,
-    25,
-    26,
     27,
     28,
     29,
@@ -703,7 +4007,7 @@
     "manual_sha256": "94ad82c16f1ae72fd7b71cdadf4616c8166fd545a2740efe5cda2cc9b1a8db3b",
     "table_sha256": "7df82a9ab3196214bc03df98a0b2669bf49b27cee91814f341bb4bc1c27d9522"
   },
-  "status": "partial",
+  "status": "author_ready",
   "unresolved": [],
   "version": 1,
   "visual_review_cache": {

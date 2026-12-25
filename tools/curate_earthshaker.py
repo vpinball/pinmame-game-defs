@@ -1,10 +1,14 @@
-"""Curate the physical Williams Earthshaker (1989) machine definition.
+"""Curate the Williams Earthshaker (1989) machine definitions: the production machine and the sinking-building machine.
 
 The builder is side-effect free and deterministic: every reviewed label, wiring detail, runtime
 observation, and normalized coordinate is a literal here, so regeneration reproduces the canonical
 artifact byte-for-byte without reading the external evidence roots. ``--check`` refuses drift, and
-``--regenerate`` is the only path that writes the canonical definition, its pinned seed, and the
-spatial report.
+``--regenerate`` is the only path that writes the canonical definitions, their pinned seeds, and the
+spatial reports.
+
+The two records differ in the Earthquake Institute building. The production machine has a fixed one; the
+first machines and the prototypes have one that a motor sinks into the playfield, which PA-1 and PA-4 were
+written for. ``build(True)`` derives that second record from the production one.
 
 Earthshaker runs on Williams System 11B. Switches and lamps share one sequential column-major
 1-64 address space, general illumination is three ordinary solenoid addresses (10, 11, 15), and
@@ -20,7 +24,9 @@ import os
 from pathlib import Path
 from typing import Any
 
-from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
+from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json
+import earthshaker_spatial
+from earthshaker_spatial import CALLOUT_SOURCE, CAMERA_SOURCE, PHOTO_SOURCE, REGISTER_SOURCE
 from pinmame_flipper_column import (
 	VPM_CORE_SHA256,
 	VPM_LIBRARY_SOURCE,
@@ -34,15 +40,16 @@ from pinmame_flipper_column import (
 
 ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = "williams.earthshaker.1989"
-PARTIAL_PATH = ROOT / "machines/partial/williams/earthshaker-1989.json"
-AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/earthshaker-1989.json"
-STATUS = "partial"
-DEFINITION_PATH = AUTHOR_READY_PATH if STATUS == "author_ready" else PARTIAL_PATH
-STALE_DEFINITION_PATH = PARTIAL_PATH if STATUS == "author_ready" else AUTHOR_READY_PATH
+SINKING_MACHINE_ID = "williams.earthshaker-prototype.1989"
+DEFINITION_PATH = ROOT / "machines/author-ready/williams/earthshaker-1989.json"
 SEED_PATH = ROOT / "tools/seeds/williams/earthshaker-1989.json"
 KNOWLEDGE_PATH = "knowledge/williams/earthshaker-1989.md"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/earthshaker-1989.json"
-SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/earthshaker-1989.md"
+SINKING_DEFINITION_PATH = ROOT / "machines/partial/williams/earthshaker-prototype-1989.json"
+SINKING_SEED_PATH = ROOT / "tools/seeds/williams/earthshaker-prototype-1989.json"
+SINKING_KNOWLEDGE_PATH = "knowledge/williams/earthshaker-prototype-1989.md"
+SINKING_SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/earthshaker-prototype-1989.json"
+STALE_DEFINITION_PATHS = (ROOT / "machines/partial/williams/earthshaker-1989.json", ROOT / "machines/author-ready/williams/earthshaker-prototype-1989.json")
 EXCERPT_DIRECTORY = ROOT / "evidence/excerpts" / MACHINE_ID
 LA3_RUNTIME_PATH = "evidence/runtime/system-11/earthshaker-la3-service-and-mechanisms.json"
 PA1_RUNTIME_PATH = "evidence/runtime/system-11/earthshaker-pa1-prototype-service.json"
@@ -74,7 +81,8 @@ TABLE_HEIGHT = 2162.0
 TABLE_BOUNDS = "left=0 top=0 right=964 bottom=2162"
 
 # --- Driver tree -----------------------------------------------------------------------------
-DRIVER_IDS = ("esha_la3", "esha_l4c", "esha_ma3", "esha_pr4", "esha_lg1", "esha_lg2", "esha_la1", "esha_pa4", "esha_pa1")
+DRIVER_IDS = ("esha_la3", "esha_l4c", "esha_ma3", "esha_pr4", "esha_lg1", "esha_lg2", "esha_la1")
+SINKING_DRIVER_IDS = ("esha_pa4", "esha_pa1")
 _SHARED = (
 	"Declared with CORE_CLONEDEF against esha_la3 on the same s11_mS11BS machine driver, so it runs the one static "
 	"eshaGameData (GEN_S11B, s11_dispS11b2, A/C mux relay 12, FLIP_SWNO(58,57), S11_MUXSW2) and init_esha; no "
@@ -88,8 +96,8 @@ DRIVER_COMPATIBILITY = {
 	"esha_lg1": ("identical", f"LG-1 German ROM. {_SHARED} Its switch and coil name tables match LA-3 exactly (the service text stays English)."),
 	"esha_lg2": ("identical", f"LG-2 German ROM. {_SHARED} Its switch and coil name tables match LA-3 exactly."),
 	"esha_la1": ("identical", f"LA-1 production ROM. {_SHARED} Its tables match LA-3 except switch 8, spelled HI.  SCORE RESET."),
-	"esha_pa4": ("compatible", f"PA-4 prototype, commented in pinned s11games.c as supporting the collapsible building (\"aka Phil Dixons version\"). {_SHARED} The prototype building mechanism is not fitted to production machines; see the solenoid 9 and switch 25/26 notes. Its ROM archive is not in the local corpus."),
-	"esha_pa1": ("compatible", f"PA-1 prototype. {_SHARED} Its ROM names solenoid 9 BUILDING MOTOR and switches 25/26 BLDNG HEIGHT 1/2 where production ROMs print UNUSED, so it expects the motor-driven sinking building that production machines do not fit; see the solenoid 9 and switch 25/26 notes."),
+	"esha_pa4": ("identical", f"PA-4 prototype, commented in pinned s11games.c as supporting the collapsible building (\"aka Phil Dixons version\"). {_SHARED} Its ROM archive is not in the local corpus."),
+	"esha_pa1": ("identical", f"PA-1 prototype. {_SHARED} Its ROM names solenoid 9 BUILDING MOTOR and switches 25/26 BLDNG HEIGHT 1/2 where production ROMs print UNUSED: it was written for the motor-driven building."),
 }
 
 # --- Switches (manual printed 66 locations list, 68 matrix; ROM switch name table) ---------------
@@ -110,7 +118,7 @@ SWITCH_LABELS = {
 	55: "Left Slingshot", 56: "Right Slingshot", 57: "Right Flipper Button", 58: "Left Flipper Button",
 }
 UNUSED_SWITCHES = {47, 48, 49, 51, 59, 60, 61, 62, 63, 64}
-PROTOTYPE_SWITCHES = {25, 26}
+BUILDING_SWITCHES = {25, 26}
 # ROM switch-table text (esha_la3, U26 offset 0x12ec), decoded by tools/s11_rom_name_tables.py.
 ROM_SWITCH_NAMES = {
 	1: "PLUMB  TILT", 2: "A/C RELAY", 3: "CREDIT BUTTON", 4: "RIGHT COIN", 5: "CENTER COIN", 6: "LEFT COIN",
@@ -179,26 +187,35 @@ SWITCH_POSITIONS = {
 	16: ("Trigger.sw16", 0.864471, 0.756760), 17: ("Trigger.sw17", 0.065087, 0.773929), 18: ("Trigger.sw18", 0.164803, 0.743295),
 	19: ("HitTarget.sw19", 0.247154, 0.464013), 20: ("Kicker.sw20", 0.290258, 0.383899), 21: ("HitTarget.sw21", 0.687716, 0.483721),
 	22: ("HitTarget.sw22", 0.711075, 0.508207), 23: ("HitTarget.sw23", 0.851253, 0.445030), 24: ("HitTarget.sw24", 0.816853, 0.552503),
-	25: ("Primitive.InstituteBackWall", 0.456950, 0.202086), 26: ("Primitive.InstituteBackWall", 0.456950, 0.202086),
 	27: ("HitTarget.sw27", 0.380338, 0.255708), 28: ("HitTarget.sw28", 0.416755, 0.276056), 29: ("HitTarget.sw29", 0.453891, 0.296541),
 	30: ("HitTarget.sw30", 0.637013, 0.325423), 31: ("Gate.sw31", 0.699440, 0.118079), 32: ("Gate.sw32", 0.478443, 0.114819),
 	33: ("Trigger.sw33", 0.141615, 0.146127), 34: ("Trigger.sw34", 0.246195, 0.112401), 35: ("Trigger.sw35", 0.141034, 0.084950),
-	36: ("Trigger.sw36", 0.373181, 0.091002), 37: ("Kicker.TopVUK", 0.909149, 0.039435), 38: ("Trigger.sw38", 0.738383, 0.279892),
-	39: ("Trigger.sw39", 0.827577, 0.560223), 40: ("Kicker.BottomVuk", 0.843250, 0.600117), 41: ("Spinner.sw41", 0.289613, 0.212762),
-	42: ("Primitive.CalPrim", 0.456432, 0.121521), 43: ("Gate.sw43", 0.811780, 0.386610), 44: ("Gate.sw44", 0.602797, 0.260811),
+	36: ("Trigger.sw36", 0.373181, 0.091002), 37: ("Kicker.TopVUK", 0.909149, 0.039435),
+	40: ("Kicker.BottomVuk", 0.843250, 0.600117), 41: ("Spinner.sw41", 0.289613, 0.212762),
+	43: ("Gate.sw43", 0.811780, 0.386610), 44: ("Gate.sw44", 0.602797, 0.260811),
 	45: ("Trigger.sw45", 0.054716, 0.446063), 46: ("Trigger.sw46", 0.053552, 0.583204), 50: ("Trigger.sw50", 0.927014, 0.881886),
 	52: ("Bumper.Bumper3", 0.091884, 0.325858), 53: ("Bumper.Bumper2", 0.297461, 0.315178), 54: ("Bumper.Bumper1", 0.172121, 0.241741),
-	55: ("Wall.LeftSlingShot drag-point centroid", 0.248059, 0.741320), 56: ("Wall.RightSlingShot drag-point centroid", 0.654428, 0.740398),
 }
 SWITCH_PROJECTIONS = {
-	25: "Building Height 1 is an optotransistor on the prototype Bldg Positioner Bd (p/o C-12406), which no retained source draws; it is anchored at the Institute building it senses. The anchor is the InstituteBackWall primitive's origin, which the building's baked meshes share, not a sensor position, so the placement is observed only.",
-	26: "Building Height 2 shares switch 25's anchor for the same reason.",
 	37: "The Top Ball Popper switch (A-11658) sits in the popper assembly under its cap; anchored at the retained TopVUK kicker, which the script closes 37 from.",
 	40: "The Bottom Ball Popper switch (A-11658) sits in the popper assembly; anchored at the retained BottomVuk kicker, which the script closes 40 from.",
-	42: "Fault Open is the roller micro-switch (item 12, 5647-12073-06) inside the Zone Opener Assembly (C-12429) under the California/Nevada fault; no retained object models it, so it is anchored at the California map primitive (CalPrim) the fault coil slides.",
-	55: "The slingshot switch pair (A-4834-H; B-8734-1) is inside the slingshot; anchored at the drag-point centroid of the retained LeftSlingShot wall.",
-	56: "Anchored at the drag-point centroid of the retained RightSlingShot wall.",
+	10: "Placed at the retained table object Kicker.sw10, the drain. On four photographs of the underside the switch's lever bends over the closed end of the outhole slot, about 0.055 to the right of it.",
+	38: "A micro-switch on a bent bracket on the clear plastic subway, wired WHT-BLU and GRN-BLK on two photographed machines; its lever reaches into a slot of the subway. The position is where the lever leaves the switch, from four photographs of the underside, about 70 table units below the playfield. The retained trigger sw38 stands at the hole the ball drops through, 0.14 to the left.",
+	39: "A micro-switch of the same kind on the subway, just before the bottom popper and half hidden by the popper's bracket, wired WHT-VIO and GRN-BLK. The position is the middle of its body, from photographs of three machines, about 85 table units below the playfield. The retained trigger sw39 stands 0.08 to the left.",
+	42: "Fault Open is the roller micro-switch (item 12, 5647-12073-06) on the upright plate of the Zone Opener Assembly (C-12429), below the rear of the playfield. The retained table has no object for it. Two cameras of one owner's stripped underside and one of another owner's give the same switch body, about 85 table units below the playfield.",
+	55: "The slingshot has two leaf switches (A-4834-H; B-8734-1) wired in parallel, one near each end of the rubber; each placement is the playfield hole its switch stands in.",
+	56: "The slingshot has two leaf switches wired in parallel, one near each end of the rubber; each placement is the playfield hole its switch stands in.",
 }
+# Points measured on photographs, by placement suffix, where the table has no object or its object stands elsewhere.
+MEASURED_SWITCH_POSITIONS = {
+	38: {"sensor": (0.881, 0.276)},
+	39: {"sensor": (0.908, 0.569)},
+	42: {"sensor": (0.668, 0.058)},
+	55: {"sensor": (0.235, 0.719), "sensor.2": (0.262, 0.761)},
+	56: {"sensor": (0.673, 0.719), "sensor.2": (0.647, 0.76)},
+}
+# The building-height optos of the sinking-building machine, read on the one photograph of its positioner board.
+BUILDING_OPTO_POSITIONS = {25: (0.461, 0.167), 26: (0.404, 0.146)}
 # Script pulses that disagree with the manual's physical ordering (table defect, not machine doubt).
 BUMPER_SCRIPT_PULSE = {52: "Bumper1_Hit pulses 52 from the uppermost bumper", 53: "Bumper2_Hit pulses 53 from the right bumper", 54: "Bumper3_Hit pulses 54 from the leftmost bumper"}
 
@@ -214,7 +231,7 @@ SOLENOID_A = {
 	8: ("Not Used Switched Solenoid 08A", "coil", "Vio-Gry", "1P11-9", "5J1-1: 5J4-1 (A)", "Q22", None),
 }
 SOLENOID_C = {
-	25: ("Captive Ball Flasher", "Blk-Brn", "(Gry-Brn)", "5J5-9 (C)", "#89 flashlamp", 1),
+	25: ("Captive Ball Flasher", "Blk-Brn", "(Gry-Brn)", "5J5-9 (C)", "#89 flashlamps", 2),
 	26: ("Center Ramp 1 and Building Flashers", "Blk-Red", "(Gry-Red)", "5J5-8 (C)", "#906/#89 flashlamps", 2),
 	27: ("Center Ramp 2 and Spinner Flashers", "Blk-Orn", "(Gry-Orn)", "5J5-7(C)", "#906/#89 flashlamps", 2),
 	28: ("Center Ramp 3 Flasher", "Blk-Yel", "(Gry-Yel)", "5J5-5 (C)", "#906 flashlamp", 1),
@@ -261,16 +278,12 @@ SOLENOID_CALLBACKS = {
 SOLENOID_POSITIONS = {
 	1: ("Kicker.sw10", [(0.500721, 0.960313)]), 2: ("Kicker.sw11", [(0.863791, 0.866782)]),
 	3: ("HitTarget.sw28 (middle target of the bank it resets)", [(0.416755, 0.276056)]),
-	4: ("Primitive.CalPrim (the California map the fault slides)", [(0.456432, 0.121521)]),
 	5: ("Kicker.sw20", [(0.290258, 0.383899)]), 6: ("Kicker.BottomVuk", [(0.843250, 0.600117)]),
 	13: ("Kicker.TopVUK", [(0.909149, 0.039435)]),
-	14: ("Light.f114", [(0.486255, 0.468923)]),
-	16: ("Primitive.Flasherbase10", [(0.057899, 0.147656)]),
 	17: ("Bumper.Bumper3", [(0.091884, 0.325858)]), 18: ("Wall.LeftSlingShot drag-point centroid", [(0.248059, 0.741320)]),
 	19: ("Bumper.Bumper2", [(0.297461, 0.315178)]), 20: ("Wall.RightSlingShot drag-point centroid", [(0.654428, 0.740398)]),
 	21: ("Bumper.Bumper1", [(0.172121, 0.241741)]),
-	25: ("Primitive.Flasherbase6", [(0.847805, 0.529321)]), 26: ("Primitive.Flasherbase4", [(0.636852, 0.132233)]),
-	27: ("Primitive.Flasherbase3", [(0.149029, 0.241426)]), 28: ("Primitive.Flasherbase2", [(0.142067, 0.393604)]),
+	28: ("Primitive.Flasherbase2", [(0.142067, 0.393604)]),
 	29: ("Primitive.Flasherbase1", [(0.059215, 0.671183)]), 30: ("Primitive.Flasherbase7", [(0.845948, 0.300005)]),
 	31: ("Primitive.Flasherbase8", [(0.845182, 0.241093)]),
 	32: ("Primitive.Flasherbase5 and Primitive.Flasherbase9", [(0.798441, 0.033921), (0.845182, 0.180132)]),
@@ -279,26 +292,35 @@ SOLENOID_POSITIONS = {
 BUILDING_RULE = (
 	'In nine esha_la3 runs with a modelled building the ROM ignored the first change of 25/26 after energizing 9, whatever it was, then released 9 within about 0.1 s of the next fall of 25 or rise of 26, and never on a rise of 25 or a fall of 26. Two of the runs rule out a run-time threshold: a fall of 25 stopped the motor 0.73 s after it started when a rise of 25 had come first, and a fall of 25 at 2.50 s did not stop it when it was the first change. In the second of those runs 9 stayed on for 10.08 s, longer than the static 5.9 s, with changes 2.5 and 5.0 s apart, so the timeout may run from the last change; the runs do not settle that. Which physical height those edges mark is not documented.'
 )
-# Flasher circuits whose second printed bulb no retained source places.
-PARTLY_PLACED_FLASHERS = {
-	14: "the location drawing gives two callout-14 leaders; the first ends on the center arrow insert where the table's f114 light sits, and the second on lamp 45's own insert (the lamp drawing's lamp-45 leader reaches the same insert), where the table models no flasher. The table's second bound light, f114a, sits on an unlabelled round insert that neither drawing gives a callout, so it is not used",
-	16: "the table models one dome (the on-ramp flasher at the upper left, where the manual's callout 16 leads); the jet-bumper bulb has no drawn or modelled location",
-	26: "the table models one dome (the center-ramp flasher where callout 02C leads); the building bulb has no drawn or modelled location",
-	27: "the table models one dome (beside the top jet bumper and spinner, where callout 03C leads); the second bulb has no drawn or modelled location",
+# Coils and flash lamps by placement suffix, with what each point is.
+MEASURED_SOLENOID_POSITIONS = {
+	4: {"effect": (0.542, 0.066)},
+	14: {"emitter": (0.486255, 0.468923), "emitter.2": (0.458, 0.536)},
+	16: {"emitter": (0.057899, 0.147656), "emitter.2": (0.189, 0.295)},
+	25: {"emitter": (0.847805, 0.529321), "emitter.2": (0.707, 0.577)},
+	26: {"emitter": (0.636852, 0.132233), "emitter.2": (0.599, 0.173)},
+	27: {"emitter": (0.149029, 0.241426), "emitter.2": (0.291, 0.223)},
 }
-GI_UPPER = [
-	("GI_3", 0.787533, 0.438798), ("GI_32", 0.669476, 0.253583), ("GI_27", 0.698848, 0.085279), ("GI_26", 0.814336, 0.043501),
-	("GI_25", 0.195889, 0.098076), ("GI_22", 0.512071, 0.266658), ("GI_12", 0.324028, 0.078103), ("GI_19", 0.940243, 0.130995),
-	("GI_4", 0.823316, 0.338276), ("GI_24", 0.488128, 0.251857), ("GI_23", 0.711806, 0.173408), ("GI_18", 0.680843, 0.022201),
-	("GI_11", 0.051866, 0.130145),
-]
-GI_LOWER = [
-	("GI_31", 0.732861, 0.492107), ("GI_30", 0.863965, 0.653396), ("GI_29", 0.776508, 0.795694), ("GI_20", 0.155251, 0.803882),
-	("GI_10", 0.089682, 0.634357), ("GI_17", 0.246056, 0.769966), ("GI_16", 0.668256, 0.769254), ("GI_15", 0.092857, 0.575005),
-	("GI_14", 0.108710, 0.621530), ("GI_13", 0.839114, 0.642194), ("GI_7", 0.842481, 0.502406), ("GI_5", 0.757146, 0.461955),
-	("GI_2", 0.697448, 0.820815), ("GI_1", 0.220784, 0.823946), ("GI_33", 0.220852, 0.448738), ("GI_8", 0.063362, 0.407909),
-	("GI_6", 0.225522, 0.426410), ("GI_9", 0.062701, 0.460853),
-]
+FLASHER_BULBS = {
+	14: "The first stands under the jackpot arrow (44, table light f114), the second under the round sun insert. On both photographed undersides the flash lamp's orange common and brown-blue drive wires go to these two inserts. The location drawing's second callout-14 leader ends on lamp 45's lock arrow instead, where neither machine has a flash lamp; the table lights the sun insert from this circuit too (f114a).",
+	16: "The first is the dome at the on-ramp, the second the flash lamp under the 5000 WHEN LIT insert between the jet bumpers, beside lamp 8. The table models only the dome.",
+	25: "The Solenoid Table prints 1p with the plural \"flashlamps\". One stands in a socket at the captive ball's standup, with the orange common and black-brown drive wires; the table's dome 6 is there. A second wedge lamp stands beside lamp 6 under the captive-ball arrow insert. It is given to this circuit because it has the flashers' orange common and a black drive wire, and because every other flash lamp on the photographed playfields belongs to another circuit. The drawing has one leader.",
+	26: "The first is the dome on the centre ramp, the second the lamp in a socket on top of the playfield behind the building, which lights it from inside. The table models only the dome.",
+	27: "The first is the dome beside the top jet bumper, the second the flash lamp under the 3000 WHEN LIT insert before the spinner, beside lamp 7. The table models only the dome.",
+}
+# Upper string, entry 4: the table's GI_26 stands over the socket of circuit 32's rear flash lamp, so it is not a G.I. bulb.
+GI_UPPER = {
+	1: (0.846, 0.423), 2: (0.669476, 0.253583), 3: (0.698848, 0.085279), 5: (0.195889, 0.098076), 6: (0.512071, 0.266658),
+	7: (0.324028, 0.078103), 8: (0.940243, 0.130995), 9: (0.823316, 0.338276), 10: (0.488128, 0.251857), 11: (0.711806, 0.173408),
+	12: (0.680843, 0.022201), 13: (0.051866, 0.130145),
+}
+# Entry 19 has no table light.
+GI_LOWER = {
+	1: (0.732861, 0.492107), 2: (0.863965, 0.653396), 3: (0.776508, 0.795694), 4: (0.155251, 0.803882), 5: (0.089682, 0.634357),
+	6: (0.246056, 0.769966), 7: (0.668256, 0.769254), 8: (0.092857, 0.575005), 9: (0.108710, 0.621530), 10: (0.839114, 0.642194),
+	11: (0.842481, 0.502406), 12: (0.757146, 0.461955), 13: (0.697448, 0.820815), 14: (0.220784, 0.823946), 15: (0.220852, 0.448738),
+	16: (0.063362, 0.407909), 17: (0.225522, 0.426410), 18: (0.062701, 0.460853), 19: (0.113, 0.762),
+}
 VIRTUAL_SOLENOIDS = {
 	23: ("Game-On / Special-Solenoid Enable", "used", ["internal.game-on-enable"], "CORE_SSFLIPENSOL / S11_GAMEONSOL: the ROM's flipper and special-solenoid enable. It has no driver-board output of its own. In the esha_la3 harness runs it is already on at the first sample while the ROM sits at FACTORY SETTING, goes off just after the Advance that enters Game-Over mode, and comes back on when a game starts."),
 	24: ("Unassigned Solenoid Slot 24", "unused", ["internal.unused-platform-slot"], "Reserved gap between the enable (23) and the C-side aliases (25-32); no System 11 driver populates it."),
@@ -453,6 +475,14 @@ def located(identifier: str, role: str, positions: list[tuple[float, float]], *s
 	return {"status": status, "placements": placements}
 
 
+def placed(identifier: str, points: dict[str, tuple[float, float]], *source_refs: str, status: str = "validated") -> dict[str, Any]:
+	"""Placements with fixed identifiers, given as role or role.number, so that adding a bulb renames none."""
+	return {"status": status, "placements": [
+		{"id": f"{identifier}.{suffix}", "role": suffix.split(".")[0], "space": "playfield", "x": x, "y": y, "provenance": {"status": status, "source_refs": list(source_refs)}}
+		for suffix, (x, y) in points.items()
+	]}
+
+
 def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
 	return {"status": "not_applicable", "reason": reason, "provenance": provenance(*source_refs)}
 
@@ -475,6 +505,7 @@ EXCERPTS = (
 	("lamp-matrix", "PDF pages 71 (printed 67, EARTHSHAKER Lamp-Matrix Table) and 72 (printed 68, wiring diagram)", "earthshaker.pdf page 71, crop box 0.11,0.645,0.91,0.95, scanned page rendered at its native resolution (embedded image xref 345, 2550px across 8.50in), rendered at 147 dpi, capped to 1000px wide, grayscale, 1001x494 WebP quality 80"),
 	("lamp-locations", "PDF page 73, printed 69, Lamps list and location drawing", "earthshaker.pdf page 73, crop box 0.2,0.05,0.9,0.92, scanned page rendered at its native resolution (embedded image xref 351, 2550px across 8.50in), rendered at 101 dpi, capped to 600px wide, grayscale, 601x966 WebP quality 55"),
 	("mechanism-assemblies", "PDF pages 56, 57, 61-64, printed 52, 53, 57-60: 3-bank drop target and opto board, ball poppers, zone opener, building, shaker, and state assemblies (image: printed 59, Building Assembly)", "earthshaker.pdf page 63, crop box 0.2,0.04,0.8,0.83, scanned page rendered at its native resolution (embedded image xref 321, 2550px across 8.50in), rendered at 118 dpi, capped to 600px wide, grayscale, 600x1024 WebP quality 80"),
+	("cabinet-wiring", "PDF page 76, printed 72, EARTHSHAKER! CABINET WIRING: coin door, tilt and credit switches, flipper buttons", "earthshaker.pdf page 76, crop box 0.08,0.08,0.85,0.63, scanned page (embedded image xref 360, 2550px across 8.50in) rendered at 130 dpi with PyMuPDF 1.26.3, grayscale, 852x787 WebP quality 60 written with Pillow 12.3.0"),
 	("game-play", "PDF page 12, printed 8, EARTHSHAKER GAME PLAY (rules)", None),
 	("flippers-and-boards", "PDF pages 51-52, printed 47-48: lamp boards, G.I. relay boards, and flipper assemblies (image: printed 47)", "earthshaker.pdf page 51, crop box 0.1,0.02,0.95,0.94, scanned page rendered at its native resolution (embedded image xref 285, 2550px across 8.50in), rendered at 97 dpi, capped to 700px wide, grayscale, 701x981 WebP quality 80"),
 )
@@ -497,7 +528,7 @@ def _excerpt(name: str, locator: str, derivation: str | None, *, method: str = "
 	return record
 
 
-def source_records() -> list[dict[str, Any]]:
+def source_records(sinking: bool = False) -> list[dict[str, Any]]:
 	return [
 		{
 			"id": CATALOG_SOURCE, "kind": "pinmame_catalog", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION,
@@ -616,6 +647,27 @@ def source_records() -> list[dict[str, Any]]:
 			),
 			"license": "NOASSERTION", "attribution": "vpxtool extraction",
 		},
+		{
+			"id": PHOTO_SOURCE, "kind": "human_review", "uri": "external:pinmame-review-artifacts/williams.earthshaker.1989/playfield-photos-2026-12-25/manifest.json",
+			"sha256": earthshaker_spatial.read_seed("photo-register")["retained_artifacts"]["manifest_sha256"], "acquired_at": "2026-12-25T00:00:00Z",
+			"locator": (
+				"Twenty-two photographs: playfield tops and undersides of eight machines, and one printed switch matrix; the "
+				"canonical manifest lists every file with its size and SHA-256, the readers' pixels in reads.json included."
+			),
+			"license": "NOASSERTION", "attribution": "the photographers, by post and advertisement in the excerpt", "rights": "NOASSERTION",
+			"excerpts": [_excerpt("playfield-photographs", "the twenty-two photographs and what each shows", None, transcribed_by="curator, read from the photographs")],
+		},
+		*(
+			{
+				"id": identifier, "kind": "human_review", "uri": f"internal:{earthshaker_spatial.SEEDS[name]}", "revision": "2026-12-25",
+				"sha256": earthshaker_spatial.seed_sha256(name), "locator": locator, "license": "NOASSERTION", "attribution": "pinmame-game-defs curation",
+			}
+			for identifier, name, locator in (
+				(REGISTER_SOURCE, "photo-register", "Holes, sockets and inserts read on a flat scan of the playfield and on photographs, each image fitted to the scan by its own homography"),
+				(CAMERA_SOURCE, "photo-cameras", "The building's nine windows and the Fault Open switch, located by cameras fitted to photographs"),
+				(CALLOUT_SOURCE, "callouts", "Callouts of the manual's three location drawings, read without table data"),
+			)
+		),
 	]
 
 
@@ -629,7 +681,7 @@ def _switch_wiring(address: int) -> dict[str, Any]:
 	}
 
 
-def input_devices() -> list[dict[str, Any]]:
+def input_devices(sinking: bool = False) -> list[dict[str, Any]]:
 	items: list[dict[str, Any]] = []
 	for address, (label, role, note) in DEDICATED_SWITCHES.items():
 		items.append(_device(
@@ -699,21 +751,37 @@ def input_devices() -> list[dict[str, Any]]:
 					"S11.VBS vpmKeyDown/vpmKeyUp, which drive public 82/84 (switch.flipper-column-82/84)."
 				)
 				refs = refs + (VPX_SCRIPT_SOURCE,)
-		elif address in PROTOTYPE_SWITCHES:
-			availability = "optional"
+		elif address in BUILDING_SWITCHES and sinking:
 			notes.append(
-				"The switches list prints it as p/o C-12406 with footnote **2, an optotransistor on the Bldg Positioner board, but the matrix table "
-				"leaves the cell empty and the production Building Assembly (B-12728) has no motor, slide, or opto. Every production ROM in the corpus "
-				"names it BLDNG. 1/2 UNUSED; only the esha_pa1 prototype names it BLDNG HEIGHT 1/2. It is fitted only with the prototype sinking "
-				"building (and owner retrofits of it). Which physical height each opto marks is not documented; see solenoid 9."
+				"The switches list prints it as p/o C-12406 with footnote **2, an optotransistor on the Bldg Positioner board; the matrix table "
+				"leaves the cell empty. Production ROMs name it BLDNG. 1/2 UNUSED, the esha_pa1 prototype BLDNG HEIGHT 1/2. A photograph of the "
+				"board shows a motor turning a flat dark disc between slotted optos, one of them printed OPTO 2. "
+				+ ("OPTO 2 is taken as Building Height 2 and placed where the photograph shows it." if address == 26 else "The disc hides the other opto, so this one is placed at the disc's shaft.")
+				+ " Which height each opto marks, and which level is its rest state, is not documented; see solenoid 9."
 			)
+			refs = (MANUAL_SOURCE, ROM_SOURCE, PA1_RUNTIME_SOURCE, RUNTIME_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE, PHOTO_SOURCE)
+			extra["spatial"] = placed(identifier, {"sensor": BUILDING_OPTO_POSITIONS[address]}, PHOTO_SOURCE, status="observed")
+		elif address in BUILDING_SWITCHES:
+			availability = "unused"
+			physical = {}
+			notes.append(
+				"The matrix table leaves the cell empty, on paper and on the photographed matrix sheet of another copy, and the production Building "
+				"Assembly (B-12728) has no motor, slide or opto, so nothing is fitted here. The switches list still prints an optotransistor of the "
+				"Bldg Positioner board (p/o C-12406), a part of the motor-driven building of the first machines, which has its own record "
+				f"({SINKING_MACHINE_ID}). The production ROM still reads the address while it runs the motor drive (9)."
+			)
+			refs = (MANUAL_SOURCE, ROM_SOURCE, PA1_RUNTIME_SOURCE, RUNTIME_SOURCE, CORE_SOURCE, PHOTO_SOURCE)
+			extra["spatial"] = not_applicable("unused", MANUAL_SOURCE, ROM_SOURCE)
+		elif address in MEASURED_SWITCH_POSITIONS:
 			notes.append(SWITCH_PROJECTIONS[address])
-			refs = (MANUAL_SOURCE, ROM_SOURCE, PA1_RUNTIME_SOURCE, RUNTIME_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE)
-			extra["spatial"] = located(identifier, "sensor", [SWITCH_POSITIONS[address][1:]], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE, status="observed")
+			refs = refs + (VPX_SCRIPT_SOURCE, PHOTO_SOURCE)
+			extra["spatial"] = placed(identifier, MEASURED_SWITCH_POSITIONS[address], MANUAL_SOURCE)
 		else:
 			object_name = SWITCH_POSITIONS[address][0]
 			if address in SWITCH_PROJECTIONS:
 				notes.append(SWITCH_PROJECTIONS[address])
+				if address == 10:
+					refs = refs + (PHOTO_SOURCE,)
 			else:
 				notes.append(f"Placed at the retained table object {object_name}.")
 			if address in BUMPER_SCRIPT_PULSE:
@@ -735,8 +803,8 @@ def input_devices() -> list[dict[str, Any]]:
 		physical["notes"] = " ".join(notes)
 		extra["physical"] = physical
 		extra["wiring"] = _switch_wiring(address)
-		if availability in ("used", "optional") and address not in PROTOTYPE_SWITCHES:
-			# No source or run says which level the ROM treats as the prototype optos' rest state.
+		if availability in ("used", "optional") and address not in BUILDING_SWITCHES:
+			# No source or run says which level the ROM treats as the building optos' rest state.
 			extra["normally_closed"] = False
 		items.append(_device(identifier, label, "switch", "pinmame.input.switch", address, availability, refs, **extra))
 	items.append(_device(
@@ -747,7 +815,7 @@ def input_devices() -> list[dict[str, Any]]:
 	))
 	items.extend(flipper_column_inputs(
 		flip_swno=FLIP_SWNO, flip_swno_text="FLIP_SWNO(58,57)",
-		core_refs=(CORE_SOURCE, CONTROLLER_SOURCE), button_refs=(VPX_SCRIPT_SOURCE, VPM_LIBRARY_SOURCE),
+		core_refs=(CORE_SOURCE, CONTROLLER_SOURCE), button_refs=(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, VPM_LIBRARY_SOURCE),
 		button_notes={
 			side: (
 				f"The retained known-working script drives it: Table1_KeyDown/Table1_KeyUp hand the {side} flipper key to "
@@ -756,17 +824,19 @@ def input_devices() -> list[dict[str, Any]]:
 				f"{'swLLFlip = 84' if side == 'left' else 'swLRFlip = 82'} (excerpt vpm-script-library-flippers). "
 				f"The physical counterpart is the {side} cabinet flipper button, which fires its coil"
 				f"{'s' if side == 'left' else ''} directly and is sensed by the Flipper Lane Change optotransistor at matrix "
-				f"{58 if side == 'left' else 57}."
+				f"{58 if side == 'left' else 57}. The Cabinet Wiring page (printed 72) draws the button's "
+				f"{'two coupled contacts' if side == 'left' else 'contact'} open at rest."
 			)
 			for side in ("left", "right")
 		},
+		button_normally_closed=False,
 		unused_notes=vpm_staged_flipper_notes(disabled_at={81: "script.vbs line 55", 83: "script.vbs line 54"}),
 		unused_note_refs=(VPM_LIBRARY_SOURCE, VPX_SCRIPT_SOURCE),
 	))
 	return items
 
 
-def solenoid_outputs() -> list[dict[str, Any]]:
+def solenoid_outputs(sinking: bool = False) -> list[dict[str, Any]]:
 	items: list[dict[str, Any]] = []
 
 	def emit(identifier: str, label: str, kind: str, address: int, availability: str, refs: tuple[str, ...], **extra: Any) -> None:
@@ -800,13 +870,19 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			extra["roles"] = ["cabinet.knocker"]
 			extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 		else:
-			object_name, positions = SOLENOID_POSITIONS[address]
-			notes += f" Placed at {object_name}."
+			if address in MEASURED_SOLENOID_POSITIONS:
+				points = MEASURED_SOLENOID_POSITIONS[address]
+				notes += " Placed at the cut-out behind the state maps, through which the Zone Opener Assembly moves the California map."
+			else:
+				object_name, positions = SOLENOID_POSITIONS[address]
+				points = {"effect": positions[0]}
+				notes += f" Placed at {object_name}."
 			if address == 6:
 				notes += " The Solenoids/Flashers list prints AE-24-900 for 06A; the Solenoid Table and the Bottom Ball Popper Assembly (D-12642, whose D-11335-2 popper lists coil AE-23-800) agree on AE-23-800."
 			if address == 4:
 				notes += " The coil drives the Zone Opener Assembly (C-12429): a threaded plunger turns a flat cam on the zone-opener shaft, so each pulse toggles the fault between closed and open, and a roller micro-switch (42) reports open."
-			extra["spatial"] = located(identifier, "effect", positions, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE)
+			table_refs = () if address in MEASURED_SOLENOID_POSITIONS else (VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE)
+			extra["spatial"] = placed(identifier, points, *table_refs, MANUAL_SOURCE)
 		physical["notes"] = notes
 		extra["physical"] = physical
 		emit(identifier, label, kind, address, availability, refs, **extra)
@@ -824,19 +900,33 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		extra: dict[str, Any] = {"aliases": [{"namespace": "pinmame.solenoid", "value": str(address)}, {"namespace": "manual.address", "value": f"{address:02d}"}], "wiring": wiring}
 		availability = "used"
 		if address == 9:
-			availability = "optional"
 			refs = refs + (PA1_RUNTIME_SOURCE,)
 			notes += (
-				" The Solenoid Table prints 09 \"Not Used\" with no part and the production Building Assembly (B-12728) has no motor, but the "
-				"Solenoids/Flashers list prints \"Building Motor Relay\" (5580-12145-01) and, as a separate item, \"Building Motor\" (14-7941-1), "
-				"and the esha_pa1 prototype's coil test names this step BUILDING MOTOR. Q17 therefore drives the coil of a relay that switches "
-				"the building motor. The location drawing's callout 9 leads down into the Institute building, but no page shows the relay's "
-				"board or the motor's supply. Both are fitted only with the prototype sinking building. The two ROMs run here still drive it: "
+				" The Solenoid Table prints 09 \"Not Used\" with no part. The Solenoids/Flashers list prints \"Building Motor Relay\" (5580-12145-01) "
+				"and, as a separate item, \"Building Motor\" (14-7941-1), and the esha_pa1 prototype's coil test names this step BUILDING MOTOR. "
+				"Q17 therefore drives the coil of a relay that switches the building motor."
+			)
+			if sinking:
+				refs = refs + (PHOTO_SOURCE,)
+				notes += (
+					" The location drawing's callout 9 leads down into the Institute building. A photograph shows the motor under it, with two "
+					"yellow supply wires, but not which of the relays is this one. "
+				)
+				extra["spatial"] = not_applicable("internal_nonvisual", MANUAL_SOURCE)
+			else:
+				availability = "unused"
+				physical = {}
+				notes += (
+					f" Relay and motor belong to the motor-driven building of the first machines, which has its own record ({SINKING_MACHINE_ID}); the "
+					"production Building Assembly (B-12728) has no motor, so nothing is fitted here. The state PinMAME publishes is left-over ROM "
+					"code for that building. "
+				)
+				extra["spatial"] = not_applicable("unused", MANUAL_SOURCE, ROM_SOURCE)
+			notes += (
 				"esha_la3 and esha_pa1 both energize 9 on entering Game-Over mode and, when switches 25/26 never change, release it after about "
 				"5.9 s. " + BUILDING_RULE
 			)
 			extra["physical"] = dict(physical, notes=notes)
-			extra["spatial"] = not_applicable("internal_nonvisual", MANUAL_SOURCE)
 			emit(identifier, label, kind, address, availability, refs, **extra)
 			continue
 		if address in (10, 11, 15):
@@ -851,13 +941,20 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			)
 		if address == 10:
 			extra["roles"] = ["gi.upper-playfield"]
-			notes += f" The retained table's GIU collection holds {len(GI_UPPER)} bulbs for it; the manual prints no G.I. bulb count."
-			extra["spatial"] = located(identifier, "emitter", [(x, y) for _, x, y in GI_UPPER], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, VPX_SCRIPT_SOURCE)
+			notes += (
+				f" {len(GI_UPPER)} bulbs. The manual prints no count; the string is the retained table's GIU collection, checked against the "
+				"sockets on photographed playfields. Its thirteenth light, GI_26, is left out: the socket below it is the rear flash lamp of circuit 32, "
+				"with a flasher's orange and black wires."
+			)
+			extra["spatial"] = placed(identifier, {f"emitter.{number}": point for number, point in GI_UPPER.items()}, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, VPX_SCRIPT_SOURCE)
 			physical["quantity"] = len(GI_UPPER)
 		elif address == 15:
 			extra["roles"] = ["gi.lower-playfield"]
-			notes += f" The retained table's GI collection holds {len(GI_LOWER)} bulbs for it; the manual prints no G.I. bulb count."
-			extra["spatial"] = located(identifier, "emitter", [(x, y) for _, x, y in GI_LOWER], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, VPX_SCRIPT_SOURCE)
+			notes += (
+				f" {len(GI_LOWER)} bulbs. The manual prints no count; eighteen are the retained table's GI collection, checked against the sockets on "
+				"photographed playfields. The nineteenth, at the left outlane, has no table light; its socket hangs on the same bare bus wire as its neighbours."
+			)
+			extra["spatial"] = placed(identifier, {f"emitter.{number}": point for number, point in GI_LOWER.items()}, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, VPX_SCRIPT_SOURCE)
 			physical["quantity"] = len(GI_LOWER)
 		elif address == 11:
 			extra["roles"] = ["cabinet.backbox"]
@@ -868,13 +965,10 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			notes += " Mounted on the Aux Power Driver board (D-12247) in the backbox. Released, drives 1-8 reach their A-side loads; energized, the same drives reach the C-side loads published as 25-32. Its C-side power contact is read back as switch 2."
 			extra["spatial"] = not_applicable("internal_nonvisual", MANUAL_SOURCE, CORE_SOURCE)
 		elif address in (14, 16):
-			quantity = 2
-			physical["quantity"] = quantity
-			if address == 14:
-				notes += " Two #906 flashlamps (2p). Only the first is placed: " + PARTLY_PLACED_FLASHERS[14] + "."
-			else:
-				notes += " Two #906/#89 flashlamps (2p). " + PARTLY_PLACED_FLASHERS[16][0].upper() + PARTLY_PLACED_FLASHERS[16][1:] + "."
-			extra["spatial"] = located(identifier, "emitter", SOLENOID_POSITIONS[address][1], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE)
+			physical["quantity"] = 2
+			notes += (" Two #906 flashlamps (2p). " if address == 14 else " Two #906/#89 flashlamps (2p). ") + FLASHER_BULBS[address]
+			refs = refs + (PHOTO_SOURCE,)
+			extra["spatial"] = placed(identifier, MEASURED_SOLENOID_POSITIONS[address], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE)
 		else:
 			notes += f" Placed at {SOLENOID_POSITIONS[address][0]}."
 			extra["spatial"] = located(identifier, "effect", SOLENOID_POSITIONS[address][1], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE)
@@ -922,15 +1016,18 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		a_address = address - 24
 		notes = (
 			f"Solenoid Table entry {a_address:02d}C (Switched): driver {SOLENOID_A[a_address][5]} of {a_address:02d}A routed to this load while the "
-			f"A/C select relay (12) is energized; pinned updsol publishes it as {address}. {lamp_type}, {quantity}p."
+			f"A/C select relay (12) is energized; pinned updsol publishes it as {address}. {lamp_type}, {1 if address == 25 else quantity}p."
 			+ rom_note(address) + callback_note(address)
 		)
 		refs = (MANUAL_SOURCE, ROM_SOURCE, RUNTIME_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE)
-		object_name, positions = SOLENOID_POSITIONS[address]
-		if address in PARTLY_PLACED_FLASHERS:
-			notes += " " + PARTLY_PLACED_FLASHERS[address][0].upper() + PARTLY_PLACED_FLASHERS[address][1:] + "."
+		if address in FLASHER_BULBS:
+			notes += " " + FLASHER_BULBS[address]
+			refs = refs + (PHOTO_SOURCE,)
+			spatial = placed(identifier, MEASURED_SOLENOID_POSITIONS[address], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE)
 		else:
+			object_name, positions = SOLENOID_POSITIONS[address]
 			notes += f" Placed at {object_name}."
+			spatial = located(identifier, "emitter", positions, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE)
 		if address == 31:
 			notes += " The Solenoids/Flashers list prints \"#89/906 Flashlamps\"; the Solenoid Table prints one #906 (1p) and the drawing gives one leader."
 		if address == 32:
@@ -940,7 +1037,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			aliases=[{"namespace": "pinmame.solenoid", "value": str(address)}, {"namespace": "manual.address", "value": f"{a_address:02d}C"}],
 			physical={"quantity": quantity, "notes": notes},
 			wiring={"board": "System 11B CPU board", "driver_transistor": SOLENOID_A[a_address][5], "drive_wire": wire, "power_connection": f"{power}, CPU {cpu}"},
-			spatial=located(identifier, "emitter", positions, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE),
+			spatial=spatial,
 		)
 	return sorted(items, key=lambda item: item["binding"]["device"])
 
@@ -978,11 +1075,11 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				"window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow"
 				f"{LAMP_LABELS[address].rsplit(' ', 1)[1]} from it. It is placed at the centre of that window's mesh, derived from the retained "
 				"primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and "
-				"differ only in height. The bulb socket on C-12427 behind the window is not surveyed, so the placement is observed, not validated."
+				"differ only in height. Three photographs of two assembled machines put the window within 0.02 of that point; its bulb stands right behind it."
 			)
 			extra["physical"] = {"part_number": "C-12427", "quantity": 1}
 			column = BUILDING_WINDOW_ROWS[address].split()[1]
-			extra["spatial"] = located(identifier, "emitter", [BUILDING_WINDOW_COLUMNS[column]], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE, status="observed")
+			extra["spatial"] = located(identifier, "emitter", [BUILDING_WINDOW_COLUMNS[column]], VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE)
 		else:
 			object_name = LAMP_POSITIONS[address][0]
 			if address in (49, 57):
@@ -1017,14 +1114,14 @@ def displays() -> list[dict[str, Any]]:
 	]
 
 
-def mechanisms() -> list[dict[str, Any]]:
+def mechanisms(sinking: bool = False) -> list[dict[str, Any]]:
 	def mechanism(identifier: str, label: str, kind: str, actuators: list[str], sensors: list[str], behavior: str, *refs: str, assembly: str | None = None) -> dict[str, Any]:
 		record: dict[str, Any] = {"id": identifier, "label": label, "kind": kind, "actuators": actuators, "sensors": sensors, "behavior": behavior, "provenance": provenance(*refs)}
 		if assembly:
 			record["assembly_part_number"] = assembly
 		return record
 
-	return [
+	records = [
 		mechanism(
 			"mechanism.trough", "Outhole and three-ball trough", "kicker",
 			[output_id("Outhole Kicker"), output_id("Ball Release (Shooter Lane Feeder)")], ["switch.matrix-10", "switch.matrix-11", "switch.matrix-12", "switch.matrix-13", "switch.matrix-50"],
@@ -1095,7 +1192,7 @@ def mechanisms() -> list[dict[str, Any]]:
 		mechanism(
 			"mechanism.captive-ball", "Captive ball", "other", [], ["switch.matrix-23"],
 			"A captive ball in a lane at the right strikes the Captive Ball standup (23, zone 9); the five lamps 1-5 along the lane show its "
-			"25K-250K value and lamp 6 the zone-9 arrow. It has no coil and no flasher of its own beyond 25.",
+			"25K-250K value and lamp 6 the zone-9 arrow. It has no coil. Its flasher circuit (25) lights one lamp at the standup and one under the arrow.",
 			MANUAL_SOURCE, VPX_SCRIPT_SOURCE, ROM_SOURCE,
 		),
 		mechanism(
@@ -1108,6 +1205,18 @@ def mechanisms() -> list[dict[str, Any]]:
 			MANUAL_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE,
 		),
 	]
+	if sinking:
+		record = mechanism(
+			"mechanism.sinking-building", "Motor-driven Earthquake Institute building", "motorized",
+			[output_id(SOLENOID_CONTROLLED[9][0])], ["switch.matrix-25", "switch.matrix-26"],
+			"A motor (14-7941-1), switched by the relay on 9, sinks the Institute building into the playfield and raises it again. The Building "
+			"Positioner board (p/o C-12406) sits on the motor's bracket below the building; the motor turns a flat dark disc between its optos, "
+			"which are read as 25 and 26. " + BUILDING_RULE + " The travel, the rest position and the time of a full stroke are not documented.",
+			MANUAL_SOURCE, ROM_SOURCE, RUNTIME_SOURCE, PA1_RUNTIME_SOURCE, PHOTO_SOURCE, assembly="C-12406",
+		)
+		record["provenance"]["status"] = "observed"
+		records.append(record)
+	return records
 
 
 def relationships() -> list[dict[str, Any]]:
@@ -1126,11 +1235,11 @@ def conflicts() -> list[dict[str, Any]]:
 	return []
 
 
-def drivers() -> list[dict[str, Any]]:
+def drivers(sinking: bool = False) -> list[dict[str, Any]]:
 	catalog = load_json(ROOT / "catalog/pinmame.json")
 	by_id = {record["id"]: record for record in catalog["drivers"]}
 	items: list[dict[str, Any]] = []
-	for driver_id in DRIVER_IDS:
+	for driver_id in SINKING_DRIVER_IDS if sinking else DRIVER_IDS:
 		record = by_id[driver_id]
 		item = {key: record[key] for key in ("id", "description", "year", "manufacturer", "flags")}
 		if record.get("clone_of"):
@@ -1142,48 +1251,75 @@ def drivers() -> list[dict[str, Any]]:
 	return items
 
 
-def build() -> dict[str, Any]:
-	definition = {
+def _definition(sinking: bool) -> dict[str, Any]:
+	machine: dict[str, Any] = {
+		"id": SINKING_MACHINE_ID if sinking else MACHINE_ID, "name": "Earthshaker (Sinking Building)" if sinking else "Earthshaker",
+		"manufacturer": "Williams", "year": 1989, "kind": "physical_pinball", "ipdb_id": 753,
+		"playfield": {"width": TABLE_WIDTH, "height": TABLE_HEIGHT, "units": "vpx"},
+	}
+	if not sinking:
+		machine["opdb_id"] = "GRw0r-Mp42p"
+	open_state = "observed" if sinking else "validated"
+	return {
 		"format": "pinmame-machine-definition",
 		"schema_version": 2,
-		"machine": {
-			"id": MACHINE_ID, "name": "Earthshaker", "manufacturer": "Williams", "year": 1989, "kind": "physical_pinball",
-			"ipdb_id": 753, "opdb_id": "GRw0r-Mp42p",
-			"playfield": {"width": TABLE_WIDTH, "height": TABLE_HEIGHT, "units": "vpx"},
-		},
+		"machine": machine,
 		"coverage": {
-			"status": STATUS,
-			"missing": ["spatial_placement", "variant_differences"],
+			"status": "partial" if sinking else "author_ready",
+			"missing": ["identity", "polarity", "mechanism_behavior", "spatial_placement"] if sinking else [],
 			"dimensions": {
-				"catalog_identity": "validated",
+				"catalog_identity": open_state,
 				"address_enumeration": "validated",
 				"semantic_naming": "validated",
-				"physical_wiring": "validated",
-				"mechanisms": "validated",
-				"variant_coverage": "observed",
+				"physical_wiring": open_state,
+				"mechanisms": open_state,
+				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "observed",
+				"spatial_placement": open_state,
 			},
 		},
 		"controller": {"platform": "pinmame.system-11", "hardware_generation": "0x100", "inversion_applied_by_emulator": True},
-		"drivers": drivers(),
-		"inputs": input_devices(),
-		"outputs": solenoid_outputs() + lamp_outputs(),
+		"drivers": drivers(sinking),
+		"inputs": input_devices(sinking),
+		"outputs": solenoid_outputs(sinking) + lamp_outputs(),
 		"displays": displays(),
-		"mechanisms": mechanisms(),
+		"mechanisms": mechanisms(sinking),
 		"relationships": relationships(),
-		"sources": source_records(),
-		"knowledge": {"path": KNOWLEDGE_PATH, "status": "complete"},
+		"sources": source_records(sinking),
+		"knowledge": {"path": SINKING_KNOWLEDGE_PATH if sinking else KNOWLEDGE_PATH, "status": "complete"},
 		"conflicts": conflicts(),
 	}
+
+
+def build_measured(sinking: bool = False) -> tuple[dict[str, Any], dict[str, Any]]:
+	"""The definition and the figures that confirm its placements."""
+	definition = _definition(False)
+	figures = earthshaker_spatial.apply(definition)
+	if sinking:
+		# Same playfield; the points were measured on production machines, so here they are observed.
+		measured = {device["id"]: device["spatial"] for device in definition["inputs"] + definition["outputs"] if device["spatial"]["status"] != "not_applicable"}
+		definition = _definition(True)
+		for device in definition["inputs"] + definition["outputs"]:
+			if device["spatial"]["status"] == "not_applicable":
+				continue
+			spatial = device["spatial"] = measured.get(device["id"], device["spatial"])
+			spatial["status"] = "observed"
+			for placement in spatial["placements"]:
+				placement["provenance"]["status"] = "observed"
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
 		raise RuntimeError(f"Earthshaker device identifiers are not unique: {duplicates}")
-	return definition
+	return definition, figures
 
 
-def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
+def build(sinking: bool = False) -> dict[str, Any]:
+	return build_measured(sinking)[0]
+
+
+def build_spatial_report(sinking: bool = False) -> dict[str, Any]:
+	definition, figures = build_measured(sinking)
+	status = definition["coverage"]["status"]
 	located_inputs: list[int] = []
 	not_applicable_inputs: dict[str, list[int]] = {}
 	unresolved_inputs: list[int] = []
@@ -1213,10 +1349,10 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			placement_count += len(spatial["placements"])
 	key = lambda item: (item["group"], item["address"])
 	return {
-		"format": "pinmame-spatial-audit" if STATUS == "author_ready" else "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit" if status == "author_ready" else "pinmame-spatial-blockers",
 		"version": 1,
-		"machine_id": MACHINE_ID,
-		"status": STATUS,
+		"machine_id": definition["machine"]["id"],
+		"status": status,
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": TABLE_WIDTH, "bottom": TABLE_HEIGHT},
@@ -1241,29 +1377,21 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"not_applicable_outputs": {reason: sorted(bindings, key=key) for reason, bindings in sorted(not_applicable_outputs.items())},
 		"unresolved": [{"group": "pinmame.input.switch", "address": address} for address in sorted(unresolved_inputs)] + sorted(unresolved_outputs, key=key),
 		"observed_only": [
-			{"group": "pinmame.input.switch", "addresses": [25, 26], "reason": "Prototype building-height optos anchored at the building primitives' shared origin; no source draws the positioner board."},
-			{"group": "pinmame.output.lamp", "addresses": sorted(BUILDING_LAMPS), "reason": "Building windows placed at their window meshes' centres, one point per column; the lamp-board sockets behind them are not surveyed."},
-		],
-		"partly_placed": [
-			{"group": "pinmame.output.solenoid", "address": address, "printed_quantity": 2, "placed": 1, "reason": reason}
-			for address, reason in sorted(PARTLY_PLACED_FLASHERS.items())
-		],
+			{"group": "pinmame.input.switch", "addresses": [25, 26], "reason": "The building-height optos were read on one photograph, off the plane of the playfield, and one of them is hidden."},
+			{"group": "all other located addresses", "addresses": [], "reason": "Measured on production machines. Only the rear underside of one machine with the motor-driven building has been photographed."},
+		] if sinking else [],
 		"projections": [
-			{"group": "pinmame.input.switch", "address": 25, "reason": SWITCH_PROJECTIONS[25]},
-			{"group": "pinmame.input.switch", "address": 26, "reason": SWITCH_PROJECTIONS[26]},
-			{"group": "pinmame.input.switch", "address": 37, "reason": SWITCH_PROJECTIONS[37]},
-			{"group": "pinmame.input.switch", "address": 40, "reason": SWITCH_PROJECTIONS[40]},
-			{"group": "pinmame.input.switch", "address": 42, "reason": SWITCH_PROJECTIONS[42]},
-			{"group": "pinmame.input.switch", "address": 55, "reason": SWITCH_PROJECTIONS[55]},
-			{"group": "pinmame.input.switch", "address": 56, "reason": SWITCH_PROJECTIONS[56]},
+			*({"group": "pinmame.input.switch", "address": address, "reason": SWITCH_PROJECTIONS[address]} for address in (10, 37, 38, 39, 40, 42, 55, 56)),
 			{"group": "pinmame.output.solenoid", "address": 3, "reason": "Drop Target Reset placed on the middle target (sw28) of the bank it resets."},
-			{"group": "pinmame.output.solenoid", "address": 4, "reason": "California Fault placed on the California map primitive the zone opener slides."},
-			{"group": "pinmame.output.lamp", "address": 17, "reason": "Building windows 17-25 are placed at their window meshes' centres (one point per column, rows differ only in height); the derivation is in each lamp's note."},
+			{"group": "pinmame.output.solenoid", "address": 4, "reason": "California Fault placed at the cut-out through which the zone opener moves the California map."},
+			{"group": "pinmame.output.lamp", "address": 17, "reason": "Building windows 17-25 are placed at their window meshes' centres (one point per column, rows differ only in height); the bulbs stand behind them."},
 		],
 		"ordering_decisions": [
 			"Jet-bumper switches follow the manual's drawing (54 top, 53 right, 52 left), the ROM's names, and the lamp and coil drawings, not the retained script, whose Bumper1/Bumper3 handlers swap 52 and 54.",
 			"Coin chutes follow the switches list and the ROM (4 right, 6 left) over the matrix table's reversed pair.",
 			"Right-ramp flashers follow the coil drawing (08C twice at the top, then 07C, then 06C down the right side), which agrees with the retained script's dome bindings.",
+			"Flasher 14's second lamp is under the sun insert, as the undersides of two machines and the retained table show; the coil drawing's second leader ends on the lock arrow.",
+			"The table light GI_26 is no G.I. bulb: two photographs show circuit 32's flash lamp, with orange and black wires, over that hole.",
 		],
 		"visual_review_cache": {"root": "external:pinmame-manuals/by-machine/williams.earthshaker.1989/rendered/"},
 		"excluded_object_classes": [
@@ -1272,18 +1400,21 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"FlBG*/FlBGL* VR backglass flashers and L58-L64 backglass jackpot lights",
 			"Light.L49a/L57a glow lights (falloff 150, no bulb mesh), within 0.001 of the Primitive.L49/L57 bulb-cover meshes that carry the positions",
 		],
+		**({} if sinking else earthshaker_spatial.report(figures)),
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
+	sinking = report["machine_id"] == SINKING_MACHINE_ID
 	lines = [
-		"# Earthshaker (Williams, 1989) spatial review",
+		f"# Earthshaker (Williams, 1989){' with the sinking building' if sinking else ''} spatial review",
 		"",
 		f"Status: {report['status']}.",
 		"",
 		f"Geometry comes from the retained known-working VPW-Lite v006 table (SHA-256 `{TABLE_SHA256}`), whose embedded script (SHA-256 "
 		f"`{SCRIPT_SHA256}`) is the runtime authority. Exact bounds are `{TABLE_BOUNDS}`; every coordinate is x/964 and y/2162. The Williams "
-		"operations manual is the physical authority; its location drawings were used to check sides and order, not to measure positions.",
+		"operations manual is the physical authority; its location drawings check positions and order. Photographs of eight machines place what the "
+		"table or the drawings leave open.",
 		"",
 		"## Evidence decisions",
 		"",
@@ -1291,13 +1422,11 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines += [f"- {decision}" for decision in report["ordering_decisions"]]
 	lines += [
 		"- Speaker-panel jackpot lamps 58-64, the insert-board G.I. (11), the knocker (7), and the quake shaker (22) take controlled `cabinet_or_service` records.",
-		"- G.I. strings 10 and 15 are placed at the retained GIU and GI collections' bulbs; the manual prints no G.I. bulb count.",
-		"",
-		"## Blocking gaps",
-		"",
+		f"- G.I. strings 10 and 15 are the retained GIU and GI collections, corrected on photographs to {len(GI_UPPER)} and {len(GI_LOWER)} bulbs; the manual prints no G.I. bulb count.",
 	]
-	lines += [f"- Solenoid {entry['address']}: {entry['printed_quantity']} bulbs printed, {entry['placed']} placed; {entry['reason']}." for entry in report["partly_placed"]]
-	lines += [f"- {entry['group']} {', '.join(str(address) for address in entry['addresses'])}: observed only. {entry['reason']}" for entry in report["observed_only"]]
+	if sinking:
+		lines += ["", "## Blocking gaps", ""]
+	lines += [f"- {(entry['group'] + ' ' + ', '.join(str(address) for address in entry['addresses'])).strip()}: observed only. {entry['reason']}" for entry in report["observed_only"]]
 	lines += [
 		"",
 		"## Explicit projections",
@@ -1317,6 +1446,10 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		lines.append(f"- Inputs with a controlled `{reason}` record: {len(addresses)}")
 	for reason, bindings in report["not_applicable_outputs"].items():
 		lines.append(f"- Outputs with a controlled `{reason}` record: {len(bindings)}")
+	if sinking:
+		lines += ["", "The measurements themselves are in the production machine's report, `reports/spatial/williams/earthshaker-1989.md`."]
+	else:
+		lines += earthshaker_spatial.render(report)
 	lines += [
 		"",
 		"## Retained evidence",
@@ -1329,39 +1462,37 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	return "\n".join(lines)
 
 
-def generate(root: Path = ROOT) -> Path:
-	definition = build()
-	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
-	write_json(definition_path, definition)
-	write_json(root / SEED_PATH.relative_to(ROOT), definition)
-	report = build_spatial_report(definition)
-	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
-	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
-	stale = root / STALE_DEFINITION_PATH.relative_to(ROOT)
-	if stale.exists():
-		stale.unlink()
-	return definition_path
+def outputs() -> list[tuple[Path, bytes]]:
+	files: list[tuple[Path, bytes]] = []
+	for sinking, definition_path, seed_path, report_path in (
+		(False, DEFINITION_PATH, SEED_PATH, SPATIAL_REPORT_PATH), (True, SINKING_DEFINITION_PATH, SINKING_SEED_PATH, SINKING_SPATIAL_REPORT_PATH),
+	):
+		definition, report = canonical_bytes(build(sinking)), build_spatial_report(sinking)
+		files += [
+			(definition_path, definition), (seed_path, definition), (report_path, canonical_bytes(report)),
+			(report_path.with_suffix(".md"), render_spatial_report(report).encode("utf-8")),
+		]
+	return files
+
+
+def generate(root: Path = ROOT) -> None:
+	for path, content in outputs():
+		target = root / path.relative_to(ROOT)
+		target.parent.mkdir(parents=True, exist_ok=True)
+		target.write_bytes(content)
+	for path in STALE_DEFINITION_PATHS:
+		(root / path.relative_to(ROOT)).unlink(missing_ok=True)
 
 
 def check(root: Path = ROOT) -> None:
-	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
-	seed_path = root / SEED_PATH.relative_to(ROOT)
-	stale = root / STALE_DEFINITION_PATH.relative_to(ROOT)
-	if stale.exists():
-		raise RuntimeError(f"Stale Earthshaker definition is still present: {stale}")
-	expected = canonical_bytes(build())
-	if not definition_path.is_file() or definition_path.read_bytes() != expected:
-		raise RuntimeError(f"Earthshaker definition drifted from its deterministic curator: {definition_path}")
-	if not seed_path.is_file() or seed_path.read_bytes() != expected:
-		raise RuntimeError(f"Earthshaker seed is not byte-identical to the canonical definition: {seed_path}")
-	report = build_spatial_report(build())
-	report_path = root / SPATIAL_REPORT_PATH.relative_to(ROOT)
-	markdown_path = root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT)
-	if not report_path.is_file() or report_path.read_bytes() != canonical_bytes(report):
-		raise RuntimeError(f"Earthshaker spatial report drifted from its deterministic curator: {report_path}")
-	if not markdown_path.is_file() or markdown_path.read_text(encoding="utf-8") != render_spatial_report(report):
-		raise RuntimeError(f"Earthshaker spatial review drifted from its deterministic curator: {markdown_path}")
-	print("Earthshaker definition, seed, and spatial report match the deterministic curator.")
+	for path in STALE_DEFINITION_PATHS:
+		if (root / path.relative_to(ROOT)).exists():
+			raise RuntimeError(f"Stale Earthshaker definition is still present: {path}")
+	for path, content in outputs():
+		target = root / path.relative_to(ROOT)
+		if not target.is_file() or target.read_bytes() != content:
+			raise RuntimeError(f"Earthshaker artifact drifted from its deterministic curator: {target}")
+	print("Earthshaker definitions, seeds, and spatial reports match the deterministic curator.")
 
 
 def main() -> None:
@@ -1384,7 +1515,8 @@ def main() -> None:
 	elif args.check:
 		check(ROOT)
 	else:
-		print(f"Wrote {generate(ROOT)}")
+		generate(ROOT)
+		print("Wrote the Earthshaker definitions, seeds, and spatial reports.")
 
 
 if __name__ == "__main__":

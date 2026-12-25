@@ -13,14 +13,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
-      "variant_coverage": "observed"
+      "spatial_placement": "validated",
+      "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement",
-      "variant_differences"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -146,26 +143,6 @@
       "manufacturer": "Williams",
       "physical_compatibility": "identical",
       "variant_notes": "LA-1 production ROM. Declared with CORE_CLONEDEF against esha_la3 on the same s11_mS11BS machine driver, so it runs the one static eshaGameData (GEN_S11B, s11_dispS11b2, A/C mux relay 12, FLIP_SWNO(58,57), S11_MUXSW2) and init_esha; no controller-address change. Its tables match LA-3 except switch 8, spelled HI.  SCORE RESET.",
-      "year": "1988"
-    },
-    {
-      "clone_of": "esha_la3",
-      "description": "Earthshaker (PA-4 Prototype)",
-      "flags": 0,
-      "id": "esha_pa4",
-      "manufacturer": "Williams",
-      "physical_compatibility": "compatible",
-      "variant_notes": "PA-4 prototype, commented in pinned s11games.c as supporting the collapsible building (\"aka Phil Dixons version\"). Declared with CORE_CLONEDEF against esha_la3 on the same s11_mS11BS machine driver, so it runs the one static eshaGameData (GEN_S11B, s11_dispS11b2, A/C mux relay 12, FLIP_SWNO(58,57), S11_MUXSW2) and init_esha; no controller-address change. The prototype building mechanism is not fitted to production machines; see the solenoid 9 and switch 25/26 notes. Its ROM archive is not in the local corpus.",
-      "year": "1988"
-    },
-    {
-      "clone_of": "esha_la3",
-      "description": "Earthshaker (PA-1 Prototype)",
-      "flags": 0,
-      "id": "esha_pa1",
-      "manufacturer": "Williams",
-      "physical_compatibility": "compatible",
-      "variant_notes": "PA-1 prototype. Declared with CORE_CLONEDEF against esha_la3 on the same s11_mS11BS machine driver, so it runs the one static eshaGameData (GEN_S11B, s11_dispS11b2, A/C mux relay 12, FLIP_SWNO(58,57), S11_MUXSW2) and init_esha; no controller-address change. Its ROM names solenoid 9 BUILDING MOTOR and switches 25/26 BLDNG HEIGHT 1/2 where production ROMs print UNUSED, so it expects the motor-driven sinking building that production machines do not fit; see the solenoid 9 and switch 25/26 notes.",
       "year": "1988"
     }
   ],
@@ -860,7 +837,7 @@
       "label": "Outhole",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix column 2 (GRN-RED), row 2 (WHT-RED). The esha_la3 switch table names it \"OUTHOLE\". Placed at the retained table object Kicker.sw10.",
+        "notes": "Printed switch-matrix column 2 (GRN-RED), row 2 (WHT-RED). The esha_la3 switch table names it \"OUTHOLE\". Placed at the retained table object Kicker.sw10, the drain. On four photographs of the underside the switch's lever bends over the closed end of the outhole slot, about 0.055 to the right of it.",
         "part_number": "5647-12133-12"
       },
       "provenance": {
@@ -868,6 +845,7 @@
           "manual.williams.earthshaker.1989",
           "rom.earthshaker.name-tables",
           "pinmame.core.8371478a7640",
+          "evidence.earthshaker.playfield-photographs",
           "vpx-script.earthshaker-vpw-lite-v006"
         ],
         "status": "validated"
@@ -880,7 +858,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
               "status": "validated"
             },
@@ -943,7 +923,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
               "status": "validated"
             },
@@ -1005,7 +987,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
               "status": "validated"
             },
@@ -1067,7 +1051,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
               "status": "validated"
             },
@@ -1130,7 +1116,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -1193,7 +1181,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -1235,7 +1225,7 @@
       "label": "Right Outlane",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix column 2 (GRN-RED), row 8 (WHT-GRY). The esha_la3 switch table names it \"RIGHT OUTLANE\". The switches list (printed 66) prints \"Right Outlane (drain)\". Placed at the retained table object Trigger.sw16.",
+        "notes": "Printed switch-matrix column 2 (GRN-RED), row 8 (WHT-GRY). The esha_la3 switch table names it \"RIGHT OUTLANE\". The switches list (printed 66) prints \"Right Outlane (drain)\". Placed at the retained table object Trigger.sw16. Measured on the flat scan and extrapolated on the photographs: switch.matrix-16.sensor: two boards agree within 0.0038; board-1-top: 0.1161 beyond its controls, 7 controls held out over 0.2783, worst error 0.0046; board-6-underside: 0.0376 beyond its controls, 7 controls held out over 0.0813, worst error 0.0021.",
         "part_number": "5647-12073-19",
         "switch_type": "microswitch"
       },
@@ -1256,7 +1246,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -1298,7 +1290,7 @@
       "label": "Left Outlane",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix column 3 (GRN-ORN), row 1 (WHT-BRN). The esha_la3 switch table names it \"LEFT OUTLANE\". The switches list (printed 66) prints \"Left Outlane (drain)\". Placed at the retained table object Trigger.sw17.",
+        "notes": "Printed switch-matrix column 3 (GRN-ORN), row 1 (WHT-BRN). The esha_la3 switch table names it \"LEFT OUTLANE\". The switches list (printed 66) prints \"Left Outlane (drain)\". Placed at the retained table object Trigger.sw17. Measured on the flat scan and extrapolated on the photographs: switch.matrix-17.sensor: two boards agree within 0.004; board-1-top: 0.103 beyond its controls, 6 controls held out over 0.275, worst error 0.004; board-6-underside: 0.0477 beyond its controls, 5 controls held out over 0.1484, worst error 0.0036.",
         "part_number": "5647-12073-19",
         "switch_type": "microswitch"
       },
@@ -1319,7 +1311,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -1382,7 +1376,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -1786,7 +1782,7 @@
           "value": "25"
         }
       ],
-      "availability": "optional",
+      "availability": "unused",
       "binding": {
         "device": 25,
         "group": "pinmame.input.switch"
@@ -1795,9 +1791,7 @@
       "kind": "switch",
       "label": "Building Height 1",
       "physical": {
-        "notes": "Printed switch-matrix column 4 (GRN-YEL), row 1 (WHT-BRN). The esha_la3 switch table names it \"BLDNG. 1 UNUSED\". The switches list prints it as p/o C-12406 with footnote **2, an optotransistor on the Bldg Positioner board, but the matrix table leaves the cell empty and the production Building Assembly (B-12728) has no motor, slide, or opto. Every production ROM in the corpus names it BLDNG. 1/2 UNUSED; only the esha_pa1 prototype names it BLDNG HEIGHT 1/2. It is fitted only with the prototype sinking building (and owner retrofits of it). Which physical height each opto marks is not documented; see solenoid 9. Building Height 1 is an optotransistor on the prototype Bldg Positioner Bd (p/o C-12406), which no retained source draws; it is anchored at the Institute building it senses. The anchor is the InstituteBackWall primitive's origin, which the building's baked meshes share, not a sensor position, so the placement is observed only.",
-        "part_number": "p/o C-12406",
-        "switch_type": "opto"
+        "notes": "Printed switch-matrix column 4 (GRN-YEL), row 1 (WHT-BRN). The esha_la3 switch table names it \"BLDNG. 1 UNUSED\". The matrix table leaves the cell empty, on paper and on the photographed matrix sheet of another copy, and the production Building Assembly (B-12728) has no motor, slide or opto, so nothing is fitted here. The switches list still prints an optotransistor of the Bldg Positioner board (p/o C-12406), a part of the motor-driven building of the first machines, which has its own record (williams.earthshaker-prototype.1989). The production ROM still reads the address while it runs the motor drive (9)."
       },
       "provenance": {
         "source_refs": [
@@ -1806,29 +1800,20 @@
           "runtime.earthshaker.pa1-prototype-service",
           "runtime.earthshaker.la3-service-and-mechanisms",
           "pinmame.core.8371478a7640",
-          "vpx-script.earthshaker-vpw-lite-v006"
+          "evidence.earthshaker.playfield-photographs"
         ],
         "status": "validated"
       },
       "spatial": {
-        "placements": [
-          {
-            "id": "switch.matrix-25.sensor",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.earthshaker-vpw-lite-v006",
-                "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.45695,
-            "y": 0.202086
-          }
-        ],
-        "status": "observed"
+        "provenance": {
+          "source_refs": [
+            "manual.williams.earthshaker.1989",
+            "rom.earthshaker.name-tables"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -1850,7 +1835,7 @@
           "value": "26"
         }
       ],
-      "availability": "optional",
+      "availability": "unused",
       "binding": {
         "device": 26,
         "group": "pinmame.input.switch"
@@ -1859,9 +1844,7 @@
       "kind": "switch",
       "label": "Building Height 2",
       "physical": {
-        "notes": "Printed switch-matrix column 4 (GRN-YEL), row 2 (WHT-RED). The esha_la3 switch table names it \"BLDNG. 2 UNUSED\". The switches list prints it as p/o C-12406 with footnote **2, an optotransistor on the Bldg Positioner board, but the matrix table leaves the cell empty and the production Building Assembly (B-12728) has no motor, slide, or opto. Every production ROM in the corpus names it BLDNG. 1/2 UNUSED; only the esha_pa1 prototype names it BLDNG HEIGHT 1/2. It is fitted only with the prototype sinking building (and owner retrofits of it). Which physical height each opto marks is not documented; see solenoid 9. Building Height 2 shares switch 25's anchor for the same reason.",
-        "part_number": "p/o C-12406",
-        "switch_type": "opto"
+        "notes": "Printed switch-matrix column 4 (GRN-YEL), row 2 (WHT-RED). The esha_la3 switch table names it \"BLDNG. 2 UNUSED\". The matrix table leaves the cell empty, on paper and on the photographed matrix sheet of another copy, and the production Building Assembly (B-12728) has no motor, slide or opto, so nothing is fitted here. The switches list still prints an optotransistor of the Bldg Positioner board (p/o C-12406), a part of the motor-driven building of the first machines, which has its own record (williams.earthshaker-prototype.1989). The production ROM still reads the address while it runs the motor drive (9)."
       },
       "provenance": {
         "source_refs": [
@@ -1870,29 +1853,20 @@
           "runtime.earthshaker.pa1-prototype-service",
           "runtime.earthshaker.la3-service-and-mechanisms",
           "pinmame.core.8371478a7640",
-          "vpx-script.earthshaker-vpw-lite-v006"
+          "evidence.earthshaker.playfield-photographs"
         ],
         "status": "validated"
       },
       "spatial": {
-        "placements": [
-          {
-            "id": "switch.matrix-26.sensor",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.earthshaker-vpw-lite-v006",
-                "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
-              ],
-              "status": "observed"
-            },
-            "role": "sensor",
-            "space": "playfield",
-            "x": 0.45695,
-            "y": 0.202086
-          }
-        ],
-        "status": "observed"
+        "provenance": {
+          "source_refs": [
+            "manual.williams.earthshaker.1989",
+            "rom.earthshaker.name-tables"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -2323,7 +2297,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -2386,7 +2362,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -2449,7 +2427,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -2512,7 +2492,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -2616,7 +2598,7 @@
       "label": "Drop Hole 1",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix column 5 (GRN-BLK), row 6 (WHT-BLU). The esha_la3 switch table names it \"DROP HOLE 1\". The matrix table (printed 68) prints \"Under Playfield Drop Hole 1\". The switches list (printed 66) prints \"Drop Hole 1 (under p'fld)\". Placed at the retained table object Trigger.sw38.",
+        "notes": "Printed switch-matrix column 5 (GRN-BLK), row 6 (WHT-BLU). The esha_la3 switch table names it \"DROP HOLE 1\". The matrix table (printed 68) prints \"Under Playfield Drop Hole 1\". The switches list (printed 66) prints \"Drop Hole 1 (under p'fld)\". A micro-switch on a bent bracket on the clear plastic subway, wired WHT-BLU and GRN-BLK on two photographed machines; its lever reaches into a slot of the subway. The position is where the lever leaves the switch, from four photographs of the underside, about 70 table units below the playfield. The retained trigger sw38 stands at the hole the ball drops through, 0.14 to the left.",
         "part_number": "5647-12073-13",
         "switch_type": "microswitch"
       },
@@ -2625,7 +2607,8 @@
           "manual.williams.earthshaker.1989",
           "rom.earthshaker.name-tables",
           "pinmame.core.8371478a7640",
-          "vpx-script.earthshaker-vpw-lite-v006"
+          "vpx-script.earthshaker-vpw-lite-v006",
+          "evidence.earthshaker.playfield-photographs"
         ],
         "status": "validated"
       },
@@ -2635,16 +2618,16 @@
             "id": "switch.matrix-38.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.earthshaker-vpw-lite-v006",
-                "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.738383,
-            "y": 0.279892
+            "x": 0.881,
+            "y": 0.276
           }
         ],
         "status": "validated"
@@ -2679,7 +2662,7 @@
       "label": "Drop Hole 2",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix column 5 (GRN-BLK), row 7 (WHT-VIO). The esha_la3 switch table names it \"DROP HOLE 2\". The matrix table (printed 68) prints \"Under Playfield Drop Hole 2\". The switches list (printed 66) prints \"Drop Hole 2 (under p'fld)\". Placed at the retained table object Trigger.sw39.",
+        "notes": "Printed switch-matrix column 5 (GRN-BLK), row 7 (WHT-VIO). The esha_la3 switch table names it \"DROP HOLE 2\". The matrix table (printed 68) prints \"Under Playfield Drop Hole 2\". The switches list (printed 66) prints \"Drop Hole 2 (under p'fld)\". A micro-switch of the same kind on the subway, just before the bottom popper and half hidden by the popper's bracket, wired WHT-VIO and GRN-BLK. The position is the middle of its body, from photographs of three machines, about 85 table units below the playfield. The retained trigger sw39 stands 0.08 to the left.",
         "part_number": "5647-12073-21",
         "switch_type": "microswitch"
       },
@@ -2688,7 +2671,8 @@
           "manual.williams.earthshaker.1989",
           "rom.earthshaker.name-tables",
           "pinmame.core.8371478a7640",
-          "vpx-script.earthshaker-vpw-lite-v006"
+          "vpx-script.earthshaker-vpw-lite-v006",
+          "evidence.earthshaker.playfield-photographs"
         ],
         "status": "validated"
       },
@@ -2698,16 +2682,16 @@
             "id": "switch.matrix-39.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.earthshaker-vpw-lite-v006",
-                "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.827577,
-            "y": 0.560223
+            "x": 0.908,
+            "y": 0.569
           }
         ],
         "status": "validated"
@@ -2762,7 +2746,8 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -2866,7 +2851,7 @@
       "label": "Fault Open",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix column 6 (GRN-BLU), row 2 (WHT-RED). The esha_la3 switch table names it \"FAULT OPEN\". Fault Open is the roller micro-switch (item 12, 5647-12073-06) inside the Zone Opener Assembly (C-12429) under the California/Nevada fault; no retained object models it, so it is anchored at the California map primitive (CalPrim) the fault coil slides.",
+        "notes": "Printed switch-matrix column 6 (GRN-BLU), row 2 (WHT-RED). The esha_la3 switch table names it \"FAULT OPEN\". Fault Open is the roller micro-switch (item 12, 5647-12073-06) on the upright plate of the Zone Opener Assembly (C-12429), below the rear of the playfield. The retained table has no object for it. Two cameras of one owner's stripped underside and one of another owner's give the same switch body, about 85 table units below the playfield.",
         "part_number": "5647-12073-06",
         "switch_type": "microswitch"
       },
@@ -2875,7 +2860,8 @@
           "manual.williams.earthshaker.1989",
           "rom.earthshaker.name-tables",
           "pinmame.core.8371478a7640",
-          "vpx-script.earthshaker-vpw-lite-v006"
+          "vpx-script.earthshaker-vpw-lite-v006",
+          "evidence.earthshaker.playfield-photographs"
         ],
         "status": "validated"
       },
@@ -2885,16 +2871,16 @@
             "id": "switch.matrix-42.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.earthshaker-vpw-lite-v006",
-                "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.456432,
-            "y": 0.121521
+            "x": 0.668,
+            "y": 0.058
           }
         ],
         "status": "validated"
@@ -3352,7 +3338,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
               "status": "validated"
             },
@@ -3630,14 +3618,15 @@
       "label": "Left Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix column 7 (GRN-VIO), row 7 (WHT-VIO). The esha_la3 switch table names it \"LEFT SLINGSHOT\". The matrix table (printed 68) prints \"BL Kicker (\"sling\")\". The switches list (printed 66) prints \"Left Kicker***\". The slingshot switch pair (A-4834-H; B-8734-1) is inside the slingshot; anchored at the drag-point centroid of the retained LeftSlingShot wall."
+        "notes": "Printed switch-matrix column 7 (GRN-VIO), row 7 (WHT-VIO). The esha_la3 switch table names it \"LEFT SLINGSHOT\". The matrix table (printed 68) prints \"BL Kicker (\"sling\")\". The switches list (printed 66) prints \"Left Kicker***\". The slingshot has two leaf switches (A-4834-H; B-8734-1) wired in parallel, one near each end of the rubber; each placement is the playfield hole its switch stands in."
       },
       "provenance": {
         "source_refs": [
           "manual.williams.earthshaker.1989",
           "rom.earthshaker.name-tables",
           "pinmame.core.8371478a7640",
-          "vpx-script.earthshaker-vpw-lite-v006"
+          "vpx-script.earthshaker-vpw-lite-v006",
+          "evidence.earthshaker.playfield-photographs"
         ],
         "status": "validated"
       },
@@ -3647,16 +3636,31 @@
             "id": "switch.matrix-55.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.earthshaker-vpw-lite-v006",
-                "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.248059,
-            "y": 0.74132
+            "x": 0.235,
+            "y": 0.719
+          },
+          {
+            "id": "switch.matrix-55.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.262,
+            "y": 0.761
           }
         ],
         "status": "validated"
@@ -3691,14 +3695,15 @@
       "label": "Right Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix column 7 (GRN-VIO), row 8 (WHT-GRY). The esha_la3 switch table names it \"RIGHT SLINGSHOT\". The matrix table (printed 68) prints \"BR Kicker (\"sling\")\". The switches list (printed 66) prints \"Right Kicker***\". Anchored at the drag-point centroid of the retained RightSlingShot wall."
+        "notes": "Printed switch-matrix column 7 (GRN-VIO), row 8 (WHT-GRY). The esha_la3 switch table names it \"RIGHT SLINGSHOT\". The matrix table (printed 68) prints \"BR Kicker (\"sling\")\". The switches list (printed 66) prints \"Right Kicker***\". The slingshot has two leaf switches wired in parallel, one near each end of the rubber; each placement is the playfield hole its switch stands in."
       },
       "provenance": {
         "source_refs": [
           "manual.williams.earthshaker.1989",
           "rom.earthshaker.name-tables",
           "pinmame.core.8371478a7640",
-          "vpx-script.earthshaker-vpw-lite-v006"
+          "vpx-script.earthshaker-vpw-lite-v006",
+          "evidence.earthshaker.playfield-photographs"
         ],
         "status": "validated"
       },
@@ -3708,16 +3713,31 @@
             "id": "switch.matrix-56.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.earthshaker-vpw-lite-v006",
-                "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.654428,
-            "y": 0.740398
+            "x": 0.673,
+            "y": 0.719
+          },
+          {
+            "id": "switch.matrix-56.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.647,
+            "y": 0.76
           }
         ],
         "status": "validated"
@@ -4235,15 +4255,17 @@
       "id": "switch.flipper-column-82",
       "kind": "switch",
       "label": "Lower Right Flipper Button (PinMAME Flipper Column)",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet flipper button",
-        "notes": "PinMAME flipper switch column (CORE_FLIPPERSWCOL, internal column 11), bit CORE_SWLRFLIPBUTBIT = 0x02, published at 82 through core_swSeq2m(n) = n + 7. This is the lower right cabinet flipper button as the ROM receives it. The driver declares FLIP_SWNO(58,57) with no FLIP_SOL, so with keyboard handling off (the LibPinMAME default) core_updateSw reads this bit as the host wrote it and, on every update, copies it into matrix switch 57 through core_setSw and fabricates the synthetic 45/46 flipper outputs from it while the switched-solenoid enable is on. Drive this address, not 57: a host write to 57 is overwritten on the next update. The retained known-working script drives it: Table1_KeyDown/Table1_KeyUp hand the right flipper key to KeyDownHandler/KeyUpHandler (script.vbs lines 900 and 927), which core.vbs routes to S11.VBS vpmKeyDown/vpmKeyUp, and those set Controller.Switch(swLRFlip) with swLRFlip = 82 (excerpt vpm-script-library-flippers). The physical counterpart is the right cabinet flipper button, which fires its coil directly and is sensed by the Flipper Lane Change optotransistor at matrix 57.",
+        "notes": "PinMAME flipper switch column (CORE_FLIPPERSWCOL, internal column 11), bit CORE_SWLRFLIPBUTBIT = 0x02, published at 82 through core_swSeq2m(n) = n + 7. This is the lower right cabinet flipper button as the ROM receives it. The driver declares FLIP_SWNO(58,57) with no FLIP_SOL, so with keyboard handling off (the LibPinMAME default) core_updateSw reads this bit as the host wrote it and, on every update, copies it into matrix switch 57 through core_setSw and fabricates the synthetic 45/46 flipper outputs from it while the switched-solenoid enable is on. Drive this address, not 57: a host write to 57 is overwritten on the next update. The retained known-working script drives it: Table1_KeyDown/Table1_KeyUp hand the right flipper key to KeyDownHandler/KeyUpHandler (script.vbs lines 900 and 927), which core.vbs routes to S11.VBS vpmKeyDown/vpmKeyUp, and those set Controller.Switch(swLRFlip) with swLRFlip = 82 (excerpt vpm-script-library-flippers). The physical counterpart is the right cabinet flipper button, which fires its coil directly and is sensed by the Flipper Lane Change optotransistor at matrix 57. The Cabinet Wiring page (printed 72) draws the button's contact open at rest.",
         "switch_type": "button"
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.8371478a7640",
           "controller-profile.pinmame-system-11",
+          "manual.williams.earthshaker.1989",
           "vpx-script.earthshaker-vpw-lite-v006",
           "vpm-script-library.s11-vbs"
         ],
@@ -4320,15 +4342,17 @@
       "id": "switch.flipper-column-84",
       "kind": "switch",
       "label": "Lower Left Flipper Button (PinMAME Flipper Column)",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet flipper button",
-        "notes": "PinMAME flipper switch column (CORE_FLIPPERSWCOL, internal column 11), bit CORE_SWLLFLIPBUTBIT = 0x08, published at 84 through core_swSeq2m(n) = n + 7. This is the lower left cabinet flipper button as the ROM receives it. The driver declares FLIP_SWNO(58,57) with no FLIP_SOL, so with keyboard handling off (the LibPinMAME default) core_updateSw reads this bit as the host wrote it and, on every update, copies it into matrix switch 58 through core_setSw and fabricates the synthetic 47/48 flipper outputs from it while the switched-solenoid enable is on. Drive this address, not 58: a host write to 58 is overwritten on the next update. The retained known-working script drives it: Table1_KeyDown/Table1_KeyUp hand the left flipper key to KeyDownHandler/KeyUpHandler (script.vbs lines 900 and 927), which core.vbs routes to S11.VBS vpmKeyDown/vpmKeyUp, and those set Controller.Switch(swLLFlip) with swLLFlip = 84 (excerpt vpm-script-library-flippers). The physical counterpart is the left cabinet flipper button, which fires its coils directly and is sensed by the Flipper Lane Change optotransistor at matrix 58.",
+        "notes": "PinMAME flipper switch column (CORE_FLIPPERSWCOL, internal column 11), bit CORE_SWLLFLIPBUTBIT = 0x08, published at 84 through core_swSeq2m(n) = n + 7. This is the lower left cabinet flipper button as the ROM receives it. The driver declares FLIP_SWNO(58,57) with no FLIP_SOL, so with keyboard handling off (the LibPinMAME default) core_updateSw reads this bit as the host wrote it and, on every update, copies it into matrix switch 58 through core_setSw and fabricates the synthetic 47/48 flipper outputs from it while the switched-solenoid enable is on. Drive this address, not 58: a host write to 58 is overwritten on the next update. The retained known-working script drives it: Table1_KeyDown/Table1_KeyUp hand the left flipper key to KeyDownHandler/KeyUpHandler (script.vbs lines 900 and 927), which core.vbs routes to S11.VBS vpmKeyDown/vpmKeyUp, and those set Controller.Switch(swLLFlip) with swLLFlip = 84 (excerpt vpm-script-library-flippers). The physical counterpart is the left cabinet flipper button, which fires its coils directly and is sensed by the Flipper Lane Change optotransistor at matrix 58. The Cabinet Wiring page (printed 72) draws the button's two coupled contacts open at rest.",
         "switch_type": "button"
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.8371478a7640",
           "controller-profile.pinmame-system-11",
+          "manual.williams.earthshaker.1989",
           "vpx-script.earthshaker-vpw-lite-v006",
           "vpm-script-library.s11-vbs"
         ],
@@ -4726,7 +4750,7 @@
     },
     {
       "actuators": [],
-      "behavior": "A captive ball in a lane at the right strikes the Captive Ball standup (23, zone 9); the five lamps 1-5 along the lane show its 25K-250K value and lamp 6 the zone-9 arrow. It has no coil and no flasher of its own beyond 25.",
+      "behavior": "A captive ball in a lane at the right strikes the Captive Ball standup (23, zone 9); the five lamps 1-5 along the lane show its 25K-250K value and lamp 6 the zone-9 arrow. It has no coil. Its flasher circuit (25) lights one lamp at the standup and one under the arrow.",
       "id": "mechanism.captive-ball",
       "kind": "other",
       "label": "Captive ball",
@@ -4804,7 +4828,10 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras",
+                "evidence.earthshaker.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -4966,7 +4993,7 @@
       "kind": "coil",
       "label": "California Fault",
       "physical": {
-        "notes": "Solenoid Table entry 04A (Switched): pulsed while the A/C select relay (12) is released. The esha_la3 coil test names it \"CALIFORNIA FAULT\". Retained script: SolFault (toggles the California/Nevada fault). Placed at Primitive.CalPrim (the California map the fault slides). The coil drives the Zone Opener Assembly (C-12429): a threaded plunger turns a flat cam on the zone-opener shaft, so each pulse toggles the fault between closed and open, and a roller micro-switch (42) reports open.",
+        "notes": "Solenoid Table entry 04A (Switched): pulsed while the A/C select relay (12) is released. The esha_la3 coil test names it \"CALIFORNIA FAULT\". Retained script: SolFault (toggles the California/Nevada fault). Placed at the cut-out behind the state maps, through which the Zone Opener Assembly moves the California map. The coil drives the Zone Opener Assembly (C-12429): a threaded plunger turns a flat cam on the zone-opener shaft, so each pulse toggles the fault between closed and open, and a roller micro-switch (42) reports open.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -4985,16 +5012,16 @@
             "id": "device.california-fault.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.earthshaker-vpw-lite-v006",
-                "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.456432,
-            "y": 0.121521
+            "x": 0.542,
+            "y": 0.066
           }
         ],
         "status": "validated"
@@ -5244,7 +5271,7 @@
           "value": "09"
         }
       ],
-      "availability": "optional",
+      "availability": "unused",
       "binding": {
         "device": 9,
         "group": "pinmame.output.solenoid"
@@ -5253,8 +5280,7 @@
       "kind": "relay",
       "label": "Building Motor Relay (Prototype Sinking Building)",
       "physical": {
-        "notes": "Solenoid Table entry 09 (Controlled). The esha_la3 coil test names it \"UNUSED\". Retained script: InstituteDrop (moves the modelled building). The Solenoid Table prints 09 \"Not Used\" with no part and the production Building Assembly (B-12728) has no motor, but the Solenoids/Flashers list prints \"Building Motor Relay\" (5580-12145-01) and, as a separate item, \"Building Motor\" (14-7941-1), and the esha_pa1 prototype's coil test names this step BUILDING MOTOR. Q17 therefore drives the coil of a relay that switches the building motor. The location drawing's callout 9 leads down into the Institute building, but no page shows the relay's board or the motor's supply. Both are fitted only with the prototype sinking building. The two ROMs run here still drive it: esha_la3 and esha_pa1 both energize 9 on entering Game-Over mode and, when switches 25/26 never change, release it after about 5.9 s. In nine esha_la3 runs with a modelled building the ROM ignored the first change of 25/26 after energizing 9, whatever it was, then released 9 within about 0.1 s of the next fall of 25 or rise of 26, and never on a rise of 25 or a fall of 26. Two of the runs rule out a run-time threshold: a fall of 25 stopped the motor 0.73 s after it started when a rise of 25 had come first, and a fall of 25 at 2.50 s did not stop it when it was the first change. In the second of those runs 9 stayed on for 10.08 s, longer than the static 5.9 s, with changes 2.5 and 5.0 s apart, so the timeout may run from the last change; the runs do not settle that. Which physical height those edges mark is not documented.",
-        "part_number": "5580-12145-01"
+        "notes": "Solenoid Table entry 09 (Controlled). The esha_la3 coil test names it \"UNUSED\". Retained script: InstituteDrop (moves the modelled building). The Solenoid Table prints 09 \"Not Used\" with no part. The Solenoids/Flashers list prints \"Building Motor Relay\" (5580-12145-01) and, as a separate item, \"Building Motor\" (14-7941-1), and the esha_pa1 prototype's coil test names this step BUILDING MOTOR. Q17 therefore drives the coil of a relay that switches the building motor. Relay and motor belong to the motor-driven building of the first machines, which has its own record (williams.earthshaker-prototype.1989); the production Building Assembly (B-12728) has no motor, so nothing is fitted here. The state PinMAME publishes is left-over ROM code for that building. esha_la3 and esha_pa1 both energize 9 on entering Game-Over mode and, when switches 25/26 never change, release it after about 5.9 s. In nine esha_la3 runs with a modelled building the ROM ignored the first change of 25/26 after energizing 9, whatever it was, then released 9 within about 0.1 s of the next fall of 25 or rise of 26, and never on a rise of 25 or a fall of 26. Two of the runs rule out a run-time threshold: a fall of 25 stopped the motor 0.73 s after it started when a rise of 25 had come first, and a fall of 25 at 2.50 s did not stop it when it was the first change. In the second of those runs 9 stayed on for 10.08 s, longer than the static 5.9 s, with changes 2.5 and 5.0 s apart, so the timeout may run from the last change; the runs do not settle that. Which physical height those edges mark is not documented."
       },
       "provenance": {
         "source_refs": [
@@ -5270,11 +5296,12 @@
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.williams.earthshaker.1989"
+            "manual.williams.earthshaker.1989",
+            "rom.earthshaker.name-tables"
           ],
           "status": "validated"
         },
-        "reason": "internal_nonvisual",
+        "reason": "unused",
         "status": "not_applicable"
       },
       "wiring": {
@@ -5305,9 +5332,9 @@
       "kind": "gi",
       "label": "Upper Playfield G.I. Relay",
       "physical": {
-        "notes": "Solenoid Table entry 10 (Controlled). The esha_la3 coil test names it \"UPPER PLAYFLD. G.I.\". Retained script: PFGI2 (upper G.I. collection GIU off while energized). A 24 V relay on the C-11902-1 relay board per the board's own parts page (manual printed 47, which prints the relay as 5580-12145-00). The Solenoid Table's note 4 prints the board letters the other way round, and the Solenoids/Flashers list's footnote puts all three G.I. relays on C-11998-1. G.I. is lit while the relay is released and dark while it is energized: pinned s11.c types the address as reverse-acting #44 G.I., and the retained script turns its lights off when the callback is enabled. The retained table's GIU collection holds 13 bulbs for it; the manual prints no G.I. bulb count.",
+        "notes": "Solenoid Table entry 10 (Controlled). The esha_la3 coil test names it \"UPPER PLAYFLD. G.I.\". Retained script: PFGI2 (upper G.I. collection GIU off while energized). A 24 V relay on the C-11902-1 relay board per the board's own parts page (manual printed 47, which prints the relay as 5580-12145-00). The Solenoid Table's note 4 prints the board letters the other way round, and the Solenoids/Flashers list's footnote puts all three G.I. relays on C-11998-1. G.I. is lit while the relay is released and dark while it is energized: pinned s11.c types the address as reverse-acting #44 G.I., and the retained script turns its lights off when the callback is enabled. 12 bulbs. The manual prints no count; the string is the retained table's GIU collection, checked against the sockets on photographed playfields. Its thirteenth light, GI_26, is left out: the socket below it is the rear flash lamp of circuit 32, with a flasher's orange and black wires. Measured on the flat scan and extrapolated on the photographs: device.upper-playfield-g-i-relay.emitter.8: two boards agree within 0.0049; board-1-rear-second-view: 0.0907 beyond its controls, 2 controls held out over 0.1926, worst error 0.0035; board-6-underside: 0.0368 beyond its controls, 2 controls held out over 0.2103, worst error 0.0035. device.upper-playfield-g-i-relay.emitter.13: two boards agree within 0.0009; board-1-top: 0.0139 beyond its controls, 2 controls held out over 0.1031, worst error 0.0036; board-6-underside: 0.0148 beyond its controls, 2 controls held out over 0.1031, worst error 0.005.",
         "part_number": "5580-12145-01",
-        "quantity": 13
+        "quantity": 12
       },
       "provenance": {
         "source_refs": [
@@ -5330,14 +5357,16 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.787533,
-            "y": 0.438798
+            "x": 0.846,
+            "y": 0.423
           },
           {
             "id": "device.upper-playfield-g-i-relay.emitter.2",
@@ -5345,7 +5374,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5360,7 +5391,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5370,27 +5403,14 @@
             "y": 0.085279
           },
           {
-            "id": "device.upper-playfield-g-i-relay.emitter.4",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.earthshaker-vpw-lite-v006",
-                "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.814336,
-            "y": 0.043501
-          },
-          {
             "id": "device.upper-playfield-g-i-relay.emitter.5",
             "provenance": {
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5405,7 +5425,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5420,7 +5442,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5435,7 +5459,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5450,7 +5476,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5465,7 +5493,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5480,7 +5510,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5495,7 +5527,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5510,7 +5544,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5720,7 +5756,7 @@
       "kind": "flasher",
       "label": "Jackpot and Sun Flashers",
       "physical": {
-        "notes": "Solenoid Table entry 14 (Controlled). The esha_la3 coil test names it \"JACKPT/SUN FLASH\". Retained script: SetLamp 114 (f114/f114a). Two #906 flashlamps (2p). Only the first is placed: the location drawing gives two callout-14 leaders; the first ends on the center arrow insert where the table's f114 light sits, and the second on lamp 45's own insert (the lamp drawing's lamp-45 leader reaches the same insert), where the table models no flasher. The table's second bound light, f114a, sits on an unlabelled round insert that neither drawing gives a callout, so it is not used.",
+        "notes": "Solenoid Table entry 14 (Controlled). The esha_la3 coil test names it \"JACKPT/SUN FLASH\". Retained script: SetLamp 114 (f114/f114a). Two #906 flashlamps (2p). The first stands under the jackpot arrow (44, table light f114), the second under the round sun insert. On both photographed undersides the flash lamp's orange common and brown-blue drive wires go to these two inserts. The location drawing's second callout-14 leader ends on lamp 45's lock arrow instead, where neither machine has a flash lamp; the table lights the sun insert from this circuit too (f114a).",
         "quantity": 2
       },
       "provenance": {
@@ -5729,7 +5765,8 @@
           "rom.earthshaker.name-tables",
           "runtime.earthshaker.la3-service-and-mechanisms",
           "pinmame.core.8371478a7640",
-          "vpx-script.earthshaker-vpw-lite-v006"
+          "vpx-script.earthshaker-vpw-lite-v006",
+          "evidence.earthshaker.playfield-photographs"
         ],
         "status": "validated"
       },
@@ -5741,7 +5778,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5749,6 +5788,23 @@
             "space": "playfield",
             "x": 0.486255,
             "y": 0.468923
+          },
+          {
+            "id": "device.jackpot-and-sun-flashers.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.earthshaker-vpw-lite-v006",
+                "vpx-extraction.earthshaker-vpw-lite-v006",
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.458,
+            "y": 0.536
           }
         ],
         "status": "validated"
@@ -5781,9 +5837,9 @@
       "kind": "gi",
       "label": "Lower Playfield G.I. Relay",
       "physical": {
-        "notes": "Solenoid Table entry 15 (Controlled). The esha_la3 coil test names it \"LOWER PLAYFLD. G.I.\". Retained script: PFGI (lower G.I. collection GI off while energized). A 24 V relay on the C-11902-1 relay board per the board's own parts page (manual printed 47, which prints the relay as 5580-12145-00). The Solenoid Table's note 4 prints the board letters the other way round, and the Solenoids/Flashers list's footnote puts all three G.I. relays on C-11998-1. G.I. is lit while the relay is released and dark while it is energized: pinned s11.c types the address as reverse-acting #44 G.I., and the retained script turns its lights off when the callback is enabled. The retained table's GI collection holds 18 bulbs for it; the manual prints no G.I. bulb count.",
+        "notes": "Solenoid Table entry 15 (Controlled). The esha_la3 coil test names it \"LOWER PLAYFLD. G.I.\". Retained script: PFGI (lower G.I. collection GI off while energized). A 24 V relay on the C-11902-1 relay board per the board's own parts page (manual printed 47, which prints the relay as 5580-12145-00). The Solenoid Table's note 4 prints the board letters the other way round, and the Solenoids/Flashers list's footnote puts all three G.I. relays on C-11998-1. G.I. is lit while the relay is released and dark while it is energized: pinned s11.c types the address as reverse-acting #44 G.I., and the retained script turns its lights off when the callback is enabled. 19 bulbs. The manual prints no count; eighteen are the retained table's GI collection, checked against the sockets on photographed playfields. The nineteenth, at the left outlane, has no table light; its socket hangs on the same bare bus wire as its neighbours. Measured on the flat scan and extrapolated on the photographs: device.lower-playfield-g-i-relay.emitter.3: two boards agree within 0.0019; board-1-top: 0.0061 beyond its controls, 2 controls held out over 0.1125, worst error 0.0053; board-6-underside: 0.004 beyond its controls, 2 controls held out over 0.0568, worst error 0.0029. device.lower-playfield-g-i-relay.emitter.4: two boards agree within 0.0015; board-1-top: 0.0012 beyond its controls, 2 controls held out over 0.1486, worst error 0.0029; board-2-underside-middle: 0.0163 beyond its controls, 2 controls held out over 0.0809, worst error 0.0042. device.lower-playfield-g-i-relay.emitter.13: two boards agree within 0.0004; board-1-top: 0.0036 beyond its controls, 2 controls held out over 0.1125, worst error 0.0053; board-2-underside-front: 0.0204 beyond its controls, 2 controls held out over 0.0755, worst error 0.0052. device.lower-playfield-g-i-relay.emitter.14: two boards agree within 0.0054; board-1-underside-middle: 0.0197 beyond its controls, 6 controls held out over 0.0755, worst error 0.0047; board-2-underside-middle: 0.0191 beyond its controls, 5 controls held out over 0.0389, worst error 0.0038. device.lower-playfield-g-i-relay.emitter.16: two boards agree within 0.0054; board-1-top: 0.0041 beyond its controls, 2 controls held out over 0.1031, worst error 0.0037; board-2-underside-middle: 0.0523 beyond its controls, 2 controls held out over 0.1174, worst error 0.0063. device.lower-playfield-g-i-relay.emitter.18: two boards agree within 0.002; board-1-top: 0.0004 beyond its controls, 2 controls held out over 0.1015, worst error 0.002; board-2-underside-middle: 0.0067 beyond its controls, 2 controls held out over 0.1661, worst error 0.0051.",
         "part_number": "5580-12145-01",
-        "quantity": 18
+        "quantity": 19
       },
       "provenance": {
         "source_refs": [
@@ -5806,7 +5862,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5821,7 +5879,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5836,7 +5896,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5851,7 +5913,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5866,7 +5930,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5881,7 +5947,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5896,7 +5964,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5911,7 +5981,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5926,7 +5998,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5941,7 +6015,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5956,7 +6032,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5971,7 +6049,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -5986,7 +6066,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -6001,7 +6083,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -6016,7 +6100,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -6031,7 +6117,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -6046,7 +6134,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -6061,7 +6151,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "vpx-script.earthshaker-vpw-lite-v006"
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -6069,6 +6161,23 @@
             "space": "playfield",
             "x": 0.062701,
             "y": 0.460853
+          },
+          {
+            "id": "device.lower-playfield-g-i-relay.emitter.19",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.earthshaker-vpw-lite-v006",
+                "vpx-extraction.earthshaker-vpw-lite-v006",
+                "vpx-script.earthshaker-vpw-lite-v006",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.113,
+            "y": 0.762
           }
         ],
         "status": "validated"
@@ -6101,7 +6210,7 @@
       "kind": "flasher",
       "label": "On-Ramp and Jet Bumper Flashers",
       "physical": {
-        "notes": "Solenoid Table entry 16 (Controlled). The esha_la3 coil test names it \"JET BUMPER FLASH\". Retained script: Flash116 (Flupper dome 10). Two #906/#89 flashlamps (2p). The table models one dome (the on-ramp flasher at the upper left, where the manual's callout 16 leads); the jet-bumper bulb has no drawn or modelled location.",
+        "notes": "Solenoid Table entry 16 (Controlled). The esha_la3 coil test names it \"JET BUMPER FLASH\". Retained script: Flash116 (Flupper dome 10). Two #906/#89 flashlamps (2p). The first is the dome at the on-ramp, the second the flash lamp under the 5000 WHEN LIT insert between the jet bumpers, beside lamp 8. The table models only the dome.",
         "quantity": 2
       },
       "provenance": {
@@ -6110,7 +6219,8 @@
           "rom.earthshaker.name-tables",
           "runtime.earthshaker.la3-service-and-mechanisms",
           "pinmame.core.8371478a7640",
-          "vpx-script.earthshaker-vpw-lite-v006"
+          "vpx-script.earthshaker-vpw-lite-v006",
+          "evidence.earthshaker.playfield-photographs"
         ],
         "status": "validated"
       },
@@ -6130,6 +6240,23 @@
             "space": "playfield",
             "x": 0.057899,
             "y": 0.147656
+          },
+          {
+            "id": "device.on-ramp-and-jet-bumper-flashers.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.earthshaker-vpw-lite-v006",
+                "vpx-extraction.earthshaker-vpw-lite-v006",
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.189,
+            "y": 0.295
           }
         ],
         "status": "validated"
@@ -6596,8 +6723,8 @@
       "kind": "flasher",
       "label": "Captive Ball Flasher",
       "physical": {
-        "notes": "Solenoid Table entry 01C (Switched): driver Q33 of 01A routed to this load while the A/C select relay (12) is energized; pinned updsol publishes it as 25. #89 flashlamp, 1p. The esha_la3 coil test names it \"CAPTV. BALL FLASH\". Retained script: Flash125 (dome 6). Placed at Primitive.Flasherbase6.",
-        "quantity": 1
+        "notes": "Solenoid Table entry 01C (Switched): driver Q33 of 01A routed to this load while the A/C select relay (12) is energized; pinned updsol publishes it as 25. #89 flashlamps, 1p. The esha_la3 coil test names it \"CAPTV. BALL FLASH\". Retained script: Flash125 (dome 6). The Solenoid Table prints 1p with the plural \"flashlamps\". One stands in a socket at the captive ball's standup, with the orange common and black-brown drive wires; the table's dome 6 is there. A second wedge lamp stands beside lamp 6 under the captive-ball arrow insert. It is given to this circuit because it has the flashers' orange common and a black drive wire, and because every other flash lamp on the photographed playfields belongs to another circuit. The drawing has one leader.",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -6605,7 +6732,8 @@
           "rom.earthshaker.name-tables",
           "runtime.earthshaker.la3-service-and-mechanisms",
           "pinmame.core.8371478a7640",
-          "vpx-script.earthshaker-vpw-lite-v006"
+          "vpx-script.earthshaker-vpw-lite-v006",
+          "evidence.earthshaker.playfield-photographs"
         ],
         "status": "validated"
       },
@@ -6625,6 +6753,23 @@
             "space": "playfield",
             "x": 0.847805,
             "y": 0.529321
+          },
+          {
+            "id": "device.captive-ball-flasher.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.earthshaker-vpw-lite-v006",
+                "vpx-extraction.earthshaker-vpw-lite-v006",
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.707,
+            "y": 0.577
           }
         ],
         "status": "validated"
@@ -6656,7 +6801,7 @@
       "kind": "flasher",
       "label": "Center Ramp 1 and Building Flashers",
       "physical": {
-        "notes": "Solenoid Table entry 02C (Switched): driver Q25 of 02A routed to this load while the A/C select relay (12) is energized; pinned updsol publishes it as 26. #906/#89 flashlamps, 2p. The esha_la3 coil test names it \"CNTR. RMP. FLASH 1\". Retained script: Flash126 (dome 4). The table models one dome (the center-ramp flasher where callout 02C leads); the building bulb has no drawn or modelled location.",
+        "notes": "Solenoid Table entry 02C (Switched): driver Q25 of 02A routed to this load while the A/C select relay (12) is energized; pinned updsol publishes it as 26. #906/#89 flashlamps, 2p. The esha_la3 coil test names it \"CNTR. RMP. FLASH 1\". Retained script: Flash126 (dome 4). The first is the dome on the centre ramp, the second the lamp in a socket on top of the playfield behind the building, which lights it from inside. The table models only the dome.",
         "quantity": 2
       },
       "provenance": {
@@ -6665,7 +6810,8 @@
           "rom.earthshaker.name-tables",
           "runtime.earthshaker.la3-service-and-mechanisms",
           "pinmame.core.8371478a7640",
-          "vpx-script.earthshaker-vpw-lite-v006"
+          "vpx-script.earthshaker-vpw-lite-v006",
+          "evidence.earthshaker.playfield-photographs"
         ],
         "status": "validated"
       },
@@ -6685,6 +6831,23 @@
             "space": "playfield",
             "x": 0.636852,
             "y": 0.132233
+          },
+          {
+            "id": "device.center-ramp-1-and-building-flashers.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.earthshaker-vpw-lite-v006",
+                "vpx-extraction.earthshaker-vpw-lite-v006",
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.599,
+            "y": 0.173
           }
         ],
         "status": "validated"
@@ -6716,7 +6879,7 @@
       "kind": "flasher",
       "label": "Center Ramp 2 and Spinner Flashers",
       "physical": {
-        "notes": "Solenoid Table entry 03C (Switched): driver Q32 of 03A routed to this load while the A/C select relay (12) is energized; pinned updsol publishes it as 27. #906/#89 flashlamps, 2p. The esha_la3 coil test names it \"CNTR. RMP. FLASH 2\". Retained script: Flash127 (dome 3). The table models one dome (beside the top jet bumper and spinner, where callout 03C leads); the second bulb has no drawn or modelled location.",
+        "notes": "Solenoid Table entry 03C (Switched): driver Q32 of 03A routed to this load while the A/C select relay (12) is energized; pinned updsol publishes it as 27. #906/#89 flashlamps, 2p. The esha_la3 coil test names it \"CNTR. RMP. FLASH 2\". Retained script: Flash127 (dome 3). The first is the dome beside the top jet bumper, the second the flash lamp under the 3000 WHEN LIT insert before the spinner, beside lamp 7. The table models only the dome.",
         "quantity": 2
       },
       "provenance": {
@@ -6725,7 +6888,8 @@
           "rom.earthshaker.name-tables",
           "runtime.earthshaker.la3-service-and-mechanisms",
           "pinmame.core.8371478a7640",
-          "vpx-script.earthshaker-vpw-lite-v006"
+          "vpx-script.earthshaker-vpw-lite-v006",
+          "evidence.earthshaker.playfield-photographs"
         ],
         "status": "validated"
       },
@@ -6745,6 +6909,23 @@
             "space": "playfield",
             "x": 0.149029,
             "y": 0.241426
+          },
+          {
+            "id": "device.center-ramp-2-and-spinner-flashers.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.earthshaker-vpw-lite-v006",
+                "vpx-extraction.earthshaker-vpw-lite-v006",
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.291,
+            "y": 0.223
           }
         ],
         "status": "validated"
@@ -7812,7 +7993,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -7872,7 +8055,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -7932,7 +8117,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -7992,7 +8179,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -8052,7 +8241,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -8112,7 +8303,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -8172,7 +8365,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -8232,7 +8427,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -8292,7 +8489,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -8352,7 +8551,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -8412,7 +8613,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -8472,7 +8675,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -8532,7 +8737,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -8592,7 +8799,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -8652,7 +8861,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -8712,7 +8923,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -8753,7 +8966,7 @@
       "kind": "lamp",
       "label": "Building Window 7",
       "physical": {
-        "notes": "Printed lamp-matrix column 3, row 1. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (top left window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow7 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. The bulb socket on C-12427 behind the window is not surveyed, so the placement is observed, not validated.",
+        "notes": "Printed lamp-matrix column 3, row 1. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (top left window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow7 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. Three photographs of two assembled machines put the window within 0.02 of that point; its bulb stands right behind it.",
         "part_number": "C-12427",
         "quantity": 1
       },
@@ -8773,9 +8986,11 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8783,7 +8998,7 @@
             "y": 0.207947
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8814,7 +9029,7 @@
       "kind": "lamp",
       "label": "Building Window 8",
       "physical": {
-        "notes": "Printed lamp-matrix column 3, row 2. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (top centre window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow8 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. The bulb socket on C-12427 behind the window is not surveyed, so the placement is observed, not validated.",
+        "notes": "Printed lamp-matrix column 3, row 2. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (top centre window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow8 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. Three photographs of two assembled machines put the window within 0.02 of that point; its bulb stands right behind it.",
         "part_number": "C-12427",
         "quantity": 1
       },
@@ -8834,9 +9049,11 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8844,7 +9061,7 @@
             "y": 0.21728
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8875,7 +9092,7 @@
       "kind": "lamp",
       "label": "Building Window 9",
       "physical": {
-        "notes": "Printed lamp-matrix column 3, row 3. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (top right window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow9 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. The bulb socket on C-12427 behind the window is not surveyed, so the placement is observed, not validated.",
+        "notes": "Printed lamp-matrix column 3, row 3. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (top right window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow9 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. Three photographs of two assembled machines put the window within 0.02 of that point; its bulb stands right behind it.",
         "part_number": "C-12427",
         "quantity": 1
       },
@@ -8895,9 +9112,11 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8905,7 +9124,7 @@
             "y": 0.225813
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8936,7 +9155,7 @@
       "kind": "lamp",
       "label": "Building Window 4",
       "physical": {
-        "notes": "Printed lamp-matrix column 3, row 4. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (middle left window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow4 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. The bulb socket on C-12427 behind the window is not surveyed, so the placement is observed, not validated.",
+        "notes": "Printed lamp-matrix column 3, row 4. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (middle left window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow4 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. Three photographs of two assembled machines put the window within 0.02 of that point; its bulb stands right behind it.",
         "part_number": "C-12427",
         "quantity": 1
       },
@@ -8956,9 +9175,11 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8966,7 +9187,7 @@
             "y": 0.207947
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -8997,7 +9218,7 @@
       "kind": "lamp",
       "label": "Building Window 5",
       "physical": {
-        "notes": "Printed lamp-matrix column 3, row 5. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (middle centre window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow5 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. The bulb socket on C-12427 behind the window is not surveyed, so the placement is observed, not validated.",
+        "notes": "Printed lamp-matrix column 3, row 5. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (middle centre window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow5 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. Three photographs of two assembled machines put the window within 0.02 of that point; its bulb stands right behind it.",
         "part_number": "C-12427",
         "quantity": 1
       },
@@ -9017,9 +9238,11 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9027,7 +9250,7 @@
             "y": 0.21728
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9058,7 +9281,7 @@
       "kind": "lamp",
       "label": "Building Window 6",
       "physical": {
-        "notes": "Printed lamp-matrix column 3, row 6. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (middle right window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow6 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. The bulb socket on C-12427 behind the window is not surveyed, so the placement is observed, not validated.",
+        "notes": "Printed lamp-matrix column 3, row 6. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (middle right window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow6 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. Three photographs of two assembled machines put the window within 0.02 of that point; its bulb stands right behind it.",
         "part_number": "C-12427",
         "quantity": 1
       },
@@ -9078,9 +9301,11 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9088,7 +9313,7 @@
             "y": 0.225813
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9119,7 +9344,7 @@
       "kind": "lamp",
       "label": "Building Window 1",
       "physical": {
-        "notes": "Printed lamp-matrix column 3, row 7. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (bottom left window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow1 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. The bulb socket on C-12427 behind the window is not surveyed, so the placement is observed, not validated.",
+        "notes": "Printed lamp-matrix column 3, row 7. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (bottom left window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow1 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. Three photographs of two assembled machines put the window within 0.02 of that point; its bulb stands right behind it.",
         "part_number": "C-12427",
         "quantity": 1
       },
@@ -9139,9 +9364,11 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9149,7 +9376,7 @@
             "y": 0.207947
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9180,7 +9407,7 @@
       "kind": "lamp",
       "label": "Building Window 2",
       "physical": {
-        "notes": "Printed lamp-matrix column 3, row 8. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (bottom centre window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow2 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. The bulb socket on C-12427 behind the window is not surveyed, so the placement is observed, not validated.",
+        "notes": "Printed lamp-matrix column 3, row 8. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (bottom centre window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow2 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. Three photographs of two assembled machines put the window within 0.02 of that point; its bulb stands right behind it.",
         "part_number": "C-12427",
         "quantity": 1
       },
@@ -9200,9 +9427,11 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9210,7 +9439,7 @@
             "y": 0.21728
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9241,7 +9470,7 @@
       "kind": "lamp",
       "label": "Building Window 3",
       "physical": {
-        "notes": "Printed lamp-matrix column 4, row 1. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (bottom right window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow3 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. The bulb socket on C-12427 behind the window is not surveyed, so the placement is observed, not validated.",
+        "notes": "Printed lamp-matrix column 4, row 1. One of the nine #555 window lamps on the Building Lamp Board (C-12427) in the Earthquake Institute building (bottom right window as seen from the front; the decal numbers the rows 7 8 9 / 4 5 6 / 1 2 3). The retained script fades InstituteWindow3 from it. It is placed at the centre of that window's mesh, derived from the retained primitive's local bounding box, scale, 22-degree rotation, and position; the three windows of a column share x and y and differ only in height. Three photographs of two assembled machines put the window within 0.02 of that point; its bulb stands right behind it.",
         "part_number": "C-12427",
         "quantity": 1
       },
@@ -9261,9 +9490,11 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9271,7 +9502,7 @@
             "y": 0.225813
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11B CPU board",
@@ -9321,7 +9552,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -9381,7 +9614,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -9441,7 +9676,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -9501,7 +9738,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -9561,7 +9800,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -9621,7 +9862,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -9741,7 +9984,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -9801,7 +10046,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -9861,7 +10108,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -9921,7 +10170,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -9981,7 +10232,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -10041,7 +10294,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -10101,7 +10356,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -10161,7 +10418,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -10401,7 +10660,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -10461,7 +10722,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -10521,7 +10784,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -10581,7 +10846,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -10641,7 +10908,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -10761,7 +11030,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -10821,7 +11092,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -10881,7 +11154,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -10941,7 +11216,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -11001,7 +11278,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -11061,7 +11340,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -11121,7 +11402,9 @@
               "source_refs": [
                 "vpx-table.earthshaker-vpw-lite-v006",
                 "vpx-extraction.earthshaker-vpw-lite-v006",
-                "manual.williams.earthshaker.1989"
+                "manual.williams.earthshaker.1989",
+                "evidence.earthshaker.playfield-photographs",
+                "evidence.earthshaker.photo-register"
               ],
               "status": "validated"
             },
@@ -11731,6 +12014,18 @@
           "transcribed_by": "curator, read from the rendered page"
         },
         {
+          "id": "excerpt.earthshaker.cabinet-wiring",
+          "image": "evidence/excerpts/williams.earthshaker.1989/cabinet-wiring.webp",
+          "image_derivation": "earthshaker.pdf page 76, crop box 0.08,0.08,0.85,0.63, scanned page (embedded image xref 360, 2550px across 8.50in) rendered at 130 dpi with PyMuPDF 1.26.3, grayscale, 852x787 WebP quality 60 written with Pillow 12.3.0",
+          "image_sha256": "000a177c9d3e8d283b5703451997117a5d98960d6d044e0ce51b24ca854d05c8",
+          "locator": "PDF page 76, printed 72, EARTHSHAKER! CABINET WIRING: coin door, tilt and credit switches, flipper buttons",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.earthshaker.1989/cabinet-wiring.md",
+          "reviewed": true,
+          "sha256": "f1ed385d0dd543bad94c5a576dd53784d7a48b2c79c798d6353040c140b41cc8",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
           "id": "excerpt.earthshaker.game-play",
           "locator": "PDF page 12, printed 8, EARTHSHAKER GAME PLAY (rules)",
           "method": "manual",
@@ -11855,6 +12150,58 @@
       "license": "NOASSERTION",
       "locator": "Canonical manifest covering every sorted relative POSIX path, byte size, and SHA-256 under extracted-vpxtool; manifest SHA-256 cc52978345233ac0650ea8e54173b18494e19d1e75d57a88c95941c295159f76; 2447 files, 258155460 bytes, produced with vpxtool git:v0.33.3 from the retained table. Bounds are left=0 top=0 right=964 bottom=2162.",
       "uri": "external:pinmame-vpx-sources/williams/earthshaker-1989/extracted-vpxtool.manifest.json"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "the photographers, by post and advertisement in the excerpt",
+      "excerpts": [
+        {
+          "id": "excerpt.earthshaker.playfield-photographs",
+          "locator": "the twenty-two photographs and what each shows",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.earthshaker.1989/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "89b8f2b19c6fb71fa0db89496593d4fcfea1791e74487d43376f02e6a22ecff2",
+          "transcribed_by": "curator, read from the photographs"
+        }
+      ],
+      "id": "evidence.earthshaker.playfield-photographs",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Twenty-two photographs: playfield tops and undersides of eight machines, and one printed switch matrix; the canonical manifest lists every file with its size and SHA-256, the readers' pixels in reads.json included.",
+      "rights": "NOASSERTION",
+      "sha256": "84ca3f6f53623301e60967ed9c492f9e2f54d1acf8b576467e476eccc7fad694",
+      "uri": "external:pinmame-review-artifacts/williams.earthshaker.1989/playfield-photos-2026-12-25/manifest.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "evidence.earthshaker.photo-register",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Holes, sockets and inserts read on a flat scan of the playfield and on photographs, each image fitted to the scan by its own homography",
+      "revision": "2026-12-25",
+      "sha256": "c5b6d182190531b05e772a08026602310ea6d725d7cbb3097732e4f8fe0b4fce",
+      "uri": "internal:tools/seeds/williams/earthshaker-1989-photo-register.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "evidence.earthshaker.photo-cameras",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "The building's nine windows and the Fault Open switch, located by cameras fitted to photographs",
+      "revision": "2026-12-25",
+      "sha256": "ed1a2eb64cab0e51bb0c1f9f852863a3312c0197e931d9b65fa1a4738e691e62",
+      "uri": "internal:tools/seeds/williams/earthshaker-1989-photo-cameras.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "evidence.earthshaker.drawing-callouts",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Callouts of the manual's three location drawings, read without table data",
+      "revision": "2026-12-25",
+      "sha256": "76d04e3cc541d4615ca423fef30a35b652da25904179239e9811bfcf387f0fce",
+      "uri": "internal:tools/seeds/williams/earthshaker-1989-callouts.json"
     }
   ]
 }

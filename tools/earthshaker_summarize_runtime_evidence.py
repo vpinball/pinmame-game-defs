@@ -214,7 +214,7 @@ def build_evidence(runs_dir: Path, game: str, coil_names_path: Path, library_sha
 			"manifest_algorithm": MANIFEST_ALGORITHM,
 		},
 		"driver_ids": [game],
-		"machine_ids": ["williams.earthshaker.1989"],
+		"machine_ids": ["williams.earthshaker-prototype.1989" if game == "esha_pa1" else "williams.earthshaker.1989"],
 		"switches": [],
 		"outputs": [],
 		"states": [],
