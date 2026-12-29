@@ -7,7 +7,7 @@ this module only names the devices.
 from __future__ import annotations
 
 # Switch address -> (device-id suffix, label). Labels follow the Switch Part Numbers table, except the hat
-# targets 22 and 24, which follow the ROM's own names (see the definition's conflict).
+# targets 22 and 24, which the manual prints the wrong way round; they follow the ROM's own names.
 SWITCHES = {
     1: ("plumb-tilt", "Plumb Tilt"),
     2: ("fourth-coin", "4th Coin"),
@@ -29,9 +29,9 @@ SWITCHES = {
     19: ("drop-target-middle", "Drop Target Middle"),
     20: ("drop-target-bottom-middle", "Drop Target Bottom/Middle"),
     21: ("drop-target-bottom", "Drop Target Bottom"),
-    22: ("hat-target-22", "Hat Target 22 (Top Hat Target per ROM)"),
+    22: ("hat-target-22", "Top Hat Target"),
     23: ("hat-target-middle", "Hat Target Middle"),
-    24: ("hat-target-24", "Hat Target 24 (Bottom Hat Target per ROM)"),
+    24: ("hat-target-24", "Bottom Hat Target"),
     25: ("bomb-target-b-first", "Small Target \"B\" (BOMB, first B)"),
     26: ("bomb-target-o", "Small Target \"O\""),
     27: ("bomb-target-m", "Small Target \"M\""),

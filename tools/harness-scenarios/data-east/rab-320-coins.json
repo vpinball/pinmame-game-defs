@@ -1,0 +1,39 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "rab_320",
+  "notes": "One coin on each of the three coin switches from a fresh state, to see whether the ROM pulses the printer port's bit 7, public output 44, once per coin.",
+  "watch_switches": [
+    4,
+    5,
+    6
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6.0,
+      "label": "idle after power-up"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 3.0,
+      "label": "One coin on the left coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 150,
+      "settle_s": 3.0,
+      "label": "One coin on the center coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 3.0,
+      "label": "One coin on the right coin switch"
+    }
+  ]
+}

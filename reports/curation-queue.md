@@ -178,7 +178,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 172 | 1993 | Judge Dredd | Bally | partial | 94% |
 | 173 | 1993 | Judge Dredd (Prototype and Sample Games) | Bally | partial | 19% |
 | 174 | 1993 | Twilight Zone | Bally | author_ready | 100% |
-| 175 | 1993 | Adventures of Rocky and Bullwinkle and Friends | Data East | partial | 63% |
+| 175 | 1993 | Adventures of Rocky and Bullwinkle and Friends | Data East | partial | 94% |
 | 176 | 1993 | Jurassic Park | Data East | partial | 94% |
 | 177 | 1993 | Last Action Hero | Data East | partial | 63% |
 | 178 | 1993 | Tales from the Crypt | Data East | partial | 81% |
