@@ -118,17 +118,18 @@ def restore(root, extraction):
 
 
 def used_by(root, tests):
-	"""The game folders whose slug a test file, or a tool it imports, mentions."""
-	pending, seen, text = [ROOT / "tests" / f"{Path(name).stem}.py" for name in tests], set(), []
+	"""The game folders whose slug a test file, or a tool it names, mentions."""
+	tools = {path.stem: path for path in (ROOT / "tools").glob("*.py")}
+	pending, seen, words = [ROOT / "tests" / f"{Path(name).stem}.py" for name in tests], set(), set()
 	while pending:
 		path = pending.pop()
 		if path in seen or not path.is_file():
 			continue
 		seen.add(path)
-		text.append(path.read_text(encoding="utf-8"))
-		pending += [ROOT / "tools" / f"{name}.py" for name in re.findall(r"^\s*(?:from|import)\s+(?:tools\.)?(\w+)", text[-1], re.M)]
-	mentioned = set(re.findall(r"[a-z0-9][a-z0-9.-]+", "\n".join(text)))
-	return [game for maker in sorted(root.iterdir()) if maker.is_dir() for game in sorted(maker.iterdir()) if game.is_dir() and game.name in mentioned]
+		text = path.read_text(encoding="utf-8")
+		words |= set(re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", text))
+		pending += [tools[name] for name in set(re.findall(r"\w+", text)) & tools.keys()]
+	return [game for maker in sorted(root.iterdir()) if maker.is_dir() for game in sorted(maker.iterdir()) if game.is_dir() and game.name in words]
 
 
 def main():

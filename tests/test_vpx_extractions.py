@@ -83,6 +83,13 @@ class VpxExtractionsTest(unittest.TestCase):
 			game.mkdir(parents=True)
 		self.assertEqual(tool.used_by(self.root, ["tests/test_viking.py"]), games[:1])
 
+	def test_the_games_are_found_behind_a_file_name_and_a_tool_loaded_by_its_path(self):
+		games = [self.root / "stern" / name for name in ("ripley-s-believe-it-or-not-2004", "stars-1978", "stars-and-more-1979")]
+		for game in games:
+			game.mkdir(parents=True)
+		self.assertEqual(tool.used_by(self.root, ["test_ripleys.py"]), games[:1])
+		self.assertEqual(tool.used_by(self.root, ["test_stars.py"]), games[1:2])
+
 
 if __name__ == "__main__":
 	unittest.main()
