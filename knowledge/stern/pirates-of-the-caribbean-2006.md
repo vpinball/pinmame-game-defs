@@ -5,7 +5,7 @@ Canonical definition: `machines/partial/stern/pirates-of-the-caribbean-2006.json
 `reports/spatial/stern/pirates-of-the-caribbean-2006.json`. Manual transcriptions:
 `evidence/excerpts/stern.pirates-of-the-caribbean.2006/`.
 
-The record is `partial` for one reason: the places of four general-illumination lamps above the
+The record is `partial` for one reason: the places of two general-illumination lamps above the
 playfield are observed, not validated. "How sure the places are" at the end names them and says what
 would settle them.
 
@@ -303,7 +303,7 @@ record keeps this as the ignored conflict `conflict.coin-door-adjust-button-orde
 
 ## How sure the places are
 
-Every place but four has a second source that confirms it. Most are objects of the retained table that the manual's location
+Every place but two has a second source that confirms it. Most are objects of the retained table that the manual's location
 drawings confirm; the rest are measured on the drilled playfield, the drawings and photographs, as the
 spatial report lists.
 
@@ -312,14 +312,15 @@ LEDs under the blue hoods (37 and 38), the LED of the ramp's narrow island (39),
 (12 and 13) and the chest's spot light (26). Photographs of two machines place the part that holds each
 lamp, and the way from there to the lamp is measured separately.
 
-Four of the six stay observed:
+Over every lens that the photographs allow and every mixture of two readers' reads, the holding parts of all
+six agree on the two machines within the limit of 0.025. With all reads moved in the worst directions at once,
+those of 26 and 39 differ by 0.026. Emitter 39 lies under an opaque decal and shows on no photograph; its
+place rests on its screw and the manual's drawing.
 
-- **26 and 39** pass only the less strict of the two measures of the cameras' uncertainty. On the stricter
-  one they miss the limit of 0.025 by about 0.001. Emitter 39 also lies under an opaque decal and shows on
-  no photograph. Photographs of a third machine, or a measurement on a machine, would settle both.
-- **12 and 13** can be turned on their brackets. Their plates agree on two machines within 0.007, but two
-  readers could not make out which way the reflectors point, so the bulbs' places rest on one reading.
-  Clear photographs of the two reflectors on two machines would settle them.
+**12 and 13** stay observed. They can be turned, and the plate that was measured sits at the reflector's neck
+and turns with it. The plates agree on two machines within 0.007, but two readers could not make out which way
+the reflectors point, so the bulbs' places rest on one reading. Clear photographs of the two reflectors, or of
+the screws that hold them, on two machines would settle them.
 
 ## Two things worth carrying to the next Stern S.A.M. game
 

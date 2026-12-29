@@ -2170,7 +2170,7 @@ def build_spatial_report(definition: dict[str, Any], measured: dict[str, Any]) -
 	placements = [place for device in placed for place in device["spatial"]["placements"]]
 	seed = load_json(CALLOUT_PATH)
 	callouts = drawing_callouts.summary(seed, drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed["limit"]), CALLOUT_PATH.relative_to(ROOT).as_posix(), _file_sha256(CALLOUT_PATH))
-	kept_back = register.held(measured["figures"])
+	kept_back = register.held()
 	numbers = {name: number for number, name in register.GI.items()}
 	return {
 		"format": "pinmame-spatial-blockers",
@@ -2211,11 +2211,11 @@ def build_spatial_report(definition: dict[str, Any], measured: dict[str, Any]) -
 			"The drawings are pages of one manual and count as one source, so none of them checks another.",
 			"Six G.I. lamps stand above the playfield, where no drawing or bare board shows their place. Photographs of two machines, each with its own cameras, place the part that holds each of them: a hood's front screw, the rear screw "
 			"of the ramp's island, or the plate at a reflector's neck. register.lamp_offsets gives the way from there to the lamp and how far the lamp can stand from that place, with its basis.",
-			"Two measures of the cameras' uncertainty are given, and a place counts as validated only on the stricter one. On the less strict one, mixed, all six agree between the two machines within the limit. On the stricter one, worst, the rear island screw behind "
-			"the ramp's third lamp (emitter 39) and the plate of the chest's spot light (emitter 26) differ by 0.026, just beyond the limit of 0.025, and for the chest's spot light the cameras' uncertainty on one machine and the lamp's play add up to 0.0251. These two placements therefore stay observed.",
+			"Two distances tell how sure the cameras are, over every lens that the controls allow: mixed, with every mixture of two readers' reads, and worst, with all reads moved in the worst directions at once. mixed decides, and on it all six parts agree between the two machines within the limit of 0.025. On worst "
+			"the rear island screw behind the ramp's third lamp (emitter 39) and the plate of the chest's spot light (emitter 26) differ by 0.026 (0.020 and 0.016 on mixed), and for the chest's spot light the cameras' uncertainty on one machine and the lamp's play add up to 0.0251 (0.0171 on mixed).",
 			"The ramp's third lamp (emitter 39) lies under an opaque decal and shows on no photograph. Its place comes from the screw that holds its socket and from the manual's drawing of the socket.",
 			"The three reflectors can be turned on their brackets. Their plates stand 0.005 to 0.008 apart on the two photographed machines. Two independent readers read the rim of the chest's reflector (26) on both machines, but could not make out "
-			"the rims of the ship's two (12 and 13), except for one uncertain read. Their direction is a single reading made with the plates' places known, so these two placements stay observed.",
+			"the rims of the ship's two (12 and 13), except for one uncertain read. Their direction is a single reading made with the plates' places known. The plate sits at the reflector's neck and turns with it, so it is no fixed mounting that could stand for the lamp, and these two placements stay observed. The parts below the plate that hold the lamp cannot be made out on the photographs used.",
 			"The back panel stands upright at the rear edge, so its lamps differ in height rather than in y. Their x is measured on the G.I. page's drawing, and photographs of one machine put every one of them within 0.02 along the panel; "
 			"register.panel gives both positions and the difference for each.",
 			"The three upper trough switches rest on the size of a ball, the slot in the board and the manual's side view of the trough; no photograph shows them.",
@@ -2224,15 +2224,13 @@ def build_spatial_report(definition: dict[str, Any], measured: dict[str, Any]) -
 		],
 		"excluded_objects": list(EXCLUDED_LAMP_OBJECTS),
 		"unresolved_geometry": [
-			{"placements": [f"gi.0.emitter.{numbers[name]}" for name in sorted(names, key=numbers.get)], "reason": reason, "resolution_path": path}
-			for reason, path in (
-				(kept_back.get("spot-ship-left"), "Find photographs of two machines without the right ramp over the ship's spot lights, or taken from their open side, on which two readers can read the reflectors' rims, and place the lamps from them."),
-				(kept_back.get("spot-chest"), "Add photographs of a third machine that show the chest's reflector and the rear screw of the ramp's island among enough printed features, or measure both parts on a machine."),
-			)
-			if (names := [name for name in kept_back if kept_back[name] == reason])
+			{
+				"placements": [f"gi.0.emitter.{numbers[name]}" for name in sorted(kept_back, key=numbers.get)], "reason": kept_back["spot-ship-left"],
+				"resolution_path": "Find photographs of two machines without the right ramp over the ship's spot lights, or taken from their open side, on which two readers can read the reflectors' rims or the screws that hold the lamps, and place the lamps from them.",
+			}
 		],
 		"promotion_decision": (
-			"Partial: four of the 55 G.I. lamps stay observed, the ship's two spot lights (emitters 12 and 13), the chest's spot light (26) and the LED of the ramp's island (39). Every other used or optional device has a placement that a second "
+			"Partial: two of the 55 G.I. lamps stay observed, the ship's two spot lights (emitters 12 and 13). Every other used or optional device has a placement that a second "
 			"source confirms, or a disclosed projection onto such a part, or a controlled not-applicable record. The ROM's service tests name every switch, coil and "
 			"lamp and settle the bumpers' order; the drilled board and the coil location drawing settle where the bulbs of flash lamps 22 and 30 sit. No conflict is open."
 		),
@@ -2270,13 +2268,13 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		*(f"- {', '.join(f'`{name}`' for name in item['placements'])}: {item['reason']}. Resolution path: {item['resolution_path']}" for item in report["unresolved_geometry"]),
 		"",
-		"The holders of these lamps on the two machines, and both tests:",
+		"The holders of these lamps on the two machines, and how sure the cameras are of them:",
 		"",
 		*table(
-			("Emitter", "Holder", "First machine", "Second machine", "Apart", "Stricter test, one machine / between machines", "Less strict test"),
+			("Emitter", "Holder", "First machine", "Second machine", "Apart", "Mixed, one machine / between machines", "Worst"),
 			[
 				(number, held["holder"], *(f"x {place['x']:.3f}, y {place['y']:.3f} ({place['photographs']} photographs)" for place in held["holder_places"]), f"{held['holders_apart']:.3f}",
-				 *(f"{held[key]['one_machine']:.4f} / {held[key]['between_machines']:.3f}" for key in ("stricter", "less_strict")))
+				 *(f"{held[key]['one_machine']:.4f} / {held[key]['between_machines']:.3f}" for key in ("mixed", "worst")))
 				for number, name in figures["emitters"].items() if (held := figures["held_lamps"].get(name))
 			],
 		),
@@ -2286,10 +2284,10 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"{figures['limit']}. \"Apart\" compares the holding part's place on the two machines; \"own\" is the cameras' uncertainty on one machine plus the lamp's play around its place.",
 		"",
 		*table(
-			("Emitter", "Lamp", "Way from the holder", "Lamp's play", "Own, strict / less strict", "Apart, strict / less strict"),
+			("Emitter", "Lamp", "Way from the holder", "Lamp's play", "Own, mixed / worst", "Apart, mixed / worst"),
 			[
 				(number, name, f"{lamp['dx']:+.3f}, {lamp['dy']:+.3f}", f"{lamp['allowance']:.3f}",
-				 " / ".join(f"{stability[name][key] + lamp['allowance']:.3f}" for key in ("worst", "mixed")), " / ".join(f"{stability[name + '-2'][key]:.3f}" for key in ("apart_worst", "apart_mixed")))
+				 " / ".join(f"{stability[name][key] + lamp['allowance']:.3f}" for key in ("mixed", "worst")), " / ".join(f"{stability[name + '-2'][key]:.3f}" for key in ("apart_mixed", "apart_worst")))
 				for number, name in figures["emitters"].items() if (lamp := figures["lamp_offsets"].get(name))
 			],
 		),

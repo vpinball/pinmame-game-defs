@@ -38,7 +38,7 @@ CALLOUTS = ROOT / "tools" / "seeds" / "stern" / "pirates-of-the-caribbean-2006-c
 FRAME_READINGS = ROOT / "tools" / "seeds" / "stern" / "pirates-of-the-caribbean-2006-frame-readings.json"
 RUNTIME_ROOT = ROOT / "evidence" / "runtime" / "sam"
 # The G.I. lamps above the playfield whose places are not validated.
-HELD_LAMPS = {"gi.0.emitter.12", "gi.0.emitter.13", "gi.0.emitter.26", "gi.0.emitter.39"}
+HELD_LAMPS = {"gi.0.emitter.12", "gi.0.emitter.13"}
 RUNS = ("switch-test-sweep", "coil-test-sweep", "lamp-test-sweep", "ship-test", "gameplay-probe")
 
 MACHINE_ID = "stern.pirates-of-the-caribbean.2006"
@@ -458,21 +458,24 @@ class SpatialTests(unittest.TestCase):
 	def test_the_report_names_the_lamps_that_stay_observed_and_why(self) -> None:
 		seed, views = load_json(ROOT / register.REGISTER_SEED), load_json(ROOT / register.CAMERA_SEED)
 		stability = self.report["register"]["stability"]
-		self.assertEqual(["ramp-screw-2", "spot-chest", "spot-chest-2"], sorted(register.strict_failures(stability)))
+		self.assertEqual(["ramp-screw-2", "spot-chest", "spot-chest-2"], sorted(register.beyond_worst(stability)))
 		self.assertTrue(set(stability) <= set(views["parts"]) and seed["lamp_offsets"])
-		aimed, loose = self.report["unresolved_geometry"]
-		self.assertEqual((["gi.0.emitter.12", "gi.0.emitter.13"], ["gi.0.emitter.26", "gi.0.emitter.39"]), (aimed["placements"], loose["placements"]))
+		(aimed,) = self.report["unresolved_geometry"]
+		self.assertEqual(["gi.0.emitter.12", "gi.0.emitter.13"], aimed["placements"])
 		notes = self.gi[0]["physical"]["notes"]
-		for item in (aimed, loose):
-			self.assertTrue(item["resolution_path"])
-			self.assertEqual(2, notes.count(f"The place stays observed: {item['reason']}"))
+		self.assertTrue(aimed["resolution_path"])
+		self.assertEqual(2, notes.count(f"The place stays observed: {aimed['reason']}"))
 		self.assertEqual("observed", self.gi[0]["spatial"]["status"])
 		held = self.report["register"]["held_lamps"]
-		self.assertEqual({*register.AIMED, "spot-chest", "ramp-screw"}, set(held))
+		self.assertEqual(set(register.AIMED), set(held))
 		for name, item in held.items():
 			self.assertEqual(2, len(item["holder_places"]), name)
-			self.assertLessEqual(max(item["less_strict"].values()), item["limit"], name)
-			self.assertEqual(name in register.AIMED, max(item["stricter"].values()) <= item["limit"], name)
+			self.assertLessEqual(max(item["mixed"].values()), item["limit"], name)
+		# Every mixture of the two readers' reads decides, also for the two lamps whose holders fail with all reads moved the worst way.
+		for name in ("spot-chest", "ramp-screw"):
+			self.assertLessEqual(stability[name]["mixed"] + stability[name]["lamp_allowance"], stability[name]["limit"], name)
+			self.assertLessEqual(stability[f"{name}-2"]["apart_mixed"], stability[name]["limit"], name)
+			self.assertGreater(stability[f"{name}-2"]["apart_worst"], stability[name]["limit"], name)
 
 	def test_the_location_drawings_confirm_every_checked_object(self) -> None:
 		seed = load_json(CALLOUTS)

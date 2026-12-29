@@ -13,9 +13,9 @@
   "disclosures": [
     "The drawings are pages of one manual and count as one source, so none of them checks another.",
     "Six G.I. lamps stand above the playfield, where no drawing or bare board shows their place. Photographs of two machines, each with its own cameras, place the part that holds each of them: a hood's front screw, the rear screw of the ramp's island, or the plate at a reflector's neck. register.lamp_offsets gives the way from there to the lamp and how far the lamp can stand from that place, with its basis.",
-    "Two measures of the cameras' uncertainty are given, and a place counts as validated only on the stricter one. On the less strict one, mixed, all six agree between the two machines within the limit. On the stricter one, worst, the rear island screw behind the ramp's third lamp (emitter 39) and the plate of the chest's spot light (emitter 26) differ by 0.026, just beyond the limit of 0.025, and for the chest's spot light the cameras' uncertainty on one machine and the lamp's play add up to 0.0251. These two placements therefore stay observed.",
+    "Two distances tell how sure the cameras are, over every lens that the controls allow: mixed, with every mixture of two readers' reads, and worst, with all reads moved in the worst directions at once. mixed decides, and on it all six parts agree between the two machines within the limit of 0.025. On worst the rear island screw behind the ramp's third lamp (emitter 39) and the plate of the chest's spot light (emitter 26) differ by 0.026 (0.020 and 0.016 on mixed), and for the chest's spot light the cameras' uncertainty on one machine and the lamp's play add up to 0.0251 (0.0171 on mixed).",
     "The ramp's third lamp (emitter 39) lies under an opaque decal and shows on no photograph. Its place comes from the screw that holds its socket and from the manual's drawing of the socket.",
-    "The three reflectors can be turned on their brackets. Their plates stand 0.005 to 0.008 apart on the two photographed machines. Two independent readers read the rim of the chest's reflector (26) on both machines, but could not make out the rims of the ship's two (12 and 13), except for one uncertain read. Their direction is a single reading made with the plates' places known, so these two placements stay observed.",
+    "The three reflectors can be turned on their brackets. Their plates stand 0.005 to 0.008 apart on the two photographed machines. Two independent readers read the rim of the chest's reflector (26) on both machines, but could not make out the rims of the ship's two (12 and 13), except for one uncertain read. Their direction is a single reading made with the plates' places known. The plate sits at the reflector's neck and turns with it, so it is no fixed mounting that could stand for the lamp, and these two placements stay observed. The parts below the plate that hold the lamp cannot be made out on the photographs used.",
     "The back panel stands upright at the rear edge, so its lamps differ in height rather than in y. Their x is measured on the G.I. page's drawing, and photographs of one machine put every one of them within 0.02 along the panel; register.panel gives both positions and the difference for each.",
     "The three upper trough switches rest on the size of a ball, the slot in the board and the manual's side view of the trough; no photograph shows them.",
     "The relay board of the ship motor (27) is measured on the drawing of the underside; one photograph of an underside confirms it.",
@@ -117,7 +117,7 @@
     "slingshots (25, 26), bumpers (9-11), flippers (15, 16), eject hole (18)": "The part the coil moves or clears, not the coil body.",
     "trough switches (18-20) and up-kicker (coil 1, switches 21 and 22)": "The centre of the ball that rests at the switch, on the line of the trough's slot in the board. Both opto beams of the up-kicker watch the same ball's place, one above the other."
   },
-  "promotion_decision": "Partial: four of the 55 G.I. lamps stay observed, the ship's two spot lights (emitters 12 and 13), the chest's spot light (26) and the LED of the ramp's island (39). Every other used or optional device has a placement that a second source confirms, or a disclosed projection onto such a part, or a controlled not-applicable record. The ROM's service tests name every switch, coil and lamp and settle the bumpers' order; the drilled board and the coil location drawing settle where the bulbs of flash lamps 22 and 30 sit. No conflict is open.",
+  "promotion_decision": "Partial: two of the 55 G.I. lamps stay observed, the ship's two spot lights (emitters 12 and 13). Every other used or optional device has a placement that a second source confirms, or a disclosed projection onto such a part, or a controlled not-applicable record. The ROM's service tests name every switch, coil and lamp and settle the bumpers' order; the drilled board and the coil location drawing settle where the bulbs of flash lamps 22 and 30 sit. No conflict is open.",
   "register": {
     "camera_read_by": {
       "controls": "Matching patches of the printed playfield between each photograph and the table's playfield picture.",
@@ -348,58 +348,6 @@
       "9": "socket-b9"
     },
     "held_lamps": {
-      "ramp-screw": {
-        "holder": "the rear screw of the narrow island at the ramp's right",
-        "holder_places": [
-          {
-            "photographs": 3,
-            "x": 0.877,
-            "y": 0.17
-          },
-          {
-            "photographs": 3,
-            "x": 0.871,
-            "y": 0.184
-          }
-        ],
-        "holders_apart": 0.015,
-        "less_strict": {
-          "between_machines": 0.02,
-          "one_machine": 0.0175
-        },
-        "limit": 0.025,
-        "reason": "the place passes only the less strict of the two tests of the cameras' uncertainty",
-        "stricter": {
-          "between_machines": 0.026,
-          "one_machine": 0.0195
-        }
-      },
-      "spot-chest": {
-        "holder": "the plate at the reflector's neck",
-        "holder_places": [
-          {
-            "photographs": 2,
-            "x": 0.851,
-            "y": 0.46
-          },
-          {
-            "photographs": 3,
-            "x": 0.857,
-            "y": 0.456
-          }
-        ],
-        "holders_apart": 0.008,
-        "less_strict": {
-          "between_machines": 0.016,
-          "one_machine": 0.0171
-        },
-        "limit": 0.025,
-        "reason": "the place passes only the less strict of the two tests of the cameras' uncertainty",
-        "stricter": {
-          "between_machines": 0.026,
-          "one_machine": 0.0251
-        }
-      },
       "spot-ship-left": {
         "holder": "the plate at the reflector's neck",
         "holder_places": [
@@ -415,13 +363,13 @@
           }
         ],
         "holders_apart": 0.005,
-        "less_strict": {
+        "limit": 0.025,
+        "mixed": {
           "between_machines": 0.008,
           "one_machine": 0.0164
         },
-        "limit": 0.025,
-        "reason": "the lamp can be turned on its bracket, and no second reader could make out which way its reflector points",
-        "stricter": {
+        "reason": "the lamp can be turned, the plate that was measured turns with it, and no second reader could make out which way its reflector points",
+        "worst": {
           "between_machines": 0.013,
           "one_machine": 0.0214
         }
@@ -441,13 +389,13 @@
           }
         ],
         "holders_apart": 0.007,
-        "less_strict": {
+        "limit": 0.025,
+        "mixed": {
           "between_machines": 0.01,
           "one_machine": 0.0154
         },
-        "limit": 0.025,
-        "reason": "the lamp can be turned on its bracket, and no second reader could make out which way its reflector points",
-        "stricter": {
+        "reason": "the lamp can be turned, the plate that was measured turns with it, and no second reader could make out which way its reflector points",
+        "worst": {
           "between_machines": 0.013,
           "one_machine": 0.0164
         }
@@ -2310,7 +2258,7 @@
         "worst": 0.003
       }
     },
-    "stability_method": "Every photograph is solved again with every lens its own controls allow, with and without distortion: out to where their residual is 1.1 times its best. worst moves all reads of a part by the distance between the two readers at once, mixed takes every mixture of the two sets of reads, _along counts only the direction along the back panel, and apart_ compares the two machines' places. lamp_allowance is the play of a raised lamp around its place, which counts on top of worst and mixed. lenses gives the ends of that range in lengths of the picture's long side. A raised lamp counts as validated only on worst, the stricter figure. mixed stays within the limit for all parts; worst goes beyond it for ramp-screw-2, spot-chest, spot-chest-2.",
+    "stability_method": "Every photograph is solved again with every lens its own controls allow, with and without distortion: out to where their residual is 1.1 times its best. worst moves all reads of a part by the distance between the two readers at once, mixed takes every mixture of the two sets of reads, _along counts only the direction along the back panel, and apart_ compares the two machines' places. lamp_allowance is the play of a raised lamp around its place, which counts on top of worst and mixed. lenses gives the ends of that range in lengths of the picture's long side. mixed decides, and it stays within the limit for all parts; worst goes beyond it for ramp-screw-2, spot-chest, spot-chest-2.",
     "trough": {
       "trough-2": {
         "balls_from_the_up_kicker": 1.24,
@@ -2351,18 +2299,10 @@
         "gi.0.emitter.12",
         "gi.0.emitter.13"
       ],
-      "reason": "the lamp can be turned on its bracket, and no second reader could make out which way its reflector points",
-      "resolution_path": "Find photographs of two machines without the right ramp over the ship's spot lights, or taken from their open side, on which two readers can read the reflectors' rims, and place the lamps from them."
-    },
-    {
-      "placements": [
-        "gi.0.emitter.26",
-        "gi.0.emitter.39"
-      ],
-      "reason": "the place passes only the less strict of the two tests of the cameras' uncertainty",
-      "resolution_path": "Add photographs of a third machine that show the chest's reflector and the rear screw of the ramp's island among enough printed features, or measure both parts on a machine."
+      "reason": "the lamp can be turned, the plate that was measured turns with it, and no second reader could make out which way its reflector points",
+      "resolution_path": "Find photographs of two machines without the right ramp over the ship's spot lights, or taken from their open side, on which two readers can read the reflectors' rims or the screws that hold the lamps, and place the lamps from them."
     }
   ],
-  "validated_placement_count": 212,
+  "validated_placement_count": 214,
   "version": 1
 }

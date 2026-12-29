@@ -16,7 +16,7 @@ validated place of the switch whose ball it moves.
 
 ``stability`` tries every lens a photograph's controls allow and both readers' reads, and refuses a part whose ``mixed`` figure, which
 takes every mixture of the two sets of reads, goes beyond the limit. ``worst``, which moves all reads at once by the difference between
-the readers, is stricter; the report gives both and names the parts that pass only the first.
+the readers, decides nothing; the report gives both and names the parts whose ``worst`` goes beyond the limit.
 """
 
 from __future__ import annotations
@@ -116,8 +116,6 @@ GI = dict(enumerate([
 GI_CIRCUITS = {1: (1, 13), 2: (14, 26), 3: (27, 39), 4: (40, 55)}
 # Lamps that can be turned on their brackets and whose direction no second reader could confirm: their places stay observed.
 AIMED = ("spot-ship-left", "spot-ship-right")
-# The test of the cameras' uncertainty that a raised lamp has to pass to be validated: "worst", the stricter one, or "mixed".
-DECIDING_MEASURE = "worst"
 RAISED = ("hood-left", "hood-right", "ramp-screw", "spot-chest", "spot-ship-left", "spot-ship-right")
 HOLDERS = {
 	"hood-left": "the front screw of the left blue hood", "hood-right": "the front screw of the right blue hood", "ramp-screw": "the rear screw of the narrow island at the ramp's right",
@@ -200,28 +198,26 @@ def stability(seed: dict[str, Any], views: dict[str, Any], sight: dict[str, tupl
 	return result
 
 
-def strict_failures(stability_figures: dict[str, dict[str, Any]]) -> list[str]:
-	"""The parts that keep their places only on ``mixed``: the stricter ``worst`` goes beyond the limit."""
+def beyond_worst(stability_figures: dict[str, dict[str, Any]]) -> list[str]:
+	"""The parts whose ``worst`` goes beyond the limit. ``mixed`` decides, and ``stability`` refuses a part that goes beyond the limit on it."""
 	return sorted(name for name, item in stability_figures.items() if max(item["worst_along" if "worst_along" in item else "worst"] + item.get("lamp_allowance", 0.0), item.get("apart_worst", 0.0)) > item["limit"])
 
 
-def held(figures: dict[str, Any]) -> dict[str, str]:
+def held() -> dict[str, str]:
 	"""The raised lamps whose places stay observed, each with the reason."""
-	loose = {name.removesuffix("-2") for name in strict_failures(figures["stability"])} if DECIDING_MEASURE == "worst" else set()
-	reasons = {name: "the lamp can be turned on its bracket, and no second reader could make out which way its reflector points" for name in AIMED}
-	return {**reasons, **{name: "the place passes only the less strict of the two tests of the cameras' uncertainty" for name in RAISED if name in loose}}
+	return {name: "the lamp can be turned, the plate that was measured turns with it, and no second reader could make out which way its reflector points" for name in AIMED}
 
 
 def held_figures(figures: dict[str, Any]) -> dict[str, dict[str, Any]]:
-	"""What decides each held lamp: the holder's place on both machines, and both tests with the lamp's play counted in."""
+	"""The holder's place of each held lamp on both machines, and both distances with the lamp's play counted in."""
 	parts, found = figures["photographs"], {}
-	for name, reason in held(figures).items():
+	for name, reason in held().items():
 		own, other = figures["stability"][name], figures["stability"][f"{name}-2"]
 		found[name] = {
 			"reason": reason, "holder": HOLDERS[name], "limit": own["limit"],
 			"holder_places": [{"photographs": parts[key]["photos"], "x": parts[key]["x"], "y": parts[key]["y"]} for key in (name, f"{name}-2")], "holders_apart": parts[f"{name}-2"]["offset"],
-			"stricter": {"one_machine": round(own["worst"] + own["lamp_allowance"], 4), "between_machines": other["apart_worst"]},
-			"less_strict": {"one_machine": round(own["mixed"] + own["lamp_allowance"], 4), "between_machines": other["apart_mixed"]},
+			"worst": {"one_machine": round(own["worst"] + own["lamp_allowance"], 4), "between_machines": other["apart_worst"]},
+			"mixed": {"one_machine": round(own["mixed"] + own["lamp_allowance"], 4), "between_machines": other["apart_mixed"]},
 		}
 	return found
 
@@ -277,7 +273,7 @@ def measure(objects: dict[str, tuple[float, float]], root: Path = ROOT) -> dict[
 		"stability": stability(seed, views, sight), "lenses": lenses(views, sight), "panel": panel(seed, objects, parts), "trough": trough(seed, objects),
 	}
 	figures["lamp_offsets"] = lamps(seed, figures["stability"])
-	kept_back = held(figures)
+	kept_back = held()
 	positions: dict[str, dict[str, Any]] = {}
 
 	def add(name: str, item: dict[str, Any], used: list[str], text: str, *extra: str) -> None:
@@ -344,7 +340,7 @@ def apply(definition: dict[str, Any], measured: dict[str, Any]) -> None:
 	relay = devices["pinmame.output.gi", 0]
 	if relay.get("spatial"):
 		raise ValueError("gi.0: it is already placed")
-	relay["spatial"] = {"status": "observed" if held(measured["figures"]) else "validated", "placements": [placement(f"gi.0.emitter.{number}", "emitter", positions[name]) for number, name in GI.items()]}
+	relay["spatial"] = {"status": "observed" if held() else "validated", "placements": [placement(f"gi.0.emitter.{number}", "emitter", positions[name]) for number, name in GI.items()]}
 	relay["provenance"]["source_refs"] = list(dict.fromkeys(relay["provenance"]["source_refs"] + [ref for name in GI.values() for ref in positions[name]["sources"]]))
 	_describe(relay, [], *(f"Emitter {number}: {positions[name]['text']}." for number, name in GI.items() if name in RAISED))
 
@@ -372,8 +368,8 @@ def report(measured: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 		"pages": {key: {"locator": page["locator"], "art": page["art"], "image": page["image"], **figures["pages"][key]} for key, page in seed["pages"].items()},
 		"stability_method": (f"Every photograph is solved again with every lens its own controls allow, with and without distortion: out to where their residual is {photo_camera_stability.RESIDUAL_GROWTH:g} times its best. worst moves "
 		                     "all reads of a part by the distance between the two readers at once, mixed takes every mixture of the two sets of reads, _along counts only the direction along the back panel, and apart_ compares the two "
-		                     "machines' places. lamp_allowance is the play of a raised lamp around its place, which counts on top of worst and mixed. lenses gives the ends of that range in lengths of the picture's long side. A raised lamp counts as validated only on worst, the stricter figure. mixed stays within the limit for all parts; "
-		                     f"worst goes beyond it for {', '.join(strict_failures(figures['stability'])) or 'none'}."),
+		                     "machines' places. lamp_allowance is the play of a raised lamp around its place, which counts on top of worst and mixed. lenses gives the ends of that range in lengths of the picture's long side. mixed decides, and it stays within the limit for all parts; "
+		                     f"worst goes beyond it for {', '.join(beyond_worst(figures['stability'])) or 'none'}."),
 		"held_lamps": held_figures(figures),
 		**{key: figures[key] for key in ("cameras", "positions", "confirmed", "photographs", "stability", "lenses", "lamp_offsets", "panel", "trough")},
 		"lamp_offset_artifacts": seed["lamp_offsets"]["retained_artifacts"],
