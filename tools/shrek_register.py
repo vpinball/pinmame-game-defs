@@ -16,7 +16,7 @@ drawn slot; and ``trough`` compares the drawing of the underside with the slot i
 ``SHARED`` gives a coil the validated place of the switch it works on.
 
 ``shrek_reflectors.py`` compares the spot lights, whose reflectors can be turned, between machines. One that differs by more than the
-limit keeps its place as observed only.
+limit is placed at the screw that holds it, or keeps its place as observed only.
 
 ``stability`` tries every lens a photograph's controls allow and both readers' reads, and refuses a part whose ``mixed`` figure, which
 takes every mixture of the two sets of reads, goes beyond the limit, unless a drawing places it by itself (``DRAWING_ALONE``). ``worst``,
@@ -405,7 +405,14 @@ def measure(root: Path = ROOT) -> dict[str, Any]:
 		raise ValueError(f"measured and planned positions differ: {sorted(planned ^ set(positions))}")
 	compared = figures["reflectors"] = shrek_reflectors.measure({name: (positions[name]["x"], positions[name]["y"]) for name in SPOTS if name not in DRAWING_ALONE}, root)
 	for name in compared["differ"]:
-		positions[name]["status"] = "observed"
+		if name not in compared["settled"]:
+			positions[name]["status"] = "observed"
+	for name, mount in compared["settled"].items():
+		# The bulb's own place stays in the audit; the placement is the screw's.
+		positions[name] = {
+			"x": mount["x"], "y": mount["y"], "sources": [PHOTO_SOURCE, REGISTER_SOURCE], "text": "the screw that holds the light's bracket, measured on photographs of three machines",
+			"bulb": {key: positions[name][key] for key in ("x", "y", "text")},
+		}
 	return {"figures": figures, "positions": positions}
 
 
@@ -418,10 +425,17 @@ def spot_text(name: str, measured: dict[str, Any]) -> str:
 	light, limit = compared["lights"][name], compared["limit"]
 	count = {2: "two", 3: "three"}[len(light["machines"])]
 	text = f"{SPOTS[name]}: {turned} On {count} machines it stands up to {light['apart']:.3f} apart and up to {light['from_place']:.3f} from the place; the limit is {limit}."
+	if name in compared["settled"]:
+		screw, bulb = compared["settled"][name], measured["positions"][name]["bulb"]
+		play, ads = screw["play"], {"A": "149492", "B": "126247", "C": "138575"}
+		away = ", ".join(f"{distance:.3f} (ad {ads[machine]})" for machine, distance in screw["bulb_away"].items())
+		beyond = ", which is beyond the limit" if play["worst"] > limit else ""
+		return (f"{text.replace('from the place;', 'from the place that the playfield assembly drawing gives;')} {compared['differ'][name]} That place is ({bulb['x']}, {bulb['y']}), {bulb['text']}. The placement is therefore not the bulb but the light's fixed mounting, a projection of the "
+		        f"emitter: the screw that holds its bracket on the post, at ({screw['x']}, {screw['y']}), which does not move when the light is turned. Two readers put it up to {screw['farthest_apart']:.3f} apart on the three machines. "
+		        f"Over every lens that the photographs' controls allow it lies up to {play['mixed']:.3f} from the placement with the two readers' own points, which decides, and up to {play['worst']:.3f} with all reads "
+		        f"moved the worst way at once{beyond}. The bulb lies {away} from the placement, and a recreation can aim it as it likes.")
 	if name in compared["differ"]:
-		screw = compared["mounts"]["spot-left-screw"]
-		return (f"{text} {compared['differ'][name]} Its place is therefore observed only. The screw that holds its bracket on the post does not move: it is at ({screw['machines']['A']['x']:.3f}, "
-		        f"{screw['machines']['A']['y']:.3f}) on the first machine and within {screw['apart']:.3f} of that on the other two.")
+		return f"{text} {compared['differ'][name]} Its place is therefore observed only."
 	loose = light["machines"]["C"]["farthest_mixed"]
 	if light["from_place"] > 0.9 * limit:
 		text += " That is only just inside it."

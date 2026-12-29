@@ -198,8 +198,12 @@ def _measured(text: str) -> str:
 	return json.dumps(found)
 
 
+def compare(seed: dict[str, Any]) -> dict[str, Any]:
+	return json.loads(_measured(json.dumps(seed, sort_keys=True)))
+
+
 def measure(path: str, root: Path = ROOT) -> dict[str, Any]:
-	return json.loads(_measured(json.dumps(load_json(root / path), sort_keys=True)))
+	return compare(load_json(root / path))
 
 
 def places(path: str, root: Path = ROOT) -> dict[str, dict[str, Any]]:

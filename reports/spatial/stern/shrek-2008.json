@@ -1,4 +1,5 @@
 {
+  "blockers": [],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 2115.0,
@@ -18,7 +19,7 @@
     "The back panel stands upright at the rear edge, so its ten lamps and three domes differ in height rather than in y. Their x is the assembly drawing's; photographs of one machine from the left and the right put every one of them within 0.005 along the panel.",
     "The castle guard's spot light and the two of the mini playfield are compared at the middle of the reflector's rim, which the photographs show, while the placement is the neck that holds the bulb. Two photographs show each rim; both readers called the third one's doubtful, and it is not used.",
     "The spot light at the drop targets is placed by three photographs of one machine alone; two photographs of a second machine check it.",
-    "The spot lights' reflectors can be turned, so register.reflectors compares them between machines at the neck. Machines A and B are those of the other photographs, with the reads of two independent readers; machine C is that of ad 138575, read twice by one reader who knew the places, and so is the screw of the left light's bracket. All the lights stand outside the printed artwork that solves the cameras. The castle guard's light is hidden on machines B and C.",
+    "The spot lights' reflectors can be turned, so register.reflectors compares them between machines at the neck. Machines A and B are those of the other photographs, with the reads of two independent readers; machine C is that of ad 138575, read twice by one reader who knew the places. The screw of the left light's bracket was read by that reader and by another who saw neither the places nor the first reads. The left light is placed at that screw, because its bulb stands differently on machine C; register.reflectors.settled gives the figures. All the lights stand outside the printed artwork that solves the cameras. The castle guard's light is hidden on machines B and C.",
     "Sockets 10, 13, 18 and 19 are hidden on the photographs of the bare boards; the table's picture of the drilled playfield and the drawing of the underside agree on them within 0.002.",
     "The two coin-door G.I. bulbs are counted, not placed."
   ],
@@ -76,7 +77,7 @@
     "seed_sha256": "58a5f74b223e706e456bc7145780e0966a831bd35c0fe686714866822622a4d7",
     "validated": 18
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "machine_id": "stern.shrek.2008",
   "not_applicable_device_count": 110,
   "placed_device_count": 168,
@@ -93,7 +94,7 @@
     "trough up-kicker (coil 1, switches 21 and 22)": "The centre of the ball that rests against the upper end of the trough's slot. Both opto beams cross it, one above the other, and the up-kicker lifts it.",
     "up/down post (coils 4 and 12, switches 1 and 2, lamp 69)": "The post between the flippers; its two coils and two switches hang below it."
   },
-  "promotion_decision": "Not promoted: the left spot light (placement.gi-23.emitter) stands differently on another machine, so its place is observed only. A Stern picture of the factory's setting, or a rule that places a lamp that can be turned at its fixed mounting, would settle it. Every other used or optional device has a placement that a bare board, a factory drawing, a photograph or the table's own object confirms, or a disclosed projection onto a confirmed part, or a controlled not-applicable record. The latch-gate probes of both firmware revisions settle the castle guard gate, and no conflict is open.",
+  "promotion_decision": "Author-ready: the left spot light (placement.gi-23.emitter) stands differently on another machine, so it is placed at its fixed mounting, the screw that three machines have at the same spot. Every other used or optional device has a placement that a bare board, a factory drawing, a photograph or the table's own object confirms, or a disclosed projection onto a confirmed part, or a controlled not-applicable record. The latch-gate probes of both firmware revisions settle the castle guard gate, and no conflict is open.",
   "register": {
     "camera_read_by": {
       "controls": "The controls are patches of the printed artwork that a feature matcher found on the photograph and on the table's playfield picture; artwork holds their places in the frame of that picture.",
@@ -4000,7 +4001,7 @@
       "transcription": "Independent readers marked the parts on enlarged crops without seeing the table's positions or the results; reads.json holds every reader's reads. The curator read the slot corners' middles, the hinge holes, the two lane holes at the right outlane and the circles of the underside drawing, whose centres come from the PDF's own paths."
     },
     "reflector_seed": "tools/seeds/stern/shrek-2008-reflectors.json",
-    "reflector_seed_sha256": "d2662ad873ccaa8afce812b7d3502adc7ab1e57ff9c7c462979226cbfda9959a",
+    "reflector_seed_sha256": "5263ccc9f4374ea05da34521a44717b032e5c353e38f78d8b7da84c58a22b7b8",
     "reflectors": {
       "cameras": {
         "138575-2": {
@@ -4176,8 +4177,8 @@
           "from_place": 0.003,
           "machines": {
             "A": {
-              "farthest_mixed": 0.012,
-              "farthest_worst": 0.013,
+              "farthest_mixed": 0.011,
+              "farthest_worst": 0.014,
               "height": 142,
               "largest_pixels": 2.9,
               "offset": 0.003,
@@ -4194,7 +4195,7 @@
             },
             "C": {
               "farthest_mixed": 0.004,
-              "farthest_worst": 0.011,
+              "farthest_worst": 0.008,
               "height": 148,
               "largest_pixels": 0.3,
               "offset": 0.002,
@@ -4203,6 +4204,28 @@
               "y": 0.601
             }
           }
+        }
+      },
+      "settled": {
+        "spot-left": {
+          "bulb_away": {
+            "A": 0.027,
+            "B": 0.033,
+            "C": 0.03
+          },
+          "farthest_apart": 0.004,
+          "measure_height": [
+            "A",
+            "C"
+          ],
+          "mount": "spot-left-screw",
+          "play": {
+            "apart": 0.014,
+            "mixed": 0.011,
+            "worst": 0.014
+          },
+          "x": 0.163,
+          "y": 0.6
         }
       }
     },
@@ -4525,12 +4548,8 @@
     "spatial_seed_sha256": "c3cd9fba2e9ad6091d82911a00a641ad61ee9847841a5f5f600c8bbed05376fa",
     "table_sha256": "e5646e01c6601952b1163f1681a652735e815002e10b263ff2df09ae06c57def"
   },
-  "unresolved_geometry": [
-    {
-      "id": "placement.gi-23.emitter",
-      "reason": "The reflector is screwed to a bracket and can be turned. On three machines it stands up to 0.036 apart and up to 0.039 from the place; the limit is 0.025. The machine of ad 138575 carries the light on the same post, turned to the right. Its place is therefore observed only. The screw that holds its bracket on the post does not move: it is at (0.161, 0.599) on the first machine and within 0.004 of that on the other two. Resolution path: a picture from Stern that shows how the factory turned this light."
-    }
-  ],
-  "validated_placement_count": 205,
+  "status": "author_ready",
+  "unresolved": [],
+  "validated_placement_count": 206,
   "version": 1
 }
