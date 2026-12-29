@@ -232,21 +232,13 @@
       "label": "82",
       "page": "pdf-125"
     },
-    "lamp.83.candidate-1": {
+    "lamp.83.spot-lamp": {
       "label": "83",
       "page": "pdf-125"
     },
-    "lamp.84.candidate-1": {
+    "lamp.84.spot-lamp": {
       "label": "84",
       "page": "pdf-125"
-    },
-    "output.01.trough": {
-      "label": "1",
-      "page": "pdf-129"
-    },
-    "output.02.auto-plunger": {
-      "label": "2",
-      "page": "pdf-129"
     },
     "output.03.left-lock-up": {
       "label": "3",
@@ -256,7 +248,7 @@
       "label": "4",
       "page": "pdf-129"
     },
-    "output.05.ramp-down": {
+    "output.05.ramp-down-coil": {
       "label": "5",
       "page": "pdf-129"
     },
@@ -284,7 +276,11 @@
       "label": "13",
       "page": "pdf-129"
     },
-    "output.16.ramp-up": {
+    "output.14.telephone": {
+      "label": "14",
+      "page": "pdf-129"
+    },
+    "output.16.ramp-up-coil": {
       "label": "16",
       "page": "pdf-129"
     },
@@ -404,31 +400,11 @@
       "label": "28",
       "page": "pdf-127"
     },
-    "switch.31.trough": {
-      "label": "31",
-      "page": "pdf-127"
-    },
-    "switch.32.trough": {
-      "label": "32",
-      "page": "pdf-127"
-    },
-    "switch.33.trough": {
-      "label": "33",
-      "page": "pdf-127"
-    },
-    "switch.34.trough": {
-      "label": "34",
-      "page": "pdf-127"
-    },
-    "switch.35.trough": {
-      "label": "35",
-      "page": "pdf-127"
-    },
     "switch.36.candidate-1": {
       "label": "36",
       "page": "pdf-127"
     },
-    "switch.41.candidate-1": {
+    "switch.41.subway-opto": {
       "label": "41",
       "page": "pdf-127"
     },
@@ -484,11 +460,11 @@
       "label": "58",
       "page": "pdf-127"
     },
-    "switch.61.left-sling": {
+    "switch.61.left-sling-rear": {
       "label": "61",
       "page": "pdf-127"
     },
-    "switch.62.right-sling": {
+    "switch.62.right-sling-rear": {
       "label": "62",
       "page": "pdf-127"
     },
@@ -528,7 +504,7 @@
       "label": "73",
       "page": "pdf-127"
     },
-    "switch.74.up-down-ramp": {
+    "switch.74.lift-switch": {
       "label": "74",
       "page": "pdf-127"
     },
@@ -550,8 +526,16 @@
     }
   },
   "excluded_checks": {
-    "output.14.factory-drawing": "measured on the PDF 129 drawing itself, so the drawing cannot check it",
-    "switch.37.factory-drawing": "measured on the PDF 127 drawing itself, so the drawing cannot check it"
+    "output.01.trough-feed": "the leader ends at the coil under the apron, not at the feed opening where its effect is shown",
+    "output.02.shooter-lane": "the leader ends at the coil under the apron, not in the shooter lane where its effect is shown",
+    "switch.31.trough-opto": "located on the photographed opto boards; the drawing only gives the order",
+    "switch.32.trough-opto": "located on the photographed opto boards; the drawing only gives the order",
+    "switch.33.trough-opto": "located on the photographed opto boards; the drawing only gives the order",
+    "switch.34.trough-opto": "located on the photographed opto boards; the drawing only gives the order",
+    "switch.35.trough-opto": "located on the photographed opto boards; the drawing only gives the order",
+    "switch.37.ramp-opto": "the leader ends on the drawn bracket that crosses the orbit, not on the opto",
+    "switch.61.left-sling-front": "the leader points at the pair; the rear contact is checked",
+    "switch.62.right-sling-front": "the leader points at the pair; the rear contact is checked"
   },
   "format": "pinmame-drawing-callouts",
   "limit": 0.07,
@@ -1314,7 +1298,7 @@
             1335.0,
             1751.5
           ],
-          "verifier_note": "The reader marked this pivot low confidence because two rings merge there; the verifier's read from the 2026-10-01 reconciliation (tools/seeds/bally/who-dunnit-1995-drawing.json, page pdf-127) is used instead.",
+          "verifier_note": "The reader marked this pivot low confidence because two rings merge there; a second read of 1 October 2026 is used instead.",
           "xy": [
             0.618347,
             0.84187
@@ -1377,11 +1361,12 @@
           "confidence": "medium",
           "label": "41",
           "pixel": [
-            1039.4,
-            737.0
+            1149.6,
+            772.0
           ],
-          "point": "leader_end",
-          "region": "playfield"
+          "point": "arrow_tip",
+          "region": "playfield",
+          "verifier_note": "The reader stopped at (1039.4, 737) on the leader's line; followed on, it ends in an arrow tip at (1150, 772)."
         },
         {
           "confidence": "low",
@@ -1577,11 +1562,12 @@
           "confidence": "medium",
           "label": "74",
           "pixel": [
-            1300.1,
-            899.2
+            1370.0,
+            894.0
           ],
           "point": "arrow_tip",
-          "region": "playfield"
+          "region": "playfield",
+          "verifier_note": "The first read, (1300.1, 899.2), is the tip of leader 42; leader 74 ends at the slot beside the lift ramp at (1370, 894)."
         },
         {
           "confidence": "medium",

@@ -1,0 +1,197 @@
+{
+  "driver_ids": [
+    "wd_12"
+  ],
+  "extractor": {
+    "id": "tools/who_dunnit_runtime.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.who-dunnit.1995"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game wd_12 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 60 --scenario tools/harness-scenarios/wpc-security/wd-gi-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Up steps through the brightness levels 1 to 8 of all strings and then of each string. PinMAME publishes a dimmed string as two alternating levels.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "wd_12",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "WHO DUNNIT / 50044 REV. 1.2",
+          "label": "Enter 1 (game identification)",
+          "nonzero_pixels": 292,
+          "pixel_sha256": "2dc296ebbe690c178843f9868990f797e0980bd875e3a1d1e6c55b709897c425"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "ALL ILLUMINATION / T.6 BRIGHT=1 STOP",
+          "label": "Enter (start T.6 GENERAL ILLUMINATION TEST)",
+          "nonzero_pixels": 404,
+          "pixel_sha256": "af3d711800e8aca574dcaa369830a2486e2ab4283e71f4427801baafe9edafa4"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT PLAYFIELD / T.6 BRIGHT=1 STOP / WHT-BRN BRN",
+          "label": "T.6 step 8",
+          "nonzero_pixels": 538,
+          "pixel_sha256": "d480a45b5190572306fa341f6440efeafc3ed7bf5084dec6847ac7aa00e37c32"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT PLAYFIELD / T.6 BRIGHT=1 STOP / WHT-ORN ORN",
+          "label": "T.6 step 16",
+          "nonzero_pixels": 549,
+          "pixel_sha256": "fd5eae0f60302461ddfc7e12699feab682324a361d8e9f5bc1dd1314689aafa7"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BACK PLAYFIELD / T.6 BRIGHT=1 STOP / WHT-YEL YEL",
+          "label": "T.6 step 24",
+          "nonzero_pixels": 517,
+          "pixel_sha256": "cbf8af70e8e57990b8a327b1e8c1918cf7009b8a5c807e76bc9f131d54d1d893"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "INSERT 1 / T.6 BRIGHT=1 STOP / WHT-GRN GRN",
+          "label": "T.6 step 32",
+          "nonzero_pixels": 450,
+          "pixel_sha256": "26073e89b01eba11b375bd81b92d66ead30121219b4d2eaede1718943b81a542"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "INSERT 2 / T.6 BRIGHT=1 STOP / WHT-VIO VIO",
+          "label": "T.6 step 40",
+          "nonzero_pixels": 431,
+          "pixel_sha256": "14c5c4ac752b14c0fb524456f8d3c010902caf3cefb219bdfd2d76513f6f9dbc"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "While T.6 shows LEFT PLAYFIELD (WHT-BRN BRN) and steps its brightness from 1 to 8, only public G.I. 0 changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "While T.6 shows RIGHT PLAYFIELD (WHT-ORN ORN) and steps its brightness from 1 to 8, only public G.I. 1 changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "While T.6 shows BACK PLAYFIELD (WHT-YEL YEL) and steps its brightness from 1 to 8, only public G.I. 2 changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "While T.6 shows INSERT 1 (WHT-GRN GRN) and steps its brightness from 1 to 8, only public G.I. 3 changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "While T.6 shows INSERT 2 (WHT-VIO VIO) and steps its brightness from 1 to 8, only public G.I. 4 changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 168,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "gi-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_12-gi-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/wd-gi-test.json",
+        "scenario_sha256": "332f2d03bc1a47743dd8bc8028d62af689163e6a1e801d239aee3d840063889e",
+        "self_test_pulses": 0,
+        "sha256": "3776aa5c632a815f097d0487422c892e7a9af0b3a167fdac346159d7b7254476",
+        "snapshot_count": 169,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "b17b927170f59b6daf9664260a15aaa55d8cf88dff05413a625510c11b972197"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM library; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Every interpreted_text is the visual reading of the retained frame with that pixel SHA-256. Each run directory holds the trace, the scenario, the frames and the isolated state, sealed by its manifest: wd_12-gi-test 863aeb07d3621959d48b9e16778daa06df1afd010fe6cec32bed1f35d6d85572. The source digest is that manifest's.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_12-gi-test",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "863aeb07d3621959d48b9e16778daa06df1afd010fe6cec32bed1f35d6d85572"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

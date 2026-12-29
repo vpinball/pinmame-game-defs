@@ -1,119 +1,1680 @@
 {
+  "blockers": [
+    "The string of 26 general-illumination bulbs is not traced to a feed wire: 1.7, 1.8, 1.11, 3.5 and 3.6 (string 1), 2.1, 2.5, 2.6, 2.9, 2.10, 3.2 and 3.26 (string 2), 3.9 to 3.15 and 3.17 to 3.23 (string 3), where N.M is `gi.string-0N.candidate-M`. The bare board confirms every socket, but no photograph shows a feed wire at these bulbs or at one that their jumpers reach. Resolution path: a film or three pictures of the playfield during the ROM's T.6 test, which lights one string after the other, or an underside with the harness lifted off these sockets.",
+    "Trough optos 31 to 35 stand where the undersides of four machines and the drawing of the opto board put them, but those pictures look in nearly the same direction, so two screws of the board can lie 0.036 and 0.032 off over the possible lenses alone, and 0.038 and 0.036 with a read error of one pixel. The limit is 0.03, and each picture was read once. Resolution path: one sharp picture of the trough's underside from clearly the left or the right, or the trough's own dimensions.",
+    "The opto pair of switch 37 stands high at the left end of the made ramp. The cameras put it at the table's trigger, but it can lie 0.08 off with the readers' own points and 0.21 in the worst case, and the manual's leader ends 0.07 away. Resolution path: a flat picture from straight above a machine with the left ramp in view, or two sharp pictures from clearly different sides."
+  ],
   "bounds": {
     "bottom": 2128,
     "left": 0,
     "right": 953,
     "top": 0
   },
-  "candidate_by_class": {
-    "actuator": [
-      "solenoid.01",
-      "solenoid.02",
-      "solenoid.08",
-      "solenoid.14",
-      "solenoid.23",
-      "solenoid.24",
-      "solenoid.25",
-      "solenoid.26",
-      "solenoid.27",
-      "solenoid.28"
-    ],
-    "gi": [
-      "gi.string-01",
-      "gi.string-02",
-      "gi.string-03"
-    ],
-    "lamp": [
-      "lamp.matrix-62",
-      "lamp.matrix-64",
-      "lamp.matrix-72"
-    ],
-    "switch": [
-      "switch.matrix-12",
-      "switch.matrix-25",
-      "switch.matrix-31",
-      "switch.matrix-32",
-      "switch.matrix-33",
-      "switch.matrix-34",
-      "switch.matrix-35",
-      "switch.matrix-37",
-      "switch.matrix-41",
-      "switch.matrix-43",
-      "switch.matrix-48",
-      "switch.matrix-66",
-      "switch.matrix-67",
-      "switch.matrix-68",
-      "switch.matrix-71",
-      "switch.matrix-74"
-    ]
+  "confirmed": {
+    "gi.string-01.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0008,
+          "page": "photo-283",
+          "read": "hole 054"
+        }
+      ],
+      "object": "gi.string-01.candidate-1",
+      "x": 0.062343,
+      "y": 0.384344
+    },
+    "gi.string-01.candidate-10": {
+      "checks": [
+        {
+          "offset": 0.0013,
+          "page": "photo-283",
+          "read": "hole 087"
+        }
+      ],
+      "object": "gi.string-01.candidate-10",
+      "x": 0.215659,
+      "y": 0.761764
+    },
+    "gi.string-01.candidate-11": {
+      "checks": [
+        {
+          "offset": 0.0031,
+          "page": "photo-283",
+          "read": "hole 091"
+        }
+      ],
+      "object": "gi.string-01.candidate-11",
+      "x": 0.224653,
+      "y": 0.820938
+    },
+    "gi.string-01.candidate-2": {
+      "checks": [
+        {
+          "offset": 0.001,
+          "page": "photo-283",
+          "read": "hole 055"
+        }
+      ],
+      "object": "gi.string-01.candidate-2",
+      "x": 0.066848,
+      "y": 0.429225
+    },
+    "gi.string-01.candidate-3": {
+      "checks": [
+        {
+          "offset": 0.0017,
+          "page": "photo-283",
+          "read": "hole 056"
+        }
+      ],
+      "object": "gi.string-01.candidate-3",
+      "x": 0.081881,
+      "y": 0.464009
+    },
+    "gi.string-01.candidate-4": {
+      "checks": [
+        {
+          "offset": 0.0018,
+          "page": "photo-283",
+          "read": "hole 067"
+        }
+      ],
+      "object": "gi.string-01.candidate-4",
+      "x": 0.167902,
+      "y": 0.573221
+    },
+    "gi.string-01.candidate-5": {
+      "checks": [
+        {
+          "offset": 0.0048,
+          "page": "photo-283",
+          "read": "hole 068"
+        }
+      ],
+      "object": "gi.string-01.candidate-5",
+      "x": 0.121133,
+      "y": 0.581075
+    },
+    "gi.string-01.candidate-6": {
+      "checks": [
+        {
+          "offset": 0.0008,
+          "page": "photo-283",
+          "read": "hole 065"
+        }
+      ],
+      "object": "gi.string-01.candidate-6",
+      "x": 0.080211,
+      "y": 0.507394
+    },
+    "gi.string-01.candidate-7": {
+      "checks": [
+        {
+          "offset": 0.0032,
+          "page": "photo-283",
+          "read": "hole 090"
+        }
+      ],
+      "object": "gi.string-01.candidate-7",
+      "x": 0.158251,
+      "y": 0.800781
+    },
+    "gi.string-01.candidate-8": {
+      "checks": [
+        {
+          "offset": 0.0025,
+          "page": "photo-283",
+          "read": "hole 089"
+        }
+      ],
+      "object": "gi.string-01.candidate-8",
+      "x": 0.108843,
+      "y": 0.776661
+    },
+    "gi.string-01.candidate-9": {
+      "checks": [
+        {
+          "offset": 0.0012,
+          "page": "photo-283",
+          "read": "hole 077"
+        }
+      ],
+      "object": "gi.string-01.candidate-9",
+      "x": 0.189168,
+      "y": 0.706259
+    },
+    "gi.string-02.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0056,
+          "page": "photo-283",
+          "read": "hole 074"
+        }
+      ],
+      "object": "gi.string-02.candidate-1",
+      "x": 0.898226,
+      "y": 0.570018
+    },
+    "gi.string-02.candidate-10": {
+      "checks": [
+        {
+          "offset": 0.0034,
+          "page": "photo-283",
+          "read": "hole 073"
+        }
+      ],
+      "object": "gi.string-02.candidate-10",
+      "x": 0.885369,
+      "y": 0.550185
+    },
+    "gi.string-02.candidate-2": {
+      "checks": [
+        {
+          "offset": 0.0031,
+          "page": "photo-283",
+          "read": "hole 060"
+        }
+      ],
+      "object": "gi.string-02.candidate-2",
+      "x": 0.924257,
+      "y": 0.35321
+    },
+    "gi.string-02.candidate-3": {
+      "checks": [
+        {
+          "offset": 0.0027,
+          "page": "photo-283",
+          "read": "hole 061"
+        }
+      ],
+      "object": "gi.string-02.candidate-3",
+      "x": 0.930606,
+      "y": 0.381075
+    },
+    "gi.string-02.candidate-4": {
+      "checks": [
+        {
+          "offset": 0.0034,
+          "page": "photo-283",
+          "read": "hole 062"
+        }
+      ],
+      "object": "gi.string-02.candidate-4",
+      "x": 0.952789,
+      "y": 0.405528
+    },
+    "gi.string-02.candidate-5": {
+      "checks": [
+        {
+          "offset": 0.0016,
+          "page": "photo-283",
+          "read": "hole 097"
+        }
+      ],
+      "object": "gi.string-02.candidate-5",
+      "x": 0.755731,
+      "y": 0.798549
+    },
+    "gi.string-02.candidate-6": {
+      "checks": [
+        {
+          "offset": 0.0031,
+          "page": "photo-283",
+          "read": "hole 096"
+        }
+      ],
+      "object": "gi.string-02.candidate-6",
+      "x": 0.808505,
+      "y": 0.774322
+    },
+    "gi.string-02.candidate-7": {
+      "checks": [
+        {
+          "offset": 0.0039,
+          "page": "photo-283",
+          "read": "hole 081"
+        }
+      ],
+      "object": "gi.string-02.candidate-7",
+      "x": 0.72676,
+      "y": 0.704639
+    },
+    "gi.string-02.candidate-8": {
+      "checks": [
+        {
+          "offset": 0.0016,
+          "page": "photo-283",
+          "read": "hole 095"
+        }
+      ],
+      "object": "gi.string-02.candidate-8",
+      "x": 0.699105,
+      "y": 0.760144
+    },
+    "gi.string-02.candidate-9": {
+      "checks": [
+        {
+          "offset": 0.0009,
+          "page": "photo-283",
+          "read": "hole 098"
+        }
+      ],
+      "object": "gi.string-02.candidate-9",
+      "x": 0.689439,
+      "y": 0.819777
+    },
+    "gi.string-03.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0027,
+          "page": "photo-283",
+          "read": "hole 009"
+        }
+      ],
+      "object": "gi.string-03.candidate-1",
+      "x": 0.559184,
+      "y": 0.037346
+    },
+    "gi.string-03.candidate-10": {
+      "checks": [
+        {
+          "offset": 0.0014,
+          "page": "photo-283",
+          "read": "hole 017"
+        }
+      ],
+      "object": "gi.string-03.candidate-10",
+      "x": 0.196551,
+      "y": 0.138793
+    },
+    "gi.string-03.candidate-11": {
+      "checks": [
+        {
+          "offset": 0.001,
+          "page": "photo-283",
+          "read": "hole 004"
+        }
+      ],
+      "object": "gi.string-03.candidate-11",
+      "x": 0.128772,
+      "y": 0.092463
+    },
+    "gi.string-03.candidate-12": {
+      "checks": [
+        {
+          "offset": 0.0025,
+          "page": "photo-283",
+          "read": "hole 000"
+        }
+      ],
+      "object": "gi.string-03.candidate-12",
+      "x": 0.140068,
+      "y": 0.031488
+    },
+    "gi.string-03.candidate-13": {
+      "checks": [
+        {
+          "offset": 0.0014,
+          "page": "photo-283",
+          "read": "hole 002"
+        }
+      ],
+      "object": "gi.string-03.candidate-13",
+      "x": 0.190011,
+      "y": 0.060777
+    },
+    "gi.string-03.candidate-14": {
+      "checks": [
+        {
+          "offset": 0.0019,
+          "page": "photo-283",
+          "read": "hole 005"
+        }
+      ],
+      "object": "gi.string-03.candidate-14",
+      "x": 0.273844,
+      "y": 0.046665
+    },
+    "gi.string-03.candidate-15": {
+      "checks": [
+        {
+          "offset": 0.0015,
+          "page": "photo-283",
+          "read": "hole 007"
+        }
+      ],
+      "object": "gi.string-03.candidate-15",
+      "x": 0.363575,
+      "y": 0.037612
+    },
+    "gi.string-03.candidate-16": {
+      "checks": [
+        {
+          "offset": 0.0024,
+          "page": "photo-283",
+          "read": "hole 012"
+        }
+      ],
+      "object": "gi.string-03.candidate-16",
+      "x": 0.691771,
+      "y": 0.063972
+    },
+    "gi.string-03.candidate-17": {
+      "checks": [
+        {
+          "offset": 0.0005,
+          "page": "photo-283",
+          "read": "hole 011"
+        }
+      ],
+      "object": "gi.string-03.candidate-17",
+      "x": 0.768469,
+      "y": 0.032553
+    },
+    "gi.string-03.candidate-18": {
+      "checks": [
+        {
+          "offset": 0.0018,
+          "page": "photo-283",
+          "read": "hole 014"
+        }
+      ],
+      "object": "gi.string-03.candidate-18",
+      "x": 0.857058,
+      "y": 0.034151
+    },
+    "gi.string-03.candidate-19": {
+      "checks": [
+        {
+          "offset": 0.001,
+          "page": "photo-283",
+          "read": "hole 013"
+        }
+      ],
+      "object": "gi.string-03.candidate-19",
+      "x": 0.75301,
+      "y": 0.085007
+    },
+    "gi.string-03.candidate-2": {
+      "checks": [
+        {
+          "offset": 0.0012,
+          "page": "photo-283",
+          "read": "hole 045"
+        }
+      ],
+      "object": "gi.string-03.candidate-2",
+      "x": 0.671082,
+      "y": 0.275319
+    },
+    "gi.string-03.candidate-20": {
+      "checks": [
+        {
+          "offset": 0.0011,
+          "page": "photo-283",
+          "read": "hole 033"
+        }
+      ],
+      "object": "gi.string-03.candidate-20",
+      "x": 0.912872,
+      "y": 0.12072
+    },
+    "gi.string-03.candidate-21": {
+      "checks": [
+        {
+          "offset": 0.0018,
+          "page": "photo-283",
+          "read": "hole 032"
+        }
+      ],
+      "object": "gi.string-03.candidate-21",
+      "x": 0.800501,
+      "y": 0.148578
+    },
+    "gi.string-03.candidate-22": {
+      "checks": [
+        {
+          "offset": 0.0014,
+          "page": "photo-283",
+          "read": "hole 034"
+        }
+      ],
+      "object": "gi.string-03.candidate-22",
+      "x": 0.936952,
+      "y": 0.176137
+    },
+    "gi.string-03.candidate-23": {
+      "checks": [
+        {
+          "offset": 0.0007,
+          "page": "photo-283",
+          "read": "hole 035"
+        }
+      ],
+      "object": "gi.string-03.candidate-23",
+      "x": 0.813878,
+      "y": 0.194709
+    },
+    "gi.string-03.candidate-24": {
+      "checks": [
+        {
+          "offset": 0.0014,
+          "page": "photo-283",
+          "read": "hole 051"
+        }
+      ],
+      "object": "gi.string-03.candidate-24",
+      "x": 0.788461,
+      "y": 0.322317
+    },
+    "gi.string-03.candidate-25": {
+      "checks": [
+        {
+          "offset": 0.003,
+          "page": "photo-283",
+          "read": "hole 048"
+        }
+      ],
+      "object": "gi.string-03.candidate-25",
+      "x": 0.805183,
+      "y": 0.277085
+    },
+    "gi.string-03.candidate-26": {
+      "checks": [
+        {
+          "offset": 0.0007,
+          "page": "photo-283",
+          "read": "hole 050"
+        }
+      ],
+      "object": "gi.string-03.candidate-26",
+      "x": 0.833944,
+      "y": 0.24713
+    },
+    "gi.string-03.candidate-27": {
+      "checks": [
+        {
+          "offset": 0.0017,
+          "page": "photo-283",
+          "read": "hole 052"
+        }
+      ],
+      "object": "gi.string-03.candidate-27",
+      "x": 0.935545,
+      "y": 0.280925
+    },
+    "gi.string-03.candidate-28": {
+      "checks": [
+        {
+          "offset": 0.003,
+          "page": "photo-283",
+          "read": "hole 053"
+        }
+      ],
+      "object": "gi.string-03.candidate-28",
+      "x": 0.914099,
+      "y": 0.327936
+    },
+    "gi.string-03.candidate-3": {
+      "checks": [
+        {
+          "offset": 0.0032,
+          "page": "photo-283",
+          "read": "hole 041"
+        }
+      ],
+      "object": "gi.string-03.candidate-3",
+      "x": 0.41623,
+      "y": 0.298671
+    },
+    "gi.string-03.candidate-4": {
+      "checks": [
+        {
+          "offset": 0.0014,
+          "page": "photo-283",
+          "read": "hole 040"
+        }
+      ],
+      "object": "gi.string-03.candidate-4",
+      "x": 0.342945,
+      "y": 0.297093
+    },
+    "gi.string-03.candidate-5": {
+      "checks": [
+        {
+          "offset": 0.001,
+          "page": "photo-283",
+          "read": "hole 037"
+        }
+      ],
+      "object": "gi.string-03.candidate-5",
+      "x": 0.179463,
+      "y": 0.301511
+    },
+    "gi.string-03.candidate-6": {
+      "checks": [
+        {
+          "offset": 0.0016,
+          "page": "photo-283",
+          "read": "hole 036"
+        }
+      ],
+      "object": "gi.string-03.candidate-6",
+      "x": 0.154096,
+      "y": 0.260171
+    },
+    "gi.string-03.candidate-7": {
+      "checks": [
+        {
+          "offset": 0.0008,
+          "page": "photo-283",
+          "read": "hole 019"
+        }
+      ],
+      "object": "gi.string-03.candidate-7",
+      "x": 0.140068,
+      "y": 0.209087
+    },
+    "gi.string-03.candidate-8": {
+      "checks": [
+        {
+          "offset": 0.0005,
+          "page": "photo-283",
+          "read": "hole 018"
+        }
+      ],
+      "object": "gi.string-03.candidate-8",
+      "x": 0.154932,
+      "y": 0.176337
+    },
+    "gi.string-03.candidate-9": {
+      "checks": [
+        {
+          "offset": 0.0021,
+          "page": "photo-283",
+          "read": "hole 016"
+        }
+      ],
+      "object": "gi.string-03.candidate-9",
+      "x": 0.081207,
+      "y": 0.122018
+    },
+    "lamp.11.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0003,
+          "page": "photo-283",
+          "read": "print card-trixie"
+        }
+      ],
+      "object": "lamp.11.candidate-1",
+      "x": 0.608444,
+      "y": 0.771947
+    },
+    "lamp.12.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0077,
+          "page": "photo-283",
+          "read": "print card-bruno"
+        }
+      ],
+      "object": "lamp.12.candidate-1",
+      "x": 0.53273,
+      "y": 0.774147
+    },
+    "lamp.13.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0113,
+          "page": "photo-283",
+          "read": "print card-butler"
+        }
+      ],
+      "object": "lamp.13.candidate-1",
+      "x": 0.467135,
+      "y": 0.775939
+    },
+    "lamp.14.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0064,
+          "page": "photo-283",
+          "read": "print card-victoria"
+        }
+      ],
+      "object": "lamp.14.candidate-1",
+      "x": 0.384414,
+      "y": 0.773435
+    },
+    "lamp.15.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0086,
+          "page": "photo-283",
+          "read": "print card-tony"
+        }
+      ],
+      "object": "lamp.15.candidate-1",
+      "x": 0.30382,
+      "y": 0.760041
+    },
+    "lamp.21.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0028,
+          "page": "photo-283",
+          "read": "print tool-map"
+        }
+      ],
+      "object": "lamp.21.candidate-1",
+      "x": 0.549286,
+      "y": 0.728139
+    },
+    "lamp.22.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0009,
+          "page": "photo-283",
+          "read": "print tool-flashlight"
+        }
+      ],
+      "object": "lamp.22.candidate-1",
+      "x": 0.486669,
+      "y": 0.729197
+    },
+    "lamp.23.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0026,
+          "page": "photo-283",
+          "read": "print tool-magnifier"
+        }
+      ],
+      "object": "lamp.23.candidate-1",
+      "x": 0.425261,
+      "y": 0.728206
+    },
+    "lamp.24.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0068,
+          "page": "photo-283",
+          "read": "print tool-revolver"
+        }
+      ],
+      "object": "lamp.24.candidate-1",
+      "x": 0.357087,
+      "y": 0.72833
+    },
+    "lamp.25.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0016,
+          "page": "photo-283",
+          "read": "insert 112"
+        }
+      ],
+      "object": "lamp.25.candidate-1",
+      "x": 0.287891,
+      "y": 0.390683
+    },
+    "lamp.26.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0017,
+          "page": "photo-283",
+          "read": "insert of lamp 26"
+        }
+      ],
+      "object": "lamp.26.candidate-1",
+      "x": 0.267746,
+      "y": 0.352553
+    },
+    "lamp.27.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.003,
+          "page": "photo-283",
+          "read": "insert 109"
+        }
+      ],
+      "object": "lamp.27.candidate-1",
+      "x": 0.249624,
+      "y": 0.312449
+    },
+    "lamp.28.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0009,
+          "page": "photo-283",
+          "read": "insert 110"
+        }
+      ],
+      "object": "lamp.28.candidate-1",
+      "x": 0.218152,
+      "y": 0.367409
+    },
+    "lamp.31.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0043,
+          "page": "photo-283",
+          "read": "print case-1"
+        }
+      ],
+      "object": "lamp.31.candidate-1",
+      "x": 0.30223,
+      "y": 0.657266
+    },
+    "lamp.32.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0054,
+          "page": "photo-283",
+          "read": "print case-2"
+        }
+      ],
+      "object": "lamp.32.candidate-1",
+      "x": 0.383527,
+      "y": 0.658257
+    },
+    "lamp.33.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0015,
+          "page": "photo-283",
+          "read": "print case-3"
+        }
+      ],
+      "object": "lamp.33.candidate-1",
+      "x": 0.461296,
+      "y": 0.657674
+    },
+    "lamp.34.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0042,
+          "page": "photo-283",
+          "read": "print case-4"
+        }
+      ],
+      "object": "lamp.34.candidate-1",
+      "x": 0.533332,
+      "y": 0.657277
+    },
+    "lamp.35.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0047,
+          "page": "photo-283",
+          "read": "print case-5"
+        }
+      ],
+      "object": "lamp.35.candidate-1",
+      "x": 0.616635,
+      "y": 0.656519
+    },
+    "lamp.36.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0077,
+          "page": "photo-283",
+          "read": "insert 108"
+        }
+      ],
+      "object": "lamp.36.candidate-1",
+      "x": 0.230283,
+      "y": 0.272571
+    },
+    "lamp.37.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0023,
+          "page": "photo-283",
+          "read": "insert of lamp 37"
+        }
+      ],
+      "object": "lamp.37.candidate-1",
+      "x": 0.222975,
+      "y": 0.617029
+    },
+    "lamp.38.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0028,
+          "page": "photo-283",
+          "read": "insert 126"
+        }
+      ],
+      "object": "lamp.38.candidate-1",
+      "x": 0.137321,
+      "y": 0.688865
+    },
+    "lamp.41.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0013,
+          "page": "photo-283",
+          "read": "print clue-bullet"
+        }
+      ],
+      "object": "lamp.41.candidate-1",
+      "x": 0.335526,
+      "y": 0.692667
+    },
+    "lamp.42.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0052,
+          "page": "photo-283",
+          "read": "print clue-glass"
+        }
+      ],
+      "object": "lamp.42.candidate-1",
+      "x": 0.399729,
+      "y": 0.692667
+    },
+    "lamp.43.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0019,
+          "page": "photo-283",
+          "read": "print clue-dagger"
+        }
+      ],
+      "object": "lamp.43.candidate-1",
+      "x": 0.4577,
+      "y": 0.693059
+    },
+    "lamp.44.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0016,
+          "page": "photo-283",
+          "read": "print clue-fingerprint"
+        }
+      ],
+      "object": "lamp.44.candidate-1",
+      "x": 0.516346,
+      "y": 0.692608
+    },
+    "lamp.45.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0009,
+          "page": "photo-283",
+          "read": "print clue-matches"
+        }
+      ],
+      "object": "lamp.45.candidate-1",
+      "x": 0.579482,
+      "y": 0.692579
+    },
+    "lamp.46.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0034,
+          "page": "photo-283",
+          "read": "insert 127"
+        }
+      ],
+      "object": "lamp.46.candidate-1",
+      "x": 0.063814,
+      "y": 0.699127
+    },
+    "lamp.47.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0027,
+          "page": "photo-283",
+          "read": "insert 131"
+        }
+      ],
+      "object": "lamp.47.candidate-1",
+      "x": 0.457191,
+      "y": 0.893433
+    },
+    "lamp.48.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0067,
+          "page": "photo-283",
+          "read": "insert 118"
+        }
+      ],
+      "object": "lamp.48.candidate-1",
+      "x": 0.814788,
+      "y": 0.381541
+    },
+    "lamp.52.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0007,
+          "page": "photo-283",
+          "read": "print taxi-I"
+        }
+      ],
+      "object": "lamp.52.candidate-1",
+      "x": 0.200486,
+      "y": 0.481219
+    },
+    "lamp.53.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0002,
+          "page": "photo-283",
+          "read": "print taxi-X"
+        }
+      ],
+      "object": "lamp.53.candidate-1",
+      "x": 0.188067,
+      "y": 0.455633
+    },
+    "lamp.54.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0044,
+          "page": "photo-283",
+          "read": "print taxi-A"
+        }
+      ],
+      "object": "lamp.54.candidate-1",
+      "x": 0.170549,
+      "y": 0.430582
+    },
+    "lamp.55.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0025,
+          "page": "photo-283",
+          "read": "print taxi-T"
+        }
+      ],
+      "object": "lamp.55.candidate-1",
+      "x": 0.162211,
+      "y": 0.403556
+    },
+    "lamp.56.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0043,
+          "page": "photo-283",
+          "read": "print left-taxi-chase"
+        }
+      ],
+      "object": "lamp.56.candidate-1",
+      "x": 0.142172,
+      "y": 0.36355
+    },
+    "lamp.57.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0033,
+          "page": "photo-283",
+          "read": "print nudge-slots"
+        }
+      ],
+      "object": "lamp.57.candidate-1",
+      "x": 0.127634,
+      "y": 0.334547
+    },
+    "lamp.58.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.007,
+          "page": "photo-283",
+          "read": "print left-lane-mark"
+        }
+      ],
+      "object": "lamp.58.candidate-1",
+      "x": 0.110118,
+      "y": 0.302038
+    },
+    "lamp.61.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0148,
+          "page": "photo-283",
+          "read": "print jackpot-front"
+        }
+      ],
+      "object": "lamp.61.candidate-1",
+      "x": 0.760531,
+      "y": 0.524521
+    },
+    "lamp.62.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.009,
+          "page": "photo-283",
+          "read": "insert 125"
+        }
+      ],
+      "object": "lamp.62.candidate-1",
+      "x": 0.802201,
+      "y": 0.542584
+    },
+    "lamp.63.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0088,
+          "page": "photo-283",
+          "read": "insert 120"
+        }
+      ],
+      "object": "lamp.63.candidate-1",
+      "x": 0.818348,
+      "y": 0.485046
+    },
+    "lamp.64.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0036,
+          "page": "photo-283",
+          "read": "insert 124"
+        }
+      ],
+      "object": "lamp.64.candidate-1",
+      "x": 0.727775,
+      "y": 0.54765
+    },
+    "lamp.65.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0038,
+          "page": "photo-283",
+          "read": "insert 122"
+        }
+      ],
+      "object": "lamp.65.candidate-1",
+      "x": 0.711508,
+      "y": 0.502019
+    },
+    "lamp.66.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0073,
+          "page": "photo-283",
+          "read": "insert 119"
+        }
+      ],
+      "object": "lamp.66.candidate-1",
+      "x": 0.746537,
+      "y": 0.461922
+    },
+    "lamp.67.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0075,
+          "page": "photo-283",
+          "read": "insert 117"
+        }
+      ],
+      "object": "lamp.67.candidate-1",
+      "x": 0.775753,
+      "y": 0.429525
+    },
+    "lamp.68.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0026,
+          "page": "photo-283",
+          "read": "insert 128"
+        }
+      ],
+      "object": "lamp.68.candidate-1",
+      "x": 0.78121,
+      "y": 0.680681
+    },
+    "lamp.71.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0082,
+          "page": "photo-283",
+          "read": "insert 116"
+        }
+      ],
+      "object": "lamp.71.candidate-1",
+      "x": 0.665038,
+      "y": 0.417799
+    },
+    "lamp.72.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0015,
+          "page": "photo-283",
+          "read": "insert 111"
+        }
+      ],
+      "object": "lamp.72.candidate-1",
+      "x": 0.609494,
+      "y": 0.385554
+    },
+    "lamp.73.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0018,
+          "page": "photo-283",
+          "read": "print train-combo"
+        }
+      ],
+      "object": "lamp.73.candidate-1",
+      "x": 0.649023,
+      "y": 0.446989
+    },
+    "lamp.74.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0023,
+          "page": "photo-283",
+          "read": "print right-taxi-chase"
+        }
+      ],
+      "object": "lamp.74.candidate-1",
+      "x": 0.63503,
+      "y": 0.473406
+    },
+    "lamp.75.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0019,
+          "page": "photo-283",
+          "read": "insert 115"
+        }
+      ],
+      "object": "lamp.75.candidate-1",
+      "x": 0.559403,
+      "y": 0.447058
+    },
+    "lamp.76.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0036,
+          "page": "photo-283",
+          "read": "insert 114"
+        }
+      ],
+      "object": "lamp.76.candidate-1",
+      "x": 0.47494,
+      "y": 0.447449
+    },
+    "lamp.77.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0031,
+          "page": "photo-283",
+          "read": "insert 113"
+        }
+      ],
+      "object": "lamp.77.candidate-1",
+      "x": 0.391287,
+      "y": 0.447009
+    },
+    "lamp.78.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0036,
+          "page": "photo-283",
+          "read": "insert 129"
+        }
+      ],
+      "object": "lamp.78.candidate-1",
+      "x": 0.85465,
+      "y": 0.684246
+    },
+    "output.03.left-lock-up": {
+      "checks": [
+        {
+          "offset": 0.0018,
+          "page": "photo-511",
+          "read": "left lock-up hole"
+        },
+        {
+          "offset": 0.0026,
+          "page": "photo-477",
+          "read": "left lock-up hole"
+        }
+      ],
+      "object": "output.03.left-lock-up",
+      "x": 0.060751,
+      "y": 0.568482
+    },
+    "output.04.right-back-popper": {
+      "checks": [
+        {
+          "offset": 0.0098,
+          "page": "photo-283",
+          "read": "print keyhole-round"
+        }
+      ],
+      "object": "output.04.right-back-popper",
+      "x": 0.834461,
+      "y": 0.082291
+    },
+    "output.08.right-front-popper": {
+      "checks": [
+        {
+          "offset": 0.0023,
+          "page": "photo-283",
+          "read": "print right-square"
+        }
+      ],
+      "object": "output.08.right-front-popper",
+      "x": 0.927671,
+      "y": 0.594468
+    },
+    "output.09.left-sling": {
+      "checks": [
+        {
+          "offset": 0.0071,
+          "page": "photo-283",
+          "read": "slot 086"
+        }
+      ],
+      "object": "output.09.left-sling",
+      "x": 0.226319,
+      "y": 0.731257
+    },
+    "output.10.right-sling": {
+      "checks": [
+        {
+          "offset": 0.0059,
+          "page": "photo-283",
+          "read": "slot 093"
+        }
+      ],
+      "object": "output.10.right-sling",
+      "x": 0.688022,
+      "y": 0.731266
+    },
+    "output.11.jet": {
+      "checks": [
+        {
+          "offset": 0.0029,
+          "page": "photo-283",
+          "read": "cutout 022"
+        }
+      ],
+      "object": "output.11.jet",
+      "x": 0.366422,
+      "y": 0.126175
+    },
+    "output.12.jet": {
+      "checks": [
+        {
+          "offset": 0.0033,
+          "page": "photo-283",
+          "read": "cutout 023"
+        }
+      ],
+      "object": "output.12.jet",
+      "x": 0.471522,
+      "y": 0.208294
+    },
+    "output.13.jet": {
+      "checks": [
+        {
+          "offset": 0.0021,
+          "page": "photo-283",
+          "read": "cutout 024"
+        }
+      ],
+      "object": "output.13.jet",
+      "x": 0.576495,
+      "y": 0.125376
+    },
+    "output.17.back-flasher-pf-1": {
+      "checks": [
+        {
+          "offset": 0.0039,
+          "page": "photo-283",
+          "read": "hole 010"
+        }
+      ],
+      "object": "output.17.back-flasher-pf-1",
+      "x": 0.699046,
+      "y": 0.042843
+    },
+    "output.17.back-flasher-pf-2": {
+      "checks": [
+        {
+          "offset": 0.0083,
+          "page": "photo-283",
+          "read": "hole 001"
+        }
+      ],
+      "object": "output.17.back-flasher-pf-2",
+      "x": 0.090908,
+      "y": 0.046185
+    },
+    "output.18.autofire-flasher": {
+      "checks": [
+        {
+          "offset": 0.002,
+          "page": "photo-283",
+          "read": "insert 130"
+        }
+      ],
+      "object": "output.18.autofire-flasher",
+      "x": 0.457629,
+      "y": 0.83378
+    },
+    "output.19.lower-left-flasher": {
+      "checks": [
+        {
+          "offset": 0.0125,
+          "page": "photo-283",
+          "read": "hole 066"
+        }
+      ],
+      "object": "output.19.lower-left-flasher",
+      "x": 0.135827,
+      "y": 0.566543
+    },
+    "output.22.three-bank-motor": {
+      "checks": [
+        {
+          "offset": 0.0046,
+          "page": "photo-283",
+          "read": "cutout 058"
+        }
+      ],
+      "object": "output.22.three-bank-motor",
+      "x": 0.464187,
+      "y": 0.368239
+    },
+    "output.36.up-down-post": {
+      "checks": [
+        {
+          "offset": 0.0013,
+          "page": "photo-283",
+          "read": "hole 008"
+        }
+      ],
+      "object": "output.36.up-down-post",
+      "x": 0.473755,
+      "y": 0.053847
+    },
+    "output.45.lower-right-flipper": {
+      "checks": [
+        {
+          "offset": 0.0033,
+          "page": "photo-283",
+          "read": "hole 099"
+        }
+      ],
+      "object": "output.45.lower-right-flipper",
+      "x": 0.618347,
+      "y": 0.84187
+    },
+    "output.46.lower-right-flipper": {
+      "checks": [
+        {
+          "offset": 0.0033,
+          "page": "photo-283",
+          "read": "hole 099"
+        }
+      ],
+      "object": "output.46.lower-right-flipper",
+      "x": 0.618347,
+      "y": 0.84187
+    },
+    "output.47.lower-left-flipper": {
+      "checks": [
+        {
+          "offset": 0.0028,
+          "page": "photo-283",
+          "read": "hole 092"
+        }
+      ],
+      "object": "output.47.lower-left-flipper",
+      "x": 0.293162,
+      "y": 0.84187
+    },
+    "output.48.lower-left-flipper": {
+      "checks": [
+        {
+          "offset": 0.0028,
+          "page": "photo-283",
+          "read": "hole 092"
+        }
+      ],
+      "object": "output.48.lower-left-flipper",
+      "x": 0.293162,
+      "y": 0.84187
+    },
+    "switch.11.bank-position-2": {
+      "checks": [
+        {
+          "offset": 0.0046,
+          "page": "photo-283",
+          "read": "cutout 058"
+        }
+      ],
+      "object": "switch.11.bank-position-2",
+      "x": 0.464187,
+      "y": 0.368239
+    },
+    "switch.16.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0041,
+          "page": "photo-283",
+          "read": "slot 101"
+        }
+      ],
+      "object": "switch.16.candidate-1",
+      "x": 0.849853,
+      "y": 0.73485
+    },
+    "switch.17.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.005,
+          "page": "photo-283",
+          "read": "slot 100"
+        }
+      ],
+      "object": "switch.17.candidate-1",
+      "x": 0.776826,
+      "y": 0.736967
+    },
+    "switch.18.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0035,
+          "page": "photo-283",
+          "read": "slot 031"
+        }
+      ],
+      "object": "switch.18.candidate-1",
+      "x": 0.731279,
+      "y": 0.141661
+    },
+    "switch.26.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0033,
+          "page": "photo-283",
+          "read": "slot 085"
+        }
+      ],
+      "object": "switch.26.candidate-1",
+      "x": 0.135802,
+      "y": 0.744675
+    },
+    "switch.27.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0041,
+          "page": "photo-283",
+          "read": "slot 084"
+        }
+      ],
+      "object": "switch.27.candidate-1",
+      "x": 0.061655,
+      "y": 0.737082
+    },
+    "switch.28.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0002,
+          "page": "photo-283",
+          "read": "slot 006"
+        }
+      ],
+      "object": "switch.28.candidate-1",
+      "x": 0.211128,
+      "y": 0.09598
+    },
+    "switch.43.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0098,
+          "page": "photo-283",
+          "read": "print keyhole-round"
+        }
+      ],
+      "object": "switch.43.candidate-1",
+      "x": 0.834461,
+      "y": 0.082291
+    },
+    "switch.44.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0023,
+          "page": "photo-283",
+          "read": "print right-square"
+        }
+      ],
+      "object": "switch.44.candidate-1",
+      "x": 0.927671,
+      "y": 0.594468
+    },
+    "switch.51.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0018,
+          "page": "photo-511",
+          "read": "left lock-up hole"
+        },
+        {
+          "offset": 0.0026,
+          "page": "photo-477",
+          "read": "left lock-up hole"
+        }
+      ],
+      "object": "switch.51.candidate-1",
+      "x": 0.060751,
+      "y": 0.568482
+    },
+    "switch.56.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0029,
+          "page": "photo-283",
+          "read": "slot 070"
+        }
+      ],
+      "object": "switch.56.candidate-1",
+      "x": 0.151708,
+      "y": 0.597225
+    },
+    "switch.58.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0023,
+          "page": "photo-511",
+          "read": "opening of the left target"
+        }
+      ],
+      "object": "switch.58.candidate-1",
+      "x": 0.201938,
+      "y": 0.341741
+    },
+    "switch.63.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0029,
+          "page": "photo-283",
+          "read": "cutout 022"
+        }
+      ],
+      "object": "switch.63.candidate-1",
+      "x": 0.366422,
+      "y": 0.126175
+    },
+    "switch.64.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0033,
+          "page": "photo-283",
+          "read": "cutout 023"
+        }
+      ],
+      "object": "switch.64.candidate-1",
+      "x": 0.471522,
+      "y": 0.208294
+    },
+    "switch.65.candidate-1": {
+      "checks": [
+        {
+          "offset": 0.0021,
+          "page": "photo-283",
+          "read": "cutout 024"
+        }
+      ],
+      "object": "switch.65.candidate-1",
+      "x": 0.576495,
+      "y": 0.125376
+    },
+    "switch.73.bank-position-up": {
+      "checks": [
+        {
+          "offset": 0.0046,
+          "page": "photo-283",
+          "read": "cutout 058"
+        }
+      ],
+      "object": "switch.73.bank-position-up",
+      "x": 0.464187,
+      "y": 0.368239
+    }
   },
-  "candidate_placements": [
-    "switch.matrix-12",
-    "switch.matrix-25",
-    "switch.matrix-31",
-    "switch.matrix-32",
-    "switch.matrix-33",
-    "switch.matrix-34",
-    "switch.matrix-35",
-    "switch.matrix-37",
-    "switch.matrix-41",
-    "switch.matrix-43",
-    "switch.matrix-48",
-    "switch.matrix-66",
-    "switch.matrix-67",
-    "switch.matrix-68",
-    "switch.matrix-71",
-    "switch.matrix-74",
-    "solenoid.01",
-    "solenoid.02",
-    "solenoid.08",
-    "solenoid.14",
-    "solenoid.23",
-    "solenoid.24",
-    "solenoid.25",
-    "solenoid.26",
-    "solenoid.27",
-    "solenoid.28",
-    "lamp.matrix-62",
-    "lamp.matrix-64",
-    "lamp.matrix-72",
-    "gi.string-01",
-    "gi.string-02",
-    "gi.string-03"
-  ],
-  "drawing_callout_check": {
-    "checked": 137,
+  "drawing_callouts": {
+    "checked": 131,
     "limit": 0.07,
+    "not_checked": {
+      "output.01.trough-feed": "the leader ends at the coil under the apron, not at the feed opening where its effect is shown",
+      "output.02.shooter-lane": "the leader ends at the coil under the apron, not in the shooter lane where its effect is shown",
+      "switch.31.trough-opto": "located on the photographed opto boards; the drawing only gives the order",
+      "switch.32.trough-opto": "located on the photographed opto boards; the drawing only gives the order",
+      "switch.33.trough-opto": "located on the photographed opto boards; the drawing only gives the order",
+      "switch.34.trough-opto": "located on the photographed opto boards; the drawing only gives the order",
+      "switch.35.trough-opto": "located on the photographed opto boards; the drawing only gives the order",
+      "switch.37.ramp-opto": "the leader ends on the drawn bracket that crosses the orbit, not on the opto",
+      "switch.61.left-sling-front": "the leader points at the pair; the rear contact is checked",
+      "switch.62.right-sling-front": "the leader points at the pair; the rear contact is checked"
+    },
     "not_validated": {
       "lamp.62.candidate-1": {
-        "callout_offset": 0.159,
+        "callout_offset": 0.1616,
         "control_offset": 0.1728,
         "label": "62",
         "page": "pdf-125"
       },
       "lamp.64.candidate-1": {
-        "callout_offset": 0.175,
+        "callout_offset": 0.1773,
         "control_offset": 0.1873,
         "label": "64",
         "page": "pdf-125"
       },
       "lamp.72.candidate-1": {
-        "callout_offset": 0.2029,
+        "callout_offset": 0.2046,
         "control_offset": 0.2092,
         "label": "72",
         "page": "pdf-125"
-      },
-      "output.01.trough": {
-        "callout_offset": 0.0943,
-        "control_offset": 0.0943,
-        "label": "1",
-        "page": "pdf-129"
-      },
-      "output.02.auto-plunger": {
-        "callout_offset": 0.1492,
-        "control_offset": 0.1479,
-        "label": "2",
-        "page": "pdf-129"
       },
       "output.08.right-front-popper": {
         "label": "8",
@@ -160,44 +1721,8 @@
         "page": "pdf-127",
         "reason": "no callout of this label on the drawing"
       },
-      "switch.31.trough": {
-        "callout_offset": 0.2992,
-        "control_offset": 0.2968,
-        "label": "31",
-        "page": "pdf-127"
-      },
-      "switch.32.trough": {
-        "callout_offset": 0.2476,
-        "control_offset": 0.2443,
-        "label": "32",
-        "page": "pdf-127"
-      },
-      "switch.33.trough": {
-        "callout_offset": 0.1976,
-        "control_offset": 0.1936,
-        "label": "33",
-        "page": "pdf-127"
-      },
-      "switch.34.trough": {
-        "callout_offset": 0.1504,
-        "control_offset": 0.1455,
-        "label": "34",
-        "page": "pdf-127"
-      },
-      "switch.35.trough": {
-        "callout_offset": 0.1153,
-        "control_offset": 0.1113,
-        "label": "35",
-        "page": "pdf-127"
-      },
-      "switch.41.candidate-1": {
-        "callout_offset": 0.107,
-        "control_offset": 0.1194,
-        "label": "41",
-        "page": "pdf-127"
-      },
       "switch.43.candidate-1": {
-        "callout_offset": 0.092,
+        "callout_offset": 0.0957,
         "control_offset": 0.0913,
         "label": "43",
         "page": "pdf-127"
@@ -223,22 +1748,16 @@
         "reason": "no callout of this label on the drawing"
       },
       "switch.71.candidate-1": {
-        "callout_offset": 0.1318,
+        "callout_offset": 0.1349,
         "control_offset": 0.1337,
         "label": "71",
-        "page": "pdf-127"
-      },
-      "switch.74.up-down-ramp": {
-        "callout_offset": 0.1478,
-        "control_offset": 0.1534,
-        "label": "74",
         "page": "pdf-127"
       }
     },
     "pages": {
       "pdf-125": {
         "callout_fit_pairs": 57,
-        "callout_loo_max": 0.0628,
+        "callout_loo_max": 0.0644,
         "callout_pairs": 60,
         "control_loo_max": 0.0086,
         "control_rms": 0.0017,
@@ -255,9 +1774,9 @@
         "locator": "WHO dunnit manual PDF 125, printed 2-43: Lamp Locations drawing"
       },
       "pdf-127": {
-        "callout_fit_pairs": 32,
-        "callout_loo_max": 0.0663,
-        "callout_pairs": 41,
+        "callout_fit_pairs": 34,
+        "callout_loo_max": 0.056,
+        "callout_pairs": 36,
         "control_loo_max": 0.0165,
         "control_rms": 0.0029,
         "controls": 5,
@@ -273,9 +1792,9 @@
         "locator": "WHO dunnit manual PDF 127, printed 2-45: Switch Locations drawing"
       },
       "pdf-129": {
-        "callout_fit_pairs": 21,
-        "callout_loo_max": 0.0643,
-        "callout_pairs": 23,
+        "callout_fit_pairs": 22,
+        "callout_loo_max": 0.0582,
+        "callout_pairs": 22,
         "control_loo_max": 0.0096,
         "control_rms": 0.002,
         "controls": 5,
@@ -302,2584 +1821,1725 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/bally/who-dunnit-1995-callouts.json",
-    "seed_sha256": "26bb33063f91801d55ae8c5d39f443f78c59500c1c9f597e3f5ef64e88b6da4c",
-    "validated": 110
+    "seed_sha256": "f938fdfcf5a556c0f209310c7791723d44f780c242280830391cb1225228d3db",
+    "validated": 113
   },
-  "drawing_reconciliation": {
-    "identity_checks": {
-      "pdf-125": "All 60 placed playfield lamps land on their own printed lamp symbol or leader end (overlay through the page frame x=(u-902)/729, y=(v-460)/1680; leader-only clusters 25-28, 37-38, 46, 61-68, 71-72, 78, 83-84 inspected zoomed). Identity check only; the frame overlay carries about 15 VPU of systematic offset. Superseded by the 2026-10-01 drawing callout check (tools/seeds/bally/who-dunnit-1995-callouts.json), which follows each leader to its end: the leaders of lamps 62 and 64 end at other inserts and 72's cannot be followed through the ramps.",
-      "pdf-127": "Placed switches land on their own leader ends except 37 (re-placed from this drawing) and 41, whose invisible subway trigger sits about 40 VPU from its leader end; trough 31-35 remain whole-mechanism projections. The drawing callout check also leaves switches 43, 71 and 74 unconfirmed.",
-      "pdf-129": "Coil and flasher anchors land on their own items except 14 (re-placed from this drawing) and 20, whose Flasherbase5 dome sits about 60 VPU from the bracket its leader marks; 1/2 are effect anchors, not coil mounts. The drawing callout check also leaves the trough and auto-plunger anchors 1/2 unconfirmed."
-    },
-    "measurements": [
-      {
-        "device_id": "switch.matrix-37",
-        "leader_end_pixel": [
-          937,
-          648
-        ],
-        "leader_end_raw_vpu": [
-          38.4,
-          323.0
-        ],
-        "normalized": {
-          "x": 0.052,
-          "y": 0.152
-        },
-        "page": "pdf-127",
-        "point_semantics": "switch symbol at the left end of the ramp bracket that crosses the left orbit, where the 37 leader ends (device symbol, not a balloon)",
-        "precision": "three decimals: control-fit leave-one-out error up to about 20 VPU on this scan",
-        "raw_vpu": [
-          49.1,
-          323.2
-        ],
-        "replaces": {
-          "distance_vpu": 121,
-          "kind": "Trigger",
-          "note": "invisible table trigger further up the ramp; it carries the runtime binding (vpmtimer.pulsesw 37), not the switch position",
-          "object": "sw37",
-          "raw_vpu": [
-            141.9,
-            244.8
-          ]
-        },
-        "role": "sensor",
-        "symbol_pixel": [
-          945,
-          648
-        ],
-        "uncertainty_radius_vpu": 20
-      },
-      {
-        "device_id": "solenoid.14",
-        "leader_end_pixel": [
-          900,
-          820
-        ],
-        "leader_end_raw_vpu": [
-          37.4,
-          343.1
-        ],
-        "normalized": {
-          "x": 0.044,
-          "y": 0.161
-        },
-        "page": "pdf-129",
-        "point_semantics": "left end of the same cross-orbit ramp bracket, where the 14 leader ends; the drawing marks the bracket part, not the bulb's position along it (bracket spans roughly 100 VPU)",
-        "precision": "three decimals: control-fit leave-one-out error up to about 20 VPU on this scan",
-        "raw_vpu": [
-          42.2,
-          343.2
-        ],
-        "replaces": {
-          "distance_vpu": 204,
-          "kind": "Light",
-          "note": "the table lights its phone flasher inside its Phone toy (mesh x 106-361, y 266-507), outside the factory bracket position",
-          "object": "Flasherlight6",
-          "raw_vpu": [
-            224.0,
-            435.1
-          ]
-        },
-        "role": "effect",
-        "symbol_pixel": [
-          904,
-          820
-        ],
-        "uncertainty_radius_vpu": 60
-      }
-    ],
-    "method": "Control pixels were read by eye on gridded native crops of the retained 300 dpi renders: jet bumper ring centres, flipper pivot circles, two flasher domes and the left lock cup. They are paired with the exact retained VPX object centres and fitted per page with a least-squares affine. Measured device points are factory device symbols at leader ends, never callout balloons.",
-    "pages": {
-      "pdf-127": {
-        "affine": {
-          "formula": "raw = a*u + b*v + c on native render pixels (u right, v down)",
-          "raw_x": [
-            1.34391993,
-            0.019014242,
-            -1233.223955212
-          ],
-          "raw_y": [
-            0.017898101,
-            1.325087178,
-            -552.380713965
-          ]
-        },
-        "controls": [
-          {
-            "leave_one_out_vpu": 3.5,
-            "object": "sw63",
-            "object_type": "Bumper",
-            "pixel": [
-              1170,
-              602
-            ],
-            "raw_vpu": [
-              349.2,
-              268.5
-            ],
-            "residual_vpu": 2.6,
-            "semantics": "left jet bumper ring centre"
-          },
-          {
-            "leave_one_out_vpu": 8.1,
-            "object": "sw65",
-            "object_type": "Bumper",
-            "pixel": [
-              1315.5,
-              603
-            ],
-            "raw_vpu": [
-              549.4,
-              266.8
-            ],
-            "residual_vpu": 4.7,
-            "semantics": "right jet bumper ring centre"
-          },
-          {
-            "leave_one_out_vpu": 8.4,
-            "object": "sw64",
-            "object_type": "Bumper",
-            "pixel": [
-              1240.5,
-              730
-            ],
-            "raw_vpu": [
-              449.36,
-              443.25
-            ],
-            "residual_vpu": 6.3,
-            "semantics": "bottom jet bumper ring centre"
-          },
-          {
-            "leave_one_out_vpu": 7.1,
-            "object": "LeftFlipper",
-            "object_type": "Flipper",
-            "pixel": [
-              1097.5,
-              1755
-            ],
-            "raw_vpu": [
-              279.3832,
-              1791.5
-            ],
-            "residual_vpu": 4.5,
-            "semantics": "left flipper pivot circle"
-          },
-          {
-            "leave_one_out_vpu": 13.1,
-            "object": "RightFlipper",
-            "object_type": "Flipper",
-            "pixel": [
-              1335,
-              1751.5
-            ],
-            "raw_vpu": [
-              589.2847,
-              1791.5
-            ],
-            "residual_vpu": 5.0,
-            "semantics": "right flipper pivot circle"
-          },
-          {
-            "leave_one_out_vpu": 10.0,
-            "object": "Flasherbase2",
-            "object_type": "Primitive",
-            "pixel": [
-              977.5,
-              481.25
-            ],
-            "raw_vpu": [
-              86.6352,
-              98.2817
-            ],
-            "residual_vpu": 5.4,
-            "semantics": "top-left flasher dome centre"
-          },
-          {
-            "leave_one_out_vpu": 13.4,
-            "object": "sw51",
-            "object_type": "Kicker",
-            "pixel": [
-              942.3,
-              1310.7
-            ],
-            "raw_vpu": [
-              57.8956,
-              1209.7288
-            ],
-            "residual_vpu": 8.5,
-            "semantics": "left lock cup circle centre"
-          },
-          {
-            "leave_one_out_vpu": 9.2,
-            "object": "Flasherbase3",
-            "object_type": "Primitive",
-            "pixel": [
-              995,
-              1318.3
-            ],
-            "raw_vpu": [
-              129.4434,
-              1205.6029
-            ],
-            "residual_vpu": 6.7,
-            "semantics": "lower-left flasher dome centre"
-          }
-        ],
-        "locator": "PDF 127, printed 2-45, Switch Locations (continued)",
-        "max_leave_one_out_vpu": 13.4,
-        "pixels": [
-          2480,
-          3507
-        ],
-        "render": "review-artifacts/bally.who-dunnit.1995/session-20260930/terra-manual-transcription/native-renders/pdf-127.webp",
-        "rms_residual_vpu": 5.7,
-        "sha256": "a338d4c4d87b5496d0282f29dda34277d9d7e007e4403d7da9d854ef6461a043"
-      },
-      "pdf-129": {
-        "affine": {
-          "formula": "raw = a*u + b*v + c on native render pixels (u right, v down)",
-          "raw_x": [
-            1.202237738,
-            0.010159811,
-            -1052.917362476
-          ],
-          "raw_y": [
-            0.007484341,
-            1.181082457,
-            -632.07444704
-          ]
-        },
-        "controls": [
-          {
-            "leave_one_out_vpu": 8.2,
-            "object": "sw63",
-            "object_type": "Bumper",
-            "pixel": [
-              1161,
-              750
-            ],
-            "raw_vpu": [
-              349.2,
-              268.5
-            ],
-            "residual_vpu": 6.2,
-            "semantics": "left jet bumper ring centre"
-          },
-          {
-            "leave_one_out_vpu": 9.2,
-            "object": "sw65",
-            "object_type": "Bumper",
-            "pixel": [
-              1322,
-              753
-            ],
-            "raw_vpu": [
-              549.4,
-              266.8
-            ],
-            "residual_vpu": 5.3,
-            "semantics": "right jet bumper ring centre"
-          },
-          {
-            "leave_one_out_vpu": 5.9,
-            "object": "sw64",
-            "object_type": "Bumper",
-            "pixel": [
-              1243,
-              899
-            ],
-            "raw_vpu": [
-              449.36,
-              443.25
-            ],
-            "residual_vpu": 4.4,
-            "semantics": "bottom jet bumper ring centre"
-          },
-          {
-            "leave_one_out_vpu": 6.5,
-            "object": "LeftFlipper",
-            "object_type": "Flipper",
-            "pixel": [
-              1087.5,
-              2045
-            ],
-            "raw_vpu": [
-              279.3832,
-              1791.5
-            ],
-            "residual_vpu": 4.1,
-            "semantics": "left flipper pivot circle"
-          },
-          {
-            "leave_one_out_vpu": 17.5,
-            "object": "RightFlipper",
-            "object_type": "Flipper",
-            "pixel": [
-              1352.5,
-              2047.5
-            ],
-            "raw_vpu": [
-              589.2847,
-              1791.5
-            ],
-            "residual_vpu": 6.7,
-            "semantics": "right flipper pivot circle"
-          },
-          {
-            "leave_one_out_vpu": 19.9,
-            "object": "Flasherbase2",
-            "object_type": "Primitive",
-            "pixel": [
-              945,
-              621.25
-            ],
-            "raw_vpu": [
-              86.6352,
-              98.2817
-            ],
-            "residual_vpu": 10.9,
-            "semantics": "top-left flasher dome centre"
-          },
-          {
-            "leave_one_out_vpu": 16.4,
-            "object": "sw51",
-            "object_type": "Kicker",
-            "pixel": [
-              910,
-              1545
-            ],
-            "raw_vpu": [
-              57.8956,
-              1209.7288
-            ],
-            "residual_vpu": 10.3,
-            "semantics": "left lock cup circle centre"
-          },
-          {
-            "leave_one_out_vpu": 6.8,
-            "object": "Flasherbase3",
-            "object_type": "Primitive",
-            "pixel": [
-              970.7,
-              1554
-            ],
-            "raw_vpu": [
-              129.4434,
-              1205.6029
-            ],
-            "residual_vpu": 5.0,
-            "semantics": "lower-left flasher dome centre"
-          }
-        ],
-        "locator": "PDF 129, printed 2-47, Solenoid/Flasher Locations (continued)",
-        "max_leave_one_out_vpu": 19.9,
-        "pixels": [
-          2480,
-          3507
-        ],
-        "render": "review-artifacts/bally.who-dunnit.1995/session-20260930/terra-manual-transcription/native-renders/pdf-129.webp",
-        "rms_residual_vpu": 7.0,
-        "sha256": "3fb0d0be6b2d427400a54eab423294e978e6256ede5e9cc27f8275f4e3d13727"
-      }
-    },
-    "rejected_fit": {
-      "artifact": "review-artifacts/bally.who-dunnit.1995/session-20260930/terra-geometry/fit.json",
-      "reason": "Its 'hand-read' control pixels equal its own frame formula applied to the VPX coordinates (switch 63: 914 + 349.2/953*700 = 1170.5) and sit 10-17 px from the drawn bumper and lamp symbols, so its sub-VPU residuals are not a drawing measurement and reconcile nothing.",
-      "sha256": "532d5d824bd60c54695a71b04733b0ed2f3d0fde7dd7729ca34a05ec85e9f38e"
-    },
-    "retained_artifacts": {
-      "directory": "review-artifacts/bally.who-dunnit.1995/session-20261001/drawing-reconciliation",
-      "fits_sha256": "b2a67a3f8939e7df1ed8060b2c1d0c462b4d0225b3c6675d28d9238f10784bd7",
-      "manifest_sha256": "7895c6c2a8646853da019f7c94e0562247c449df52f96ae76995b0452f68e872"
-    }
-  },
-  "drawing_seed_sha256": "a31fec0ff39bcf6d4472b40314fa1c266f3489e0179cc3514a3e21ea56da5245",
   "evidence_paths": {
-    "drawing_review": "review-artifacts/bally.who-dunnit.1995/session-20261001/drawing-reconciliation",
-    "drawing_seed": "tools/seeds/bally/who-dunnit-1995-drawing.json",
     "extracted": "vpx-sources/bally/who-dunnit-1995/extracted",
     "extraction_manifest": "vpx-sources/bally/who-dunnit-1995/extracted.manifest.json",
     "geometry_review": "review-artifacts/bally.who-dunnit.1995/session-20260930/terra-geometry",
-    "geometry_seed": "tools/seeds/bally/who-dunnit-1995-geometry.json",
-    "gi_seed": "tools/seeds/bally/who-dunnit-1995-gi-candidates.json",
     "manual": "manuals/by-machine/bally.who-dunnit.1995/ipdb-3685/Bally_1995_WHO_dunnit_English_Manual_WPC_Schematic_Manual_January_1995_Rev_Level_3_OCR_searchable.pdf",
-    "spatial_seed": "tools/seeds/bally/who-dunnit-1995-spatial.json",
+    "photographs": "review-artifacts/bally.who-dunnit.1995/photographs-2026-12-26",
     "table": "vpx-sources/bally/who-dunnit-1995/Who Dunnit (Bally 1995).vpx"
   },
   "extraction_file_count": 631,
   "extraction_manifest_sha256": "0fd20d012d8219583a8222b51a0997ca4876247cc9ec19352e5a06d270d3643c",
   "format": "pinmame-spatial-blockers",
-  "geometry_candidates": [
-    {
-      "center_definition": "world-space TargetBank mesh bounding-box center",
-      "device_id": "switch.matrix-11",
-      "id": "switch.11.bank-position-2",
-      "normalized_playfield": {
-        "x": 0.464187,
-        "y": 0.368239
-      },
-      "projection_class": "whole_mechanism_projection",
-      "raw_vpu": {
-        "x": 442.37065,
-        "y": 783.612975
-      },
-      "source_file": "extracted/gameitems/Primitive.TargetBank.json",
-      "source_sha256": "601ef4affbc6fe899d31f43b386a2460dd6c5eddc50e5d945e0cce68c9ab0489",
-      "uncertainty_radius_vpu": 90
-    },
-    {
-      "center_definition": "world-space Reel1 mesh bounding-box center",
-      "device_id": "switch.matrix-12",
-      "id": "switch.12.left-reel-index",
-      "normalized_playfield": {
-        "x": 0.332308,
-        "y": 0.55621
-      },
-      "projection_class": "whole_mechanism_projection",
-      "raw_vpu": {
-        "x": 316.689815,
-        "y": 1183.61585
-      },
-      "source_file": "extracted/gameitems/Primitive.Reel1.json",
-      "source_sha256": "8f4bf60ddb61ac07eb7c94c7690f436be1c6a2ea984f15fd9dc2001a68bdfe00",
-      "uncertainty_radius_vpu": 125
-    },
-    {
-      "center_definition": "world-space Reel2 mesh bounding-box center",
-      "device_id": "switch.matrix-25",
-      "id": "switch.25.center-reel-index",
-      "normalized_playfield": {
-        "x": 0.456729,
-        "y": 0.55621
-      },
-      "projection_class": "whole_mechanism_projection",
-      "raw_vpu": {
-        "x": 435.263155,
-        "y": 1183.6159
-      },
-      "source_file": "extracted/gameitems/Primitive.Reel2.json",
-      "source_sha256": "6fafe2253555a5b924fa113a1b86090802147f47249ce0d8a869136636ac9a03",
-      "uncertainty_radius_vpu": 125
-    },
-    {
-      "center_definition": "world-space Reel3 mesh bounding-box center",
-      "device_id": "switch.matrix-48",
-      "id": "switch.48.right-reel-index",
-      "normalized_playfield": {
-        "x": 0.580533,
-        "y": 0.556211
-      },
-      "projection_class": "whole_mechanism_projection",
-      "raw_vpu": {
-        "x": 553.2477,
-        "y": 1183.61595
-      },
-      "source_file": "extracted/gameitems/Primitive.Reel3.json",
-      "source_sha256": "849844b7469cd896904ec1f225db48c8b5e7d2eef42a2dfe0e64b8eb82fd2a7b",
-      "uncertainty_radius_vpu": 125
-    },
-    {
-      "center_definition": "Drain kicker centre used by bsTrough.CreateEvents",
-      "device_id": "switch.matrix-31",
-      "id": "switch.31.trough",
-      "normalized_playfield": {
-        "x": 0.517188,
-        "y": 0.944321
-      },
-      "projection_class": "script_ball_stack_projection",
-      "raw_vpu": {
-        "x": 492.88004,
-        "y": 2009.5161
-      },
-      "source_file": "extracted/gameitems/Kicker.Drain.json",
-      "source_sha256": "c43a98d4f32bd377fbabbd5d43c0db7d70a39f547d59518f5b6541e6cd5e111e",
-      "uncertainty_radius_vpu": 170
-    },
-    {
-      "center_definition": "Drain kicker centre used by bsTrough.CreateEvents",
-      "device_id": "switch.matrix-32",
-      "id": "switch.32.trough",
-      "normalized_playfield": {
-        "x": 0.517188,
-        "y": 0.944321
-      },
-      "projection_class": "script_ball_stack_projection",
-      "raw_vpu": {
-        "x": 492.88004,
-        "y": 2009.5161
-      },
-      "source_file": "extracted/gameitems/Kicker.Drain.json",
-      "source_sha256": "c43a98d4f32bd377fbabbd5d43c0db7d70a39f547d59518f5b6541e6cd5e111e",
-      "uncertainty_radius_vpu": 170
-    },
-    {
-      "center_definition": "Drain kicker centre used by bsTrough.CreateEvents",
-      "device_id": "switch.matrix-33",
-      "id": "switch.33.trough",
-      "normalized_playfield": {
-        "x": 0.517188,
-        "y": 0.944321
-      },
-      "projection_class": "script_ball_stack_projection",
-      "raw_vpu": {
-        "x": 492.88004,
-        "y": 2009.5161
-      },
-      "source_file": "extracted/gameitems/Kicker.Drain.json",
-      "source_sha256": "c43a98d4f32bd377fbabbd5d43c0db7d70a39f547d59518f5b6541e6cd5e111e",
-      "uncertainty_radius_vpu": 170
-    },
-    {
-      "center_definition": "Drain kicker centre used by bsTrough.CreateEvents",
-      "device_id": "switch.matrix-34",
-      "id": "switch.34.trough",
-      "normalized_playfield": {
-        "x": 0.517188,
-        "y": 0.944321
-      },
-      "projection_class": "script_ball_stack_projection",
-      "raw_vpu": {
-        "x": 492.88004,
-        "y": 2009.5161
-      },
-      "source_file": "extracted/gameitems/Kicker.Drain.json",
-      "source_sha256": "c43a98d4f32bd377fbabbd5d43c0db7d70a39f547d59518f5b6541e6cd5e111e",
-      "uncertainty_radius_vpu": 170
-    },
-    {
-      "center_definition": "Drain kicker centre used by bsTrough.CreateEvents",
-      "device_id": "switch.matrix-35",
-      "id": "switch.35.trough",
-      "normalized_playfield": {
-        "x": 0.517188,
-        "y": 0.944321
-      },
-      "projection_class": "script_ball_stack_projection",
-      "raw_vpu": {
-        "x": 492.88004,
-        "y": 2009.5161
-      },
-      "source_file": "extracted/gameitems/Kicker.Drain.json",
-      "source_sha256": "c43a98d4f32bd377fbabbd5d43c0db7d70a39f547d59518f5b6541e6cd5e111e",
-      "uncertainty_radius_vpu": 170
-    },
-    {
-      "center_definition": "shoelace centroid of six Wall.sw61 drag points",
-      "device_id": "switch.matrix-61",
-      "id": "switch.61.left-sling",
-      "normalized_playfield": {
-        "x": 0.236307,
-        "y": 0.731337
-      },
-      "projection_class": "direct_collision_polygon_centroid",
-      "raw_vpu": {
-        "x": 225.200482,
-        "y": 1556.284938
-      },
-      "source_file": "extracted/gameitems/Wall.sw61.json",
-      "source_sha256": "7bc722f023f1f6c3d9dd5f0661bf1faa377f7b4dad233657d082178351532987",
-      "uncertainty_radius_vpu": 35
-    },
-    {
-      "center_definition": "shoelace centroid of six Wall.sw62 drag points",
-      "device_id": "switch.matrix-62",
-      "id": "switch.62.right-sling",
-      "normalized_playfield": {
-        "x": 0.679166,
-        "y": 0.730496
-      },
-      "projection_class": "direct_collision_polygon_centroid",
-      "raw_vpu": {
-        "x": 647.245474,
-        "y": 1554.495609
-      },
-      "source_file": "extracted/gameitems/Wall.sw62.json",
-      "source_sha256": "c71914460675fbcdc7fec119cef21c6f07eb7786316d6b1e895ad062d67f9c67",
-      "uncertainty_radius_vpu": 35
-    },
-    {
-      "center_definition": "shoelace centroid of four droppable Wall drag points",
-      "device_id": "switch.matrix-66",
-      "id": "switch.66.three-bank",
-      "normalized_playfield": {
-        "x": 0.412824,
-        "y": 0.37643
-      },
-      "projection_class": "direct_target_face_polygon_centroid",
-      "raw_vpu": {
-        "x": 393.421578,
-        "y": 801.042107
-      },
-      "source_file": "extracted/gameitems/Wall.sw66.json",
-      "source_sha256": "59171f12dc048abeb4ab867f18c9e666f514c6368e37167285e2885e01adb145",
-      "uncertainty_radius_vpu": 15
-    },
-    {
-      "center_definition": "shoelace centroid of four droppable Wall drag points",
-      "device_id": "switch.matrix-67",
-      "id": "switch.67.three-bank",
-      "normalized_playfield": {
-        "x": 0.46564,
-        "y": 0.372469
-      },
-      "projection_class": "direct_target_face_polygon_centroid",
-      "raw_vpu": {
-        "x": 443.755198,
-        "y": 792.614129
-      },
-      "source_file": "extracted/gameitems/Wall.sw67.json",
-      "source_sha256": "91ac7be0af3804d85472e4a01bd1da770a62f2bca2cd05d7ce26434c6f5acffe",
-      "uncertainty_radius_vpu": 15
-    },
-    {
-      "center_definition": "shoelace centroid of four droppable Wall drag points",
-      "device_id": "switch.matrix-68",
-      "id": "switch.68.three-bank",
-      "normalized_playfield": {
-        "x": 0.52165,
-        "y": 0.368509
-      },
-      "projection_class": "direct_target_face_polygon_centroid",
-      "raw_vpu": {
-        "x": 497.132447,
-        "y": 784.186219
-      },
-      "source_file": "extracted/gameitems/Wall.sw68.json",
-      "source_sha256": "7b21ef280382f10166ddac6c3e18d56205e7af992652327a58a8d9bbdcd746e4",
-      "uncertainty_radius_vpu": 15
-    },
-    {
-      "center_definition": "world-space TargetBank mesh bounding-box center",
-      "device_id": "switch.matrix-73",
-      "id": "switch.73.bank-position-up",
-      "normalized_playfield": {
-        "x": 0.464187,
-        "y": 0.368239
-      },
-      "projection_class": "whole_mechanism_projection",
-      "raw_vpu": {
-        "x": 442.37065,
-        "y": 783.612975
-      },
-      "source_file": "extracted/gameitems/Primitive.TargetBank.json",
-      "source_sha256": "601ef4affbc6fe899d31f43b386a2460dd6c5eddc50e5d945e0cce68c9ab0489",
-      "uncertainty_radius_vpu": 90
-    },
-    {
-      "center_definition": "world-space UpDownRamp mesh bounding-box center",
-      "device_id": "switch.matrix-74",
-      "id": "switch.74.up-down-ramp",
-      "normalized_playfield": {
-        "x": 0.710224,
-        "y": 0.306932
-      },
-      "projection_class": "whole_mechanism_projection",
-      "raw_vpu": {
-        "x": 676.84365,
-        "y": 653.151985
-      },
-      "source_file": "extracted/gameitems/Primitive.UpDownRamp.json",
-      "source_sha256": "84cc570971c56fd6fc42f758d7e75cfc44cf34d0282b7f7a87af2279c8f40c26",
-      "uncertainty_radius_vpu": 145
-    },
-    {
-      "center_definition": "BallRelease kicker centre",
-      "device_id": "solenoid.01",
-      "id": "output.01.trough",
-      "normalized_playfield": {
-        "x": 0.873366,
-        "y": 0.874583
-      },
-      "projection_class": "script_ball_stack_exit_projection",
-      "raw_vpu": {
-        "x": 832.3182,
-        "y": 1861.1125
-      },
-      "source_file": "extracted/gameitems/Kicker.BallRelease.json",
-      "source_sha256": "bd6a943cba48f8d41e697b5821a944a007e1f0375688077f35b74de6e8305af9",
-      "uncertainty_radius_vpu": 130
-    },
-    {
-      "center_definition": "VPX Plunger centre",
-      "device_id": "solenoid.02",
-      "id": "output.02.auto-plunger",
-      "normalized_playfield": {
-        "x": 0.944005,
-        "y": 0.961954
-      },
-      "projection_class": "direct_mechanism_anchor",
-      "raw_vpu": {
-        "x": 899.63696,
-        "y": 2047.0378
-      },
-      "source_file": "extracted/gameitems/Plunger.Plunger.json",
-      "source_sha256": "2b977cede881467570e8d572e1b6693e7b360b0e5249029b24ba0e5457563ded",
-      "uncertainty_radius_vpu": 45
-    },
-    {
-      "center_definition": "sw51 Kicker centre",
-      "device_id": "solenoid.03",
-      "id": "output.03.left-lock-up",
-      "normalized_playfield": {
-        "x": 0.060751,
-        "y": 0.568482
-      },
-      "projection_class": "direct_kicker_actuator_projection",
-      "raw_vpu": {
-        "x": 57.89557,
-        "y": 1209.7288
-      },
-      "source_file": "extracted/gameitems/Kicker.sw51.json",
-      "source_sha256": "739fc047dccc10be5cfc53aadc6092ec76e421270d6c641a38f5e141ee76723e",
-      "uncertainty_radius_vpu": 50
-    },
-    {
-      "center_definition": "sw43 Kicker centre",
-      "device_id": "solenoid.04",
-      "id": "output.04.right-back-popper",
-      "normalized_playfield": {
-        "x": 0.834461,
-        "y": 0.082291
-      },
-      "projection_class": "direct_kicker_actuator_projection",
-      "raw_vpu": {
-        "x": 795.241,
-        "y": 175.1155
-      },
-      "source_file": "extracted/gameitems/Kicker.sw43.json",
-      "source_sha256": "a11b2d59730d00c47cb0e3396e99603eeb8cb39f19fe49543b2d8ebca097d103",
-      "uncertainty_radius_vpu": 50
-    },
-    {
-      "center_definition": "world-space UpDownRamp mesh bounding-box center",
-      "device_id": "solenoid.05",
-      "id": "output.05.ramp-down",
-      "normalized_playfield": {
-        "x": 0.710224,
-        "y": 0.306932
-      },
-      "projection_class": "whole_mechanism_projection",
-      "raw_vpu": {
-        "x": 676.84365,
-        "y": 653.151985
-      },
-      "source_file": "extracted/gameitems/Primitive.UpDownRamp.json",
-      "source_sha256": "84cc570971c56fd6fc42f758d7e75cfc44cf34d0282b7f7a87af2279c8f40c26",
-      "uncertainty_radius_vpu": 145
-    },
-    {
-      "center_definition": "sw44 Kicker centre",
-      "device_id": "solenoid.08",
-      "id": "output.08.right-front-popper",
-      "normalized_playfield": {
-        "x": 0.927671,
-        "y": 0.594468
-      },
-      "projection_class": "direct_kicker_actuator_projection",
-      "raw_vpu": {
-        "x": 884.0706,
-        "y": 1265.0272
-      },
-      "source_file": "extracted/gameitems/Kicker.sw44.json",
-      "source_sha256": "75cabf9d3af2a138c4aff7d65e8d2bef52700c9dcc0b406ba4b2816915788b41",
-      "uncertainty_radius_vpu": 50
-    },
-    {
-      "center_definition": "world-space SLING1 mesh bounding-box center",
-      "device_id": "solenoid.09",
-      "id": "output.09.left-sling",
-      "normalized_playfield": {
-        "x": 0.226319,
-        "y": 0.731257
-      },
-      "projection_class": "whole_sling_projection",
-      "raw_vpu": {
-        "x": 215.68215,
-        "y": 1556.1149
-      },
-      "source_file": "extracted/gameitems/Primitive.SLING1.json",
-      "source_sha256": "088da213c5c6198776fc809514042385102d6f5ce4638d9c0e2833fd73b3ad27",
-      "uncertainty_radius_vpu": 50
-    },
-    {
-      "center_definition": "world-space SLING2 mesh bounding-box center",
-      "device_id": "solenoid.10",
-      "id": "output.10.right-sling",
-      "normalized_playfield": {
-        "x": 0.688022,
-        "y": 0.731266
-      },
-      "projection_class": "whole_sling_projection",
-      "raw_vpu": {
-        "x": 655.685055,
-        "y": 1556.13395
-      },
-      "source_file": "extracted/gameitems/Primitive.SLING2.json",
-      "source_sha256": "2f461ddc8fae3ee98fd8dcb0637049d72d40aede2ffdd46165066ef4084a228a",
-      "uncertainty_radius_vpu": 50
-    },
-    {
-      "center_definition": "VPX Bumper centre",
-      "device_id": "solenoid.11",
-      "id": "output.11.jet",
-      "normalized_playfield": {
-        "x": 0.366422,
-        "y": 0.126175
-      },
-      "projection_class": "bumper_assembly_projection",
-      "raw_vpu": {
-        "x": 349.2,
-        "y": 268.5
-      },
-      "source_file": "extracted/gameitems/Bumper.sw63.json",
-      "source_sha256": "64ff3bc1efabe9865f836f939cd2e005922de33543c08c607ed08a4032e8d15d",
-      "uncertainty_radius_vpu": 35
-    },
-    {
-      "center_definition": "VPX Bumper centre",
-      "device_id": "solenoid.12",
-      "id": "output.12.jet",
-      "normalized_playfield": {
-        "x": 0.471522,
-        "y": 0.208294
-      },
-      "projection_class": "bumper_assembly_projection",
-      "raw_vpu": {
-        "x": 449.36,
-        "y": 443.25
-      },
-      "source_file": "extracted/gameitems/Bumper.sw64.json",
-      "source_sha256": "141a2de69fffcfcd099d302a1f1609e56717068edbc82098aa1e00b9a26f986f",
-      "uncertainty_radius_vpu": 35
-    },
-    {
-      "center_definition": "VPX Bumper centre",
-      "device_id": "solenoid.13",
-      "id": "output.13.jet",
-      "normalized_playfield": {
-        "x": 0.576495,
-        "y": 0.125376
-      },
-      "projection_class": "bumper_assembly_projection",
-      "raw_vpu": {
-        "x": 549.4,
-        "y": 266.8
-      },
-      "source_file": "extracted/gameitems/Bumper.sw65.json",
-      "source_sha256": "b2530a267af8a8228202806cd414ce1c9a4c910f283c243bc2b8c1d019af19bd",
-      "uncertainty_radius_vpu": 35
-    },
-    {
-      "center_definition": "script-driven Light.Flasherlight6 centre",
-      "device_id": "solenoid.14",
-      "id": "output.14.phone-flasher",
-      "normalized_playfield": {
-        "x": 0.235087,
-        "y": 0.204462
-      },
-      "projection_class": "script_light_proxy_reconciled_to_manual_callout",
-      "raw_vpu": {
-        "x": 224.03763,
-        "y": 435.09583
-      },
-      "source_file": "extracted/gameitems/Light.Flasherlight6.json",
-      "source_sha256": "30d3cd1e06607c27edc704c713a9124f7dc684ea259b3211b702f5a407840845",
-      "uncertainty_radius_vpu": 85
-    },
-    {
-      "center_definition": "world-space UpDownRamp mesh bounding-box center",
-      "device_id": "solenoid.16",
-      "id": "output.16.ramp-up",
-      "normalized_playfield": {
-        "x": 0.710224,
-        "y": 0.306932
-      },
-      "projection_class": "whole_mechanism_projection",
-      "raw_vpu": {
-        "x": 676.84365,
-        "y": 653.151985
-      },
-      "source_file": "extracted/gameitems/Primitive.UpDownRamp.json",
-      "source_sha256": "84cc570971c56fd6fc42f758d7e75cfc44cf34d0282b7f7a87af2279c8f40c26",
-      "uncertainty_radius_vpu": 145
-    },
-    {
-      "center_definition": "world-space collidable Flasherbase1 mesh bounding-box center",
-      "device_id": "solenoid.17",
-      "id": "output.17.back-flasher-pf-1",
-      "normalized_playfield": {
-        "x": 0.699046,
-        "y": 0.042843
-      },
-      "projection_class": "modelled_physical_flasher_dome",
-      "raw_vpu": {
-        "x": 666.1907,
-        "y": 91.170538
-      },
-      "source_file": "extracted/gameitems/Primitive.Flasherbase1.json",
-      "source_sha256": "825b7740f59df73e87824186794afdba51df5c9f3c2179b6f2c946524f027e0f",
-      "uncertainty_radius_vpu": 30
-    },
-    {
-      "center_definition": "world-space collidable Flasherbase2 mesh bounding-box center",
-      "device_id": "solenoid.17",
-      "id": "output.17.back-flasher-pf-2",
-      "normalized_playfield": {
-        "x": 0.090908,
-        "y": 0.046185
-      },
-      "projection_class": "modelled_physical_flasher_dome",
-      "raw_vpu": {
-        "x": 86.635171,
-        "y": 98.28174
-      },
-      "source_file": "extracted/gameitems/Primitive.Flasherbase2.json",
-      "source_sha256": "4e74f5ea4b971b29e87d3c5a835297eba2f92a7206747b03eedb5f8fad721a90",
-      "uncertainty_radius_vpu": 30
-    },
-    {
-      "center_definition": "script-bound FL18 Light centre",
-      "device_id": "solenoid.18",
-      "id": "output.18.autofire-flasher",
-      "normalized_playfield": {
-        "x": 0.457629,
-        "y": 0.83378
-      },
-      "projection_class": "script_light_proxy_reconciled_to_manual_callout",
-      "raw_vpu": {
-        "x": 436.12006,
-        "y": 1774.2839
-      },
-      "source_file": "extracted/gameitems/Light.FL18.json",
-      "source_sha256": "02d85d52212f09b7a20a227a979511d9d8895bd824c87b333482aea7a6aec467",
-      "uncertainty_radius_vpu": 85
-    },
-    {
-      "center_definition": "world-space collidable Flasherbase3 mesh bounding-box center",
-      "device_id": "solenoid.19",
-      "id": "output.19.lower-left-flasher",
-      "normalized_playfield": {
-        "x": 0.135827,
-        "y": 0.566543
-      },
-      "projection_class": "modelled_physical_flasher_dome",
-      "raw_vpu": {
-        "x": 129.44337,
-        "y": 1205.6029
-      },
-      "source_file": "extracted/gameitems/Primitive.Flasherbase3.json",
-      "source_sha256": "5411e997cfafb6f0a5570347e3460ef89c693fd673878a8359bcd60d1cb42abf",
-      "uncertainty_radius_vpu": 30
-    },
-    {
-      "center_definition": "world-space collidable Flasherbase5 mesh bounding-box center",
-      "device_id": "solenoid.20",
-      "id": "output.20.spinner-flasher",
-      "normalized_playfield": {
-        "x": 0.834395,
-        "y": 0.384448
-      },
-      "projection_class": "modelled_physical_flasher_dome",
-      "raw_vpu": {
-        "x": 795.178225,
-        "y": 818.10605
-      },
-      "source_file": "extracted/gameitems/Primitive.Flasherbase5.json",
-      "source_sha256": "1c03d3f1835060ba1aa3f4c8d7d7911cc39d3f6839f3d5df4d9ba0f3f67ae25b",
-      "uncertainty_radius_vpu": 35
-    },
-    {
-      "center_definition": "world-space collidable Flasherbase4 mesh bounding-box center",
-      "device_id": "solenoid.21",
-      "id": "output.21.lower-right-flasher",
-      "normalized_playfield": {
-        "x": 0.875131,
-        "y": 0.662594
-      },
-      "projection_class": "modelled_physical_flasher_dome",
-      "raw_vpu": {
-        "x": 834,
-        "y": 1410
-      },
-      "source_file": "extracted/gameitems/Primitive.Flasherbase4.json",
-      "source_sha256": "e27f572f5af4fbd0f9c1f9d54234ea4abae9d757160005e0ecd51ecbf9b55420",
-      "uncertainty_radius_vpu": 30
-    },
-    {
-      "center_definition": "world-space TargetBank mesh bounding-box center",
-      "device_id": "solenoid.22",
-      "id": "output.22.three-bank-motor",
-      "normalized_playfield": {
-        "x": 0.464187,
-        "y": 0.368239
-      },
-      "projection_class": "whole_mechanism_projection",
-      "raw_vpu": {
-        "x": 442.37065,
-        "y": 783.612975
-      },
-      "source_file": "extracted/gameitems/Primitive.TargetBank.json",
-      "source_sha256": "601ef4affbc6fe899d31f43b386a2460dd6c5eddc50e5d945e0cce68c9ab0489",
-      "uncertainty_radius_vpu": 110
-    },
-    {
-      "center_definition": "world-space Reel1 mesh bounding-box center",
-      "device_id": "solenoid.23",
-      "id": "output.23.reel1",
-      "normalized_playfield": {
-        "x": 0.332308,
-        "y": 0.55621
-      },
-      "projection_class": "whole_reel_motor_projection",
-      "raw_vpu": {
-        "x": 316.689815,
-        "y": 1183.61585
-      },
-      "source_file": "extracted/gameitems/Primitive.Reel1.json",
-      "source_sha256": "8f4bf60ddb61ac07eb7c94c7690f436be1c6a2ea984f15fd9dc2001a68bdfe00",
-      "uncertainty_radius_vpu": 125
-    },
-    {
-      "center_definition": "world-space Reel1 mesh bounding-box center",
-      "device_id": "solenoid.24",
-      "id": "output.24.reel1",
-      "normalized_playfield": {
-        "x": 0.332308,
-        "y": 0.55621
-      },
-      "projection_class": "whole_reel_motor_projection",
-      "raw_vpu": {
-        "x": 316.689815,
-        "y": 1183.61585
-      },
-      "source_file": "extracted/gameitems/Primitive.Reel1.json",
-      "source_sha256": "8f4bf60ddb61ac07eb7c94c7690f436be1c6a2ea984f15fd9dc2001a68bdfe00",
-      "uncertainty_radius_vpu": 125
-    },
-    {
-      "center_definition": "world-space Reel2 mesh bounding-box center",
-      "device_id": "solenoid.25",
-      "id": "output.25.reel2",
-      "normalized_playfield": {
-        "x": 0.456729,
-        "y": 0.55621
-      },
-      "projection_class": "whole_reel_motor_projection",
-      "raw_vpu": {
-        "x": 435.263155,
-        "y": 1183.6159
-      },
-      "source_file": "extracted/gameitems/Primitive.Reel2.json",
-      "source_sha256": "6fafe2253555a5b924fa113a1b86090802147f47249ce0d8a869136636ac9a03",
-      "uncertainty_radius_vpu": 125
-    },
-    {
-      "center_definition": "world-space Reel2 mesh bounding-box center",
-      "device_id": "solenoid.26",
-      "id": "output.26.reel2",
-      "normalized_playfield": {
-        "x": 0.456729,
-        "y": 0.55621
-      },
-      "projection_class": "whole_reel_motor_projection",
-      "raw_vpu": {
-        "x": 435.263155,
-        "y": 1183.6159
-      },
-      "source_file": "extracted/gameitems/Primitive.Reel2.json",
-      "source_sha256": "6fafe2253555a5b924fa113a1b86090802147f47249ce0d8a869136636ac9a03",
-      "uncertainty_radius_vpu": 125
-    },
-    {
-      "center_definition": "world-space Reel3 mesh bounding-box center",
-      "device_id": "solenoid.27",
-      "id": "output.27.reel3",
-      "normalized_playfield": {
-        "x": 0.580533,
-        "y": 0.556211
-      },
-      "projection_class": "whole_reel_motor_projection",
-      "raw_vpu": {
-        "x": 553.2477,
-        "y": 1183.61595
-      },
-      "source_file": "extracted/gameitems/Primitive.Reel3.json",
-      "source_sha256": "849844b7469cd896904ec1f225db48c8b5e7d2eef42a2dfe0e64b8eb82fd2a7b",
-      "uncertainty_radius_vpu": 125
-    },
-    {
-      "center_definition": "world-space Reel3 mesh bounding-box center",
-      "device_id": "solenoid.28",
-      "id": "output.28.reel3",
-      "normalized_playfield": {
-        "x": 0.580533,
-        "y": 0.556211
-      },
-      "projection_class": "whole_reel_motor_projection",
-      "raw_vpu": {
-        "x": 553.2477,
-        "y": 1183.61595
-      },
-      "source_file": "extracted/gameitems/Primitive.Reel3.json",
-      "source_sha256": "849844b7469cd896904ec1f225db48c8b5e7d2eef42a2dfe0e64b8eb82fd2a7b",
-      "uncertainty_radius_vpu": 125
-    },
-    {
-      "center_definition": "world-space diverterP mesh bounding-box center",
-      "device_id": "solenoid.36",
-      "id": "output.36.up-down-post",
-      "normalized_playfield": {
-        "x": 0.473755,
-        "y": 0.053847
-      },
-      "projection_class": "whole_post_projection",
-      "raw_vpu": {
-        "x": 451.48877,
-        "y": 114.585755
-      },
-      "source_file": "extracted/gameitems/Primitive.diverterP.json",
-      "source_sha256": "833bca6a8d5c21adeb4924f188d83a1e3e7f1cc82c0df48063ce5b5c12ae173f",
-      "uncertainty_radius_vpu": 55
-    },
-    {
-      "center_definition": "VPX RightFlipper pivot centre",
-      "device_id": "solenoid.45",
-      "id": "output.45.lower-right-flipper",
-      "normalized_playfield": {
-        "x": 0.618347,
-        "y": 0.84187
-      },
-      "projection_class": "direct_flipper_pivot",
-      "raw_vpu": {
-        "x": 589.28467,
-        "y": 1791.5
-      },
-      "source_file": "extracted/gameitems/Flipper.RightFlipper.json",
-      "source_sha256": "8030c6a2e2f8b6627343729b8b025fd2dde22e0d3babef4336efd1f5fbe00fc5",
-      "uncertainty_radius_vpu": 40
-    },
-    {
-      "center_definition": "VPX RightFlipper pivot centre",
-      "device_id": "solenoid.46",
-      "id": "output.46.lower-right-flipper",
-      "normalized_playfield": {
-        "x": 0.618347,
-        "y": 0.84187
-      },
-      "projection_class": "direct_flipper_pivot",
-      "raw_vpu": {
-        "x": 589.28467,
-        "y": 1791.5
-      },
-      "source_file": "extracted/gameitems/Flipper.RightFlipper.json",
-      "source_sha256": "8030c6a2e2f8b6627343729b8b025fd2dde22e0d3babef4336efd1f5fbe00fc5",
-      "uncertainty_radius_vpu": 40
-    },
-    {
-      "center_definition": "VPX LeftFlipper pivot centre",
-      "device_id": "solenoid.47",
-      "id": "output.47.lower-left-flipper",
-      "normalized_playfield": {
-        "x": 0.293162,
-        "y": 0.84187
-      },
-      "projection_class": "direct_flipper_pivot",
-      "raw_vpu": {
-        "x": 279.38324,
-        "y": 1791.5
-      },
-      "source_file": "extracted/gameitems/Flipper.LeftFlipper.json",
-      "source_sha256": "ede6a6bb8c3c7120bd4bdf8ebe7f9c78621815b5ab8a30f53ae31242665009a1",
-      "uncertainty_radius_vpu": 40
-    },
-    {
-      "center_definition": "VPX LeftFlipper pivot centre",
-      "device_id": "solenoid.48",
-      "id": "output.48.lower-left-flipper",
-      "normalized_playfield": {
-        "x": 0.293162,
-        "y": 0.84187
-      },
-      "projection_class": "direct_flipper_pivot",
-      "raw_vpu": {
-        "x": 279.38324,
-        "y": 1791.5
-      },
-      "source_file": "extracted/gameitems/Flipper.LeftFlipper.json",
-      "source_sha256": "ede6a6bb8c3c7120bd4bdf8ebe7f9c78621815b5ab8a30f53ae31242665009a1",
-      "uncertainty_radius_vpu": 40
-    }
-  ],
   "geometry_register_sha256": "eaf50b8df9845716cd6bf4190fb4a8f7dcbe02f88fb557d44652775b30284fb6",
-  "geometry_seed_sha256": "4ece3a02cc9b7b579c062a79a0b8d3c3fc73cfc71de691c77d1897bfccc18035",
-  "gi_seed_objects": [
-    {
-      "address": 0,
-      "collection": "GI_Left",
-      "file": "Light.light50.json",
-      "object": "light50",
-      "x": 0.062343,
-      "y": 0.384344
-    },
-    {
-      "address": 0,
-      "collection": "GI_Left",
-      "file": "Light.light49.json",
-      "object": "light49",
-      "x": 0.066848,
-      "y": 0.429225
-    },
-    {
-      "address": 0,
-      "collection": "GI_Left",
-      "file": "Light.light48.json",
-      "object": "light48",
-      "x": 0.081881,
-      "y": 0.464009
-    },
-    {
-      "address": 0,
-      "collection": "GI_Left",
-      "file": "Light.light47.json",
-      "object": "light47",
-      "x": 0.167902,
-      "y": 0.573221
-    },
-    {
-      "address": 0,
-      "collection": "GI_Left",
-      "file": "Light.light46.json",
-      "object": "light46",
-      "x": 0.121133,
-      "y": 0.581075
-    },
-    {
-      "address": 0,
-      "collection": "GI_Left",
-      "file": "Light.light45.json",
-      "object": "light45",
-      "x": 0.080211,
-      "y": 0.507394
-    },
-    {
-      "address": 0,
-      "collection": "GI_Left",
-      "file": "Light.light2.json",
-      "object": "light2",
-      "x": 0.158251,
-      "y": 0.800781
-    },
-    {
-      "address": 0,
-      "collection": "GI_Left",
-      "file": "Light.light29.json",
-      "object": "light29",
-      "x": 0.108843,
-      "y": 0.776661
-    },
-    {
-      "address": 0,
-      "collection": "GI_Left",
-      "file": "Light.light4.json",
-      "object": "light4",
-      "x": 0.189168,
-      "y": 0.706259
-    },
-    {
-      "address": 0,
-      "collection": "GI_Left",
-      "file": "Light.light3.json",
-      "object": "light3",
-      "x": 0.215659,
-      "y": 0.761764
-    },
-    {
-      "address": 0,
-      "collection": "GI_Left",
-      "file": "Light.light1.json",
-      "object": "light1",
-      "x": 0.224653,
-      "y": 0.820938
-    },
-    {
-      "address": 1,
-      "collection": "GI_Right",
-      "file": "Light.light10.json",
-      "object": "light10",
-      "x": 0.898226,
-      "y": 0.570018
-    },
-    {
-      "address": 1,
-      "collection": "GI_Right",
-      "file": "Light.light13.json",
-      "object": "light13",
-      "x": 0.924257,
-      "y": 0.35321
-    },
-    {
-      "address": 1,
-      "collection": "GI_Right",
-      "file": "Light.light12.json",
-      "object": "light12",
-      "x": 0.930606,
-      "y": 0.381075
-    },
-    {
-      "address": 1,
-      "collection": "GI_Right",
-      "file": "Light.light11.json",
-      "object": "light11",
-      "x": 0.952789,
-      "y": 0.405528
-    },
-    {
-      "address": 1,
-      "collection": "GI_Right",
-      "file": "Light.light58.json",
-      "object": "light58",
-      "x": 0.755731,
-      "y": 0.798549
-    },
-    {
-      "address": 1,
-      "collection": "GI_Right",
-      "file": "Light.light8.json",
-      "object": "light8",
-      "x": 0.808505,
-      "y": 0.774322
-    },
-    {
-      "address": 1,
-      "collection": "GI_Right",
-      "file": "Light.light7.json",
-      "object": "light7",
-      "x": 0.72676,
-      "y": 0.704639
-    },
-    {
-      "address": 1,
-      "collection": "GI_Right",
-      "file": "Light.light6.json",
-      "object": "light6",
-      "x": 0.699105,
-      "y": 0.760144
-    },
-    {
-      "address": 1,
-      "collection": "GI_Right",
-      "file": "Light.light5.json",
-      "object": "light5",
-      "x": 0.689439,
-      "y": 0.819777
-    },
-    {
-      "address": 1,
-      "collection": "GI_Right",
-      "file": "Light.light21.json",
-      "object": "light21",
-      "x": 0.885369,
-      "y": 0.550185
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light28.json",
-      "object": "light28",
-      "x": 0.559184,
-      "y": 0.037346
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light44.json",
-      "object": "light44",
-      "x": 0.671082,
-      "y": 0.275319
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light43.json",
-      "object": "light43",
-      "x": 0.41623,
-      "y": 0.298671
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light41.json",
-      "object": "light41",
-      "x": 0.342945,
-      "y": 0.297093
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light40.json",
-      "object": "light40",
-      "x": 0.179463,
-      "y": 0.301511
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light39.json",
-      "object": "light39",
-      "x": 0.154096,
-      "y": 0.260171
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light38.json",
-      "object": "light38",
-      "x": 0.140068,
-      "y": 0.209087
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light37.json",
-      "object": "light37",
-      "x": 0.154932,
-      "y": 0.176337
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light36.json",
-      "object": "light36",
-      "x": 0.081207,
-      "y": 0.122018
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light35.json",
-      "object": "light35",
-      "x": 0.196551,
-      "y": 0.138793
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light34.json",
-      "object": "light34",
-      "x": 0.128772,
-      "y": 0.092463
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light33.json",
-      "object": "light33",
-      "x": 0.140068,
-      "y": 0.031488
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light32.json",
-      "object": "light32",
-      "x": 0.190011,
-      "y": 0.060777
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light31.json",
-      "object": "light31",
-      "x": 0.273844,
-      "y": 0.046665
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light30.json",
-      "object": "light30",
-      "x": 0.363575,
-      "y": 0.037612
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light27.json",
-      "object": "light27",
-      "x": 0.691771,
-      "y": 0.063972
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light26.json",
-      "object": "light26",
-      "x": 0.768469,
-      "y": 0.032553
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light25.json",
-      "object": "light25",
-      "x": 0.857058,
-      "y": 0.034151
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light24.json",
-      "object": "light24",
-      "x": 0.75301,
-      "y": 0.085007
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light23.json",
-      "object": "light23",
-      "x": 0.912872,
-      "y": 0.12072
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light22.json",
-      "object": "light22",
-      "x": 0.800501,
-      "y": 0.148578
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light20.json",
-      "object": "light20",
-      "x": 0.936952,
-      "y": 0.176137
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light19.json",
-      "object": "light19",
-      "x": 0.813878,
-      "y": 0.194709
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light18.json",
-      "object": "light18",
-      "x": 0.788461,
-      "y": 0.322317
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light17.json",
-      "object": "light17",
-      "x": 0.805183,
-      "y": 0.277085
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light16.json",
-      "object": "light16",
-      "x": 0.833944,
-      "y": 0.24713
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light15.json",
-      "object": "light15",
-      "x": 0.935545,
-      "y": 0.280925
-    },
-    {
-      "address": 2,
-      "collection": "GI_Top",
-      "file": "Light.light14.json",
-      "object": "light14",
-      "x": 0.914099,
-      "y": 0.327936
-    }
-  ],
-  "gi_seed_sha256": "feb5185273d8f36596e75ec7753a4ff1a1d962a001005593c8b14bc38ae999d1",
   "machine_id": "bally.who-dunnit.1995",
   "manual_sha256": "5fa08344d905c9730c86c6baee79b43e6a4a1c4e2230f67a08c2973b57bc714e",
-  "projected_device_ids": [
-    "solenoid.01",
-    "solenoid.02",
-    "solenoid.03",
-    "solenoid.04",
-    "solenoid.05",
-    "solenoid.08",
-    "solenoid.09",
-    "solenoid.10",
-    "solenoid.11",
-    "solenoid.12",
-    "solenoid.13",
-    "solenoid.16",
-    "solenoid.17",
-    "solenoid.18",
-    "solenoid.19",
-    "solenoid.20",
-    "solenoid.21",
-    "solenoid.22",
-    "solenoid.23",
-    "solenoid.24",
-    "solenoid.25",
-    "solenoid.26",
-    "solenoid.27",
-    "solenoid.28",
-    "solenoid.36",
-    "solenoid.45",
-    "solenoid.46",
-    "solenoid.47",
-    "solenoid.48",
-    "switch.matrix-11",
-    "switch.matrix-12",
-    "switch.matrix-25",
-    "switch.matrix-31",
-    "switch.matrix-32",
-    "switch.matrix-33",
-    "switch.matrix-34",
-    "switch.matrix-35",
-    "switch.matrix-48",
-    "switch.matrix-61",
-    "switch.matrix-62",
-    "switch.matrix-66",
-    "switch.matrix-67",
-    "switch.matrix-68",
-    "switch.matrix-73",
-    "switch.matrix-74"
+  "observed_placements": [
+    "gi.string-01.candidate-11",
+    "gi.string-01.candidate-7",
+    "gi.string-01.candidate-8",
+    "gi.string-02.candidate-1",
+    "gi.string-02.candidate-10",
+    "gi.string-02.candidate-5",
+    "gi.string-02.candidate-6",
+    "gi.string-02.candidate-9",
+    "gi.string-03.candidate-10",
+    "gi.string-03.candidate-11",
+    "gi.string-03.candidate-12",
+    "gi.string-03.candidate-13",
+    "gi.string-03.candidate-14",
+    "gi.string-03.candidate-15",
+    "gi.string-03.candidate-17",
+    "gi.string-03.candidate-18",
+    "gi.string-03.candidate-19",
+    "gi.string-03.candidate-2",
+    "gi.string-03.candidate-20",
+    "gi.string-03.candidate-21",
+    "gi.string-03.candidate-22",
+    "gi.string-03.candidate-23",
+    "gi.string-03.candidate-26",
+    "gi.string-03.candidate-5",
+    "gi.string-03.candidate-6",
+    "gi.string-03.candidate-9",
+    "switch.31.trough-opto",
+    "switch.32.trough-opto",
+    "switch.33.trough-opto",
+    "switch.34.trough-opto",
+    "switch.35.trough-opto",
+    "switch.37.ramp-opto"
   ],
-  "projection_classes": {
-    "actuator": "Named VPX mechanism anchor or visible effect projection only. No projection is called a hidden winding, motor body or physical bulb centre.",
-    "factory_drawing_measurement": "Candidate coordinate measured on a factory location drawing at the device symbol where a leader ends, through that page's independently read fit; used only where no retained table object sits at the factory position.",
-    "flasher_and_coil": "45 devices use 46 VPX mechanism projections, validated where their own PDF 129 callout reaches the anchor within 0.07 under drawing_callout_check and candidate otherwise; flasher 14 uses the factory drawing instead. World-transformed OBJ bounds locate collidable primitives. Cup, reel, target, ramp, post and flipper anchors are not hidden coil or sensor centres; flasher domes and named Light proxies are not proven bulb centres. Backbox branches have no invented playfield point.",
-    "gi": "Script collection members GI_Left/GI_Right/GI_Top with bulb mesh; 11/10/28 retained. Other collection members are glow/reflection leads, not sockets. Factory GI socket quantity is unknown. All five strings' table wiring/bulb/location claims and backbox exclusions remain candidate: the board layout shows J120/J121, but PDF 158–159 omits J112–J127 pin destinations and supplies no branch/placement corroboration.",
-    "lamp": "Exact LNN VPX Light centre, candidate, and validated where drawing_callout_check agrees. L16/L17/L18 glow helpers are excluded.",
-    "manual_drawing": "PDF 127 and PDF 129 have separate least-squares affine fits from eight control features read by eye on the native renders (RMS about 6-7 VPU, leave-one-out at most about 20 VPU). Their overlay identity checks are superseded by drawing_callout_check, which reads every callout and decides validation; they supply two candidate coordinates: switch 37 and flasher 14, whose leaders end at a ramp bracket the table does not model there. No balloon centre is used as a device coordinate. The earlier terra fit.json (session-20260930) is rejected: its control pixels were computed from the VPX coordinates through its own frame formula and sit 10-17 px from the drawn symbols, so its sub-VPU residuals reconcile nothing.",
-    "switch": "Exact-name VPX collision object centre for matrix switch or F5 Spinner, candidate, and validated where drawing_callout_check agrees; cabinet, EOS and always-closed positions use controlled not_applicable."
-  },
-  "promotion_decision": "partial: every currently known used device has at least a candidate or controlled non-playfield status, but 45 mechanism/actuator device projections are not physical sensor, coil, or bulb centres and two placements rest on single factory-drawing readings. No measured GI/socket census or full hidden geometry; prototype physical differences and output semantics remain unresolved.",
-  "script_sha256": "034fe6483660fbc9516aa15a4727d8dc6da0cfb3db0321b0c1357523967ccd44",
-  "spatial_seed_objects": [
-    {
-      "address": 11,
-      "file": "Light.L11.json",
-      "object": "L11",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.608444,
-      "y": 0.771947
-    },
-    {
-      "address": 12,
-      "file": "Light.L12.json",
-      "object": "L12",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.53273,
-      "y": 0.774147
-    },
-    {
-      "address": 13,
-      "file": "Light.L13.json",
-      "object": "L13",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.467135,
-      "y": 0.775939
-    },
-    {
-      "address": 14,
-      "file": "Light.L14.json",
-      "object": "L14",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.384414,
-      "y": 0.773435
-    },
-    {
-      "address": 15,
-      "file": "Light.L15.json",
-      "object": "L15",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.30382,
-      "y": 0.760041
-    },
-    {
-      "address": 16,
-      "file": "Light.l16.json",
-      "object": "l16",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.368902,
-      "y": 0.129529
-    },
-    {
-      "address": 16,
-      "file": "Light.l16a.json",
-      "object": "l16a",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.369132,
-      "y": 0.124814
-    },
-    {
-      "address": 16,
-      "file": "Light.l16b.json",
-      "object": "l16b",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.368951,
-      "y": 0.129757
-    },
-    {
-      "address": 16,
-      "file": "Light.l16c.json",
-      "object": "l16c",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.372477,
-      "y": 0.082572
-    },
-    {
-      "address": 17,
-      "file": "Light.l17.json",
-      "object": "l17",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.577003,
-      "y": 0.130272
-    },
-    {
-      "address": 17,
-      "file": "Light.l17a.json",
-      "object": "l17a",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.577233,
-      "y": 0.125557
-    },
-    {
-      "address": 17,
-      "file": "Light.l17b.json",
-      "object": "l17b",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.577053,
-      "y": 0.1305
-    },
-    {
-      "address": 17,
-      "file": "Light.l17c.json",
-      "object": "l17c",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.617785,
-      "y": 0.094268
-    },
-    {
-      "address": 18,
-      "file": "Light.l18.json",
-      "object": "l18",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.470024,
-      "y": 0.212171
-    },
-    {
-      "address": 18,
-      "file": "Light.l18a.json",
-      "object": "l18a",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.470254,
-      "y": 0.207455
-    },
-    {
-      "address": 18,
-      "file": "Light.l18b.json",
-      "object": "l18b",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.471006,
-      "y": 0.212816
-    },
-    {
-      "address": 21,
-      "file": "Light.L21.json",
-      "object": "L21",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.549286,
-      "y": 0.728139
-    },
-    {
-      "address": 22,
-      "file": "Light.L22.json",
-      "object": "L22",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.486669,
-      "y": 0.729197
-    },
-    {
-      "address": 23,
-      "file": "Light.L23.json",
-      "object": "L23",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.425261,
-      "y": 0.728206
-    },
-    {
-      "address": 24,
-      "file": "Light.L24.json",
-      "object": "L24",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.357087,
-      "y": 0.72833
-    },
-    {
-      "address": 25,
-      "file": "Light.L25.json",
-      "object": "L25",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.287891,
-      "y": 0.390683
-    },
-    {
-      "address": 26,
-      "file": "Light.L26.json",
-      "object": "L26",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.267746,
-      "y": 0.352553
-    },
-    {
-      "address": 27,
-      "file": "Light.L27.json",
-      "object": "L27",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.249624,
-      "y": 0.312449
-    },
-    {
-      "address": 28,
-      "file": "Light.L28.json",
-      "object": "L28",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.218152,
-      "y": 0.367409
-    },
-    {
-      "address": 31,
-      "file": "Light.L31.json",
-      "object": "L31",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.30223,
-      "y": 0.657266
-    },
-    {
-      "address": 32,
-      "file": "Light.L32.json",
-      "object": "L32",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.383527,
-      "y": 0.658257
-    },
-    {
-      "address": 33,
-      "file": "Light.L33.json",
-      "object": "L33",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.461296,
-      "y": 0.657674
-    },
-    {
-      "address": 34,
-      "file": "Light.L34.json",
-      "object": "L34",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.533332,
-      "y": 0.657277
-    },
-    {
-      "address": 35,
-      "file": "Light.L35.json",
-      "object": "L35",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.616635,
-      "y": 0.656519
-    },
-    {
-      "address": 36,
-      "file": "Light.L36.json",
-      "object": "L36",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.230283,
-      "y": 0.272571
-    },
-    {
-      "address": 37,
-      "file": "Light.L37.json",
-      "object": "L37",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.222975,
-      "y": 0.617029
-    },
-    {
-      "address": 38,
-      "file": "Light.L38.json",
-      "object": "L38",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.137321,
-      "y": 0.688865
-    },
-    {
-      "address": 41,
-      "file": "Light.L41.json",
-      "object": "L41",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.335526,
-      "y": 0.692667
-    },
-    {
-      "address": 42,
-      "file": "Light.L42.json",
-      "object": "L42",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.399729,
-      "y": 0.692667
-    },
-    {
-      "address": 43,
-      "file": "Light.L43.json",
-      "object": "L43",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.4577,
-      "y": 0.693059
-    },
-    {
-      "address": 44,
-      "file": "Light.L44.json",
-      "object": "L44",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.516346,
-      "y": 0.692608
-    },
-    {
-      "address": 45,
-      "file": "Light.L45.json",
-      "object": "L45",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.579482,
-      "y": 0.692579
-    },
-    {
-      "address": 46,
-      "file": "Light.L46.json",
-      "object": "L46",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.063814,
-      "y": 0.699127
-    },
-    {
-      "address": 47,
-      "file": "Light.L47.json",
-      "object": "L47",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.457191,
-      "y": 0.893433
-    },
-    {
-      "address": 48,
-      "file": "Light.L48.json",
-      "object": "L48",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.814788,
-      "y": 0.381541
-    },
-    {
-      "address": 51,
-      "file": "Light.L51.json",
-      "object": "L51",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.579897,
-      "y": 0.555476
-    },
-    {
-      "address": 52,
-      "file": "Light.L52.json",
-      "object": "L52",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.200486,
-      "y": 0.481219
-    },
-    {
-      "address": 53,
-      "file": "Light.L53.json",
-      "object": "L53",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.188067,
-      "y": 0.455633
-    },
-    {
-      "address": 54,
-      "file": "Light.L54.json",
-      "object": "L54",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.170549,
-      "y": 0.430582
-    },
-    {
-      "address": 55,
-      "file": "Light.L55.json",
-      "object": "L55",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.162211,
-      "y": 0.403556
-    },
-    {
-      "address": 56,
-      "file": "Light.L56.json",
-      "object": "L56",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.142172,
-      "y": 0.36355
-    },
-    {
-      "address": 57,
-      "file": "Light.L57.json",
-      "object": "L57",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.127634,
-      "y": 0.334547
-    },
-    {
-      "address": 58,
-      "file": "Light.L58.json",
-      "object": "L58",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.110118,
-      "y": 0.302038
-    },
-    {
-      "address": 61,
-      "file": "Light.L61.json",
-      "object": "L61",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.760531,
-      "y": 0.524521
-    },
-    {
-      "address": 62,
-      "file": "Light.L62.json",
-      "object": "L62",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.802201,
-      "y": 0.542584
-    },
-    {
-      "address": 63,
-      "file": "Light.L63.json",
-      "object": "L63",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.818348,
-      "y": 0.485046
-    },
-    {
-      "address": 64,
-      "file": "Light.L64.json",
-      "object": "L64",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.727775,
-      "y": 0.54765
-    },
-    {
-      "address": 65,
-      "file": "Light.L65.json",
-      "object": "L65",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.711508,
-      "y": 0.502019
-    },
-    {
-      "address": 66,
-      "file": "Light.L66.json",
-      "object": "L66",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.746537,
-      "y": 0.461922
-    },
-    {
-      "address": 67,
-      "file": "Light.L67.json",
-      "object": "L67",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.775753,
-      "y": 0.429525
-    },
-    {
-      "address": 68,
-      "file": "Light.L68.json",
-      "object": "L68",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.78121,
-      "y": 0.680681
-    },
-    {
-      "address": 71,
-      "file": "Light.L71.json",
-      "object": "L71",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.665038,
-      "y": 0.417799
-    },
-    {
-      "address": 72,
-      "file": "Light.L72.json",
-      "object": "L72",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.609494,
-      "y": 0.385554
-    },
-    {
-      "address": 73,
-      "file": "Light.L73.json",
-      "object": "L73",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.649023,
-      "y": 0.446989
-    },
-    {
-      "address": 74,
-      "file": "Light.L74.json",
-      "object": "L74",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.63503,
-      "y": 0.473406
-    },
-    {
-      "address": 75,
-      "file": "Light.L75.json",
-      "object": "L75",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.559403,
-      "y": 0.447058
-    },
-    {
-      "address": 76,
-      "file": "Light.L76.json",
-      "object": "L76",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.47494,
-      "y": 0.447449
-    },
-    {
-      "address": 77,
-      "file": "Light.L77.json",
-      "object": "L77",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.391287,
-      "y": 0.447009
-    },
-    {
-      "address": 78,
-      "file": "Light.L78.json",
-      "object": "L78",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.85465,
-      "y": 0.684246
-    },
-    {
-      "address": 81,
-      "file": "Light.L81.json",
-      "object": "L81",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.456707,
-      "y": 0.554899
-    },
-    {
-      "address": 82,
-      "file": "Light.L82.json",
-      "object": "L82",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.333242,
-      "y": 0.556621
-    },
-    {
-      "address": 83,
-      "file": "Light.L83.json",
-      "object": "L83",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.235942,
-      "y": 0.555835
-    },
-    {
-      "address": 84,
-      "file": "Light.L84.json",
-      "object": "L84",
-      "object_type": "Light",
-      "role": "lamp",
-      "x": 0.90948,
-      "y": 0.51863
-    },
-    {
-      "address": 15,
-      "file": "Trigger.sw15.json",
-      "object": "sw15",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.944496,
-      "y": 0.889118
-    },
-    {
-      "address": 16,
-      "file": "Trigger.sw16.json",
-      "object": "sw16",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.849853,
-      "y": 0.73485
-    },
-    {
-      "address": 17,
-      "file": "Trigger.sw17.json",
-      "object": "sw17",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.776826,
-      "y": 0.736967
-    },
-    {
-      "address": 18,
-      "file": "Trigger.sw18.json",
-      "object": "sw18",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.731279,
-      "y": 0.141661
-    },
-    {
-      "address": 26,
-      "file": "Trigger.sw26.json",
-      "object": "sw26",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.135802,
-      "y": 0.744675
-    },
-    {
-      "address": 27,
-      "file": "Trigger.sw27.json",
-      "object": "sw27",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.061655,
-      "y": 0.737082
-    },
-    {
-      "address": 28,
-      "file": "Trigger.sw28.json",
-      "object": "sw28",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.211128,
-      "y": 0.09598
-    },
-    {
-      "address": 36,
-      "file": "Trigger.sw36.json",
-      "object": "sw36",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.749215,
-      "y": 0.190285
-    },
-    {
-      "address": 37,
-      "file": "Trigger.sw37.json",
-      "object": "sw37",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.148896,
-      "y": 0.115023
-    },
-    {
-      "address": 41,
-      "file": "Trigger.sw41.json",
-      "object": "sw41",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.308358,
-      "y": 0.228581
-    },
-    {
-      "address": 42,
-      "file": "Trigger.sw42.json",
-      "object": "sw42",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.579719,
-      "y": 0.315639
-    },
-    {
-      "address": 43,
-      "file": "Kicker.sw43.json",
-      "object": "sw43",
-      "object_type": "Kicker",
-      "role": "switch",
-      "x": 0.834461,
-      "y": 0.082291
-    },
-    {
-      "address": 44,
-      "file": "Kicker.sw44.json",
-      "object": "sw44",
-      "object_type": "Kicker",
-      "role": "switch",
-      "x": 0.927671,
-      "y": 0.594468
-    },
-    {
-      "address": 47,
-      "file": "Trigger.sw47.json",
-      "object": "sw47",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.934403,
-      "y": 0.462269
-    },
-    {
-      "address": 51,
-      "file": "Kicker.sw51.json",
-      "object": "sw51",
-      "object_type": "Kicker",
-      "role": "switch",
-      "x": 0.060751,
-      "y": 0.568482
-    },
-    {
-      "address": 52,
-      "file": "HitTarget.sw52.json",
-      "object": "sw52",
-      "object_type": "HitTarget",
-      "role": "switch",
-      "x": 0.094051,
-      "y": 0.408023
-    },
-    {
-      "address": 53,
-      "file": "HitTarget.sw53.json",
-      "object": "sw53",
-      "object_type": "HitTarget",
-      "role": "switch",
-      "x": 0.107997,
-      "y": 0.43568
-    },
-    {
-      "address": 54,
-      "file": "HitTarget.sw54.json",
-      "object": "sw54",
-      "object_type": "HitTarget",
-      "role": "switch",
-      "x": 0.121145,
-      "y": 0.462446
-    },
-    {
-      "address": 55,
-      "file": "HitTarget.sw55.json",
-      "object": "sw55",
-      "object_type": "HitTarget",
-      "role": "switch",
-      "x": 0.134692,
-      "y": 0.489925
-    },
-    {
-      "address": 56,
-      "file": "HitTarget.sw56.json",
-      "object": "sw56",
-      "object_type": "HitTarget",
-      "role": "switch",
-      "x": 0.151708,
-      "y": 0.597225
-    },
-    {
-      "address": 57,
-      "file": "Kicker.sw57.json",
-      "object": "sw57",
-      "object_type": "Kicker",
-      "role": "switch",
-      "x": 0.940263,
-      "y": 0.564375
-    },
-    {
-      "address": 58,
-      "file": "HitTarget.sw58.json",
-      "object": "sw58",
-      "object_type": "HitTarget",
-      "role": "switch",
-      "x": 0.201938,
-      "y": 0.341741
-    },
-    {
-      "address": 63,
-      "file": "Bumper.sw63.json",
-      "object": "sw63",
-      "object_type": "Bumper",
-      "role": "switch",
-      "x": 0.366422,
-      "y": 0.126175
-    },
-    {
-      "address": 64,
-      "file": "Bumper.sw64.json",
-      "object": "sw64",
-      "object_type": "Bumper",
-      "role": "switch",
-      "x": 0.471522,
-      "y": 0.208294
-    },
-    {
-      "address": 65,
-      "file": "Bumper.sw65.json",
-      "object": "sw65",
-      "object_type": "Bumper",
-      "role": "switch",
-      "x": 0.576495,
-      "y": 0.125376
-    },
-    {
-      "address": 71,
-      "file": "HitTarget.sw71.json",
-      "object": "sw71",
-      "object_type": "HitTarget",
-      "role": "switch",
-      "x": 0.847531,
-      "y": 0.539171
-    },
-    {
-      "address": 72,
-      "file": "HitTarget.sw72.json",
-      "object": "sw72",
-      "object_type": "HitTarget",
-      "role": "switch",
-      "x": 0.849394,
-      "y": 0.563843
-    },
-    {
-      "address": 75,
-      "file": "Trigger.sw75.json",
-      "object": "sw75",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.454498,
-      "y": 0.471498
-    },
-    {
-      "address": 76,
-      "file": "Trigger.sw76.json",
-      "object": "sw76",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.619209,
-      "y": 0.458569
-    },
-    {
-      "address": 77,
-      "file": "Trigger.sw77.json",
-      "object": "sw77",
-      "object_type": "Trigger",
-      "role": "switch",
-      "x": 0.281506,
-      "y": 0.445485
-    },
-    {
-      "address": 78,
-      "file": "HitTarget.sw78.json",
-      "object": "sw78",
-      "object_type": "HitTarget",
-      "role": "switch",
-      "x": 0.620674,
-      "y": 0.367027
-    },
-    {
-      "address": 115,
-      "file": "Spinner.sw115.json",
-      "object": "sw115",
-      "object_type": "Spinner",
-      "role": "switch",
-      "x": 0.837256,
-      "y": 0.356449
+  "openings": {
+    "lamp.16.candidate-1": {
+      "opening": "left jet",
+      "outside": 0.0
+    },
+    "lamp.17.candidate-1": {
+      "opening": "right jet",
+      "outside": 0.0
+    },
+    "lamp.18.candidate-1": {
+      "opening": "bottom jet",
+      "outside": 0.0
+    },
+    "lamp.51.candidate-1": {
+      "opening": "reels",
+      "outside": 0.0
+    },
+    "lamp.81.candidate-1": {
+      "opening": "reels",
+      "outside": 0.0
+    },
+    "lamp.82.candidate-1": {
+      "opening": "reels",
+      "outside": 0.0
+    },
+    "output.01.trough-feed": {
+      "opening": "trough feed",
+      "outside": 0.0
+    },
+    "output.23.reel1": {
+      "opening": "reels",
+      "outside": 0.0
+    },
+    "output.24.reel1": {
+      "opening": "reels",
+      "outside": 0.0
+    },
+    "output.25.reel2": {
+      "opening": "reels",
+      "outside": 0.0
+    },
+    "output.26.reel2": {
+      "opening": "reels",
+      "outside": 0.0
+    },
+    "output.27.reel3": {
+      "opening": "reels",
+      "outside": 0.0
+    },
+    "output.28.reel3": {
+      "opening": "reels",
+      "outside": 0.0
+    },
+    "switch.12.left-reel-index": {
+      "opening": "reels",
+      "outside": 0.0
+    },
+    "switch.25.center-reel-index": {
+      "opening": "reels",
+      "outside": 0.0
+    },
+    "switch.48.right-reel-index": {
+      "opening": "reels",
+      "outside": 0.0
+    },
+    "switch.52.candidate-1": {
+      "opening": "four-bank slot",
+      "outside": 0.0006
+    },
+    "switch.53.candidate-1": {
+      "opening": "four-bank slot",
+      "outside": 0.0
+    },
+    "switch.54.candidate-1": {
+      "opening": "four-bank slot",
+      "outside": 0.0009
+    },
+    "switch.55.candidate-1": {
+      "opening": "four-bank slot",
+      "outside": 0.0017
+    },
+    "switch.66.three-bank": {
+      "opening": "three-bank",
+      "outside": 0.0
+    },
+    "switch.67.three-bank": {
+      "opening": "three-bank",
+      "outside": 0.0
+    },
+    "switch.68.three-bank": {
+      "opening": "three-bank",
+      "outside": 0.0
+    },
+    "switch.71.candidate-1": {
+      "opening": "two-bank slot",
+      "outside": 0.0017
+    },
+    "switch.72.candidate-1": {
+      "opening": "two-bank slot",
+      "outside": 0.0009
     }
+  },
+  "photo_cameras": {
+    "above": {
+      "limit": 0.03,
+      "parts": {
+        "bottom-jet-cap-a": {
+          "height": 76,
+          "largest_pixels": 0.4,
+          "object": "output.12.jet",
+          "offset": 0.005,
+          "photos": 2,
+          "x": 0.471,
+          "y": 0.203
+        },
+        "bottom-jet-cap-b": {
+          "height": 103,
+          "largest_pixels": 0.2,
+          "object": "output.12.jet",
+          "offset": 0.011,
+          "photos": 2,
+          "x": 0.472,
+          "y": 0.219
+        },
+        "bottom-jet-cap-c": {
+          "height": 67,
+          "largest_pixels": 0.5,
+          "object": "output.12.jet",
+          "offset": 0.006,
+          "photos": 2,
+          "x": 0.475,
+          "y": 0.204
+        },
+        "left-spot-lamp-a": {
+          "height": 121,
+          "largest_pixels": 1.9,
+          "photos": 2,
+          "x": 0.222,
+          "y": 0.548
+        },
+        "left-spot-lamp-b": {
+          "agrees_with": "left-spot-lamp-a",
+          "height": 150,
+          "largest_pixels": 0.3,
+          "offset": 0.005,
+          "photos": 2,
+          "x": 0.217,
+          "y": 0.546
+        },
+        "left-spot-lamp-c": {
+          "agrees_with": "left-spot-lamp-a",
+          "height": 153,
+          "largest_pixels": 1.4,
+          "offset": 0.015,
+          "photos": 2,
+          "x": 0.208,
+          "y": 0.552
+        },
+        "left-spot-lamp-d": {
+          "agrees_with": "left-spot-lamp-a",
+          "height": 133,
+          "largest_pixels": 5.9,
+          "offset": 0.004,
+          "photos": 2,
+          "x": 0.221,
+          "y": 0.544
+        },
+        "left-spot-lamp-e": {
+          "agrees_with": "left-spot-lamp-a",
+          "height": 136,
+          "largest_pixels": 1.4,
+          "offset": 0.011,
+          "photos": 2,
+          "x": 0.213,
+          "y": 0.553
+        },
+        "lower-left-dome-a": {
+          "height": 95,
+          "largest_pixels": 3.2,
+          "object": "output.19.lower-left-flasher",
+          "offset": 0.004,
+          "photos": 2,
+          "x": 0.14,
+          "y": 0.566
+        },
+        "lower-left-dome-b": {
+          "height": 87,
+          "largest_pixels": 1.1,
+          "object": "output.19.lower-left-flasher",
+          "offset": 0.005,
+          "photos": 2,
+          "x": 0.139,
+          "y": 0.563
+        },
+        "lower-left-dome-c": {
+          "height": 110,
+          "largest_pixels": 0.3,
+          "object": "output.19.lower-left-flasher",
+          "offset": 0.011,
+          "photos": 2,
+          "x": 0.146,
+          "y": 0.567
+        },
+        "lower-left-dome-d": {
+          "height": 94,
+          "largest_pixels": 3.2,
+          "object": "output.19.lower-left-flasher",
+          "offset": 0.001,
+          "photos": 2,
+          "x": 0.137,
+          "y": 0.566
+        },
+        "lower-left-dome-e": {
+          "height": 97,
+          "largest_pixels": 2.5,
+          "object": "output.19.lower-left-flasher",
+          "offset": 0.002,
+          "photos": 2,
+          "x": 0.138,
+          "y": 0.567
+        },
+        "lower-right-dome-a": {
+          "height": 172,
+          "largest_pixels": 3.5,
+          "object": "output.21.lower-right-flasher",
+          "offset": 0.014,
+          "photos": 2,
+          "x": 0.888,
+          "y": 0.657
+        },
+        "lower-right-dome-b": {
+          "height": 188,
+          "largest_pixels": 4.5,
+          "object": "output.21.lower-right-flasher",
+          "offset": 0.02,
+          "photos": 2,
+          "x": 0.894,
+          "y": 0.656
+        },
+        "lower-right-dome-c": {
+          "height": 181,
+          "largest_pixels": 0.1,
+          "object": "output.21.lower-right-flasher",
+          "offset": 0.022,
+          "photos": 2,
+          "x": 0.897,
+          "y": 0.661
+        },
+        "ramp-opto-a": {
+          "height": 132,
+          "largest_pixels": 2.8,
+          "photos": 2,
+          "x": 0.157,
+          "y": 0.114
+        },
+        "ramp-opto-b": {
+          "agrees_with": "ramp-opto-a",
+          "height": 138,
+          "largest_pixels": 2.8,
+          "offset": 0.003,
+          "photos": 3,
+          "x": 0.16,
+          "y": 0.115
+        },
+        "right-jet-cap-a": {
+          "height": 67,
+          "largest_pixels": 0.4,
+          "object": "output.13.jet",
+          "offset": 0.006,
+          "photos": 2,
+          "x": 0.575,
+          "y": 0.12
+        },
+        "right-jet-cap-b": {
+          "height": 85,
+          "largest_pixels": 0.1,
+          "object": "output.13.jet",
+          "offset": 0.006,
+          "photos": 2,
+          "x": 0.575,
+          "y": 0.131
+        },
+        "right-jet-cap-c": {
+          "height": 66,
+          "largest_pixels": 0.8,
+          "object": "output.13.jet",
+          "offset": 0.003,
+          "photos": 2,
+          "x": 0.577,
+          "y": 0.122
+        },
+        "right-spot-lamp-a": {
+          "agrees_with": "right-spot-lamp-c",
+          "height": 219,
+          "largest_pixels": 4.1,
+          "offset": 0.018,
+          "photos": 2,
+          "x": 0.915,
+          "y": 0.544
+        },
+        "right-spot-lamp-b": {
+          "agrees_with": "right-spot-lamp-c",
+          "height": 186,
+          "largest_pixels": 6.2,
+          "offset": 0.016,
+          "photos": 2,
+          "x": 0.924,
+          "y": 0.515
+        },
+        "right-spot-lamp-c": {
+          "height": 221,
+          "largest_pixels": 3.2,
+          "photos": 2,
+          "x": 0.927,
+          "y": 0.53
+        },
+        "right-spot-lamp-e": {
+          "agrees_with": "right-spot-lamp-c",
+          "height": 205,
+          "largest_pixels": 0.8,
+          "offset": 0.016,
+          "photos": 2,
+          "x": 0.911,
+          "y": 0.527
+        },
+        "spinner-dome-a": {
+          "height": 153,
+          "largest_pixels": 1.7,
+          "object": "output.20.spinner-flasher",
+          "offset": 0.017,
+          "photos": 2,
+          "x": 0.819,
+          "y": 0.379
+        },
+        "spinner-dome-c": {
+          "height": 165,
+          "largest_pixels": 1.0,
+          "object": "output.20.spinner-flasher",
+          "offset": 0.017,
+          "photos": 2,
+          "x": 0.817,
+          "y": 0.382
+        },
+        "spinner-dome-d": {
+          "height": 157,
+          "largest_pixels": 0.4,
+          "object": "output.20.spinner-flasher",
+          "offset": 0.014,
+          "photos": 2,
+          "x": 0.821,
+          "y": 0.381
+        },
+        "spinner-dome-e": {
+          "height": 165,
+          "largest_pixels": 1.5,
+          "object": "output.20.spinner-flasher",
+          "offset": 0.015,
+          "photos": 2,
+          "x": 0.819,
+          "y": 0.384
+        },
+        "spinner-plate-a": {
+          "height": 63,
+          "largest_pixels": 1.3,
+          "object": "switch.115.candidate-1",
+          "offset": 0.008,
+          "photos": 2,
+          "x": 0.832,
+          "y": 0.363
+        },
+        "spinner-plate-c": {
+          "height": 42,
+          "largest_pixels": 5.0,
+          "object": "switch.115.candidate-1",
+          "offset": 0.001,
+          "photos": 2,
+          "x": 0.838,
+          "y": 0.355
+        },
+        "spinner-plate-d": {
+          "height": 41,
+          "largest_pixels": 1.5,
+          "object": "switch.115.candidate-1",
+          "offset": 0.002,
+          "photos": 2,
+          "x": 0.839,
+          "y": 0.356
+        },
+        "spinner-plate-e": {
+          "height": 51,
+          "largest_pixels": 2.0,
+          "object": "switch.115.candidate-1",
+          "offset": 0.003,
+          "photos": 2,
+          "x": 0.838,
+          "y": 0.359
+        },
+        "telephone-a": {
+          "agrees_with": "telephone-c",
+          "height": 154,
+          "largest_pixels": 0.2,
+          "offset": 0.016,
+          "photos": 2,
+          "x": 0.248,
+          "y": 0.207
+        },
+        "telephone-b": {
+          "agrees_with": "telephone-c",
+          "height": 158,
+          "largest_pixels": 0.2,
+          "offset": 0.01,
+          "photos": 2,
+          "x": 0.257,
+          "y": 0.212
+        },
+        "telephone-c": {
+          "height": 134,
+          "largest_pixels": 3.8,
+          "photos": 2,
+          "x": 0.263,
+          "y": 0.204
+        }
+      },
+      "photos": {
+        "photo-47": {
+          "controls": 27,
+          "largest_pixels": 6.3,
+          "rms_pixels": 3.1
+        },
+        "photo-579": {
+          "controls": 30,
+          "largest_pixels": 5.7,
+          "rms_pixels": 2.7
+        },
+        "photo-585": {
+          "controls": 32,
+          "largest_pixels": 6.0,
+          "rms_pixels": 3.1
+        },
+        "photo-586": {
+          "controls": 28,
+          "largest_pixels": 7.1,
+          "rms_pixels": 3.7
+        },
+        "photo-587": {
+          "controls": 30,
+          "largest_pixels": 6.0,
+          "rms_pixels": 3.1
+        },
+        "photo-601": {
+          "controls": 31,
+          "largest_pixels": 5.3,
+          "rms_pixels": 2.8
+        },
+        "photo-603": {
+          "controls": 31,
+          "largest_pixels": 6.3,
+          "rms_pixels": 3.4
+        },
+        "photo-779": {
+          "controls": 28,
+          "largest_pixels": 4.7,
+          "rms_pixels": 2.5
+        },
+        "photo-780": {
+          "controls": 26,
+          "largest_pixels": 5.8,
+          "rms_pixels": 2.1
+        },
+        "photo-782": {
+          "controls": 30,
+          "largest_pixels": 4.5,
+          "rms_pixels": 2.2
+        },
+        "photo-858": {
+          "controls": 30,
+          "largest_pixels": 6.5,
+          "rms_pixels": 3.0
+        },
+        "photo-862": {
+          "controls": 31,
+          "largest_pixels": 5.4,
+          "rms_pixels": 2.9
+        },
+        "photo-867": {
+          "controls": 27,
+          "largest_pixels": 5.5,
+          "rms_pixels": 2.6
+        },
+        "photo-947": {
+          "controls": 26,
+          "largest_pixels": 6.3,
+          "rms_pixels": 3.8
+        },
+        "photo-979": {
+          "controls": 29,
+          "largest_pixels": 5.4,
+          "rms_pixels": 2.5
+        },
+        "photo-980": {
+          "controls": 30,
+          "largest_pixels": 5.2,
+          "rms_pixels": 2.2
+        },
+        "photo-983": {
+          "controls": 29,
+          "largest_pixels": 5.3,
+          "rms_pixels": 3.1
+        }
+      },
+      "placement_offsets": {
+        "left-spot-lamp-a": 0.0,
+        "ramp-opto-a": 0.008,
+        "right-spot-lamp-c": 0.0,
+        "telephone-c": 0.0
+      },
+      "spreads": {
+        "lenses": {
+          "photo-47": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.746,
+            "shortest": 0.719
+          },
+          "photo-579": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.727,
+            "shortest": 0.691
+          },
+          "photo-585": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.82,
+            "shortest": 0.76
+          },
+          "photo-586": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.821,
+            "shortest": 0.778
+          },
+          "photo-587": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.822,
+            "shortest": 0.771
+          },
+          "photo-601": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.626,
+            "shortest": 0.583
+          },
+          "photo-603": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.666,
+            "shortest": 0.613
+          },
+          "photo-779": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.656,
+            "shortest": 0.626
+          },
+          "photo-780": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.619,
+            "shortest": 0.587
+          },
+          "photo-782": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.647,
+            "shortest": 0.618
+          },
+          "photo-858": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.673,
+            "shortest": 0.631
+          },
+          "photo-862": {
+            "ended_by": [
+              "edge",
+              "controls"
+            ],
+            "longest": 0.659,
+            "shortest": 0.5
+          },
+          "photo-867": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.691,
+            "shortest": 0.644
+          },
+          "photo-947": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.662,
+            "shortest": 0.591
+          },
+          "photo-979": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.699,
+            "shortest": 0.674
+          },
+          "photo-980": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.749,
+            "shortest": 0.728
+          },
+          "photo-983": {
+            "ended_by": [
+              "controls",
+              "controls"
+            ],
+            "longest": 0.702,
+            "shortest": 0.668
+          }
+        },
+        "parts": {
+          "bottom-jet-cap-a": {
+            "height": 76,
+            "highest": 84,
+            "lowest": 60,
+            "mixed": 0.012,
+            "read_error_pixels": 2.2,
+            "read_twice": true,
+            "worst": 0.019,
+            "x": 0.471,
+            "y": 0.203
+          },
+          "bottom-jet-cap-b": {
+            "height": 103,
+            "highest": 113,
+            "lowest": 83,
+            "mixed": 0.017,
+            "read_error_pixels": 1.3,
+            "read_twice": true,
+            "worst": 0.027,
+            "x": 0.472,
+            "y": 0.219
+          },
+          "bottom-jet-cap-c": {
+            "height": 67,
+            "highest": 75,
+            "lowest": 61,
+            "mixed": 0.009,
+            "read_error_pixels": 1.0,
+            "read_twice": true,
+            "worst": 0.009,
+            "x": 0.475,
+            "y": 0.204
+          },
+          "left-spot-lamp-a": {
+            "height": 121,
+            "highest": 141,
+            "lowest": 115,
+            "mixed": 0.007,
+            "read_error_pixels": 1.3,
+            "read_twice": true,
+            "worst": 0.009,
+            "x": 0.222,
+            "y": 0.548
+          },
+          "left-spot-lamp-b": {
+            "apart_mixed": 0.022,
+            "apart_worst": 0.035,
+            "height": 150,
+            "highest": 172,
+            "lowest": 128,
+            "mixed": 0.011,
+            "read_error_pixels": 6.5,
+            "read_twice": true,
+            "worst": 0.024,
+            "x": 0.217,
+            "y": 0.546
+          },
+          "left-spot-lamp-c": {
+            "apart_mixed": 0.022,
+            "apart_worst": 0.025,
+            "height": 153,
+            "highest": 164,
+            "lowest": 144,
+            "mixed": 0.004,
+            "read_error_pixels": 2.5,
+            "read_twice": true,
+            "worst": 0.006,
+            "x": 0.208,
+            "y": 0.552
+          },
+          "left-spot-lamp-d": {
+            "apart_mixed": 0.012,
+            "apart_worst": 0.018,
+            "height": 133,
+            "highest": 138,
+            "lowest": 130,
+            "mixed": 0.002,
+            "read_error_pixels": 6.4,
+            "read_twice": true,
+            "worst": 0.006,
+            "x": 0.221,
+            "y": 0.544
+          },
+          "left-spot-lamp-e": {
+            "apart_mixed": 0.016,
+            "apart_worst": 0.02,
+            "height": 136,
+            "highest": 151,
+            "lowest": 130,
+            "mixed": 0.006,
+            "read_error_pixels": 2.7,
+            "read_twice": true,
+            "worst": 0.006,
+            "x": 0.213,
+            "y": 0.553
+          },
+          "lower-left-dome-a": {
+            "height": 95,
+            "highest": 106,
+            "lowest": 85,
+            "mixed": 0.008,
+            "read_error_pixels": 1.3,
+            "read_twice": true,
+            "worst": 0.013,
+            "x": 0.14,
+            "y": 0.566
+          },
+          "lower-left-dome-b": {
+            "height": 87,
+            "highest": 97,
+            "lowest": 76,
+            "mixed": 0.008,
+            "read_error_pixels": 2.2,
+            "read_twice": true,
+            "worst": 0.012,
+            "x": 0.139,
+            "y": 0.563
+          },
+          "lower-left-dome-c": {
+            "height": 110,
+            "highest": 117,
+            "lowest": 99,
+            "mixed": 0.013,
+            "read_error_pixels": 2.2,
+            "read_twice": true,
+            "worst": 0.016,
+            "x": 0.146,
+            "y": 0.567
+          },
+          "lower-left-dome-d": {
+            "height": 94,
+            "highest": 98,
+            "lowest": 92,
+            "mixed": 0.004,
+            "read_error_pixels": 2.6,
+            "read_twice": true,
+            "worst": 0.004,
+            "x": 0.137,
+            "y": 0.566
+          },
+          "lower-left-dome-e": {
+            "height": 97,
+            "highest": 105,
+            "lowest": 90,
+            "mixed": 0.005,
+            "read_error_pixels": 1.2,
+            "read_twice": true,
+            "worst": 0.007,
+            "x": 0.138,
+            "y": 0.567
+          },
+          "lower-right-dome-a": {
+            "height": 172,
+            "highest": 205,
+            "lowest": 146,
+            "mixed": 0.026,
+            "read_error_pixels": 1.3,
+            "read_twice": true,
+            "worst": 0.027,
+            "x": 0.888,
+            "y": 0.657
+          },
+          "lower-right-dome-b": {
+            "height": 188,
+            "highest": 208,
+            "lowest": 171,
+            "mixed": 0.028,
+            "read_error_pixels": 5.7,
+            "read_twice": true,
+            "worst": 0.04,
+            "x": 0.894,
+            "y": 0.656
+          },
+          "lower-right-dome-c": {
+            "height": 181,
+            "highest": 205,
+            "lowest": 157,
+            "mixed": 0.035,
+            "read_error_pixels": 4.2,
+            "read_twice": true,
+            "worst": 0.037,
+            "x": 0.897,
+            "y": 0.661
+          },
+          "ramp-opto-a": {
+            "height": 132,
+            "highest": 182,
+            "lowest": 7,
+            "mixed": 0.079,
+            "read_error_pixels": 12.7,
+            "read_twice": true,
+            "worst": 0.211,
+            "x": 0.157,
+            "y": 0.114
+          },
+          "ramp-opto-b": {
+            "apart_mixed": 0.112,
+            "apart_worst": 0.306,
+            "height": 138,
+            "highest": 178,
+            "lowest": 81,
+            "mixed": 0.04,
+            "read_error_pixels": 13.8,
+            "read_twice": true,
+            "worst": 0.113,
+            "x": 0.16,
+            "y": 0.115
+          },
+          "right-jet-cap-a": {
+            "height": 67,
+            "highest": 71,
+            "lowest": 51,
+            "mixed": 0.013,
+            "read_error_pixels": 1.3,
+            "read_twice": true,
+            "worst": 0.017,
+            "x": 0.575,
+            "y": 0.12
+          },
+          "right-jet-cap-b": {
+            "height": 85,
+            "highest": 95,
+            "lowest": 62,
+            "mixed": 0.013,
+            "read_error_pixels": 1.1,
+            "read_twice": true,
+            "worst": 0.021,
+            "x": 0.575,
+            "y": 0.131
+          },
+          "right-jet-cap-c": {
+            "height": 66,
+            "highest": 72,
+            "lowest": 59,
+            "mixed": 0.007,
+            "read_error_pixels": 1.0,
+            "read_twice": true,
+            "worst": 0.007,
+            "x": 0.577,
+            "y": 0.122
+          },
+          "right-spot-lamp-a": {
+            "apart_mixed": 0.049,
+            "apart_worst": 0.086,
+            "height": 219,
+            "highest": 268,
+            "lowest": 172,
+            "mixed": 0.026,
+            "read_error_pixels": 9.1,
+            "read_twice": true,
+            "worst": 0.06,
+            "x": 0.915,
+            "y": 0.544
+          },
+          "right-spot-lamp-b": {
+            "apart_mixed": 0.028,
+            "apart_worst": 0.037,
+            "height": 186,
+            "highest": 197,
+            "lowest": 169,
+            "mixed": 0.012,
+            "read_error_pixels": 5.9,
+            "read_twice": true,
+            "worst": 0.022,
+            "x": 0.924,
+            "y": 0.515
+          },
+          "right-spot-lamp-c": {
+            "height": 221,
+            "highest": 234,
+            "lowest": 213,
+            "mixed": 0.008,
+            "read_error_pixels": 2.4,
+            "read_twice": true,
+            "worst": 0.01,
+            "x": 0.927,
+            "y": 0.53
+          },
+          "right-spot-lamp-e": {
+            "apart_mixed": 0.029,
+            "apart_worst": 0.05,
+            "height": 205,
+            "highest": 225,
+            "lowest": 190,
+            "mixed": 0.011,
+            "read_error_pixels": 13.4,
+            "read_twice": true,
+            "worst": 0.028,
+            "x": 0.911,
+            "y": 0.527
+          },
+          "spinner-dome-a": {
+            "height": 153,
+            "highest": 170,
+            "lowest": 144,
+            "mixed": 0.022,
+            "read_error_pixels": 1.4,
+            "read_twice": true,
+            "worst": 0.025,
+            "x": 0.819,
+            "y": 0.379
+          },
+          "spinner-dome-c": {
+            "height": 165,
+            "highest": 171,
+            "lowest": 159,
+            "mixed": 0.02,
+            "read_error_pixels": 2.1,
+            "read_twice": true,
+            "worst": 0.023,
+            "x": 0.817,
+            "y": 0.382
+          },
+          "spinner-dome-d": {
+            "height": 157,
+            "highest": 157,
+            "lowest": 155,
+            "mixed": 0.016,
+            "read_error_pixels": 1.3,
+            "read_twice": true,
+            "worst": 0.017,
+            "x": 0.821,
+            "y": 0.381
+          },
+          "spinner-dome-e": {
+            "height": 165,
+            "highest": 172,
+            "lowest": 162,
+            "mixed": 0.019,
+            "read_error_pixels": 1.3,
+            "read_twice": true,
+            "worst": 0.02,
+            "x": 0.819,
+            "y": 0.384
+          },
+          "spinner-plate-a": {
+            "height": 63,
+            "highest": 81,
+            "lowest": 38,
+            "mixed": 0.018,
+            "read_error_pixels": 1.4,
+            "read_twice": true,
+            "worst": 0.028,
+            "x": 0.832,
+            "y": 0.363
+          },
+          "spinner-plate-c": {
+            "height": 42,
+            "highest": 52,
+            "lowest": 36,
+            "mixed": 0.005,
+            "read_error_pixels": 8.8,
+            "read_twice": true,
+            "worst": 0.029,
+            "x": 0.838,
+            "y": 0.355
+          },
+          "spinner-plate-d": {
+            "height": 41,
+            "highest": 43,
+            "lowest": 40,
+            "mixed": 0.004,
+            "read_error_pixels": 1.0,
+            "read_twice": true,
+            "worst": 0.005,
+            "x": 0.839,
+            "y": 0.356
+          },
+          "spinner-plate-e": {
+            "height": 51,
+            "highest": 59,
+            "lowest": 37,
+            "mixed": 0.007,
+            "read_error_pixels": 2.5,
+            "read_twice": true,
+            "worst": 0.015,
+            "x": 0.838,
+            "y": 0.359
+          },
+          "telephone-a": {
+            "apart_mixed": 0.023,
+            "apart_worst": 0.028,
+            "height": 154,
+            "highest": 163,
+            "lowest": 140,
+            "mixed": 0.008,
+            "read_error_pixels": 1.0,
+            "read_twice": true,
+            "worst": 0.012,
+            "x": 0.248,
+            "y": 0.207
+          },
+          "telephone-b": {
+            "apart_mixed": 0.02,
+            "apart_worst": 0.027,
+            "height": 158,
+            "highest": 171,
+            "lowest": 150,
+            "mixed": 0.008,
+            "read_error_pixels": 1.3,
+            "read_twice": true,
+            "worst": 0.016,
+            "x": 0.257,
+            "y": 0.212
+          },
+          "telephone-c": {
+            "height": 134,
+            "highest": 147,
+            "lowest": 124,
+            "mixed": 0.007,
+            "read_error_pixels": 1.3,
+            "read_twice": true,
+            "worst": 0.007,
+            "x": 0.263,
+            "y": 0.204
+          }
+        }
+      }
+    },
+    "below": {
+      "limit": 0.03,
+      "parts": {
+        "left hole opto": {
+          "height": 10,
+          "largest_pixels": 12.4,
+          "photos": 5,
+          "x": 0.349,
+          "y": 0.224
+        },
+        "lift switch": {
+          "height": 33,
+          "largest_pixels": 11.9,
+          "photos": 4,
+          "x": 0.678,
+          "y": 0.301
+        },
+        "ramp down coil": {
+          "height": -65,
+          "largest_pixels": 21.1,
+          "photos": 5,
+          "x": 0.685,
+          "y": 0.297
+        },
+        "ramp up coil": {
+          "height": -30,
+          "largest_pixels": 14.2,
+          "photos": 5,
+          "x": 0.635,
+          "y": 0.293
+        }
+      },
+      "photos": {
+        "underside-11": {
+          "controls": 14,
+          "largest_pixels": 7.8,
+          "rms_pixels": 4.0
+        },
+        "underside-464": {
+          "controls": 16,
+          "largest_pixels": 14.9,
+          "rms_pixels": 6.7
+        },
+        "underside-80": {
+          "controls": 22,
+          "largest_pixels": 19.1,
+          "rms_pixels": 8.3
+        },
+        "underside-913": {
+          "controls": 21,
+          "largest_pixels": 10.3,
+          "rms_pixels": 5.3
+        },
+        "underside-990": {
+          "controls": 15,
+          "largest_pixels": 5.3,
+          "rms_pixels": 2.7
+        }
+      },
+      "placement_offsets": {
+        "left hole opto": 0.0,
+        "lift switch": 0.0,
+        "ramp down coil": 0.0,
+        "ramp up coil": 0.0
+      },
+      "spreads": {
+        "lenses": {
+          "underside-11": {
+            "ended_by": [
+              "edge",
+              "controls"
+            ],
+            "longest": 1.148,
+            "shortest": 0.5
+          },
+          "underside-464": {
+            "ended_by": [
+              "edge",
+              "controls"
+            ],
+            "longest": 1.338,
+            "shortest": 0.5
+          },
+          "underside-80": {
+            "ended_by": [
+              "controls",
+              "edge"
+            ],
+            "longest": 3.0,
+            "shortest": 1.54
+          },
+          "underside-913": {
+            "ended_by": [
+              "edge",
+              "edge"
+            ],
+            "longest": 3.0,
+            "shortest": 0.5
+          },
+          "underside-990": {
+            "ended_by": [
+              "edge",
+              "controls"
+            ],
+            "longest": 1.339,
+            "shortest": 0.5
+          }
+        },
+        "parts": {
+          "left hole opto": {
+            "height": 10,
+            "highest": 31,
+            "lowest": -62,
+            "mixed": 0.018,
+            "read_error_pixels": 4.7,
+            "read_twice": true,
+            "worst": 0.022,
+            "x": 0.349,
+            "y": 0.224
+          },
+          "lift switch": {
+            "height": 33,
+            "highest": 50,
+            "lowest": -45,
+            "mixed": 0.017,
+            "read_error_pixels": 4.8,
+            "read_twice": true,
+            "worst": 0.022,
+            "x": 0.678,
+            "y": 0.301
+          },
+          "ramp down coil": {
+            "height": -65,
+            "highest": -8,
+            "lowest": -131,
+            "mixed": 0.018,
+            "read_error_pixels": 3.3,
+            "read_twice": true,
+            "worst": 0.022,
+            "x": 0.685,
+            "y": 0.297
+          },
+          "ramp up coil": {
+            "height": -30,
+            "highest": 4,
+            "lowest": -101,
+            "mixed": 0.018,
+            "read_error_pixels": 1.6,
+            "read_twice": true,
+            "worst": 0.019,
+            "x": 0.635,
+            "y": 0.293
+          }
+        }
+      }
+    },
+    "trough": {
+      "limit": 0.03,
+      "parts": {
+        "trough board corners": {
+          "height": 0,
+          "largest_pixels": 19.5,
+          "photos": 4,
+          "x": 0.559,
+          "y": 0.947
+        },
+        "trough screw 1": {
+          "height": 0,
+          "largest_pixels": 9.6,
+          "photos": 4,
+          "x": 0.563,
+          "y": 0.908
+        },
+        "trough screw 2": {
+          "height": 0,
+          "largest_pixels": 8.7,
+          "photos": 3,
+          "x": 0.659,
+          "y": 0.886
+        },
+        "trough screw 3": {
+          "height": -1,
+          "largest_pixels": 5.0,
+          "photos": 3,
+          "x": 0.755,
+          "y": 0.867
+        },
+        "trough slot end": {
+          "height": 0,
+          "largest_pixels": 9.9,
+          "photos": 4,
+          "x": 0.541,
+          "y": 0.946
+        }
+      },
+      "photos": {
+        "underside-464": {
+          "controls": 27,
+          "largest_pixels": 15.1,
+          "rms_pixels": 5.6
+        },
+        "underside-80": {
+          "controls": 30,
+          "largest_pixels": 18.6,
+          "rms_pixels": 7.7
+        },
+        "underside-913": {
+          "controls": 32,
+          "largest_pixels": 13.1,
+          "rms_pixels": 4.8
+        },
+        "underside-990": {
+          "controls": 24,
+          "largest_pixels": 6.9,
+          "rms_pixels": 3.0
+        }
+      },
+      "placement_offsets": {},
+      "spreads": {
+        "lenses": {
+          "underside-464": {
+            "ended_by": [
+              "edge",
+              "controls"
+            ],
+            "longest": 1.089,
+            "shortest": 0.5
+          },
+          "underside-80": {
+            "ended_by": [
+              "edge",
+              "edge"
+            ],
+            "longest": 3.0,
+            "shortest": 0.5
+          },
+          "underside-913": {
+            "ended_by": [
+              "edge",
+              "controls"
+            ],
+            "longest": 2.422,
+            "shortest": 0.5
+          },
+          "underside-990": {
+            "ended_by": [
+              "edge",
+              "controls"
+            ],
+            "longest": 0.606,
+            "shortest": 0.5
+          }
+        },
+        "parts": {
+          "trough board corners": {
+            "height": -18,
+            "highest": 31,
+            "lowest": -71,
+            "mixed": 0.018,
+            "read_error_pixels": 1.0,
+            "read_twice": false,
+            "worst": 0.019,
+            "x": 0.56,
+            "y": 0.945
+          },
+          "trough screw 1": {
+            "height": -6,
+            "highest": 26,
+            "lowest": -48,
+            "mixed": 0.013,
+            "read_error_pixels": 1.0,
+            "read_twice": false,
+            "worst": 0.014,
+            "x": 0.564,
+            "y": 0.909
+          },
+          "trough screw 2": {
+            "height": -50,
+            "highest": 72,
+            "lowest": -95,
+            "mixed": 0.036,
+            "read_error_pixels": 1.0,
+            "read_twice": false,
+            "worst": 0.038,
+            "x": 0.655,
+            "y": 0.875
+          },
+          "trough screw 3": {
+            "height": -8,
+            "highest": 140,
+            "lowest": -136,
+            "mixed": 0.032,
+            "read_error_pixels": 1.0,
+            "read_twice": false,
+            "worst": 0.036,
+            "x": 0.757,
+            "y": 0.87
+          },
+          "trough slot end": {
+            "height": -9,
+            "highest": 22,
+            "lowest": -45,
+            "mixed": 0.012,
+            "read_error_pixels": 1.0,
+            "read_twice": false,
+            "worst": 0.014,
+            "x": 0.542,
+            "y": 0.946
+          }
+        }
+      }
+    }
+  },
+  "photo_register": {
+    "limit": 0.02,
+    "pages": {
+      "photo-283": {
+        "controls": 122,
+        "leave_one_out_max": 0.0057,
+        "residual_max": 0.0056
+      },
+      "photo-477": {
+        "controls": 44,
+        "leave_one_out_max": 0.0038,
+        "residual_max": 0.0035
+      },
+      "photo-511": {
+        "controls": 46,
+        "leave_one_out_max": 0.0044,
+        "residual_max": 0.0041
+      },
+      "table-picture": {
+        "controls": 0
+      },
+      "underside-464": {
+        "controls": 16,
+        "leave_one_out_max": 0.0166,
+        "residual_max": 0.009
+      },
+      "underside-611": {
+        "controls": 19,
+        "leave_one_out_max": 0.0141,
+        "residual_max": 0.0063
+      },
+      "underside-80": {
+        "controls": 22,
+        "leave_one_out_max": 0.0429,
+        "residual_max": 0.0081
+      },
+      "underside-913": {
+        "controls": 21,
+        "leave_one_out_max": 0.013,
+        "residual_max": 0.008
+      }
+    },
+    "positions": {
+      "drain opening": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "photo-283"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "cutout 547-939",
+        "x": 0.547,
+        "y": 0.939
+      },
+      "feed opening, front corner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0111,
+            "page": "photo-511"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0114,
+            "page": "photo-477"
+          }
+        ],
+        "enclosed": true,
+        "page": "photo-283",
+        "read": "cutout 105 corner 4",
+        "x": 0.792,
+        "y": 0.899
+      },
+      "feed opening, right corner": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "photo-511"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "photo-477"
+          }
+        ],
+        "enclosed": false,
+        "page": "photo-283",
+        "read": "cutout 105 corner 3",
+        "x": 0.908,
+        "y": 0.878
+      },
+      "left sling switch, front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "photo-283"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "underside-464"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0105,
+            "page": "underside-611"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "underside-913"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "hole 242-750",
+        "x": 0.242,
+        "y": 0.75
+      },
+      "left sling switch, rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "photo-283"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "underside-464"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0053,
+            "page": "underside-80"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0037,
+            "page": "underside-913"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "hole 214-711",
+        "x": 0.214,
+        "y": 0.711
+      },
+      "open socket hole A": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "photo-283"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "photo-511"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "hole 362-271",
+        "x": 0.362,
+        "y": 0.271
+      },
+      "open socket hole B": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "photo-283"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "photo-511"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "hole 391-280",
+        "x": 0.391,
+        "y": 0.28
+      },
+      "right sling switch, front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "photo-283"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0064,
+            "page": "underside-913"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "hole 671-750",
+        "x": 0.671,
+        "y": 0.75
+      },
+      "right sling switch, rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "photo-283"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0058,
+            "page": "underside-464"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0078,
+            "page": "underside-611"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0028,
+            "page": "underside-80"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "underside-913"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "hole 701-709",
+        "x": 0.701,
+        "y": 0.709
+      }
+    }
+  },
+  "placement_count": 192,
+  "retired_placements": [
+    "lamp.83.candidate-1",
+    "lamp.84.candidate-1",
+    "output.01.trough",
+    "output.02.auto-plunger",
+    "output.05.ramp-down",
+    "output.14.factory-drawing",
+    "output.16.ramp-up",
+    "switch.31.trough",
+    "switch.32.trough",
+    "switch.33.trough",
+    "switch.34.trough",
+    "switch.35.trough",
+    "switch.37.factory-drawing",
+    "switch.41.candidate-1",
+    "switch.61.left-sling",
+    "switch.62.right-sling",
+    "switch.74.up-down-ramp"
   ],
-  "spatial_seed_sha256": "e6c9f386a0e7b420893cd4736b89236ef3e25c68b36067ca4b743508588bd885",
+  "script_sha256": "034fe6483660fbc9516aa15a4727d8dc6da0cfb3db0321b0c1357523967ccd44",
+  "seeds": {
+    "tools/seeds/bally/who-dunnit-1995-callouts.json": "f938fdfcf5a556c0f209310c7791723d44f780c242280830391cb1225228d3db",
+    "tools/seeds/bally/who-dunnit-1995-cameras.json": "6ab8d32844204e339470a54da0d58e0ac96facdafe89b3b27ce8aa5715ca2e43",
+    "tools/seeds/bally/who-dunnit-1995-geometry.json": "4ece3a02cc9b7b579c062a79a0b8d3c3fc73cfc71de691c77d1897bfccc18035",
+    "tools/seeds/bally/who-dunnit-1995-gi-candidates.json": "feb5185273d8f36596e75ec7753a4ff1a1d962a001005593c8b14bc38ae999d1",
+    "tools/seeds/bally/who-dunnit-1995-photo-register.json": "1a0fed8bf3cc601b7973ad8b5503a405878252d936f924f8de2ce4f7652455ce",
+    "tools/seeds/bally/who-dunnit-1995-spatial.json": "e6c9f386a0e7b420893cd4736b89236ef3e25c68b36067ca4b743508588bd885",
+    "tools/seeds/bally/who-dunnit-1995-trough-cameras.json": "4ef8c7239529a933c80c21f916816dc02ce55576bc28992e0bb03e732226e4d9",
+    "tools/seeds/bally/who-dunnit-1995-underside-cameras.json": "02ec739d580929c9f11f9ad64e6e8ddca6b7d57eebd124cd4c8a05f881fd13cf"
+  },
+  "status": "partial",
   "table_sha256": "a0f18c07f98ec7dce96cc030eb11af11a0c28d0d1cffb5390744067b9221e2a9",
-  "transform": "x=object_x/953; y=object_y/2128; player view, rear y=0, apron y=1; values rounded to six decimals",
-  "unresolved_geometry": [
-    "No complete factory G.I. socket census or backbox/cabinet bulb coordinates. G.I. table locations remain candidate without J120/J121 destination corroboration; PDF 158–159 omits J112–J127 connector-list entries.",
-    "Hidden trough optos, reel indexes, bank/ramp limit contacts, coil bodies and flipper E.O.S. contacts have only whole-mechanism or output-effect projections.",
-    "Switch 41's invisible subway trigger sits about 40 VPU and flasher 20's Flasherbase5 dome about 60 VPU from the parts their PDF 127/129 leaders mark; neither is re-placed from a single leader reading.",
-    "One derivative VPX lineage and manual diagrams do not establish all physical centres or prototype geometry."
-  ],
+  "transform": "x=object_x/953; y=object_y/2128; player view, rear y=0, apron y=1; table objects have at most six decimals and measured places three",
   "version": 1,
   "without_placements": [],
   "world_obj_sha256": "6944ef38afdaed9242ec10f4276d1129f96f48f936fa2beb4f9236aba2025450"

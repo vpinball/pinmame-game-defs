@@ -1,0 +1,331 @@
+{
+  "driver_ids": [
+    "wd_048r"
+  ],
+  "extractor": {
+    "id": "tools/who_dunnit_runtime.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.who-dunnit.1995"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game wd_048r --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 60 --scenario tools/harness-scenarios/wpc-security/<scenario>.json --dmd-dir <external-dmd-dir> --output <external-run.json>. The same six tests as with wd_12. The prototype's menu may need more key presses to reach them.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "wd_048r",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "WHO DUNNIT / 50044 REV. 0.48R",
+          "label": "Enter 2 (game revision)",
+          "nonzero_pixels": 332,
+          "pixel_sha256": "afe1c42f951d6cab2d9d8017c0a2a99354d77098daa8e5b4d8d91fe0f2249e66"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "switch-edges-sweep: every step drives the same solenoids, lamps and G.I. strings as with wd_12, give or take a pulse that falls on the edge between two steps. 150 of the 152 frames that the wd_12 evidence reads are the same pixel for pixel. The rest differ only in how far the blinking name has faded, or in which of two edges came last: at '112 -> 1' it reads 'R. FLIPPER EOS. / T.1 LAST SW F1 / BLK-GRN ORN'; at '112 -> 0' it reads 'SWITCH EDGES / T.1 LAST SW F1 / BLK-GRN ORN'.",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "solenoid-test: every step drives the same solenoids, lamps and G.I. strings as with wd_12, give or take a pulse that falls on the edge between two steps. 17 of the 18 frames that the wd_12 evidence reads are the same pixel for pixel. The rest differ only in how far the blinking name has faded, or in which of two edges came last: at 'T.4 step 15, frame 3' it reads 'UP DOWN POST / T.4 36 REPEAT / ORN-GRY RED-GRY'.",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "flasher-test: every step drives the same solenoids, lamps and G.I. strings as with wd_12, give or take a pulse that falls on the edge between two steps. 8 of the 9 frames that the wd_12 evidence reads are the same pixel for pixel. The rest differ only in how far the blinking name has faded, or in which of two edges came last: at 'T.5 step 6, frame 3' it reads '1FL PHONE / T.5 14 REPEAT / BRN-BLU RED-WHT'.",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "gi-test: every step drives the same solenoids, lamps and G.I. strings as with wd_12, give or take a pulse that falls on the edge between two steps. 6 of the 6 frames that the wd_12 evidence reads are the same pixel for pixel.",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "single-lamps: every step drives the same solenoids, lamps and G.I. strings as with wd_12, give or take a pulse that falls on the edge between two steps. 64 of the 64 frames that the wd_12 evidence reads are the same pixel for pixel.",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "flipper-coil-test: every step drives the same solenoids, lamps and G.I. strings as with wd_12, give or take a pulse that falls on the edge between two steps. 4 of the 4 frames that the wd_12 evidence reads are the same pixel for pixel.",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 166,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "switch-edges-sweep",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_048r-switch-edges-sweep/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/wd-048r-switch-edges-sweep.json",
+        "scenario_sha256": "9fed89c568bdd784fd9ea62e98b7bf66e28de363035b625a0f86f048a8c9bc41",
+        "self_test_pulses": 0,
+        "sha256": "806e694d5ed97af0cac667f3eca6fe9b1e2670517060241eb59a8cc9cf9f6e7f",
+        "snapshot_count": 167,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118
+        ]
+      },
+      {
+        "action_count": 70,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_048r-solenoid-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/wd-048r-solenoid-test.json",
+        "scenario_sha256": "3ad9c92618deb9062107b1e99abbc064a2556a86d89b91ce6ce300478d740102",
+        "self_test_pulses": 0,
+        "sha256": "f9113faf615b2c9695b2218d4bbbb6e276a4d5b914d86c577c07fa031b911a5c",
+        "snapshot_count": 71,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      },
+      {
+        "action_count": 44,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "flasher-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_048r-flasher-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/wd-048r-flasher-test.json",
+        "scenario_sha256": "c6bc297eb8315fa30df233442c400ed57e80e363455043bbeee1cfb44570cc40",
+        "self_test_pulses": 0,
+        "sha256": "4e538ddd2827270225b9d678308a5ce70e5e83d923a6bd7f68948a32d543dd36",
+        "snapshot_count": 45,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      },
+      {
+        "action_count": 171,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "gi-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_048r-gi-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/wd-048r-gi-test.json",
+        "scenario_sha256": "f08b23ed19c0e483d85c5bc4b950cb8b3deb8b4d415216f75f40f21046255ee1",
+        "self_test_pulses": 0,
+        "sha256": "fa85b5ac5053b551ce848d4ab0b065a6530b70461d3c72d7b86deec906319899",
+        "snapshot_count": 172,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      },
+      {
+        "action_count": 154,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "single-lamps",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_048r-single-lamps/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/wd-048r-single-lamps.json",
+        "scenario_sha256": "4fa148071eb41211744d8bab2f8d8dc341f4dce1f199d73d86193e615f83a2b3",
+        "self_test_pulses": 0,
+        "sha256": "0a9d6786eb563be7434b5db4bfd5a6c8dd624a185791426ac76c4a64330362cf",
+        "snapshot_count": 155,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      },
+      {
+        "action_count": 45,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "flipper-coil-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_048r-flipper-coil-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/wd-048r-flipper-coil-test.json",
+        "scenario_sha256": "0442f9218eac33b1cd44ea8de396a994d532cc5f7d26ca977c34002b0e6035d5",
+        "self_test_pulses": 0,
+        "sha256": "2b29bb98acb98f310032a0586e4bb2380ac52051d4e864061ffd1d9a2b272f71",
+        "snapshot_count": 46,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "0eb6d2ed1cc7709bf72448cb492d5c482480138cb3db5e96d1b544b0362e4698"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM library; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Every interpreted_text is the visual reading of the retained frame with that pixel SHA-256. Each run directory holds the trace, the scenario, the frames and the isolated state, sealed by its manifest: wd_048r-switch-edges-sweep 44a8002ce823e9ed739731b87304a9f1a1871093d3341f65919d9c8050cbfbbe, wd_048r-solenoid-test 38fb26328cdaed36b3af02a70d18804c4d2194916f704edab2c4e615506316ab, wd_048r-flasher-test 41e4a58de881ee251a3dbbe42807e5e738f8d296a3f94979e7d883186f263c20, wd_048r-gi-test 73fab96ebfd43eaa9b1fefeab1a08293cf5be92a25dac6c8df9cf7df51e74ff5, wd_048r-single-lamps b04114c10805165efc794789eed957304cdb71dac8451cdb8c33d1026830d50a, wd_048r-flipper-coil-test 5f421efff54a0255ce7582c42e64168a421af0b15d4d4994fd08ab3974e71026. The source digest is the SHA-256 of these names and manifests, one pair per line.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "d9bbb095b93c9b2e005e23b7ebf6f53d73589f4f5f23343a8b0b75b39e9c6d52"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

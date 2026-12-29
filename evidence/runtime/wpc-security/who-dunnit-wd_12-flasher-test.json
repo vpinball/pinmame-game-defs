@@ -1,0 +1,288 @@
+{
+  "driver_ids": [
+    "wd_12"
+  ],
+  "extractor": {
+    "id": "tools/who_dunnit_runtime.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.who-dunnit.1995"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game wd_12 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 60 --scenario tools/harness-scenarios/wpc-security/wd-flasher-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Up steps the test on; the ROM pulses the flashers on display.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "wd_12",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "WHO DUNNIT / 50044 REV. 1.2",
+          "label": "Enter 1 (game identification)",
+          "nonzero_pixels": 292,
+          "pixel_sha256": "2dc296ebbe690c178843f9868990f797e0980bd875e3a1d1e6c55b709897c425"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "1FL PHONE / T.5 14 REPEAT / BRN-BLU RED-WHT",
+          "label": "Enter (start T.5 FLASHER TEST)",
+          "nonzero_pixels": 480,
+          "pixel_sha256": "939f26bf98fe2960194fa4e03610207eec3a5e25abf166aa1158cb3b2285cad6"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "2 FLS BACK / T.5 17 REPEAT / BLK-BRN RED-WHT",
+          "label": "T.5 step 1",
+          "nonzero_pixels": 478,
+          "pixel_sha256": "48fb87d827bdb70e195feffb7c626c59573be86c9241bcba3e0882642afb0f3f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "1 FL AUTOFIRE / T.5 18 REPEAT / BLK-RED RED-WHT",
+          "label": "T.5 step 2",
+          "nonzero_pixels": 519,
+          "pixel_sha256": "23b83e51b02a8a29215e0243c9f1f38d167aab570ee433abc26962a5a1f6d876"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "1 FL LOW LEFT / T.5 19 REPEAT / BLK-ORN RED-WHT",
+          "label": "T.5 step 3",
+          "nonzero_pixels": 492,
+          "pixel_sha256": "2a24681389076988de9e428eb8b4a946896a3a8164855863afbd0b6187a5c1a6"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "1 FL SPINNER / T.5 20 REPEAT / BLK-YEL RED-WHT",
+          "label": "T.5 step 4",
+          "nonzero_pixels": 498,
+          "pixel_sha256": "382e14c02dd62dcde5f2e05368f7fb102e2a0b239fcf9a3650af56370adbcee1"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "1 FL LOW RIGHT / T.5 21 REPEAT / BLU-GRN RED-WHT",
+          "label": "T.5 step 5",
+          "nonzero_pixels": 512,
+          "pixel_sha256": "5d9e23c47b431edbd97114b350c61c90e731d130491793e157e8b65988d8106f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "1FL PHONE / T.5 14 REPEAT / BRN-BLU RED-WHT",
+          "label": "T.5 step 6, frame 3",
+          "nonzero_pixels": 480,
+          "pixel_sha256": "939f26bf98fe2960194fa4e03610207eec3a5e25abf166aa1158cb3b2285cad6"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "2 FLS BACK / T.5 17 REPEAT / BLK-BRN RED-WHT",
+          "label": "T.5 step 7",
+          "nonzero_pixels": 478,
+          "pixel_sha256": "48fb87d827bdb70e195feffb7c626c59573be86c9241bcba3e0882642afb0f3f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "1 FL AUTOFIRE / T.5 18 REPEAT / BLK-RED RED-WHT",
+          "label": "T.5 step 8",
+          "nonzero_pixels": 519,
+          "pixel_sha256": "23b83e51b02a8a29215e0243c9f1f38d167aab570ee433abc26962a5a1f6d876"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "T.5 position 1 (1FL PHONE, 14): the ROM pulses public 14 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 position 2 (2 FLS BACK, 17): the ROM pulses public 17 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 position 3 (1 FL AUTOFIRE, 18): the ROM pulses public 18 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 position 4 (1 FL LOW LEFT, 19): the ROM pulses public 19 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 position 5 (1 FL SPINNER, 20): the ROM pulses public 20 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 position 6 (1 FL LOW RIGHT, 21): the ROM pulses public 21 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 position 7 (1FL PHONE, 14): the ROM pulses public 14 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 position 8 (2 FLS BACK, 17): the ROM pulses public 17 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.5 position 9 (1 FL AUTOFIRE, 18): the ROM pulses public 18 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 41,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "flasher-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_12-flasher-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/wd-flasher-test.json",
+        "scenario_sha256": "91c62a66cb0274256c65805451b8ecbe5d28285d47e3611cc7cf264c66814d8d",
+        "self_test_pulses": 0,
+        "sha256": "2bea2da9daa46c5cee7e3d40de388de92efbb4d76bd2a8ab7db52f93a1e2c613",
+        "snapshot_count": 42,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "b17b927170f59b6daf9664260a15aaa55d8cf88dff05413a625510c11b972197"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM library; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Every interpreted_text is the visual reading of the retained frame with that pixel SHA-256. Each run directory holds the trace, the scenario, the frames and the isolated state, sealed by its manifest: wd_12-flasher-test fbf54e66c67a851ca51b6651d69ad6e62632095fff7b0a57f596f65d241e99d3. The source digest is that manifest's.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_12-flasher-test",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "fbf54e66c67a851ca51b6651d69ad6e62632095fff7b0a57f596f65d241e99d3"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

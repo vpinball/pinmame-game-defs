@@ -1,0 +1,488 @@
+{
+  "driver_ids": [
+    "wd_12"
+  ],
+  "extractor": {
+    "id": "tools/who_dunnit_runtime.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.who-dunnit.1995"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game wd_12 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 60 --scenario tools/harness-scenarios/wpc-security/wd-solenoid-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Up steps the test on; the ROM pulses the coil on display. The test's list ends at 36 and starts again.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "wd_12",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "WHO DUNNIT / 50044 REV. 1.2",
+          "label": "Enter 1 (game identification)",
+          "nonzero_pixels": 292,
+          "pixel_sha256": "2dc296ebbe690c178843f9868990f797e0980bd875e3a1d1e6c55b709897c425"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "TROUGH / T.4 01 REPEAT / VIO-BRN RED-BRN",
+          "label": "Enter (start T.4 SOLENOID TEST)",
+          "nonzero_pixels": 456,
+          "pixel_sha256": "d2ea963ae805d6aa68eb10d95ed1af46ab6aa0cb94c3e27dadd1b1ea80e8da75"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "PLUNGER / T.4 02 REPEAT / VIO-RED RED-BRN",
+          "label": "T.4 step 1",
+          "nonzero_pixels": 477,
+          "pixel_sha256": "19a2c3d183cba29d65c02c7ab29aafe60fd72f555be4b4845e5f41c7488a9d19"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. LOCKUP / T.4 03 REPEAT / VIO-ORN RED-BRN",
+          "label": "T.4 step 2",
+          "nonzero_pixels": 459,
+          "pixel_sha256": "a8da0d33bcdc341b3a1f35076f384e7bb5de83afb23c45a323031eb6670bfcea"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. BACK POPPER / T.4 04 REPEAT / VIO-YEL RED-BRN",
+          "label": "T.4 step 3",
+          "nonzero_pixels": 532,
+          "pixel_sha256": "c1ff6bd7dbf6f6be627f59c0fa56cb8e84cdcb64258d1a8016a98d6204c10e83"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "RAMP DOWN / T.4 05 REPEAT / VIO-GRN RED-BRN",
+          "label": "T.4 step 4",
+          "nonzero_pixels": 504,
+          "pixel_sha256": "fb41ecd9217151d06c24f095d97453ce4d6ddb9ad0028ec31d12f1655026c40b"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "KNOCKER / T.4 07 REPEAT / VIO-BLK RED-BRN",
+          "label": "T.4 step 5",
+          "nonzero_pixels": 464,
+          "pixel_sha256": "efadbd353cb1cdc76b2f6857ccd590bd9c4d1ba5e5b050428090d25c661d1bd1"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. FRONT POPPER / T.4 08 REPEAT / VIO-GRY RED-BRN",
+          "label": "T.4 step 6",
+          "nonzero_pixels": 551,
+          "pixel_sha256": "87ec6e848d67a98bd40beb33082a9e1c4b45fe5907c770905dc4798028ac1056"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT SLING / T.4 09 REPEAT / BRN-BLK RED-BLK",
+          "label": "T.4 step 7",
+          "nonzero_pixels": 488,
+          "pixel_sha256": "2aeedca67a9415fbb8f329270fd068896109ca9a3cd47f060be50174fde41f58"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT SLING / T.4 10 REPEAT / BRN-RED RED-BLK",
+          "label": "T.4 step 8",
+          "nonzero_pixels": 511,
+          "pixel_sha256": "ba2a2ae453ce78892be59c054c044b7f28d55c5f2245b17337101c36a6b48890"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT JET / T.4 11 REPEAT / BRN-ORN RED-BLK",
+          "label": "T.4 step 9",
+          "nonzero_pixels": 452,
+          "pixel_sha256": "cad0c18a3fb99c93d581bc1bc67f8ecc84284e45d14582d3e3a390ce3b87b2ec"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOTTOM JET / T.4 12 REPEAT / BRN-YEL RED-BLK",
+          "label": "T.4 step 10",
+          "nonzero_pixels": 483,
+          "pixel_sha256": "6dd5abfe0b98753f31cafb092e9ed241c116dc13d7c62fb9c0c223ff4a75971a"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT JET / T.4 13 REPEAT / BRN-GRN RED-BLK",
+          "label": "T.4 step 11",
+          "nonzero_pixels": 475,
+          "pixel_sha256": "428cf6b008bad4214838b802135fb5bd48b5d8b326acc4255592ea89b398cc23"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "UNUSED / T.4 15 REPEAT / BRN-VIO RED-BLK",
+          "label": "T.4 step 12",
+          "nonzero_pixels": 452,
+          "pixel_sha256": "64f9bce86afe2c9dac8b5e1d83985d908a611c1c409caeef76ba3c2854c4b410"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "RAMP UP / T.4 16 REPEAT / BRN-GRY RED-BLK",
+          "label": "T.4 step 13",
+          "nonzero_pixels": 456,
+          "pixel_sha256": "2845e4eb1a6ab20cb620e6ce8c1a01b6a801ba7ab2d069b615c5bc2b214c7f03"
+        },
+        {
+          "active_solenoid_addresses": [
+            22,
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "MOTOR 3 BANK / T.4 22 REPEAT / BLU-BLK RED-ORN",
+          "label": "T.4 step 14",
+          "nonzero_pixels": 522,
+          "pixel_sha256": "ad01267ed50aa248b867fcfc8209b0531ac97928c56d522ede66de4f479c64d1"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "UP DOWN POST / T.4 36 REPEAT / ORN-GRY RED-GRY",
+          "label": "T.4 step 15, frame 3",
+          "nonzero_pixels": 512,
+          "pixel_sha256": "450159865f56d75902bd6d0395cd091c9f98e31d8b956931f8f20c52a880f2c9"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "TROUGH / T.4 01 REPEAT / VIO-BRN RED-BRN",
+          "label": "T.4 step 16",
+          "nonzero_pixels": 456,
+          "pixel_sha256": "d2ea963ae805d6aa68eb10d95ed1af46ab6aa0cb94c3e27dadd1b1ea80e8da75"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "PLUNGER / T.4 02 REPEAT / VIO-RED RED-BRN",
+          "label": "T.4 step 17",
+          "nonzero_pixels": 477,
+          "pixel_sha256": "19a2c3d183cba29d65c02c7ab29aafe60fd72f555be4b4845e5f41c7488a9d19"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "T.4 position 1 (TROUGH, 01): the ROM pulses public 1 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 2 (PLUNGER, 02): the ROM pulses public 2 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 3 (L. LOCKUP, 03): the ROM pulses public 3 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 4 (R. BACK POPPER, 04): the ROM pulses public 4 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 5 (RAMP DOWN, 05): the ROM pulses public 5 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 6 (KNOCKER, 07): the ROM pulses public 7 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 7 (R. FRONT POPPER, 08): the ROM pulses public 8 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 8 (LEFT SLING, 09): the ROM pulses public 9 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 9 (RIGHT SLING, 10): the ROM pulses public 10 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 10 (LEFT JET, 11): the ROM pulses public 11 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 11 (BOTTOM JET, 12): the ROM pulses public 12 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 12 (RIGHT JET, 13): the ROM pulses public 13 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 13 (UNUSED, 15): the ROM pulses public 15 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            15
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 14 (RAMP UP, 16): the ROM pulses public 16 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            16
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 15 (MOTOR 3 BANK, 22): the ROM pulses public 22 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            22
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 16 (UP DOWN POST, 36): the ROM pulses public 36 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            36
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 17 (TROUGH, 01): the ROM pulses public 1 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.4 position 18 (PLUNGER, 02): the ROM pulses public 2 and no other",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "After position 16 the test starts again at 01. Public 6 and 33 to 44 never change in the whole run: T.4 does not offer them",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 67,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_12-solenoid-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/wd-solenoid-test.json",
+        "scenario_sha256": "d3db8b9cca0a5e1c1281ebb309f06b5f079f849fe61fe98ffc743670be752c5c",
+        "self_test_pulses": 0,
+        "sha256": "6380e09845d70833a08909f441e2d15d302de939593462543ccf4c5d3847d244",
+        "snapshot_count": 68,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "b17b927170f59b6daf9664260a15aaa55d8cf88dff05413a625510c11b972197"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM library; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Every interpreted_text is the visual reading of the retained frame with that pixel SHA-256. Each run directory holds the trace, the scenario, the frames and the isolated state, sealed by its manifest: wd_12-solenoid-test 23d4189b2b034af935c9b3faeef878dd31c5e8638d62175b17dc2c7f478666c3. The source digest is that manifest's.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_12-solenoid-test",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "23d4189b2b034af935c9b3faeef878dd31c5e8638d62175b17dc2c7f478666c3"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

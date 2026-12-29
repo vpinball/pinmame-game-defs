@@ -1,0 +1,175 @@
+{
+  "driver_ids": [
+    "wd_12"
+  ],
+  "extractor": {
+    "id": "tools/who_dunnit_runtime.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.who-dunnit.1995"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game wd_12 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 60 --scenario tools/harness-scenarios/wpc-security/wd-flipper-coil-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Up steps the test on. PinMAME publishes the hold winding together with every power pulse, so a power position changes both addresses and a hold position its own alone.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "wd_12",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "WHO DUNNIT / 50044 REV. 1.2",
+          "label": "Enter 1 (game identification)",
+          "nonzero_pixels": 292,
+          "pixel_sha256": "2dc296ebbe690c178843f9868990f797e0980bd875e3a1d1e6c55b709897c425"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. FLIP. POWER / T.12 01 REPEAT / YEL-GRN RED-GRN",
+          "label": "Enter (start T.12 FLIPPER COIL TEST)",
+          "nonzero_pixels": 522,
+          "pixel_sha256": "aa4e4b6af9840cedaf4f7131bdc12d0be6ee38b47accf78cb95074f6d493c040"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. FLIP. HOLD / T.12 02 REPEAT / ORN-GRN RED-GRN",
+          "label": "T.12 step 1",
+          "nonzero_pixels": 516,
+          "pixel_sha256": "633eaee5607c3d953c7d46bd71ac93443ddc8228a9f3d00515463adf1e97e815"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. FLIP. POWER / T.12 03 REPEAT / YEL-BLU RED-BLU",
+          "label": "T.12 step 2",
+          "nonzero_pixels": 509,
+          "pixel_sha256": "912bd50bb2f8338f65b3910bc75de58754aeb49709005449f62e2d4a6d8143a7"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. FLIP. HOLD / T.12 04 REPEAT / ORN-BLU RED-BLU",
+          "label": "T.12 step 3",
+          "nonzero_pixels": 498,
+          "pixel_sha256": "20e436ebb19e2536c683970b696dbbe82e3c38bd6479091527bb0cfa489464d2"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "T.12 position 1 (R. FLIP. POWER): the ROM pulses public 45 and 46",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 position 2 (R. FLIP. HOLD): the ROM pulses public 46",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 position 3 (L. FLIP. POWER): the ROM pulses public 47 and 48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.12 position 4 (L. FLIP. HOLD): the ROM pulses public 48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            48
+          ]
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 42,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "flipper-coil-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_12-flipper-coil-test/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/wd-flipper-coil-test.json",
+        "scenario_sha256": "1270abbcbb4f597690d60bfd778844ea2efa43b6c2d780cd4b5e2f691ce4252c",
+        "self_test_pulses": 0,
+        "sha256": "3ef2535d3cde36562c72cd808e7d08341e44a6f71b417c980da2610aaf2b88e9",
+        "snapshot_count": 43,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "b17b927170f59b6daf9664260a15aaa55d8cf88dff05413a625510c11b972197"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM library; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Every interpreted_text is the visual reading of the retained frame with that pixel SHA-256. Each run directory holds the trace, the scenario, the frames and the isolated state, sealed by its manifest: wd_12-flipper-coil-test 8a8bb82ba12682a27eb9a4c540df574d2e1c3f12816c8a4467466bbc38ca4e0c. The source digest is that manifest's.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_12-flipper-coil-test",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "8a8bb82ba12682a27eb9a4c540df574d2e1c3f12816c8a4467466bbc38ca4e0c"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

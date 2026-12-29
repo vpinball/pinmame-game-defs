@@ -49,7 +49,7 @@ The dedicated grounded switches D1–D8 are left, center, right and fourth coin 
 
 The F4 Black-Gray/J905-2 reading above is a matrix claim. PDF 157 (3-25) independently prints **J905-2 Blue-Gray to left flipper opto** in the Fliptronic II connector list. The pin and device agree, so this factory wire-colour difference is a wiring detail: the definition follows this matrix's Black-Gray and states the PDF 157 reading in the device note (`conflict.left-flipper-opto-wire`, ignored). See [the retained connector excerpt](flipper-circuits.md).
 
-PDF 126's locations list prints F6/F7/F8 switch parts as literal `---`, each described **Not Used**. In the matrix F6 is Black-Yellow J905-3 Upper Right Flipper Opto (NOT USED), and F8 Black-Blue J905-5 Upper Left Flipper Opto (NOT USED). PDF 157 instead routes those individual pins to right/left flipper optos. Each belongs to its own public channel 116/118, not primary112/114. The auxiliary fitment/usage difference is preserved as unresolved; no actual fitted auxiliary part or always-mirrored physical relationship is inferred from the board list or keyboard synthesis.
+PDF 126's locations list prints F6/F7/F8 switch parts as literal `---`, each described **Not Used**. In the matrix F6 is Black-Yellow J905-3 Upper Right Flipper Opto (NOT USED), and F8 Black-Blue J905-5 Upper Left Flipper Opto (NOT USED). PDF 157 instead routes those individual pins to right/left flipper optos. Each belongs to its own public channel 116/118, not primary112/114. Whether the second optos were fitted is not known (`conflict.auxiliary-flipper-opto-fitment`, ignored).
 
 The locations-table switch-part cells, compacted only where identical:
 

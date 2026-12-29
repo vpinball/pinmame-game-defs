@@ -1,0 +1,2660 @@
+{
+  "driver_ids": [
+    "wd_12"
+  ],
+  "extractor": {
+    "id": "tools/who_dunnit_runtime.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.who-dunnit.1995"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game wd_12 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 60 --scenario tools/harness-scenarios/wpc-security/wd-switch-edges-sweep.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Built-in mechanisms are off. Each public switch is held at 1 and then at 0 for about a second; the ROM names a switch while it reads it as active.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "wd_12",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "WHO DUNNIT / 50044 REV. 1.2",
+          "label": "Enter 1 (game identification)",
+          "nonzero_pixels": 292,
+          "pixel_sha256": "2dc296ebbe690c178843f9868990f797e0980bd875e3a1d1e6c55b709897c425"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT COIN SLOT / T.1 LAST SW D1 / ORN-BRN BLACK",
+          "label": "1 -> 1",
+          "nonzero_pixels": 799,
+          "pixel_sha256": "7e66609aae58e5f00b0a8e228b2ea71a8f0dc9931fcf11b7ed26d90194279210"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW D1 / ORN-BRN BLACK",
+          "label": "1 -> 0",
+          "nonzero_pixels": 798,
+          "pixel_sha256": "6286369ef195145b2ae0756de522a17e0c42f974349f450b46291decfdaa1a4b"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER COIN SLOT / T.1 LAST SW D2 / ORN-RED BLACK",
+          "label": "2 -> 1",
+          "nonzero_pixels": 844,
+          "pixel_sha256": "48ab0135fa031563812911de9c3e6b0ca0137880b1e039ac437473f2e1116947"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW D2 / ORN-RED BLACK",
+          "label": "2 -> 0",
+          "nonzero_pixels": 802,
+          "pixel_sha256": "680831b4fef0b9443c7d9c0ddd42568828767a236ec1e68fa935a3daf2a0aa83"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT COIN SLOT / T.1 LAST SW D3 / ORN-BLK BLACK",
+          "label": "3 -> 1",
+          "nonzero_pixels": 812,
+          "pixel_sha256": "4fdfa839cb0397fadb3ed2edbbd41113ebada19e8071f2b77cfda61bba9ef91d"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW D3 / ORN-BLK BLACK",
+          "label": "3 -> 0",
+          "nonzero_pixels": 792,
+          "pixel_sha256": "4587d3f4aa07365577d185eaa2075fc6b02b538e71a4a2384819c59a9607fc06"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "4TH COIN OPTION / T.1 LAST SW D4 / ORN-YEL BLACK",
+          "label": "4 -> 1",
+          "nonzero_pixels": 808,
+          "pixel_sha256": "9add04138a1fce481ff10b93c710060c3f49875dc4dd168d4c56c3a2b5a9cdba"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW D4 / ORN-YEL BLACK",
+          "label": "4 -> 0",
+          "nonzero_pixels": 786,
+          "pixel_sha256": "c0b21c398f40e1e2cb657b42245f4b152b2f2dd7691b5ab74511142bb84e5074"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "3 BANK POS. 2 / T.1 LAST SW 11 / WHT-BRN GRN-BRN",
+          "label": "11 -> 1",
+          "nonzero_pixels": 802,
+          "pixel_sha256": "ce617a049d06c41b1c5d2eba856f579c325fb020c3b8e2ee20d7412974ce86ea"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 11 / WHT-BRN GRN-BRN",
+          "label": "11 -> 0",
+          "nonzero_pixels": 820,
+          "pixel_sha256": "c0f7a5ceb0f0be1bdd9667e8237fd1195806acc9ca7167be8be2b49931d1134c"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SLOT INDEX LEFT / T.1 LAST SW 12 / WHT-RED GRN-BRN",
+          "label": "12 -> 1",
+          "nonzero_pixels": 831,
+          "pixel_sha256": "e59583e76832a9ac0927db20758a24796ada5d8d215467a1742ee80ebb372a53"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 12 / WHT-RED GRN-BRN",
+          "label": "12 -> 0",
+          "nonzero_pixels": 824,
+          "pixel_sha256": "d996f411618dd490ac42e25e1b479472af7e7a54952363dae7c66356b0057692"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "START BUTTON / T.1 LAST SW 13 / WHT-ORN GRN-BRN",
+          "label": "13 -> 1",
+          "nonzero_pixels": 820,
+          "pixel_sha256": "e63b7276f78ab283a1a5c7209a360028ea8d7cbe9828177ae718d35743e146f0"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 13 / WHT-ORN GRN-BRN",
+          "label": "13 -> 0",
+          "nonzero_pixels": 820,
+          "pixel_sha256": "be8738fb3cedcfa65c0d9135763b421296b4b4b987e2750d2f1d402a5cbdbc2e"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PLUMB BOB TILT / T.1 LAST SW 14 / WHT-YEL GRN-BRN",
+          "label": "14 -> 1",
+          "nonzero_pixels": 824,
+          "pixel_sha256": "123a386fc9cfa3465bfadf606070a5c15d8502a51237155a7014952c78fec1a9"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 14 / WHT-YEL GRN-BRN",
+          "label": "14 -> 0",
+          "nonzero_pixels": 808,
+          "pixel_sha256": "bdf5b805d0d18822ef6e74025dc009e78979ed9f53f78822faf6c1717ee98fbd"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SHOOTER LANE / T.1 LAST SW 15 / WHT-GRN GRN-BRN",
+          "label": "15 -> 1",
+          "nonzero_pixels": 835,
+          "pixel_sha256": "6fbd38be2a37b9d4dc01a12d4674c2c3d98fecfabeb813dc224a0872a8e20b6e"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 15 / WHT-GRN GRN-BRN",
+          "label": "15 -> 0",
+          "nonzero_pixels": 823,
+          "pixel_sha256": "818d79916b89f129a9b3cdb107e73f568bf6551dad4c0bfc8d56c5dd04e45477"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT OUTLANE / T.1 LAST SW 16 / WHT-BLU GRN-BRN",
+          "label": "16 -> 1",
+          "nonzero_pixels": 832,
+          "pixel_sha256": "5ab67ceae7c4925a3cbc36b5afa4d1cbb5ba92db1a949a302921386533f6b8e8"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 16 / WHT-BLU GRN-BRN",
+          "label": "16 -> 0",
+          "nonzero_pixels": 816,
+          "pixel_sha256": "146f31a038c5c92d936d97597998d0fa7b1e0df33738ee84c23c748cff3227d8"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT INLANE / T.1 LAST SW 17 / WHT-VIO GRN-BRN",
+          "label": "17 -> 1",
+          "nonzero_pixels": 807,
+          "pixel_sha256": "61a1e189c8d5efbd5d744a68074385a071e7a4ed37172156f364d3cf6d6b9b3e"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 17 / WHT-VIO GRN-BRN",
+          "label": "17 -> 0",
+          "nonzero_pixels": 805,
+          "pixel_sha256": "858c33af6632f0d90708d8558d1f57d54e1711ae65d51411ee6660b5fd417fef"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT LOOP / T.1 LAST SW 18 / WHT-GRY GRN-BRN",
+          "label": "18 -> 1",
+          "nonzero_pixels": 784,
+          "pixel_sha256": "70d8fd43b9f502952a87c43b1aad6f567199c0dee3d400296febe9456716a2dc"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 18 / WHT-GRY GRN-BRN",
+          "label": "18 -> 0",
+          "nonzero_pixels": 816,
+          "pixel_sha256": "905d0ca8bd3e031adb93c22ba74279ae010d7a8d4af793fcbf1ba4d62afbade6"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SLAM TILT / T.1 LAST SW 21 / WHT-BRN GRN-RED",
+          "label": "21 -> 1",
+          "nonzero_pixels": 767,
+          "pixel_sha256": "1318baa659d6e50f29b485b4c14c54ca1c472b2058d4b4b06843ba12c22bdf20"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 21 / WHT-BRN GRN-RED",
+          "label": "21 -> 0",
+          "nonzero_pixels": 824,
+          "pixel_sha256": "2f6ab17552258c99f8df3fdc385cc09f1fb54d67b562beea3a98cd151d8865d9"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIN DOOR CLOSED / T.1 LAST SW 22 / WHT-RED GRN-RED",
+          "label": "22 -> 1",
+          "nonzero_pixels": 881,
+          "pixel_sha256": "4a38714a56bb9f7fe099acb7eb8534162b57c96660f628e5f19c302f71b91f06"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 22 / WHT-RED GRN-RED",
+          "label": "22 -> 0",
+          "nonzero_pixels": 828,
+          "pixel_sha256": "d0f85b500ce7900748527750ec7276d1ee72be4ab37be0e2d3d6900b7b16bf65"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BUY IN BUTTON / T.1 LAST SW 23 / WHT-ORN GRN-RED",
+          "label": "23 -> 1",
+          "nonzero_pixels": 824,
+          "pixel_sha256": "901155e2547af48fde9fb3333f29dadd429eb9bcba9bf5d7b7e770d0aa9d68c9"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 23 / WHT-ORN GRN-RED",
+          "label": "23 -> 0",
+          "nonzero_pixels": 824,
+          "pixel_sha256": "4c03d232b9d50fa2f8955f54feb23a7eee0986e37c79afefdd50bceb3726afc3"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 23 / WHT-ORN GRN-RED",
+          "label": "24 -> 1",
+          "nonzero_pixels": 824,
+          "pixel_sha256": "4c03d232b9d50fa2f8955f54feb23a7eee0986e37c79afefdd50bceb3726afc3"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "ALWAYS CLOSED / T.1 LAST SW 24 / WHT-YEL GRN-RED",
+          "label": "24 -> 0",
+          "nonzero_pixels": 816,
+          "pixel_sha256": "33bca7b068c3785ae45d62e5eee12fe02662d559d72dfb89cae99eeafc44d2f0"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SLOT INDEX CNTR / T.1 LAST SW 25 / WHT-GRN GRN-RED",
+          "label": "25 -> 1",
+          "nonzero_pixels": 832,
+          "pixel_sha256": "7ce4d397c819af3285cecf9b938741d61080a89f22412445306ceb084cfb9df6"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 25 / WHT-GRN GRN-RED",
+          "label": "25 -> 0",
+          "nonzero_pixels": 820,
+          "pixel_sha256": "f63d4a70504e5b2747c17cc8f13921d4a4de3503b0cdf0f36c624f335eab03e9"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT INLANE / T.1 LAST SW 26 / WHT-BLU GRN-RED",
+          "label": "26 -> 1",
+          "nonzero_pixels": 796,
+          "pixel_sha256": "5281d8e37dc5b7c970d4ce3ee3859df2896d7e0882115824cecbf87d9c52ad27"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 26 / WHT-BLU GRN-RED",
+          "label": "26 -> 0",
+          "nonzero_pixels": 813,
+          "pixel_sha256": "8cf5d9c88ab6fa1d4b2413892144bf68c04f9b1594a5a3068da068808fedfa7f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT OUTLANE / T.1 LAST SW 27 / WHT-VIO GRN-RED",
+          "label": "27 -> 1",
+          "nonzero_pixels": 799,
+          "pixel_sha256": "e417bd924aad6958bdffc444a48fe7a6b83dd5ef26971ef19d211e6e1a7d0b11"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 27 / WHT-VIO GRN-RED",
+          "label": "27 -> 0",
+          "nonzero_pixels": 802,
+          "pixel_sha256": "db3eca3e286dcecf733c9831263849cf9cc567bb97d933acfe825b713a01a00c"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT LOOP / T.1 LAST SW 28 / WHT-GRY GRN-RED",
+          "label": "28 -> 1",
+          "nonzero_pixels": 762,
+          "pixel_sha256": "281d3e0ca60ea83351708e56b9e64e84daea2c7a2f1eee33db48f467000513ac"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 28 / WHT-GRY GRN-RED",
+          "label": "28 -> 0",
+          "nonzero_pixels": 813,
+          "pixel_sha256": "2ab20321848b09599e2c999f816dfa072b2a32c71e3d9b529ac981b815afcdd9"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TROUGH JAM / T.1 LAST SW 31 / WHT-BRN GRN-ORN",
+          "label": "31 -> 1",
+          "nonzero_pixels": 775,
+          "pixel_sha256": "5f55fa71a3052967595f318e032864e04caa4af4e70449874313e89ea1e270b6"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 31 / WHT-BRN GRN-ORN",
+          "label": "31 -> 0",
+          "nonzero_pixels": 813,
+          "pixel_sha256": "aab45a0fdab15fc30fd0dbbfb12faf9db398d7127c971c96e158483177f43554"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TROUGH 1 / T.1 LAST SW 32 / WHT-RED GRN-ORN",
+          "label": "32 -> 1",
+          "nonzero_pixels": 743,
+          "pixel_sha256": "b2a1d1d9c0cb353569ddd8b7891269cfa8527ff0e59501a591017ba924a418af"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 32 / WHT-RED GRN-ORN",
+          "label": "32 -> 0",
+          "nonzero_pixels": 817,
+          "pixel_sha256": "a4b2aa736123a656f95fd8fa16d0d1e1724104e66131b0c9cabd93c0ae7464f0"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TROUGH 2 / T.1 LAST SW 33 / WHT-ORN GRN-ORN",
+          "label": "33 -> 1",
+          "nonzero_pixels": 744,
+          "pixel_sha256": "7ddf4dfa8f42bfc4bce4ac7f97652061d19ba459f0feb06b16c5072632617634"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 33 / WHT-ORN GRN-ORN",
+          "label": "33 -> 0",
+          "nonzero_pixels": 813,
+          "pixel_sha256": "0a56e9f5bf3a96fd5e63c3d0caae74373fa06bc0a22aeafc31854256b51e95f5"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TROUGH 3 / T.1 LAST SW 34 / WHT-YEL GRN-ORN",
+          "label": "34 -> 1",
+          "nonzero_pixels": 731,
+          "pixel_sha256": "9f09c6113d5dd37ddef1feb99a1fe28110a089e528331f82b882d7684a941d88"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 34 / WHT-YEL GRN-ORN",
+          "label": "34 -> 0",
+          "nonzero_pixels": 801,
+          "pixel_sha256": "1ecb20acef588b9cd4a2737a18fdc223e6ae7c9979c58a7c4f73cb5c7a427f70"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TROUGH 4 / T.1 LAST SW 35 / WHT-GRN GRN-ORN",
+          "label": "35 -> 1",
+          "nonzero_pixels": 746,
+          "pixel_sha256": "3565be92fd68bf6a973be849e3a5f1bd0362e42db089a60dd0301ee2fb386d49"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 35 / WHT-GRN GRN-ORN",
+          "label": "35 -> 0",
+          "nonzero_pixels": 816,
+          "pixel_sha256": "8d27cacc663419aa4242f5f7c42df82e3ca20be97864261e483bccd38b5faf38"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "ENTER RAMP / T.1 LAST SW 36 / WHT-BLU GRN-ORN",
+          "label": "36 -> 1",
+          "nonzero_pixels": 783,
+          "pixel_sha256": "61711d924f53beb65daf9a639509b6e1d6168e549b16c59c231248563940d592"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 36 / WHT-BLU GRN-ORN",
+          "label": "36 -> 0",
+          "nonzero_pixels": 809,
+          "pixel_sha256": "d242a30e48321518d5447ee57a3511fd7e4337b4f484ab06e0f18eb53cd276e4"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "MADE RAMP LEFT / T.1 LAST SW 37 / WHT-VIO GRN-ORN",
+          "label": "37 -> 1",
+          "nonzero_pixels": 816,
+          "pixel_sha256": "2184951dc91e3ad1309392a562284df3c3b9336aa361ff5633e39aae5f463d95"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 37 / WHT-VIO GRN-ORN",
+          "label": "37 -> 0",
+          "nonzero_pixels": 798,
+          "pixel_sha256": "475bb2978d0c86e83fbcbfb7ebb1f371931169b4b478682e65657ba6640b36dc"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "UNUSED / T.1 LAST SW 38 / WHT-GRY GRN-ORN",
+          "label": "38 -> 1",
+          "nonzero_pixels": 744,
+          "pixel_sha256": "122c83d250a2473a1b84f9f05763c27fb8573471f84c6d59430c660ead5c953a"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 38 / WHT-GRY GRN-ORN",
+          "label": "38 -> 0",
+          "nonzero_pixels": 809,
+          "pixel_sha256": "31b19032da04660c3804094a98306e097a576d59400ae056b138488906fa1c28"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TOP LEFT HOLE / T.1 LAST SW 41 / WHT-BRN GRN-YEL",
+          "label": "41 -> 1",
+          "nonzero_pixels": 782,
+          "pixel_sha256": "02dc1f222b1c36c3a7120799546345608532f154cd4990e2945dc9e2b3ae664c"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 41 / WHT-BRN GRN-YEL",
+          "label": "41 -> 0",
+          "nonzero_pixels": 801,
+          "pixel_sha256": "96d39d7b7c2ebf9ef80031c3ea744ebfdae7d7ff2ed5595e0902325b72b55f37"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "POST JETS / T.1 LAST SW 42 / WHT-RED GRN-YEL",
+          "label": "42 -> 1",
+          "nonzero_pixels": 739,
+          "pixel_sha256": "803090424615788e2b02af51ca51480a50d8b070d103ee9104042c6c22563243"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 42 / WHT-RED GRN-YEL",
+          "label": "42 -> 0",
+          "nonzero_pixels": 805,
+          "pixel_sha256": "5e2e6afc38943af1392ac4a1f95c10a9b66e254aa6bc2df12c553a2fe3655271"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BCK RIGHT POPPER / T.1 LAST SW 43 / WHT-ORN GRN-YEL",
+          "label": "43 -> 1",
+          "nonzero_pixels": 841,
+          "pixel_sha256": "f1dcec76a9f8c65ed2d1076ce767be74616553197b68ef48e6b601aed8b2aab6"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 43 / WHT-ORN GRN-YEL",
+          "label": "43 -> 0",
+          "nonzero_pixels": 801,
+          "pixel_sha256": "72403b4d0edaaef1dee4e5e215b3658f16f0176972fcf7446e02249431b63650"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LOW RIGHT POPPER / T.1 LAST SW 44 / WHT-YEL GRN-YEL",
+          "label": "44 -> 1",
+          "nonzero_pixels": 827,
+          "pixel_sha256": "cb7c204ca55c7d0aac41221e3964944d974fa370d3d18bd6a014a0c0124893e2"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 44 / WHT-YEL GRN-YEL",
+          "label": "44 -> 0",
+          "nonzero_pixels": 789,
+          "pixel_sha256": "47c24e1202cbc2fc9d2337c016f59928e9a397758db484d4a9ab39250bdfd217"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "UNUSED / T.1 LAST SW 45 / WHT-GRN GRN-YEL",
+          "label": "45 -> 1",
+          "nonzero_pixels": 739,
+          "pixel_sha256": "2ad404136c2380b31cf9405775e7caa2196a996f1ad2f4845edaa948776da62c"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 45 / WHT-GRN GRN-YEL",
+          "label": "45 -> 0",
+          "nonzero_pixels": 804,
+          "pixel_sha256": "c585dfa4a7aeb621b7af3c90b2f684d7dac196d07312aa6d5f1221a21bcb65a6"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "UNUSED / T.1 LAST SW 46 / WHT-BLU GRN-YEL",
+          "label": "46 -> 1",
+          "nonzero_pixels": 732,
+          "pixel_sha256": "3380b772f545f8a96893c2a162626e033e56b9a47ecf4acdda79b38cf2059cce"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 46 / WHT-BLU GRN-YEL",
+          "label": "46 -> 0",
+          "nonzero_pixels": 797,
+          "pixel_sha256": "2cb5d5165f8c6aebb3cc57542913bebb6554363ac95e834325a6143babaf517f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "ENTER RIGHT HOLE / T.1 LAST SW 47 / WHT-VIO GRN-YEL",
+          "label": "47 -> 1",
+          "nonzero_pixels": 826,
+          "pixel_sha256": "a228417bdc432b09fb2b52de48b1bd03e9dd5055de210cd38e790b0f33747e1f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 47 / WHT-VIO GRN-YEL",
+          "label": "47 -> 0",
+          "nonzero_pixels": 786,
+          "pixel_sha256": "f3c36e769458c5f40fca91f5d237b66e91b47922f20f604b4339d20296be0c45"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SLOT INDEX RIGHT / T.1 LAST SW 48 / WHT-GRY GRN-YEL",
+          "label": "48 -> 1",
+          "nonzero_pixels": 823,
+          "pixel_sha256": "e3e288684deda3bedec290b2af397ebc9dc1bc1fb6ffb54638f1fb3dcf88d2ba"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 48 / WHT-GRY GRN-YEL",
+          "label": "48 -> 0",
+          "nonzero_pixels": 797,
+          "pixel_sha256": "efd8f3fc3ad33076e2a27ac9a5d92475de0c56b71a21524f866843eb485fc861"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LOCK UP 1 / T.1 LAST SW 51 / WHT-BRN GRN-BLK",
+          "label": "51 -> 1",
+          "nonzero_pixels": 741,
+          "pixel_sha256": "d26b68924be091aa555441cde7d900b4e34fb76af8c90e9c8578f51e08eb137e"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 51 / WHT-BRN GRN-BLK",
+          "label": "51 -> 0",
+          "nonzero_pixels": 810,
+          "pixel_sha256": "cce67a9f5b97901b80769849521946b11bb4ba20c650ad019af1d3f598924f00"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TOP 4 BANK / T.1 LAST SW 52 / WHT-RED GRN-BLK",
+          "label": "52 -> 1",
+          "nonzero_pixels": 776,
+          "pixel_sha256": "3b1c51abd718b26341c035822fd1643f339cd6a08e1247c6a7ea83c18bcbb981"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 52 / WHT-RED GRN-BLK",
+          "label": "52 -> 0",
+          "nonzero_pixels": 814,
+          "pixel_sha256": "f037d6535c2453ffad6bce7fea0a89f4bcfdf04bdcbdd17386a1c6b0dd6f43f2"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "2ND 4 BANK / T.1 LAST SW 53 / WHT-ORN GRN-BLK",
+          "label": "53 -> 1",
+          "nonzero_pixels": 780,
+          "pixel_sha256": "f50b5f4a8e7a6b0e3714e0aabf883da3623c7c09f98599e4fd83a6b47f3b7a5d"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 53 / WHT-ORN GRN-BLK",
+          "label": "53 -> 0",
+          "nonzero_pixels": 810,
+          "pixel_sha256": "a7a21f56c910b521926bfa69d635fae6e079fe6e8cebae862eb172cfe9b098ab"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "3RD 4 BANK / T.1 LAST SW 54 / WHT-YEL GRN-BLK",
+          "label": "54 -> 1",
+          "nonzero_pixels": 768,
+          "pixel_sha256": "7e2f943c1ea2ca5c36e16c66737cc004584cc32670efb07d41debdd70919503c"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 54 / WHT-YEL GRN-BLK",
+          "label": "54 -> 0",
+          "nonzero_pixels": 798,
+          "pixel_sha256": "d8a69fd8b7225dd5a2708f911d5b2f0bb71344e9eea4cc439c85a675df8c67c2"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOT 4 BANK / T.1 LAST SW 55 / WHT-GRN GRN-BLK",
+          "label": "55 -> 1",
+          "nonzero_pixels": 780,
+          "pixel_sha256": "a0d07e3a4b190ef254faf79abc62f4b82865c32b18e78ad39f0e70a3cc151695"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 55 / WHT-GRN GRN-BLK",
+          "label": "55 -> 0",
+          "nonzero_pixels": 813,
+          "pixel_sha256": "4694ac5c21ada466bce81646e74f5a8a51b8be79809449d645b2d32007fc73e7"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "MYSTERY TARGET / T.1 LAST SW 56 / WHT-BLU GRN-BLK",
+          "label": "56 -> 1",
+          "nonzero_pixels": 835,
+          "pixel_sha256": "a5485ebe53a023e4e560f47f521c52f86459277d780480b3ffe31e63ff444215"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 56 / WHT-BLU GRN-BLK",
+          "label": "56 -> 0",
+          "nonzero_pixels": 806,
+          "pixel_sha256": "7d98687e4af933228adb8cbe9d0d6c533d17907bd5ca26a9de4725069da4fc88"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LOW RT LOCK 2 / T.1 LAST SW 57 / WHT-VIO GRN-BLK",
+          "label": "57 -> 1",
+          "nonzero_pixels": 775,
+          "pixel_sha256": "3085e0f1b8f1d026719bcaf235fb6a0fd2b7e0f34bd62ba34b6a4e9c09f39f4d"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 57 / WHT-VIO GRN-BLK",
+          "label": "57 -> 0",
+          "nonzero_pixels": 795,
+          "pixel_sha256": "5b6bf566e6f643861626f8d12241cc9633ce5664eb4e97fdde47ed46a265bc46"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RED / T.1 LAST SW 58 / WHT-GRY GRN-BLK",
+          "label": "58 -> 1",
+          "nonzero_pixels": 697,
+          "pixel_sha256": "6c9aa397ec0c7bc8101838acc4a0cdbeffb531e604b4c91d48f250d029abd37b"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 58 / WHT-GRY GRN-BLK",
+          "label": "58 -> 0",
+          "nonzero_pixels": 806,
+          "pixel_sha256": "ea996fd67bac887b2881a70c7e3c4d85a3109b2d762fcb66c23737fdd4478a23"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT SLING / T.1 LAST SW 61 / WHT-BRN GRN-BLU",
+          "label": "61 -> 1",
+          "nonzero_pixels": 770,
+          "pixel_sha256": "de2d5f9e076cd6a6067fb20d6f5ff97f995ef0fc33e7c237d63472f72a550661"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 61 / WHT-BRN GRN-BLU",
+          "label": "61 -> 0",
+          "nonzero_pixels": 809,
+          "pixel_sha256": "c9e1e6341654efb3a41014016a3dd32ad79feca5a348ff503a61bcc77ee76400"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT SLING / T.1 LAST SW 62 / WHT-RED GRN-BLU",
+          "label": "62 -> 1",
+          "nonzero_pixels": 793,
+          "pixel_sha256": "cb7110bca133cb0700cdafed366fa568f3fee821cd7da6e50e4a195841b2511f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 62 / WHT-RED GRN-BLU",
+          "label": "62 -> 0",
+          "nonzero_pixels": 813,
+          "pixel_sha256": "123b4985bf2bf024851cd225a4b6be6d8e1db015b3554e1b171719233272fa40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT JET / T.1 LAST SW 63 / WHT-ORN GRN-BLU",
+          "label": "63 -> 1",
+          "nonzero_pixels": 739,
+          "pixel_sha256": "2af32c5a8d26a0e1f7240340e368aa86a1cf04edfc9b76f5729c3d2b34c74f7a"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 63 / WHT-ORN GRN-BLU",
+          "label": "63 -> 0",
+          "nonzero_pixels": 809,
+          "pixel_sha256": "73a55d4e93d188c7b0afbb75123c006c2137178652edb953097cee4a08063e83"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOTTOM JET / T.1 LAST SW 64 / WHT-YEL GRN-BLU",
+          "label": "64 -> 1",
+          "nonzero_pixels": 765,
+          "pixel_sha256": "8a86143706fac635957b03507796260bb3f5f05a5e3142eaf1a9e486943b0d54"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 64 / WHT-YEL GRN-BLU",
+          "label": "64 -> 0",
+          "nonzero_pixels": 797,
+          "pixel_sha256": "5f091706c4ca649158d7f5956d891f2b7ca1722a0cdb3cfc0826d15678d0e8bc"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT JET / T.1 LAST SW 65 / WHT-GRN GRN-BLU",
+          "label": "65 -> 1",
+          "nonzero_pixels": 761,
+          "pixel_sha256": "d67b738b1974698b124d6480fda93455723cd5277920525f37fa48a56307768d"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 65 / WHT-GRN GRN-BLU",
+          "label": "65 -> 0",
+          "nonzero_pixels": 812,
+          "pixel_sha256": "b40218cc39805d382532963636fa34a5de12a1e6373e62457d24ca68f05f9ae4"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT 3 BANK / T.1 LAST SW 66 / WHT-BLU GRN-BLU",
+          "label": "66 -> 1",
+          "nonzero_pixels": 779,
+          "pixel_sha256": "7e5b5c7c7066ee4e847ea9801b0001c7c7dfa200efbd117b4d4d8efb0ccc87a4"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 66 / WHT-BLU GRN-BLU",
+          "label": "66 -> 0",
+          "nonzero_pixels": 805,
+          "pixel_sha256": "962739d4c5eea3d0ddab292c7673a3272d43a74cd42e70a245ad30aa7d5e6e0f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER 3 BANK / T.1 LAST SW 67 / WHT-VIO GRN-BLU",
+          "label": "67 -> 1",
+          "nonzero_pixels": 809,
+          "pixel_sha256": "252a24871ca95d924ccf01f200165b785a17df21e7a329d8a0449b3a3e492d4f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 67 / WHT-VIO GRN-BLU",
+          "label": "67 -> 0",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "0ba984a2a03d268073fe429bf49c62ac8208c2d9867c9196269662db4cb4cf76"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT 3 BANK / T.1 LAST SW 68 / WHT-GRY GRN-BLU",
+          "label": "68 -> 1",
+          "nonzero_pixels": 798,
+          "pixel_sha256": "4c05097d1f564f30a45918c44b376aea05a0de33c05a094d69eed4110c84aa29"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 68 / WHT-GRY GRN-BLU",
+          "label": "68 -> 0",
+          "nonzero_pixels": 805,
+          "pixel_sha256": "f14c2d483325939fccb1aabd6241201ce62b78df1267a3affafbd1625088691f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TOP 2 BANK / T.1 LAST SW 71 / WHT-BRN GRN-VIO",
+          "label": "71 -> 1",
+          "nonzero_pixels": 761,
+          "pixel_sha256": "fed26e03be36f574c42b8080b66bdf686afaf71f767d0639128cddfc15d6d141"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 71 / WHT-BRN GRN-VIO",
+          "label": "71 -> 0",
+          "nonzero_pixels": 798,
+          "pixel_sha256": "5c83caac9a08e13818e460c5c6733766cd308f26b9de3e2aeb29eb6a381b8d3d"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOT 2 BANK / T.1 LAST SW 72 / WHT-RED GRN-VIO",
+          "label": "72 -> 1",
+          "nonzero_pixels": 770,
+          "pixel_sha256": "12b6de814b266df7c5cd5f2a052227b0879ad3b16276789df02570a5ddee2e4b"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 72 / WHT-RED GRN-VIO",
+          "label": "72 -> 0",
+          "nonzero_pixels": 802,
+          "pixel_sha256": "40a0dffe2347227e67724e3cb3cd38bacced5d09684d90daf38b1fa72558c671"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "3 BANK POS UP / T.1 LAST SW 73 / WHT-ORN GRN-VIO",
+          "label": "73 -> 1",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "d185c40f5901ad9391ecfa66abd0331b5107b2d8d47c5f3095056c1ef432bfda"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 73 / WHT-ORN GRN-VIO",
+          "label": "73 -> 0",
+          "nonzero_pixels": 798,
+          "pixel_sha256": "e31da658d0c37d7c4d6ab98ab5e0b53a1da9c4bf86ae2323231d4f2083fe54fb"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "UP DN RAMP / T.1 LAST SW 74 / WHT-YEL GRN-VIO",
+          "label": "74 -> 1",
+          "nonzero_pixels": 757,
+          "pixel_sha256": "be281cd76ce6dffa35e53a498575e2ce09e4446f6a87457f0c97233d26588205"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 74 / WHT-YEL GRN-VIO",
+          "label": "74 -> 0",
+          "nonzero_pixels": 786,
+          "pixel_sha256": "e4bea74767d65013b95b4bcdfc695770aa0f04433a276f00bbbe4f0b17cb862d"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SCOOP CENTER / T.1 LAST SW 75 / WHT-GRN GRN-VIO",
+          "label": "75 -> 1",
+          "nonzero_pixels": 808,
+          "pixel_sha256": "cdded65be6273f7adb6ae1b5c383b2933acbef7cbb27f56f5bb55d1d9f39ada5"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 75 / WHT-GRN GRN-VIO",
+          "label": "75 -> 0",
+          "nonzero_pixels": 801,
+          "pixel_sha256": "15b28ad462428f5e8729c7b46afa2996ff9cfe734e0edcf68e6c0fc0400f19b8"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SCOOP RIGHT / T.1 LAST SW 76 / WHT-BLU GRN-VIO",
+          "label": "76 -> 1",
+          "nonzero_pixels": 779,
+          "pixel_sha256": "29fd8874903fe11bc4fef2fe5c28beea49fecc3dda8d606871506814179ff79d"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 76 / WHT-BLU GRN-VIO",
+          "label": "76 -> 0",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "1db31521bfa92416b2d1dfb97cf4abc8de5c1f8105a4efa65a14f6f36ec1999b"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SCOOP LEFT / T.1 LAST SW 77 / WHT-VIO GRN-VIO",
+          "label": "77 -> 1",
+          "nonzero_pixels": 749,
+          "pixel_sha256": "ac84802a3a5b1350f4443de191a75cb17545847add2978d72d010324e1d1aad0"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 77 / WHT-VIO GRN-VIO",
+          "label": "77 -> 0",
+          "nonzero_pixels": 783,
+          "pixel_sha256": "3e525ebeac7b1cd8199d5d9b9cf916db730b4d0d8fa3483040daec79d66c774a"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BLACK / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "78 -> 1",
+          "nonzero_pixels": 707,
+          "pixel_sha256": "7b3bb9cbfcb128a04c41b51676fc74c422139cc95d07aed20417b993b6d06d61"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "78 -> 0",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "81 -> 1",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "81 -> 0",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "82 -> 1",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "82 -> 0",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "83 -> 1",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "83 -> 0",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "84 -> 1",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "84 -> 0",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "85 -> 1",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "85 -> 0",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "86 -> 1",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "86 -> 0",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "87 -> 1",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "87 -> 0",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "88 -> 1",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW 78 / WHT-GRY GRN-VIO",
+          "label": "88 -> 0",
+          "nonzero_pixels": 794,
+          "pixel_sha256": "4dc9e51f633179bcbd881d713ae52535972ef1455b7cc3ba9181cdcd3b0fee40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW F1 / BLK-GRN ORN",
+          "label": "111 -> 1",
+          "nonzero_pixels": 752,
+          "pixel_sha256": "a357234945fe5f2c6ef98cfde9d6954e791f5ee891b4d3767f03a4057232e0ea"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW F1 / BLK-GRN ORN",
+          "label": "111 -> 0",
+          "nonzero_pixels": 752,
+          "pixel_sha256": "a357234945fe5f2c6ef98cfde9d6954e791f5ee891b4d3767f03a4057232e0ea"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            46
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. FLIPPER BUTTON / T.1 LAST SW F2 / BLU-VIO ORN",
+          "label": "112 -> 1",
+          "nonzero_pixels": 801,
+          "pixel_sha256": "775b21d1f26627cd2107b74636e202b229df8829b9b6796edf09388cc386ddea"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW F2 / BLU-VIO ORN",
+          "label": "112 -> 0",
+          "nonzero_pixels": 746,
+          "pixel_sha256": "08665831c8f0581e2d3ce91cbb099882c3840911df87a030022690b42cdc24da"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW F3 / BLK-BLU ORN",
+          "label": "113 -> 1",
+          "nonzero_pixels": 751,
+          "pixel_sha256": "52289cea9269dbed6081b1e6fa37725ec39b264e09da8184ba3f51115587127f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW F3 / BLK-BLU ORN",
+          "label": "113 -> 0",
+          "nonzero_pixels": 751,
+          "pixel_sha256": "52289cea9269dbed6081b1e6fa37725ec39b264e09da8184ba3f51115587127f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            48
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. FLIPPER EOS. / T.1 LAST SW F3 / BLK-BLU ORN",
+          "label": "114 -> 1",
+          "nonzero_pixels": 761,
+          "pixel_sha256": "f23a134c913dee0f9e44cc2882647a42d2ecaab325019c2fe931c56210d79b26"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW F3 / BLK-BLU ORN",
+          "label": "114 -> 0",
+          "nonzero_pixels": 751,
+          "pixel_sha256": "52289cea9269dbed6081b1e6fa37725ec39b264e09da8184ba3f51115587127f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SPINNER / T.1 LAST SW F5 / BLK-VIO ORN",
+          "label": "115 -> 1",
+          "nonzero_pixels": 695,
+          "pixel_sha256": "37cf571ba89b4b5cd1c87b9076d1f416a686556d748fbf0df4cd76c84c3eda71"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW F5 / BLK-VIO ORN",
+          "label": "115 -> 0",
+          "nonzero_pixels": 747,
+          "pixel_sha256": "1a39e08c2d0a88f4f5f6fcc64438a73a5b89ccb9b16a9f614b1ac60f410b19b5"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            46
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. FLIPPER EOS. / T.1 LAST SW F1 / BLK-GRN ORN",
+          "label": "116 -> 1",
+          "nonzero_pixels": 769,
+          "pixel_sha256": "8923e01ae200361c72b4d8bb121560c18b50c227687141557da0e8b0c4826aab"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW F1 / BLK-GRN ORN",
+          "label": "116 -> 0",
+          "nonzero_pixels": 752,
+          "pixel_sha256": "a357234945fe5f2c6ef98cfde9d6954e791f5ee891b4d3767f03a4057232e0ea"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW F1 / BLK-GRN ORN",
+          "label": "117 -> 1",
+          "nonzero_pixels": 759,
+          "pixel_sha256": "44c740d41a5ebe88707467552398ade215d41ecb1f9b8cec9669e055a42a6f6c"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW F1 / BLK-GRN ORN",
+          "label": "117 -> 0",
+          "nonzero_pixels": 752,
+          "pixel_sha256": "a357234945fe5f2c6ef98cfde9d6954e791f5ee891b4d3767f03a4057232e0ea"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31,
+            48
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. FLIPPER EOS. / T.1 LAST SW F3 / BLK-BLU ORN",
+          "label": "118 -> 1",
+          "nonzero_pixels": 761,
+          "pixel_sha256": "3c24d985fd7168ea7267ed918b52d7989075947c5232a7281275d3984a7d0f1c"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH EDGES / T.1 LAST SW F3 / BLK-BLU ORN",
+          "label": "118 -> 0",
+          "nonzero_pixels": 751,
+          "pixel_sha256": "52289cea9269dbed6081b1e6fa37725ec39b264e09da8184ba3f51115587127f"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "public 1 held at 1: the ROM prints LEFT COIN SLOT",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "public 2 held at 1: the ROM prints CENTER COIN SLOT",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "public 3 held at 1: the ROM prints RIGHT COIN SLOT",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "public 4 held at 1: the ROM prints 4TH COIN OPTION",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "public 11 held at 1: the ROM prints 3 BANK POS. 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "public 12 held at 1: the ROM prints SLOT INDEX LEFT",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "public 13 held at 1: the ROM prints START BUTTON",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            14
+          ],
+          "input_address": 14,
+          "input_kind": "switch",
+          "label": "public 14 held at 1: the ROM prints PLUMB BOB TILT",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "public 15 held at 1: the ROM prints SHOOTER LANE",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "public 16 held at 1: the ROM prints RIGHT OUTLANE",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "public 17 held at 1: the ROM prints RIGHT INLANE",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "public 18 held at 1: the ROM prints RIGHT LOOP",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "public 21 held at 1: the ROM prints SLAM TILT",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "public 22 held at 1: the ROM prints COIN DOOR CLOSED",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "public 23 held at 1: the ROM prints BUY IN BUTTON",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "public 25 held at 1: the ROM prints SLOT INDEX CNTR",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            26
+          ],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "public 26 held at 1: the ROM prints LEFT INLANE",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "public 27 held at 1: the ROM prints LEFT OUTLANE",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "public 28 held at 1: the ROM prints LEFT LOOP",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "public 31 held at 1: the ROM prints TROUGH JAM",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "public 32 held at 1: the ROM prints TROUGH 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "public 33 held at 1: the ROM prints TROUGH 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "public 34 held at 1: the ROM prints TROUGH 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "public 35 held at 1: the ROM prints TROUGH 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "public 36 held at 1: the ROM prints ENTER RAMP",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "public 37 held at 1: the ROM prints MADE RAMP LEFT",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "public 38 held at 1: the ROM prints UNUSED",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            41
+          ],
+          "input_address": 41,
+          "input_kind": "switch",
+          "label": "public 41 held at 1: the ROM prints TOP LEFT HOLE",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            42
+          ],
+          "input_address": 42,
+          "input_kind": "switch",
+          "label": "public 42 held at 1: the ROM prints POST JETS",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            43
+          ],
+          "input_address": 43,
+          "input_kind": "switch",
+          "label": "public 43 held at 1: the ROM prints BCK RIGHT POPPER",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "public 44 held at 1: the ROM prints LOW RIGHT POPPER",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "public 45 held at 1: the ROM prints UNUSED",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            46
+          ],
+          "input_address": 46,
+          "input_kind": "switch",
+          "label": "public 46 held at 1: the ROM prints UNUSED",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            47
+          ],
+          "input_address": 47,
+          "input_kind": "switch",
+          "label": "public 47 held at 1: the ROM prints ENTER RIGHT HOLE",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            48
+          ],
+          "input_address": 48,
+          "input_kind": "switch",
+          "label": "public 48 held at 1: the ROM prints SLOT INDEX RIGHT",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            51
+          ],
+          "input_address": 51,
+          "input_kind": "switch",
+          "label": "public 51 held at 1: the ROM prints LOCK UP 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            52
+          ],
+          "input_address": 52,
+          "input_kind": "switch",
+          "label": "public 52 held at 1: the ROM prints TOP 4 BANK",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            53
+          ],
+          "input_address": 53,
+          "input_kind": "switch",
+          "label": "public 53 held at 1: the ROM prints 2ND 4 BANK",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "public 54 held at 1: the ROM prints 3RD 4 BANK",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            55
+          ],
+          "input_address": 55,
+          "input_kind": "switch",
+          "label": "public 55 held at 1: the ROM prints BOT 4 BANK",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "public 56 held at 1: the ROM prints MYSTERY TARGET",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            57
+          ],
+          "input_address": 57,
+          "input_kind": "switch",
+          "label": "public 57 held at 1: the ROM prints LOW RT LOCK 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            58
+          ],
+          "input_address": 58,
+          "input_kind": "switch",
+          "label": "public 58 held at 1: the ROM prints RED",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            61
+          ],
+          "input_address": 61,
+          "input_kind": "switch",
+          "label": "public 61 held at 1: the ROM prints LEFT SLING and fires public 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            62
+          ],
+          "input_address": 62,
+          "input_kind": "switch",
+          "label": "public 62 held at 1: the ROM prints RIGHT SLING and fires public 10",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            63
+          ],
+          "input_address": 63,
+          "input_kind": "switch",
+          "label": "public 63 held at 1: the ROM prints LEFT JET and fires public 11",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            64
+          ],
+          "input_address": 64,
+          "input_kind": "switch",
+          "label": "public 64 held at 1: the ROM prints BOTTOM JET and fires public 12",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            65
+          ],
+          "input_address": 65,
+          "input_kind": "switch",
+          "label": "public 65 held at 1: the ROM prints RIGHT JET and fires public 13",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            66
+          ],
+          "input_address": 66,
+          "input_kind": "switch",
+          "label": "public 66 held at 1: the ROM prints LEFT 3 BANK",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            67
+          ],
+          "input_address": 67,
+          "input_kind": "switch",
+          "label": "public 67 held at 1: the ROM prints CENTER 3 BANK",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            68
+          ],
+          "input_address": 68,
+          "input_kind": "switch",
+          "label": "public 68 held at 1: the ROM prints RIGHT 3 BANK",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            71
+          ],
+          "input_address": 71,
+          "input_kind": "switch",
+          "label": "public 71 held at 1: the ROM prints TOP 2 BANK",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            72
+          ],
+          "input_address": 72,
+          "input_kind": "switch",
+          "label": "public 72 held at 1: the ROM prints BOT 2 BANK",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            73
+          ],
+          "input_address": 73,
+          "input_kind": "switch",
+          "label": "public 73 held at 1: the ROM prints 3 BANK POS UP",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            74
+          ],
+          "input_address": 74,
+          "input_kind": "switch",
+          "label": "public 74 held at 1: the ROM prints UP DN RAMP",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            75
+          ],
+          "input_address": 75,
+          "input_kind": "switch",
+          "label": "public 75 held at 1: the ROM prints SCOOP CENTER",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            76
+          ],
+          "input_address": 76,
+          "input_kind": "switch",
+          "label": "public 76 held at 1: the ROM prints SCOOP RIGHT",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            77
+          ],
+          "input_address": 77,
+          "input_kind": "switch",
+          "label": "public 77 held at 1: the ROM prints SCOOP LEFT",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            78
+          ],
+          "input_address": 78,
+          "input_kind": "switch",
+          "label": "public 78 held at 1: the ROM prints BLACK",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            112
+          ],
+          "input_address": 112,
+          "input_kind": "switch",
+          "label": "public 112 held at 1: the ROM prints R. FLIPPER BUTTON and fires public 45 and 46",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            114
+          ],
+          "input_address": 114,
+          "input_kind": "switch",
+          "label": "public 114 held at 1: the ROM prints L. FLIPPER EOS. and fires public 47 and 48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            115
+          ],
+          "input_address": 115,
+          "input_kind": "switch",
+          "label": "public 115 held at 1: the ROM prints SPINNER",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            116
+          ],
+          "input_address": 116,
+          "input_kind": "switch",
+          "label": "public 116 held at 1: the ROM prints R. FLIPPER EOS. and fires public 45 and 46",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            118
+          ],
+          "input_address": 118,
+          "input_kind": "switch",
+          "label": "public 118 held at 1: the ROM prints L. FLIPPER EOS. and fires public 47 and 48",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "Public 24 rests at 1 from power-up; the ROM prints ALWAYS CLOSED when the host takes it to 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "Public 81 to 88: the ROM names nothing at either level and keeps its last switch, 78",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            111,
+            113,
+            117
+          ],
+          "input_address": 111,
+          "input_kind": "switch",
+          "label": "Public 111, 113 and 117: the ROM names nothing. PinMAME rewrites the end-of-stroke bits 111 and 113 from the flipper coils on every update",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 163,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "switch-edges-sweep",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_12-switch-edges-sweep/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/wd-switch-edges-sweep.json",
+        "scenario_sha256": "adbe370b11fc0b67ac5bd42ecde98c27bcc6c2845d5099f9fab49fc8a0a7b796",
+        "self_test_pulses": 0,
+        "sha256": "e794a38e12ad37a81b4868fe4060795020e2d622e22696c3bf270109e1277a9c",
+        "snapshot_count": 164,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118
+        ]
+      }
+    ],
+    "rom_archive_sha256": "b17b927170f59b6daf9664260a15aaa55d8cf88dff05413a625510c11b972197"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM library; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Every interpreted_text is the visual reading of the retained frame with that pixel SHA-256. Each run directory holds the trace, the scenario, the frames and the isolated state, sealed by its manifest: wd_12-switch-edges-sweep c606207cf36304848f66d0f6dbdddeff9540dcba9bb2c2674490ceda09d952ca. The source digest is that manifest's.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_12-switch-edges-sweep",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "c606207cf36304848f66d0f6dbdddeff9540dcba9bb2c2674490ceda09d952ca"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

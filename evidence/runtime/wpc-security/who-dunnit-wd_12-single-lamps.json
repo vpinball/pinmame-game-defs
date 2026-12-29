@@ -1,0 +1,1425 @@
+{
+  "driver_ids": [
+    "wd_12"
+  ],
+  "extractor": {
+    "id": "tools/who_dunnit_runtime.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.who-dunnit.1995"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game wd_12 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 60 --scenario tools/harness-scenarios/wpc-security/wd-single-lamps.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Up steps the test on. The lamp on display blinks; the previous one can still light once as the test moves on.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "wd_12",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "WHO DUNNIT / 50044 REV. 1.2",
+          "label": "Enter 1 (game identification)",
+          "nonzero_pixels": 292,
+          "pixel_sha256": "2dc296ebbe690c178843f9868990f797e0980bd875e3a1d1e6c55b709897c425"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TRIXIE / T.8 01 LAMP 11 / RED-BRN YEL-BRN",
+          "label": "T.8 step 0, frame 2",
+          "nonzero_pixels": 432,
+          "pixel_sha256": "5d74606e98f5c205e369ed766108e345b59f4b2198600144d2c881dad9ed9c71"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BRUNO / T.8 02 LAMP 12 / RED-BLK YEL-BRN",
+          "label": "T.8 step 1, frame 2",
+          "nonzero_pixels": 436,
+          "pixel_sha256": "aead29caa6b5405b334101df106838a5630b5d67a661e6ef37da490e44db9d40"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BUTLER / T.8 03 LAMP 13 / RED-ORN YEL-BRN",
+          "label": "T.8 step 2, frame 2",
+          "nonzero_pixels": 447,
+          "pixel_sha256": "ef22884c11800e0b657c061e29a62d26553e9ff9befbc1c72441b6c6e5175d75"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "VICTORIA / T.8 04 LAMP 14 / RED-YEL YEL-BRN",
+          "label": "T.8 step 3, frame 2",
+          "nonzero_pixels": 452,
+          "pixel_sha256": "b46f4b7292c536feed04c5fa1eb8029ca6278319377936b99d19c62f6d0a49e5"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TONY / T.8 05 LAMP 15 / RED-GRN YEL-BRN",
+          "label": "T.8 step 4, frame 2",
+          "nonzero_pixels": 414,
+          "pixel_sha256": "5170d7cc0a2b739bd226b04d781bc650a364d127c01a59cd7742370d2206f4d1"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. JET BUMPER / T.8 06 LAMP 16 / RED-BLU YEL-BRN",
+          "label": "T.8 step 5, frame 2",
+          "nonzero_pixels": 506,
+          "pixel_sha256": "4e06c06442de415926c5ecd5a7e124858b5bfe59822934d7a91ebd97760ae2a8"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. JET BUMPER / T.8 07 LAMP 17 / RED-VIO YEL-BRN",
+          "label": "T.8 step 6, frame 2",
+          "nonzero_pixels": 498,
+          "pixel_sha256": "e200e410417f257b68634f30d5f64a2164a1cbf9e7b57fd050c037f99bc0fcdb"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "B. JET BUMPER / T.8 08 LAMP 18 / RED-GRY YEL-BRN",
+          "label": "T.8 step 7, frame 2",
+          "nonzero_pixels": 517,
+          "pixel_sha256": "23be8ad8502f0bd904d992f903cab4c6efcd8512479712af38439af848596085"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "MAP / T.8 09 LAMP 21 / RED-BRN YEL-RED",
+          "label": "T.8 step 8, frame 2",
+          "nonzero_pixels": 410,
+          "pixel_sha256": "93919ca6ea2a4c8eed1a53d4ee432a63171581bbd935f6309b72407dfe15a66d"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASHLIGHT / T.8 10 LAMP 22 / RED-BLK YEL-RED",
+          "label": "T.8 step 9, frame 2",
+          "nonzero_pixels": 490,
+          "pixel_sha256": "5d159242c30916f1cba4451b6984d7d9cdeb90838943311d6db342cf13cbc562"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "MAGNIFYING GLASS / T.8 11 LAMP 23 / RED-ORN YEL-RED",
+          "label": "T.8 step 10, frame 2",
+          "nonzero_pixels": 571,
+          "pixel_sha256": "ae5adb2ff067b9aef780e7abd7b5f34d339d0ddff5f3f4146119d89f3e551c21"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "REVOLVER / T.8 12 LAMP 24 / RED-YEL YEL-RED",
+          "label": "T.8 step 11, frame 2",
+          "nonzero_pixels": 464,
+          "pixel_sha256": "10eb0e427cd4ebd27f68007c548772c6fb7f7d56cc99ba7b5bb3529a8e9fd655"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT SPIN / T.8 13 LAMP 25 / RED-GRN YEL-RED",
+          "label": "T.8 step 12, frame 2",
+          "nonzero_pixels": 467,
+          "pixel_sha256": "c0c599358cfaa78a978ae5b21d28733d6e01ecdf3c50cea4db5d8907c3b269e4"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "EXTRA BALL / T.8 14 LAMP 26 / RED-BLU YEL-RED",
+          "label": "T.8 step 13, frame 2",
+          "nonzero_pixels": 486,
+          "pixel_sha256": "fcf0b58137d16c6932cebde0cac4f140b00ec36623e28b9a6b3fb112407b8cbe"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "WHO DUNNIT / T.8 15 LAMP 27 / RED-VIO YEL-RED",
+          "label": "T.8 step 14, frame 2",
+          "nonzero_pixels": 480,
+          "pixel_sha256": "f142c17ec1a7a1853e5d948c42e53b004125adfa8a6e33c30378df698b25d18a"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RED / T.8 16 LAMP 28 / RED-GRY YEL-RED",
+          "label": "T.8 step 15, frame 2",
+          "nonzero_pixels": 403,
+          "pixel_sha256": "8f85e9960f8e9d7671d9be205ebb46bd479322f4c4e054d49eed0401aed362d5"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CASE 1 / T.8 17 LAMP 31 / RED-BRN YEL-ORN",
+          "label": "T.8 step 16, frame 2",
+          "nonzero_pixels": 419,
+          "pixel_sha256": "b68076e3a5025517755d6c33c63b39caf02230f47d350afa9d94d239d4927a0e"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CASE 2 / T.8 18 LAMP 32 / RED-BLK YEL-ORN",
+          "label": "T.8 step 17, frame 2",
+          "nonzero_pixels": 425,
+          "pixel_sha256": "c22f85ccf62de2a53a8d3f333322718010aa940022914619d765c10089714ffd"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CASE 3 / T.8 19 LAMP 33 / RED-ORN YEL-ORN",
+          "label": "T.8 step 18, frame 2",
+          "nonzero_pixels": 427,
+          "pixel_sha256": "cbd053246b615b8affb6138c314ae09a3f652442980947995a9b5e390ccb4fa7"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CASE 4 / T.8 20 LAMP 34 / RED-YEL YEL-ORN",
+          "label": "T.8 step 19, frame 2",
+          "nonzero_pixels": 421,
+          "pixel_sha256": "dcd0e16550de5b29df73f8d14059e8261de07b084872507770f5afaeda6c0098"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "CASE 5 / T.8 21 LAMP 35 / RED-GRN YEL-ORN",
+          "label": "T.8 step 20, frame 2",
+          "nonzero_pixels": 433,
+          "pixel_sha256": "31d8ac1c5e73770da79d5617ea717629480e9c27a96687cb85c9b82a0f67756c"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LT HOLE MARK / T.8 22 LAMP 36 / RED-BLU YEL-ORN",
+          "label": "T.8 step 21, frame 2",
+          "nonzero_pixels": 502,
+          "pixel_sha256": "8af093acd8cd380a4f3f972c50c599642d533d77c21b11b7daa49e7e7fe2a217"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "MYSTERY / T.8 23 LAMP 37 / RED-VIO YEL-ORN",
+          "label": "T.8 step 22, frame 2",
+          "nonzero_pixels": 438,
+          "pixel_sha256": "64eec1d7562a881c05c1e1f08a1562a1b06d049afd36cd53436797856d4e29de"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. LITE TAXI / T.8 24 LAMP 38 / RED-GRY YEL-ORN",
+          "label": "T.8 step 23, frame 2",
+          "nonzero_pixels": 465,
+          "pixel_sha256": "61fc8273cbcdbcbb4e6389e6d23f88ef638c5f3d07c562847b36060e6cbdd692"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BULLET / T.8 25 LAMP 41 / RED-BRN YEL-BLK",
+          "label": "T.8 step 24, frame 2",
+          "nonzero_pixels": 436,
+          "pixel_sha256": "0548425e0e7771b16ab132a6dac4a6bcd441147a62dd55604eb72bf3a7d269d8"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "MIRROR / T.8 26 LAMP 42 / RED-BLK YEL-BLK",
+          "label": "T.8 step 25, frame 2",
+          "nonzero_pixels": 442,
+          "pixel_sha256": "7c5b62ed07eb430cf0b5dab1e9f2b9252d13393c6e5a8014aa92e617bca938cd"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "DAGGER / T.8 27 LAMP 43 / RED-ORN YEL-BLK",
+          "label": "T.8 step 26, frame 2",
+          "nonzero_pixels": 448,
+          "pixel_sha256": "0dd63a3b605675e7fe05dd78af64f181f173c8d4f302870dcc930c3209e1e7a1"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PRINT / T.8 28 LAMP 44 / RED-YEL YEL-BLK",
+          "label": "T.8 step 27, frame 2",
+          "nonzero_pixels": 410,
+          "pixel_sha256": "a983864861521579af3bd8cf774b383294e3884ecc84f611e6372ad06b884e47"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "MATCHES / T.8 29 LAMP 45 / RED-GRN YEL-BLK",
+          "label": "T.8 step 28, frame 2",
+          "nonzero_pixels": 461,
+          "pixel_sha256": "6f5e41e0c54edc54f27985e9f8743c22addffc931ca5a04064f82c673af7f8f9"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. FREE SPIN / T.8 30 LAMP 46 / RED-BLU YEL-BLK",
+          "label": "T.8 step 29, frame 2",
+          "nonzero_pixels": 482,
+          "pixel_sha256": "bf0b6346ff4f26aea8726d88ed47c76c58dee643519dc30560aacb35ea92f0db"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SHOOT AGAIN / T.8 31 LAMP 47 / RED-VIO YEL-BLK",
+          "label": "T.8 step 30, frame 2",
+          "nonzero_pixels": 482,
+          "pixel_sha256": "a40f9760348b159fe669fbd7d083870cc3ec67372a0ed255768d72572d1bfaaa"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RT LANE MARK / T.8 32 LAMP 48 / RED-GRY YEL-BLK",
+          "label": "T.8 step 31, frame 2",
+          "nonzero_pixels": 504,
+          "pixel_sha256": "0f417e17a1863b4276782b01adfaf4e9a246534e9c66ecf2ebeb70977c57f71a"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SLOT RIGHT / T.8 33 LAMP 51 / RED-BRN YEL-GRN",
+          "label": "T.8 step 32, frame 2",
+          "nonzero_pixels": 481,
+          "pixel_sha256": "30bdfac6300c918e429d40f45dfb8e08e3e43a8a5d5fb80e75ccd3fbe1444007"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "T A X (I) / T.8 34 LAMP 52 / RED-BLK YEL-GRN",
+          "label": "T.8 step 33, frame 2",
+          "nonzero_pixels": 417,
+          "pixel_sha256": "3c445cb36936bed5df3485e7c83897a23a246ac17ac54bad91f6f204bb6965e6"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "T A (X) I / T.8 35 LAMP 53 / RED-ORN YEL-GRN",
+          "label": "T.8 step 34, frame 2",
+          "nonzero_pixels": 425,
+          "pixel_sha256": "b0353915e3104f3c88eafae296726968f2264bf998c4ad4a72c581fdc89b91a1"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "T (A) X I / T.8 36 LAMP 54 / RED-YEL YEL-GRN",
+          "label": "T.8 step 35, frame 2",
+          "nonzero_pixels": 411,
+          "pixel_sha256": "f07f33290d856c734cd88edff9f55a12ee652bb1686a6b6c79cea4de80d5e6c2"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "(T) A X I / T.8 37 LAMP 55 / RED-GRN YEL-GRN",
+          "label": "T.8 step 36, frame 2",
+          "nonzero_pixels": 422,
+          "pixel_sha256": "0bba4708bd381264e6cb344e5244436fd112e5d97da83594acc3e7f80f91e809"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "L. TAXI CHASE / T.8 38 LAMP 56 / RED-BLU YEL-GRN",
+          "label": "T.8 step 37, frame 2",
+          "nonzero_pixels": 500,
+          "pixel_sha256": "989879e593cf73ed58ecf00dc7c361b99e2de2a347b22feba2a3e78eb829dd59"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "NUDGE SLOTS / T.8 39 LAMP 57 / RED-VIO YEL-GRN",
+          "label": "T.8 step 38, frame 2",
+          "nonzero_pixels": 493,
+          "pixel_sha256": "2fd8f549c6464bf04266a1208c8690f2c2613cab3dd3156fabb352e94cbca3c0"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT LOOP MARK / T.8 40 LAMP 58 / RED-GRY YEL-GRN",
+          "label": "T.8 step 39, frame 2",
+          "nonzero_pixels": 533,
+          "pixel_sha256": "c98f4bd6d65a5903720f43516492796b652080f23d2a043cc383e0a661914210"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT JACKPOT / T.8 41 LAMP 61 / RED-BRN YEL-BLU",
+          "label": "T.8 step 40, frame 2",
+          "nonzero_pixels": 514,
+          "pixel_sha256": "c41d17c91a78b6df6cb35c2ad4b0c4eafdcbe4bebbe7647a692bf1b3f58ffeb9"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PENTHOUSE KEY / T.8 42 LAMP 62 / RED-BLK YEL-BLU",
+          "label": "T.8 step 41, frame 2",
+          "nonzero_pixels": 528,
+          "pixel_sha256": "fa3c7171595a9f53178469e70e6b47b94d54bba8f4c0d3899ffcc5d07129b849"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RT HOLE MARK / T.8 43 LAMP 63 / RED-ORN YEL-BLU",
+          "label": "T.8 step 42, frame 2",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "a17af4ae4eb2ab8fa5dea891d6bb53ed174654caf841dc288213685499b9cad9"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT SPIN / T.8 44 LAMP 64 / RED-YEL YEL-BLU",
+          "label": "T.8 step 43, frame 2",
+          "nonzero_pixels": 467,
+          "pixel_sha256": "0c885f9dac1c0b0a07e703a8a9298786c61d2952c43f96905a6f6a752bc7120a"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "ROULETE / T.8 45 LAMP 65 / RED-GRN YEL-BLU",
+          "label": "T.8 step 44, frame 2",
+          "nonzero_pixels": 461,
+          "pixel_sha256": "fbb8897e3f040102ac9ebab3f79099f293f1fdfa33adf5d6d813be4dbf59883b"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "MIDDLE SPIN / T.8 46 LAMP 66 / RED-BLU YEL-BLU",
+          "label": "T.8 step 45, frame 2",
+          "nonzero_pixels": 497,
+          "pixel_sha256": "d36b7eff1d8e14083a7a7bfca78b6b90d4ac1e581778115f73f5503f01de98a4"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT JACKPOT / T.8 47 LAMP 67 / RED-VIO YEL-BLU",
+          "label": "T.8 step 46, frame 2",
+          "nonzero_pixels": 481,
+          "pixel_sha256": "12656fece89c81b1592bd348ca4ec43a8fddfe61122361e5aaeec1b3f0a6d047"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. LITE TAXI / T.8 48 LAMP 68 / RED-GRY YEL-BLU",
+          "label": "T.8 step 47, frame 2",
+          "nonzero_pixels": 470,
+          "pixel_sha256": "725e70d45b0e1705d364c18ee9e5b5f5b8e5c154577c240bcda2ec9287b443f3"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RT LOOP MARK / T.8 49 LAMP 71 / RED-BRN YEL-VIO",
+          "label": "T.8 step 48, frame 2",
+          "nonzero_pixels": 493,
+          "pixel_sha256": "61135789cf987db02ffd579e82264d22009ca7c327e3f01f20d2f29dc77b42c7"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BLACK / T.8 50 LAMP 72 / RED-BLK YEL-VIO",
+          "label": "T.8 step 49, frame 2",
+          "nonzero_pixels": 413,
+          "pixel_sha256": "9422046e9d76bcdcbc06eb9232b5a3cc2ba46dc22fad2d1662bafe7b85955482"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TRAIN COMBOS / T.8 51 LAMP 73 / RED-ORN YEL-VIO",
+          "label": "T.8 step 50, frame 2",
+          "nonzero_pixels": 509,
+          "pixel_sha256": "759334e64d8978a238b4eb65987f334358402fbd183f411946e00925c050f7e6"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RT TAXI CHASE / T.8 52 LAMP 74 / RED-YEL YEL-VIO",
+          "label": "T.8 step 51, frame 2",
+          "nonzero_pixels": 492,
+          "pixel_sha256": "acb85efb3bd85f966b54bd3d3a82665cb46d6cf99772b85020ccfe090b348b62"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "DOWN ELEVATOR / T.8 53 LAMP 75 / RED-GRN YEL-VIO",
+          "label": "T.8 step 52, frame 2",
+          "nonzero_pixels": 534,
+          "pixel_sha256": "e4d3c92f2f78f25d1ff90772d91899198c60f7071ce2ff4a3c708792f267d894"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "EXIT ELEVATOR / T.8 54 LAMP 76 / RED-BLU YEL-VIO",
+          "label": "T.8 step 53, frame 2",
+          "nonzero_pixels": 511,
+          "pixel_sha256": "083a9f464fd4dd61641e6c24322f6c432cdc542ae9e7a3ae6cd4b2d6fe676c6f"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "UP ELEVATOR / T.8 55 LAMP 77 / RED-VIO YEL-VIO",
+          "label": "T.8 step 54, frame 2",
+          "nonzero_pixels": 480,
+          "pixel_sha256": "a23de6260154f342ecbb162b44c572b5c3dc5c6c8e7ce8d828eee91862b16c85"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "R. FREE SPIN / T.8 56 LAMP 78 / RED-GRY YEL-VIO",
+          "label": "T.8 step 55, frame 2",
+          "nonzero_pixels": 482,
+          "pixel_sha256": "1f9e37aab76f0201a9b3d7a99e3a425408017f16ddc1f9dbe801ba9643b021d1"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SLOT CENTER / T.8 57 LAMP 81 / RED-BRN YEL-GRY",
+          "label": "T.8 step 56, frame 2",
+          "nonzero_pixels": 496,
+          "pixel_sha256": "1f4405cc5cc570be564f6e52edf94d88ed320b22d3658a91faa2f1452972ec30"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "SLOT LEFT / T.8 58 LAMP 82 / RED-BLK YEL-GRY",
+          "label": "T.8 step 57, frame 2",
+          "nonzero_pixels": 456,
+          "pixel_sha256": "a75f1966a87258e78bfde8629078ebab2f356d1d3870dd218a41105a931879a6"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT SPOT / T.8 59 LAMP 83 / RED-ORN YEL-GRY",
+          "label": "T.8 step 58, frame 2",
+          "nonzero_pixels": 463,
+          "pixel_sha256": "a1b6f16f8cff02380a234f70a2445a353c2b5924160c01432af54247194142fd"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT SPOT / T.8 60 LAMP 84 / RED-YEL YEL-GRY",
+          "label": "T.8 step 59, frame 2",
+          "nonzero_pixels": 469,
+          "pixel_sha256": "5247b2b857d83c5feffde45581c17462738a8419a08d0c9568e757b2acb99f38"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "UNUSED / T.8 61 LAMP 85 / RED-GRN YEL-GRY",
+          "label": "T.8 step 60, frame 2",
+          "nonzero_pixels": 446,
+          "pixel_sha256": "55f636b89611f77d3b42dcbb1fb51c48072a4c3c19aff4ac231f6c9fb04b041e"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "UNUSED / T.8 62 LAMP 86 / RED-BLU YEL-GRY",
+          "label": "T.8 step 61, frame 2",
+          "nonzero_pixels": 444,
+          "pixel_sha256": "3d9d07472efcb52ed078b6ac30faba531cbd14eb9732af5f35e2e7b16b375c14"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "BUY IN / T.8 63 LAMP 87 / RED-VIO YEL-GRY",
+          "label": "T.8 step 62, frame 2",
+          "nonzero_pixels": 407,
+          "pixel_sha256": "2e93aa2b265a4be74d70b95c4665ac27fb6fa20508cdf70af6705041b12fd607"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "START / T.8 64 LAMP 88 / RED-GRY YEL-GRY",
+          "label": "T.8 step 63, frame 2",
+          "nonzero_pixels": 418,
+          "pixel_sha256": "faabfbdbf64a78195ccee75851691e3f6721b6752464f2105ffdf2dea776ab41"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "T.8 position 1 (TRIXIE): public lamp 11 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 2 (BRUNO): public lamp 12 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 3 (BUTLER): public lamp 13 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 4 (VICTORIA): public lamp 14 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 5 (TONY): public lamp 15 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 6 (L. JET BUMPER): public lamp 16 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 7 (R. JET BUMPER): public lamp 17 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 8 (B. JET BUMPER): public lamp 18 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 9 (MAP): public lamp 21 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 10 (FLASHLIGHT): public lamp 22 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 11 (MAGNIFYING GLASS): public lamp 23 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 12 (REVOLVER): public lamp 24 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 13 (LEFT SPIN): public lamp 25 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 14 (EXTRA BALL): public lamp 26 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 15 (WHO DUNNIT): public lamp 27 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 16 (RED): public lamp 28 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 17 (CASE 1): public lamp 31 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 18 (CASE 2): public lamp 32 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 19 (CASE 3): public lamp 33 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 20 (CASE 4): public lamp 34 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 21 (CASE 5): public lamp 35 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 22 (LT HOLE MARK): public lamp 36 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 23 (MYSTERY): public lamp 37 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 24 (L. LITE TAXI): public lamp 38 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 25 (BULLET): public lamp 41 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 26 (MIRROR): public lamp 42 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 27 (DAGGER): public lamp 43 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 28 (PRINT): public lamp 44 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 29 (MATCHES): public lamp 45 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 30 (L. FREE SPIN): public lamp 46 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 31 (SHOOT AGAIN): public lamp 47 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 32 (RT LANE MARK): public lamp 48 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 33 (SLOT RIGHT): public lamp 51 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 34 (T A X (I)): public lamp 52 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 35 (T A (X) I): public lamp 53 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 36 (T (A) X I): public lamp 54 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 37 ((T) A X I): public lamp 55 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 38 (L. TAXI CHASE): public lamp 56 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 39 (NUDGE SLOTS): public lamp 57 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 40 (LEFT LOOP MARK): public lamp 58 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 41 (RIGHT JACKPOT): public lamp 61 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 42 (PENTHOUSE KEY): public lamp 62 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 43 (RT HOLE MARK): public lamp 63 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 44 (RIGHT SPIN): public lamp 64 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 45 (ROULETE): public lamp 65 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 46 (MIDDLE SPIN): public lamp 66 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 47 (LEFT JACKPOT): public lamp 67 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 48 (R. LITE TAXI): public lamp 68 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 49 (RT LOOP MARK): public lamp 71 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 50 (BLACK): public lamp 72 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 51 (TRAIN COMBOS): public lamp 73 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 52 (RT TAXI CHASE): public lamp 74 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 53 (DOWN ELEVATOR): public lamp 75 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 54 (EXIT ELEVATOR): public lamp 76 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 55 (UP ELEVATOR): public lamp 77 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 56 (R. FREE SPIN): public lamp 78 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 57 (SLOT CENTER): public lamp 81 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 58 (SLOT LEFT): public lamp 82 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 59 (LEFT SPOT): public lamp 83 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 60 (RIGHT SPOT): public lamp 84 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 61 (UNUSED): public lamp 85 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 62 (UNUSED): public lamp 86 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 63 (BUY IN): public lamp 87 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.8 position 64 (START): public lamp 88 blinks",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 151,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "single-lamps",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_12-single-lamps/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-security/wd-single-lamps.json",
+        "scenario_sha256": "175c3b2c5a692a253809102db807f3e743f0a92b4b8e4ec2b036fe8950cb515d",
+        "self_test_pulses": 0,
+        "sha256": "165d565be2a7346ba65eceeaaa1867833db477c6c82c4823266ef9848b38bcd5",
+        "snapshot_count": 152,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "b17b927170f59b6daf9664260a15aaa55d8cf88dff05413a625510c11b972197"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM library; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Every interpreted_text is the visual reading of the retained frame with that pixel SHA-256. Each run directory holds the trace, the scenario, the frames and the isolated state, sealed by its manifest: wd_12-single-lamps a5434773e170a7d694be966bec849b1838507b87d1594ed0bed3434f339e5761. The source digest is that manifest's.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/bally.who-dunnit.1995/harness-2026-12-26/wd_12-single-lamps",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "a5434773e170a7d694be966bec849b1838507b87d1594ed0bed3434f339e5761"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

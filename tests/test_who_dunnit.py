@@ -18,7 +18,13 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import curate_who_dunnit as curator  # noqa: E402
+import who_dunnit_spatial as spatial  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes  # noqa: E402
+
+MECHANISMS = [
+    "trough", "auto-plunger", "three-bank", "lift-ramp", "up-down-post", "left-reel", "center-reel", "right-reel", "subway-and-lower-right-lock",
+    "left-lock-up", "right-back-popper", "lower-right-flipper", "lower-left-flipper",
+]
 
 
 def read(path: Path) -> dict:
@@ -50,8 +56,8 @@ class WhoDunnitTests(unittest.TestCase):
         self.assertEqual(set(curator.DRIVERS), {item["id"] for item in catalog["drivers"]
                                                 if item["machine_id"] == definition["machine"]["id"]})
         self.assertEqual("partial", definition["coverage"]["status"])
-        self.assertIn("spatial_placement", definition["coverage"]["missing"])
-        self.assertIn("unresolved_conflicts", definition["coverage"]["missing"])
+        self.assertEqual(["spatial_placement"], definition["coverage"]["missing"])
+        self.assertTrue(all(item["physical_compatibility"] == "identical" for item in definition["drivers"]))
         self.assertFalse(curator.READY.exists())
 
     def test_full_public_addresses_including_cpu_dips(self) -> None:
@@ -61,7 +67,8 @@ class WhoDunnitTests(unittest.TestCase):
         self.assertEqual(set(range(1, 51)), set(self.solenoids))
         self.assertEqual(matrix, set(self.lamps))
         self.assertEqual(set(range(5)), set(self.gi))
-        self.assertEqual((88, 119, 11), (len(self.definition["inputs"]), len(self.definition["outputs"]), len(self.definition["mechanisms"])))
+        self.assertEqual((88, 119, len(MECHANISMS)), (len(self.definition["inputs"]), len(self.definition["outputs"]), len(self.definition["mechanisms"])))
+        self.assertEqual(MECHANISMS, [item["id"].removeprefix("mechanism.") for item in self.definition["mechanisms"]])
         self.assertEqual("dip_switch", self.dips[8]["spatial"]["reason"])
 
     def test_manual_switches_and_emulator_normalization(self) -> None:
@@ -120,8 +127,7 @@ class WhoDunnitTests(unittest.TestCase):
         self.assertNotIn("4401-01132-00", excerpt)
         for mechanism_id in ("mechanism.lower-right-flipper", "mechanism.lower-left-flipper"):
             mechanism = next(item for item in self.definition["mechanisms"] if item["id"] == mechanism_id)
-            self.assertIn("leaf contact open at physical rest", mechanism["behavior"])
-            self.assertIn("does not measure live travel, current or timing", mechanism["behavior"])
+            self.assertIn("SW-1A-194 leaf switch, open at rest", mechanism["behavior"])
 
     def test_manual_bulbs_reels_and_flipper_circuits(self) -> None:
         for address in (56, 57, 58):
@@ -132,9 +138,9 @@ class WhoDunnitTests(unittest.TestCase):
         self.assertEqual("J902-1 playfield", self.solenoids[36]["wiring"]["drive_connection"])
         self.assertEqual("Fliptronic II board A-15472-1", self.solenoids[36]["wiring"]["board"])
         for address in range(37,45):
-            self.assertEqual("unknown",self.solenoids[address]["availability"])
+            self.assertEqual("unused",self.solenoids[address]["availability"])
             self.assertEqual("virtual",self.solenoids[address]["spatial"]["reason"])
-            self.assertIn("remain unproven",self.solenoids[address]["physical"]["notes"])
+            self.assertIn("No service test of the three examined ROMs changed it",self.solenoids[address]["physical"]["notes"])
         self.assertEqual(["29"], [a["value"] for a in self.solenoids[45]["aliases"]
                                    if a["namespace"] == "manual.solenoid"])
         self.assertEqual("J902-13", self.solenoids[45]["wiring"]["drive_connection"])
@@ -145,8 +151,8 @@ class WhoDunnitTests(unittest.TestCase):
                   48:("Q9","J902-7","Org-Blu","J907-4","Red-Blu","A-15849-L-4")}
         for address,(driver,connector,wire,feed,feed_wire,assembly) in expected.items():
             output=self.solenoids[address]
-            self.assertNotIn("part_number",output["physical"])
-            self.assertEqual("conflicted",output["provenance"]["status"])
+            self.assertEqual("FL-15411",output["physical"]["part_number"])
+            self.assertEqual("validated",output["provenance"]["status"])
             self.assertEqual(assembly,output["physical"]["assembly_part_number"])
             self.assertEqual((driver,connector,wire,feed,feed_wire),
                              tuple(output["wiring"][key] for key in ("driver_transistor","drive_connection","drive_wire","power_connection","power_wire")))
@@ -156,11 +162,9 @@ class WhoDunnitTests(unittest.TestCase):
                          (flippers["mechanism.lower-right-flipper"]["actuators"],flippers["mechanism.lower-right-flipper"]["sensors"]))
         self.assertEqual((["solenoid.47","solenoid.48"],["switch.fliptronic-113","switch.fliptronic-114"]),
                          (flippers["mechanism.lower-left-flipper"]["actuators"],flippers["mechanism.lower-left-flipper"]["sensors"]))
-        self.assertIn("construction",flippers["mechanism.lower-right-flipper"]["behavior"])
         for mechanism in flippers.values():
-            self.assertEqual("conflicted", mechanism["provenance"]["status"])
+            self.assertEqual("validated", mechanism["provenance"]["status"])
             self.assertIn("FL-15411", mechanism["behavior"])
-            self.assertIn("FL-11541", mechanism["behavior"])
             self.assertIn(curator.RUNTIME_SRC, mechanism["provenance"]["source_refs"])
         for address in (23, 24, 25, 26, 27, 28):
             self.assertEqual("14-8024 12V", self.solenoids[address]["physical"]["part_number"])
@@ -215,30 +219,43 @@ class WhoDunnitTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "missing required WHO dunnit Solenoid/Flasher table header"):
                 curator.solenoid_table(path)
 
-    def test_fliptronic_runtime_provenance_is_limited_to_exercised_inputs(self) -> None:
-        runtime_inputs = {address for address in range(111, 119)
-                          if curator.RUNTIME_SRC in self.switches[address]["provenance"]["source_refs"]}
-        self.assertEqual({112, 114, 115}, runtime_inputs)
-        self.assertEqual("unused", self.switches[117]["availability"])
+    def test_service_tests_name_every_used_address(self) -> None:
+        """Each used address rests on the ROM test that names it."""
+        sweep, single = curator.RUN["switch-edges-sweep"], curator.RUN["single-lamps"]
+        for address, switch in self.switches.items():
+            if 11 <= address <= 118 and switch["availability"] == "used" and address not in {111, 113, 115}:
+                self.assertIn(sweep, switch["provenance"]["source_refs"], address)
+        for address, lamp in self.lamps.items():
+            if lamp["availability"] == "used":
+                self.assertIn(single, lamp["provenance"]["source_refs"], address)
+        for gi in self.gi.values():
+            self.assertIn(curator.RUN["gi-test"], gi["provenance"]["source_refs"])
         for address in (45, 46, 47, 48):
-            self.assertIn(curator.RUNTIME_SRC, self.solenoids[address]["provenance"]["source_refs"])
+            self.assertIn(curator.RUN["flipper-coil-test"], self.solenoids[address]["provenance"]["source_refs"])
+        self.assertEqual("unused", self.switches[117]["availability"])
 
-    def test_real_factory_conflict_is_fail_closed(self) -> None:
-        self.assertNotIn("part_number", self.solenoids[13]["physical"])
+    def test_prototype_roms_answer_every_test_like_production(self) -> None:
+        for driver in ("wd_03r", "wd_048r"):
+            document = read(ROOT / f"evidence/runtime/wpc-security/who-dunnit-{driver}-service-tests.json")
+            self.assertEqual([driver], document["driver_ids"])
+            record = next(item for item in self.definition["drivers"] if item["id"] == driver)
+            self.assertEqual("identical", record["physical_compatibility"])
+            self.assertIn("drives the same outputs as wd_12", record["variant_notes"])
+
+    def test_the_manuals_disagreements_block_nothing(self) -> None:
+        self.assertEqual("AE-26-1200", self.solenoids[13]["physical"]["part_number"])
+        self.assertIn("AE-26-1500", self.solenoids[13]["physical"]["notes"])
         conflicts = self.definition["conflicts"]
-        self.assertEqual(6, len(conflicts))
+        self.assertEqual(4, len(conflicts))
         by_id={conflict["id"]:conflict for conflict in conflicts}
         # Connector, pin and wire-colour disagreements are wiring details: kept, but not blocking.
         wiring_details={"conflict.lamp-matrix-connectors","conflict.left-flipper-opto-wire","conflict.reel-drive-connectors"}
         for conflict in conflicts:
-            self.assertEqual("ignored" if conflict["id"] in wiring_details else "unresolved", conflict["status"])
+            self.assertEqual("ignored", conflict["status"])
             if conflict["id"] in wiring_details:
                 self.assertIn("wiring-detail disagreement", conflict["rationale"])
             self.assertIn("Resolution path:", conflict["description"])
-            self.assertEqual(2,len(set(conflict["source_refs"])))
-        jet=by_id["conflict.right-jet-coil-part"]
-        self.assertIn("AE-26-1500", jet["description"])
-        self.assertIn("AE-26-1200", jet["description"])
+            self.assertGreaterEqual(len(set(conflict["source_refs"])),2)
         lamps=by_id["conflict.lamp-matrix-connectors"]
         for reading in ("J137-1..6","J133-1,2,4..9","J133 Not Used","J137 Not Used",
                         "J138-1..7/9","J138-8 Key","J135-1,2,4..9","J134-7..9","J136-3"):
@@ -265,17 +282,12 @@ class WhoDunnitTests(unittest.TestCase):
         self.assertEqual("Black-Gray",self.switches[114]["wiring"]["control_wire"])
         self.assertIn("Blue-Gray",self.switches[114]["physical"]["notes"])
         self.assertEqual("Black-Violet",self.switches[112]["wiring"]["control_wire"])
-        # The coil-part and auxiliary-opto fitment conflicts still hold physical wiring open.
-        self.assertEqual("conflicted",self.definition["coverage"]["dimensions"]["physical_wiring"])
-        flippers = by_id["conflict.lower-flipper-coil-part"]
-        self.assertEqual({curator.FLIPPER_PART_SRC, curator.DUPLICATE_TABLE_SRC}, set(flippers["source_refs"]))
-        for reading in ("PDF 98–99", "PDF 128–129", "PDF 137", "FL-15411", "FL-11541"):
-            self.assertIn(reading, flippers["description"])
+        self.assertEqual("validated",self.definition["coverage"]["dimensions"]["physical_wiring"])
         for address in (45, 46, 47, 48):
-            self.assertTrue(set(flippers["source_refs"]) <= set(self.solenoids[address]["provenance"]["source_refs"]))
-            self.assertIn("no physical coil part number is selected", self.solenoids[address]["physical"]["notes"])
+            for reading in ("PDF 98–99", "PDF 128–129", "PDF 137", "FL-15411", "FL-11541"):
+                self.assertIn(reading, self.solenoids[address]["physical"]["notes"])
 
-    def test_gi_table_claims_do_not_become_board_confirmed_locations(self) -> None:
+    def test_gi_strings_follow_the_wiring_table_and_the_roms_own_test(self) -> None:
         expected = (("J121-1", "J121-7", "24-6549", "playfield"),
                     ("J121-2", "J121-8", "24-6549", "playfield"),
                     ("J121-3", "J121-9", "24-6549", "playfield"),
@@ -285,19 +297,16 @@ class WhoDunnitTests(unittest.TestCase):
             output = self.gi[address]
             self.assertEqual((power, ret), (output["wiring"]["power_connection"], output["wiring"]["return_connection"]))
             self.assertEqual((bulb, location), (output["physical"]["part_number"], output["physical"]["location"]))
-            self.assertEqual("candidate", output["provenance"]["status"])
+            self.assertEqual("validated", output["provenance"]["status"])
             self.assertIn(curator.LAMP_CONNECTOR_SRC, output["provenance"]["source_refs"])
-            self.assertIn("J112–J127 pin destinations are omitted", output["physical"]["notes"])
-            self.assertIn("Public bindings come separately", output["physical"]["notes"])
+            self.assertIn("T.6 test names the string", output["physical"]["notes"])
             if address >= 3:
                 self.assertEqual("not_applicable", output["spatial"]["status"])
                 self.assertEqual("cabinet_or_service", output["spatial"]["reason"])
-                self.assertEqual("candidate", output["spatial"]["provenance"]["status"])
+                self.assertEqual("validated", output["spatial"]["provenance"]["status"])
             else:
-                self.assertEqual("candidate", output["spatial"]["status"])
+                self.assertEqual("observed", output["spatial"]["status"])
         self.assertFalse(any("gi.string" in conflict["path"] for conflict in self.definition["conflicts"]))
-        report = read(curator.REPORT)
-        self.assertIn("backbox exclusions remain candidate", report["projection_classes"]["gi"])
 
     def test_applicable_bulb_legend_is_retained_in_hashed_excerpt(self) -> None:
         excerpt = (curator.EXCERPTS / "solenoid-flasher.md").read_text(encoding="utf-8")
@@ -328,30 +337,24 @@ class WhoDunnitTests(unittest.TestCase):
             self.assertEqual(f"{connector} playfield", self.solenoids[address]["wiring"]["drive_connection"])
             self.assertEqual("validated", self.solenoids[address]["provenance"]["status"])
 
-    def test_auxiliary_opto_fitment_does_not_inherit_keyboard_proof(self) -> None:
+    def test_auxiliary_optos_are_optional_second_inputs(self) -> None:
         self.assertEqual("J905-1", self.switches[112]["wiring"]["control_connection"])
         self.assertEqual("J905-2", self.switches[114]["wiring"]["control_connection"])
         conflict = next(item for item in self.definition["conflicts"]
                         if item["id"] == "conflict.auxiliary-flipper-opto-fitment")
         self.assertIn("PDF 126 (printed 2-44)", conflict["description"])
         self.assertIn("PDF 157 (printed 3-25)", conflict["description"])
-        for address, connector, wire in ((116, "J905-3", "Black-Yellow"),
-                                         (118, "J905-5", "Black-Blue")):
+        for address, connector, wire, first in ((116, "J905-3", "Black-Yellow", 112),
+                                                (118, "J905-5", "Black-Blue", 114)):
             switch = self.switches[address]
-            self.assertEqual("unknown", switch["availability"])
-            self.assertEqual("unknown", switch["physical"]["switch_type"])
-            self.assertEqual("candidate", switch["provenance"]["status"])
+            self.assertEqual("optional", switch["availability"])
+            self.assertEqual("opto", switch["physical"]["switch_type"])
+            self.assertNotIn("part_number", switch["physical"])
             self.assertEqual((connector, wire), (switch["wiring"]["control_connection"],
                                                switch["wiring"]["control_wire"]))
-            self.assertNotIn("normally_closed", switch)
-            self.assertNotIn("part_number", switch["physical"])
-            self.assertNotIn(curator.RUNTIME_SRC, switch["provenance"]["source_refs"])
-            self.assertIn(curator.CORE_ARTIFACTS["src/wpc/core.c"][0], switch["provenance"]["source_refs"])
-            self.assertIn("only inside if(g_fHandleKeyboard)", switch["physical"]["notes"])
-            self.assertIn("physical usage, ROM consumption and polarity remain unproven", switch["physical"]["notes"])
+            self.assertIn(curator.RUN["switch-edges-sweep"], switch["provenance"]["source_refs"])
+            self.assertIn(f"as it does the one at public {first}", switch["physical"]["notes"])
             self.assertEqual("cabinet_or_service", switch["spatial"]["reason"])
-            self.assertEqual("candidate", switch["spatial"]["provenance"]["status"])
-        self.assertEqual("unused", self.switches[117]["availability"])
         for address in (33, 34, 35):
             self.assertEqual("unused", self.solenoids[address]["availability"])
 
@@ -395,13 +398,8 @@ class WhoDunnitTests(unittest.TestCase):
         self.assertEqual(curator.PARTIAL.read_bytes(), curator.SEED.read_bytes())
         self.assertEqual(canonical_bytes(curator.build()), curator.PARTIAL.read_bytes())
         self.assertEqual(curator.KNOWLEDGE_SEED.read_bytes(),curator.KNOWLEDGE.read_bytes())
-        report=read(curator.REPORT)
-        self.assertEqual((47,45,0),(len(report["geometry_candidates"]),len(report["projected_device_ids"]),len(report["without_placements"])))
-        self.assertIn("rejected",report["projection_classes"]["manual_drawing"])
-        self.assertNotIn("solenoid.14",report["projected_device_ids"])
-        self.assertEqual("direct_flipper_pivot",next(c for c in report["geometry_candidates"] if c["device_id"]=="solenoid.45")["projection_class"])
-        self.assertEqual("effect",self.solenoids[17]["spatial"]["placements"][0]["role"])
-        self.assertEqual("effect",self.switches[12]["spatial"]["placements"][0]["role"])
+        self.assertEqual("emitter",self.solenoids[17]["spatial"]["placements"][0]["role"])
+        self.assertEqual("sensor",self.switches[12]["spatial"]["placements"][0]["role"])
         self.assertEqual("sensor",self.switches[66]["spatial"]["placements"][0]["role"])
         for source in self.definition["sources"]:
             if source["id"] == curator.MANUAL_SRC:
@@ -410,59 +408,58 @@ class WhoDunnitTests(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(data).hexdigest(), excerpt["sha256"])
         curator.check()
 
-    def test_drawing_callout_check_decides_every_placement_status(self) -> None:
-        seed=read(curator.CALLOUT_SEED)
-        decisions=curator.drawing_callouts.evaluate(seed,curator.drawing_callouts.placements_of(self.definition))
-        self.assertEqual({"switch.37.factory-drawing","output.14.factory-drawing"},set(seed["excluded_checks"]))
-        checked=0
-        for device in self.definition["inputs"]+self.definition["outputs"]:
-            notes=(device.get("physical") or {}).get("notes") or ""
-            for placement in (device.get("spatial") or {}).get("placements") or []:
-                decision=decisions["placements"].get(placement["id"])
-                status=placement["provenance"]["status"]
-                if decision is None:
-                    self.assertEqual("candidate",status,placement["id"])
-                    continue
-                checked+=1
-                self.assertEqual("validated" if decision["agrees"] else "candidate",status,placement["id"])
-                self.assertEqual(decision["agrees"],curator.CALLOUT_SRC in placement["provenance"]["source_refs"])
-                self.assertEqual(not decision["agrees"],"stays candidate" in notes,placement["id"])
-        self.assertEqual(len(seed["checks"]),checked)
-        report=read(ROOT/"reports/spatial/bally/who-dunnit-1995.json")
-        self.assertEqual(curator.drawing_callouts.summary(seed,decisions,"tools/seeds/bally/who-dunnit-1995-callouts.json",
-                                                          curator.sha(curator.CALLOUT_SEED)),report["drawing_callout_check"])
-        # G.I. strings have no drawing callouts and are never checked.
-        located=[d for d in self.definition["outputs"] if d["kind"]=="gi" and (d.get("spatial") or {}).get("placements")]
-        self.assertTrue(located)
-        self.assertTrue(all(d["spatial"]["status"]=="candidate" for d in located))
+    def test_every_placement_status_follows_its_evidence(self) -> None:
+        placements={placement["id"]:placement for device in self.definition["inputs"]+self.definition["outputs"]
+                    for placement in (device.get("spatial") or {}).get("placements") or []}
+        self.assertEqual(192,len(placements))
+        observed={name for name,placement in placements.items() if placement["provenance"]["status"]=="observed"}
+        bulbs={spatial._gi_id(short) for _,open_ in spatial.GI_BULBS.values() for short in open_.split()}
+        self.assertEqual(26,len(bulbs))
+        self.assertEqual(bulbs|{"switch.37.ramp-opto"}|{f"switch.{address}.trough-opto" for address in range(31,36)},observed)
+        self.assertFalse(spatial.RETIRED&set(placements))
+        self.assertEqual((17,16,18),tuple(len(self.gi[address]["spatial"]["placements"]) for address in range(3)))
+        self.assertEqual((17,16,18),tuple(self.gi[address]["physical"]["quantity"] for address in range(3)))
+        report=read(curator.REPORT)
+        self.assertEqual(sorted(observed),sorted(report["observed_placements"]))
+        covered=set(report["confirmed"])|set(report["openings"])|spatial.CALLOUT_ONLY|{name for *_,name in spatial.CAMERA_PLACES}
+        covered|={name for pair in spatial.SLING_SWITCHES.values() for name,_ in pair}|{"output.02.shooter-lane"}
+        self.assertEqual(set(),{name for name in placements if name not in covered|observed and not name.startswith("gi.")}-spatial.CAMERA_CHECKED)
+        self.assertFalse(spatial.CALLOUT_ONLY&(set(report["drawing_callouts"]["not_validated"])|set(report["drawing_callouts"]["not_checked"])))
 
-    def test_factory_drawing_measurements(self) -> None:
-        drawing=read(curator.DRAWING_SEED)
-        for page in drawing["pages"].values():
-            self.assertGreaterEqual(len(page["controls"]),6)
-            self.assertLessEqual(page["rms_residual_vpu"],10)
-            self.assertLessEqual(page["max_leave_one_out_vpu"],25)
-        # The rejected session-20260930 fit derived its pixels from the VPX coordinates.
-        self.assertEqual("532d5d824bd60c54695a71b04733b0ed2f3d0fde7dd7729ca34a05ec85e9f38e",drawing["rejected_fit"]["sha256"])
-        measured=curator.drawing_measurements()
-        for device,expected_id,old in (("switch.matrix-37","switch.37.factory-drawing","sw37"),
-                                       ("solenoid.14","output.14.factory-drawing","Flasherlight6")):
-            item=self.switches[37] if device.startswith("switch") else self.solenoids[14]
-            placement=item["spatial"]["placements"]
-            self.assertEqual(1,len(placement))
-            self.assertEqual((expected_id,"candidate",measured[device]["normalized"]["x"],measured[device]["normalized"]["y"]),
-                             (placement[0]["id"],placement[0]["provenance"]["status"],placement[0]["x"],placement[0]["y"]))
-            self.assertIn(curator.DRAWING_SRC,placement[0]["provenance"]["source_refs"])
-            self.assertIn(old,item["physical"]["notes"])
-            self.assertGreater(measured[device]["replaces"]["distance_vpu"],100)
-        # A tampered affine coefficient must be rejected.
-        tampered=json.loads(curator.DRAWING_SEED.read_text(encoding="utf-8"))
-        tampered["pages"]["pdf-127"]["affine"]["raw_x"][2]+=1.0
-        with tempfile.TemporaryDirectory() as directory:
-            path=Path(directory)/"drawing.json"
-            path.write_text(json.dumps(tampered),encoding="utf-8")
-            with patch.object(curator,"DRAWING_SEED",path), self.assertRaisesRegex(ValueError,"does not reproduce"):
-                curator.drawing_measurements()
+    def test_gi_excerpt_and_record_name_the_same_traced_bulbs(self) -> None:
+        rows=re.findall(r"^\| ([123]) \| `(gi\.string-0\d\.candidate-\d+)` \|.*\| (traced|not traced) \|$",
+                        (curator.EXCERPTS/"gi-sockets-and-wires.md").read_text(encoding="utf-8"),re.MULTILINE)
+        self.assertEqual(51,len(rows))
+        listed={(int(string),name,"validated" if traced=="traced" else "observed") for string,name,traced in rows}
+        recorded={(address+1,placement["id"],placement["provenance"]["status"]) for address in range(3)
+                  for placement in self.gi[address]["spatial"]["placements"]}
+        self.assertEqual(listed,recorded)
+
+    def test_the_trough_optos_follow_the_drawn_board(self) -> None:
+        points={address:self.switches[address]["spatial"]["placements"][0] for address in range(31,36)}
+        steps=[points[address]["x"]-points[address+1]["x"] for address in range(31,35)]
+        self.assertTrue(all(abs(step-.048)<.002 for step in steps[1:]),steps)
+        self.assertAlmostEqual(1.69,steps[0]/steps[1],delta=.05)
+        feed=self.solenoids[1]["spatial"]["placements"][0]
+        self.assertLess(abs(points[32]["x"]-feed["x"])+abs(points[32]["y"]-feed["y"]),.03)
+        seed=read(ROOT/spatial.CAMERA_SEEDS["trough"])
+        moved=copy.deepcopy(seed)
+        moved["frame_points"]["front left hole"][0]+=.01
+        original=spatial._seed
+        with patch.object(spatial,"_seed",side_effect=lambda path:moved if path==spatial.CAMERA_SEEDS["trough"] else original(path)):
+            with self.assertRaisesRegex(RuntimeError,"front left hole is not where the bare board has it"):
+                spatial._refuse_moved_front_edge()
+
+    def test_moved_places_and_retired_names_are_refused(self) -> None:
+        placements=spatial.drawing_callouts.placements_of(self.definition)
+        statuses={name:"observed" for name in placements}
+        with self.assertRaisesRegex(RuntimeError,"Retired placement identifiers"):
+            spatial.checked({**placements,"switch.37.factory-drawing":(.1,.1)},statuses)
+        x,y=placements["switch.12.left-reel-index"]
+        with self.assertRaisesRegex(RuntimeError,"outside the reels"):
+            spatial.checked({**placements,"switch.12.left-reel-index":(x,y+.2)},statuses)
+        with self.assertRaisesRegex(RuntimeError,"do not hold these places within the limit: .*ramp-opto-a"):
+            spatial.checked(placements,{**statuses,"switch.37.ramp-opto":"validated"})
 
     def test_knowledge_note_drift_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
