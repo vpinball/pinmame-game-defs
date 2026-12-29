@@ -267,7 +267,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 261 | 1989 | Transporter the Rescue | Bally | partial | 94% |
 | 262 | 1989 | Monday Night Football | Data East | partial | 19% |
 | 263 | 1989 | Playboy 35th Anniversary | Data East | partial | 69% |
-| 264 | 1989 | Robocop | Data East | partial | 75% |
+| 264 | 1989 | Robocop | Data East | partial | 94% |
 | 265 | 1989 | Big House | Gottlieb | partial | 13% |
 | 266 | 1989 | Bone Busters Inc. | Gottlieb | partial | 13% |
 | 267 | 1989 | Hot Shots | Gottlieb | partial | 13% |

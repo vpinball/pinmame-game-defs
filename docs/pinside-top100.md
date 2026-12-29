@@ -202,7 +202,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 250 | Fire! | `williams.fire.1987` | 94% |
 | 251 | Maverick | `data-east.maverick.1994` | 94% |
 | 252 | Sharkey's Shootout | `stern.sharkey-s-shootout.2000` | 100% |
-| 253 | Robocop | `data-east.robocop.1989` | 75% |
+| 253 | Robocop | `data-east.robocop.1989` | 94% |
 | 254 | The X Files | `sega.the-x-files.1997` | 13% |
 | 255 | Star Wars Episode I | `williams.star-wars-episode-i.1999` | 88% |
 | 256 | Genie | `gottlieb.genie.1979` | 13% |

@@ -19,6 +19,7 @@ from pinmame_flipper_column import (
 	flipper_column_relationships,
 	vpm_staged_flipper_notes,
 )
+import robocop_spatial as spatial
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +45,9 @@ SCRIPT_SOURCE = "vpx-script.robocop-drakkon-mod-1.2"
 EXTRACTION_SOURCE = "vpx-extraction.robocop-drakkon-mod-1.2"
 RENDER_SOURCE = "human-review.robocop-manual-renders"
 RUNTIME_SOURCE = "runtime.robocop.service-walk"
+PHOTO_SOURCE = spatial.PHOTOS
+ROM_SOURCE = "rom.robocop.pia-control-registers"
+ROM_SCAN_SHA256 = "dcb0787775b1e692af951a83b0b7330f2228caa9294914a419fdda3a23286279"
 # (left, right) in the driver's own FLIP1516 = FLIP_SWNO(15,16) macro order.
 FLIP_SWNO = (15, 16)
 
@@ -107,24 +111,6 @@ SWITCH_LABELS = {
 	15: "Left Flipper Button (FLIP1516 copy)", 16: "Right Flipper Button (FLIP1516 copy)", 29: "Top Eject",
 }
 
-RAW_SWITCH_POINTS = {
-	10: (448.0, 2156.0), 14: (911.25, 2000.625), 17: (58.5, 1831.0), 18: (128.0, 1673.5), 19: (821.75, 1727.875), 20: (758.0, 1669.5),
-	21: (220.356675, 1656.495075), 22: (666.60631, 1645.305), 23: (918.0624, 951.4416),
-	25: (388.75, 410.75), 26: (490.75, 401.75), 27: (591.25, 397.25), 28: (62.75, 447.625), 29: (300.75, 201.125), 30: (849.75, 222.125),
-	31: (107.0, 372.5), 32: (576.0, 209.0),
-	33: (142.3044, 1217.245), 34: (158.897, 1155.44), 35: (175.3141, 1091.3951), 36: (190.941, 1029.3707),
-	41: (432.4131, 927.5693), 42: (483.6888, 952.759), 43: (535.1227, 976.8683), 44: (218.5, 777.75), 45: (95.0, 906.5),
-	46: (425.0, 621.5), 47: (530.0, 828.5), 48: (637.5, 622.5),
-}
-SWITCH_OBJECTS = {
-	10: "Drain kicker (Drain_Hit adds the ball to bsTrough, whose entry switch is 10)", 14: "sw14 trigger", 17: "sw17 trigger", 18: "sw18 trigger",
-	19: "sw19 trigger", 20: "sw20 trigger", 21: "LeftSlingShot wall (centroid of its four drag points)", 22: "RightSlingShot wall (centroid of its four drag points)",
-	23: "sw23 hit target", 25: "sw25 trigger", 26: "sw26 trigger", 27: "sw27 trigger", 28: "sw28 saucer kicker", 29: "sw29 saucer kicker",
-	30: "sw30 saucer kicker", 31: "sw31 ramp trigger", 32: "sw32 ramp trigger", 33: "sw33 hit target", 34: "sw34 hit target",
-	35: "sw35 hit target", 36: "sw36 hit target", 41: "sw41 hit target", 42: "sw42 hit target", 43: "sw43 hit target", 44: "sw44 spinner",
-	45: "sw45 kicker", 46: "Bumper1", 47: "Bumper2", 48: "Bumper3",
-}
-
 LAMP_MATRIX_LABELS = [
 	"Green Target 4", "Green Target 3", "Green Target 2", "Green Target 1", "Green Sight 4", "Green Sight 3", "Green Sight 2", "Green Sight 1",
 	"Yellow Target 1", "Yellow Target 2", "Yellow Target 3", "Yellow Sight 3", "Yellow Sight 2", "Yellow Sight 1", "ROBOCOP Mask", "Right Outlane",
@@ -147,20 +133,6 @@ LAMP_LIST_LABELS = [
 	"Arrest Emil", "Arrest Boddecker", "Arrest Jones", "ED 209 Million", "Ramp Special", "Ramp Jackpot", "ED 209 Left", "ED 209 Right",
 ]
 BACK_PANEL_LAMPS = {41, 42, 43}
-UNLOCATED_LAMPS = {44, 63, 64}
-
-RAW_LAMP_POINTS = {
-	1: (250.0, 1095.125), 2: (231.25, 1167.875), 3: (211.25, 1245.5), 4: (187.7495, 1319.9375), 5: (299.25, 1162.75), 6: (275.75, 1240.25),
-	7: (253.0, 1319.0), 8: (227.75, 1397.5), 9: (429.5, 1019.9375), 10: (486.25, 1046.625), 11: (542.25, 1067.875), 12: (540.25, 1162.75),
-	13: (484.0, 1137.75), 14: (427.75, 1111.25), 15: (439.5, 1370.8125), 16: (823.25, 1565.3125), 17: (824.875, 964.5), 18: (805.5, 1028.4375),
-	19: (895.75, 1018.375), 20: (862.375, 1106.9375), 21: (778.875, 1109.9375), 22: (755.25, 1339.0), 23: (710.5, 1401.0), 24: (756.875, 1543.8125),
-	25: (899.375, 640.1875), 26: (896.125, 709.0), 27: (880.75, 770.9375), 28: (862.625, 836.5), 29: (844.0, 901.3125), 30: (265.5, 963.75),
-	31: (249.375, 884.0625), 32: (232.875, 806.3125), 33: (306.625, 1774.6875), 34: (339.5, 1811.625), 35: (387.0, 1832.25), 36: (443.75, 1825.75),
-	37: (500.0, 1833.125), 38: (546.75, 1813.875), 39: (583.375, 1771.1875), 40: (438.25, 2014.3125), 44: (127.625, 1552.3125),
-	45: (57.5, 1690.75), 46: (58.625, 1571.9375), 47: (438.0, 1575.0), 48: (438.0, 1575.0), 49: (384.625, 270.4375), 50: (487.625, 260.4375),
-	51: (587.5, 249.0625), 52: (334.5, 410.75), 53: (438.5, 401.25), 54: (539.5, 391.25), 55: (639.5, 379.25), 57: (711.0, 909.0),
-	58: (686.0, 999.0), 59: (660.0, 1090.0), 60: (635.0, 1187.0), 61: (608.0, 1278.0), 62: (584.0, 1369.0), 63: (167.625, 572.875), 64: (309.625, 509.375),
-}
 LAMP_OBJECTS = {44: "L24a", 52: "Light44", 53: "Light46", 54: "Light48", 55: "Light50"}
 
 SPECIAL_DE_PERMUTATION = (3, 4, 5, 1, 0, 2)
@@ -206,34 +178,11 @@ FLASH_OUTPUTS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 15)
 # Schematic bulb totals, and the bulbs the coil-location page's separate "Backbox Flash lamps" inset assigns to each output.
 FLASH_TOTALS = {1: 4, 2: 1, 3: 3, 4: 2, 5: 2, 6: 2, 7: 4, 8: 1, 9: 4, 12: 4, 13: 4, 14: 4, 15: 4}
 FLASH_BACKBOX = {1: 3, 3: 2, 4: 1, 5: 1, 6: 1, 7: 3, 9: 2, 12: 2, 13: 2, 14: 1, 15: 1}
-RAW_FLASH_POINTS = {
-	1: [("F62", 583.125, 1368.25)], 2: [("F61", 609.375, 1277.125)], 3: [("F60", 634.125, 1185.375)], 4: [("F59", 660.125, 1090.125)],
-	5: [("F58", 686.125, 999.625)], 6: [("F57", 711.375, 908.125)], 7: [("F7", 108.0, 1035.0), ("F7a", 108.0, 1057.0)], 8: [("F8", 170.0, 273.0)],
-	9: [("F9", 325.875, 1301.125), ("F9a", 311.0, 1354.25), ("F9b", 341.0, 1246.25)],
-	12: [("F12", 479.375, 1213.125), ("F12a", 440.5, 1195.75), ("F12b", 529.0, 1236.25)],
-	13: [("F13", 630.375, 1503.125), ("F13a", 601.0, 1540.25), ("F13b", 663.0, 1461.25)],
-	14: [("F14", 751.125, 767.8125), ("F14a", 773.75, 641.5625), ("F14b", 794.625, 512.9375)],
-	15: [("F15", 762.5, 705.3125), ("F15a", 785.75, 577.6875), ("F15b", 793.5, 448.8125)],
+# The lights of the retained table that the script drives from each flash output.
+FLASH_OBJECTS = {
+	1: ("F62",), 2: ("F61",), 3: ("F60",), 4: ("F59",), 5: ("F58",), 6: ("F57",), 7: ("F7", "F7a"), 8: ("F8",), 9: ("F9", "F9a", "F9b"),
+	12: ("F12", "F12a", "F12b"), 13: ("F13", "F13a", "F13b"), 14: ("F14", "F14a", "F14b"), 15: ("F15", "F15a", "F15b"),
 }
-COIL_EFFECT_POINTS = {
-	16: ("KickBack plunger", (57.75, 1945.375)), 25: ("Drain kicker", (448.0, 2156.0)), 26: ("BallRelease kicker", (837.125, 1973.625)),
-	27: ("sw28 saucer", (62.75, 447.625)), 28: ("sw29 saucer", (300.75, 201.125)), 29: ("sw30 saucer", (849.75, 222.125)), 30: ("sw45 kicker", (95.0, 906.5)),
-	17: ("Bumper3", (637.5, 622.5)), 18: ("LeftSlingShot wall centroid", (220.356675, 1656.495075)), 19: ("Bumper1", (425.0, 621.5)),
-	21: ("RightSlingShot wall centroid", (666.60631, 1645.305)), 22: ("Bumper2", (530.0, 828.5)),
-}
-# The GI collection the table's solenoid 11 callback switches, less the four objects it also binds to lamps 52-55.
-RAW_GI_POINTS = [
-	("Light7", 839.5, 1347.5), ("Light49", 638.25, 379.75), ("Light47", 537.75, 391.75), ("Light67", 334.25, 411.25), ("Light35", 837.75, 615.375),
-	("Light36", 842.75, 475.875), ("Light37", 830.25, 352.375), ("Light39", 693.0, 335.25), ("Light38", 754.25, 250.5), ("Light54", 910.0, 169.125),
-	("Light53", 65.0, 169.125), ("Light52", 200.5, 283.125), ("Light40", 146.0, 753.5), ("Light41", 126.5, 666.5), ("Light42", 236.5, 548.625),
-	("Light34", 821.25, 738.875), ("Light8", 937.5, 863.0), ("Light10", 49.5, 1309.75), ("Light13", 151.0, 1006.625), ("Light11", 99.0, 1212.625),
-	("Light12", 127.0, 1098.625), ("Light5", 213.0, 1741.75), ("Light4", 149.5, 1828.0), ("Light1", 732.5, 1818.5), ("Light2", 669.0, 1729.25),
-	("Light3", 711.5, 1584.75), ("Light6", 169.5, 1590.5), ("Light43", 252.0, 482.625), ("Light45", 437.75, 401.75), ("Light51", 142.5, 346.75),
-	("Light80", 488.5, 1179.0), ("F2", 530.0, 828.5), ("F3", 637.5, 623.25), ("F1", 425.5, 621.75), ("Light14", 821.0, 740.5),
-	("Light9", 840.0, 616.5), ("Light15", 843.0, 475.5), ("Light16", 831.0, 352.5), ("Light17", 496.5, 902.625),
-	("LeftFlipperLight", 281.75, 1922.625), ("RightFlipperLight", 597.75, 1923.0), ("Light18", 438.8025, 441.1742), ("Light19", 540.2504, 428.86172),
-	("Light20", 640.66595, 414.711), ("Light21", 335.63367, 451.6138),
-]
 
 
 def readings() -> dict:
@@ -489,6 +438,13 @@ EXCERPTS = {
 	EXCERPT_DIR / "mechanism-construction.md": excerpt_mechanisms(),
 	EXCERPT_DIR / "vpm-script-library-flippers.md": excerpt_vpm(),
 }
+# Transcriptions kept as files of their own: name -> locator.
+MANUAL_FILES = {
+	"cpu-jumper-table.md": "PDF page 2, printed page i",
+	"service-buttons.md": "PDF pages 34 and 43, printed pages 30 and 39, with the wording of PDF pages 9, 13 and 21",
+	"coil-wiring.md": "PDF page 38, the coil wiring through the PPB board",
+	"switched-solenoid-schematic.md": "PDF page 45, printed page 41, CPU Board 3 of 4",
+}
 EXCERPT_LOCATORS = {
 	"switch-matrix.md": "PDF pages 24-25, printed pages 20-21",
 	"lamp-matrix.md": "PDF pages 26-27, printed pages 22-23",
@@ -524,19 +480,12 @@ def not_applicable(reason: str, status: str, *source_refs: str) -> dict[str, obj
 	return {"status": "not_applicable", "reason": reason, "provenance": provenance(status, *source_refs)}
 
 
-def norm(point: tuple[float, float]) -> tuple[float, float]:
-	x, y = point
-	if not (0.0 <= x <= RIGHT and 0.0 <= y <= BOTTOM):
-		raise ValueError(f"out-of-bounds retained point: {point}")
-	return round(x / RIGHT, 6), round(y / BOTTOM, 6)
-
-
-def located(device_id: str, points: list[tuple[float, float]], role: str, status: str, *source_refs: str) -> dict[str, object]:
-	placements = []
-	for index, raw in enumerate(points, start=1):
-		x, y = norm(raw)
-		placements.append({"id": f"{device_id}.placement-{index}", "role": role, "space": "playfield", "x": x, "y": y, "provenance": provenance(status, *source_refs)})
-	return {"status": status, "placements": placements}
+def file_excerpt(name: str, locator: str) -> dict[str, object]:
+	path = EXCERPT_DIR / name
+	return {
+		"id": "excerpt.robocop." + path.stem, "path": path.as_posix(), "sha256": sha256_file(ROOT / path), "method": "manual", "reviewed": True,
+		"locator": locator, "transcribed_by": "curator 2026-12-29",
+	}
 
 
 def rom_switch_name(number: int) -> str:
@@ -582,13 +531,21 @@ def switch_input(number: int) -> dict[str, object]:
 			30: " The coil location drawing marks its kicker R05 at the top right.",
 		}[number]
 	if number in (37, 38):
-		physical["notes"] += " The retained table has no object or handler for this switch, so it is never closed in that recreation; the manual's playfield parts list prints the two 10 Point S.U. Switches (500-5069-00) but the drawing does not register their positions."
+		physical["notes"] += " One of the two 10 Point S.U. Switches (500-5069-00), a rubber-backed two-leaf standup. The retained table has no object or handler for this switch, so it is never closed in that recreation."
 	if number == 46:
 		physical["notes"] += " Bumper1, the left turbo bumper, pulses this address. The retained table's Bumper3 handler, the right turbo bumper, also pulses 46 instead of 48 — a defect in that table."
 	if number == 48:
-		physical["notes"] += " The retained table never closes this address: its right turbo bumper (Bumper3) pulses 46. The candidate placement is Bumper3's center, matched by position and by the manual's switch name."
+		physical["notes"] += " The retained table never closes this address: its right turbo bumper (Bumper3) pulses 46."
 	if number in (11, 12, 13):
-		physical["notes"] += " The retained table models the trough as a cvpmBallStack (InitSw 10, 13, 12, 11) with no physical object for this switch."
+		physical["notes"] += {
+			11: " Its wire is WHT-ORN; it stands between 13 and 12.", 12: " Its wire is WHT-YEL; it stands farthest from the exit.",
+			13: " It stands at the exit, where the next ball to be served rests.",
+		}[number] + " From the exit the order is 13, 11, 12, as the wire colours show on the undersides photographed. The retained table models the trough as a cvpmBallStack (InitSw 10, 13, 12, 11), which puts 12 before 11."
+	if number in (21, 22):
+		physical["quantity"] = 2
+		physical["notes"] += " Two leaf switches behind the slingshot's rubber, trigger and point, share this address."
+	if number == 23:
+		physical["notes"] += " The target stands at the upper end of the lane at the right edge, in which the trap ball rests (excerpt owner-photographs)."
 	source_refs = [MANUAL_SOURCE, RUNTIME_SOURCE, CORE_SOURCE, SCRIPT_SOURCE]
 	result: dict[str, object] = {
 		"id": device_id, "label": f"Unused Switch {number}" if unused else SWITCH_LABELS[number], "kind": "switch",
@@ -612,30 +569,29 @@ def switch_input(number: int) -> dict[str, object]:
 		result["spatial"] = not_applicable("unused", "validated", MANUAL_SOURCE, RUNTIME_SOURCE)
 	elif number in CABINET_SWITCHES or number in (15, 16):
 		result["spatial"] = not_applicable("cabinet_or_service", "validated", MANUAL_SOURCE, CORE_SOURCE)
-	elif number in RAW_SWITCH_POINTS:
-		status = "candidate" if number == 48 else "observed"
-		result["spatial"] = located(device_id, [RAW_SWITCH_POINTS[number]], "sensor", status, TABLE_SOURCE, SCRIPT_SOURCE, MANUAL_SOURCE)
 	return result
 
 
 def diagnostic_inputs() -> list[dict[str, object]]:
 	result = []
-	for device, suffix, label, role, note in [
-		(-7, "7", "Black Button / Step", "service.advance", "The ROM steps its tests on this input in the retained service walk."),
-		(-6, "6", "Green Button / Forward-Reverse", "service.adjust", "The manual calls it the FORWARD/REVERSE push-button; each press toggles the direction (the retained walk presses it once to reach Switch Test in reverse and once to step the Lamp Test forward). Its contact construction and the level PinMAME publishes for it are not settled by any retained source."),
+	for device, suffix, label, role, closed, note in [
+		(-7, "7", "Black Button / Step", "service.advance", False, "A momentary push-button; the cabinet wiring diagram draws its contact open. Public 1 is the pressed button. The ROM steps its tests on this input in the retained service walk."),
+		(-6, "6", "Green Button / Forward-Reverse", "service.adjust", True, "A push-button that stays up or down: up is Forward, down is Reverse. The cabinet wiring diagram prints (CLOSED) below FOR and (OPENED) below REV, so its contact is closed while the button is up. PinMAME publishes that as 0, and the button down, with the contact open, as 1. "
+			"The board and the program agree: a closed contact sets the flag that the interrupt routine reads, and so does public 0 (excerpts service-buttons and rom-pia-control-registers). In the retained runs the input stands at 0 after start-up; one press sets it to 1, and Step then enters the diagnostics, which the manual gives for Reverse. DE_COMPORTS declares it as a toggle, so one press of its key changes the level and the next one changes it back."),
 	]:
 		result.append({
 			"id": f"switch.diagnostic-{suffix}", "label": label, "kind": "switch", "binding": {"group": "pinmame.input.switch", "device": device},
-			"aliases": [{"namespace": "pinmame.switch", "value": str(device)}], "availability": "used", "roles": [role],
-			"physical": {"location": "coin door", "notes": f"Shared Data East service-door input declared by DE_COMPORTS. {note}"},
+			"aliases": [{"namespace": "pinmame.switch", "value": str(device)}], "availability": "used", "roles": [role], "normally_closed": closed,
+			"physical": {"quantity": 1, "location": "coin door", "notes": f"Shared Data East service-door input declared by DE_COMPORTS. {note}"},
 			"spatial": not_applicable("cabinet_or_service", "validated", CORE_SOURCE, MANUAL_SOURCE),
-			"provenance": provenance("validated", CORE_SOURCE, MANUAL_SOURCE, RUNTIME_SOURCE),
+			"provenance": provenance("validated", CORE_SOURCE, MANUAL_SOURCE, RUNTIME_SOURCE, ROM_SOURCE),
 		})
 	result.append({
-		"id": "dip.jumper-w7", "label": "Jumper W7 (function undocumented)", "kind": "dip_switch", "binding": {"group": "pinmame.input.dip", "device": 0},
+		"id": "dip.jumper-w7", "label": "CPU Jumper J8 (PinMAME: Jumper W7)", "kind": "dip_switch", "binding": {"group": "pinmame.input.dip", "device": 0},
 		"aliases": [{"namespace": "pinmame.dip", "value": "0"}], "availability": "used",
-		"physical": {"notes": "Pinned Data East input ports expose one W7 jumper; the retained manual does not document a RoboCop-specific function."},
-		"spatial": not_applicable("dip_switch", "candidate", CORE_SOURCE, MANUAL_SOURCE), "provenance": provenance("candidate", CORE_SOURCE, MANUAL_SOURCE),
+		"physical": {"quantity": 1, "location": "CPU board in backbox", "notes": "One jumper, not an operator DIP bank. s11.c declares MDRV_DIPS(1), commented '(actually a jumper)', and pia2a_r returns core_getDip(0) << 7 as PA7 of the PIA at $2800, under the shared Williams name Jumper W7. "
+			"On the Data East CPU board that line's jumper is J8, and the manual's CPU Jumper Table lists J8 as installed for Robocop. A fitted J8 grounds the line and reads 0, which is PinMAME's default. DE_COMPORTS declares no setting for it: leave it at 0."},
+		"spatial": not_applicable("dip_switch", "validated", CORE_SOURCE, MANUAL_SOURCE), "provenance": provenance("validated", CORE_SOURCE, MANUAL_SOURCE),
 	})
 	return result
 
@@ -671,20 +627,18 @@ def lamp_output(number: int) -> dict[str, object]:
 		physical["notes"] += (
 			" The manual's lamp location drawing places this lamp in the row of three above the playfield's top arch, on the back panel. The retained "
 			f"script binds it to apron-area Light L{number} and its LSample_Timer mirrors it onto Flasher F{number}; those are presentation proxies, not the socket. "
-			"The back panel stands at the rear of the playfield inside the cabinet, so the lamp is a playfield-area device; no retained source registers "
-			"its position on that panel, and it carries no placement."
+			"The back panel stands upright at the rear of the playfield inside the cabinet."
 		)
 		return result
 	physical["notes"] += f" The retained script binds it to Light {obj} (Set Lights({number})={obj})."
-	if number in UNLOCATED_LAMPS:
+	if number in (44, 63, 64):
 		physical["notes"] += " The manual's lamp location drawing does not show this lamp."
 	if number in (63, 64):
-		physical["notes"] += " The playfield parts list prints 'Red Mini Lamp - ED 209 (2)', which fits the two ED 209 lamps; that pairing is an inference from the names."
+		physical["notes"] += " It is the red lamp in the tip of ED-209's gun on the " + ("left" if number == 63 else "right") + ", as photographs show; the parts list prints 'Red Mini Lamp - ED 209 (2)'."
 	if number in (47, 48):
-		physical["notes"] += " The manual draws 47 and 48 as two circles one above the other; the retained table puts both Lights at one center."
+		physical["notes"] += " The manual draws 47 and 48 as two circles one above the other, but the board has one insert for both: each lamp has a socket of its own on a bracket below it, one with a green and one with an orange cap. The retained table also puts both Lights at one center."
 	if 52 <= number <= 55:
 		physical["notes"] += f" {obj} is also a member of the table's GI collection, so the table's solenoid 11 callback switches it too; the physical machine fits it to the lamp matrix only."
-	result["spatial"] = located(device_id, [RAW_LAMP_POINTS[number]], "emitter", "candidate", TABLE_SOURCE, SCRIPT_SOURCE, MANUAL_SOURCE)
 	return result
 
 
@@ -699,8 +653,7 @@ def solenoid_output(number: int) -> dict[str, object]:
 		}
 	label = SOLENOID_LABELS[number]
 	coil_test = readings()["coil_test"].get(str(number))
-	unknown = number in (20, 31, 32)
-	unused = number in {24} | set(range(33, 45)) | {49, 50}
+	unused = number in {20, 24, 31, 32} | set(range(33, 45)) | {49, 50}
 	if number in FLASH_OUTPUTS:
 		kind = "flasher"
 	elif number == 10:
@@ -740,13 +693,14 @@ def solenoid_output(number: int) -> dict[str, object]:
 		physical["notes"] += (
 			f" Bulbs: {DRIVER_ROWS[number][3]}, {total} in all. The coil location page's backbox inset assigns {backbox} of them to the backbox"
 			f"{'' if backbox else ' (none)'}, leaving {total - backbox} on the playfield, where the drawing places this output's callout"
-			f"{'s' if number in (14, 15) else ''}. The retained table drives {len(RAW_FLASH_POINTS[number])} playfield light object"
-			f"{'s' if len(RAW_FLASH_POINTS[number]) != 1 else ''} ({', '.join(name for name, _, _ in RAW_FLASH_POINTS[number])}); they are presentation consumers, not a socket survey."
+			f"{'s' if number in (14, 15) else ''}. The retained table drives {len(FLASH_OBJECTS[number])} playfield light object"
+			f"{'s' if len(FLASH_OBJECTS[number]) != 1 else ''} ({', '.join(FLASH_OBJECTS[number])})."
 		)
 	if number == 10:
 		physical["notes"] += " K1 on the power driver board selects which branch of each shared L/R driver (1-8 / 25-32) is powered. sxx.muxSol = 10 makes PinMAME publish the R side at 25-32; Coil Auto pulses 10 before each of 25-32."
 	if number == 11:
-		physical["notes"] += " The relay on the power supply board switches the general illumination; the retained script turns its GI collection off while this output is on (SolGIUpdate)."
+		physical["notes"] += " The relay on the power supply board switches the general illumination; the retained script turns its GI collection off while this output is on (SolGIUpdate). The placements are the playfield's 29 sockets, 26 below holes in the board and one in each turbo bumper; the backbox and the coin door carry more."
+		physical["quantity"] = 29
 	if number == 16:
 		physical["notes"] += " The Laserkick coil is the left-outlane kickback; the retained script fires its KickBack plunger (SolKickback)."
 	if 17 <= number <= 22:
@@ -760,23 +714,21 @@ def solenoid_output(number: int) -> dict[str, object]:
 			physical["part_number"] = "23-800"
 			physical["quantity"] = 1
 			physical["notes"] += (
-				f" The trigger wire closes from switch {SPECIAL_SWITCHES[printed]}, so the coil fires from that switch through the CPU's special-solenoid circuit. "
-				"INITGAMES11 leaves sxx.ssSw empty, so PinMAME does not model the switch-driven firing and does not publish this address in play or in "
-				"Coil Auto; the address mapping is derived from wiring and source, not observed. The retained script binds no callback here and fires "
+				f" The trigger wire closes from switch {SPECIAL_SWITCHES[printed]}, so the coil fires from that switch: on the CPU board only that line and the enable line reach its gate, no PIA line does (excerpt switched-solenoid-schematic). "
+				"The program sets the six PIA lines that PinMAME would publish here to inputs at start-up and never writes them again (excerpt rom-pia-control-registers), and INITGAMES11 leaves sxx.ssSw empty, so PinMAME models no "
+				"switch-driven firing either. The address therefore always reads 0 while the coil works: fire it from the switch. The retained script binds no callback here and fires "
 				"the bumper or slingshot from the table's own physics."
 			)
-			status = "candidate"
 		else:
 			physical["notes"] += (
-				" The manual prints SP6 NOT USED with no coil, so no physical load is fitted. Pinned PinMAME never drove it in the retained runs, "
-				"but it can still publish this PIA-controlled public state; address availability therefore stays unknown until traced."
+				" The manual prints SP6 NOT USED with no coil, so no physical load is fitted. The address always reads 0: the program sets the PIA line that PinMAME would publish "
+				"here to an input at start-up and never writes it again (excerpt rom-pia-control-registers), and INITGAMES11 leaves sxx.ssSw empty."
 			)
-		source_refs = [MANUAL_SOURCE, CORE_SOURCE]
+		source_refs = [MANUAL_SOURCE, CORE_SOURCE, ROM_SOURCE]
 	if number in (31, 32):
 		physical["notes"] += (
-			" No load is fitted: the schematic prints no R branch on this driver. Coil Auto pulses it after K1 and prints NONE, but PinMAME "
-			f"publishes this address from the same {DRIVER_ROWS[number][1]} state bit as the fitted L{number - 24:02d} flasher whenever K1 is "
-			"energized, so public-address availability stays unknown until traced."
+			f" No load is fitted: the schematic prints no R branch on this driver, and pin {33 - number} of PPB connector J2, where that branch ends, has no wire (excerpt coil-wiring). "
+			f"PinMAME still publishes state here: whenever K1 is energized, the bit of {DRIVER_ROWS[number][1]}, the driver of the fitted L{number - 24:02d} flash lamp, appears at this address. Coil Auto pulses it after K1 and prints NONE. Ignore it."
 		)
 	if number == 24:
 		physical["notes"] += " Pinned System 11 exposes this public address but nothing drives it on this machine."
@@ -798,11 +750,11 @@ def solenoid_output(number: int) -> dict[str, object]:
 		source_refs = [CORE_SOURCE]
 	if number == 24:
 		source_refs = [CORE_SOURCE]
-	if not (unused or unknown) and "quantity" not in physical and number not in {10, 11, 45, 46, 47, 48}:
+	if not unused and "quantity" not in physical and number not in {10, 11, 45, 46, 47, 48}:
 		physical["quantity"] = 1
 	result: dict[str, object] = {
 		"id": device_id, "label": label, "kind": kind, "binding": {"group": "pinmame.output.solenoid", "device": number},
-		"aliases": aliases("pinmame.solenoid", number, manual_number), "availability": "unknown" if unknown else ("unused" if unused else "used"),
+		"aliases": aliases("pinmame.solenoid", number, manual_number), "availability": "unused" if unused else "used",
 		"physical": physical, "provenance": provenance(status, *source_refs),
 	}
 	if number in DRIVER_ROWS:
@@ -812,17 +764,10 @@ def solenoid_output(number: int) -> dict[str, object]:
 		result["wiring"] = {"board": "CPU Board", "driver_transistor": SPECIAL_PRINTED[printed][1]}
 		if SPECIAL_PRINTED[printed][2]:
 			result["wiring"]["drive_wire"] = SPECIAL_PRINTED[printed][2]
-	if unused or unknown:
+	if unused:
 		result["spatial"] = not_applicable("virtual", "validated", *source_refs)
-	elif number in RAW_FLASH_POINTS:
-		result["spatial"] = located(device_id, [(x, y) for _, x, y in RAW_FLASH_POINTS[number]], "effect", "candidate", TABLE_SOURCE, SCRIPT_SOURCE, MANUAL_SOURCE)
 	elif number == 10:
 		result["spatial"] = not_applicable("internal_nonvisual", "validated", CORE_SOURCE, MANUAL_SOURCE)
-	elif number == 11:
-		physical["notes"] += f" The {len(RAW_GI_POINTS)} GI-collection lights placed here are visual consumers, not a survey of the physical G.I. sockets."
-		result["spatial"] = located(device_id, [(x, y) for _, x, y in RAW_GI_POINTS], "effect", "candidate", TABLE_SOURCE, SCRIPT_SOURCE)
-	elif number in COIL_EFFECT_POINTS:
-		result["spatial"] = located(device_id, [COIL_EFFECT_POINTS[number][1]], "effect", "candidate", TABLE_SOURCE, SCRIPT_SOURCE, MANUAL_SOURCE)
 	elif number in (45, 46, 47, 48):
 		result["spatial"] = not_applicable("virtual", "validated", CORE_SOURCE)
 	return result
@@ -840,7 +785,7 @@ def mechanisms() -> list[dict[str, object]]:
 	m, s, r = MANUAL_SOURCE, SCRIPT_SOURCE, RUNTIME_SOURCE
 	return [
 		{"id": "mechanism.outhole", "label": "Outhole kicker", "kind": "kicker", "actuators": ["coil.driver-25"], "sensors": ["switch.matrix-10"], "behavior": "A drained ball rests on the outhole switch 10; output 25 (R01) kicks it into the trough. The manual lists Outhole Kicker Assy. 500-5082-00 and a 23-840 coil; the ROM's Coil Auto names 25 OUTHOLE.", "assembly_part_number": "500-5082-00", "provenance": provenance("validated", m, r, s)},
-		{"id": "mechanism.ball-trough", "label": "Three-ball trough and eject", "kind": "other", "actuators": ["coil.driver-26"], "sensors": ["switch.matrix-11", "switch.matrix-12", "switch.matrix-13"], "behavior": "Three balls rest on Trough #1-#3. Output 26 (R02, 23-840, which the ROM's Coil Auto names SHOOTER LANE) ejects one into the shooter lane, where switch 14 sees it before the manual plunger launches it. The retained script's cvpmBallStack orders the switches 13, 12, 11 from the eject end; the manual does not draw their order.", "assembly_part_number": "500-5012-00", "positions": [{"id": "trough.position-1", "label": "Eject position", "sensors": ["switch.matrix-13"]}, {"id": "trough.position-2", "label": "Middle position", "sensors": ["switch.matrix-12"]}, {"id": "trough.position-3", "label": "Rear position", "sensors": ["switch.matrix-11"]}], "provenance": provenance("validated", m, r, s)},
+		{"id": "mechanism.ball-trough", "label": "Three-ball trough and eject", "kind": "other", "actuators": ["coil.driver-26"], "sensors": ["switch.matrix-11", "switch.matrix-12", "switch.matrix-13"], "behavior": "Three balls rest on Trough #1-#3. Output 26 (R02, 23-840, which the ROM's Coil Auto names SHOOTER LANE) ejects one into the shooter lane, where switch 14 sees it before the manual plunger launches it. From the exit the switches stand in the order 13, 11, 12, as the wire colours show on undersides photographed; the retained script's cvpmBallStack puts 12 before 11.", "assembly_part_number": "500-5012-00", "positions": [{"id": "trough.position-1", "label": "Eject position", "sensors": ["switch.matrix-13"]}, {"id": "trough.position-2", "label": "Middle position", "sensors": ["switch.matrix-11"]}, {"id": "trough.position-3", "label": "Rear position", "sensors": ["switch.matrix-12"]}], "provenance": provenance("validated", m, r, s, PHOTO_SOURCE)},
 		{"id": "mechanism.left-eject", "label": "Upper-left eject saucer", "kind": "kicker", "actuators": ["coil.driver-27"], "sensors": ["switch.matrix-28"], "behavior": "A saucer at the upper left holds the ball on switch 28; output 27 (R03, 27-1300) kicks it out. One of three Playfield Eject Assy. 500-5051-02.", "assembly_part_number": "500-5051-02", "provenance": provenance("validated", m, r, s)},
 		{"id": "mechanism.top-eject", "label": "Top eject saucer", "kind": "kicker", "actuators": ["coil.driver-28"], "sensors": ["switch.matrix-29"], "behavior": "A saucer at the top center holds the ball on switch 29; output 28 (R04, 27-1300, Ball Guide Eject) kicks it out.", "assembly_part_number": "500-5051-02", "provenance": provenance("validated", m, r, s)},
 		{"id": "mechanism.right-eject", "label": "Right eject saucer (Scanner)", "kind": "kicker", "actuators": ["coil.driver-29"], "sensors": ["switch.matrix-30"], "behavior": "A saucer at the top right holds the ball on switch 30; output 29 (R05, 27-1300) kicks it out past the Right Eject Ball Guide. The rules award the Scanner value and a ROBOCOP letter per shot (lamps 17-18 and 25-29).", "assembly_part_number": "500-5051-02", "provenance": provenance("validated", m, r, s)},
@@ -848,15 +793,15 @@ def mechanisms() -> list[dict[str, object]]:
 		{"id": "mechanism.laser-kick", "label": "Left-outlane Laser Kick", "kind": "kicker", "actuators": ["coil.driver-16"], "sensors": ["switch.matrix-17"], "behavior": "A kickback at the foot of the left outlane. Switch 17 reports the ball in the lane; when lit (lamp 20 Relite Laser Kick, lamp 45 Laser Kick Outlane) the ROM fires output 16 (23-800 through Q5 TIP36C) to return the ball to play.", "assembly_part_number": "500-5080-00", "provenance": provenance("validated", m, r, s)},
 		{"id": "mechanism.left-flipper", "label": "Lower-left flipper", "kind": "other", "actuators": ["coil.driver-47", "coil.driver-48"], "sensors": ["switch.matrix-15"], "behavior": "One 22-900 dual-winding coil on the solid-state flipper board moves the left flipper. FLIP1516 makes core_updateSw copy the left cabinet button, public 84, into switch 15 and fabricate 47/48.", "assembly_part_number": "500-5177-02", "provenance": provenance("validated", m, CORE_SOURCE, r)},
 		{"id": "mechanism.right-flipper", "label": "Lower-right flipper", "kind": "other", "actuators": ["coil.driver-45", "coil.driver-46"], "sensors": ["switch.matrix-16"], "behavior": "One 22-900 dual-winding coil on the solid-state flipper board moves the right flipper. FLIP1516 makes core_updateSw copy the right cabinet button, public 82, into switch 16 and fabricate 45/46.", "assembly_part_number": "500-5177-01", "provenance": provenance("validated", m, CORE_SOURCE, r)},
-		{"id": "mechanism.left-slingshot", "label": "Left slingshot", "kind": "other", "actuators": ["coil.driver-18"], "sensors": ["switch.matrix-21"], "behavior": "Trigger and point switches at 21 close the SP3 trigger wire, firing the left slingshot coil through the CPU's special-solenoid circuit. Pinned PinMAME publishes SP3 at 18 but never drives it for this driver.", "assembly_part_number": "500-5077-00", "provenance": provenance("candidate", m, CORE_SOURCE, s)},
-		{"id": "mechanism.right-slingshot", "label": "Right slingshot", "kind": "other", "actuators": ["coil.driver-21"], "sensors": ["switch.matrix-22"], "behavior": "Trigger and point switches at 22 close the SP5 trigger wire, firing the right slingshot coil. Pinned PinMAME publishes SP5 at 21 but never drives it for this driver.", "assembly_part_number": "500-5077-00", "provenance": provenance("candidate", m, CORE_SOURCE, s)},
-		{"id": "mechanism.left-turbo-bumper", "label": "Left turbo bumper", "kind": "other", "actuators": ["coil.driver-19"], "sensors": ["switch.matrix-46"], "behavior": "Switch 46 closes the SP4 trigger wire, firing the left turbo bumper coil. PinMAME publishes SP4 at 19 but never drives it for this driver.", "assembly_part_number": "500-5034-10", "provenance": provenance("candidate", m, CORE_SOURCE, s)},
-		{"id": "mechanism.center-turbo-bumper", "label": "Center turbo bumper", "kind": "other", "actuators": ["coil.driver-22"], "sensors": ["switch.matrix-47"], "behavior": "Switch 47 closes the SP2 trigger wire, firing the center turbo bumper coil. PinMAME publishes SP2 at 22 but never drives it for this driver.", "assembly_part_number": "500-5034-10", "provenance": provenance("candidate", m, CORE_SOURCE, s)},
-		{"id": "mechanism.right-turbo-bumper", "label": "Right turbo bumper", "kind": "other", "actuators": ["coil.driver-17"], "sensors": ["switch.matrix-48"], "behavior": "Switch 48 closes the SP1 trigger wire, firing the right turbo bumper coil. PinMAME publishes SP1 at 17 but never drives it for this driver.", "assembly_part_number": "500-5034-10", "provenance": provenance("candidate", m, CORE_SOURCE, s)},
+		{"id": "mechanism.left-slingshot", "label": "Left slingshot", "kind": "other", "actuators": ["coil.driver-18"], "sensors": ["switch.matrix-21"], "behavior": "Trigger and point switches at 21 close the SP3 trigger wire, firing the left slingshot coil through the CPU's switched-solenoid circuit while the game enables it. Public 18 never shows it, so a recreation fires the slingshot from switch 21.", "assembly_part_number": "500-5077-00", "provenance": provenance("validated", m, CORE_SOURCE, ROM_SOURCE)},
+		{"id": "mechanism.right-slingshot", "label": "Right slingshot", "kind": "other", "actuators": ["coil.driver-21"], "sensors": ["switch.matrix-22"], "behavior": "Trigger and point switches at 22 close the SP5 trigger wire, firing the right slingshot coil through the same circuit. Public 21 never shows it, so a recreation fires the slingshot from switch 22.", "assembly_part_number": "500-5077-00", "provenance": provenance("validated", m, CORE_SOURCE, ROM_SOURCE)},
+		{"id": "mechanism.left-turbo-bumper", "label": "Left turbo bumper", "kind": "other", "actuators": ["coil.driver-19"], "sensors": ["switch.matrix-46"], "behavior": "Switch 46 closes the SP4 trigger wire, firing the left turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 19 never shows it, so a recreation fires the bumper from switch 46.", "assembly_part_number": "500-5034-10", "provenance": provenance("validated", m, CORE_SOURCE, ROM_SOURCE)},
+		{"id": "mechanism.center-turbo-bumper", "label": "Center turbo bumper", "kind": "other", "actuators": ["coil.driver-22"], "sensors": ["switch.matrix-47"], "behavior": "Switch 47 closes the SP2 trigger wire, firing the center turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 22 never shows it, so a recreation fires the bumper from switch 47.", "assembly_part_number": "500-5034-10", "provenance": provenance("validated", m, CORE_SOURCE, ROM_SOURCE)},
+		{"id": "mechanism.right-turbo-bumper", "label": "Right turbo bumper", "kind": "other", "actuators": ["coil.driver-17"], "sensors": ["switch.matrix-48"], "behavior": "Switch 48 closes the SP1 trigger wire, firing the right turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 17 never shows it, so a recreation fires the bumper from switch 48.", "assembly_part_number": "500-5034-10", "provenance": provenance("validated", m, CORE_SOURCE, ROM_SOURCE)},
 		{"id": "mechanism.green-standups", "label": "Left four-bank green standup targets", "kind": "other", "actuators": [], "sensors": ["switch.matrix-33", "switch.matrix-34", "switch.matrix-35", "switch.matrix-36"], "behavior": "Four fixed standup targets, Green Target 1 (left) to 4 (right), each with its own switch and lamp (4 down to 1). The parts list prints 4 Bank S.U. Tgt. Assy. 515-5211-14; there is no reset coil.", "assembly_part_number": "515-5211-14", "provenance": provenance("validated", m, r, s)},
 		{"id": "mechanism.yellow-standups", "label": "Center three-bank yellow standup targets", "kind": "other", "actuators": [], "sensors": ["switch.matrix-41", "switch.matrix-42", "switch.matrix-43"], "behavior": "Three fixed standup targets, Yellow Target 1 (left) to 3 (right), each with a switch and lamp 9-11. The parts list prints 3 Bank S.U. Tgt. Assy 500-5103-16; there is no reset coil.", "assembly_part_number": "500-5103-16", "provenance": provenance("validated", m, r, s)},
-		{"id": "mechanism.ten-point-switches", "label": "Two 10-point standup switches", "kind": "other", "actuators": [], "sensors": ["switch.matrix-37", "switch.matrix-38"], "behavior": "Two fixed 10 Point S.U. Switches (500-5069-00), top and bottom. The retained table has no object for either, so their positions are not established.", "assembly_part_number": "500-5069-00", "provenance": provenance("validated", m, r)},
-		{"id": "mechanism.trap-ball", "label": "Right trap ball", "kind": "other", "actuators": [], "sensors": ["switch.matrix-23"], "behavior": "The manual records the trap ball only through switch 23 Right Trap Ball (500-5035-02) and lamps 19 Trap Ball Top and 22 Red Trap Ball; its parts list prints no assembly for it. The retained table builds it as a captive ball (CapBall1) in the right lane below a target that reports switch 23, matching the drawn positions of lamps 22 (low) and 19 (top). The physical construction is not documented by a retained source.", "provenance": provenance("candidate", m, s, TABLE_SOURCE)},
+		{"id": "mechanism.ten-point-switches", "label": "Two 10-point standup switches", "kind": "other", "actuators": [], "sensors": ["switch.matrix-37", "switch.matrix-38"], "behavior": "Two fixed 10 Point S.U. Switches (500-5069-00), top and bottom, on the board to the left of the turbo bumpers. The retained table has no object for either.", "assembly_part_number": "500-5069-00", "provenance": provenance("validated", m, r, PHOTO_SOURCE)},
+		{"id": "mechanism.trap-ball", "label": "Right trap ball", "kind": "other", "actuators": [], "sensors": ["switch.matrix-23"], "behavior": "A captive ball in the lane at the right edge, which has no way out. The ball rests between two posts at the lower end. A ball in play that strikes it from below drives it up the lane against the target of switch 23 (500-5035-02), and it rolls back. Lamps 22 Red Trap Ball (low) and 19 Trap Ball Top belong to it. Photographs of two machines show the ball, the posts and the target; the manual's parts list prints no assembly for them. The retained table builds it the same way (CapBall1).", "provenance": provenance("validated", m, s, PHOTO_SOURCE)},
 		{"id": "mechanism.manual-shooter", "label": "Manual plunger and shooter lane", "kind": "other", "actuators": [], "sensors": ["switch.matrix-14"], "behavior": "The player launches the ball with the ball-shooter assembly (500-5019-04); switch 14 reports a ball in the shooter lane. The ROM's 100K top lane award is for a plunge through a flashing ball guide.", "provenance": provenance("validated", m, r, s)},
 		{"id": "mechanism.fixed-routes", "label": "Lanes, ramps and spinner", "kind": "other", "actuators": [], "sensors": ["switch.matrix-18", "switch.matrix-19", "switch.matrix-20", "switch.matrix-25", "switch.matrix-26", "switch.matrix-27", "switch.matrix-31", "switch.matrix-32", "switch.matrix-44"], "behavior": "Passive paths: the left and right return lanes, the right outlane, the 2-0-9 top lanes, the Left Catch Ramp and Right Ramp with a ramp switch each (Ramp Sw. Act. Wire 535-5361-00), and the spinning target 515-5236-00 whose Spin. Sw. Actuator Wire (535-5319-00) works switch 44. No motor, diverter or magnet is fitted.", "provenance": provenance("validated", m, r, s)},
 	]
@@ -870,12 +815,12 @@ def sources() -> list[dict[str, object]]:
 	excerpt_meta = [{
 		"id": "excerpt.robocop." + path.stem, "path": path.as_posix(), "sha256": sha256_text(content), "method": "manual", "reviewed": True,
 		"locator": EXCERPT_LOCATORS[path.name], "transcribed_by": "curator, read from Poppler renders; the PDF text layer located pages and gave a second reading",
-	} for path, content in EXCERPTS.items() if path.name in EXCERPT_LOCATORS]
+	} for path, content in EXCERPTS.items() if path.name in EXCERPT_LOCATORS] + [file_excerpt(name, locator) for name, locator in MANUAL_FILES.items()]
 	vpm_path = EXCERPT_DIR / "vpm-script-library-flippers.md"
 	return [
 		{"id": CATALOG_SOURCE, "kind": "pinmame_catalog", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "license": "BSD-3-Clause", "locator": "src/wpc/driver.c lines 482-484 list robo_a29, robo_a30 and robo_a34; src/wpc/degames.c line 279 CORE_GAMEDEF(robo,a34,...) is the root and lines 287 and 295 CORE_CLONEDEF robo_a29 and robo_a30 of it."},
 		{"id": CORE_SOURCE, "kind": "pinmame_core", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "license": "BSD-3-Clause", "locator": "src/wpc/degames.c lines 77-80 define INITGAMES11 as {gen, disptype, {flippers,0,0,0,sb,db,gs1}, NULL, {{0}}, {10}}, so line 271 INITGAMES11(robo, GEN_DE, de_dispAlpha3, FLIP1516, SNDBRD_DE1S, S11_LOWALPHA, 0) sets hw.display = S11_LOWALPHA, leaves wpc.invSw zero and sxx.ssSw empty, and sets sxx.muxSol = 10; lines 88 and 102-104 define FLIP1516 = FLIP_SWNO(15,16) and two 16-character alphanumeric rows; robo_a29, robo_a30 and robo_a34 share that block and its sound ROMs (lines 272-295). src/wpc/s11.c lines 537-539 apply the Data East special-solenoid permutation {3,4,5,1,0,2}, lines 579 and 618-623 bind PIA handlers 0-5 to setSSSol, and the PIA board comments name those handlers SP6, SP5, SP2, SP3, SP1 and SP4; src/wpc/core.c core_updateSw (lines 1808-1843) copies the cabinet flipper-button bits 82/84 into the FLIP_SWNO switches and fabricates 45-48."},
-		{"id": MANUAL_SOURCE, "kind": "manual", "uri": "https://www.ipdb.org/files/1976/Data_East_1989_Robocop_English_Manual.pdf", "sha256": MANUAL_SHA256, "acquired_at": "2026-10-30T13:55:46Z", "locator": f"IPDB machine 1976 (Robocop, Data East, 1989); retained at external:pinmame-manuals/by-machine/{MACHINE_ID}/ipdb/{MANUAL_FILENAME}. 54 pages; 64,987,666 bytes; scanned with a noisy OCR text layer. Pages 24-29 (printed 20-25) carry the switch matrix, switch part list, lamp matrix, lamp list and location drawing, special-solenoid and flipper tables, coil location drawing with its backbox inset, coil part chart and coil schematic; page 31 (printed 27) the playfield top parts list. Every mapping cell was read from Poppler renders.", "license": "NOASSERTION", "attribution": "Data East Pinball; scan hosted by the Internet Pinball Database", "original_filename": MANUAL_FILENAME, "rights": "NOASSERTION", "excerpts": excerpt_meta},
+		{"id": MANUAL_SOURCE, "kind": "manual", "uri": "https://www.ipdb.org/files/1976/Data_East_1989_Robocop_English_Manual.pdf", "sha256": MANUAL_SHA256, "acquired_at": "2026-10-30T13:55:46Z", "locator": f"IPDB machine 1976 (Robocop, Data East, 1989); retained at external:pinmame-manuals/by-machine/{MACHINE_ID}/ipdb/{MANUAL_FILENAME}. 54 pages; 64,987,666 bytes; scanned with a noisy OCR text layer. Pages 24-29 (printed 20-25) carry the switch matrix, switch part list, lamp matrix, lamp list and location drawing, special-solenoid and flipper tables, coil location drawing with its backbox inset, coil part chart and coil schematic; page 31 (printed 27) the playfield top parts list; page 2 (printed i) the CPU jumper table; page 34 (printed 30) the cabinet wiring; page 38 the coil wiring; pages 43 and 45 (printed 39 and 41) CPU board sheets 1 and 3. Every mapping cell was read from Poppler renders.", "license": "NOASSERTION", "attribution": "Data East Pinball; scan hosted by the Internet Pinball Database", "original_filename": MANUAL_FILENAME, "rights": "NOASSERTION", "excerpts": excerpt_meta},
 		{"id": TABLE_SOURCE, "kind": "vpx_table", "uri": f"external:pinmame-vpx-sources/data-east/robocop-1989/{TABLE_FILENAME}", "sha256": TABLE_SHA256, "revision": "drakkon mod 1.2", "known_working": True, "source_id": "retained-robocop-drakkon-mod-1.2", "original_filename": TABLE_FILENAME, "license": "Community table; redistribution terms not supplied", "attribution": "Credited RoboCop table contributors (drakkon mod 1.2)", "locator": "vpxtool git:v0.33.3; 1555 files under gameitems/; exact asserted bounds (0,0)-(952,2256)"},
 		{"id": SCRIPT_SOURCE, "kind": "vpx_script", "uri": "external:pinmame-vpx-sources/data-east/robocop-1989/vpxtool-extract/script.vbs", "sha256": SCRIPT_SHA256, "revision": "script from retained drakkon mod 1.2", "license": "Community script; redistribution terms not supplied", "attribution": "Credited table-script contributors", "locator": "Line 102 LoadVPM \"01560000\", \"DE.VBS\", 3.46; line 106 cGameName = robo_a34; lines 166-189 the trough, three saucers and VUK ball stacks; lines 317-337 SolCallback 1-16 and 25-30; lines 645-680 bumper handlers (Bumper3 pulses 46); lines 691-800 lane, ramp, spinner and target handlers; Set Lights binds 1-55 and 57-64 with 44 to L24a and 52-55 to Light44/46/48/50."},
 		{"id": EXTRACTION_SOURCE, "kind": "vpx_table", "uri": MANIFEST_PATH.as_posix(), "sha256": MANIFEST_CONTENT_SHA256, "revision": "vpxtool git:v0.33.3", "locator": f"2064 files; 94583062 bytes; algorithm: {MANIFEST_ALGORITHM}; canonical manifest SHA-256 {MANIFEST_SHA256}; 1555 files under gameitems/"},
@@ -888,6 +833,8 @@ def sources() -> list[dict[str, object]]:
 			"excerpts": [{"id": "excerpt.robocop.vpm-script-library-flippers", "locator": "de.vbs lines 33-36, 62-73 and 94-105; script.vbs lines 102, 135, 259-261, 286, 290-293 and 309", "path": vpm_path.as_posix(), "sha256": sha256_text(EXCERPTS[vpm_path]), "method": "manual", "transcribed_by": "curator, read from the library and script files", "reviewed": True}],
 		},
 		{"id": RUNTIME_SOURCE, "kind": "runtime_scenario", "uri": RUNTIME_EVIDENCE_PATH.as_posix(), "revision": PINMAME_REVISION, "sha256": sha256_text(build_runtime_evidence_text()), "locator": "Two successful isolated LibPinMAME runs, robo_a34 and robo_a30, of tools/harness-scenarios/data-east/robo-a34-service-walk.json walk the ROM's Switch Test (host closes every matrix address and holds both flipper keys), Lamp Test (Start steps lamps 1-64) and Coil Auto (one full cycle 1-16 then 10 before each of 25-32). The compact evidence keeps, per address, the Player 1/2 name frame and the Player 3/4 wire-code or bank-code frame; both ROMs print identical names. Built by tools/build_robocop_runtime_evidence.py from the external runs.", "license": "NOASSERTION", "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external."},
+		{"id": ROM_SOURCE, "kind": "rom_static_analysis", "uri": f"local:review-artifacts/{MACHINE_ID}/rom-scan-20261226/pia-control-registers.txt", "sha256": ROM_SCAN_SHA256, "locator": "Every instruction of the CPU programs robo_a34 and robo_a30 that names a register of the PIAs at $2100, $2400, $2C00 and $3000, with the start-up routine, the power-up calls and the interrupt routine that reads the two service buttons", "license": "NOASSERTION", "attribution": "Data East game code; ROM bytes remain external", "excerpts": [file_excerpt("rom-pia-control-registers.md", "Who writes the PIA control registers, and how the service buttons are read")]},
+		{"id": PHOTO_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/robocop-club-if-you-own-one-or-use-to", "sha256": spatial.PHOTO_MANIFEST, "acquired_at": "2026-12-26T00:00:00Z", "locator": f"34 photographs from the RoboCop club topic and four sale topics: bare boards, undersides, assembled machines and details. Retained at external:pinmame-review-artifacts/{MACHINE_ID}/photos-20261226; sources.json gives each picture's topic, post, poster, address and digest, and this record's digest is the folder's manifest. The pixel reads are in tools/seeds/data-east/robocop-1989-photo-register.json and robocop-1989-photo-cameras.json.", "license": "NOASSERTION", "attribution": "Pinside members Action53, Bay78, Coolpinballdino, cottonm4, dirtbag66, Elevatorman, gdonovan, Gerrard17, gregcube, hbpinball, Lostcause, o-din, puck, tatman9999 and Thehipster", "rights": "NOASSERTION; retained for local research, not redistributed", "excerpts": [file_excerpt("owner-photographs.md", "What the owners' photographs show")]},
 	]
 
 
@@ -914,10 +861,10 @@ def build_machine() -> dict[str, object]:
 		{"id": "robo_a30", "clone_of": "robo_a34", "description": "Robocop (3.0)", "year": "1989", "manufacturer": "Data East", "flags": 0, "physical_compatibility": "identical", "variant_notes": "Earlier CPU ROM revision on the same INITGAMES11 hardware block and sound ROMs. Its Switch Test, Lamp Test and Coil Auto print the same names in the same order as robo_a34 in the retained runs."},
 		{"id": "robo_a29", "clone_of": "robo_a34", "description": "Robocop (2.9)", "year": "1989", "manufacturer": "Data East", "flags": 0, "physical_compatibility": "identical", "variant_notes": "Earliest CPU ROM revision on the same INITGAMES11 hardware block and sound ROMs. The authorized ROM library does not hold it, so it was not run; nothing in pinned source distinguishes its hardware."},
 	]
-	return {
+	machine = {
 		"format": "pinmame-machine-definition", "schema_version": 2,
 		"machine": {"id": MACHINE_ID, "name": "Robocop", "manufacturer": "Data East", "year": 1989, "kind": "physical_pinball", "ipdb_id": 1976, "opdb_id": "Grlxe-MJ916", "playfield": {"width": RIGHT, "height": BOTTOM, "units": "vpx", "provenance": provenance("validated", TABLE_SOURCE)}},
-		"coverage": {"status": "partial", "missing": ["output_semantics", "mechanism_behavior", "polarity", "spatial_placement"], "dimensions": {"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated", "mechanisms": "candidate", "variant_coverage": "validated", "recreation_knowledge": "candidate", "spatial_placement": "candidate"}},
+		"coverage": {"status": "partial", "missing": ["spatial_placement"], "dimensions": {"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "observed"}},
 		"controller": {"platform": "pinmame.dataeast", "hardware_generation": "0x1000", "inversion_applied_by_emulator": True},
 		"drivers": drivers,
 		"inputs": inputs, "outputs": outputs, "displays": displays(), "mechanisms": mechanisms(),
@@ -926,71 +873,13 @@ def build_machine() -> dict[str, object]:
 		),
 		"sources": sources(), "knowledge": {"path": KNOWLEDGE_PATH.as_posix(), "status": "partial"}, "conflicts": [],
 	}
+	return spatial.apply(machine, ROOT)
 
 
-def build_spatial(machine: dict[str, object]) -> dict[str, object]:
-	resolved = []
-	for device in machine["inputs"] + machine["outputs"] + machine["displays"]:
-		spatial = device.get("spatial")
-		if isinstance(spatial, dict) and spatial.get("status") != "not_applicable":
-			resolved.append({"id": device["id"], "status": spatial["status"], "placements": len(spatial["placements"])})
-	placed_lamps = [f"lamp.matrix-{number}" for number in range(1, 65) if number not in BACK_PANEL_LAMPS | {56}]
-	unplaced = [f"switch.matrix-{number}" for number in (11, 12, 13, 37, 38)] + [f"lamp.matrix-{number}" for number in sorted(BACK_PANEL_LAMPS)]
-	return {
-		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
-		"coordinate_system": {"space": "playfield", "x": "0 left, 1 right", "y": "0 rear/backglass, 1 front/apron", "normalization": "x=(raw_x-left)/(right-left); y=(raw_y-top)/(bottom-top)", "raw_bounds": {"left": 0.0, "top": 0.0, "right": RIGHT, "bottom": BOTTOM}},
-		"evidence": {"manual_sha256": MANUAL_SHA256, "table_sha256": TABLE_SHA256, "script_sha256": SCRIPT_SHA256, "extraction_manifest_algorithm": MANIFEST_ALGORITHM, "extraction_manifest_sha256": MANIFEST_SHA256},
-		"method": [
-			"Asserted both exact gamedata.json bounds (0,0)-(952,2256) before normalization; no other machine's geometry is reused.",
-			"Read every switch, lamp and coil table cell from rendered manual pages; the noisy PDF text layer only located pages.",
-			"Took sensor placements from the script-bound objects (triggers, targets, saucers, bumpers, spinner, slingshot walls) and lamp and flash placements from the objects the script binds to each address.",
-			"Compared the coil location drawing's callouts with the table's flash objects: every flash output's callout falls in the same playfield region as its bound objects, and every R-side kicker callout at its saucer or kicker.",
-			"Used the coil location page's backbox inset and the lamp location drawing's back-panel row for physical-plane classification only; neither drawing has a registered frame.",
-		],
-		"excluded_helpers": {
-			"back-panel-lamps": "L41-L43 and Flashers F41-F43 sit in the apron area of the table, but the manual draws lamps 41-43 on the back panel at the rear of the playfield; the apron objects are presentation proxies and give those lamps no coordinate.",
-			"gi-lamp-overlap": "Light44, Light46, Light48 and Light50 belong to the GI collection and are also bound to lamps 52-55; they are placed only as lamps.",
-			"gi-and-flash-proxies": "The GI collection and the grouped F* flash lights are visual effects, not surveys of physical bulb sockets.",
-			"synthetic-flipper-states": "Public outputs 45-48 are PinMAME-generated winding states of the two physical flippers and carry no placement.",
-		},
-		"projection_classes": [
-			{"class": "script-bound-light-candidate", "devices": placed_lamps, "status": "candidate", "reason": "The script's Set Lights binding proves which object consumes each address; light centers are not socket surveys."},
-			{"class": "mechanical-effect-object", "devices": [f"coil.driver-{number}" for number in sorted(COIL_EFFECT_POINTS)], "status": "candidate", "reason": "Kicker, saucer, bumper and slingshot objects give the effect location, not the under-playfield coil center."},
-		],
-		"resolved": sorted(resolved, key=lambda row: row["id"]),
-		"unresolved": [
-			{"dimension": "unplaced_devices", "devices": unplaced, "reason": "The table models the trough as a ball stack with no geometry and has no object for the two 10-point switches; the manual draws back-panel lamps 41-43 above the playfield outline without a registered frame, and the table's apron objects for them are proxies."},
-			{"dimension": "flasher_socket_binding", "devices": [f"coil.driver-{number}" for number in FLASH_OUTPUTS], "reason": "The manual fixes each flash output's backbox/playfield bulb split and its playfield region, but not its socket centers."},
-		],
-		"blockers": [
-			{"dimension": "output_semantics", "devices": [f"coil.driver-{number}" for number in (17, 18, 19, 20, 21, 22, 31, 32)], "reason": "The special-solenoid addresses are derived from the manual's SP wiring and pinned s11.c, but PinMAME never publishes them for this driver (sxx.ssSw is empty), so no runtime evidence confirms the mapping; unfitted SP6 (20) and mux branches R07/R08 (31, 32) can still carry public state nothing explains.", "would_resolve": "Static analysis of the ROM's PIA special-line writes, or a gameplay trace of 20, 31 and 32 alongside the bumper and slingshot switches."},
-			{"dimension": "mechanism_behavior", "devices": ["mechanism.trap-ball", "mechanism.left-slingshot", "mechanism.right-slingshot", "mechanism.left-turbo-bumper", "mechanism.center-turbo-bumper", "mechanism.right-turbo-bumper"], "reason": "The trap-ball construction is documented only by a switch and two lamp names, and the switch-to-coil firing of the slingshots and turbo bumpers is wiring-derived and runtime-unobservable.", "would_resolve": "A photograph of an original playfield's right trap-ball lane, and the special-solenoid evidence above."},
-			{"dimension": "polarity", "devices": ["switch.diagnostic-6"], "reason": "The Green Forward/Reverse service button toggles the ROM's direction on each press, but no retained source settles its contact construction or the level PinMAME publishes for it.", "would_resolve": "A coin-door wiring page or a harness trace of the published -6 level across a direction change."},
-			{"dimension": "spatial_placement", "devices": placed_lamps + [f"coil.driver-{number}" for number in FLASH_OUTPUTS] + ["coil.driver-11", "switch.matrix-48"] + unplaced, "reason": "Lamp, flash, GI and coil coordinates are retained-table candidates; three trough switches, both 10-point switches and the three back-panel lamps have no placement.", "would_resolve": "A drawing callout check against a registered playfield drawing or photograph, and positions for the trough and 10-point switches."},
-		],
-		"conflicts": [],
-		"promotion_decision": "Keep partial. Every public address is named and wired from the manual and confirmed by the ROM's own tests on two revisions, but the special-solenoid mapping is unobservable, the trap-ball construction is undocumented, one service-button polarity is open, and placements are candidates.",
-	}
-
-
-def spatial_markdown(report: dict[str, object]) -> str:
-	rows = [
-		"# RoboCop spatial-resolution report", "",
-		"Exact retained-table bounds: `left=0`, `top=0`, `right=952`, `bottom=2256`.", "",
-		"## Extraction identity", "",
-		f"- Manifest algorithm: {report['evidence']['extraction_manifest_algorithm']}",
-		f"- Manifest SHA-256: `{report['evidence']['extraction_manifest_sha256']}`", "",
-		"## Promotion decision", "", report["promotion_decision"], "", "## Blockers", "",
-	]
-	for blocker in report["blockers"]:
-		rows.extend([f"### {blocker['dimension']}", "", blocker["reason"], "", f"Would resolve: {blocker['would_resolve']}", "", "Devices: " + ", ".join(f"`{device}`" for device in blocker["devices"]), ""])
-	rows.extend(["## Unresolved", ""] + [f"- `{item['dimension']}`: {item['reason']}" for item in report["unresolved"]] + [""])
-	rows.extend(["## Resolver controls", ""] + [f"- {method}" for method in report["method"]] + ["", "## Excluded helpers", ""] + [f"- `{key}`: {value}" for key, value in report["excluded_helpers"].items()] + [""])
-	return "\n".join(rows)
-
-
-def knowledge_markdown(machine: dict[str, object]) -> str:
+def knowledge_markdown(machine: dict[str, object], report: dict[str, object]) -> str:
 	missing = ", ".join(f"`{value}`" for value in machine["coverage"]["missing"])
+	extrapolated = "\n".join(f"- `{row['placement_id']}` ({row['x']}, {row['y']}): {spatial.placements.extrapolation_note(row['extrapolation'])}." for row in report["placements"] if "extrapolation" in row)
+	blocked = "\n".join(f"- `{row['devices'][0]}`: {row['reason']}. Would resolve: {row['would_resolve']}" for row in report["blockers"])
 	return f"""# Data East RoboCop (1989)
 
 Machine definition: `{MACHINE_PATH.as_posix()}`
@@ -1003,13 +892,15 @@ Pinned PinMAME publishes three drivers for the one physical machine: root `robo_
 
 ## Controller contract
 
-- Inputs: service buttons -7 (Black, Step) and -6 (Green, Forward/Reverse), jumper W7 at DIP 0, matrix 1-64 and PinMAME's flipper column 81-88.
+- Inputs: service buttons -7 (Black, Step) and -6 (Green, Forward/Reverse), CPU jumper J8 (PinMAME: W7) at DIP 0, matrix 1-64 and PinMAME's flipper column 81-88.
 - Outputs: lamps 1-64 and public solenoids 1-50.
-- Solenoid 10 is the A/B relay K1. The eight L/R pairs share a driver: L01-L08 publish at 1-8 and R01-R08 at 25-32. Only R01-R06 carry coils. 31 and 32 have no branch, but PinMAME publishes them from the same driver bits as the fitted L07 and L08 flashers whenever K1 is energized, so their availability stays `unknown`.
+- Solenoid 10 is the A/B relay K1. The eight L/R pairs share a driver: L01-L08 publish at 1-8 and R01-R08 at 25-32. Only R01-R06 carry coils. 31 and 32 are `unused`: pins 2 and 1 of PPB connector J2, where their branches end, have no wire. PinMAME still publishes state there, the driver bits of the fitted L07 and L08 flash lamps whenever K1 is energized. Ignore it.
 - Solenoid 11 is the G.I. relay; 23 is Game On; 24 and 33-44 are unused; 45-48 are synthetic flipper winding states; 49 is a simulation shooter; 50 is reserved.
-- Public 17-22 are the six switch-triggered special solenoids. Pinned `s11.c` permutes the PIA handlers so printed SP1 Right Turbo Bumper lands at 17, SP3 Left Slingshot at 18, SP4 Left Turbo Bumper at 19, unfitted SP6 at 20 (availability `unknown`, since it is PIA state PinMAME could still publish), SP5 Right Slingshot at 21 and SP2 Center Turbo Bumper at 22. `sxx.ssSw` is empty, so PinMAME never publishes these addresses for this driver: a recreation fires the bumpers and slingshots from its own switch events.
+- Public 17-22 are the six switch-triggered special solenoids. Pinned `s11.c` permutes the PIA handlers so printed SP1 Right Turbo Bumper lands at 17, SP3 Left Slingshot at 18, SP4 Left Turbo Bumper at 19, unfitted SP6 at 20 (`unused`), SP5 Right Slingshot at 21 and SP2 Center Turbo Bumper at 22. **These addresses always read 0.** On the CPU board only the switch and the enable line reach a coil's gate; the program sets the PIA lines that PinMAME would publish to inputs at start-up and never writes them again; and `sxx.ssSw` is empty. So a recreation fires the bumpers and slingshots from its own switch events.
 
-Every matrix switch rests open. The ROM's Active Switch test reads NONE with all public switches at 0 and names each switch as it closes, so `normally_closed` is false throughout.
+Every matrix switch rests open. The ROM's Active Switch test reads NONE with all public switches at 0 and names each switch as it closes, so `normally_closed` is false for all of them.
+
+The Forward/Reverse button stays up or down. Up is Forward: its contact is closed and public -6 is 0. Down is Reverse: the contact is open and -6 is 1. The cabinet wiring diagram prints FOR (CLOSED) and REV (OPENED), the CPU board and the interrupt routine turn a closed contact into the same flag that public 0 sets, and in the retained runs one press, to 1, lets Step enter the diagnostics, which the manual gives for Reverse. The diagnostics need -6 at 1; stepping forward through them needs 0. The memory-protect switch on the coin door is not a PinMAME input.
 
 FLIP1516 makes `core_updateSw` copy the cabinet buttons into 15 and 16 on every update: left button 84 into 15, right button 82 into 16, fabricating 47/48 and 45/46 from them. **A recreation drives 82/84, never 15/16.** The ROM's Switch Test names the held left flipper key LEFT FLIPPER at 15 and the right RIGHT FLIPPER at 16. The manual prints the flippers' Instant Info and EOS contacts there; PinMAME models no EOS on this platform, so the label follows what a consumer receives.
 
@@ -1030,11 +921,15 @@ The ROM's Switch Test and Lamp Test print each address's wire code on the Player
 
 The coil location page has a separate `Backbox Flash lamps` inset of nineteen bulbs. Together with the schematic's bulb counts, it gives each flash output's split: 1 has 3 backbox + 1 playfield, 3 has 2 + 1, 4, 5 and 6 have 1 + 1 each, 7 has 3 + 1, 9, 12 and 13 have 2 + 2 each, 14 and 15 have 1 + 3 each, and 2 and 8 are one playfield bulb each. Every output's total matches its schematic row. The playfield callouts agree with the table's flash objects: the L01-L06 ladder up the right center, 09 and 12 in the center, 13 lower right, 14/15 alternating up the right ramp, L07 at the left and L08 at the top left.
 
+L01-L06 stand in the ladder at the right center, each on one bracket with the matrix lamp of the same step. L07's playfield lamp is the red dome on the left ramp. L08, Top Left, is one No.906 on the left ramp behind the decal of the police car: on an owner's loose ramp its socket has the violet and grey wire that the schematic leads there. Machines differ. One owner found no socket on the ramp and has one on the blue plastic below ED-209, and two others have both.
+
 The coil part chart lists six 23-800 coils while the schematic draws seven (Vertical Up Kicker, Laser Kick and SP1-SP5). Both readings are kept in the excerpt.
 
 ## Lamps
 
-Lamps 41-43 (Back Panel Red, Yellow, Green) are on the back panel at the rear of the playfield. The retained table draws them on the apron; those are presentation proxies, and no source registers the lamps' positions on the panel, so they have no placement yet. The manual's drawing does not show lamps 44, 63 or 64. The parts list's `Red Mini Lamp - ED 209 (2)` fits 63 and 64, ED 209 Left and Right, but that pairing is inferred from the names. Lamp 56 is unused.
+Lamps 41-43 (Back Panel Red, Yellow, Green) are on the upright panel at the rear of the playfield, from right to left; `y` is the board's rear edge. The retained table draws them on the apron; those are presentation proxies. The manual's drawing does not show lamps 44, 63 or 64. 63 and 64 are the red lamps in the tips of ED-209's guns, left and right, listed as `Red Mini Lamp - ED 209 (2)`. Lamps 47 and 48 share the one insert on the figure's waist, between the slingshots, with a green and an orange cap below it. Lamps 52-55 stand in holes below the ball guides of the top lanes. Lamp 56 is unused.
+
+The general illumination of the playfield has 29 sockets: 26 below holes in the board and one in each turbo bumper.
 
 ## Retained-table defects
 
@@ -1043,6 +938,7 @@ These are bugs in the retained table, not facts about the machine:
 - Its right turbo bumper (Bumper3) pulses switch 46 instead of 48, so the table never closes 48.
 - It has no object for the two 10-point switches 37 and 38.
 - Its key handlers write switch 15 from the right flipper key and 16 from the left. PinMAME overwrites both every update, so the writes have no effect; the real flipper input goes through DE.VBS to 82/84.
+- Its trough puts switch 12 before 11; from the exit the real order is 13, 11, 12.
 - It adds Light44, Light46, Light48 and Light50, the objects for lamps 52-55, to its GI collection.
 
 ## Mechanisms
@@ -1051,23 +947,26 @@ These are bugs in the retained table, not facts about the machine:
 - Three Playfield Eject saucers sit at the upper left (switch 28, coil 27), top (29 / 28) and top right (30 / 29). The right one is the Scanner shot.
 - The Vertical Up Kicker (45 / 30) lifts the ball onto a feed ramp to the left flipper.
 - The Laser Kick (17 / 16) is a left-outlane kickback.
-- Three turbo bumpers and two slingshots fire from the special-solenoid circuit.
+- Three turbo bumpers and two slingshots fire from the CPU's switched-solenoid circuit, straight from their switches, while the game enables it.
 - There are fixed standups: a green four-bank (33-36), a yellow three-bank (41-43) and two 10-point switches (37, 38).
-- The right trap ball (23) is documented only by its switch and two lamp names. The table builds it as a captive ball below a target, but its physical construction is unconfirmed.
+- The right trap ball is a captive ball in the lane at the right edge. It rests between two posts at the lower end; a ball that strikes it from below drives it up the lane against the target of switch 23, and it rolls back. Photographs of two machines show it.
 - The remaining features are passive: the 2-0-9 top lanes, the Left Catch Ramp and Right Ramp, a spinning target (44) and the return lanes and outlanes. The playfield has no drop targets, diverters, magnets or motors.
 
 ## Coverage
 
 Status stays `partial`; `coverage.missing` is [{missing}].
 
-- `output_semantics`: special solenoids 17-22 are wiring-derived and never published, so nothing at runtime confirms them; unfitted 20, 31 and 32 may still carry public state nothing explains.
-- `mechanism_behavior`: no retained source documents the trap ball's construction, and the special-solenoid firing is unobservable.
-- `polarity`: the Green Forward/Reverse button's contact construction and published level are not settled.
-- `spatial_placement`: every placement is a retained-table candidate. The trough switches, the 10-point switches and back-panel lamps 41-43 have none.
+Everything but two placements is settled. Both stay `observed` at the retained table's object:
+
+{blocked}
+
+The other placements are `validated`. They come from owners' photographs of three bare boards and four undersides, and, for the parts above the board and on the back panel, from fourteen photographs of assembled machines through cameras. The spatial report lists the measure of each. These lie outside the controls of the photographs they rest on, so two photographs of different boards had to agree on them:
+
+{extrapolated}
 
 ## Recreation boundary
 
-Consume PinMAME's decoded outputs, with K1 already applied to 25-30. Drive the flipper buttons at 82/84. Fire the turbo bumpers and slingshots from switch events, because PinMAME will not publish 17-22. Put lamps 41-43 on the back panel at the rear of the playfield, and split each flash output's bulbs between the backbox and the playfield as listed above.
+Consume PinMAME's decoded outputs, with K1 already applied to 25-30. Drive the flipper buttons at 82/84. Fire the turbo bumpers and slingshots from switch events, because PinMAME will not publish 17-22. Fire the Laser Kick, the ejects and the kicker from their outputs. Put lamps 41-43 on the back panel at the rear of the playfield, and split each flash output's bulbs between the backbox and the playfield as listed above.
 """
 
 
@@ -1077,10 +976,10 @@ def json_text(value: object) -> str:
 
 def desired_files() -> dict[Path, str]:
 	machine = build_machine()
-	spatial = build_spatial(machine)
+	report = spatial.report(machine, ROOT)
 	return {
-		MACHINE_PATH: json_text(machine), SEED_PATH: json_text(machine), SPATIAL_JSON_PATH: json_text(spatial),
-		SPATIAL_MD_PATH: spatial_markdown(spatial), KNOWLEDGE_PATH: knowledge_markdown(machine), **EXCERPTS,
+		MACHINE_PATH: json_text(machine), SEED_PATH: json_text(machine), SPATIAL_JSON_PATH: json_text(report),
+		SPATIAL_MD_PATH: spatial.report_markdown(report), KNOWLEDGE_PATH: knowledge_markdown(machine, report), **EXCERPTS,
 	}
 
 

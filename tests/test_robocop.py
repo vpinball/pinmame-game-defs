@@ -8,9 +8,13 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
-
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+import robocop_spatial as spatial  # noqa: E402
+
 MACHINE_ID = "data-east.robocop.1989"
 DEFINITION_PATH = ROOT / "machines" / "partial" / "data-east" / "robocop-1989.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "data-east" / "robocop-1989.json"
@@ -74,11 +78,14 @@ class RoboCopDefinitionTests(unittest.TestCase):
     def test_coverage_is_partial_with_named_blockers(self) -> None:
         coverage = self.definition["coverage"]
         self.assertEqual("partial", coverage["status"])
-        self.assertEqual(["output_semantics", "mechanism_behavior", "polarity", "spatial_placement"], coverage["missing"])
+        self.assertEqual(["spatial_placement"], coverage["missing"])
         self.assertEqual([], self.definition["conflicts"])
         report = load_json(REPORT_PATH)
         self.assertEqual(set(coverage["missing"]), {item["dimension"] for item in report["blockers"]})
+        self.assertEqual([["coil.driver-8"], ["switch.matrix-31"]], sorted(item["devices"] for item in report["blockers"]))
         self.assertTrue(all(item["would_resolve"] for item in report["blockers"]))
+        devices = [item for kind in ("inputs", "outputs", "displays", "mechanisms", "relationships") for item in self.definition[kind]]
+        self.assertEqual({"validated"}, {item["provenance"]["status"] for item in devices})
 
     def test_full_address_enumeration(self) -> None:
         self.assertEqual({-7, -6, *range(1, 65), *range(81, 89)}, set(self.switches))
@@ -87,8 +94,8 @@ class RoboCopDefinitionTests(unittest.TestCase):
         self.assertEqual([(0, 0, 16), (1, 20, 16)], [(item["controller_index"], item["segment_start"], item["width"]) for item in self.definition["displays"]])
         self.assertEqual(UNUSED_SWITCHES, {number for number in range(1, 65) if self.switches[number]["availability"] == "unused"})
         self.assertEqual({56}, {number for number, item in self.lamps.items() if item["availability"] == "unused"})
-        self.assertEqual({20, 31, 32}, {number for number, item in self.solenoids.items() if item["availability"] == "unknown"})
-        self.assertEqual({24, *range(33, 45), 49, 50}, {number for number, item in self.solenoids.items() if item["availability"] == "unused"})
+        self.assertEqual(set(), {number for number, item in self.solenoids.items() if item["availability"] == "unknown"})
+        self.assertEqual({20, 24, *range(31, 45), 49, 50}, {number for number, item in self.solenoids.items() if item["availability"] == "unused"})
         self.assertTrue(all(self.switches[number].get("initial_active") is True for number in (11, 12, 13)))
         self.assertTrue(all(self.switches[number]["normally_closed"] is False for number in range(1, 65) if number not in (15, 16)))
 
@@ -138,25 +145,73 @@ class RoboCopDefinitionTests(unittest.TestCase):
             item = self.solenoids[number]
             self.assertEqual(label, item["label"], number)
             self.assertIn({"namespace": "manual.address", "value": printed}, item["aliases"], number)
-            self.assertEqual("validated" if number == 20 else "candidate", item["provenance"]["status"], number)
+            self.assertEqual("validated", item["provenance"]["status"], number)
+            self.assertIn("always reads 0", item["physical"]["notes"], number)
+            self.assertIn("rom.robocop.pia-control-registers", item["provenance"]["source_refs"], number)
         self.assertEqual("virtual", self.solenoids[20]["kind"])
         self.assertEqual([], [item for item in self.definition["relationships"] if item["destination"] in {f"coil.driver-{n}" for n in (31, 32)}])
         relay = sorted(item["destination"] for item in self.definition["relationships"] if item["source"] == "coil.driver-10")
         self.assertEqual(sorted(f"coil.driver-{number}" for number in range(25, 31)), relay)
 
-    def test_lamp_planes_and_table_defects(self) -> None:
-        for number in (41, 42, 43):
-            self.assertEqual("back panel", self.lamps[number]["physical"]["location"])
-            self.assertNotIn("spatial", self.lamps[number])
+    def test_program_never_drives_the_special_solenoid_lines(self) -> None:
+        text = (EXCERPT_ROOT / "rom-pia-control-registers.md").read_text(encoding="utf-8")
+        for register in ("$2401", "$2403", "$2C01", "$2C03", "$3003", "$3001"):
+            self.assertEqual(1, len(re.findall(rf"^\| \{register} \| [0-9A-F]{{4}}, [0-9A-F]{{4}} \| [0-9A-F]{{4}}, [0-9A-F]{{4}} \| \$00, then \$04 \|$", text, flags=re.M)), register)
+
+    def test_direction_button_is_closed_in_forward(self) -> None:
+        # Printed on the cabinet wiring diagram: FOR (CLOSED), REV (OPENED); up is Forward and public 0.
+        self.assertIs(False, self.switches[-7]["normally_closed"])
+        self.assertIs(True, self.switches[-6]["normally_closed"])
+        self.assertIn("one press sets it to 1", self.switches[-6]["physical"]["notes"])
+        jumper = next(item for item in self.definition["inputs"] if item["binding"]["group"] == "pinmame.input.dip")
+        self.assertIn("lists J8 as installed for Robocop", jumper["physical"]["notes"])
+        self.assertIn("| Robocop | Ver 2 | 5B,5C | J1b,J3,J4,J5b,J6b,J7b,&J8 |", (EXCERPT_ROOT / "cpu-jumper-table.md").read_text(encoding="utf-8"))
+
+    def test_trough_order_and_table_defects(self) -> None:
+        trough = next(item for item in self.definition["mechanisms"] if item["id"] == "mechanism.ball-trough")
+        self.assertEqual([["switch.matrix-13"], ["switch.matrix-11"], ["switch.matrix-12"]], [item["sensors"] for item in trough["positions"]])
+        xs = [self.switches[number]["spatial"]["placements"][0]["x"] for number in (13, 11, 12)]
+        self.assertEqual(sorted(xs, reverse=True), xs)
         self.assertIn("pulses 46 instead of 48", self.switches[46]["physical"]["notes"])
-        self.assertEqual("candidate", self.switches[48]["spatial"]["status"])
-        self.assertNotIn("spatial", self.switches[37])
         self.assertIn("public 84", self.switches[15]["physical"]["notes"])
         self.assertIn("public 82", self.switches[16]["physical"]["notes"])
 
+    def test_every_playfield_device_is_placed_and_two_stay_observed(self) -> None:
+        devices = {item["id"]: item for kind in ("inputs", "outputs") for item in self.definition[kind]}
+        placed = {name: item["spatial"]["placements"] for name, item in devices.items() if item["spatial"]["status"] != "not_applicable"}
+        self.assertEqual({"coil.driver-8", "switch.matrix-31"}, {name for name in placed if devices[name]["spatial"]["status"] == "observed"})
+        self.assertEqual({"observed", "validated"}, {devices[name]["spatial"]["status"] for name in placed})
+        ids = [item["id"] for items in placed.values() for item in items]
+        self.assertEqual((160, 160), (len(ids), len(set(ids))))
+        self.assertEqual({"coil.driver-11": 29, "coil.driver-9": 2, "coil.driver-12": 2, "coil.driver-13": 2, "coil.driver-14": 3, "coil.driver-15": 3, "switch.matrix-21": 2, "switch.matrix-22": 2},
+            {name: len(items) for name, items in placed.items() if len(items) > 1})
+        self.assertEqual(29, self.solenoids[11]["physical"]["quantity"])
+        for number in (41, 42, 43):
+            self.assertEqual("back panel", self.lamps[number]["physical"]["location"])
+            self.assertEqual(0.052, self.lamps[number]["spatial"]["placements"][0]["y"])
+        # From left to right on the panel: green, yellow, red.
+        self.assertEqual([43, 42, 41], sorted((41, 42, 43), key=lambda number: self.lamps[number]["spatial"]["placements"][0]["x"]))
+
+    def test_placement_build_refuses_changed_or_weak_evidence(self) -> None:
+        with mock.patch.object(spatial, "CAMERAS_SHA", ""), self.assertRaisesRegex(RuntimeError, "absent or changed"):
+            spatial.raised_rows(ROOT)
+        seed = spatial.camera_seed(ROOT)
+        for change, message in ((lambda data: data["stability"]["parts"]["left-ramp-dome"].update(worst=0.021), "moves farther"), (lambda data: [part.pop("agrees_with", None) for part in data["parts"].values()], "no second machine")):
+            weak = json.loads(json.dumps(seed))
+            change(weak)
+            with mock.patch.object(spatial, "camera_seed", return_value=weak), self.assertRaisesRegex(RuntimeError, message):
+                spatial.raised_rows(ROOT)
+        outside = json.loads(json.dumps(seed))
+        for photo in outside["photos"].values():
+            photo["controls"] = {read: control for read, control in photo["controls"].items() if outside["artwork"][control][0] > 0.12}
+        with mock.patch.object(spatial, "camera_seed", return_value=outside), self.assertRaisesRegex(ValueError, "left-ramp-dome: it lies outside the controls"):
+            spatial.raised_rows(ROOT)
+        with self.assertRaisesRegex(RuntimeError, "already carries"):
+            spatial.apply(json.loads(json.dumps(self.definition)), ROOT)
+
     def test_excerpts_exist_and_hashes_match(self) -> None:
         excerpts = [excerpt for source in self.definition["sources"] for excerpt in source.get("excerpts", [])]
-        self.assertEqual(5, len(excerpts))
+        self.assertEqual(11, len(excerpts))
         for excerpt in excerpts:
             path = ROOT / excerpt["path"]
             self.assertTrue(path.is_file(), path)
@@ -207,6 +262,23 @@ class RoboCopExternalEvidenceTests(unittest.TestCase):
         for entry in manifest["files"]:
             self.assertEqual(entry["sha256"], sha256(extraction / entry["path"]), entry["path"])
 
+    def test_retained_photographs_and_reads(self) -> None:
+        if not os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"):
+            self.skipTest("retained review artifacts are not available")
+        spatial.verify_external(ROOT, lambda name: Path(value) if (value := os.environ.get(name)) else None)
+        scan = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]) / MACHINE_ID / "rom-scan-20261226" / "pia-control-registers.txt"
+        source = next(item for item in load_json(DEFINITION_PATH)["sources"] if item["id"] == "rom.robocop.pia-control-registers")
+        self.assertEqual(source["sha256"], sha256(scan))
+
+    def test_camera_parts_stay_put_with_every_lens_and_reader(self) -> None:
+        if not os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"):
+            self.skipTest("retained review artifacts are not available")
+        measured, recorded = spatial.stable(ROOT), spatial.camera_seed(ROOT)["stability"]["parts"]
+        self.assertEqual(set(recorded), set(measured))
+        for name, values in recorded.items():
+            for key in ("worst", "mixed"):
+                self.assertAlmostEqual(values[key], measured[name][key], delta=0.0011, msg=(name, key))
+
     def test_retained_manual(self) -> None:
         root = os.environ.get("PINMAME_MANUALS_ROOT")
         if not root:
@@ -219,7 +291,6 @@ class RoboCopExternalEvidenceTests(unittest.TestCase):
         root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
         if not root:
             self.skipTest("retained review artifacts are not available")
-        sys.path.insert(0, str(ROOT / "tools"))
         import build_robocop_runtime_evidence as builder
         readings = load_json(READINGS_PATH)
         run, _digest = builder.load_run(Path(root), "robo_a34")
