@@ -1,6 +1,6 @@
 # FunHouse (Williams, 1990) spatial review
 
-Status: partial. The physical machine record lives at `machines/partial/williams/funhouse-1990.json`.
+Status: author_ready. The physical machine record lives at `machines/author-ready/williams/funhouse-1990.json`.
 
 The matching source is the retained known-working `Funhouse (Williams 1990)_1.3.vpx` at SHA-256 `69c37fa9a84e669a2934d6da0e5ee0277c4a0ef01e71eaa19e7271ba3396873e`. Its embedded script at SHA-256 `322fba2dec939b50e0730da8caca177545aa8f8bc055ba136360ae55deb4e863` is the runtime and causality authority. Exact playfield bounds are `left=0 top=0 right=964 bottom=2162`, and every canonical coordinate is x/964 and y/2162 rounded to at most six fractional places.
 
@@ -190,13 +190,13 @@ The bulb of `gi.string-4.emitter.5` stands in a socket on top of the wood, not i
 - Outputs with a controlled `cabinet_or_service` record: 5
 - Outputs with a controlled `virtual` record: 21
 
-## Open
+## The lamp that can be turned
 
-- `gi.string-1.emitter`: Rudy's spotlight: a lamp shade that can be turned on the screw that holds it. It stands differently on 3 machines, up to 0.040 apart; the limit is 0.025. The machines stand 0.030 (machine 204858), 0.008 (machine 224940), 0.011 (machine 225284) from the place (0.76868, 0.317499). It was read once on each photograph. On machine 204858 the shade hangs on the post of the clear plastic, on the two others on a screw of its own. No factory source shows how it is mounted: the parts pages of the operations manual (printed pages 2-17 to 2-35) show neither the shade nor its post. Its place is therefore observed only. The screw in its tab is at (0.831, 0.32), up to 0.005 apart on 2 machines. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting.
+- `gi.string-1.emitter`: Rudy's spotlight: a lamp shade that can be turned on the screw that holds it. It was measured on 2 machines, up to 0.004 apart; the limit is 0.025. The machines stand 0.008 (machine 224940), 0.011 (machine 225284) from the place (0.76868, 0.317499). Six machines hold the shade on a post of its own: these two, that of Pinside ad 223381, that of the playfield swap, and those of pictures 8819 and 21285 at the Internet Pinball Database. That post is therefore taken for the factory's. Machine 204858 alone hangs the shade on the post of the clear plastic, so it is no evidence for the lamp's place. No factory source shows the mounting: the parts pages of the operations manual (printed pages 2-17 to 2-35) show neither the shade nor its post, and the playfield on the maker's flyer has no shade. So its own place counts. Over every lens that the photographs' controls allow it lies up to 0.013 from the placement with the two readers' own points, which decides, and up to 0.015 with all reads moved the worst way at once. The screw in its tab is at (0.831, 0.32), up to 0.005 apart on 2 machines. The shade of machine 204858, which is left out, is at (0.749, 0.34) on the one machine that shows it.
 
 ## Promotion decision
 
-partial: the shade of Rudy's spotlight can be turned, no factory source shows its mounting, and three machines have it 0.040 apart, so its place is observed only. Every other used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled not-applicable record, every placement the factory drawings mark agrees with its callout, and the definition carries no conflict.
+author_ready: every used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled not-applicable record, every placement the factory drawings mark agrees with its callout, and the definition carries no conflict.
 
 ## Retained evidence
 

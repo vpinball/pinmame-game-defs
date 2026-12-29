@@ -65,7 +65,7 @@ class AimedLampTests(unittest.TestCase):
 					if not by:
 						continue
 					held = measured["lamps"][name] if by == "bulb" else measured["mounts"][by]
-					self.assertEqual(held["middle"], [place["x"], place["y"]])
+					self.assertEqual(lamp["place"] if by == "bulb" else held["middle"], [place["x"], place["y"]])
 					self.assertGreaterEqual(len(held["machines"]), 2)
 					self.assertLessEqual(max(held["farthest_apart"], held["play"]["mixed"], held["play"]["apart"]), seed["limit"])
 					self.assertLessEqual(held["play"]["mixed"], held["play"]["worst"])

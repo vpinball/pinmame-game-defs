@@ -6,7 +6,7 @@
 	],
 	"limit": 0.025,
 	"limit_from": "No camera seed of this game sets a limit; this is the usual one for raised parts in the camera seeds of other games.",
-	"what": "The middle of the upper edge of the spotlight's lamp shade, and the screw that holds the shade, on three machines.",
+	"what": "The middle of the upper edge of the spotlight's lamp shade, on two machines that hold it on its own post and on one that hangs it on another, and the screw that holds the shade.",
 	"source": {
 		"id": "photos.funhouse-spotlight.2026-12-25",
 		"uri": "https://pinside.com/pinball/machine/funhouse",
@@ -15,9 +15,9 @@
 		"locator": "Photographs of three machines (Pinside market ads 204858, 224940 and 225284, https://pinside.com/pinball/market/classifieds/ad/<number>), retained under review-artifacts/funhouse-1990/photographs-spotlight/; sources.json there gives the address of each and manifest.json its SHA-256."
 	},
 	"read_by": {
-		"date": "2026-12-25",
+		"date": "2026-12-25 and, for the second read of the shade, 2026-12-29",
 		"first": "the curator, on enlarged crops",
-		"second": "another reader, on crops that named neither the machine nor the first reads; a read this reader left empty is missing"
+		"second": "another reader, on crops that named neither the machine nor the first reads; a read this reader left empty is missing. For the shade, a third reader read both ends of its upper edge on new crops, also without the first reads; the read is their middle"
 	},
 	"controls_from": "Patches of printed artwork that a feature matcher found on the photograph and on the table's playfield picture, spread over the part that shows the playfield, with the height 0. Each control is the pixel, then the place on the playfield and the height above it. One more control is a raised part that can't move and that several machines show: the screw in the corner of the clear plastic beside the shade. Its place comes from one joint adjustment of all these photographs.",
 	"bounds": [964, 2162],
@@ -393,17 +393,21 @@
 			"height_from": "The mean of machines 224940 and 225284, which two photographs each show.",
 			"place": [0.76868, 0.317499],
 			"placement": "gi.string-1.emitter",
-			"says": "On machine 204858 the shade hangs on the post of the clear plastic, on the two others on a screw of its own. No factory source shows how it is mounted: the parts pages of the operations manual (printed pages 2-17 to 2-35) show neither the shade nor its post.",
+			"says": "Six machines hold the shade on a post of its own: these two, that of Pinside ad 223381, that of the playfield swap, and those of pictures 8819 and 21285 at the Internet Pinball Database. That post is therefore taken for the factory's. Machine 204858 alone hangs the shade on the post of the clear plastic, so it is no evidence for the lamp's place. No factory source shows the mounting: the parts pages of the operations manual (printed pages 2-17 to 2-35) show neither the shade nor its post, and the playfield on the maker's flyer has no shade.",
 			"reads": {
 				"224940-1": [1654.1, 583.4],
 				"224940-4": [1526.2, 610.7],
 				"225284-7": [2776.6, 1014.3],
-				"225284-9": [1481.1, 694.1],
-				"204858-9": [2238.0, 1341.5],
-				"204858-21": [1450.4, 754.0],
-				"204858-22": [1465.8, 854.8]
+				"225284-9": [1481.1, 694.1]
 			},
-			"from": "record"
+			"second_reads": {
+				"224940-1": [1653.0, 584.0],
+				"224940-4": [1525.5, 612.0],
+				"225284-7": [2774.5, 1015.5],
+				"225284-9": [1481.0, 694.0]
+			},
+			"from": "record",
+			"settled": "bulb"
 		}
 	},
 	"mounts": {
@@ -423,9 +427,22 @@
 				"225284-7": [2985.0, 1050.0],
 				"225284-9": [1557.0, 709.0]
 			}
+		},
+		"shade-on-the-plastic": {
+			"of": "shade",
+			"label": "The shade of machine 204858, which is left out,",
+			"height": 197,
+			"reads": {
+				"204858-9": [2238.0, 1341.5],
+				"204858-21": [1450.4, 754.0],
+				"204858-22": [1465.8, 854.8]
+			},
+			"second_reads": {
+				"204858-9": [2236.0, 1344.0],
+				"204858-21": [1452.5, 756.0],
+				"204858-22": [1465.5, 859.5]
+			}
 		}
 	},
-	"differ": [
-		"shade"
-	]
+	"differ": []
 }

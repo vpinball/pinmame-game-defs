@@ -255,7 +255,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 249 | 1990 | Mundial 90 | Inder (Spain) | partial | 6% |
 | 250 | 1990 | World Cup '90 | Mr. Game (Italy) | partial | 13% |
 | 251 | 1990 | Diner | Williams | partial | 94% |
-| 252 | 1990 | FunHouse | Williams | partial | 94% |
+| 252 | 1990 | FunHouse | Williams | author_ready | 100% |
 | 253 | 1990 | Riverboat Gambler | Williams | partial | 19% |
 | 254 | 1990 | Rollergames | Williams | partial | 94% |
 | 255 | 1990 | Rollergames (Drop Target Edition) | Williams | partial | 19% |

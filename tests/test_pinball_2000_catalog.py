@@ -126,16 +126,17 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Metallica Premium / Limited Edition returned to author_ready: its three G.I. reflectors are placed at their fixed mountings.
 		# Metallica Pro did too, with its two reflectors at theirs.
 		# Both Iron Man records did too: one reflector at its bulb, one at its mounting.
+		# FunHouse returned too: its spotlight stands alike on the machines that hold it on the factory's post.
 		self.assertEqual(
 			{
 				# World Poker Tour's promotion moves one more.
-				"author_ready_count": 99,
+				"author_ready_count": 100,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
 				# World Poker Tour's likewise.
-				"partial_count": 720,
+				"partial_count": 719,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

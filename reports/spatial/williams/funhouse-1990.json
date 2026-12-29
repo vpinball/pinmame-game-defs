@@ -1,4 +1,5 @@
 {
+  "blockers": [],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 2162.0,
@@ -223,7 +224,7 @@
     "total_bytes": 219908807,
     "vpxtool_version": "vpxtool git:v0.33.3"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "general_illumination": {
     "backbox_only": [
       0,
@@ -1643,7 +1644,7 @@
       "reason": "Emitters 2 and 3, the two bulbs behind the rear sign panel, are measured along the panel and projected onto it; they stand just behind it."
     }
   ],
-  "promotion_decision": "partial: the shade of Rudy's spotlight can be turned, no factory source shows its mounting, and three machines have it 0.040 apart, so its place is observed only. Every other used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled not-applicable record, every placement the factory drawings mark agrees with its callout, and the definition carries no conflict.",
+  "promotion_decision": "author_ready: every used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled not-applicable record, every placement the factory drawings mark agrees with its callout, and the definition carries no conflict.",
   "resolved_input_addresses": [
     15,
     16,
@@ -2087,13 +2088,11 @@
     "revision_table_sha256": "45ee7c7bb500749feecabd96eef6b5ffe1d4a9ff4b611176bf1155a60ca2b413",
     "table_sha256": "69c37fa9a84e669a2934d6da0e5ee0277c4a0ef01e71eaa19e7271ba3396873e"
   },
-  "status": "partial",
-  "unresolved_geometry": [
-    {
-      "id": "gi.string-1.emitter",
-      "reason": "Rudy's spotlight: a lamp shade that can be turned on the screw that holds it. It stands differently on 3 machines, up to 0.040 apart; the limit is 0.025. The machines stand 0.030 (machine 204858), 0.008 (machine 224940), 0.011 (machine 225284) from the place (0.76868, 0.317499). It was read once on each photograph. On machine 204858 the shade hangs on the post of the clear plastic, on the two others on a screw of its own. No factory source shows how it is mounted: the parts pages of the operations manual (printed pages 2-17 to 2-35) show neither the shade nor its post. Its place is therefore observed only. The screw in its tab is at (0.831, 0.32), up to 0.005 apart on 2 machines. Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting."
-    }
-  ],
+  "status": "author_ready",
+  "turned_lamps": {
+    "gi.string-1.emitter": "Rudy's spotlight: a lamp shade that can be turned on the screw that holds it. It was measured on 2 machines, up to 0.004 apart; the limit is 0.025. The machines stand 0.008 (machine 224940), 0.011 (machine 225284) from the place (0.76868, 0.317499). Six machines hold the shade on a post of its own: these two, that of Pinside ad 223381, that of the playfield swap, and those of pictures 8819 and 21285 at the Internet Pinball Database. That post is therefore taken for the factory's. Machine 204858 alone hangs the shade on the post of the clear plastic, so it is no evidence for the lamp's place. No factory source shows the mounting: the parts pages of the operations manual (printed pages 2-17 to 2-35) show neither the shade nor its post, and the playfield on the maker's flyer has no shade. So its own place counts. Over every lens that the photographs' controls allow it lies up to 0.013 from the placement with the two readers' own points, which decides, and up to 0.015 with all reads moved the worst way at once. The screw in its tab is at (0.831, 0.32), up to 0.005 apart on 2 machines. The shade of machine 204858, which is left out, is at (0.749, 0.34) on the one machine that shows it."
+  },
+  "unresolved": [],
   "version": 1,
   "world_bounds": {
     "export": "vpxtool git:v0.33.3 export obj --units vpu of the retained table; world x and y are table x and y, z is minus height",

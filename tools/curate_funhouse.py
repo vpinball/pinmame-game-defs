@@ -34,7 +34,7 @@ import playfield_register
 ROOT = Path(__file__).resolve().parents[1]
 PARTIAL_PATH = ROOT / "machines/partial/williams/funhouse-1990.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/funhouse-1990.json"
-DEFINITION_PATH = PARTIAL_PATH
+DEFINITION_PATH = AUTHOR_READY_PATH
 SPOTLIGHT = "tools/seeds/williams/funhouse-1990-aimed-lamps.json"
 SEED_PATH = ROOT / "tools/seeds/williams/funhouse-1990.json"
 CALLOUT_SEED_RELATIVE = "tools/seeds/williams/funhouse-1990-callouts.json"
@@ -65,6 +65,7 @@ PINSIDE_VIOLET_SOURCE = "forum.pinside.funhouse-gi-violet-string"
 CALLOUT_SOURCE = "human-review.funhouse.drawing-callouts"
 SWAP_PHOTO_SOURCE = "photo.pinside.funhouse-playfield-swap-3"
 REGISTER_SOURCE = "human-review.funhouse.photo-register"
+SHADE_POST_SOURCE = "photo.ipdb.funhouse-spotlight-post"
 # Rendered page text of both Pinside threads, retained outside the repository with an external evidence manifest.
 FIELD_REPORTS_MANIFEST_SHA256 = "158aa3a878128a3ba5aff2c0fc064373258ab5d3e411ff0e60850a5c48febdc9"
 
@@ -1132,6 +1133,22 @@ def source_records() -> list[dict[str, Any]]:
 		},
 		aimed_lamps.source(SPOTLIGHT),
 		{
+			"id": SHADE_POST_SOURCE,
+			"kind": "human_review",
+			"uri": "https://www.ipdb.org/machine.cgi?id=966",
+			"source_id": "ipdb:966",
+			"acquired_at": "2026-12-29T13:58:00Z",
+			"locator": (
+				"Pictures 8819 (Upper Playfield, https://www.ipdb.org/images/966/image-8.jpg) and 21285 (Rudy, "
+				"https://www.ipdb.org/images/966/image-A14.jpg) of two owners' machines at the Internet Pinball Database, machine 966. "
+				"On both the lamp shade of Rudy's spotlight stands on a post of its own behind the clear plastic. Retained as "
+				"external:pinmame-review-artifacts/funhouse-1990/photographs-spotlight-post, external evidence manifest SHA-256 "
+				"4404483a12ce7a67633a2f9768aeef96e5a87b7d329f6e731bf4ac1b81e44233."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Philippe Thibault (8819) and Allen Shope (21285), Internet Pinball Database",
+		},
+		{
 			"id": PINSIDE_ORANGE_SOURCE,
 			"kind": "human_review",
 			"uri": "https://pinside.com/pinball/forum/topic/funhouse-gi-wiring-electrical-help-please",
@@ -1735,6 +1752,7 @@ def gi_outputs() -> list[dict[str, Any]]:
 			extra["spatial"] = gi_placements(address)
 			turned = {"id": f"gi.string-{address}", "spatial": extra["spatial"], "physical": {}}
 			aimed_lamps.apply(turned, SPOTLIGHT)
+			turned["spatial"]["placements"][0]["provenance"]["source_refs"].append(SHADE_POST_SOURCE)
 			notes += " " + turned["physical"]["notes"]
 		elif address == 2:
 			notes += (
@@ -2085,8 +2103,8 @@ def build_with_decisions() -> tuple[dict[str, Any], dict[str, Any]]:
 			"opdb_id": "G5Dz7-Mq139",
 		},
 		"coverage": {
-			"status": "partial",
-			"missing": ["spatial_placement"],
+			"status": "author_ready",
+			"missing": [],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
@@ -2095,7 +2113,7 @@ def build_with_decisions() -> tuple[dict[str, Any], dict[str, Any]]:
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "observed",
+				"spatial_placement": "validated",
 			},
 		},
 		"controller": {
@@ -2146,7 +2164,7 @@ def check_against_drawings(definition: dict[str, Any], seed: dict[str, Any]) -> 
 		device["id"] for device in definition["inputs"] + definition["outputs"]
 		if (device.get("spatial") or {}).get("status") not in {"validated", "not_applicable"}
 	)
-	if not_validated != ["gi.string-1"]:  # Rudy's spotlight, which can be turned
+	if not_validated:
 		raise RuntimeError(f"FunHouse devices without validated or not-applicable spatial records: {not_validated}")
 	return decisions
 
@@ -2236,10 +2254,10 @@ def build_spatial_report(definition: dict[str, Any], decisions: dict[str, Any]) 
 	gi = {device["binding"]["device"]: device for device in definition["outputs"] if device["binding"]["group"] == "pinmame.output.gi"}
 	register_seed = load_json(REGISTER_SEED_PATH)
 	return {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
-		"status": "partial",
+		"status": "author_ready",
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": 964.0, "bottom": 2162.0},
@@ -2307,10 +2325,11 @@ def build_spatial_report(definition: dict[str, Any], decisions: dict[str, Any]) 
 			"retained_artifacts": register_seed["retained_artifacts"], **photo_register(),
 		},
 		"projections": PROJECTIONS,
-		"unresolved_geometry": aimed_lamps.unresolved(SPOTLIGHT),
+		"turned_lamps": {placement: place["text"] for placement, place in aimed_lamps.places(SPOTLIGHT).items()},
+		"unresolved": aimed_lamps.unresolved(SPOTLIGHT),
+		"blockers": [],
 		"promotion_decision": (
-			"partial: the shade of Rudy's spotlight can be turned, no factory source shows its mounting, and three machines have it 0.040 apart, "
-			"so its place is observed only. Every other used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled "
+			"author_ready: every used switch, coil, motor, flasher, lamp and G.I. string has a validated placement or a controlled "
 			"not-applicable record, every placement the factory drawings mark agrees with its callout, and the definition carries "
 			"no conflict."
 		),
@@ -2323,7 +2342,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines = [
 		"# FunHouse (Williams, 1990) spatial review",
 		"",
-		f"Status: {report['status']}. The physical machine record lives at `machines/partial/williams/funhouse-1990.json`.",
+		f"Status: {report['status']}. The physical machine record lives at `machines/author-ready/williams/funhouse-1990.json`.",
 		"",
 		f"The matching source is the retained known-working `Funhouse (Williams 1990)_1.3.vpx` at SHA-256 `{TABLE_SHA256}`. Its embedded script at SHA-256 `{SCRIPT_SHA256}` is the runtime and causality authority. Exact playfield bounds are `{TABLE_BOUNDS}`, and every canonical coordinate is x/964 and y/2162 rounded to at most six fractional places.",
 		"",
@@ -2403,9 +2422,9 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		lines.append(f"- Outputs with a controlled `{reason}` record: {len(bindings)}")
 	lines += [
 		"",
-		"## Open",
+		"## The lamp that can be turned",
 		"",
-		*(f"- `{item['id']}`: {item['reason']}" for item in report["unresolved_geometry"]),
+		*(f"- `{placement}`: {words}" for placement, words in report["turned_lamps"].items()),
 		"",
 		"## Promotion decision",
 		"",
@@ -2434,7 +2453,7 @@ def generate(root: Path = ROOT) -> Path:
 	report = build_spatial_report(definition, decisions)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
-	stale_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
+	stale_path = root / PARTIAL_PATH.relative_to(ROOT)
 	if stale_path.exists():
 		stale_path.unlink()
 	return root / DEFINITION_PATH.relative_to(ROOT)
@@ -2443,9 +2462,9 @@ def generate(root: Path = ROOT) -> Path:
 def check(root: Path = ROOT) -> None:
 	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
 	seed_path = root / SEED_PATH.relative_to(ROOT)
-	stale_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
+	stale_path = root / PARTIAL_PATH.relative_to(ROOT)
 	if stale_path.exists():
-		raise RuntimeError(f"Stale author-ready FunHouse definition is still present: {stale_path}")
+		raise RuntimeError(f"Stale partial FunHouse definition is still present: {stale_path}")
 	if not definition_path.is_file():
 		raise RuntimeError(f"FunHouse definition is missing: {definition_path}")
 	if not seed_path.is_file():
