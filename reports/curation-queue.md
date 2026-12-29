@@ -22,7 +22,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 16 | 2015 | Whoa Nellie! Big Juicy Melons | Stern | partial | 50% |
 | 17 | 2014 | America's Most Haunted | Spooky Pinball | partial | 81% |
 | 18 | 2014 | AC/DC LED Pro | Stern | author_ready | 100% |
-| 19 | 2014 | Iron Man Pro Vault Edition | Stern | partial | 94% |
+| 19 | 2014 | Iron Man Pro Vault Edition | Stern | author_ready | 100% |
 | 20 | 2014 | Mustang Premium / Limited Edition / Boss | Stern | author_ready | 100% |
 | 21 | 2014 | Mustang Pro | Stern | author_ready | 100% |
 | 22 | 2014 | The Walking Dead Premium / Limited Edition | Stern | author_ready | 100% |
@@ -49,7 +49,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 43 | 2010 | Avatar Pro | Stern | partial | 88% |
 | 44 | 2010 | Batman: The Dark Knight Standard/Home Edition | Stern | partial | 94% |
 | 45 | 2010 | Big Buck Hunter Pro | Stern | partial | 63% |
-| 46 | 2010 | Iron Man | Stern | partial | 94% |
+| 46 | 2010 | Iron Man | Stern | author_ready | 100% |
 | 47 | 2009 | 24 | Stern | partial | 94% |
 | 48 | 2009 | Lord of the Rings Limited Edition | Stern | partial | 94% |
 | 49 | 2009 | NBA | Stern | partial | 88% |

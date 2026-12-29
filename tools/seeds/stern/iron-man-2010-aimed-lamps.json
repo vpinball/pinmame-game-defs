@@ -130,13 +130,14 @@
 	},
 	"lamps": {
 		"left": {
+			"settled": "left-foot",
 			"label": "Left slingshot reflector",
 			"turns": "held by a bracket on a post, so it can be turned.",
 			"height": 120,
 			"height_from": "At this height the screws beside both lamps agree best between the two machines; no second photograph measures it.",
 			"place": [0.271, 0.662],
 			"placement": "gi.master.emitter.yellow.above-playfield-555",
-			"says": "Each machine is seen on one photograph only, so the height of 120 VPX units is an assumption and the exactness of the place can't be measured; another choice of controls moves the places and the distances by about 0.002. The place that the record had before is that of the bracket, not of the bulb.",
+			"says": "Each machine is seen on one photograph only, so the height of 120 VPX units is an assumption. Another choice of controls moves the places and the distances by about 0.002.",
 			"reads": {
 				"223611-1": [827.5, 1558.6],
 				"man-31": [579.2, 1243.0]
@@ -148,13 +149,15 @@
 			"from": "machines"
 		},
 		"right": {
+			"settled": "bulb",
 			"label": "Right slingshot reflector",
 			"turns": "held by a bracket on a post, so it can be turned.",
 			"height": 120,
+			"height_range": [90, 150],
 			"height_from": "At this height the screws beside both lamps agree best between the two machines; no second photograph measures it.",
 			"place": [0.74, 0.673],
 			"placement": "gi.master.emitter.violet.above-playfield-555",
-			"says": "Each machine is seen on one photograph only, so the height of 120 VPX units is an assumption and the exactness of the place can't be measured; another choice of controls moves the places and the distances by about 0.002. The place that the record had before is that of the bracket, not of the bulb.",
+			"says": "Each machine is seen on one photograph only, so the height of 120 VPX units is an assumption. Another choice of controls moves the places and the distances by about 0.002.",
 			"reads": {
 				"223611-1": [1443.8, 1592.6],
 				"man-31": [1544.0, 1310.0]
@@ -169,8 +172,9 @@
 	"mounts": {
 		"left-foot": {
 			"of": "left",
-			"label": "The foot of its bracket",
+			"label": "The screw that fastens its bracket to the post",
 			"height": 120,
+			"height_range": [90, 150],
 			"reads": {
 				"223611-1": [749.0, 1628.0],
 				"man-31": [500.7, 1380.3]

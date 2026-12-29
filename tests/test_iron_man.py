@@ -7,9 +7,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ORIGINAL_PATH = ROOT / "machines" / "partial" / "stern" / "iron-man-2010.json"
-ORIGINAL_AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "stern" / "iron-man-2010.json"
-VAULT_PATH = ROOT / "machines" / "partial" / "stern" / "iron-man-vault-edition-2014.json"
+ORIGINAL_PATH = ROOT / "machines" / "author-ready" / "stern" / "iron-man-2010.json"
+ORIGINAL_PARTIAL_PATH = ROOT / "machines" / "partial" / "stern" / "iron-man-2010.json"
+VAULT_PATH = ROOT / "machines" / "author-ready" / "stern" / "iron-man-vault-edition-2014.json"
 EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "iron-man-vault-edition-boot-start.json"
 PHOTOS_SOURCE = "photos.iron-man.2026-12-25"
 REFLECTORS = {f"gi.master.emitter.{circuit}.above-playfield-555" for circuit in ("yellow", "violet")}
@@ -34,20 +34,20 @@ class IronManDefinitionTests(unittest.TestCase):
 		cls.evidence = load_json(EVIDENCE_PATH)
 		cls.candidates = load_json(CANDIDATE_REGISTER_PATH)
 
-	def test_physical_products_are_split_and_both_miss_only_the_spatial_placement(self) -> None:
+	def test_physical_products_are_split_and_both_reviewed_products_are_author_ready(self) -> None:
 		for definition in (self.original, self.vault):
 			self.assertEqual(2, definition["schema_version"])
 			self.assertEqual("complete", definition["knowledge"]["status"])
 			self.assertEqual([], definition["conflicts"])
-			self.assertEqual("partial", definition["coverage"]["status"])
-			self.assertEqual(["spatial_placement"], definition["coverage"]["missing"])
-			self.assertEqual("observed", definition["coverage"]["dimensions"]["spatial_placement"])
+			self.assertEqual("author_ready", definition["coverage"]["status"])
+			self.assertEqual([], definition["coverage"]["missing"])
+			self.assertEqual("validated", definition["coverage"]["dimensions"]["spatial_placement"])
 		self.assertEqual({"id": "stern.iron-man.2010", "ipdb_id": 5550, "kind": "physical_pinball", "manufacturer": "Stern", "model_number": "I-00B3", "name": "Iron Man", "opdb_id": "GRVq4-MLyxq", "year": 2010}, self.original["machine"])
 		self.assertEqual({"id": "stern.iron-man-vault-edition.2014", "ipdb_id": 6154, "kind": "physical_pinball", "manufacturer": "Stern", "model_number": "I-00B0", "name": "Iron Man Pro Vault Edition", "opdb_id": "GRVq4-M4oNp", "year": 2014}, self.vault["machine"])
-		self.assertFalse(ORIGINAL_AUTHOR_READY_PATH.exists())
+		self.assertFalse(ORIGINAL_PARTIAL_PATH.exists())
 		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "iron-man-vault-edition-2010.json").exists())
 		self.assertFalse((ROOT / "knowledge" / "stern" / "iron-man-vault-edition-2010.md").exists())
-		self.assertFalse((ROOT / "machines" / "author-ready" / "stern" / "iron-man-vault-edition-2014.json").exists())
+		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "iron-man-vault-edition-2014.json").exists())
 
 	def test_original_candidate_register_is_strict_complete_and_fail_closed(self) -> None:
 		self.assertEqual(["Visual Pinball/Tables", "Visual Pinball/Tables Archive", "vpuniverse.com", "vpforums.org"], self.candidates["search_order"])
@@ -117,7 +117,7 @@ class IronManDefinitionTests(unittest.TestCase):
 
 	def test_original_spatial_inventory_matches_shared_layout_without_vault_construction(self) -> None:
 		original_devices = self.original["inputs"] + self.original["outputs"]
-		self.assertEqual(["gi.master"], [device["id"] for device in original_devices if device["spatial"]["status"] not in {"validated", "not_applicable"}])
+		self.assertTrue(all(device["spatial"]["status"] in {"validated", "not_applicable"} for device in original_devices))
 		for collection in ("inputs", "outputs"):
 			vault_by_id = {device["id"]: device for device in self.vault[collection]}
 			for original in self.original[collection]:
@@ -302,9 +302,9 @@ class IronManDefinitionTests(unittest.TestCase):
 
 	def test_vault_spatial_inventory_disposes_every_device_and_preserves_physical_multiplicity(self) -> None:
 		devices = self.vault["inputs"] + self.vault["outputs"]
-		self.assertEqual(["gi.master"], [device["id"] for device in devices if device["spatial"]["status"] not in {"validated", "not_applicable"}])
+		self.assertTrue(all(device["spatial"]["status"] in {"validated", "not_applicable"} for device in devices))
 		self.assertEqual(47, sum(device["spatial"]["status"] == "validated" for device in self.vault["inputs"]))
-		self.assertEqual(88, sum(device["spatial"]["status"] == "validated" for device in self.vault["outputs"]))
+		self.assertEqual(89, sum(device["spatial"]["status"] == "validated" for device in self.vault["outputs"]))
 		switches = bindings(self.vault, "inputs", "pinmame.input.switch")
 		self.assertEqual((0.446429, 0.42113), tuple(switches[1]["spatial"]["placements"][0][axis] for axis in ("x", "y")))
 		self.assertEqual((0.930439, 0.845121), tuple(switches[22]["spatial"]["placements"][0][axis] for axis in ("x", "y")))
@@ -351,10 +351,10 @@ class IronManDefinitionTests(unittest.TestCase):
 		self.assertIn("25 under-playfield #44 bulbs plus two above-playfield #555 bulbs", gi["physical"]["notes"])
 		self.assertIn("gi004/gi014", gi["physical"]["notes"])
 		gi_points = {point["id"]: point for point in gi["spatial"]["placements"]}
-		# The bulbs, not the brackets at (0.230629, 0.685078) and (0.743541, 0.692584).
-		self.assertEqual((0.271, 0.662), tuple(gi_points["gi.master.emitter.yellow.above-playfield-555"][axis] for axis in ("x", "y")))
+		# The left one stands at the screw of its bracket, the right one at its bulb.
+		self.assertEqual((0.23, 0.691), tuple(gi_points["gi.master.emitter.yellow.above-playfield-555"][axis] for axis in ("x", "y")))
 		self.assertEqual((0.74, 0.673), tuple(gi_points["gi.master.emitter.violet.above-playfield-555"][axis] for axis in ("x", "y")))
-		self.assertEqual(REFLECTORS, {point["id"] for point in gi["spatial"]["placements"] if point["provenance"]["status"] == "observed"})
+		self.assertEqual({"validated"}, {point["provenance"]["status"] for point in gi["spatial"]["placements"]})
 		self.assertTrue(all(point["provenance"]["source_refs"] == [PHOTOS_SOURCE if point["id"] in REFLECTORS else "vpx-table.iron-man-vault-vpw-1.0-geometry"] for point in gi["spatial"]["placements"][:27]))
 		self.assertTrue(all(point["provenance"]["source_refs"] == ["manual.iron-man-vault-edition.2014"] for point in gi["spatial"]["placements"][27:]))
 

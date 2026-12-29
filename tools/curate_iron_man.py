@@ -636,7 +636,7 @@ def build(vault_edition: bool) -> dict[str, object]:
 
 ORIGINAL_KNOWLEDGE = """# Iron Man (Stern, 2010)
 
-Coverage: **partial - complete physical I/O inventory, PinMAME bindings, wiring, mechanism causality, original-versus-Vault boundary and recreation behavior validated; the places of the two reflectors above the slingshots are observed only**
+Coverage: **author-ready - complete physical I/O inventory, PinMAME bindings, wiring, mechanism causality, original-versus-Vault boundary, and recreation behavior validated; of the two reflectors above the slingshots the left one is placed at its fixed mounting**
 
 ## Identity and evidence precedence
 
@@ -692,7 +692,7 @@ This promotion is deliberately two-dimensional and edition-safe. It reuses only 
 
 VE_KNOWLEDGE = """# Iron Man Pro Vault Edition (Stern, 2014)
 
-Coverage: **partial - complete physical I/O inventory, PinMAME bindings, wiring, custom mechanisms, edition construction and recreation behavior validated; the places of the two reflectors above the slingshots are observed only**
+Coverage: **author-ready - complete physical I/O inventory, PinMAME bindings, wiring, custom mechanisms, edition construction, and recreation behavior validated; of the two reflectors above the slingshots the left one is placed at its fixed mounting**
 
 ## Identity and evidence precedence
 

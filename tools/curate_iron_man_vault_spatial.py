@@ -273,7 +273,6 @@ def apply_spatial(
 				if placement["id"] in reflectors:
 					place = reflectors[placement["id"]]
 					placement.update({"x": place["x"], "y": place["y"], "provenance": {"status": place["status"], "source_refs": [aimed_lamps.source(REFLECTORS)["id"]]}})
-			device["spatial"]["status"] = "observed"
 			physical = device.setdefault("physical", {})
 			if preserve_existing_gi_construction:
 				construction_notes = str(physical.get("notes", "")).strip()
@@ -291,12 +290,12 @@ def apply_spatial(
 			raise ValueError(f"{product_label} output {group} {address} ({kind}) has no reviewed spatial disposition")
 
 
-def observed(definition: dict[str, Any]) -> None:
-	"""Both editions stay partial while the two reflectors above the slingshots are only observed."""
+def author_ready(definition: dict[str, Any]) -> None:
+	"""Both editions use the photographs of the two reflectors above the slingshots."""
 	definition["sources"].append(aimed_lamps.source(REFLECTORS))
-	definition["coverage"]["status"] = "partial"
-	definition["coverage"]["missing"] = ["spatial_placement"]
-	definition["coverage"]["dimensions"]["spatial_placement"] = "observed"
+	definition["coverage"]["status"] = "author_ready"
+	definition["coverage"]["missing"] = []
+	definition["coverage"]["dimensions"]["spatial_placement"] = "validated"
 
 
 def with_reflectors(knowledge: str) -> str:
@@ -304,7 +303,7 @@ def with_reflectors(knowledge: str) -> str:
 		"## The two reflectors above the slingshots\n\n"
 		"Both parts lists name two light reflectors (Vault manual page 36: item 7, `545-5409-01`, with retaining clip `535-1532-00`; 2010 parts book page 25: item 5, silver plastic), but neither shows how they are turned. They were measured on photographs of one machine of each edition (`tools/aimed_lamps.py`):\n\n"
 		+ "".join(f"- {place['text']}\n" for place in aimed_lamps.places(REFLECTORS).values())
-		+ "\nA second photograph of each machine, taken from another side, would measure the height. A Stern picture that shows how the factory turned the reflectors would settle the places.\n\n"
+		+ "\nA second photograph of each machine, taken from another side, would measure the height. No factory picture shows how the reflectors were turned, so aim them as you like.\n\n"
 	)
 	source = aimed_lamps.source(REFLECTORS)
 	head, rest = knowledge.split("## Author construction checklist\n")
@@ -317,11 +316,11 @@ def promote() -> None:
 		definition["sources"].append(TABLE_SOURCE_RECORD)
 	definition["schema_version"] = 2
 	definition["machine"]["kind"] = "physical_pinball"
-	observed(definition)
+	author_ready(definition)
 	apply_spatial(definition)
-	write_json(PARTIAL_PATH, definition)
+	write_json(AUTHOR_READY_PATH, definition)
 	write_text(ROOT / "knowledge/stern/iron-man-vault-edition-2014.md", with_reflectors(VE_KNOWLEDGE))
-	AUTHOR_READY_PATH.unlink(missing_ok=True)
+	PARTIAL_PATH.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

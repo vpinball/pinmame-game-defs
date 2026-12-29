@@ -125,16 +125,17 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Black Hole moved from partial to author_ready.
 		# Metallica Premium / Limited Edition returned to author_ready: its three G.I. reflectors are placed at their fixed mountings.
 		# Metallica Pro did too, with its two reflectors at theirs.
+		# Both Iron Man records did too: one reflector at its bulb, one at its mounting.
 		self.assertEqual(
 			{
 				# World Poker Tour's promotion moves one more.
-				"author_ready_count": 97,
+				"author_ready_count": 99,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
 				# World Poker Tour's likewise.
-				"partial_count": 722,
+				"partial_count": 720,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
