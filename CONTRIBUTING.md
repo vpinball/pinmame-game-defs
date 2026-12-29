@@ -110,7 +110,9 @@ python -m unittest discover -s tests -v
 ```
 
 `validate` checks catalog reachability, hashes, canonical fields, references and the author-ready
-gates. It must pass before a pull request is ready.
+gates. It must pass before a pull request is ready. For a change to one game, its own tests and the
+shared ones are enough; a change to shared code needs the whole suite. Step 7 of
+`docs/INSTRUCTIONS.md` says which is which.
 
 ## Editions of one title
 
@@ -153,7 +155,7 @@ not, or every table mapping breaks.
 - [ ] `license` and `attribution` set on any new `manual` or `vpx_script` source.
 - [ ] No ROM, manual or table binaries committed.
 - [ ] `python -m pinmame_game_defs validate` passes.
-- [ ] `python -m unittest discover -s tests` passes.
+- [ ] The tests that step 7 of `docs/INSTRUCTIONS.md` asks for pass.
 - [ ] `coverage.status` left to the validator.
 - [ ] Disagreements recorded in `conflicts` rather than silently resolved.
 

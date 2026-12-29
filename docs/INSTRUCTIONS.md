@@ -307,9 +307,15 @@ print(write_coverage_report(root))
 
 Add focused tests for identity/variants, full address enumeration, semantic mappings, mechanisms, exact evidence hashes, provenance roles, spatial positions/projections, source-root verification, deterministic curator output, catalog reconciliation, stale-stub absence, UTF-8-sensitive prose where relevant, and the precise partial/author-ready gate.
 
-Run the complete suite both without optional evidence roots and with retained evidence roots. The no-evidence run must skip external checks cleanly rather than fail or silently weaken canonical validation. The evidence-enabled run must prove exact retained artifacts.
+Which tests a change needs depends on what it touches:
 
-Typical gates are:
+- **A game's own files** (its definition, seeds, evidence, notes and reports, a curator or tool only it uses, and the regenerated catalog and coverage files): run the game's own tests and the shared tests. The game's own tests are the files that carry its name or mention its machine ID or slug, and those of any other record the change touches. The shared tests are all files not written for one particular game, such as validation, the catalog counts and the spatial checks. When in doubt whether a test belongs, run it.
+- **Shared code** (`src/`, `schemas/`, `controllers/`, `config/`, `pyproject.toml`, a test helper, or a tool that another game's curator or tests use): run the complete suite before it lands.
+- **`master`**: run the complete suite regularly while games are landing, at least after every ten or so landings, and once more when a run of work ends. If it finds a break that a shorter selection let through, fix the break first, then widen the selection so that it would have caught it.
+
+Run the selected tests both without optional evidence roots and with retained evidence roots. The no-evidence run must skip external checks cleanly rather than fail or silently weaken canonical validation. The evidence-enabled run must prove exact retained artifacts.
+
+Typical gates for a complete run are:
 
 ```powershell
 $env:PYTHONPATH = 'src;tests'
@@ -319,6 +325,8 @@ python -B -m pinmame_game_defs validate
 python -B -m compileall -q src tools tests
 git diff --cached --check
 ```
+
+For a game's own change, replace the discovery line with the chosen files, for example `python -B -m unittest tests.test_<game> tests.test_validation tests.test_spatial`; the other gates stay the same.
 
 Run again with the applicable roots. Derive them automatically for the process rather than asking the human to declare them:
 
@@ -331,7 +339,7 @@ $env:PINMAME_REVIEW_ARTIFACTS_ROOT = Join-Path $workingRoot 'review-artifacts'
 python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-Also run each game curator's `--check` path twice where useful to prove idempotence. Confirm that regeneration produces no diff. Do not accept only targeted tests when shared schemas, validators, catalog, coverage, or queues changed.
+Also run each game curator's `--check` path twice where useful to prove idempotence. Confirm that regeneration produces no diff.
 
 ### 8. Make the per-game commit
 
@@ -343,7 +351,7 @@ Normal fixup commits are allowed during contribution development, but the final 
 
 Update the contribution branch against the latest `master` before final review. Resolve conflicts by preserving all newer upstream work and applying the game's delta. Common conflicts are generated catalog/coverage/queue files, pending spatial sets, and hard-count regression tests. A branch started before the ledger was compacted may still append a per-game narrative to `docs/CURRENT-STATE.md`: move anything in it that the game's knowledge note lacks into that note, and drop the ledger hunk. Rebuild generated files and update combined counts from the actual repository; never choose one stale side wholesale.
 
-Run the full gates on the exact clean PR candidate, then obtain the mandatory independent high-tier model review described above. Fix valid findings and repeat both testing and model review until the reviewed `HEAD` and tree hash match the proposed PR exactly. Push the contributor branch and open or update a PR targeting `master`, including evidence locations, coverage status, gate results, and the reviewed hashes. Maintainers perform the authoritative final review and decide whether to approve or merge; contributors and model reviewers must not represent their review as maintainer approval.
+Run the gates that step 7 asks for on the exact clean PR candidate, then obtain the mandatory independent high-tier model review described above. Fix valid findings and repeat both testing and model review until the reviewed `HEAD` and tree hash match the proposed PR exactly. Push the contributor branch and open or update a PR targeting `master`, including evidence locations, coverage status, gate results, and the reviewed hashes. Maintainers perform the authoritative final review and decide whether to approve or merge; contributors and model reviewers must not represent their review as maintainer approval.
 
 ### 10. Remove the completed worktree after maintainer disposition
 
