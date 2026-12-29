@@ -142,7 +142,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 136 | 1995 | Waterworld | Gottlieb | partial | 13% |
 | 137 | 1995 | MAC Jungle (New version) | MAC S.A. | partial | 6% |
 | 138 | 1995 | Apollo 13 | Sega | partial | 94% |
-| 139 | 1995 | Batman Forever | Sega | partial | 81% |
+| 139 | 1995 | Batman Forever | Sega | partial | 94% |
 | 140 | 1995 | Baywatch | Sega | partial | 94% |
 | 141 | 1995 | Mary Shelley's Frankenstein | Sega | partial | 75% |
 | 142 | 1995 | Jolly Park | Spinball (Spain) | partial | 13% |

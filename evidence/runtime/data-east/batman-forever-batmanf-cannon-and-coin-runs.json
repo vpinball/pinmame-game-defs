@@ -1,0 +1,389 @@
+{
+  "driver_ids": [
+    "batmanf"
+  ],
+  "extractor": {
+    "id": "tools/build_batman_forever_probe_runtime.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "sega.batman-forever.1995"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game batmanf --rom-path <authorized-existing-rom-root> --work-dir <new-empty-state-directory> --scenario <raw_run.scenario_path> --dmd-dir <external-run-dmd> --output <external-run.json>. Keyboard handling off, mechanisms off, default 2 s boot wait.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "sha256": "dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead"
+    },
+    "game": "batmanf",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "BATWING CANNON TEST; RUN MOVES CANNON; TRIGGER FIRES CANNON; crossed box: SWITCH #44 - CANNON LOADED",
+          "label": "cannon-test: loaded-closed",
+          "pixel_sha256": "f61099317d1c188b9ef3ac0765fc2eb9b88b41cb4d51ebd1018857415e16f77b"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "BATWING CANNON TEST; RUN MOVES CANNON; TRIGGER FIRES CANNON; crossed box: SWITCH #45 - CANNON SAFETY",
+          "label": "cannon-test: safety-closed",
+          "pixel_sha256": "c3b649e28e161b5d734fd721686d9bfa3d90fc396e2cb8a57ad8315122e151c7"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "BATWING CANNON TEST; RUN MOVES CANNON; TRIGGER FIRES CANNON; crossed box: SWITCH #46 - CANNON HOME",
+          "label": "cannon-test: home-closed",
+          "pixel_sha256": "63d35527e47ebb505f2f0efc93d083a3f958998635a59831cd185cb77509cdda"
+        }
+      ],
+      "runs": {
+        "cannon-safety-arm": {
+          "named_action_observations": [
+            {
+              "active_solenoid_addresses": [],
+              "host_stimulus_switch_addresses": [
+                44,
+                45,
+                49
+              ],
+              "input_address": 49,
+              "input_kind": "switch",
+              "label": "t45on-1",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [],
+              "host_stimulus_switch_addresses": [
+                44,
+                49
+              ],
+              "input_address": 49,
+              "input_kind": "switch",
+              "label": "t45off-1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                15
+              ]
+            }
+          ],
+          "note": "A ball loads the cannon at 44 and motor relay 14 starts. 45 is closed when home 46 opens. The gun trigger 49 does nothing while 45 is closed. After 45 has opened, the next pull fires output 15.",
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            10,
+            11,
+            14,
+            15,
+            16,
+            23,
+            25,
+            26,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        "cannon-safety-disarm": {
+          "named_action_observations": [
+            {
+              "active_solenoid_addresses": [],
+              "host_stimulus_switch_addresses": [
+                44,
+                45,
+                49
+              ],
+              "input_address": 49,
+              "input_kind": "switch",
+              "label": "t45on-1",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [],
+              "host_stimulus_switch_addresses": [
+                44,
+                49
+              ],
+              "input_address": 49,
+              "input_kind": "switch",
+              "label": "t45off-1",
+              "observed_switch_addresses": [],
+              "result": "no_matching_transition",
+              "transitioned_solenoid_addresses": []
+            }
+          ],
+          "note": "Home 46 opens with 45 open. Then 45 closes for 3 s and opens again. The trigger fires nothing while 45 is closed and nothing after it has opened: one closing ends the shot for this swing.",
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            10,
+            11,
+            14,
+            16,
+            23,
+            25,
+            26,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        "cannon-test": {
+          "note": "The service menu's BATWING CANNON TEST. RUN pulses motor relay 14, and the gun trigger fires output 15 whether 45 is open or closed: only the game itself blocks the shot.",
+          "solenoid_addresses_seen": [
+            11,
+            14,
+            15
+          ]
+        },
+        "coin-inputs": {
+          "note": "One coin on each of the inputs 6, 4, 5 and 2, then the start button 3. None of 37-44 moves. The same steps were run on batmanf1, batmanf2, batmanf3, bmf_at, bmf_be, bmf_ch, bmf_cn, bmf_de, bmf_fr, bmf_it, bmf_jp, bmf_nl, bmf_no, bmf_sp, bmf_sv, bmf_time, bmf_uk with the same result.",
+          "solenoid_addresses_seen": [
+            10,
+            11,
+            14,
+            29
+          ]
+        }
+      },
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        10,
+        11,
+        14,
+        15,
+        16,
+        23,
+        25,
+        26,
+        28,
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 38,
+        "boot_wait_s": 2,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 1,
+            "switch": 46
+          }
+        ],
+        "name": "cannon-safety-arm",
+        "nvram_initialization": "New empty run-specific state directory; no inherited NVRAM.",
+        "scenario_path": "tools/harness-scenarios/data-east/batmanf-cannon-safety-arm.json",
+        "scenario_sha256": "072437adfb7f9bec89d1b1780aa459a48d52312d53518537cacad8db3e4d9660",
+        "self_test_pulses": 0,
+        "sha256": "5d114c192950caf937771ad8a838c276499209a34f1270e04c447131f387f48f",
+        "snapshot_count": 39,
+        "watch_switches": [
+          3,
+          6,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21,
+          30,
+          32,
+          44,
+          45,
+          46,
+          49,
+          52,
+          62,
+          82
+        ]
+      },
+      {
+        "action_count": 38,
+        "boot_wait_s": 2,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 1,
+            "switch": 46
+          }
+        ],
+        "name": "cannon-safety-disarm",
+        "nvram_initialization": "New empty run-specific state directory; no inherited NVRAM.",
+        "scenario_path": "tools/harness-scenarios/data-east/batmanf-cannon-safety-disarm.json",
+        "scenario_sha256": "0ce7711451a012608a45e0278ea5fddf5828c09e17b039c9fa65c8603e0522bb",
+        "self_test_pulses": 0,
+        "sha256": "71d708673fc76dfe04015dbeb44369008415c8e9c90a6dda2d35568ee866d2ad",
+        "snapshot_count": 39,
+        "watch_switches": [
+          3,
+          6,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21,
+          30,
+          32,
+          44,
+          45,
+          46,
+          49,
+          52,
+          62,
+          82
+        ]
+      },
+      {
+        "action_count": 28,
+        "boot_wait_s": 2,
+        "initial_switches": [],
+        "name": "cannon-test",
+        "nvram_initialization": "New empty run-specific state directory; no inherited NVRAM.",
+        "scenario_path": "tools/harness-scenarios/data-east/batmanf-cannon-test.json",
+        "scenario_sha256": "4acfd074856d8d17abb07e66bd73157e3c359d923bd12214fd3c124dc1fd9684",
+        "self_test_pulses": 0,
+        "sha256": "b6965be2ca69644bef0f1cc706f0582aaabeefcb8d5c47506f4026c999cc983d",
+        "snapshot_count": 29,
+        "watch_switches": [
+          -7,
+          44,
+          45,
+          46,
+          49,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 6,
+        "boot_wait_s": 2,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 1,
+            "switch": 46
+          }
+        ],
+        "name": "coin-inputs",
+        "nvram_initialization": "New empty run-specific state directory; no inherited NVRAM.",
+        "scenario_path": "tools/harness-scenarios/data-east/batmanf-coin-inputs.json",
+        "scenario_sha256": "99d85c49931ede0045afe0c70ec98193fb729b9b8045634611eead8c2e14fb9f",
+        "self_test_pulses": 0,
+        "sha256": "5f8aa5672c8708498ea891cf28bd7d5dc4f1fa123d1d69701ae2ac7c6d91efc2",
+        "snapshot_count": 7,
+        "watch_switches": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          11,
+          12,
+          13,
+          14,
+          46
+        ]
+      }
+    ],
+    "rom_archive_sha256": "d3fc9381afb20c94d72bbbb13fde7bfed6fdb6bd03aa0f275d17e6268cf393dc"
+  },
+  "source": {
+    "attribution": "Curator; user-authorized existing ROMs",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "tools/build_external_evidence_manifest.py --game batmanf; case-sensitive relative POSIX sort, path/size/SHA256 per file, canonical JSON plus LF; manifest.json/manifest.sha256 excluded.",
+    "path": "review-artifacts/batman-forever-1995/runs",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+    "sha256": "c7ad20354cefab6e64fbe29aa048a3e1331450e61716599c306669ab1a9c639f"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

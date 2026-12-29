@@ -15,6 +15,7 @@ from pathlib import Path
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_bytes
 from pinmame_game_defs.conflicts import unresolved_conflicts
+import batman_forever_register
 import drawing_callouts
 from pinmame_flipper_column import (
     flipper_column_inputs, flipper_column_relationships, vpm_staged_flipper_notes,
@@ -34,15 +35,18 @@ EXTRACTION = "vpx-extraction.batman-forever.1-3"
 RUNTIME = "runtime.batman-forever.batmanf"
 GEOMETRY = "geometry.batman-forever.1-3"
 CALLOUTS = "drawing-callouts.batman-forever.2026-10-23"
+PROBE = "runtime.batman-forever.batmanf-cannon-and-coins"
+ROM = "rom.batman-forever.cpu"
 DEFINITION_PATH = ROOT / f"machines/partial/sega/{SLUG}.json"
 SEED_PATH = ROOT / f"tools/seeds/sega/{SLUG}.json"
 READINGS_PATH = ROOT / f"tools/seeds/sega/{SLUG}-runtime-readings.json"
 RUNTIME_PATH = ROOT / "evidence/runtime/data-east/batman-forever-batmanf-service-tests.json"
+PROBE_PATH = ROOT / "evidence/runtime/data-east/batman-forever-batmanf-cannon-and-coin-runs.json"
 KNOWLEDGE_PATH = ROOT / f"knowledge/sega/{SLUG}.md"
 SPATIAL_REPORT_PATH = ROOT / f"reports/spatial/sega/{SLUG}.json"
 CALLOUT_SEED = ROOT / f"tools/seeds/sega/{SLUG}-callouts.json"
 EXCERPTS = ROOT / "evidence/excerpts" / KEY
-MISSING = ["input_semantics", "output_semantics", "spatial_placement"]
+MISSING = ["spatial_placement"]
 MANUAL_NAME = "Sega_1995_Batman_Forever_Manual_with_schematics_duplicate_pages_33_34_missing_pages_143_144.pdf"
 CHART_NAME = "Sega_1995_Batman_Forever_Tech_Chart_switch_matrix_lamp_matrix_fuse_list_coil_list.pdf"
 MANUALS = {
@@ -192,7 +196,7 @@ def switch_type(n, part):
     return "other"
 
 
-def build():
+def build(measured=None):
     grid = {int(r[0]): r for r in rows("switches.md", 4)}
     lamp_grid = {int(r[0]): r for r in rows("lamps.md", 3)}
     lamp_names = {int(r[0]): r[1] for r in rows("lamps.md", 2)}
@@ -233,7 +237,7 @@ def build():
             notes += " The ROM debounces this kicker switch for about 0.6 s before naming it."
         if n in (44, 45, 46):
             notes += {44: " The micro switch 180-5057-00 at the open end of the Batwing Cannon Assembly 515-6321-00-38, where a ball rests in front of the plunger. The table's BWGun kicker sets it.",
-                      45: " Listed \"On Asm.\" with part 180-5119-00. Neither the manual nor the ROM says what it senses; the table only pulses it when output 15 fires and has no object for it. The ROM debounces it for about 0.9 s.",
+                      45: " Listed \"On Asm.\" with part 180-5119-00. It is closed while the cannon stands in the part of its swing in which it must not shoot in play; the manual calls that the Safety Position (PDF 39). The ROM arms the cannon once, when neither 45 nor home 46 is closed after a ball has loaded it, and a closing of 45 disarms it until the next load. The gun trigger does nothing while the cannon is not armed. Only the service menu's cannon test fires with 45 closed. The ROM debounces 45 for about 0.9 s. The table only pulses it when output 15 fires and has no object for it. See cannon-safety.md.",
                       46: " The micro switch 180-5119-00 on the Cannon Motor Drive Assembly 500-6018-00-38, beside the large cam link. The table derives it from a cvpmMech (Sol1 14, 200 steps, closed at steps 0-3 and 197-200), not from an object."}[n]
         if n in (60, 61, 62):
             notes += " A Batcave lock position on the VUK wire ramp (\"(On Ramp)\"); the table's bsBallLock stack sets it (InitSw 0,62,61,60) and has no per-switch object. The ROM debounces it for about 1.2 s."
@@ -265,6 +269,8 @@ def build():
             item["spatial"] = na("cabinet_or_service", MANUAL, CORE)
         elif (s := spatial(f"switch.{n}", identifier, "sensor", places)):
             item["spatial"] = s
+        if n == 45:
+            item["provenance"]["source_refs"] += [ROM, PROBE]
         inputs.append(item)
 
     for n, label in ((-7, "Black Begin Test / Enter Button"), (-6, "Green Select Button")):
@@ -287,10 +293,10 @@ def build():
             item["normally_closed"] = False
             item["provenance"]["source_refs"].append(MANUAL)
             item["physical"]["notes"] += " The 3-flipper board diagram (PDF 115) draws the FLIPPER CABINET SWITCHES as normally-open contacts."
-    inputs.append({"id": "dip.country-jumper-w7", "label": "Country Jumper W7", "kind": "dip_switch",
-                   "binding": {"group": "pinmame.input.dip", "device": 0}, "aliases": [], "availability": "unknown",
-                   "physical": {"notes": "s11.c pia2a_r reads core_getDip(0)<<7. No retained Batman Forever evidence assigns its two values to a country or a fitted jumper position."},
-                   "provenance": prov(CORE, status="observed"), "spatial": na("dip_switch", CORE)})
+    inputs.append({"id": "dip.country-jumper-w7", "label": "Jumper W7 (J8 on the CPU board)", "kind": "dip_switch",
+                   "binding": {"group": "pinmame.input.dip", "device": 0}, "aliases": [], "availability": "used",
+                   "physical": {"notes": "Bit 7 of port A of PIA 11B, which s11.c pia2a_r fills with core_getDip(0)<<7. On this game's CPU board the line has the wire link J8 to ground, and the manual's jumper table has J8 installed (PDF 143), so the machine reads 0, PinMAME's default. The CPU ROMs of the 18 sets at hand read this port only to clear interrupt flags and to toggle the board's LED; none tests bit 7. Leave it at 0. See cpu-jumper-j8.md."},
+                   "provenance": prov(MANUAL, ROM, CORE), "spatial": na("dip_switch", CORE)})
 
     for n in range(1, 65):
         manual_number = f"{n}L" if n <= 8 else f"{n - 24}R" if 25 <= n <= 32 else str(n)
@@ -320,13 +326,13 @@ def build():
                 8: " Knocker Assembly 500-5081-00 in the cabinet.",
                 9: " Batcave Ball Lock 500-5947-00-38 on the left side: releases the bottom ball of the three-ball lock stack 62/61/60 toward the Batcave exit kicker.",
                 10: " K1 A/B relay on the PPB selects the 1L-8L coil loads (off) or the 1R-8R flasher loads (on) on drives 1-8; these are eight shared drivers with alternate loads. The COIL TEST has no entry for it.",
-                11: " A 24v DC relay on the power supply board switches the 6.3 VAC G.I. supply; the ROM's COIL TEST prints its PS traces. The table hides its G.I. lights while the relay is energized. Placements are the table's G.I. bulb lights; the physical socket count and string allocation are not settled.",
+                11: " A 24v DC relay on the power supply board switches the 6.3 VAC G.I. supply; the ROM's COIL TEST prints its PS traces. The table hides its G.I. lights while the relay is energized. 37 bulbs stand in staple-down sockets on the playfield, counted on the photograph of a stripped board; more are in the backbox and the coin door. The playfield has two strings behind the relay, YEL with WHT-YEL and VIO with WHT-VIO on plug 4M/F6 (PDF 110), from the fuses F1 (Playfield) and F3 (Playfield & Coin Door) of the PPB (PDF 8). Nothing shows which bulb is on which string. See illumination-strings.md and owner-photographs.md. Emitters 8, 20, 29, 30 and 31 were table lights that stood 0.07 to 0.38 from any socket; the ids now mark the sockets that no other light took. 32 to 37 have no light in the table.",
                 12: " Ramp Diverter Assembly 500-5940-00-38 (27-1500 coil) moves the Bridge Diverter on the Double Stack Wire Ramp 500-5932-00-38, sending a left-ramp ball down the lower wire ramp to the Batwing Cannon.",
                 14: " Not a solenoid: the driver energizes a 24v DC 10A DPDT relay on relay board 520-5010-00 (part number printed by the ROM and the Tech Chart) whose N.O. contact switches 28 VAC from BR2 to the Cannon Motor Drive Assembly 500-6018-00-38 (motor 515-6383-00). Through a crank and cam links the motor swings the Batwing Cannon; home switch 46 sits on the drive.",
                 15: " The 23-800 coil and plunger of the Batwing Cannon Assembly 515-6321-00-38 fire a ball loaded at 44 in the direction the cannon points.",
                 16: " Batcave Exit Kicker 500-5948-00-38 (24-940) kicks the ball from 30 down the wire ramp over the lower arch onto the playfield.",
                 22: " Laser Kick Assembly 500-5838-00 under the arch at the left outlane, fired from switch 33 when lit.",
-                27: " The table's single light for this circuit, Flasher3R, sits where the flash lamp location drawing puts 5R's ramp socket (\"On the Ramp.\"); the drawing's four 3R sockets run along the left orbit and have no table object.",
+                27: " The four sockets lie along the left orbit and have no table object.",
                 29: " The wiring diagram's branch label names a 2-bank stand-up; the driver chart, its location table and drawing (\"On the Ramp.\") and the ROM's text put the playfield socket at the left/middle ramp.",
             }.get(n, "")
             physical["notes"] += extra
@@ -337,6 +343,8 @@ def build():
                 physical["quantity"] = 1
             if n in (10, 11):
                 physical["part_number"] = printed[9]
+            if n == 11:
+                physical["quantity"] = 37
             item = {"id": identifier, "label": label, "kind": kind, "binding": {"group": "pinmame.output.solenoid", "device": n},
                     "aliases": aliases("solenoid", n, manual_number), "availability": "used", "physical": physical,
                     "provenance": prov(MANUAL, CHART, CORE, RUNTIME, *([] if n == 8 else [SCRIPT]))}
@@ -364,15 +372,15 @@ def build():
                      f"Synthetic Lower {'Right' if n <= 46 else 'Left'} Flipper {'Power' if n % 2 else 'Hold'}" if is_flip else
                      f"Unused Solenoid Address {n}")
             identifier = f"virtual.{slug(label)}"
-            printer_pin = {37: 9, 38: 8, 39: 7, 44: 1}.get(n)
-            note = ("S11_PRINTERLINE publishes PIA2:B bit " + str(n - 37) + " here. " + (f"The pinned pia2b_w comment names CN3 pin {printer_pin}. " if printer_pin is not None else "The pinned pia2b_w comment elides bits 3-6, so no connector pin is asserted. ") + "The cabinet wiring diagram draws a printer board on the CPU data lines and the manual describes printer adjustments 52-54, but the USA 4.01 ROM's main menu has no PRNT icon and its adjustments end at Sega 43 and Batman 52 (Novice Game Available). No run saw a transition here, and non-observation is not proof of non-use."
+            printer_pin = {37: 9, 38: 8, 39: 7, 40: 5, 41: 4, 42: 3, 43: 2, 44: 1}.get(n)
+            note = (f"Bit {n - 37} of the CPU board's printer port, PIA 11B port B, which PinMAME publishes here because the driver sets S11_PRINTERLINE. The game's wiring diagrams (PDF 129 and 104) lead the line from CN3 pin {printer_pin} to the plug of a printer board. The printer is special equipment that the operator could add (PDF 59), and no part of the game hangs on the line. The state stays 0: in the CPU ROMs of the 18 sets at hand the only store to the port outside start-up is the printer routine, which first waits for the printer's busy line on CA2, and PinMAME gives that PIA no CA2 input. Coins on all four inputs and the start button move none of 37-44 in a run of each of these sets. See printer-port.md."
                     if is_aux else
                     "core_updateSw fabricates the paired power/hold states together from cabinet button " + str(82 if n <= 46 else 84) + " while 23 enables flippers; they are not independently wired CPU coils. The table's sLRFlipper callback (46) moves both the lower right and the upper right flipper, matching the shared right button stack; sLLFlipper (48) moves the lower left flipper."
                     if is_flip else
                     "No Batman Forever load or producer is present at this address: 24 has no Data East state producer, 33-36 have no core_getSol path, 49 is a simulator slot with no Batman Forever simulator, 50 is reserved, and 51-64 would need a custom solenoid count or getSol, which INITGAMES11 does not declare.")
             item = {"id": identifier, "label": label, "kind": "virtual", "binding": {"group": "pinmame.output.solenoid", "device": n},
-                    "aliases": aliases("solenoid", n), "availability": "unknown" if is_aux else "used" if is_flip or n == 23 else "unused",
-                    "provenance": prov(CORE, *([RUNTIME, SCRIPT] if is_flip else []), status="observed" if is_aux else "validated"),
+                    "aliases": aliases("solenoid", n), "availability": "used" if is_flip or n == 23 else "unused",
+                    "provenance": prov(CORE, *([RUNTIME, SCRIPT] if is_flip else [MANUAL, ROM, PROBE] if is_aux else [])),
                     "physical": {"notes": note}, "spatial": na("virtual" if is_aux or is_flip or n == 23 else "unused", CORE)}
             if n == 23:
                 item["id"] = "virtual.game-on-enable"
@@ -467,8 +475,8 @@ def build():
          "Output 12 moves the Bridge Diverter on the double stack wire ramp that leaves the left/middle ramp: energized, it sends a left-ramp ball (entering at 52) down the lower wire ramp to the Batwing Cannon, where it closes 44; at rest the ball continues on the upper wire. Rules: ARM BATWING lit on the left ramp loads the cannon. The table makes RampDiverter non-collidable while 12 is on.",
          "500-5940-00-38")
     mech("batwing-cannon", "Batwing cannon", "motorized", [14, 15], [44, 45, 46, 49],
-         "A ball delivered to the cannon closes 44. The ROM then energizes motor relay 14 (about 2 s after 44 in the harness), and the AC motor swings the cannon through a crank and cam links; home switch 46 marks the home position on the drive. Pulling the cabinet gun trigger 49 fires output 15 (about 0.1 s later), shooting the ball the way the cannon points. During FOREVER the cannon oscillates and a ball must be caught as it passes home. Switch 45 BATWING CANNON SAFETY is on the assembly, but no source says what it senses. The table drives the swing with a cvpmMech on 14 (500 ms per 200 steps, reversing, 46 closed at both ends).",
-         "515-6321-00-38")
+         "A ball delivered to the cannon closes 44. The ROM then energizes motor relay 14 (about 2 s after 44 in the harness), and the AC motor swings the cannon through a crank and cam links; home switch 46 marks the home position on the drive. Pulling the cabinet gun trigger 49 fires output 15 (about 0.1 s later), shooting the ball the way the cannon points. During FOREVER the cannon oscillates and a ball must be caught as it passes home. Safety switch 45 is closed while the cannon stands where it must not shoot. After a load the ROM runs the motor until neither 45 nor 46 is closed and then arms the cannon once; the trigger fires only an armed cannon, and a closing of 45 (longer than about 0.9 s) or of 46 disarms it for that swing. Only the service menu's cannon test fires with 45 closed. The table drives the swing with a cvpmMech on 14 (500 ms per 200 steps, reversing, 46 closed at both ends).",
+         "515-6321-00-38", (MANUAL, SCRIPT, CORE, RUNTIME, ROM, PROBE))
     mech("bumpers", "Three turbo bumpers", "other", [17, 18, 19], [57, 58, 59],
          "Left, bottom and right switches 57, 58 and 59 fire special-solenoid outputs 17, 18 and 19 within milliseconds in the harness.", "500-5966-00")
     mech("slings", "Left and right slingshots", "other", [20, 21], [35, 36],
@@ -507,6 +515,7 @@ def build():
         "mechanisms": mechanisms, "relationships": relationships, "sources": build_sources(),
         "conflicts": conflicts, "knowledge": {"path": KNOWLEDGE_PATH.relative_to(ROOT).as_posix(), "status": "complete"},
     }
+    batman_forever_register.apply(definition, measured or batman_forever_register.measure())
     # Factory location-drawing callouts promote the placements they confirm.
     drawing_callouts.apply_to_definition(definition, load_json(CALLOUT_SEED), CALLOUTS)
     return definition
@@ -525,12 +534,16 @@ def build_sources():
          "locator": "PinmameGetGames and degames.c batmanf root plus 22 clones", "license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
         {"id": MANUAL, "kind": "manual", "uri": f"https://web.archive.org/web/{manual_capture}id_/https://www.ipdb.org/files/3593/{MANUAL_NAME}",
          "original_filename": MANUAL_NAME, "source_id": "IPDB 3593", "sha256": manual_sha, "acquired_at": manual_at,
-         "locator": "Verified IPDB machine https://www.ipdb.org/machine.cgi?id=3593 (Sega 'Batman Forever', model 38, July 1995, DataEast/Sega Version 3b). 152-page scan; PDF 13-19 overview and rules (printed 7-13), PDF 30-37 switch, coil and lamp tables (printed 24-31), PDF 66-100 assemblies, PDF 104 cabinet wiring, PDF 108-111 coil, lamp and opto diagrams, PDF 115 3-flipper board. External manuals/by-machine/sega.batman-forever.1995.",
+         "locator": "Verified IPDB machine https://www.ipdb.org/machine.cgi?id=3593 (Sega 'Batman Forever', model 38, July 1995, DataEast/Sega Version 3b). 152-page scan; PDF 13-19 overview and rules (printed 7-13), PDF 30-37 switch, coil and lamp tables (printed 24-31), PDF 66-100 assemblies, PDF 104 cabinet wiring, PDF 108-111 coil, lamp and opto diagrams, PDF 115 3-flipper board, PDF 129 backbox wiring, PDF 132 CPU board, PDF 143 jumper table. External manuals/by-machine/sega.batman-forever.1995.",
          **base, "excerpts": [
              checked_excerpt("switches.md", "PDF 30-31, printed 24-25, complete switch grid, parts list and location legend; PDF 111 opto theory"),
              checked_excerpt("lamps.md", "PDF 36-37, printed 30-31, complete lamp grid and location legend; PDF 110 description table; PDF 97 ramp lights"),
              checked_excerpt("coils.md", "PDF 32-34, printed 26-28, complete driver, flipper, location and backbox flasher tables; PDF 108 flasher branches"),
-             checked_excerpt("mechanisms.md", "PDF 13-19, 66, 80-97, 108 and 115: routing, rules, assemblies, CN12 loads and 3-flipper board")]},
+             checked_excerpt("mechanisms.md", "PDF 13-19, 66, 80-97, 108 and 115: routing, rules, assemblies, CN12 loads and 3-flipper board"),
+             checked_excerpt("printer-port.md", "PDF 129, 104, 59 and 132, printed 121, 96, 51 and 124: the printer port, its plug and the printer option"),
+             checked_excerpt("cpu-jumper-j8.md", "PDF 143 and 132, printed 135 and 124: the row of the jumper table and the link J8"),
+             checked_excerpt("cannon-safety.md", "PDF 39, printed 33: the cannon's test and its Safety Position"),
+             checked_excerpt("illumination-strings.md", "PDF 8 and 110, printed 2 and 102: G.I. fuses, plug and wires")]},
         {"id": CHART, "kind": "manual", "uri": f"https://web.archive.org/web/{chart_capture}id_/https://www.ipdb.org/files/3593/{CHART_NAME}",
          "original_filename": CHART_NAME, "source_id": "IPDB 3593", "sha256": chart_sha, "acquired_at": chart_at,
          "locator": "One-page Tech Chart 820-6104-05 (switch grid with part numbers, lamp grid with bulbs, fuse list, coil table); verified IPDB machine https://www.ipdb.org/machine.cgi?id=3593. External manuals/by-machine/sega.batman-forever.1995.",
@@ -560,6 +573,15 @@ def build_sources():
         {"id": RUNTIME, "kind": "runtime_scenario", "uri": "internal:" + RUNTIME_PATH.relative_to(ROOT).as_posix(), "sha256": sha(RUNTIME_PATH), "revision": REV,
          "locator": "Fresh-state batmanf (USA CPU 4.01NV, display A4.01) SWITCH, SINGLE LAMP, COIL and CYCLING COILS tests and a gameplay run; visually read DMD frames pinned to pixel digests in tools/seeds/sega/batman-forever-1995-runtime-readings.json; raw runs, frames and NVRAM external under review-artifacts/sega.batman-forever.1995/final.",
          "license": "NOASSERTION", "attribution": "Primary curator; user-authorized existing ROM"},
+        {"id": PROBE, "kind": "runtime_scenario", "uri": "internal:" + PROBE_PATH.relative_to(ROOT).as_posix(), "sha256": sha(PROBE_PATH), "revision": REV,
+         "locator": "Two game runs of batmanf with the cannon's safety switch closed and opened around the gun trigger, the service menu's cannon test, and a coin run repeated on 17 other sets; raw runs external under review-artifacts/batman-forever-1995/runs, computed by tools/build_batman_forever_probe_runtime.py.",
+         "license": "NOASSERTION", "attribution": "Primary curator; user-authorized existing ROMs"},
+        {"id": ROM, "kind": "rom_static_analysis", "uri": "external:vpinmame-roms/batmanf.zip", "sha256": load_json(READINGS_PATH)["rom_archive_sha256"], "revision": "4.01",
+         "locator": "User-authorized read-only archives. The CPU ROMs of batmanf and 17 further sets, by CRC32 in the excerpts; addresses only. The digest is that of the archive of batmanf.",
+         "license": "NOASSERTION", "attribution": "Sega Pinball game code; ROM bytes remain external",
+         "excerpts": [checked_excerpt("printer-port.md", "every store to port B of PIA 11B"), checked_excerpt("cpu-jumper-j8.md", "every read of port A of PIA 11B"),
+                      checked_excerpt("cannon-safety.md", "the routines of switches 44, 45, 46 and 49")]},
+        *batman_forever_register.sources([checked_excerpt("owner-photographs.md", "what the undersides show: sockets, joined wires, flash lamps and the diverter's coil")]),
     ]
 
 
@@ -583,6 +605,11 @@ def verify_external():
             raise ValueError(f"Batman Forever retained OBJ missing or changed: {obj}")
         if build_runtime(review) != load_json(RUNTIME_PATH):
             raise ValueError("Batman Forever runtime evidence differs from the retained runs")
+        from build_batman_forever_probe_runtime import build as build_probe
+
+        if build_probe(review) != load_json(PROBE_PATH):
+            raise ValueError("Batman Forever cannon and coin evidence differs from the retained runs")
+        batman_forever_register.verify_external()
         if vpx_root:
             from build_batman_forever_places import build as build_places
 
@@ -600,9 +627,11 @@ def verify_external():
 
 
 def artifacts():
-    definition = build()
+    measured = batman_forever_register.measure()
+    definition = build(measured)
     places = load_json(ROOT / "tools/batman_forever_places.json")
     count = sum(len(d.get("spatial", {}).get("placements", [])) for group in ("inputs", "outputs") for d in definition[group])
+    observed = sorted((d["label"] for group in ("inputs", "outputs") for d in definition[group] if d.get("spatial", {}).get("status") == "observed"))
     absent = [d["id"] for group in ("inputs", "outputs") for d in definition[group] if d.get("availability") in ("used", "unknown") and "spatial" not in d]
     seed = load_json(CALLOUT_SEED)
     check = drawing_callouts.summary(seed, drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition)),
@@ -614,20 +643,25 @@ def artifacts():
         "source": {"table_sha256": places["table_sha256"], "extraction_manifest_sha256": places["manifest_sha256"], "obj_sha256": places["obj_sha256"]},
         "placements": places["placements"], "omitted_spatial_key_devices": absent,
         "blockers": [
-            {"id": "single-recreation-lineage", "severity": "major", "detail": f"All table coordinates come from one recreation lineage (mfuegemann's VP9 table, converted and updated to 1.3); the two pinned community scripts are the same 1.3 table. The factory location-drawing callout check validates {check['validated']} of the {check['checked']} placements it covers; the rest stay observed, each with a note on its device, and lamps 33/34 are drawing-measured candidates."},
-            {"id": "missing-trough-lock-and-cannon-geometry", "severity": "major", "detail": places["omitted"]},
-            {"id": "gi-socket-survey", "severity": "major", "detail": "The table supplies 31 G.I. lights under output 11, but the manual gives no complete G.I. socket list or string allocation; the physical G.I. total is not asserted."},
+            {"id": "parts-on-ramps-and-assemblies", "severity": "major", "detail": "Parts above the board or on an assembly that no underside photograph shows: ramp exits 53, 54 and 56, Batcave exit kicker 30, cannon switches 44-46, the ramp lamp of 5R and the Spot-Lites 33/34. The drawings print their numbers beside the ramp or the assembly. A photograph of each ramp and of the cannon, taken off the machine or from straight above with the inserts around it in view, would settle them."},
+            {"id": "trough-and-lock", "severity": "major", "detail": "Trough switches 11-14, lock-out coil 1 and Batcave lock switches 60-62 stand where the drawings print their numbers, outside the area that the drawings' controls enclose. An underside photograph of the front edge and one of the lock ramp would settle them."},
+            {"id": "flash-lamp-sockets", "severity": "major", "detail": "Ten playfield sockets of the flash lamp circuits rest on one drawing or on one machine: 1R.2-4, 2R.3, 3R.2-4, 4R.3 and 7R.2-3. The drop target bank, a rail and the wire bundles hide them on the undersides at hand. An underside photograph with the harness moved aside, or the ROM's coil test filmed from above, would settle them."},
+            {"id": "back-panel-lamps", "severity": "major", "detail": "The back-panel bulbs of 4R-7R rest on the table's lights alone; the drawing marks the panel only with boxes on its top rail. A photograph of the panel's back would settle them."},
         ],
+        "observed_devices": observed,
+        "table_omissions": places["omitted"],
         "projection_notes": {
             "solenoid.7": "Reset-coil coordinate projected onto the mean of the four drop-target primitives; not a surveyed coil position.",
             "switch.15": "BallRelease is the up-kicker saucer that also stands for the opto's ball position.",
             "solenoid.14": "pBatwing mesh-bounds centre: the cannon the motor swings, not the motor under the playfield.",
-            "solenoid.12": "pDiverter mesh-bounds centre: the bridge diverter the coil moves.",
+            "solenoid.12": "The table's pDiverter is the bridge diverter on the wire ramp. The record places the coil under the board that moves it, so this object is not used.",
+            "solenoid.11": "31 table lights. The record places the 37 sockets of the board; lights 8, 20, 29, 30 and 31 have no socket near them.",
             "lamp.59": "Lamp59 sits in the right turbo bumper cap; the table binds it to 58 by TimerInterval.",
         },
         "rejected": places["rejected"],
         "mechanical_anchors": places["mechanical_anchors"],
         "drawing_callout_check": check,
+        "playfield_register": batman_forever_register.report(measured),
     }
     knowledge = (ROOT / "tools/batman_forever_knowledge.md").read_bytes()
     return [(DEFINITION_PATH, canonical_bytes(definition)), (SEED_PATH, canonical_bytes(definition)),

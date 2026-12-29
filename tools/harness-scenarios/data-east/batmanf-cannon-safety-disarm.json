@@ -1,0 +1,307 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "batmanf",
+  "notes": "Cannon safety switch 45, second half: the motor turns, home 46 opens with 45 open, then 45 closes for longer than its debounce and opens again. The gun trigger 49 is pulled once with 45 closed and once after it opened.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 46,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    44,
+    45,
+    46,
+    49
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "boot-settle"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "coin-1"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "coin-2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 500,
+      "settle_s": 2,
+      "label": "start"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 0.5,
+      "label": "choose-standard-rules"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "lockout-serve"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0,
+      "label": "trough-rolls-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball-at-trough-vuk-opto"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 6,
+      "label": "trough-upkick"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0,
+      "label": "opto-clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball-at-shooter"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "skill-shot-shown"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 49,
+      "hold_ms": 300,
+      "settle_s": 2,
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "max_pulses": 3,
+      "label": "gun-trigger-autolaunch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 2,
+      "label": "shooter-clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "drop-18-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "drop-19-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "drop-20-down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "drop-21-down"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "after-drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 0,
+      "label": "vuk-closed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 6,
+      "label": "vuk-kick"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 2,
+      "label": "vuk-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 62,
+      "state": 1,
+      "settle_s": 4,
+      "label": "lock-bottom-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 62,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "lock-bottom-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 3,
+      "label": "batcave-exit-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 2,
+      "label": "batcave-exit-open"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "left-ramp-enter"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "home-first"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0,
+      "label": "loaded"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "motor"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "away"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 3,
+      "label": "safety-on"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 300,
+      "settle_s": 1.0,
+      "label": "t45on-1"
+    },
+    {
+      "type": "wait",
+      "seconds": 2
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 3,
+      "label": "safety-off"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 300,
+      "settle_s": 1.0,
+      "label": "t45off-1"
+    },
+    {
+      "type": "wait",
+      "seconds": 2
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 3,
+      "label": "empty"
+    }
+  ]
+}

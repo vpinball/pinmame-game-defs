@@ -1,0 +1,206 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "batmanf",
+  "notes": "The game-specific test of the service menu, BATWING CANNON TEST: each cannon switch is closed alone, RUN is pressed, and the gun trigger is pulled with the safety switch open and closed.",
+  "watch_switches": [
+    44,
+    45,
+    46,
+    49,
+    82,
+    84
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 3
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "begin-test"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "diagnostics-menu"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "icon-1"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "icon-2"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "icon-3"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "icon-4"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "icon-5"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "icon-6"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "icon-7"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "icon-8"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "icon-9"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "icon-10"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "icon-11"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "cannon-test"
+    },
+    {
+      "type": "wait",
+      "seconds": 2.0
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "run-1"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "run-2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "loaded-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "loaded-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "safety-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "safety-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "home-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "home-open"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "trigger-safety-open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "safety-closed-again"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "trigger-safety-closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "safety-open-again"
+    }
+  ]
+}

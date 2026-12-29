@@ -20,11 +20,13 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+import batman_forever_register
 import curate_batman_forever as curator
 from pinmame_game_defs.jsonio import canonical_bytes, load_json
 
 KEY = "sega.batman-forever.1995"
 RUNTIME = ROOT / "evidence/runtime/data-east/batman-forever-batmanf-service-tests.json"
+PROBE = ROOT / "evidence/runtime/data-east/batman-forever-batmanf-cannon-and-coin-runs.json"
 
 
 def digest(path):
@@ -67,8 +69,8 @@ class BatmanForeverDefinitionTests(unittest.TestCase):
         self.assertEqual(set(range(1, 65)), set(self.coils))
         self.assertEqual(set(range(1, 65)), set(self.lamps))
         self.assertEqual({9, 10, 17, 31}, {n for n in range(1, 65) if self.switches[n]["availability"] == "unused"})
-        self.assertEqual(set(range(37, 45)), {n for n, d in self.coils.items() if d["availability"] == "unknown"})
-        self.assertEqual({6, 13, 24, *range(33, 37), *range(49, 65)}, {n for n, d in self.coils.items() if d["availability"] == "unused"})
+        self.assertEqual([], [d["id"] for d in self.definition["inputs"] + self.definition["outputs"] if d["availability"] == "unknown"])
+        self.assertEqual({6, 13, 24, *range(33, 45), *range(49, 65)}, {n for n, d in self.coils.items() if d["availability"] == "unused"})
         self.assertEqual({36, 37, 38, 60}, {n for n, d in self.lamps.items() if d["availability"] == "unused"})
         self.assertEqual({1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 14, 15, 16, *range(17, 24), *range(25, 33), *range(45, 49)},
                          {n for n, d in self.coils.items() if d["availability"] == "used"})
@@ -128,7 +130,6 @@ class BatmanForeverDefinitionTests(unittest.TestCase):
         self.assertTrue(screens["sega-press-44"].startswith("ADJUSTMENT 1 "))
         self.assertEqual("ADJUSTMENT 52 NOVICE GAME AVAILABLE YES", screens["bat-adjustment-52"])
         self.assertNotIn("PRNT", screens["main-menu-diag"])
-        self.assertEqual({"unknown"}, {self.coils[n]["availability"] for n in range(37, 45)})
 
     def test_literal_driver_cells_and_wiring_follow_the_chart(self):
         self.assertEqual(("Q44/Q5", "CPU/PPB", "VIO-ORG", "PPB J8-2", "YEL-VIO", "PPB J7-8"),
@@ -215,10 +216,14 @@ class BatmanForeverDefinitionTests(unittest.TestCase):
 
     def test_placements_are_observed_or_drawing_validated_with_explicit_omissions(self):
         report = load_json(curator.SPATIAL_REPORT_PATH)
-        for n in (11, 12, 13, 14, 45, 46, 60, 61, 62):
-            self.assertNotIn("spatial", self.switches[n])
-            self.assertIn(self.switches[n]["id"], report["omitted_spatial_key_devices"])
-        self.assertNotIn("spatial", self.coils[1])
+        self.assertEqual([], report["omitted_spatial_key_devices"])
+
+        def observed(items):
+            return {n for n, d in items.items() if d.get("spatial", {}).get("status") == "observed"}
+
+        self.assertEqual({11, 12, 13, 14, 30, 44, 45, 46, 53, 54, 56, 60, 61, 62}, observed(self.switches))
+        self.assertEqual({1, 25, 26, 27, 28, 29, 31, 30}, observed(self.coils))
+        self.assertEqual(set(), observed(self.lamps))
         statuses = {}
         for group in (self.switches, self.coils, self.lamps):
             for item in group.values():
@@ -226,11 +231,11 @@ class BatmanForeverDefinitionTests(unittest.TestCase):
                     statuses[placement["provenance"]["status"]] = statuses.get(placement["provenance"]["status"], 0) + 1
                     self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1)
                     if placement["provenance"]["status"] == "validated":
-                        self.assertIn(curator.CALLOUTS, placement["provenance"]["source_refs"])
-        self.assertEqual({"validated": 108, "observed": 45, "candidate": 2}, statuses)
+                        self.assertTrue({curator.CALLOUTS, batman_forever_register.REGISTER_SOURCE} & set(placement["provenance"]["source_refs"]))
+        self.assertEqual({"validated": 156, "observed": 30, "candidate": 2}, statuses)
         check = report["drawing_callout_check"]
-        self.assertEqual((118, 108), (check["checked"], check["validated"]))
-        self.assertEqual({"12", "5L", "3R", "30", "44", "53", "54", "56", "36", "41"},
+        self.assertEqual((113, 108), (check["checked"], check["validated"]))
+        self.assertEqual({"30", "44", "53", "54", "56"},
                          {item["label"] for item in check["not_validated"].values()})
         # Leader-less top-rail boxes check nothing, so the back-panel flasher lights are excluded.
         seed = load_json(curator.CALLOUT_SEED)
@@ -239,16 +244,83 @@ class BatmanForeverDefinitionTests(unittest.TestCase):
         self.assertEqual({"top-rail"}, {r["region"] for r in seed["pages"]["pdf-33-flash"]["reads"] if r["point"] == "label_beside_part" and r["pixel"][1] < 250})
         self.assertEqual(["validated"], [p["provenance"]["status"] for p in self.switches[57]["spatial"]["placements"]])
         self.assertIn("parts list's way", self.switches[53]["physical"]["notes"])
-        self.assertIn("ramp socket", self.coils[27]["physical"]["notes"])
-        self.assertEqual(31, len(self.coils[11]["spatial"]["placements"]))
+        self.assertIn("ramp lamp of 5R", self.coils[27]["physical"]["notes"])
+        self.assertEqual((37, 37), (self.coils[11]["physical"]["quantity"], len(self.coils[11]["spatial"]["placements"])))
+        self.assertIn("Nothing shows which bulb is on which string", self.coils[11]["physical"]["notes"])
+        # Every flash lamp branch has four sockets; those in the backbox have no place on the playfield.
+        self.assertEqual({25: 4, 26: 4, 27: 4, 28: 3, 29: 2, 30: 2, 31: 3, 32: 3}, {n: len(self.coils[n]["spatial"]["placements"]) for n in range(25, 33)})
+        diverter = self.coils[12]["spatial"]["placements"][0]
+        self.assertEqual((0.303, 0.377, "validated"), (diverter["x"], diverter["y"], diverter["provenance"]["status"]))
+        for n in (35, 36):
+            rear, front = self.switches[n]["spatial"]["placements"]
+            self.assertLess(rear["y"], front["y"])
         self.assertIn("projected", report["projection_notes"]["solenoid.7"])
         self.assertIn("spatial_placement", self.definition["coverage"]["missing"])
+
+    def test_the_printer_port_carries_no_part_of_the_game(self):
+        pins = {37: 9, 38: 8, 39: 7, 40: 5, 41: 4, 42: 3, 43: 2, 44: 1}
+        excerpt = (curator.EXCERPTS / "printer-port.md").read_text(encoding="utf-8")
+        for n, pin in pins.items():
+            device = self.coils[n]
+            self.assertEqual(("unused", "validated"), (device["availability"], device["provenance"]["status"]))
+            self.assertEqual(f"virtual.cn3-printer-data-bit-{n - 37}", device["id"])
+            self.assertIn(f"from CN3 pin {pin} to the plug of a printer board", device["physical"]["notes"])
+            self.assertRegex(excerpt, rf"\| {pin} \| ORG/[A-Z]+ \| DATA LINE TO PRINTER \|")
+        self.assertNotIn("| DATA LINE TO PRINTER & MAGNET |", excerpt)
+        self.assertIn("SPECIAL EQUIPMENT IS REQUIRED FOR THIS MENU", excerpt)
+        self.assertFalse(set(pins) & set(load_json(PROBE)["runtime"]["observations"]["solenoid_addresses_seen"]))
+
+    def test_jumper_w7_is_the_fitted_link_j8(self):
+        jumper = next(d for d in self.definition["inputs"] if d["id"] == "dip.country-jumper-w7")
+        self.assertEqual(("used", "validated", 0), (jumper["availability"], jumper["provenance"]["status"], jumper["binding"]["device"]))
+        self.assertIn("none tests bit 7", jumper["physical"]["notes"])
+        self.assertIn("| 28. Batman Forever | JUL 95 780-5038-00 | 3 | 5C | J5 | J4 |", (curator.EXCERPTS / "cpu-jumper-j8.md").read_text(encoding="utf-8"))
+
+    def test_the_cannon_fires_only_after_its_safety_switch_has_opened(self):
+        runs = load_json(PROBE)["runtime"]["observations"]["runs"]
+        shots = {name: {o["label"]: o["transitioned_solenoid_addresses"] for o in runs[name]["named_action_observations"]} for name in ("cannon-safety-arm", "cannon-safety-disarm")}
+        self.assertEqual({"cannon-safety-arm": {"t45on-1": [], "t45off-1": [15]}, "cannon-safety-disarm": {"t45on-1": [], "t45off-1": []}}, shots)
+        self.assertIn("Safety Position", self.switches[45]["physical"]["notes"])
+        cannon = next(m for m in self.definition["mechanisms"] if m["id"] == "mech.batwing-cannon")
+        self.assertIn("the trigger fires only an armed cannon", json.dumps(cannon))
+
+    def test_every_register_placement_says_what_shows_it(self):
+        seed = load_json(ROOT / batman_forever_register.REGISTER_SEED)
+        placed = {p["id"]: (d, p) for d in self.definition["inputs"] + self.definition["outputs"] for p in d.get("spatial", {}).get("placements", [])}
+        self.assertLessEqual(set(seed["placements"]), set(placed))
+        report = load_json(curator.SPATIAL_REPORT_PATH)["playfield_register"]
+        for identifier, name in seed["placements"].items():
+            device, placement = placed[identifier]
+            self.assertEqual("observed" if name in seed["loose"] else "validated", placement["provenance"]["status"], identifier)
+            self.assertIn(batman_forever_register.REGISTER_SOURCE, placement["provenance"]["source_refs"])
+            if name in seed["loose"]:
+                self.assertIn(seed["loose"][name]["reason"], device["physical"]["notes"])
+        # No validated place rests on the photographs of one machine alone.
+        def picture(item):
+            return "table" if "object" in item else item["page"][:7] if item["page"].startswith("under-") else item["page"]
+
+        for group in ("positions", "confirmed"):
+            for name, item in report[group].items():
+                self.assertGreaterEqual(len({picture(item), *map(picture, item["checks"])}), 2, name)
+
+    def test_the_register_refuses_a_part_that_nothing_else_shows(self):
+        seed = load_json(ROOT / batman_forever_register.REGISTER_SEED)
+        alone = copy.deepcopy(seed)
+        alone["positions"]["coil-12"]["checks"] = []
+        with patch.object(batman_forever_register, "load_json", side_effect=lambda path: alone if Path(path).name.endswith("-register.json") else load_json(path)):
+            with self.assertRaises((ValueError, RuntimeError)):
+                batman_forever_register.measure()
+        objects, names = batman_forever_register.table_objects()
+        objects["switch 16"] = (objects["switch 16"][0], objects["switch 16"][1] - 0.06)
+        with patch.object(batman_forever_register, "table_objects", return_value=(objects, names)):
+            with self.assertRaises((ValueError, RuntimeError)):
+                batman_forever_register.measure()
 
     def test_no_sibling_record_leak_and_precise_partial_dimensions(self):
         text = curator.DEFINITION_PATH.read_text(encoding="utf-8")
         for sibling in ("baywatch", "Baywatch", "shark", "SHARK"):
             self.assertNotIn(sibling, text)
-        self.assertEqual(["input_semantics", "output_semantics", "spatial_placement"], self.definition["coverage"]["missing"])
+        self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
         self.assertEqual([], self.definition["conflicts"])
         self.assertEqual("partial", self.definition["coverage"]["status"])
         self.assertTrue(curator.DEFINITION_PATH.parent.name == "sega" and "partial" in curator.DEFINITION_PATH.parts)
@@ -344,6 +416,46 @@ class BatmanForeverRetainedEvidenceTests(unittest.TestCase):
     def test_raw_runtime_manifest_frame_readings_and_checkpoints_recompute(self):
         from build_batman_forever_runtime import build
         self.assertEqual(load_json(RUNTIME), build(self.root("PINMAME_REVIEW_ARTIFACTS_ROOT")))
+
+    def test_register_pictures_and_reads_are_retained(self):
+        self.root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+        batman_forever_register.verify_external()
+
+    def test_cannon_and_coin_runs_recompute_and_changed_ones_are_refused(self):
+        import build_batman_forever_probe_runtime as builder
+        review = self.root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+        self.assertEqual(load_json(PROBE), builder.build(review))
+        original = builder.read_json
+
+        def mutated(name, change):
+            def read(path):
+                data = original(path)
+                if Path(path).name == name:
+                    change(data)
+                return data
+            return read
+
+        def step(run, label):
+            return next(s for s in run["steps"] if s["label"] == label)
+
+        def printer(run):
+            run["events"].append({"event": "solenoid", "number": 40, "state": 1})
+
+        def snapshot(run):
+            next(s for s in run["snapshots"] if s["label"] == "safety-closed")["displays"][0]["pixel_sha256"] = "f" * 64
+
+        for name, change, message in (
+            ("cannon-safety-arm.json", lambda run: step(run, "t45off-1")["transitions"].update(solenoids=[]), "effect on the cannon"),
+            ("cannon-safety-disarm.json", lambda run: step(run, "safety-on").update(observed_state=0), "did not reach"),
+            ("cannon-safety-arm.json", lambda run: step(run, "t45off-1").update(switch=48), "trigger is no longer pulled"),
+            ("cannon-test.json", snapshot, "frame or its switch"),
+            ("cannon-test.json", lambda run: step(run, "trigger-safety-closed")["transitions"].update(solenoids=[]), "cannon test changed"),
+            ("bmf_uk.json", printer, "printer line moved"),
+            ("bmf_uk.json", lambda run: run["steps"].pop(), "differs from that"),
+        ):
+            with self.subTest(name=name, message=message), patch.object(builder, "read_json", mutated(name, change)):
+                with self.assertRaisesRegex(ValueError, message):
+                    builder.build(review)
 
     def test_runtime_builder_refuses_changed_runs_scenarios_and_claims(self):
         import build_batman_forever_runtime as builder
