@@ -601,6 +601,22 @@ def camera_result(seed: dict[str, Any] | None = None) -> dict[str, Any]:
 	return photo_cameras.evaluate(seed, {**{name: tuple(point) for name, point in seed["frame_points"].items()}, **named})
 
 
+@functools.lru_cache(maxsize=1)
+def dome_stability() -> dict[str, Any]:
+	"""How far dome 26 can lie from the table's dome over every lens and both sets of reads; refuse one that leaves the limit."""
+	seed = load_json(ROOT / CAMERA_SEED_RELATIVE)
+	points = {name: tuple(point) for name, point in (seed["frame_points"] | seed["table_objects"]).items()}
+	names = [name for name, part in seed["parts"].items() if all(read in seed["photos"][key].get("second_reads", {}) for key, read in part["reads"].items())]
+	found = photo_camera_stability.measure(seed, points, names, lens_range="controls")
+	if set(found) != {"dome 26 base"} or found["dome 26 base"]["mixed"] > seed["limit"]:
+		raise RuntimeError(f"Dome 26 has no second reads or does not hold within {seed['limit']}: {found}")
+	used = {key for name in names for key in seed["parts"][name]["reads"]}
+	return {
+		"limit": seed["limit"], "parts": found,
+		"focal_lengths_in_long_sides": photo_camera_stability.lens_ranges({**seed, "photos": {key: photo for key, photo in seed["photos"].items() if key in used}}, points),
+	}
+
+
 def underside_result(seed: dict[str, Any] | None = None) -> dict[str, Any]:
 	"""Locate the globe of flasher 27 and the Clear Matrix coil on photographs of wired undersides.
 
@@ -1110,7 +1126,7 @@ def source_records() -> list[dict[str, Any]]:
 		_seed_record(
 			CAMERA_SOURCE, CAMERA_SEED_RELATIVE,
 			"Cameras of 19 photographs from above, each solved from 20 points of the playfield artwork by tools/photo_cameras.py, and "
-			"pixel reads of the flasher domes, the rivet of the Crazy Bob's sign and the spotlight on the left ramp.",
+			"pixel reads of the flasher domes, the rivet of the Crazy Bob's sign and the spotlight on the left ramp. Dome 26 was read twice.",
 		),
 		_seed_record(
 			UNDERSIDE_SOURCE, UNDERSIDE_SEED_RELATIVE,
@@ -2155,6 +2171,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"bumpers": checks["register"]["bumpers"],
 		},
 		"photo_cameras": checks["cameras"],
+		"dome_stability": dome_stability(),
 		"underside_cameras": checks["underside"],
 		"underside_stability": underside_stability(),
 		"second_measurements": {name: offset for name, offset in checks["offsets"].items() if name not in PHOTOGRAPH_PLACED},
@@ -2228,7 +2245,12 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 	]
 	lines += [f"- {name}: {offset}" for name, offset in report["second_measurements"].items()]
+	dome = report["dome_stability"]
 	lines += [
+		"",
+		f"Dome 26 was read again on its three photographs by a second reader. Over every lens their controls allow it lies at most {dome['parts']['dome 26 base']['mixed']} from the table's dome with every "
+		f"mixture of the two readers' reads, and {dome['parts']['dome 26 base']['worst']} with all reads moved in the worst directions at once. The limit is {dome['limit']}. The first distance decides. "
+		+ photo_camera_stability.describe_ranges(dome["focal_lengths_in_long_sides"]),
 		"",
 		"Flashers 18 and 27 are placed by the photographs themselves, and so was the Clear Matrix coil; the drawing's callouts are their only second "
 		"measurement, and a callout only tells which part is meant. The spotlight's bulb has none: its bolt, read on the same photographs, lies 0.002 from the bolt in the table's mesh.",

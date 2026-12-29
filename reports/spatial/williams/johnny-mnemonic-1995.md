@@ -26,6 +26,8 @@ Distance between each published place and the other measurement of the same part
 - dome 25 top: 0.004
 - dome 26 base: 0.002
 
+Dome 26 was read again on its three photographs by a second reader. Over every lens their controls allow it lies at most 0.008 from the table's dome with every mixture of the two readers' reads, and 0.027 with all reads moved in the worst directions at once. The limit is 0.0125. The first distance decides. The focal lengths tried, in lengths of each photograph's long side: `1027` 0.589 to 0.647; `17` 0.75 to 0.783; `93` 0.629 to 0.672. A range ends where the residual of the controls has grown by 10 %.
+
 Flashers 18 and 27 are placed by the photographs themselves, and so was the Clear Matrix coil; the drawing's callouts are their only second measurement, and a callout only tells which part is meant. The spotlight's bulb has none: its bolt, read on the same photographs, lies 0.002 from the bolt in the table's mesh.
 
 ## Weaker points

@@ -325,6 +325,16 @@ class JohnnyMnemonicTests(unittest.TestCase):
 		self.assertEqual([["device.hand-popper-flasher.emitter"], ["device.clear-matrix.effect"]], [item["placements"] for item in blockers])
 		self.assertTrue(all("Resolution path: " in item["reason"] for item in blockers))
 
+	def test_dome_26_holds_with_the_reads_of_both_readers(self) -> None:
+		import curate_johnny_mnemonic as curator
+
+		found = curator.dome_stability()
+		self.assertEqual({"dome 26 base"}, set(found["parts"]))
+		self.assertEqual({"17", "93", "1027"}, set(found["focal_lengths_in_long_sides"]))
+		dome = found["parts"]["dome 26 base"]
+		self.assertEqual((0.0125, 0.008, 0.027), (found["limit"], dome["mixed"], dome["worst"]))
+		self.assertIn("at most 0.008 from the table's dome", (ROOT / "reports/spatial/williams/johnny-mnemonic-1995.md").read_text(encoding="utf-8"))
+
 	def test_moved_placements_are_refused(self) -> None:
 		import curate_johnny_mnemonic as curator
 
