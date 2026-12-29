@@ -13,6 +13,7 @@ from drawing_callouts import apply, fit, leave_one_out
 from pinmame_flipper_column import flipper_column_inputs, flipper_column_relationships
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256, load_json, write_bytes
 from pinmame_game_defs.spatial import _item_point, _item_record, _round_point
+import star_trek_1991_spatial as placed
 
 ROOT = Path(__file__).resolve().parents[1]
 MACHINE = "data-east.star-trek.1991"
@@ -40,11 +41,15 @@ RESTORATION = "human.data-east.star-trek-trough-restoration"
 REAR_PHOTO = "human.data-east.star-trek-rear-panel"
 SLING_PHOTO = "human.data-east.star-trek-sling-blades"
 SLING_BOARD = "human.data-east.star-trek-sling-apertures"
-SLING_TEXTURE_HASH = "225e94db4553e56a847fccf33a3c7826b37ba74358bde1b9c1c27b1ac1d175d9"
 MOTOR_SPECS = "manual.stern.star-trek-motor-specifications"
 CHASE_ROM = "rom-static.data-east.star-trek-chase"
 PA7_ROM = "rom-static.data-east.star-trek-pia2-pa7"
 SWITCH_TEST = "runtime.data-east.star-trek-switch-test"
+MARKET = placed.MARKET
+TOPIC = placed.TOPIC
+CHASE_POSTS = "human.data-east.star-trek-chase-posts"
+CHASE_POSTS_HASH = "7c0549639bc5dfd924c88e83215ff069bf459b6013870ea408e993657690d9d1"
+PORT_RUNS = "runtime.data-east.star-trek-port-runs"
 SCRIPT_CORPUS = "https://github.com/sverrewl/vpxtable_scripts"
 SCRIPT_CORPUS_PIN = "0c036bb61b4b4e8c778c37559f6795df8cd1521e"
 
@@ -77,6 +82,9 @@ SWITCH_TEST_REL = Path("data-east-star-trek-1991/follow-up-inputs/switch-test-ev
 SWITCH_TEST_HASH = "c88f4ab0e6dbc6b00e0fc049329a846fc1a4f7cc8dabf7ada0b9fa5368a7d500"
 SWITCH_TEST_SCENARIO = ROOT / "tools/harness-scenarios/data-east/trek-201-switch-test.json"
 SWITCH_TEST_SCENARIO_HASH = "bbd7d0e576ef9cd07dafc82ecd4e3fd9f0935757491786df19070e6b513f4b90"
+PORT_RUNS_REL = Path("data-east-star-trek-1991/session-20261226")
+PORT_RUNS_MANIFEST_HASH = "06a344141b23b21640f63bc89d0fa096a230741f7847f95bc45d31b6cf5eb1da"
+PORT_RUN_HASH = "347525f88800df10a505ec456691a640be5d6e93de98a10e0c13c6789b5a9162"
 MUSEUM = "https://www.arcade-museum.com/Pinball/star-trek--data"
 IPDB = "https://www.ipdb.org/machine.cgi?id=2356"
 IPDB_MANUAL = "https://www.ipdb.org/files/2356/" + FULL.name
@@ -104,7 +112,7 @@ def bulletin_id(number):
 	return f"bulletin.data-east.star-trek-{number}"
 
 CABINET_SWITCHES = {1, 3, 4, 5, 6, 7, 30, 31, 32}
-CABINET_LAMPS = {8, 15, 22, 29, 30, 31, 36}
+CABINET_LAMPS = {8, 15, 22, 29, 30, 31}
 REAR_LAMPS = {44: "Left Ramp Green", 45: "Left Million Red", 63: "Right Million Red", 64: "Right Ramp Green"}
 SWITCH_LABELS = {
 	3: "Start Button", 11: "Left Trough", 12: "Center Trough", 13: "Right Trough",
@@ -152,25 +160,11 @@ FLASH_LOCATIONS = {
 	32: "One playfield bulb and three backbox insert-panel bulbs",
 }
 FLASH_BACKBOX = {9: 1, 12: 0, 25: 0, 26: 2, 27: 2, 28: 2, 29: 2, 30: 2, 31: 3, 32: 3}
-BACKBOX_5_CONFLICT = {
-	"id": "lamp36-additional-playfield-load",
-	"path": "outputs.lamp.backbox-5.spatial",
-	"status": "unresolved",
-	"description": (
-		"Printed p. 27 draws lamp 36 in both the backbox inset and the upper-left playfield. "
-		"Its list and printed p. 49 identify a backbox lamp. The retained VPX uses lamp 36 for a "
-		"playfield red cover and glow. The documented backbox lamp is retained. Fitment and quantity "
-		"of any playfield sockets on this circuit remain unresolved. Resolution path: have an owner or "
-		"restorer run the discrete lamp 36 test and trace the circuit at both the backbox and "
-		"the lower end of the upper-left Transporter assembly."
-	),
-	"source_refs": [MANUAL, SCHEMATIC, SCRIPT],
-}
 DEVICE_NOTES = {
 	3: "The printed p. 39 parts illustration gives 090-5023-00 (22-600). The printed p. 29 PPB diagram calls the load 22-800.",
 	9: "Printed schematic: one INSERT, three PLFD.",
 	10: "PPB relay selects the B flasher branches on the shared drivers 1–8. PinMAME publishes those branches as 25–32.",
-	11: "Power-supply K-1 is normally on: public 1 drops the switched G.I. feed. The VPX GI collection approximates playfield illumination.",
+	11: "Power-supply K-1 is normally on: public 1 drops the switched G.I. feed. The playfield has 27 sockets on two 6.3 VAC feeds; which feed a socket hangs on isn't known.",
 	13: "CPU Q26 energizes the relay that switches the 28 VAC feed to the backbox motor. The cam closes switch 31 or 32 at the two optical endpoints.",
 	14: "Manual calls this coil TRANSPORTER LAUNCH. It serves the right-side vertical up-kicker.",
 	16: "CPU Q23 switches the 28 VAC feed to the separate swinging-target motor through a relay.",
@@ -321,6 +315,24 @@ def sources(photos):
 		 "sha256": SWITCH_TEST_HASH, "revision": REVISION, "acquired_at": "2026-11-20T10:36:01Z",
 		 "locator": "Production 2.01 Switch Test, public 18, 28 and 52, separate trials with bank 0 set to 0 and 1",
 		 "excerpts": [source_excerpt("upper-left-switch-test", "DMD labels and pixel digests, wiring and VPX pulse timing")]},
+		{"id": MARKET, "kind": "human_review", "uri": "external:pinmame-manuals/" + placed.FOLDERS["market"][1].as_posix() + "/sources.json",
+		 "sha256": placed.FOLDERS["market"][2], "license": "NOASSERTION", "attribution": "Sellers on the Pinside market; the listing number is in each file name",
+		 "acquired_at": "2026-12-25T23:11:57Z", "locator": "Eight pictures from five listings; the digest is that of the folder's manifest",
+		 "excerpts": [source_excerpt("photographs", "Which picture shows which machine, and what was read from it"),
+		              source_excerpt("spatial-method", "Frame, register and the part that marks each device")]},
+		{"id": TOPIC, "kind": "human_review", "uri": "external:pinmame-manuals/" + placed.FOLDERS["topic"][1].as_posix() + "/sources.json",
+		 "sha256": placed.FOLDERS["topic"][2], "license": "NOASSERTION", "attribution": "Pinside members; the post number is in each file name",
+		 "acquired_at": "2026-12-25T23:05:07Z", "locator": "Eleven pictures from forum posts; the digest is that of the folder's manifest",
+		 "excerpts": [source_excerpt("photographs", "Which picture shows which machine, and what was read from it"),
+		              source_excerpt("spatial-method", "Frame, register and the part that marks each device")]},
+		{"id": CHASE_POSTS, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/star-trek-25th-data-east-club/page/6",
+		 "sha256": CHASE_POSTS_HASH, "license": "NOASSERTION", "attribution": "Pinside members SaminVA and Patofnaud",
+		 "acquired_at": "2026-12-25T23:24:17Z", "locator": "Quoted posts on the chase tubes, retained as text; the digest is that of the retained quotations",
+		 "excerpts": [source_excerpt("chase-lamps", "One owner's bulb count, circuits and wires of the two tubes")]},
+		{"id": PORT_RUNS, "kind": "runtime_scenario", "uri": "external:pinmame-review-artifacts/" + (PORT_RUNS_REL / "runtime/trek_201/run.json").as_posix(),
+		 "sha256": PORT_RUN_HASH, "revision": REVISION, "acquired_at": "2026-12-25T23:37:40Z",
+		 "locator": "trek_201 from empty CMOS, a coin on every chute and a game start with public 37-44 watched; the runs of five other ROM sets and a control run without coins stand beside it",
+		 "excerpts": [source_excerpt("port-runs", "Seven runs, when 40-44 come on and go off")]},
 		{"id": SCRIPT, "kind": "vpx_script", "uri": "external:pinmame-vpx-sources/" + (EXTRACTION / "script.vbs").as_posix(),
 		 "sha256": SCRIPT_HASH, "revision": "vpxtool git:v0.33.3", "license": "NOASSERTION",
 		 "attribution": attribution, "acquired_at": "2026-11-20T08:29:05Z",
@@ -405,9 +417,9 @@ def inputs():
 				physical["notes"] = (
 					f"The 2.01 Switch Test prints UPPER LEFT HOLE at #{address} with this contact's wire pair. "
 					"The factory identifies the two contacts as Top (28) and Bottom (52). "
-					"The physical passage order and timing remain unmeasured."
+					"The switches sit one behind the other on the chute; the ball passes 28 first, then 52."
 				)
-				record["provenance"]["source_refs"].append(SWITCH_TEST)
+				record["provenance"]["source_refs"].extend((SWITCH_TEST, TOPIC))
 		result[address] = record
 	for address, label in ((-7, "Black Step"), (-6, "Green Forward Reverse")):
 		record = device(group, address, label, "switch", "used", CORE, SCHEMATIC)
@@ -466,7 +478,7 @@ def solenoids():
 		elif address in (9, 12):
 			physical.update(location=FLASH_LOCATIONS[address], quantity=4)
 		elif address == 11:
-			physical["location"] = "General illumination on the K-1 controlled feed"
+			physical.update(location="Playfield sockets on the K-1 controlled feeds", quantity=len(placed.ILLUMINATION))
 		else:
 			physical["location"] = "Playfield"
 		if address in (3, 8, 15):
@@ -547,18 +559,20 @@ def solenoids():
 				physical={"notes": (
 					"The chaser board has three inputs, assigned to public 37–39. The identified animation and "
 					"service paths write only those three bits. DDR initialization with a zero latch can briefly "
-					"publish 40–44 because PinMAME inverts Port B. This transition has no chaser load."
+					"publish 40–44 because PinMAME inverts Port B. Seven runs of six ROM sets show this one 15 ms pulse "
+					"at power-up and nothing else on these lines, neither on coins nor at a game start. "
+					"The transition has no chaser load."
 				)},
-				provenance=prov("validated", CORE, SCHEMATIC, CHASE_ROM),
+				provenance=prov("validated", CORE, SCHEMATIC, CHASE_ROM, PORT_RUNS),
 				spatial=no_position("unused", CORE, SCHEMATIC, CHASE_ROM),
 			)
 		result[address] = record
 	for address in range(51, 54):
 		line = address - 50
 		record = device("pinmame.output.solenoid", address, f"Ramp Chase Lights Phase {line}", "lamp", "used",
-		                CORE, MANUAL, SCHEMATIC, TRACE, CHASE_ROM, bulletin_id(34), identifier=f"lamp.ramp-chase-phase-{line}")
-		record["physical"] = {"part_number": "165-5009-01",
-		                      "notes": f"Phase {line} is a copy of {address - 14}. The chaser board fans each input out to an A/B connector pair. SB34 documents individual bulbs in tubes and an insulation revision on late production machines. The socket count remains open."}
+		                CORE, MANUAL, SCHEMATIC, TRACE, CHASE_ROM, bulletin_id(34), CHASE_POSTS, identifier=f"lamp.ramp-chase-phase-{line}")
+		record["physical"] = {"part_number": "165-5009-01", "location": "Two tubes strapped along the ramps",
+		                      "notes": f"Phase {line} is a copy of {address - 14}. The chaser board fans each input out to an A/B connector pair. Every third bulb of each of the two tubes is on the same phase. SB34 documents the tubes and an insulation revision on late production machines. The bulb count stays open: one owner who repaired the tubes counts 12 in each, which would make eight per phase, and no factory document at hand prints a count. Positions stay open too: the bulbs hang on loose wires inside the tubes, and no source gives their places."}
 		result[address] = record
 	return [result[address] for address in sorted(result)]
 
@@ -579,20 +593,21 @@ def lamps():
 		record["aliases"].append({"namespace": "manual.address", "value": str(address)})
 		record["wiring"] = matrix_wiring(row)
 		location = "Cabinet" if address in (30, 31) else "Backbox" if address in CABINET_LAMPS else "Playfield"
-		record["physical"] = {"location": location, "quantity": 2 if address == 50 else 1}
+		record["physical"] = {"location": "Back panel" if address in REAR_LAMPS else location, "quantity": 2 if address == 50 else 1}
 		if address in CABINET_LAMPS:
 			record["spatial"] = no_position("cabinet_or_service", MANUAL, SCHEMATIC)
 		if address in REAR_LAMPS:
 			record["physical"]["notes"] = (
 				f'The matrix prints "{row["label"]}". All four ROM diagnostics and the installed rear-panel lens '
 				"agree on the corrected color. The stable ID retains the original matrix wording."
+				+ (" A second photographed machine has the colors that the matrix prints." if address in (44, 45) else "")
 			)
 			record["provenance"]["source_refs"].extend((DISPLAY, REAR_PHOTO, SCRIPT))
 		if address == 36:
-			record["provenance"] = prov("conflicted", MANUAL, SCHEMATIC, SCRIPT, DISPLAY)
+			record["provenance"] = prov("validated", MANUAL, SCHEMATIC, DISPLAY, TOPIC, MARKET)
 			record["physical"] = {
-				"location": "Backbox",
-				"notes": "The documented backbox lamp has no playfield coordinate. The additional playfield callout and VPX proxy are tracked in lamp36-additional-playfield-load.",
+				"location": "Backbox insert panel and TRANSPORTER arch over the raised ramp", "quantity": 2,
+				"notes": "Two bulbs on one circuit. One stands on the backbox insert panel, as the matrix prints. The other lights SPECIAL WHEN LIT in the arch. Photographs show both on this lamp's YEL-GRN and RED-YEL wires.",
 			}
 		yield record
 
@@ -604,15 +619,15 @@ def mechanics(switches, coils):
 		("turbo-launch", "Turbo Launch", "kicker", (3,), (14, 30), "500-5406-00",
 		 "The trough serves the shooter lane. A ball closes 14 in that lane. The cabinet launch command on 30 fires coil 3 in the 2.01 start probe."),
 		("transporter-ramp", "Transporter Up/Down Ramp", "diverter", (5, 6), (36, 39, 28, 52), None,
-		 "Raise and lower drives act on a two-position ramp. Only the raised position closes switch 39. The lowered position feeds the ramp shot, and the raised position exposes the entry under it to the subway. SB32 traces intermittent failure to return down to the Ramp Up switch or a loose bobbin screw on the latch."),
+		 "Coil 5 raises the ramp against a spring until a latch holds it. The small coil 6 releases the latch and the ramp falls back. Only the raised position closes switch 39. The lowered position feeds the ramp shot, and the raised position exposes the entry under it to the subway. SB32 traces intermittent failure to return down to the Ramp Up switch or a loose bobbin screw on the latch."),
 		("upper-ramp-gate", "Upper Ramp Gate Lift", "gate", (22,), (), "515-5465-00",
 		 "A switched coil lifts the gate when energized. The manual identifies a gate-lift plate assembly and the retained script opens s22 only during output 22."),
 		("swinging-target", "Swinging Target", "motorized", (16,), (25, 29), "500-5370-00",
 		 "A relay-driven motor turns the drive cam and stud to swing the target over the center hole. Stern's later CSI manual lists motor 515-5534-00 at 22½ RPM. Switch 25 signals a target hit. Switch 29 detects a ball in the hole. The table steps hit geometry to approximate the swing."),
 		("transporter-fx", "Backbox Transporter F/X", "motorized", (13,), (31, 32), None,
-		 "The single powered cam moves a striped sliding grid across the interleaved crew and empty-room artwork. SB33 gives approximately 0.040 inch of total grid travel. Two springs bias the grid and top and bottom guides constrain its travel. The visible and hidden limits close 31 and 32 about half a cam turn apart. Only one limit may close at a time. The backbox motor runs independently of the playfield ramp and VUK. The Data East schematic shows 515-5532-00-14 on a 28 VAC feed. Stern's later CSI manual lists 500-5421-00 at 24 VAC and 3½ RPM in the Star Trek Transporter F/X row. The speed of 515-5532-00-14 remains unverified."),
+		 "The single powered cam moves a striped sliding grid across the interleaved crew and empty-room artwork. SB33 gives approximately 0.040 inch of total grid travel. Two springs bias the grid and top and bottom guides constrain its travel. The visible and hidden limits close 31 and 32 about half a cam turn apart. Only one limit may close at a time. The backbox motor runs independently of the playfield ramp and VUK. The Data East schematic shows 515-5532-00-14 on a 28 VAC feed. Stern's later CSI manual lists 500-5421-00 at 24 VAC and 3½ RPM in the Star Trek Transporter F/X row. The motor on a photographed machine is stamped RPM 4, SPEC 3191, which gives about 7.5 seconds between the limits."),
 		("subway-vuk", "Under-Playfield Chutes and Right VUK", "kicker", (14,), (27, 28, 29, 40, 52), "500-5116-05",
-		 "The left and center holes feed under-playfield chutes leading to the right VUK. Switch 40 senses a ball waiting in the VUK, and coil 14 ejects it. Upper-left switches 52 and 28 represent separate portions of the path."),
+		 "The left and center holes feed under-playfield chutes leading to the right VUK. Switch 40 senses a ball waiting in the VUK, and coil 14 ejects it. A ball from the upper left hole closes 28, 52, 29 and 40 in this order, one from the lower left hole 27, 29 and 40."),
 		("laser-kick", "Left Outlane Laser Kick", "kicker", (15,), (17,), "500-5080-00",
 		 "The left outlane switch reports the ball and the laser-kick assembly can return it up the outlane when the ROM enables the feature."),
 		("left-drop-bank", "Left Four-Bank Drop Targets", "drop_target_bank", (4,), (20, 21, 22, 23), "500-5437-02",
@@ -632,16 +647,18 @@ def mechanics(switches, coils):
 		mechanism = {
 			"id": "mech." + key, "label": label, "kind": kind, "behavior": behavior,
 			"actuators": [coils[n]["id"] for n in outputs], "sensors": [switches[n]["id"] for n in sensors],
-			"provenance": prov("observed", MANUAL, SCHEMATIC, SCRIPT),
+			"provenance": prov("validated", MANUAL, SCHEMATIC, SCRIPT),
 		}
 		if part:
 			mechanism["assembly_part_number"] = part
 		if key == "transporter-ramp":
 			mechanism["provenance"]["source_refs"].append(bulletin_id(32))
+		if key in ("transporter-ramp", "subway-vuk"):
+			mechanism["provenance"]["source_refs"].append(TOPIC)
 		if key in ("swinging-target", "transporter-fx"):
 			mechanism["provenance"]["source_refs"].append(MOTOR_SPECS)
 		if key == "transporter-fx":
-			mechanism["provenance"]["source_refs"].append(bulletin_id(33))
+			mechanism["provenance"]["source_refs"].extend((bulletin_id(33), MARKET))
 			mechanism["positions"] = [
 				{"id": "crew-visible", "label": "Crew visible / TOP", "sensors": [switches[31]["id"]]},
 				{"id": "crew-gone", "label": "Crew gone / BOT", "sensors": [switches[32]["id"]]},
@@ -676,13 +693,7 @@ def locations(data, drawings, devices):
 		placements = []
 		for index, point in enumerate(measurements, 1):
 			from_table = "object" in point
-			if "texture" in point:
-				if point["texture"] != "images/Playfield.png":
-					raise ValueError(f"unknown playfield texture: {point['texture']}")
-				px, py = point["pixel"]
-				x, y = px / 1992, py / 4295
-				refs = (TABLE, SLING_PHOTO, SLING_BOARD, MANUAL)
-			elif from_table:
+			if from_table:
 				x, y = normalized(point["xy"])
 				refs = (TABLE, SCRIPT, MANUAL)
 			else:
@@ -718,17 +729,16 @@ def build():
 	] + flipper_column_relationships(
 		flip_swno=FLIP_SWNO, matrix_ids={n: switches[n]["id"] for n in FLIP_SWNO}, refs=(CORE,),
 	)
-	identity = dict(seed["machine"], playfield={"width": BOUNDS[2], "height": BOUNDS[3], "units": "vpx",
-	                                           "provenance": prov("observed", TABLE)})
+	identity = dict(seed["machine"])
 	definition = {
 		"format": "pinmame-machine-definition", "schema_version": 2, "machine": identity,
 		"controller": {"platform": "pinmame.dataeast", "inversion_applied_by_emulator": True, "hardware_generation": "0x2000"},
 		"coverage": {
 			"status": "partial",
-			"missing": ["output_semantics", "mechanism_behavior", "spatial_placement", "unresolved_conflicts"],
+			"missing": ["spatial_placement"],
 			"dimensions": {"catalog_identity": "validated", "address_enumeration": "validated",
-			               "semantic_naming": "observed", "physical_wiring": "observed", "mechanisms": "observed",
-			               "variant_coverage": "validated", "recreation_knowledge": "observed", "spatial_placement": "observed"},
+			               "semantic_naming": "validated", "physical_wiring": "observed", "mechanisms": "validated",
+			               "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "observed"},
 		},
 		"drivers": seed["drivers"], "inputs": switch_list, "outputs": coil_list + lamp_list,
 		"displays": [{"id": "display.dmd", "label": "128 × 16 Backbox DMD", "kind": "dmd",
@@ -736,17 +746,15 @@ def build():
 		              "spatial": no_position("cabinet_or_service", CORE, SCHEMATIC),
 		              "provenance": prov("validated", CORE, SCHEMATIC, TRACE, DISPLAY)}],
 		"mechanisms": list(mechanics(switches, coils)), "relationships": relationships, "sources": sources(seed["photos"]),
-		"knowledge": {"path": KNOWLEDGE.relative_to(ROOT).as_posix(), "status": "partial"},
-		"conflicts": [BACKBOX_5_CONFLICT],
+		"knowledge": {"path": KNOWLEDGE.relative_to(ROOT).as_posix(), "status": "complete"},
+		"conflicts": [],
 	}
+	placed.apply(definition, ROOT)
 	return definition, seed
 
 
 def artifacts():
 	definition, seed = build()
-	records = definition["inputs"] + definition["outputs"] + definition["displays"]
-	unlocated = [r["id"] for r in records if "spatial" not in r]
-	located = [r for r in records if r.get("spatial", {}).get("status") == "observed"]
 	flashers = {}
 	for record in definition["outputs"]:
 		if record["kind"] != "flasher":
@@ -754,53 +762,30 @@ def artifacts():
 		address = record["binding"]["device"]
 		backbox = FLASH_BACKBOX[address]
 		quantity = record["physical"]["quantity"]
-		placed = len(record.get("spatial", {}).get("placements", []))
-		outstanding = quantity - backbox - placed
+		located = len(record["spatial"]["placements"])
+		outstanding = quantity - backbox - located
 		if outstanding < 0:
 			raise ValueError(f"More playfield placements than fitted emitters: {record['id']}")
 		flashers[record["id"]] = {"address": address, "total_bulbs": quantity, "backbox_bulbs": backbox,
-		                         "placed_playfield_bulbs": placed, "unplaced_playfield_bulbs": outstanding}
-	report = {
-		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE,
-		"decision": "partial", "bounds": list(BOUNDS),
-		"transform": "x = raw_x / 952, y = raw_y / 2162, player view with y=0 at rear. Round to six decimals.",
-		"extraction": {"source": VPX.as_posix(), "sha256": VPX_HASH, "tool": "vpxtool git:v0.33.3",
-		               "manifest": (EXTRACTION / "manifest.json").as_posix(), "manifest_sha256": EXTRACTION_HASH,
-		               "file_count": 813, "total_bytes": 68562091},
-		"evidence": seed["placements"],
-		"drawings": seed["drawings"], "drawing_transforms": drawing_fits(seed["drawings"]),
-		"photo_references": seed["photos"],
-		"flasher_inventory": flashers, "conflicts": definition["conflicts"],
-		"located_devices": len(located), "unlocated_devices": unlocated, "blockers": seed["blockers"],
-	}
-	report_text = [
-		"# Star Trek (Data East 1991) spatial evidence", "",
-		"Coverage stays **partial**. Placement status is observed throughout.", "",
-		f"{len(located)} devices have coordinates. {len(unlocated)} have no spatial disposition.", "",
-		"The JSON report records each measurement, its object, drawing or texture locator, and the VPX extraction identity. "
-		"Each drawing has its own affine fit from independently read pixel controls. The largest allowed "
-		"leave-one-out residual is 0.04 normalized. Measurements near the edges or on the under-apron end extrapolate "
-		"the controls. All drawing readings and projections are approximate.", "",
-		"Four slingshot switch placements project aperture centers from the 1992 × 4295 VPX playfield texture. "
-		"The original-machine photo and bare-board reproduction photo identify the matching bores. "
-		"The coordinates represent where the blades enter the playfield plane.", "",
-		"## Remaining placement work", "",
-		*(f"- {paragraph}" for paragraph in seed["blockers"]), "",
-		"Lamp 36 has a documented backbox lamp and a disputed additional playfield callout. Its playfield placement and total bulb count remain open.", "",
-		"## Flasher bulb accounting", "",
+		                         "placed_playfield_bulbs": located, "unplaced_playfield_bulbs": outstanding}
+	report = placed.report(definition, ROOT)
+	report.update(
+		observed_readings=seed["placements"], drawings=seed["drawings"], drawing_transforms=drawing_fits(seed["drawings"]),
+		photo_references=seed["photos"], flasher_inventory=flashers,
+	)
+	report_text = placed.report_markdown(report) + "\n".join([
+		"", "## Flasher bulb accounting", "",
 		"The backbox counts are physical lamps on the same circuit. They are exempt from playfield coordinates. Rear-panel bulbs over the playfield count as playfield placements.", "",
 		"| Public output | Total bulbs | Backbox | Playfield located | Playfield pending |",
 		"| --- | --- | --- | --- | --- |",
 		*(f"| {r['address']} | {r['total_bulbs']} | {r['backbox_bulbs']} | {r['placed_playfield_bulbs']} | {r['unplaced_playfield_bulbs']} |"
 		  for r in flashers.values()), "",
-		"## Devices without coordinates or a spatial exemption", "",
-		*(f"- `{name}`" for name in unlocated), "",
-	]
+	])
 	knowledge = "\n".join(seed["knowledge"]) + "\n"
 	return {
 		TARGET: canonical_bytes(definition), KNOWLEDGE: knowledge.encode("utf-8"),
 		REPORT.with_suffix(".json"): canonical_bytes(report),
-		REPORT.with_suffix(".md"): "\n".join(report_text).encode("utf-8"),
+		REPORT.with_suffix(".md"): report_text.encode("utf-8"),
 	}
 
 
@@ -814,8 +799,6 @@ def verify_vpx(root):
 	if file_sha256(root / VPX) != VPX_HASH or file_sha256(extracted / "script.vbs") != SCRIPT_HASH:
 		raise ValueError("Unexpected Star Trek VPX or script bytes")
 	bounds = load_json(extracted / "gamedata.json")
-	if bounds["image"].lower() != "playfield" or file_sha256(extracted / "images/Playfield.png") != SLING_TEXTURE_HASH:
-		raise ValueError("Star Trek slingshot contact texture changed")
 	if tuple(bounds[k] for k in ("left", "top", "right", "bottom")) != BOUNDS:
 		raise ValueError("Unexpected Star Trek VPX bounds")
 	seed = load_json(SEED)

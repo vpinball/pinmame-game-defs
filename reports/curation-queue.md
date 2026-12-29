@@ -221,7 +221,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 215 | 1991 | The Party Zone (Conventional Flippers) | Bally | partial | 88% |
 | 216 | 1991 | Batman | Data East | partial | 63% |
 | 217 | 1991 | Checkpoint | Data East | partial | 19% |
-| 218 | 1991 | Star Trek | Data East | partial | 75% |
+| 218 | 1991 | Star Trek | Data East | partial | 94% |
 | 219 | 1991 | Teenage Mutant Ninja Turtles | Data East | partial | 19% |
 | 220 | 1991 | Amazon Hunt III | Gottlieb | partial | 13% |
 | 221 | 1991 | Cactus Jack's | Gottlieb | partial | 13% |

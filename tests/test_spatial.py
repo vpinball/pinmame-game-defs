@@ -830,7 +830,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# GoldenEye's later manual revision settles its bulb types, removing one.
 		# Guns N' Roses' settled upper flipper coil removes one.
 		# NBA's settled pop-bumper sides remove one.
-		self.assertEqual(25, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# Data East Star Trek's second bulb on lamp 36 is found, removing one.
+		self.assertEqual(24, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.

@@ -1,0 +1,47 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "trek_201",
+  "notes": "Fresh empty CMOS, three balls in the trough. A press of the credit button without a coin, with the chase and printer port at public 37-44 watched.",
+  "watch_switches": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball on 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball on 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball on 13"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 10,
+      "label": "credit button"
+    }
+  ]
+}

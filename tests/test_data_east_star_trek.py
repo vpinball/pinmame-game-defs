@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from build_external_evidence_manifest import check_manifest
 import curate_data_east_star_trek as curator
+import star_trek_1991_spatial as spatial
 
 
 class DataEastStarTrekTests(unittest.TestCase):
@@ -65,7 +66,7 @@ class DataEastStarTrekTests(unittest.TestCase):
 		for address in range(40, 45):
 			output = self.solenoids[address]
 			self.assertEqual((output["kind"], output["availability"]), ("virtual", "unused"))
-			self.assertIn(curator.CHASE_ROM, output["provenance"]["source_refs"])
+			self.assertLessEqual({curator.CHASE_ROM, curator.PORT_RUNS}, set(output["provenance"]["source_refs"]))
 		for address, label, previous_slug in (
 			(44, "Left Ramp Green", "left-ramp-red"),
 			(45, "Left Million Red", "left-million-green"),
@@ -92,33 +93,105 @@ class DataEastStarTrekTests(unittest.TestCase):
 	def test_physical_quantities_and_partial_gate(self):
 		self.assertEqual(self.solenoids[11]["kind"], "gi")
 		self.assertEqual(self.solenoids[13]["kind"], "motor")
-		self.assertEqual(self.lamps[36]["spatial"]["reason"], "cabinet_or_service")
-		self.assertEqual(self.lamps[36]["provenance"]["status"], "conflicted")
-		self.assertNotIn("quantity", self.lamps[36]["physical"])
-		self.assertEqual(self.definition["conflicts"][0]["id"], "lamp36-additional-playfield-load")
+		self.assertEqual((self.lamps[36]["provenance"]["status"], self.lamps[36]["physical"]["quantity"]), ("validated", 2))
+		self.assertEqual(len(self.lamps[36]["spatial"]["placements"]), 1)
+		self.assertEqual((self.lamps[36]["wiring"]["drive_wire"], self.lamps[36]["wiring"]["return_wire"]), ("YEL-GRN", "RED-YEL"))
+		self.assertEqual(self.definition["conflicts"], [])
 		self.assertEqual(self.lamps[50]["physical"]["quantity"], 2)
 		self.assertEqual(len(self.lamps[50]["spatial"]["placements"]), 2)
 		self.assertEqual(self.solenoids[25]["physical"]["quantity"], 4)
-		self.assertLess(len(self.solenoids[25]["spatial"]["placements"]), 4)
+		self.assertEqual(len(self.solenoids[25]["spatial"]["placements"]), 4)
+		# The slingshots' contacts keep the earlier texture reads within the register's error.
 		for address, pixels in ((19, [(403, 3077), (468, 3261)]), (51, [(1419, 3076), (1355, 3260)])):
 			switch = self.switches[address]
 			self.assertEqual(switch["physical"]["quantity"], 2)
-			placements = switch["spatial"]["placements"]
-			self.assertEqual([(p["x"], p["y"]) for p in placements],
-			                 [(round(x / 1992, 6), round(y / 4295, 6)) for x, y in pixels])
-			for placement in placements:
-				self.assertEqual(placement["role"], "sensor")
-				self.assertIn(curator.SLING_PHOTO, placement["provenance"]["source_refs"])
+			for placement, (x, y) in zip(switch["spatial"]["placements"], pixels, strict=True):
+				self.assertAlmostEqual(placement["x"], x / 1992, delta=0.003)
+				self.assertAlmostEqual(placement["y"], y / 4295, delta=0.003)
+				self.assertEqual((placement["role"], placement["provenance"]["status"]), ("sensor", "validated"))
 				self.assertIn(curator.SLING_BOARD, placement["provenance"]["source_refs"])
+			self.assertEqual(curator.SLING_PHOTO in switch["spatial"]["placements"][0]["provenance"]["source_refs"], address == 51)
 		self.assertEqual(self.definition["coverage"]["status"], "partial")
-		self.assertIn("spatial_placement", self.definition["coverage"]["missing"])
-		self.assertIn("unresolved_conflicts", self.definition["coverage"]["missing"])
+		self.assertEqual(self.definition["coverage"]["missing"], ["spatial_placement"])
+		self.assertEqual({m["provenance"]["status"] for m in self.definition["mechanisms"]}, {"validated"})
 		report = json.loads(curator.artifacts()[curator.REPORT.with_suffix(".json")])
 		inventory = report["flasher_inventory"]
-		self.assertEqual(inventory["flasher.circuit-1b"]["unplaced_playfield_bulbs"], 2)
+		self.assertEqual({row["unplaced_playfield_bulbs"] for row in inventory.values()}, {0})
 		self.assertEqual(inventory["flasher.circuit-7b"]["backbox_bulbs"], 3)
 		for row in inventory.values():
 			self.assertEqual(row["total_bulbs"], row["backbox_bulbs"] + row["placed_playfield_bulbs"] + row["unplaced_playfield_bulbs"])
+
+	def test_placements_and_what_stays_open(self):
+		devices = {("switch", n): d for n, d in self.switches.items()} | {("solenoid", n): d for n, d in self.solenoids.items()} | {("lamp", n): d for n, d in self.lamps.items()}
+		status = {key: d["spatial"]["status"] for key, d in devices.items() if "spatial" in d}
+		self.assertEqual({key for key in devices if key not in status}, {("solenoid", n) for n in spatial.CHASE})
+		self.assertEqual({key for key, value in status.items() if value == "observed"}, set(spatial.OPEN) | set(spatial.UNSETTLED))
+		for key in {**spatial.OPEN, **spatial.UNSETTLED}:
+			self.assertIn("Position not confirmed", devices[key]["physical"]["notes"])
+		for number in spatial.CHASE:
+			self.assertNotIn("quantity", devices["solenoid", number]["physical"])
+			self.assertIn("The bulb count stays open", devices["solenoid", number]["physical"]["notes"])
+			self.assertIn("Positions stay open", devices["solenoid", number]["physical"]["notes"])
+		ids = [p["id"] for d in devices.values() for p in d.get("spatial", {}).get("placements", [])]
+		self.assertEqual(len(ids), len(set(ids)))
+		gi = devices["solenoid", 11]
+		self.assertEqual([p["id"] for p in gi["spatial"]["placements"]], [f"gi.general-illumination.p{n}" for n in range(1, 29) if n != 20])
+		self.assertEqual(gi["physical"]["quantity"], 27)
+		statuses = {n: [p["provenance"]["status"] for p in devices["solenoid", n]["spatial"]["placements"]] for n in (9, 12)}
+		self.assertEqual(statuses, {9: ["observed", "observed", "validated"], 12: ["observed", "observed", "validated", "validated"]})
+
+	def test_crystal_bank_rests_on_the_lamp_drawing_alone(self):
+		points = spatial.crystals(ROOT)
+		self.assertEqual(set(points), set(range(53, 62)))
+		for number, point in points.items():
+			lamp = self.lamps[number]
+			place, = lamp["spatial"]["placements"]
+			self.assertEqual((place["x"], place["y"], place["provenance"]["status"]), (point["x"], point["y"], "validated"))
+			self.assertEqual(place["provenance"]["source_refs"], [spatial.MANUAL, spatial.TABLE])
+			self.assertIn("rests on that one drawing alone", lamp["physical"]["notes"])
+		rows = [[points[n] for n in row] for row in ((53, 54), (55, 56, 57), (58, 59, 60, 61))]
+		for row in rows:
+			self.assertEqual([p["x"] for p in row], sorted(p["x"] for p in row))
+			self.assertLess(max(p["y"] for p in row) - min(p["y"] for p in row), 0.002)
+		report = json.loads(curator.REPORT.with_suffix(".json").read_bytes())
+		self.assertEqual(len(report["one_drawing_alone"]["placements"]), 9)
+
+	def test_ball_order_on_the_chutes(self):
+		mechanism, = [m for m in self.definition["mechanisms"] if m["id"] == "mech.subway-vuk"]
+		self.assertIn("28, 52, 29 and 40", mechanism["behavior"])
+		self.assertIn("passes 28 first, then 52", self.switches[52]["physical"]["notes"])
+
+	def test_port_runs_when_configured(self):
+		root = os.getenv("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("Review evidence root is not configured")
+		directory = Path(root) / curator.PORT_RUNS_REL
+		self.assertEqual(check_manifest(directory, curator.DRIVER), curator.PORT_RUNS_MANIFEST_HASH)
+		self.assertEqual(file_sha256(directory / "runtime/trek_201/run.json"), curator.PORT_RUN_HASH)
+		excerpt = (curator.EXCERPTS / "port-runs.md").read_text(encoding="utf-8")
+		runs = sorted((directory / "runtime").glob("*/run.json"))
+		self.assertEqual(len(runs), 7)
+		for path in runs:
+			trace = json.loads(path.read_bytes())
+			self.assertIsNone(trace["failure"])
+			self.assertIn(file_sha256(path), excerpt)
+			name = path.parent.name.removeprefix("trek_")
+			scenario = "star-trek-" + ("201-no-coin" if name == "201-nocoin" else name + "-coins") + ".json"
+			self.assertEqual(trace["scenario"]["sha256"], file_sha256(ROOT / "tools/harness-scenarios/data-east" / scenario))
+			moves = [e for e in trace["events"] if e["event"] == "solenoid"]
+			for line in range(40, 45):
+				self.assertEqual([e["state"] for e in moves if e["number"] == line], [1, 0])
+				self.assertLess(max(e["time_s"] for e in moves if e["number"] == line), 0.2)
+			# The trough serves a ball only when a coin was counted.
+			self.assertEqual(any(e["number"] == 2 for e in moves), "nocoin" not in name)
+
+	def test_retained_pictures_when_configured(self):
+		roots = {name: os.getenv(name) for name in ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")}
+		if not all(roots.values()):
+			self.skipTest("Evidence roots are not configured")
+		spatial.verify_external(ROOT, lambda name: Path(roots[name]))
+		posts = Path(roots["PINMAME_MANUALS_ROOT"]) / spatial.FOLDERS["chase"][1] / "posts.txt"
+		self.assertEqual(file_sha256(posts), curator.CHASE_POSTS_HASH)
 
 	def test_retained_vpx_source_when_configured(self):
 		root = os.getenv("PINMAME_VPX_SOURCES_ROOT")

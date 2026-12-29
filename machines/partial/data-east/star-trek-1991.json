@@ -1,17 +1,5 @@
 {
-  "conflicts": [
-    {
-      "description": "Printed p. 27 draws lamp 36 in both the backbox inset and the upper-left playfield. Its list and printed p. 49 identify a backbox lamp. The retained VPX uses lamp 36 for a playfield red cover and glow. The documented backbox lamp is retained. Fitment and quantity of any playfield sockets on this circuit remain unresolved. Resolution path: have an owner or restorer run the discrete lamp 36 test and trace the circuit at both the backbox and the lower end of the upper-left Transporter assembly.",
-      "id": "lamp36-additional-playfield-load",
-      "path": "outputs.lamp.backbox-5.spatial",
-      "source_refs": [
-        "manual.data-east.star-trek.operations",
-        "manual.data-east.star-trek.schematics",
-        "vpx-script.data-east.star-trek-0.9"
-      ],
-      "status": "unresolved"
-    }
-  ],
+  "conflicts": [],
   "controller": {
     "hardware_generation": "0x2000",
     "inversion_applied_by_emulator": true,
@@ -21,18 +9,15 @@
     "dimensions": {
       "address_enumeration": "validated",
       "catalog_identity": "validated",
-      "mechanisms": "observed",
+      "mechanisms": "validated",
       "physical_wiring": "observed",
-      "recreation_knowledge": "observed",
-      "semantic_naming": "observed",
+      "recreation_knowledge": "validated",
+      "semantic_naming": "validated",
       "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
     "missing": [
-      "output_semantics",
-      "mechanism_behavior",
-      "spatial_placement",
-      "unresolved_conflicts"
+      "spatial_placement"
     ],
     "status": "partial"
   },
@@ -747,6 +732,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position not confirmed: the place is the front left end of the trough's opening, where the drained ball comes to rest. The body of the switch was read on two undersides 0.07 apart, at 0.604, 0.967 and at 0.673, 0.939, so the switch may be mounted differently. Resolution path: a photograph of another machine's underside, front end, square on, with the board's front corners in view.",
         "part_number": "180-5011-00"
       },
       "provenance": {
@@ -764,15 +750,16 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
                 "manual.data-east.star-trek.operations"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.445193,
-            "y": 0.960169
+            "x": 0.479,
+            "y": 0.975
           }
         ],
         "status": "observed"
@@ -812,6 +799,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the body of the switch under the board, on the trough's plate. Position not confirmed: the two undersides that show the switch put it 0.014 apart, but it lies outside the parts of the board that they are fitted to, and one of them has no controls to prove a fit over that distance. Resolution path: a photograph of another machine's underside, front end, square on, with the board's front corners in view.",
         "part_number": "180-5009-00"
       },
       "provenance": {
@@ -821,6 +809,27 @@
           "pinmame.core.46e1a01a"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.left-trough.p1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
+                "manual.data-east.star-trek.operations"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.753,
+            "y": 0.926
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "drive_connection": "CN8-2",
@@ -857,6 +866,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the body of the switch under the board, on the trough's plate. Position extrapolated from photographs of two boards that agree within 0.0095 (under-1-front: 0.1048 beyond its controls, 13 controls held out over 0.3622, worst error 0.0178; under-3: 0.1327 beyond its controls, 6 controls held out over 0.2896, worst error 0.0158).",
         "part_number": "180-5009-00"
       },
       "provenance": {
@@ -864,6 +874,27 @@
           "manual.data-east.star-trek.operations",
           "manual.data-east.star-trek.schematics",
           "pinmame.core.46e1a01a"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.center-trough.p1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
+                "manual.data-east.star-trek.operations"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.756,
+            "y": 0.895
+          }
         ],
         "status": "validated"
       },
@@ -902,6 +933,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the body of the switch under the board, on its own bracket beside the trough. Position not confirmed: the two undersides that show the switch put it 0.020 apart, but it lies outside the parts of the board that they are fitted to, and one of them has no controls to prove a fit over that distance. Resolution path: a photograph of another machine's underside, front end, square on, with the board's front corners in view.",
         "part_number": "180-5010-00"
       },
       "provenance": {
@@ -911,6 +943,27 @@
           "pinmame.core.46e1a01a"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.right-trough.p1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
+                "manual.data-east.star-trek.operations"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.799,
+            "y": 0.934
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "drive_connection": "CN8-2",
@@ -946,6 +999,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the slot at the foot of the shooter lane, in which the switch's wire stands. Position extrapolated from photographs of two boards that agree within 0.003 (new-board-top: 0.1447 beyond its controls, 24 controls held out over 0.3239, worst error 0.0069; old-board-top: 0.1466 beyond its controls, 24 controls held out over 0.3239, worst error 0.0062).",
         "part_number": "180-5053-00"
       },
       "provenance": {
@@ -963,18 +1017,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
                 "manual.data-east.star-trek.operations"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.94519,
-            "y": 0.913724
+            "x": 0.932,
+            "y": 0.893
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-2",
@@ -1102,6 +1157,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the slot in the board in which the rollover's wire stands. Position extrapolated from photographs of two boards that agree within 0.0026 (new-board-top: 0.0624 beyond its controls, 14 controls held out over 0.1358, worst error 0.0102; old-board-top: 0.0603 beyond its controls, 12 controls held out over 0.1228, worst error 0.0117).",
         "part_number": "500-5142-00"
       },
       "provenance": {
@@ -1119,18 +1175,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.050973,
-            "y": 0.798421
+            "x": 0.052,
+            "y": 0.817
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-3",
@@ -1166,6 +1223,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the slot in the board in which the rollover's wire stands.",
         "part_number": "500-5142-00"
       },
       "provenance": {
@@ -1183,18 +1241,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.122189,
-            "y": 0.735601
+            "x": 0.123,
+            "y": 0.736
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-3",
@@ -1230,6 +1289,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the two openings in the board behind the rubber, through which the contacts' blades reach up.",
         "part_number": "180-5054-00",
         "quantity": 2
       },
@@ -1248,35 +1308,37 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "human.data-east.star-trek-sling-blades",
-                "human.data-east.star-trek-sling-apertures",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
+                "manual.data-east.star-trek.operations",
+                "human.data-east.star-trek-sling-apertures"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.202309,
-            "y": 0.716414
+            "x": 0.203,
+            "y": 0.717
           },
           {
             "id": "switch.left-slingshot.p2",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "human.data-east.star-trek-sling-blades",
-                "human.data-east.star-trek-sling-apertures",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
+                "manual.data-east.star-trek.operations",
+                "human.data-east.star-trek-sling-apertures"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.23494,
-            "y": 0.759255
+            "x": 0.237,
+            "y": 0.759
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-3",
@@ -1312,6 +1374,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the table's drop target, over the target's quarter of the bank's opening in the board.",
         "part_number": "180-5092-00"
       },
       "provenance": {
@@ -1329,10 +1392,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1340,7 +1404,7 @@
             "y": 0.576001
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-3",
@@ -1376,6 +1440,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the table's drop target, over the target's quarter of the bank's opening in the board.",
         "part_number": "180-5092-00"
       },
       "provenance": {
@@ -1393,10 +1458,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1404,7 +1470,7 @@
             "y": 0.545516
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-3",
@@ -1440,6 +1506,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the table's drop target, over the target's quarter of the bank's opening in the board.",
         "part_number": "180-5092-00"
       },
       "provenance": {
@@ -1457,10 +1524,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1468,7 +1536,7 @@
             "y": 0.520299
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-3",
@@ -1504,6 +1572,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the table's drop target, over the target's quarter of the bank's opening in the board.",
         "part_number": "180-5092-00"
       },
       "provenance": {
@@ -1521,10 +1590,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1532,7 +1602,7 @@
             "y": 0.489846
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-3",
@@ -1568,6 +1638,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the rounded foot of the centre opening, through which the standup target reaches up.",
         "part_number": "500-5336-08"
       },
       "provenance": {
@@ -1584,18 +1655,20 @@
             "id": "switch.left-stand-up-target.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.375939,
-            "y": 0.434061
+            "x": 0.364,
+            "y": 0.436
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-3",
@@ -1631,6 +1704,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the middle of the target's sweep, at the front edge of its opening.",
         "part_number": "180-5081-08"
       },
       "provenance": {
@@ -1648,10 +1722,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1659,7 +1734,7 @@
             "y": 0.426078
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-4",
@@ -1695,6 +1770,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the rounded foot of the centre opening, through which the standup target reaches up.",
         "part_number": "500-5336-08"
       },
       "provenance": {
@@ -1711,18 +1787,20 @@
             "id": "switch.right-stand-up-target.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.571799,
-            "y": 0.433165
+            "x": 0.58,
+            "y": 0.436
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-4",
@@ -1758,6 +1836,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the ball's opening in the board; the switch sits on the chute below it.",
         "part_number": "180-5057-00"
       },
       "provenance": {
@@ -1775,18 +1854,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.064933,
-            "y": 0.345711
+            "x": 0.062,
+            "y": 0.346
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-4",
@@ -1822,7 +1902,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "The 2.01 Switch Test prints UPPER LEFT HOLE at #28 with this contact's wire pair. The factory identifies the two contacts as Top (28) and Bottom (52). The physical passage order and timing remain unmeasured.",
+        "notes": "The 2.01 Switch Test prints UPPER LEFT HOLE at #28 with this contact's wire pair. The factory identifies the two contacts as Top (28) and Bottom (52). The switches sit one behind the other on the chute; the ball passes 28 first, then 52. Position: the ball's opening in the board; the switch sits on the chute below it.",
         "part_number": "180-5057-00"
       },
       "provenance": {
@@ -1830,7 +1910,8 @@
           "manual.data-east.star-trek.operations",
           "manual.data-east.star-trek.schematics",
           "pinmame.core.46e1a01a",
-          "runtime.data-east.star-trek-switch-test"
+          "runtime.data-east.star-trek-switch-test",
+          "photos.data-east.star-trek.topic"
         ],
         "status": "validated"
       },
@@ -1840,18 +1921,20 @@
             "id": "switch.upper-left-hole-top.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.146338,
-            "y": 0.12271
+            "x": 0.127,
+            "y": 0.113
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-4",
@@ -1887,6 +1970,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the ball's opening in the board; the switch sits on the chute below it.",
         "part_number": "180-5057-00"
       },
       "provenance": {
@@ -1904,10 +1988,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1915,7 +2000,7 @@
             "y": 0.404707
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-4",
@@ -2117,6 +2202,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the jet bumper's centre.",
         "part_number": "180-5015-00"
       },
       "provenance": {
@@ -2134,10 +2220,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2145,7 +2232,7 @@
             "y": 0.230701
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-5",
@@ -2181,6 +2268,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the jet bumper's centre.",
         "part_number": "180-5015-00"
       },
       "provenance": {
@@ -2198,10 +2286,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2209,7 +2298,7 @@
             "y": 0.332339
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-5",
@@ -2245,6 +2334,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the jet bumper's centre.",
         "part_number": "180-5015-00"
       },
       "provenance": {
@@ -2262,10 +2352,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2273,7 +2364,7 @@
             "y": 0.248035
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-5",
@@ -2309,6 +2400,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position not confirmed: it is the table's gate on the ramp, and no photograph or drawing at hand measures the switch. Resolution path: photographs of the ramp's switch bracket from two sides with flat parts of the board around it in view.",
         "part_number": "500-5382-00"
       },
       "provenance": {
@@ -2373,6 +2465,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position not confirmed: it is the table's gate on the ramp, and no photograph or drawing at hand measures the switch. Resolution path: photographs of the ramp's switch bracket from two sides with flat parts of the board around it in view.",
         "part_number": "500-5382-00"
       },
       "provenance": {
@@ -2437,6 +2530,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position not confirmed: it is the table's gate on the ramp, and no photograph or drawing at hand measures the switch. Resolution path: photographs of the ramp's switch bracket from two sides with flat parts of the board around it in view.",
         "part_number": "500-5382-00"
       },
       "provenance": {
@@ -2501,6 +2595,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the square opening at the left edge of the board, under which both ramp coils, the latch and the Ramp Up switch hang on one bracket. Position extrapolated from photographs of two boards that agree within 0.0025 (new-board-top: 0.0047 beyond its controls, 2 controls held out over 0.0273, worst error 0.0037; old-board-top: 0.0068 beyond its controls, 2 controls held out over 0.0273, worst error 0.0048).",
         "part_number": "180-5010-00"
       },
       "provenance": {
@@ -2517,18 +2612,20 @@
             "id": "switch.transporter-ramp-up-limit.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.1284,
-            "y": 0.174015
+            "x": 0.039,
+            "y": 0.176
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-5",
@@ -2564,6 +2661,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the ball's opening in the board; the coil and the switch hang below it.",
         "part_number": "180-5064-00"
       },
       "provenance": {
@@ -2581,18 +2679,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.852971,
-            "y": 0.436832
+            "x": 0.842,
+            "y": 0.435
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-5",
@@ -2628,6 +2727,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the slot in the board in which the rollover's wire stands.",
         "part_number": "515-5138-00"
       },
       "provenance": {
@@ -2645,18 +2745,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.372899,
-            "y": 0.135176
+            "x": 0.372,
+            "y": 0.133
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-7",
@@ -2692,6 +2793,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the slot in the board in which the rollover's wire stands.",
         "part_number": "515-5138-00"
       },
       "provenance": {
@@ -2709,18 +2811,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.482143,
-            "y": 0.136332
+            "x": 0.482,
+            "y": 0.133
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-7",
@@ -2756,6 +2859,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the slot in the board in which the rollover's wire stands.",
         "part_number": "515-5138-00"
       },
       "provenance": {
@@ -2773,18 +2877,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.598214,
-            "y": 0.136563
+            "x": 0.594,
+            "y": 0.133
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-7",
@@ -2820,6 +2925,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the table's drop target, over the target's quarter of the bank's opening in the board.",
         "part_number": "180-5092-00"
       },
       "provenance": {
@@ -2837,10 +2943,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2848,7 +2955,7 @@
             "y": 0.487562
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-7",
@@ -2884,6 +2991,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the table's drop target, over the target's quarter of the bank's opening in the board.",
         "part_number": "180-5092-00"
       },
       "provenance": {
@@ -2901,10 +3009,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2912,7 +3021,7 @@
             "y": 0.515766
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-7",
@@ -2948,6 +3057,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the table's drop target, over the target's quarter of the bank's opening in the board.",
         "part_number": "180-5092-00"
       },
       "provenance": {
@@ -2965,10 +3075,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2976,7 +3087,7 @@
             "y": 0.544248
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-7",
@@ -3012,6 +3123,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the table's drop target, over the target's quarter of the bank's opening in the board.",
         "part_number": "180-5092-00"
       },
       "provenance": {
@@ -3029,10 +3141,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3040,7 +3153,7 @@
             "y": 0.574899
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-7",
@@ -3076,6 +3189,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the slot in the board in which the rollover's wire stands.",
         "part_number": "515-5138-00"
       },
       "provenance": {
@@ -3093,18 +3207,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.907164,
-            "y": 0.099939
+            "x": 0.908,
+            "y": 0.1
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-7",
@@ -3140,6 +3255,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the slot in the board in which the rollover's wire stands. Position extrapolated from photographs of two boards that agree within 0.0015 (new-board-top: 0.0355 beyond its controls, 7 controls held out over 0.0767, worst error 0.0023; old-board-top: 0.0346 beyond its controls, 6 controls held out over 0.0693, worst error 0.0027).",
         "part_number": "500-5142-00"
       },
       "provenance": {
@@ -3157,18 +3273,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.852189,
-            "y": 0.771687
+            "x": 0.852,
+            "y": 0.773
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-8",
@@ -3204,6 +3321,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the slot in the board in which the rollover's wire stands.",
         "part_number": "500-5142-00"
       },
       "provenance": {
@@ -3221,18 +3339,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.78617,
-            "y": 0.74051
+            "x": 0.786,
+            "y": 0.742
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-8",
@@ -3268,6 +3387,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the two openings in the board behind the rubber, through which the contacts' blades reach up.",
         "part_number": "180-5054-00",
         "quantity": 2
       },
@@ -3286,35 +3406,39 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
+                "manual.data-east.star-trek.operations",
                 "human.data-east.star-trek-sling-blades",
-                "human.data-east.star-trek-sling-apertures",
-                "manual.data-east.star-trek.operations"
+                "human.data-east.star-trek-sling-apertures"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.712349,
-            "y": 0.716182
+            "x": 0.714,
+            "y": 0.716
           },
           {
             "id": "switch.right-slingshot.p2",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
+                "manual.data-east.star-trek.operations",
                 "human.data-east.star-trek-sling-blades",
-                "human.data-east.star-trek-sling-apertures",
-                "manual.data-east.star-trek.operations"
+                "human.data-east.star-trek-sling-apertures"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.680221,
-            "y": 0.759022
+            "x": 0.68,
+            "y": 0.759
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN8-8",
@@ -3350,7 +3474,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "The 2.01 Switch Test prints UPPER LEFT HOLE at #52 with this contact's wire pair. The factory identifies the two contacts as Top (28) and Bottom (52). The physical passage order and timing remain unmeasured.",
+        "notes": "The 2.01 Switch Test prints UPPER LEFT HOLE at #52 with this contact's wire pair. The factory identifies the two contacts as Top (28) and Bottom (52). The switches sit one behind the other on the chute; the ball passes 28 first, then 52. Position not confirmed: the place is the switch drawing's number. A photograph of the underside shows the switch on the chute in front of switch 28 but no part that fixes its place. Resolution path: an underside photograph of the rear left corner with the harness lifted.",
         "part_number": "180-5057-00"
       },
       "provenance": {
@@ -3358,7 +3482,8 @@
           "manual.data-east.star-trek.operations",
           "manual.data-east.star-trek.schematics",
           "pinmame.core.46e1a01a",
-          "runtime.data-east.star-trek-switch-test"
+          "runtime.data-east.star-trek-switch-test",
+          "photos.data-east.star-trek.topic"
         ],
         "status": "validated"
       },
@@ -4260,7 +4385,7 @@
   ],
   "knowledge": {
     "path": "knowledge/data-east/star-trek-1991.md",
-    "status": "partial"
+    "status": "complete"
   },
   "machine": {
     "id": "data-east.star-trek.1991",
@@ -4271,15 +4396,15 @@
     "name": "Star Trek",
     "opdb_id": "G42qQ-MLn3y",
     "playfield": {
-      "height": 2162,
+      "height": 2162.0,
       "provenance": {
         "source_refs": [
           "vpx-table.data-east.star-trek-0.9"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "units": "vpx",
-      "width": 952
+      "width": 952.0
     },
     "year": 1991
   },
@@ -4300,7 +4425,7 @@
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.outhole",
@@ -4324,7 +4449,7 @@
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.shooter-lane",
@@ -4336,7 +4461,7 @@
         "coil.transporter-ramp-raise",
         "coil.transporter-ramp-lower"
       ],
-      "behavior": "Raise and lower drives act on a two-position ramp. Only the raised position closes switch 39. The lowered position feeds the ramp shot, and the raised position exposes the entry under it to the subway. SB32 traces intermittent failure to return down to the Ramp Up switch or a loose bobbin screw on the latch.",
+      "behavior": "Coil 5 raises the ramp against a spring until a latch holds it. The small coil 6 releases the latch and the ramp falls back. Only the raised position closes switch 39. The lowered position feeds the ramp shot, and the raised position exposes the entry under it to the subway. SB32 traces intermittent failure to return down to the Ramp Up switch or a loose bobbin screw on the latch.",
       "id": "mech.transporter-ramp",
       "kind": "diverter",
       "label": "Transporter Up/Down Ramp",
@@ -4345,9 +4470,10 @@
           "manual.data-east.star-trek.operations",
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9",
-          "bulletin.data-east.star-trek-32"
+          "bulletin.data-east.star-trek-32",
+          "photos.data-east.star-trek.topic"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.enter-left-ramp",
@@ -4371,7 +4497,7 @@
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": []
     },
@@ -4391,7 +4517,7 @@
           "vpx-script.data-east.star-trek-0.9",
           "manual.stern.star-trek-motor-specifications"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.moving-target",
@@ -4402,7 +4528,7 @@
       "actuators": [
         "motor.backbox-transporter-motor"
       ],
-      "behavior": "The single powered cam moves a striped sliding grid across the interleaved crew and empty-room artwork. SB33 gives approximately 0.040 inch of total grid travel. Two springs bias the grid and top and bottom guides constrain its travel. The visible and hidden limits close 31 and 32 about half a cam turn apart. Only one limit may close at a time. The backbox motor runs independently of the playfield ramp and VUK. The Data East schematic shows 515-5532-00-14 on a 28 VAC feed. Stern's later CSI manual lists 500-5421-00 at 24 VAC and 3½ RPM in the Star Trek Transporter F/X row. The speed of 515-5532-00-14 remains unverified.",
+      "behavior": "The single powered cam moves a striped sliding grid across the interleaved crew and empty-room artwork. SB33 gives approximately 0.040 inch of total grid travel. Two springs bias the grid and top and bottom guides constrain its travel. The visible and hidden limits close 31 and 32 about half a cam turn apart. Only one limit may close at a time. The backbox motor runs independently of the playfield ramp and VUK. The Data East schematic shows 515-5532-00-14 on a 28 VAC feed. Stern's later CSI manual lists 500-5421-00 at 24 VAC and 3½ RPM in the Star Trek Transporter F/X row. The motor on a photographed machine is stamped RPM 4, SPEC 3191, which gives about 7.5 seconds between the limits.",
       "id": "mech.transporter-fx",
       "kind": "motorized",
       "label": "Backbox Transporter F/X",
@@ -4428,9 +4554,10 @@
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9",
           "manual.stern.star-trek-motor-specifications",
-          "bulletin.data-east.star-trek-33"
+          "bulletin.data-east.star-trek-33",
+          "photos.data-east.star-trek.market"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.transporter-crew-visible",
@@ -4442,7 +4569,7 @@
         "coil.right-vuk-eject"
       ],
       "assembly_part_number": "500-5116-05",
-      "behavior": "The left and center holes feed under-playfield chutes leading to the right VUK. Switch 40 senses a ball waiting in the VUK, and coil 14 ejects it. Upper-left switches 52 and 28 represent separate portions of the path.",
+      "behavior": "The left and center holes feed under-playfield chutes leading to the right VUK. Switch 40 senses a ball waiting in the VUK, and coil 14 ejects it. A ball from the upper left hole closes 28, 52, 29 and 40 in this order, one from the lower left hole 27, 29 and 40.",
       "id": "mech.subway-vuk",
       "kind": "kicker",
       "label": "Under-Playfield Chutes and Right VUK",
@@ -4450,9 +4577,10 @@
         "source_refs": [
           "manual.data-east.star-trek.operations",
           "manual.data-east.star-trek.schematics",
-          "vpx-script.data-east.star-trek-0.9"
+          "vpx-script.data-east.star-trek-0.9",
+          "photos.data-east.star-trek.topic"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.lower-left-hole",
@@ -4477,7 +4605,7 @@
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.left-outlane"
@@ -4498,7 +4626,7 @@
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.left-bottom-drop-target",
@@ -4522,7 +4650,7 @@
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.right-top-drop-target",
@@ -4546,7 +4674,7 @@
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.flipper-column-84"
@@ -4567,7 +4695,7 @@
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.flipper-column-82"
@@ -4588,7 +4716,7 @@
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.left-turbo-bumper"
@@ -4609,7 +4737,7 @@
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.center-turbo-bumper"
@@ -4630,7 +4758,7 @@
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.right-turbo-bumper"
@@ -4651,7 +4779,7 @@
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.left-slingshot"
@@ -4672,7 +4800,7 @@
           "manual.data-east.star-trek.schematics",
           "vpx-script.data-east.star-trek-0.9"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.right-slingshot"
@@ -4701,6 +4829,7 @@
       "label": "Outhole Kicker",
       "physical": {
         "location": "Playfield",
+        "notes": "Position not confirmed: the place is the front left end of the trough's opening, where the drained ball comes to rest; the coil drawing prints the number near it and draws no coil. Resolution path: a photograph of another machine's underside, front end, square on, with the board's front corners in view.",
         "part_number": "23-840"
       },
       "provenance": {
@@ -4717,15 +4846,16 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
                 "manual.data-east.star-trek.operations"
               ],
               "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.445193,
-            "y": 0.960169
+            "x": 0.479,
+            "y": 0.975
           }
         ],
         "status": "observed"
@@ -4762,6 +4892,7 @@
       "label": "Trough Eject",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the upper right end of the trough's opening, into which the coil's lever kicks. Position extrapolated from photographs of two boards that agree within 0.0007 (new-board-top: 0.0988 beyond its controls, 21 controls held out over 0.2162, worst error 0.0076; old-board-top: 0.0988 beyond its controls, 21 controls held out over 0.2162, worst error 0.0065).",
         "part_number": "23-840"
       },
       "provenance": {
@@ -4778,18 +4909,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
                 "manual.data-east.star-trek.operations"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.867531,
-            "y": 0.896384
+            "x": 0.865,
+            "y": 0.875
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU / PPB",
@@ -4823,7 +4955,7 @@
       "label": "Turbo Ball Launch",
       "physical": {
         "location": "Playfield",
-        "notes": "The printed p. 39 parts illustration gives 090-5023-00 (22-600). The printed p. 29 PPB diagram calls the load 22-800.",
+        "notes": "The printed p. 39 parts illustration gives 090-5023-00 (22-600). The printed p. 29 PPB diagram calls the load 22-800. Position: the slot at the foot of the shooter lane, where the plunger strikes the ball. Position extrapolated from photographs of two boards that agree within 0.003 (new-board-top: 0.1447 beyond its controls, 24 controls held out over 0.3239, worst error 0.0069; old-board-top: 0.1466 beyond its controls, 24 controls held out over 0.3239, worst error 0.0062).",
         "part_number": "090-5023-00"
       },
       "provenance": {
@@ -4841,18 +4973,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
                 "manual.data-east.star-trek.operations"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.94519,
-            "y": 0.913724
+            "x": 0.932,
+            "y": 0.893
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU / PPB",
@@ -4886,6 +5019,7 @@
       "label": "Left Drop Target Reset",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the middle of the opening of the bank that the coil lifts; the coil itself hangs below the board.",
         "part_number": "23-800"
       },
       "provenance": {
@@ -4901,18 +5035,20 @@
             "id": "coil.left-drop-target-reset.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.07194,
-            "y": 0.558833
+            "x": 0.086,
+            "y": 0.534
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU / PPB",
@@ -4946,6 +5082,7 @@
       "label": "Transporter Ramp Raise",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the square opening at the left edge of the board, under which both ramp coils, the latch and the Ramp Up switch hang on one bracket. Position extrapolated from photographs of two boards that agree within 0.0025 (new-board-top: 0.0047 beyond its controls, 2 controls held out over 0.0273, worst error 0.0037; old-board-top: 0.0068 beyond its controls, 2 controls held out over 0.0273, worst error 0.0048).",
         "part_number": "23-840"
       },
       "provenance": {
@@ -4961,18 +5098,20 @@
             "id": "coil.transporter-ramp-raise.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.193219,
-            "y": 0.178417
+            "x": 0.039,
+            "y": 0.176
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU / PPB",
@@ -5006,6 +5145,7 @@
       "label": "Transporter Ramp Lower",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the square opening at the left edge of the board, under which both ramp coils, the latch and the Ramp Up switch hang on one bracket. Position extrapolated from photographs of two boards that agree within 0.0025 (new-board-top: 0.0047 beyond its controls, 2 controls held out over 0.0273, worst error 0.0037; old-board-top: 0.0068 beyond its controls, 2 controls held out over 0.0273, worst error 0.0048).",
         "part_number": "31-1800"
       },
       "provenance": {
@@ -5021,18 +5161,20 @@
             "id": "coil.transporter-ramp-lower.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.086495,
-            "y": 0.176385
+            "x": 0.039,
+            "y": 0.176
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU / PPB",
@@ -5066,6 +5208,7 @@
       "label": "Right Drop Target Reset",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the middle of the opening of the bank that the coil lifts; the coil itself hangs below the board.",
         "part_number": "23-800"
       },
       "provenance": {
@@ -5081,18 +5224,20 @@
             "id": "coil.right-drop-target-reset.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.821263,
-            "y": 0.570969
+            "x": 0.852,
+            "y": 0.532
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU / PPB",
@@ -5180,7 +5325,7 @@
       "label": "Flasher Circuit 09",
       "physical": {
         "location": "Three playfield bulbs and one backbox insert-panel bulb",
-        "notes": "Printed schematic: one INSERT, three PLFD.",
+        "notes": "Printed schematic: one INSERT, three PLFD. Position: the window that the third bulb shares with lamp 51; the first two stand behind the swinging target. Position not confirmed: the bulbs 1 and 2 stand behind the swinging target, and only the coil drawing's two numbers mark their places. Resolution path: a photograph of the opening with the crystal bank removed.",
         "quantity": 4
       },
       "provenance": {
@@ -5224,15 +5369,17 @@
             "id": "flasher.flasher-circuit-09.p3",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.46755,
-            "y": 0.537582
+            "x": 0.469,
+            "y": 0.543
           }
         ],
         "status": "observed"
@@ -5313,8 +5460,9 @@
       "kind": "gi",
       "label": "General Illumination",
       "physical": {
-        "location": "General illumination on the K-1 controlled feed",
-        "notes": "Power-supply K-1 is normally on: public 1 drops the switched G.I. feed. The VPX GI collection approximates playfield illumination."
+        "location": "Playfield sockets on the K-1 controlled feeds",
+        "notes": "Power-supply K-1 is normally on: public 1 drops the switched G.I. feed. The playfield has 27 sockets on two 6.3 VAC feeds; which feed a socket hangs on isn't known. Position: the 27 playfield bulbs that the relay switches, each its socket's hole in the board. The relay is on the power supply board. The number 20 is withdrawn: its place is a hole for cables. Position extrapolated from photographs of two boards that agree within 0.0004 (new-board-top: 0.0007 beyond its controls, 2 controls held out over 0.0587, worst error 0.0044; old-board-top: 0.0007 beyond its controls, 2 controls held out over 0.0587, worst error 0.0047). Position extrapolated from photographs of two boards that agree within 0.001 (new-board-top: 0.0006 beyond its controls, 2 controls held out over 0.0056, worst error 0.0018; old-board-top: 0.0016 beyond its controls, 2 controls held out over 0.0056, worst error 0.0022). Position extrapolated from photographs of two boards that agree within 0.0019 (new-board-top: 0.0011 beyond its controls, 2 controls held out over 0.0627, worst error 0.0088; old-board-top: 0.0011 beyond its controls, 2 controls held out over 0.0627, worst error 0.0105). Position extrapolated from photographs of two boards that agree within 0.0021 (new-board-top: 0.0056 beyond its controls, 5 controls held out over 0.0183, worst error 0.0047; old-board-top: 0.0056 beyond its controls, 5 controls held out over 0.0183, worst error 0.0059). Position extrapolated from photographs of two boards that agree within 0.0018 (new-board-top: 0.0714 beyond its controls, 5 controls held out over 0.1546, worst error 0.0069; old-board-top: 0.0732 beyond its controls, 5 controls held out over 0.1546, worst error 0.008). Position extrapolated from photographs of two boards that agree within 0.0013 (new-board-top: 0.0289 beyond its controls, 2 controls held out over 0.0814, worst error 0.0021; old-board-top: 0.0277 beyond its controls, 2 controls held out over 0.0814, worst error 0.0024).",
+        "quantity": 27
       },
       "provenance": {
         "source_refs": [
@@ -5330,393 +5478,422 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.215734,
-            "y": 0.77079
+            "x": 0.219,
+            "y": 0.771
           },
           {
             "id": "gi.general-illumination.p2",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.694121,
-            "y": 0.771074
+            "x": 0.696,
+            "y": 0.771
           },
           {
             "id": "gi.general-illumination.p3",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.848203,
-            "y": 0.632726
+            "x": 0.852,
+            "y": 0.634
           },
           {
             "id": "gi.general-illumination.p4",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.034752,
-            "y": 0.608468
+            "x": 0.037,
+            "y": 0.61
           },
           {
             "id": "gi.general-illumination.p5",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.027865,
-            "y": 0.507644
+            "x": 0.032,
+            "y": 0.508
           },
           {
             "id": "gi.general-illumination.p6",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.757389,
-            "y": 0.810589
+            "x": 0.758,
+            "y": 0.811
           },
           {
             "id": "gi.general-illumination.p7",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.8878,
-            "y": 0.510297
+            "x": 0.887,
+            "y": 0.511
           },
           {
             "id": "gi.general-illumination.p8",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.884356,
-            "y": 0.565257
+            "x": 0.886,
+            "y": 0.565
           },
           {
             "id": "gi.general-illumination.p9",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.033891,
-            "y": 0.564499
+            "x": 0.034,
+            "y": 0.566
           },
           {
             "id": "gi.general-illumination.p10",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.0227,
-            "y": 0.45799
+            "x": 0.027,
+            "y": 0.459
           },
           {
             "id": "gi.general-illumination.p11",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.034752,
-            "y": 0.301448
+            "x": 0.037,
+            "y": 0.304
           },
           {
             "id": "gi.general-illumination.p12",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.69326,
-            "y": 0.207826
+            "x": 0.726,
+            "y": 0.211
           },
           {
             "id": "gi.general-illumination.p13",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.755237,
-            "y": 0.158551
+            "x": 0.761,
+            "y": 0.16
           },
           {
             "id": "gi.general-illumination.p14",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.785365,
-            "y": 0.122164
+            "x": 0.787,
+            "y": 0.125
           },
           {
             "id": "gi.general-illumination.p15",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.960106,
-            "y": 0.070994
+            "x": 0.963,
+            "y": 0.072
           },
           {
             "id": "gi.general-illumination.p16",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.200024,
-            "y": 0.106244
+            "x": 0.201,
+            "y": 0.108
           },
           {
             "id": "gi.general-illumination.p17",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.147301,
-            "y": 0.808883
+            "x": 0.148,
+            "y": 0.81
           },
           {
             "id": "gi.general-illumination.p18",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.048524,
-            "y": 0.109655
+            "x": 0.052,
+            "y": 0.111
           },
           {
             "id": "gi.general-illumination.p19",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.046803,
-            "y": 0.074405
-          },
-          {
-            "id": "gi.general-illumination.p20",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.09845,
-            "y": 0.060381
+            "x": 0.049,
+            "y": 0.076
           },
           {
             "id": "gi.general-illumination.p21",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.733502,
-            "y": 0.709102
+            "x": 0.735,
+            "y": 0.71
           },
           {
             "id": "gi.general-illumination.p22",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.176352,
-            "y": 0.707396
+            "x": 0.179,
+            "y": 0.708
           },
           {
             "id": "gi.general-illumination.p23",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.317774,
-            "y": 0.132641
+            "x": 0.319,
+            "y": 0.133
           },
           {
             "id": "gi.general-illumination.p24",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.428296,
-            "y": 0.133666
+            "x": 0.429,
+            "y": 0.134
           },
           {
             "id": "gi.general-illumination.p25",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.539399,
-            "y": 0.134947
+            "x": 0.542,
+            "y": 0.135
           },
           {
             "id": "gi.general-illumination.p26",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.649921,
-            "y": 0.134178
+            "x": 0.652,
+            "y": 0.135
+          },
+          {
+            "id": "gi.general-illumination.p27",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.703,
+            "y": 0.139
+          },
+          {
+            "id": "gi.general-illumination.p28",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.725,
+            "y": 0.111
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU",
@@ -5746,6 +5923,7 @@
       "label": "Flasher Circuit 12",
       "physical": {
         "location": "Two playfield bulbs and two rear playfield back-panel bulbs",
+        "notes": "Position: the two round windows in the lane under the Transporter ramp; the other two bulbs stand on the back panel. Position not confirmed: the bulbs 1 and 2 stand on the upright back panel, and only the coil drawing's two numbers mark their places along it. Resolution path: a straight view of the back panel, and a second machine that agrees within 0.02.",
         "quantity": 4
       },
       "provenance": {
@@ -5789,29 +5967,33 @@
             "id": "flasher.flasher-circuit-12.p3",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.168247,
-            "y": 0.203528
+            "x": 0.115,
+            "y": 0.201
           },
           {
             "id": "flasher.flasher-circuit-12.p4",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.172795,
-            "y": 0.253721
+            "x": 0.118,
+            "y": 0.258
           }
         ],
         "status": "observed"
@@ -5893,7 +6075,7 @@
       "label": "Right VUK Eject",
       "physical": {
         "location": "Playfield",
-        "notes": "Manual calls this coil TRANSPORTER LAUNCH. It serves the right-side vertical up-kicker."
+        "notes": "Manual calls this coil TRANSPORTER LAUNCH. It serves the right-side vertical up-kicker. Position: the ball's opening in the board; the coil and the switch hang below it."
       },
       "provenance": {
         "source_refs": [
@@ -5909,18 +6091,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.852971,
-            "y": 0.436832
+            "x": 0.842,
+            "y": 0.435
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU",
@@ -5950,6 +6133,7 @@
       "label": "Laser Kickback",
       "physical": {
         "location": "Playfield",
+        "notes": "Position not confirmed: it is the table's plunger. A photograph shows the coil above the board at the left front, but no part around it fixes its place. Resolution path: a photograph from above with the apron off.",
         "part_number": "090-5001-01"
       },
       "provenance": {
@@ -6008,7 +6192,7 @@
       "label": "Swinging Target Motor",
       "physical": {
         "location": "Playfield",
-        "notes": "CPU Q23 switches the 28 VAC feed to the separate swinging-target motor through a relay.",
+        "notes": "CPU Q23 switches the 28 VAC feed to the separate swinging-target motor through a relay. Position: the middle of the target's sweep, at the front edge of its opening; the motor hangs below it.",
         "part_number": "515-5534-00"
       },
       "provenance": {
@@ -6025,10 +6209,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6036,7 +6221,7 @@
             "y": 0.426078
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU",
@@ -6066,6 +6251,7 @@
       "label": "Left Turbo Bumper",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the jet bumper's centre.",
         "part_number": "23-800"
       },
       "provenance": {
@@ -6082,10 +6268,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6093,7 +6280,7 @@
             "y": 0.230701
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU",
@@ -6125,6 +6312,7 @@
       "label": "Center Turbo Bumper",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the jet bumper's centre.",
         "part_number": "23-800"
       },
       "provenance": {
@@ -6141,10 +6329,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6152,7 +6341,7 @@
             "y": 0.332339
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU",
@@ -6184,6 +6373,7 @@
       "label": "Right Turbo Bumper",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the jet bumper's centre.",
         "part_number": "23-800"
       },
       "provenance": {
@@ -6200,10 +6390,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6211,7 +6402,7 @@
             "y": 0.248035
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU",
@@ -6243,6 +6434,7 @@
       "label": "Left Slingshot",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the opening of the kicker arm in the board.",
         "part_number": "23-800"
       },
       "provenance": {
@@ -6259,18 +6451,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
                 "manual.data-east.star-trek.operations"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.218542,
-            "y": 0.734536
+            "x": 0.215,
+            "y": 0.735
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU",
@@ -6302,6 +6495,7 @@
       "label": "Right Slingshot",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the opening of the kicker arm in the board.",
         "part_number": "23-800"
       },
       "provenance": {
@@ -6318,18 +6512,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
                 "manual.data-east.star-trek.operations"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.695812,
-            "y": 0.742066
+            "x": 0.7,
+            "y": 0.738
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU",
@@ -6361,7 +6556,7 @@
       "label": "Upper Ramp Gate Lift",
       "physical": {
         "location": "Playfield",
-        "notes": "Manual auxiliary table: Gate (See Schematic). The VPX opens s22 from this output.",
+        "notes": "Manual auxiliary table: Gate (See Schematic). The VPX opens s22 from this output. Position not confirmed: it is the table's gate. Resolution path: a photograph of the gate and its coil with the plastics removed.",
         "part_number": "31-1800"
       },
       "provenance": {
@@ -6485,6 +6680,7 @@
       "label": "Flasher Circuit 1B",
       "physical": {
         "location": "Four playfield bulbs",
+        "notes": "Position: the windows of the ship's two engines, which the first two bulbs share with lamps 41 and 42, and the two sockets on the lamp board below the ship's body.",
         "quantity": 4
       },
       "provenance": {
@@ -6500,32 +6696,68 @@
             "id": "flasher.circuit-1b.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.440574,
-            "y": 0.753484
+            "x": 0.401,
+            "y": 0.757
           },
           {
             "id": "flasher.circuit-1b.p2",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.503272,
-            "y": 0.755743
+            "x": 0.542,
+            "y": 0.757
+          },
+          {
+            "id": "flasher.circuit-1b.p3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
+                "manual.data-east.star-trek.operations"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.432,
+            "y": 0.684
+          },
+          {
+            "id": "flasher.circuit-1b.p4",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
+                "manual.data-east.star-trek.operations"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.509,
+            "y": 0.684
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU / PPB",
@@ -6561,6 +6793,7 @@
       "label": "Flasher Circuit 2B",
       "physical": {
         "location": "Two ramp bulbs and two backbox insert-panel bulbs",
+        "notes": "Position not confirmed: the places are the table's domes, which stand on the raised ramps; the coil drawing prints the circuit's number beside them only. Resolution path: photographs of the domes from two sides on one machine. The lamp drawing draws a plain circle for the right one at 0.870, 0.399, which is 0.06 from the table's dome.",
         "quantity": 4
       },
       "provenance": {
@@ -6639,6 +6872,7 @@
       "label": "Flasher Circuit 3B",
       "physical": {
         "location": "Two playfield bulbs and two backbox insert-panel bulbs",
+        "notes": "Position: the holes of the two bulbs under the right ramp.",
         "quantity": 4
       },
       "provenance": {
@@ -6654,32 +6888,36 @@
             "id": "flasher.circuit-3b.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.80709,
-            "y": 0.180511
+            "x": 0.827,
+            "y": 0.173
           },
           {
             "id": "flasher.circuit-3b.p2",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.780551,
-            "y": 0.253566
+            "x": 0.771,
+            "y": 0.254
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU / PPB",
@@ -6715,6 +6953,7 @@
       "label": "Flasher Circuit 4B",
       "physical": {
         "location": "Two playfield bulbs and two backbox insert-panel bulbs",
+        "notes": "Position: the holes of the two bulbs under the right ramp.",
         "quantity": 4
       },
       "provenance": {
@@ -6730,32 +6969,36 @@
             "id": "flasher.circuit-4b.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.824667,
-            "y": 0.142467
+            "x": 0.86,
+            "y": 0.131
           },
           {
             "id": "flasher.circuit-4b.p2",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.802313,
-            "y": 0.215601
+            "x": 0.799,
+            "y": 0.214
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU / PPB",
@@ -6791,6 +7034,7 @@
       "label": "Flasher Circuit 5B",
       "physical": {
         "location": "Two ramp bulbs and two backbox insert-panel bulbs",
+        "notes": "Position not confirmed: the places are the table's domes, which stand on the raised ramps; the coil drawing prints the circuit's number beside them only. Resolution path: photographs of the domes from two sides on one machine.",
         "quantity": 4
       },
       "provenance": {
@@ -6869,6 +7113,7 @@
       "label": "Flasher Circuit 6B",
       "physical": {
         "location": "Two ramp bulbs and two backbox insert-panel bulbs",
+        "notes": "Position not confirmed: the places are the table's domes, which stand on the raised ramps; the coil drawing prints the circuit's number beside them only. Resolution path: photographs of the domes from two sides on one machine.",
         "quantity": 4
       },
       "provenance": {
@@ -6947,6 +7192,7 @@
       "label": "Flasher Circuit 7B",
       "physical": {
         "location": "One playfield bulb and three backbox insert-panel bulbs",
+        "notes": "Position: the window that the bulb shares with lamp 6.",
         "quantity": 4
       },
       "provenance": {
@@ -6962,18 +7208,20 @@
             "id": "flasher.circuit-7b.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.268566,
-            "y": 0.563643
+            "x": 0.25,
+            "y": 0.574
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU / PPB",
@@ -7009,6 +7257,7 @@
       "label": "Flasher Circuit 8B",
       "physical": {
         "location": "One playfield bulb and three backbox insert-panel bulbs",
+        "notes": "Position: the window that the bulb shares with lamp 23.",
         "quantity": 4
       },
       "provenance": {
@@ -7024,18 +7273,20 @@
             "id": "flasher.circuit-8b.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.666327,
-            "y": 0.569085
+            "x": 0.687,
+            "y": 0.574
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU / PPB",
@@ -7290,13 +7541,14 @@
       "kind": "virtual",
       "label": "Auxiliary PIA Line 40",
       "physical": {
-        "notes": "The chaser board has three inputs, assigned to public 37–39. The identified animation and service paths write only those three bits. DDR initialization with a zero latch can briefly publish 40–44 because PinMAME inverts Port B. This transition has no chaser load."
+        "notes": "The chaser board has three inputs, assigned to public 37–39. The identified animation and service paths write only those three bits. DDR initialization with a zero latch can briefly publish 40–44 because PinMAME inverts Port B. Seven runs of six ROM sets show this one 15 ms pulse at power-up and nothing else on these lines, neither on coins nor at a game start. The transition has no chaser load."
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.46e1a01a",
           "manual.data-east.star-trek.schematics",
-          "rom-static.data-east.star-trek-chase"
+          "rom-static.data-east.star-trek-chase",
+          "runtime.data-east.star-trek-port-runs"
         ],
         "status": "validated"
       },
@@ -7329,13 +7581,14 @@
       "kind": "virtual",
       "label": "Auxiliary PIA Line 41",
       "physical": {
-        "notes": "The chaser board has three inputs, assigned to public 37–39. The identified animation and service paths write only those three bits. DDR initialization with a zero latch can briefly publish 40–44 because PinMAME inverts Port B. This transition has no chaser load."
+        "notes": "The chaser board has three inputs, assigned to public 37–39. The identified animation and service paths write only those three bits. DDR initialization with a zero latch can briefly publish 40–44 because PinMAME inverts Port B. Seven runs of six ROM sets show this one 15 ms pulse at power-up and nothing else on these lines, neither on coins nor at a game start. The transition has no chaser load."
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.46e1a01a",
           "manual.data-east.star-trek.schematics",
-          "rom-static.data-east.star-trek-chase"
+          "rom-static.data-east.star-trek-chase",
+          "runtime.data-east.star-trek-port-runs"
         ],
         "status": "validated"
       },
@@ -7368,13 +7621,14 @@
       "kind": "virtual",
       "label": "Auxiliary PIA Line 42",
       "physical": {
-        "notes": "The chaser board has three inputs, assigned to public 37–39. The identified animation and service paths write only those three bits. DDR initialization with a zero latch can briefly publish 40–44 because PinMAME inverts Port B. This transition has no chaser load."
+        "notes": "The chaser board has three inputs, assigned to public 37–39. The identified animation and service paths write only those three bits. DDR initialization with a zero latch can briefly publish 40–44 because PinMAME inverts Port B. Seven runs of six ROM sets show this one 15 ms pulse at power-up and nothing else on these lines, neither on coins nor at a game start. The transition has no chaser load."
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.46e1a01a",
           "manual.data-east.star-trek.schematics",
-          "rom-static.data-east.star-trek-chase"
+          "rom-static.data-east.star-trek-chase",
+          "runtime.data-east.star-trek-port-runs"
         ],
         "status": "validated"
       },
@@ -7407,13 +7661,14 @@
       "kind": "virtual",
       "label": "Auxiliary PIA Line 43",
       "physical": {
-        "notes": "The chaser board has three inputs, assigned to public 37–39. The identified animation and service paths write only those three bits. DDR initialization with a zero latch can briefly publish 40–44 because PinMAME inverts Port B. This transition has no chaser load."
+        "notes": "The chaser board has three inputs, assigned to public 37–39. The identified animation and service paths write only those three bits. DDR initialization with a zero latch can briefly publish 40–44 because PinMAME inverts Port B. Seven runs of six ROM sets show this one 15 ms pulse at power-up and nothing else on these lines, neither on coins nor at a game start. The transition has no chaser load."
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.46e1a01a",
           "manual.data-east.star-trek.schematics",
-          "rom-static.data-east.star-trek-chase"
+          "rom-static.data-east.star-trek-chase",
+          "runtime.data-east.star-trek-port-runs"
         ],
         "status": "validated"
       },
@@ -7446,13 +7701,14 @@
       "kind": "virtual",
       "label": "Auxiliary PIA Line 44",
       "physical": {
-        "notes": "The chaser board has three inputs, assigned to public 37–39. The identified animation and service paths write only those three bits. DDR initialization with a zero latch can briefly publish 40–44 because PinMAME inverts Port B. This transition has no chaser load."
+        "notes": "The chaser board has three inputs, assigned to public 37–39. The identified animation and service paths write only those three bits. DDR initialization with a zero latch can briefly publish 40–44 because PinMAME inverts Port B. Seven runs of six ROM sets show this one 15 ms pulse at power-up and nothing else on these lines, neither on coins nor at a game start. The transition has no chaser load."
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.46e1a01a",
           "manual.data-east.star-trek.schematics",
-          "rom-static.data-east.star-trek-chase"
+          "rom-static.data-east.star-trek-chase",
+          "runtime.data-east.star-trek-port-runs"
         ],
         "status": "validated"
       },
@@ -7518,7 +7774,7 @@
       "label": "Right Flipper",
       "physical": {
         "location": "Playfield",
-        "notes": "The public state is synthetic. The factory flipper board drives the physical coil.",
+        "notes": "The public state is synthetic. The factory flipper board drives the physical coil. Position: the flipper's pivot. Position extrapolated from photographs of two boards that agree within 0.0009 (new-board-top: 0.0069 beyond its controls, 2 controls held out over 0.04, worst error 0.006; old-board-top: 0.0071 beyond its controls, 2 controls held out over 0.04, worst error 0.0049).",
         "part_number": "23-1100"
       },
       "provenance": {
@@ -7536,10 +7792,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -7547,7 +7804,7 @@
             "y": 0.854541
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -7599,7 +7856,7 @@
       "label": "Left Flipper",
       "physical": {
         "location": "Playfield",
-        "notes": "The public state is synthetic. The factory flipper board drives the physical coil.",
+        "notes": "The public state is synthetic. The factory flipper board drives the physical coil. Position: the flipper's pivot. Position extrapolated from photographs of two boards that agree within 0.0016 (new-board-top: 0.0032 beyond its controls, 2 controls held out over 0.0587, worst error 0.0058; old-board-top: 0.0037 beyond its controls, 2 controls held out over 0.0587, worst error 0.0048).",
         "part_number": "23-1100"
       },
       "provenance": {
@@ -7617,10 +7874,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -7628,7 +7886,7 @@
             "y": 0.853262
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -7711,7 +7969,8 @@
       "kind": "lamp",
       "label": "Ramp Chase Lights Phase 1",
       "physical": {
-        "notes": "Phase 1 is a copy of 37. The chaser board fans each input out to an A/B connector pair. SB34 documents individual bulbs in tubes and an insulation revision on late production machines. The socket count remains open.",
+        "location": "Two tubes strapped along the ramps",
+        "notes": "Phase 1 is a copy of 37. The chaser board fans each input out to an A/B connector pair. Every third bulb of each of the two tubes is on the same phase. SB34 documents the tubes and an insulation revision on late production machines. The bulb count stays open: one owner who repaired the tubes counts 12 in each, which would make eight per phase, and no factory document at hand prints a count. Positions stay open too: the bulbs hang on loose wires inside the tubes, and no source gives their places.",
         "part_number": "165-5009-01"
       },
       "provenance": {
@@ -7721,7 +7980,8 @@
           "manual.data-east.star-trek.schematics",
           "runtime.data-east.trek-201-start",
           "rom-static.data-east.star-trek-chase",
-          "bulletin.data-east.star-trek-34"
+          "bulletin.data-east.star-trek-34",
+          "human.data-east.star-trek-chase-posts"
         ],
         "status": "validated"
       }
@@ -7742,7 +8002,8 @@
       "kind": "lamp",
       "label": "Ramp Chase Lights Phase 2",
       "physical": {
-        "notes": "Phase 2 is a copy of 38. The chaser board fans each input out to an A/B connector pair. SB34 documents individual bulbs in tubes and an insulation revision on late production machines. The socket count remains open.",
+        "location": "Two tubes strapped along the ramps",
+        "notes": "Phase 2 is a copy of 38. The chaser board fans each input out to an A/B connector pair. Every third bulb of each of the two tubes is on the same phase. SB34 documents the tubes and an insulation revision on late production machines. The bulb count stays open: one owner who repaired the tubes counts 12 in each, which would make eight per phase, and no factory document at hand prints a count. Positions stay open too: the bulbs hang on loose wires inside the tubes, and no source gives their places.",
         "part_number": "165-5009-01"
       },
       "provenance": {
@@ -7752,7 +8013,8 @@
           "manual.data-east.star-trek.schematics",
           "runtime.data-east.trek-201-start",
           "rom-static.data-east.star-trek-chase",
-          "bulletin.data-east.star-trek-34"
+          "bulletin.data-east.star-trek-34",
+          "human.data-east.star-trek-chase-posts"
         ],
         "status": "validated"
       }
@@ -7773,7 +8035,8 @@
       "kind": "lamp",
       "label": "Ramp Chase Lights Phase 3",
       "physical": {
-        "notes": "Phase 3 is a copy of 39. The chaser board fans each input out to an A/B connector pair. SB34 documents individual bulbs in tubes and an insulation revision on late production machines. The socket count remains open.",
+        "location": "Two tubes strapped along the ramps",
+        "notes": "Phase 3 is a copy of 39. The chaser board fans each input out to an A/B connector pair. Every third bulb of each of the two tubes is on the same phase. SB34 documents the tubes and an insulation revision on late production machines. The bulb count stays open: one owner who repaired the tubes counts 12 in each, which would make eight per phase, and no factory document at hand prints a count. Positions stay open too: the bulbs hang on loose wires inside the tubes, and no source gives their places.",
         "part_number": "165-5009-01"
       },
       "provenance": {
@@ -7783,7 +8046,8 @@
           "manual.data-east.star-trek.schematics",
           "runtime.data-east.trek-201-start",
           "rom-static.data-east.star-trek-chase",
-          "bulletin.data-east.star-trek-34"
+          "bulletin.data-east.star-trek-34",
+          "human.data-east.star-trek-chase-posts"
         ],
         "status": "validated"
       }
@@ -7809,6 +8073,7 @@
       "label": "2X",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7824,18 +8089,20 @@
             "id": "lamp.2x.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.307127,
-            "y": 0.812279
+            "x": 0.31,
+            "y": 0.811
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-1",
@@ -7867,6 +8134,7 @@
       "label": "4X",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7882,18 +8150,20 @@
             "id": "lamp.4x.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.387262,
-            "y": 0.82446
+            "x": 0.391,
+            "y": 0.82
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-1",
@@ -7925,6 +8195,7 @@
       "label": "6X",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7940,18 +8211,20 @@
             "id": "lamp.6x.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.467559,
-            "y": 0.83088
+            "x": 0.469,
+            "y": 0.825
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-1",
@@ -7983,6 +8256,7 @@
       "label": "8X",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7998,18 +8272,20 @@
             "id": "lamp.8x.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.548181,
-            "y": 0.825778
+            "x": 0.548,
+            "y": 0.82
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-1",
@@ -8041,6 +8317,7 @@
       "label": "10X",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8056,18 +8333,20 @@
             "id": "lamp.10x.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.628938,
-            "y": 0.815875
+            "x": 0.627,
+            "y": 0.811
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-1",
@@ -8099,6 +8378,7 @@
       "label": "Ice Planet Extra Ball",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8114,18 +8394,20 @@
             "id": "lamp.ice-planet-extra-ball.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.246154,
-            "y": 0.570718
+            "x": 0.25,
+            "y": 0.574
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-1",
@@ -8157,6 +8439,7 @@
       "label": "Playfield Crystal #7",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8172,18 +8455,20 @@
             "id": "lamp.playfield-crystal-7.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.183822,
-            "y": 0.52795
+            "x": 0.188,
+            "y": 0.531
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-1",
@@ -8265,6 +8550,7 @@
       "label": "Left Phaser #1",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8280,18 +8566,20 @@
             "id": "lamp.left-phaser-1.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.426301,
-            "y": 0.641342
+            "x": 0.431,
+            "y": 0.643
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-2",
@@ -8323,6 +8611,7 @@
       "label": "Left Phaser #2",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8338,18 +8627,20 @@
             "id": "lamp.left-phaser-2.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.405857,
-            "y": 0.615244
+            "x": 0.413,
+            "y": 0.619
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-2",
@@ -8381,6 +8672,7 @@
       "label": "Left Phaser #3",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8396,18 +8688,20 @@
             "id": "lamp.left-phaser-3.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.391738,
-            "y": 0.590158
+            "x": 0.394,
+            "y": 0.594
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-2",
@@ -8439,6 +8733,7 @@
       "label": "Left Phaser #4",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8454,18 +8749,20 @@
             "id": "lamp.left-phaser-4.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.375448,
-            "y": 0.566975
+            "x": 0.376,
+            "y": 0.569
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-2",
@@ -8497,6 +8794,7 @@
       "label": "Left Phaser #5",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8512,18 +8810,20 @@
             "id": "lamp.left-phaser-5.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.350661,
-            "y": 0.544683
+            "x": 0.357,
+            "y": 0.545
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-2",
@@ -8555,6 +8855,7 @@
       "label": "Playfield Crystal #3",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8570,18 +8871,20 @@
             "id": "lamp.playfield-crystal-3.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.335749,
-            "y": 0.47253
+            "x": 0.337,
+            "y": 0.475
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-2",
@@ -8663,6 +8966,7 @@
       "label": "Playfield Crystal #5",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8678,18 +8982,20 @@
             "id": "lamp.playfield-crystal-5.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.606798,
-            "y": 0.473789
+            "x": 0.605,
+            "y": 0.475
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-2",
@@ -8721,6 +9027,7 @@
       "label": "Right Phaser #1",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8736,18 +9043,20 @@
             "id": "lamp.right-phaser-1.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.506761,
-            "y": 0.642001
+            "x": 0.503,
+            "y": 0.643
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-3",
@@ -8779,6 +9088,7 @@
       "label": "Right Phaser #2",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8794,18 +9104,20 @@
             "id": "lamp.right-phaser-2.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.520194,
-            "y": 0.61618
+            "x": 0.52,
+            "y": 0.619
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-3",
@@ -8837,6 +9149,7 @@
       "label": "Right Phaser #3",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8852,18 +9165,20 @@
             "id": "lamp.right-phaser-3.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.533574,
-            "y": 0.59228
+            "x": 0.536,
+            "y": 0.593
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-3",
@@ -8895,6 +9210,7 @@
       "label": "Right Phaser #4",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8910,18 +9226,20 @@
             "id": "lamp.right-phaser-4.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.553306,
-            "y": 0.568431
+            "x": 0.553,
+            "y": 0.568
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-3",
@@ -8953,6 +9271,7 @@
       "label": "Right Phaser #5",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8968,18 +9287,20 @@
             "id": "lamp.right-phaser-5.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.571001,
-            "y": 0.541685
+            "x": 0.57,
+            "y": 0.542
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-3",
@@ -9061,6 +9382,7 @@
       "label": "Ice Planet 10 Mil.",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9076,18 +9398,20 @@
             "id": "lamp.ice-planet-10-mil.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.68879,
-            "y": 0.570501
+            "x": 0.687,
+            "y": 0.574
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-3",
@@ -9119,6 +9443,7 @@
       "label": "Playfield Crystal #8",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9134,18 +9459,20 @@
             "id": "lamp.playfield-crystal-8.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.749238,
-            "y": 0.529698
+            "x": 0.749,
+            "y": 0.53
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-3",
@@ -9177,6 +9504,7 @@
       "label": "Extra Ball Arrow",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9192,18 +9520,20 @@
             "id": "lamp.extra-ball-arrow.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.685914,
-            "y": 0.371673
+            "x": 0.687,
+            "y": 0.369
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-4",
@@ -9235,6 +9565,7 @@
       "label": "Playfield Crystal #2",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9250,18 +9581,20 @@
             "id": "lamp.playfield-crystal-2.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.718917,
-            "y": 0.327765
+            "x": 0.72,
+            "y": 0.327
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-4",
@@ -9293,6 +9626,7 @@
       "label": "Right Scoop",
       "physical": {
         "location": "Playfield",
+        "notes": "Position not confirmed: the lamp stands in the raised COLLECT SCANNER VALUE sign over the right scoop, and only the lamp drawing's number marks it. Resolution path: photographs of the sign from two sides on one machine.",
         "quantity": 1
       },
       "provenance": {
@@ -9351,6 +9685,7 @@
       "label": "Playfield Crystal #1",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9366,18 +9701,20 @@
             "id": "lamp.playfield-crystal-1.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.183415,
-            "y": 0.316657
+            "x": 0.179,
+            "y": 0.322
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-4",
@@ -9559,6 +9896,7 @@
       "label": "Re-lite Laser Kick",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9574,18 +9912,20 @@
             "id": "lamp.re-lite-laser-kick.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.921958,
-            "y": 0.262199
+            "x": 0.922,
+            "y": 0.253
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-4",
@@ -9617,6 +9957,7 @@
       "label": "Left Top Lane",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9632,18 +9973,20 @@
             "id": "lamp.left-top-lane.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.376552,
-            "y": 0.076216
+            "x": 0.37,
+            "y": 0.069
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-6",
@@ -9675,6 +10018,7 @@
       "label": "Center Top Lane",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9690,18 +10034,20 @@
             "id": "lamp.center-top-lane.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.486709,
-            "y": 0.075198
+            "x": 0.482,
+            "y": 0.069
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-6",
@@ -9733,6 +10079,7 @@
       "label": "Right Top Lane",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9748,18 +10095,20 @@
             "id": "lamp.right-top-lane.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.596838,
-            "y": 0.075139
+            "x": 0.595,
+            "y": 0.069
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-6",
@@ -9790,28 +10139,39 @@
       "kind": "lamp",
       "label": "Backbox #5",
       "physical": {
-        "location": "Backbox",
-        "notes": "The documented backbox lamp has no playfield coordinate. The additional playfield callout and VPX proxy are tracked in lamp36-additional-playfield-load."
+        "location": "Backbox insert panel and TRANSPORTER arch over the raised ramp",
+        "notes": "Two bulbs on one circuit. One stands on the backbox insert panel, as the matrix prints. The other lights SPECIAL WHEN LIT in the arch. Photographs show both on this lamp's YEL-GRN and RED-YEL wires. Position not confirmed: it is the table's lamp in the raised TRANSPORTER arch; the backbox bulb of the same circuit has no playfield place. Resolution path: photographs of the arch from two sides on one machine.",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
           "manual.data-east.star-trek.operations",
           "manual.data-east.star-trek.schematics",
-          "vpx-script.data-east.star-trek-0.9",
-          "runtime.data-east.star-trek-display"
+          "runtime.data-east.star-trek-display",
+          "photos.data-east.star-trek.topic",
+          "photos.data-east.star-trek.market"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.data-east.star-trek.operations",
-            "manual.data-east.star-trek.schematics"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "lamp.backbox-5.p1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
+                "vpx-script.data-east.star-trek-0.9",
+                "manual.data-east.star-trek.operations"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.151111,
+            "y": 0.249037
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "drive_connection": "CN7-6",
@@ -9843,6 +10203,7 @@
       "label": "Ship's Body",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9858,18 +10219,20 @@
             "id": "lamp.ship-s-body.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.467324,
-            "y": 0.688738
+            "x": 0.471,
+            "y": 0.691
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-6",
@@ -9901,6 +10264,7 @@
       "label": "Laser Kick",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9916,18 +10280,20 @@
             "id": "lamp.laser-kick.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.038213,
-            "y": 0.735166
+            "x": 0.051,
+            "y": 0.726
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-6",
@@ -9959,6 +10325,7 @@
       "label": "Playfield Crystal #6",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9974,18 +10341,20 @@
             "id": "lamp.playfield-crystal-6.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.114077,
-            "y": 0.673361
+            "x": 0.127,
+            "y": 0.678
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-6",
@@ -10017,6 +10386,7 @@
       "label": "Left Shields On",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -10032,18 +10402,20 @@
             "id": "lamp.left-shields-on.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.037474,
-            "y": 0.686179
+            "x": 0.05,
+            "y": 0.69
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-6",
@@ -10075,6 +10447,7 @@
       "label": "Ship's Left Engine",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -10090,18 +10463,20 @@
             "id": "lamp.ship-s-left-engine.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.393469,
-            "y": 0.754402
+            "x": 0.401,
+            "y": 0.757
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-7",
@@ -10133,6 +10508,7 @@
       "label": "Ship's Right Engine",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -10148,18 +10524,20 @@
             "id": "lamp.ship-s-right-engine.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.53745,
-            "y": 0.75558
+            "x": 0.542,
+            "y": 0.757
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-7",
@@ -10191,6 +10569,7 @@
       "label": "Jackpot Arrow",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -10206,18 +10585,20 @@
             "id": "lamp.jackpot-arrow.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.240377,
-            "y": 0.399719
+            "x": 0.25,
+            "y": 0.404
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-7",
@@ -10248,8 +10629,8 @@
       "kind": "lamp",
       "label": "Left Ramp Green",
       "physical": {
-        "location": "Playfield",
-        "notes": "The matrix prints \"Left Ramp Red\". All four ROM diagnostics and the installed rear-panel lens agree on the corrected color. The stable ID retains the original matrix wording.",
+        "location": "Back panel",
+        "notes": "The matrix prints \"Left Ramp Red\". All four ROM diagnostics and the installed rear-panel lens agree on the corrected color. The stable ID retains the original matrix wording. A second photographed machine has the colors that the matrix prints. Position not confirmed: the lens stands on the upright back panel, and only the lamp drawing's number marks its place along it. Resolution path: a straight view of the back panel, and a second machine that agrees within 0.02.",
         "quantity": 1
       },
       "provenance": {
@@ -10310,8 +10691,8 @@
       "kind": "lamp",
       "label": "Left Million Red",
       "physical": {
-        "location": "Playfield",
-        "notes": "The matrix prints \"Left Million Green\". All four ROM diagnostics and the installed rear-panel lens agree on the corrected color. The stable ID retains the original matrix wording.",
+        "location": "Back panel",
+        "notes": "The matrix prints \"Left Million Green\". All four ROM diagnostics and the installed rear-panel lens agree on the corrected color. The stable ID retains the original matrix wording. A second photographed machine has the colors that the matrix prints. Position not confirmed: the lens stands on the upright back panel, and only the lamp drawing's number marks its place along it. Resolution path: a straight view of the back panel, and a second machine that agrees within 0.02.",
         "quantity": 1
       },
       "provenance": {
@@ -10373,6 +10754,7 @@
       "label": "Lite Scanner Arrow",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -10388,18 +10770,20 @@
             "id": "lamp.lite-scanner-arrow.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.128346,
-            "y": 0.392079
+            "x": 0.124,
+            "y": 0.4
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-7",
@@ -10431,6 +10815,7 @@
       "label": "Playfield Crystal #9",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -10446,18 +10831,20 @@
             "id": "lamp.playfield-crystal-9.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.793748,
-            "y": 0.678926
+            "x": 0.786,
+            "y": 0.681
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-7",
@@ -10489,6 +10876,7 @@
       "label": "Right Shields On",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -10504,18 +10892,20 @@
             "id": "lamp.right-shields-on.p1",
             "provenance": {
               "source_refs": [
-                "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "vpx-table.data-east.star-trek-0.9",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic",
+                "manual.data-east.star-trek.operations"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.868271,
-            "y": 0.740041
+            "x": 0.857,
+            "y": 0.715
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-7",
@@ -10547,6 +10937,7 @@
       "label": "Shoot Again",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it. Position extrapolated from photographs of two boards that agree within 0.0015 (new-board-top: 0.0314 beyond its controls, 14 controls held out over 0.0874, worst error 0.0067; old-board-top: 0.0314 beyond its controls, 14 controls held out over 0.0874, worst error 0.0071).",
         "quantity": 1
       },
       "provenance": {
@@ -10562,18 +10953,20 @@
             "id": "lamp.shoot-again.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.449297,
-            "y": 0.877791
+            "x": 0.446,
+            "y": 0.873
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-8",
@@ -10605,6 +10998,7 @@
       "label": "Left and Right Turbo Bumper",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the centres of the left and the right jet bumper, whose caps the two bulbs light.",
         "quantity": 2
       },
       "provenance": {
@@ -10621,33 +11015,35 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.388887,
-            "y": 0.230391
+            "x": 0.389235,
+            "y": 0.230701
           },
           {
             "id": "lamp.left-and-right-turbo-bumper.p2",
             "provenance": {
               "source_refs": [
                 "vpx-table.data-east.star-trek-0.9",
-                "vpx-script.data-east.star-trek-0.9",
-                "manual.data-east.star-trek.operations"
+                "manual.data-east.star-trek.operations",
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.62208,
-            "y": 0.247864
+            "x": 0.620487,
+            "y": 0.248035
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-8",
@@ -10679,6 +11075,7 @@
       "label": "Unlimited Millions",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -10694,18 +11091,20 @@
             "id": "lamp.unlimited-millions.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.469341,
-            "y": 0.541813
+            "x": 0.469,
+            "y": 0.543
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-8",
@@ -10737,6 +11136,7 @@
       "label": "Playfield Crystal #4 L.",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it, beside the one of lamp 62.",
         "quantity": 1
       },
       "provenance": {
@@ -10752,18 +11152,20 @@
             "id": "lamp.playfield-crystal-4-l.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.452041,
-            "y": 0.479245
+            "x": 0.469,
+            "y": 0.49
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-8",
@@ -10795,6 +11197,7 @@
       "label": "Crystal Bank #1",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the centre of the lamp's diamond on the manual's lamp drawing, which rests on that one drawing alone. The bank is raised and sloped, so this is the place seen from straight above. The table's glow for each lamp lies within 0.022 of it, but a glow marks no bulb.",
         "quantity": 1
       },
       "provenance": {
@@ -10813,15 +11216,15 @@
                 "manual.data-east.star-trek.operations",
                 "vpx-table.data-east.star-trek-0.9"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.432128,
-            "y": 0.359031
+            "x": 0.437,
+            "y": 0.363
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-8",
@@ -10853,6 +11256,7 @@
       "label": "Crystal Bank #2",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the centre of the lamp's diamond on the manual's lamp drawing, which rests on that one drawing alone. The bank is raised and sloped, so this is the place seen from straight above. The table's glow for each lamp lies within 0.022 of it, but a glow marks no bulb.",
         "quantity": 1
       },
       "provenance": {
@@ -10871,15 +11275,15 @@
                 "manual.data-east.star-trek.operations",
                 "vpx-table.data-east.star-trek-0.9"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.504146,
-            "y": 0.35866
+            "x": 0.5,
+            "y": 0.363
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-8",
@@ -10911,6 +11315,7 @@
       "label": "Crystal Bank #3",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the centre of the lamp's diamond on the manual's lamp drawing, which rests on that one drawing alone. The bank is raised and sloped, so this is the place seen from straight above. The table's glow for each lamp lies within 0.022 of it, but a glow marks no bulb.",
         "quantity": 1
       },
       "provenance": {
@@ -10929,15 +11334,15 @@
                 "manual.data-east.star-trek.operations",
                 "vpx-table.data-east.star-trek-0.9"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.410279,
-            "y": 0.382862
+            "x": 0.405,
+            "y": 0.386
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-8",
@@ -10969,6 +11374,7 @@
       "label": "Crystal Bank #4",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the centre of the lamp's diamond on the manual's lamp drawing, which rests on that one drawing alone. The bank is raised and sloped, so this is the place seen from straight above. The table's glow for each lamp lies within 0.022 of it, but a glow marks no bulb.",
         "quantity": 1
       },
       "provenance": {
@@ -10987,15 +11393,15 @@
                 "manual.data-east.star-trek.operations",
                 "vpx-table.data-east.star-trek-0.9"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.475971,
-            "y": 0.381479
+            "x": 0.47,
+            "y": 0.386
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-8",
@@ -11027,6 +11433,7 @@
       "label": "Crystal Bank #5",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the centre of the lamp's diamond on the manual's lamp drawing, which rests on that one drawing alone. The bank is raised and sloped, so this is the place seen from straight above. The table's glow for each lamp lies within 0.022 of it, but a glow marks no bulb.",
         "quantity": 1
       },
       "provenance": {
@@ -11045,15 +11452,15 @@
                 "manual.data-east.star-trek.operations",
                 "vpx-table.data-east.star-trek-0.9"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.539519,
-            "y": 0.381039
+            "x": 0.535,
+            "y": 0.385
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-9",
@@ -11085,6 +11492,7 @@
       "label": "Crystal Bank #6",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the centre of the lamp's diamond on the manual's lamp drawing, which rests on that one drawing alone. The bank is raised and sloped, so this is the place seen from straight above. The table's glow for each lamp lies within 0.022 of it, but a glow marks no bulb.",
         "quantity": 1
       },
       "provenance": {
@@ -11103,15 +11511,15 @@
                 "manual.data-east.star-trek.operations",
                 "vpx-table.data-east.star-trek-0.9"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.38843,
-            "y": 0.406693
+            "x": 0.379,
+            "y": 0.409
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-9",
@@ -11143,6 +11551,7 @@
       "label": "Crystal Bank #7",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the centre of the lamp's diamond on the manual's lamp drawing, which rests on that one drawing alone. The bank is raised and sloped, so this is the place seen from straight above. The table's glow for each lamp lies within 0.022 of it, but a glow marks no bulb.",
         "quantity": 1
       },
       "provenance": {
@@ -11161,15 +11570,15 @@
                 "manual.data-east.star-trek.operations",
                 "vpx-table.data-east.star-trek-0.9"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.447689,
-            "y": 0.408139
+            "x": 0.442,
+            "y": 0.409
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-9",
@@ -11201,6 +11610,7 @@
       "label": "Crystal Bank #8",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the centre of the lamp's diamond on the manual's lamp drawing, which rests on that one drawing alone. The bank is raised and sloped, so this is the place seen from straight above. The table's glow for each lamp lies within 0.022 of it, but a glow marks no bulb.",
         "quantity": 1
       },
       "provenance": {
@@ -11219,15 +11629,15 @@
                 "manual.data-east.star-trek.operations",
                 "vpx-table.data-east.star-trek-0.9"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.513354,
-            "y": 0.407716
+            "x": 0.505,
+            "y": 0.409
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-9",
@@ -11259,6 +11669,7 @@
       "label": "Crystal Bank #9",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the centre of the lamp's diamond on the manual's lamp drawing, which rests on that one drawing alone. The bank is raised and sloped, so this is the place seen from straight above. The table's glow for each lamp lies within 0.022 of it, but a glow marks no bulb.",
         "quantity": 1
       },
       "provenance": {
@@ -11277,15 +11688,15 @@
                 "manual.data-east.star-trek.operations",
                 "vpx-table.data-east.star-trek-0.9"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.574703,
-            "y": 0.410139
+            "x": 0.568,
+            "y": 0.409
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-9",
@@ -11317,6 +11728,7 @@
       "label": "Playfield Crystal #4 R.",
       "physical": {
         "location": "Playfield",
+        "notes": "Position: the window in the board; the bulb stands in a socket below it, beside the one of lamp 52.",
         "quantity": 1
       },
       "provenance": {
@@ -11332,18 +11744,20 @@
             "id": "lamp.playfield-crystal-4-r.p1",
             "provenance": {
               "source_refs": [
+                "vpx-table.data-east.star-trek-0.9",
                 "manual.data-east.star-trek.operations",
-                "vpx-table.data-east.star-trek-0.9"
+                "photos.data-east.star-trek.market",
+                "photos.data-east.star-trek.topic"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.485271,
-            "y": 0.502566
+            "x": 0.469,
+            "y": 0.49
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "CN7-9",
@@ -11374,8 +11788,8 @@
       "kind": "lamp",
       "label": "Right Million Red",
       "physical": {
-        "location": "Playfield",
-        "notes": "The matrix prints \"Right Million Green\". All four ROM diagnostics and the installed rear-panel lens agree on the corrected color. The stable ID retains the original matrix wording.",
+        "location": "Back panel",
+        "notes": "The matrix prints \"Right Million Green\". All four ROM diagnostics and the installed rear-panel lens agree on the corrected color. The stable ID retains the original matrix wording. Position not confirmed: the lens stands on the upright back panel, and only the lamp drawing's number marks its place along it. Resolution path: a straight view of the back panel, and a second machine that agrees within 0.02.",
         "quantity": 1
       },
       "provenance": {
@@ -11436,8 +11850,8 @@
       "kind": "lamp",
       "label": "Right Ramp Green",
       "physical": {
-        "location": "Playfield",
-        "notes": "The matrix prints \"Right Ramp Red\". All four ROM diagnostics and the installed rear-panel lens agree on the corrected color. The stable ID retains the original matrix wording.",
+        "location": "Back panel",
+        "notes": "The matrix prints \"Right Ramp Red\". All four ROM diagnostics and the installed rear-panel lens agree on the corrected color. The stable ID retains the original matrix wording. Position not confirmed: the lens stands on the upright back panel, and only the lamp drawing's number marks its place along it. Resolution path: a straight view of the back panel, and a second machine that agrees within 0.02.",
         "quantity": 1
       },
       "provenance": {
@@ -11985,6 +12399,107 @@
       "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
       "sha256": "c88f4ab0e6dbc6b00e0fc049329a846fc1a4f7cc8dabf7ada0b9fa5368a7d500",
       "uri": "external:pinmame-review-artifacts/data-east-star-trek-1991/follow-up-inputs/switch-test-evidence/manifest.json"
+    },
+    {
+      "acquired_at": "2026-12-25T23:11:57Z",
+      "attribution": "Sellers on the Pinside market; the listing number is in each file name",
+      "excerpts": [
+        {
+          "id": "excerpt.star-trek-data-east.photographs",
+          "locator": "Which picture shows which machine, and what was read from it",
+          "method": "manual",
+          "path": "evidence/excerpts/data-east.star-trek.1991/photographs.md",
+          "reviewed": true,
+          "sha256": "8dc8835aaf885b9c9ffeb6f741012534f99db0c8e397aee7e85a687e5921f9f5",
+          "transcribed_by": "Curation session"
+        },
+        {
+          "id": "excerpt.star-trek-data-east.spatial-method",
+          "locator": "Frame, register and the part that marks each device",
+          "method": "manual",
+          "path": "evidence/excerpts/data-east.star-trek.1991/spatial-method.md",
+          "reviewed": true,
+          "sha256": "c0f48d8ab8e2621409ba435519ea8fadf38710139d6493dd10fec477179dcf95",
+          "transcribed_by": "Curation session"
+        }
+      ],
+      "id": "photos.data-east.star-trek.market",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Eight pictures from five listings; the digest is that of the folder's manifest",
+      "sha256": "4b8a1fbf56e6c2d2375a3b2afa20dedc2c0e804fbffd57b8c0cfeedc05dd2c43",
+      "uri": "external:pinmame-manuals/by-machine/data-east.star-trek.1991/photos/pinside-market/sources.json"
+    },
+    {
+      "acquired_at": "2026-12-25T23:05:07Z",
+      "attribution": "Pinside members; the post number is in each file name",
+      "excerpts": [
+        {
+          "id": "excerpt.star-trek-data-east.photographs",
+          "locator": "Which picture shows which machine, and what was read from it",
+          "method": "manual",
+          "path": "evidence/excerpts/data-east.star-trek.1991/photographs.md",
+          "reviewed": true,
+          "sha256": "8dc8835aaf885b9c9ffeb6f741012534f99db0c8e397aee7e85a687e5921f9f5",
+          "transcribed_by": "Curation session"
+        },
+        {
+          "id": "excerpt.star-trek-data-east.spatial-method",
+          "locator": "Frame, register and the part that marks each device",
+          "method": "manual",
+          "path": "evidence/excerpts/data-east.star-trek.1991/spatial-method.md",
+          "reviewed": true,
+          "sha256": "c0f48d8ab8e2621409ba435519ea8fadf38710139d6493dd10fec477179dcf95",
+          "transcribed_by": "Curation session"
+        }
+      ],
+      "id": "photos.data-east.star-trek.topic",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Eleven pictures from forum posts; the digest is that of the folder's manifest",
+      "sha256": "6a439de1b1bd429fd28c9d0daab7f754d88604e939f9b610cf652f722398e5a1",
+      "uri": "external:pinmame-manuals/by-machine/data-east.star-trek.1991/photos/pinside-topic/sources.json"
+    },
+    {
+      "acquired_at": "2026-12-25T23:24:17Z",
+      "attribution": "Pinside members SaminVA and Patofnaud",
+      "excerpts": [
+        {
+          "id": "excerpt.star-trek-data-east.chase-lamps",
+          "locator": "One owner's bulb count, circuits and wires of the two tubes",
+          "method": "manual",
+          "path": "evidence/excerpts/data-east.star-trek.1991/chase-lamps.md",
+          "reviewed": true,
+          "sha256": "f1fb020adc459800e7c4e53d0e46ac1c6c982146292afada33da576fbb913dd6",
+          "transcribed_by": "Curation session"
+        }
+      ],
+      "id": "human.data-east.star-trek-chase-posts",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Quoted posts on the chase tubes, retained as text; the digest is that of the retained quotations",
+      "sha256": "7c0549639bc5dfd924c88e83215ff069bf459b6013870ea408e993657690d9d1",
+      "uri": "https://pinside.com/pinball/forum/topic/star-trek-25th-data-east-club/page/6"
+    },
+    {
+      "acquired_at": "2026-12-25T23:37:40Z",
+      "excerpts": [
+        {
+          "id": "excerpt.star-trek-data-east.port-runs",
+          "locator": "Seven runs, when 40-44 come on and go off",
+          "method": "manual",
+          "path": "evidence/excerpts/data-east.star-trek.1991/port-runs.md",
+          "reviewed": true,
+          "sha256": "6eff9d8c4ab5eb69abee384f7b977d9353f487020b4242986942083922f4625d",
+          "transcribed_by": "Curation session"
+        }
+      ],
+      "id": "runtime.data-east.star-trek-port-runs",
+      "kind": "runtime_scenario",
+      "locator": "trek_201 from empty CMOS, a coin on every chute and a game start with public 37-44 watched; the runs of five other ROM sets and a control run without coins stand beside it",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "347525f88800df10a505ec456691a640be5d6e93de98a10e0c13c6789b5a9162",
+      "uri": "external:pinmame-review-artifacts/data-east-star-trek-1991/session-20261226/runtime/trek_201/run.json"
     },
     {
       "acquired_at": "2026-11-20T08:29:05Z",
