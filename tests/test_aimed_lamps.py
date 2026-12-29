@@ -40,16 +40,76 @@ class AimedLampTests(unittest.TestCase):
 			for machine_id in seed["machine_ids"]:
 				with self.subTest(seed=path, machine=machine_id):
 					definition = self.definitions[machine_id]
-					self.assertEqual(("partial", True), (definition["coverage"]["status"], "spatial_placement" in definition["coverage"]["missing"]))
+					settled = all("settled" in lamp for lamp in seed["lamps"].values())
+					if not settled:
+						self.assertEqual(("partial", True), (definition["coverage"]["status"], "spatial_placement" in definition["coverage"]["missing"]))
 					self.assertIn(aimed_lamps.source(path), definition["sources"])
 					knowledge = (ROOT / definition["knowledge"]["path"]).read_text(encoding="utf-8")
 					found = {place["id"]: (device, place) for device in definition["outputs"] for place in (device.get("spatial") or {}).get("placements", [])}
 					for identifier, wanted in aimed_lamps.places(path).items():
 						device, place = found[identifier]
-						self.assertEqual((wanted["x"], wanted["y"], "observed"), (place["x"], place["y"], place["provenance"]["status"]))
+						self.assertEqual((wanted["x"], wanted["y"], wanted["status"]), (place["x"], place["y"], place["provenance"]["status"]))
 						self.assertIn(seed["source"]["id"], place["provenance"]["source_refs"])
 						self.assertIn(wanted["text"], device["physical"]["notes"])
 						self.assertIn(wanted["text"], knowledge)
+
+	def test_only_a_settled_lamp_is_validated(self) -> None:
+		for path in SEEDS:
+			seed, measured, places = load(path), aimed_lamps.measure(path), aimed_lamps.places(path)
+			for name, lamp in seed["lamps"].items():
+				with self.subTest(seed=path, lamp=name):
+					place, by = places[lamp["placement"]], lamp.get("settled")
+					self.assertEqual("validated" if by else "observed", place["status"])
+					self.assertEqual(not by, "Its place is therefore observed only." in place["text"])
+					self.assertEqual(not by, lamp["placement"] in {item["id"] for item in aimed_lamps.unresolved(path)})
+					if not by:
+						continue
+					held = measured["lamps"][name] if by == "bulb" else measured["mounts"][by]
+					self.assertEqual(held["middle"], [place["x"], place["y"]])
+					self.assertGreaterEqual(len(held["machines"]), 2)
+					self.assertLessEqual(max(held["farthest_apart"], held["play"]["mixed"], held["play"]["apart"]), seed["limit"])
+					self.assertLessEqual(held["play"]["mixed"], held["play"]["worst"])
+					self.assertIn(f"up to {held['play']['mixed']:.3f} from the placement with the two readers' own points, which decides, and up to {held['play']['worst']:.3f} with all reads", place["text"])
+					self.assertEqual(held["play"]["worst"] > seed["limit"], "which is beyond the limit" in place["text"])
+					if by != "bulb":
+						self.assertIn("a projection of the emitter", place["text"])
+						for machine, spot in measured["lamps"][name]["machines"].items():
+							self.assertIn(f"{math.dist((spot['x'], spot['y']), held['middle']):.3f} (machine {machine})", place["text"].rpartition(" The bulb lies ")[2])
+
+	def test_a_mounting_that_does_not_meet_the_rule_stops_the_build(self) -> None:
+		def once(seed: dict) -> None:
+			del seed["mounts"]["left-post"]["second_reads"]["226195-1"]
+
+		def alone(seed: dict) -> None:
+			post = seed["mounts"]["left-post"]
+			for reads in (post["reads"], post["second_reads"]):
+				del reads["226195-1"], reads["221638-1"]
+
+		def second_reader(seed: dict) -> None:
+			seed["mounts"]["left-post"]["second_reads"]["226195-1"][0] += 60
+
+		def other(seed: dict) -> None:
+			seed["lamps"]["left"]["settled"] = "right-post"
+
+		def height(seed: dict) -> None:
+			seed["mounts"]["left-post"]["height_range"] = [60, 220]
+
+		def bulb(seed: dict) -> None:
+			seed["lamps"]["left"]["settled"] = "bulb"
+
+		def steady(seed: dict) -> None:
+			seed["lamps"]["left"].update({key: copy.deepcopy(seed["mounts"]["left-post"][key]) for key in ("reads", "second_reads", "height")})
+			seed["lamps"]["left"].update({"from": "record", "place": [0.241, 0.741]})
+			seed["differ"].remove("left")
+
+		for change, message in (
+			(once, "a second reader has not read it"), (alone, "one machine alone"), (second_reader, "does not stay within the limit of"), (other, "holds another lamp"),
+			(height, "within the limit over its heights"), (bulb, "does not stay within the limit of"), (steady, "it needs no mount"),
+		):
+			seed = copy.deepcopy(load(PREMIUM))
+			change(seed)
+			with self.subTest(change=change.__name__), mock.patch.object(aimed_lamps, "load_json", return_value=seed), self.assertRaisesRegex(ValueError, message):
+				aimed_lamps.measure(PREMIUM)
 
 	def test_the_words_name_the_reader_of_every_figure(self) -> None:
 		for path in SEEDS:
@@ -88,11 +148,13 @@ class AimedLampTests(unittest.TestCase):
 					photo.update(controls=[*artwork[start::2], *(control for control in photo["controls"] if control[4])], pixel_limit=100)
 				for part in half["lamps"].values():
 					part.update({"from": "record"})
+					part.pop("settled", None)
 				with self.subTest(seed=path, start=start), mock.patch.object(aimed_lamps, "load_json", return_value=half):
 					again = aimed_lamps.measure(path)
-					for name, lamp in whole["lamps"].items():
-						for machine, spot in lamp["machines"].items():
-							other = again["lamps"][name]["machines"][machine]
+					mounts = {lamp.get("settled") for lamp in seed["lamps"].values()}
+					for group, name in [*(("lamps", name) for name in whole["lamps"]), *(("mounts", name) for name in whole["mounts"] if name in mounts)]:
+						for machine, spot in whole[group][name]["machines"].items():
+							other = again[group][name]["machines"][machine]
 							self.assertLess(math.dist((spot["x"], spot["y"]), (other["x"], other["y"])), 0.02, (name, machine))
 
 	def test_a_changed_seed_stops_the_build(self) -> None:

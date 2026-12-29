@@ -200,7 +200,7 @@ def _apply_gi(device: dict[str, object], address: int) -> None:
 		_append_note(device, "The official blue-GI map proves nine wedge-base and two bayonet fixtures, matching the exact table's 11 GIB centers.")
 	elif address == 134:
 		places = aimed_lamps.places(REFLECTORS)
-		device["spatial"] = {"status": "observed", "placements": [
+		device["spatial"] = {"status": "validated", "placements": [
 			{"id": identifier, "role": "emitter", "space": "playfield", "x": place["x"], "y": place["y"], "provenance": {"status": place["status"], "source_refs": [MANUAL_SOURCE, aimed_lamps.source(REFLECTORS)["id"]]}}
 			for identifier, place in places.items()
 		]}
@@ -313,7 +313,7 @@ def _replace_once(value: str, anchor: str, replacement: str) -> str:
 SPATIAL_KNOWLEDGE = _replace_once(
 	PREMIUM_KNOWLEDGE,
 	"Coverage: **author-ready - complete physical inventory, public PinMAME bindings, custom mechanisms, and recreation behavior validated**",
-	"Coverage: **partial - complete physical inventory, public PinMAME bindings, custom mechanisms and recreation behavior validated; the places of the three G.I. reflectors above the playfield are observed only**",
+	"Coverage: **author-ready - complete physical inventory, public PinMAME bindings, custom mechanisms, recreation behavior, and spatial placements validated; the three G.I. reflectors above the playfield are placed at their fixed mountings**",
 )
 SPATIAL_KNOWLEDGE = _replace_once(
 	SPATIAL_KNOWLEDGE,
@@ -327,7 +327,7 @@ SPATIAL_KNOWLEDGE = _replace_once(
 	"The three reflectors stand on posts and can be turned, so they were measured on photographs of two Premium and two Limited Edition machines (`tools/aimed_lamps.py`):\n\n"
 	+ "".join(f"- {place['text']}\n" for place in aimed_lamps.places(REFLECTORS).values())
 	+ "\nThe table has two more light objects, `gispotl1` and `gispotr1`, at the front corners of the playfield. The white G.I. map draws three reflectors and none there, and photographs of the apron's edge show no lamp, on both sides of one Premium and two Limited Edition machines and on the right side of a second Premium. The placement IDs `gi.white-upper-gi.emitter.vpx.gispotl1` and `gi.white-upper-gi.emitter.vpx.gispotr1` are retired. "
-	"A Stern picture that shows how the factory turned the reflectors, or a rule that places a lamp that can be turned at its fixed mounting, would settle the three places.\n\n## Sources\n",
+	"No factory picture shows how the reflectors were turned, so aim them as you like from their posts.\n\n## Sources\n",
 )
 SPATIAL_KNOWLEDGE = _replace_once(
 	SPATIAL_KNOWLEDGE,
@@ -353,13 +353,13 @@ def promote() -> None:
 	definition["machine"]["kind"] = "physical_pinball"
 	manual_source["excerpts"] = [*manual_source["excerpts"], WHITE_GI_EXCERPT]
 	definition["sources"].append(aimed_lamps.source(REFLECTORS))
-	definition["coverage"]["status"] = "partial"
-	definition["coverage"]["missing"] = ["spatial_placement"]
-	definition["coverage"]["dimensions"]["spatial_placement"] = "observed"
+	definition["coverage"]["status"] = "author_ready"
+	definition["coverage"]["missing"] = []
+	definition["coverage"]["dimensions"]["spatial_placement"] = "validated"
 	apply_spatial(definition)
-	write_json(PARTIAL_PATH, definition)
+	write_json(AUTHOR_READY_PATH, definition)
 	write_text(ROOT / "knowledge/stern/metallica-premium-limited-edition-2013.md", SPATIAL_KNOWLEDGE)
-	AUTHOR_READY_PATH.unlink(missing_ok=True)
+	PARTIAL_PATH.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

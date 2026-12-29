@@ -123,16 +123,17 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Scared Stiff did too, for its Coffin Spotlight.
 		# Flash moved from partial to author_ready.
 		# Black Hole moved from partial to author_ready.
+		# Metallica Premium / Limited Edition returned to author_ready: its three G.I. reflectors are placed at their fixed mountings.
 		self.assertEqual(
 			{
 				# World Poker Tour's promotion moves one more.
-				"author_ready_count": 95,
+				"author_ready_count": 96,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
 				# World Poker Tour's likewise.
-				"partial_count": 724,
+				"partial_count": 723,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
