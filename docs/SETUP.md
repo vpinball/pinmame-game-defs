@@ -95,8 +95,8 @@ The human must not have to declare environment variables for writable locations.
 | Relative path under `pinmame-game-defs-working-dir` | Writable purpose |
 | --- | --- |
 | `worktrees` | Per-game Git worktrees |
-| `vpx-sources` | Downloaded/retained VPX tables, sidecars, extractions, manifests, and provenance |
-| `manuals` | Downloaded manuals, rendered pages, extracted text, and manual manifest |
+| `vpx-sources` | Downloaded/retained VPX tables, sidecars, manifests, provenance, and extractions, which are pruned once the game has landed |
+| `manuals` | Downloaded manuals, cited rendered pages, extracted text, and manual manifest |
 | `review-artifacts` | Retained spatial-analysis and model-review artifacts that do not belong in Git |
 | `roms` | Newly downloaded ROM archives used for authorized local research |
 | `source-checkouts` | Agent-managed pinned upstream Git checkouts |
