@@ -13986,7 +13986,7 @@
       "label": "Stewie spot light",
       "physical": {
         "location": "Above the playfield",
-        "notes": "Manual name \"STEWIE SPOT LIGHT\"; the ROM's Single Lamp Test prints \"STEWIE SPOT LIGHT\" with the wire colours YEL-BLU / RED-WHT. Printed bulb: #44 clear heavy-filament bayonet bulb. Printed D.O.T.S.: the lamp's diode is on a playfield terminal strip (PDF page 126).",
+        "notes": "Manual name \"STEWIE SPOT LIGHT\"; the ROM's Single Lamp Test prints \"STEWIE SPOT LIGHT\" with the wire colours YEL-BLU / RED-WHT. Printed bulb: #44 clear heavy-filament bayonet bulb. Printed D.O.T.S.: the lamp's diode is on a playfield terminal strip (PDF page 126). The lamp is the reflector that stands beside the Lois figure and points at Stewie. The assembly page (PDF 70) counts six reflectors, and the general illumination page names five of them, none beside Lois. On photographs of two machines a yellow wire leads to this one, and beside it a reddish or orange one whose colour is less certain, while the reflectors of general illumination circuit 2 have there a yellow and a white wire. The lamp chart prints a #44 bulb for lamp 70, the assembly page a #555 for all six reflectors. The place is the neck, where the reflector meets its lamp holder. Placement: measured on the playfield assembly drawing (PDF 70); 6 photographs from above put it 0.003 away; on 6 of the 7 machines it stands within 0.025 of the place, and two of them hold it 0.071 apart, because the reflector is aimed by hand, so the place is only observed.",
         "part_number": "165-5000-44-HF",
         "quantity": 1
       },
@@ -13995,7 +13995,10 @@
           "manual.stern-family-guy.2007-service",
           "runtime.family-guy.fg-1200ag.lamp-test-sweep",
           "pinmame.core.8371478a7640",
-          "vpx.script.family-guy-2020-embedded"
+          "vpx.script.family-guy-2020-embedded",
+          "photos.family-guy.2026-12-24",
+          "register.family-guy.2026-12-24",
+          "review.family-guy-spot-lights-2026-12-29"
         ],
         "status": "validated"
       },
@@ -14005,20 +14008,20 @@
             "id": "placement.lamp-70.emitter",
             "provenance": {
               "source_refs": [
-                "vpx.table.family-guy-2020",
                 "manual.stern-family-guy.2007-service",
-                "vpx.script.family-guy-2020-embedded",
-                "review.family-guy-drawing-callouts-2026-10-02"
+                "photos.family-guy.2026-12-24",
+                "register.family-guy.2026-12-24",
+                "review.family-guy-spot-lights-2026-12-29"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.854899,
-            "y": 0.515918
+            "x": 0.868,
+            "y": 0.519
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board lamp matrix",
@@ -16775,7 +16778,7 @@
       "label": "General illumination",
       "physical": {
         "location": "Playfield sockets, spot lights above the playfield, back panel and coin door",
-        "notes": "PinMAME publishes one aggregate GI channel (public GI 0), the on/off state of the G.I. relay RLY1 that switches the 5.7 VAC feed of all four general-illumination circuits. The manual lists four fused circuits on connector J15: circuit 1 (F1, BRN-WHT to WHT-BRN) is NOT USED and carries no bulbs; circuit 2 (F2, YELLOW to WHT-YEL) feeds 13 #44 and 3 #555 spot lights on the left side above the playfield; circuit 3 (F3, GREEN to WHT-GRN) feeds 10 #44 yellow bulbs on the back panel plus 2 #555 bulbs on the coin door; circuit 4 (F4, VIOLET to WHT-VIO) feeds 8 #44 and 2 #555 spot lights above the mini playfield. The page prints \"10 each #555 Bulb\" for circuit 4, but 10 is the total it gives beside the circuit, and its callout names \"X2 G.I. in Light Reflector on Stewie Mini-Pinball Spots\". The manual notes G.I. bulb quantities may change during production: the playfield assembly page (PDF 70) counts six reflectors, \"4/2\", and draws the sixth beside the Lois figure, where photographs show it too; the circuit that feeds it is not printed. The 37 placements are 1-13 the sockets of circuit 2, 14-21 the sockets of circuit 4, 22-27 the spot lights at Meg, Peter, Brian, Lois and the front and rear of the mini playfield, and 28-37 the back-panel bulbs from left to right. The back-panel bulbs are observed: the assembly drawing places them and a photograph confirms their order and spacing, but nothing else confirms where the panel stands. The sockets lie at their drilled holes in the table's picture of the bare playfield, each found again on photographs of two bare playfields. The two coin-door bulbs are counted here, not placed. The retained boot-start run shows GI 0 on at power-up."
+        "notes": "PinMAME publishes one aggregate GI channel (public GI 0), the on/off state of the G.I. relay RLY1 that switches the 5.7 VAC feed of all four general-illumination circuits. The manual lists four fused circuits on connector J15: circuit 1 (F1, BRN-WHT to WHT-BRN) is NOT USED and carries no bulbs; circuit 2 (F2, YELLOW to WHT-YEL) feeds 13 #44 and 3 #555 spot lights on the left side above the playfield; circuit 3 (F3, GREEN to WHT-GRN) feeds 10 #44 yellow bulbs on the back panel plus 2 #555 bulbs on the coin door; circuit 4 (F4, VIOLET to WHT-VIO) feeds 8 #44 and 2 #555 spot lights above the mini playfield. The page prints \"10 each #555 Bulb\" for circuit 4, but 10 is the total it gives beside the circuit, and its callout names \"X2 G.I. in Light Reflector on Stewie Mini-Pinball Spots\". The manual notes G.I. bulb quantities may change during production: the playfield assembly page (PDF 70) counts six reflectors, \"4/2\", but only five are general illumination. The sixth, beside the Lois figure, is controlled lamp 70, STEWIE SPOT LIGHT. The 36 placements are 1-13 the sockets of circuit 2, 14-21 the sockets of circuit 4, 22-24 the spot lights at Meg, Peter and Brian, 26 and 27 those at the front and rear of the mini playfield, and 28-37 the back-panel bulbs from left to right; number 25 is not used. The spot lights at Meg and Brian are aimed by hand and stand differently from machine to machine, so their places are observed. The back-panel bulbs are observed: the assembly drawing places them and a photograph confirms their order and spacing, but nothing else confirms where the panel stands. The sockets lie at their drilled holes in the table's picture of the bare playfield, each found again on photographs of two bare playfields. The two coin-door bulbs are counted here, not placed. The retained boot-start run shows GI 0 on at power-up."
       },
       "provenance": {
         "source_refs": [
@@ -16784,7 +16787,8 @@
           "runtime.family-guy.fg-1200ag.boot-start",
           "vpx.table.family-guy-2020",
           "photos.family-guy.2026-12-24",
-          "register.family-guy.2026-12-24"
+          "register.family-guy.2026-12-24",
+          "review.family-guy-spot-lights-2026-12-29"
         ],
         "status": "validated"
       },
@@ -17111,9 +17115,10 @@
               "source_refs": [
                 "manual.stern-family-guy.2007-service",
                 "vpx.table.family-guy-2020",
-                "register.family-guy.2026-12-24"
+                "register.family-guy.2026-12-24",
+                "review.family-guy-spot-lights-2026-12-29"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -17141,29 +17146,15 @@
               "source_refs": [
                 "manual.stern-family-guy.2007-service",
                 "photos.family-guy.2026-12-24",
-                "register.family-guy.2026-12-24"
+                "register.family-guy.2026-12-24",
+                "review.family-guy-spot-lights-2026-12-29"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.214,
-            "y": 0.309
-          },
-          {
-            "id": "placement.gi-25.emitter",
-            "provenance": {
-              "source_refs": [
-                "manual.stern-family-guy.2007-service",
-                "photos.family-guy.2026-12-24",
-                "register.family-guy.2026-12-24"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.868,
-            "y": 0.519
+            "x": 0.189,
+            "y": 0.295
           },
           {
             "id": "placement.gi-26.emitter",
@@ -17507,7 +17498,7 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "2026-10-02 factory location-drawing callout check of DR.5 (switches) and DR.7 (lamps), PDF pages 7 and 9: every numbered box transcribed independently on the retained 200 dpi renders, verifier corrections recorded with their reasons, per-page control and callout fits; a table placement whose own box lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). The coil page (DR.9) was transcribed too; the register below fits it, because it is the drawing of DR.5 shifted and cut off. Reads, overlays and generator are retained under review-artifacts with a pinned manifest.",
-      "sha256": "7955f983dd7ea8f1c05573281240d8b9f6a56f89f5383847d576ab8e2ed4000e",
+      "sha256": "fe6cebf9e14ff4b3489d335a70e3fdcced0518234e2510bb8be1f6f5f57c5c9f",
       "uri": "internal:tools/seeds/stern/family-guy-2007-callouts.json"
     },
     {
@@ -17618,6 +17609,26 @@
       "license": "NOASSERTION",
       "locator": "Photographs of IPDB 5219 (images 9, 25, 40, 49, 50, 54, 56 and 57) and of the Pinside topic https://pinside.com/pinball/forum/topic/family-guy-victory-shall-be-mine (posts 2987341 and 8993968), retained under external:pinmame-review-artifacts/stern/family-guy-2007/placement-2026-12-24/pictures/; sources.json there gives the address of each and manifest.json its SHA-256.",
       "uri": "https://www.ipdb.org/machine.cgi?id=5219"
+    },
+    {
+      "attribution": "The owners who posted in the Pinside topic; PinMAME game definitions contributors",
+      "excerpts": [
+        {
+          "id": "excerpt.family-guy.spot-lights",
+          "locator": "The reflectors on photographs of seven machines: which there are, their wire colours and their necks",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern.family-guy.2007/spot-light-photographs.md",
+          "reviewed": false,
+          "sha256": "350371b19a38be104727c51775bc937d2ead0b45331c79cc496495b0c363726e",
+          "transcribed_by": "curator, 2026-12-29; wire colours and necks named by readers who saw only enlargements"
+        }
+      ],
+      "id": "review.family-guy-spot-lights-2026-12-29",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "2026-12-29 comparison of the spot lights at Meg, Brian and Lois on photographs of seven machines: the pictures of the register and four more of the Pinside topic https://pinside.com/pinball/forum/topic/family-guy-victory-shall-be-mine (posts 3562092, 5736810, 5757082 and 5843769), retained with the enlargements and the reads under external:pinmame-review-artifacts/stern/family-guy-2007/spot-light-2026-12-26 (manifest SHA-256 e8df0c87d7ba0d5b950190bbb0896e527639cf44589409b1df4d907050cfc5a0).",
+      "sha256": "22d66e1b56d64eadf0d367894701af776baa000f73e759271c316d42014dee77",
+      "uri": "internal:tools/seeds/stern/family-guy-2007-spot-lights.json"
     },
     {
       "attribution": "Generated locally with LibPinMAME from the user-authorized ROM corpus; ROM bytes remain external",

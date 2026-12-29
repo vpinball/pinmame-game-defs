@@ -32,7 +32,7 @@ SWITCH_OBJECTS: dict[int, str] = {
 	57: "Trigger.sw57", 64: "Kicker.sw64",
 }
 # lamp -> light name (lamp 61 is the front (bottom) bumper's LED; l61 is the table's second light on the rear bumper)
-LAMP_OBJECTS: dict[int, str] = {**{n: f"Light.l{n}" for n in range(3, 59)}, 61: "Light.l61a", **{n: f"Light.l{n}" for n in (62, 63, 64, 65, 66, 67, 70)}}
+LAMP_OBJECTS: dict[int, str] = {**{n: f"Light.l{n}" for n in range(3, 59)}, 61: "Light.l61a", **{n: f"Light.l{n}" for n in (62, 63, 64, 65, 66, 67)}}
 NOT_APPLICABLE_SWITCH_ROLES = {15, 16}
 # Outputs outside the playfield: (group, address) -> role.
 CABINET_OUTPUTS = {

@@ -38,6 +38,8 @@ PINNED_LIBRARY_SHA256 = "deb2c99f44af3ae669a716943e737aca4b6b5126d5a786544206d0e
 FIRMWARE_WITH_AUX_COILS = {"fg_300ai", "fg_400a", "fg_800al", "fg_1100al"}
 PANEL_LAMPS = {f"placement.gi-{number}.emitter" for number in range(28, 38)}
 MINI_REAR_SPOT = "placement.gi-27.emitter"
+AIMED_SPOTS = {"placement.gi-22.emitter": "spot-meg", "placement.gi-24.emitter": "spot-brian", "placement.lamp-70.emitter": "spot-lois"}
+OBSERVED = PANEL_LAMPS | {MINI_REAR_SPOT} | set(AIMED_SPOTS)
 LATCH_LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
 LATCH_SUMMARY = "family-guy-fg_1200ag-latch-gate-probe.json"
 SWEEP_DRIVERS = ["fg_1200ag", "fg_300ai", "fg_400a", "fg_800al", "fg_1100al"]
@@ -320,7 +322,7 @@ class FamilyGuyDefinitionTests(unittest.TestCase):
 				decision = decisions["placements"].get(placement["id"])
 				status = placement["provenance"]["status"]
 				if decision is None:
-					self.assertEqual("observed" if placement["id"] in PANEL_LAMPS | {MINI_REAR_SPOT} else "validated", status, placement["id"])
+					self.assertEqual("observed" if placement["id"] in OBSERVED else "validated", status, placement["id"])
 					if (device["binding"]["group"], device["binding"]["device"]) not in {("pinmame.output.solenoid", address) for address in register.SHARED}:
 						self.assertIn(register.REGISTER_SOURCE, placement["provenance"]["source_refs"], placement["id"])
 					continue
@@ -332,8 +334,8 @@ class FamilyGuyDefinitionTests(unittest.TestCase):
 		self.assertEqual(len(seed["checks"]), checked)
 		self.assertEqual(drawing_callouts.summary(seed, decisions, "tools/seeds/stern/family-guy-2007-callouts.json", hashlib.sha256(CALLOUTS.read_bytes()).hexdigest()),
 		                 load_json(AUDIT)["drawing_callout_check"])
-		# The inset's devices, the slingshots' two switches and the drop targets the page numbers backwards are no callout checks.
-		excluded = [f"placement.switch-{n}.sensor" for n in (26, 27, *range(44, 48), *range(50, 56))] + ["placement.lamp-68.emitter"]
+		# The inset's devices, the slingshots' two switches, the reflector of lamp 70 and the drop targets the page numbers backwards are no callout checks.
+		excluded = [f"placement.switch-{n}.sensor" for n in (26, 27, *range(44, 48), *range(50, 56))] + ["placement.lamp-68.emitter", "placement.lamp-70.emitter"]
 		self.assertEqual(sorted(excluded), sorted(seed["excluded_checks"]))
 		self.assertFalse(set(excluded) & set(seed["checks"]))
 		self.assertEqual({"pdf-7", "pdf-9"}, set(seed["pages"]))
@@ -585,21 +587,61 @@ class FamilyGuyRegisterTests(unittest.TestCase):
 
 	def test_general_illumination_has_a_place_for_every_bulb_on_the_playfield(self) -> None:
 		places = self.places["pinmame.output.gi", 0]
-		self.assertEqual(13 + 8 + 6 + 10, len(places))
+		self.assertEqual(13 + 8 + 5 + 10, len(places))
 		self.assertEqual(len(places), len(set(places)))
-		panel = places[27:]
+		panel = places[26:]
 		self.assertEqual(sorted(panel), panel)
 		self.assertLess(max(y for _, y in panel), 0.02)
 
-	def test_only_the_lamps_on_the_back_panel_and_the_rear_spot_light_stay_observed(self) -> None:
+	def test_only_the_lamps_on_the_back_panel_and_four_spot_lights_stay_observed(self) -> None:
 		placements = {item["id"]: item["provenance"]["status"] for device in self.definition["inputs"] + self.definition["outputs"] for item in (device.get("spatial") or {}).get("placements", [])}
-		self.assertEqual(PANEL_LAMPS | {MINI_REAR_SPOT}, {name for name, status in placements.items() if status != "validated"})
+		self.assertEqual(OBSERVED, {name for name, status in placements.items() if status != "validated"})
 		audit = load_json(AUDIT)
-		self.assertEqual(PANEL_LAMPS | {MINI_REAR_SPOT}, {item["id"] for item in audit["unresolved_geometry"]})
+		self.assertEqual(OBSERVED, {item["id"] for item in audit["unresolved_geometry"]})
 		sight = audit["register"]["panel_sight"]
 		self.assertEqual(10, len(sight))
 		# Two machines show every lamp, and no lamp's sight lines meet within the limit of its drawn place.
 		self.assertTrue(all(item["photos"] >= 2 and item["offset"] > audit["register"]["limit"] for item in sight.values()))
+
+	def test_lamp_70_is_the_reflector_beside_lois_and_no_general_illumination(self) -> None:
+		relay = next(item for item in self.definition["outputs"] if item["binding"]["group"] == "pinmame.output.gi")
+		numbers = [int(item["id"].split("-")[1].split(".")[0]) for item in relay["spatial"]["placements"]]
+		self.assertEqual([number for number in range(1, 38) if number != 25], numbers)
+		self.assertNotIn("spot-lois", register.GI.values())
+		self.assertEqual((0.868, 0.519), self.at("lamp", 70))
+		self.assertNotIn(self.at("lamp", 70), self.places["pinmame.output.gi", 0])
+		lamp = next(item for item in self.definition["outputs"] if item["id"] == "lamp.70-stewie-spot-light")
+		self.assertEqual(("YEL-BLU", "RED-WHT"), (lamp["wiring"]["drive_wire"], lamp["wiring"]["return_wire"]))
+		for fact in ("counts six reflectors", "names five of them", "#555", "aimed by hand"):
+			self.assertIn(fact, lamp["physical"]["notes"])
+
+	def test_the_aimed_spot_lights_differ_between_machines(self) -> None:
+		audit = load_json(AUDIT)["register"]
+		knowledge = KNOWLEDGE_PATH.read_text(encoding="utf-8")
+		for name, machines, far in (("spot-meg", 6, {"IPDB 5219"}), ("spot-brian", 7, {"IPDB 5219", "post 2987341", "post 3562092", "post 5736810", "post 5757082"}), ("spot-lois", 7, {"post 3562092"})):
+			item = audit["spot_lights"][name]
+			self.assertEqual(machines, len(item["machines"]), name)
+			self.assertFalse(item["agree"], name)
+			self.assertGreater(item["apart"], audit["limit"], name)
+			self.assertEqual(far, {machine for machine, seen in item["machines"].items() if seen["offset"] > audit["limit"]}, name)
+			self.assertEqual(name == "spot-brian", item["moved"])
+			self.assertIn(f"up to {item['apart']:.3f}", knowledge)
+		middle = audit["spot_lights"]["spot-brian"]["middle"]
+		self.assertEqual((middle["x"], middle["y"]), self.places["pinmame.output.gi", 0][23])
+
+	def test_spot_lights_that_agree_keep_their_place(self) -> None:
+		seed, view = load_json(ROOT / register.SPOT_SEED), load_json(ROOT / register.CAMERA_SEEDS[0])
+		objects = register.table_objects(load_json(ROOT / register.SPATIAL_SEED), self.seed["drop_targets"]["targets"])
+		seed["lights"] = ["spot-lois"]
+		seed["machines"] = {name: keys for name, keys in seed["machines"].items() if name in ("post 5757082", "post 5843769", "post 3562092")}
+		recorded, heights = {"spot-lois": {"x": 0.868, "y": 0.519}}, {"spot-lois": 138}
+		self.assertFalse(register.spot_lights(seed, view, objects, heights, recorded, 0.025)["spot-lois"]["agree"])
+		del seed["machines"]["post 3562092"]
+		found = register.spot_lights(seed, view, objects, heights, recorded, 0.025)["spot-lois"]
+		self.assertEqual((True, False), (found["agree"], found["moved"]))
+		del seed["machines"]["post 5757082"]
+		with self.assertRaisesRegex(ValueError, "only one machine"):
+			register.spot_lights(seed, view, objects, heights, recorded, 0.025)
 
 	def test_what_the_photographs_do_not_hold_rests_on_something_else(self) -> None:
 		found = load_json(AUDIT)["register"]

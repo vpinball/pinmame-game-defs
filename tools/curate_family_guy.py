@@ -168,6 +168,16 @@ def sources() -> list[dict[str, Any]]:
 		"locator": f"Photographs of IPDB 5219 (images 9, 25, 40, 49, 50, 54, 56 and 57) and of the Pinside topic https://pinside.com/pinball/forum/topic/family-guy-victory-shall-be-mine (posts 2987341 and 8993968), retained under {EVIDENCE_ROOT}/pictures/; sources.json there gives the address of each and manifest.json its SHA-256.",
 		"license": "NOASSERTION", "attribution": "The photographers credited on the IPDB page and the owners who posted in the Pinside topic",
 	})
+	spots = json.loads((ROOT / register.SPOT_SEED).read_text(encoding="utf-8"))
+	result.append({
+		"id": register.SPOT_SOURCE, "kind": "human_review", "uri": f"internal:{register.SPOT_SEED}", "sha256": sha256_file(ROOT / register.SPOT_SEED),
+		"locator": (
+			"2026-12-29 comparison of the spot lights at Meg, Brian and Lois on photographs of seven machines: the pictures of the register and four more of the Pinside topic https://pinside.com/pinball/forum/topic/family-guy-victory-shall-be-mine "
+			f"(posts 3562092, 5736810, 5757082 and 5843769), retained with the enlargements and the reads under external:pinmame-review-artifacts/{spots['retained_artifacts']['directory']} (manifest SHA-256 {spots['retained_artifacts']['manifest_sha256']})."
+		),
+		"license": "NOASSERTION", "attribution": "The owners who posted in the Pinside topic; PinMAME game definitions contributors",
+		"excerpts": [excerpt("excerpt.family-guy.spot-lights", "spot-light-photographs.md", "The reflectors on photographs of seven machines: which there are, their wire colours and their necks", transcribed_by="curator, 2026-12-29; wire colours and necks named by readers who saw only enlargements")],
+	})
 	for driver in SWEEP_DRIVERS:
 		for kind, filename in (("switch", f"family-guy-{driver}-switch-test-sweep.json"), ("coil", f"family-guy-{driver}-coil-test-sweep.json"), ("lamp", f"family-guy-{driver}-lamp-test-sweep.json")):
 			if (RUNTIME_ROOT / filename).is_file():
@@ -297,6 +307,7 @@ def audit(definition: dict[str, Any], measured: dict[str, Any]) -> dict[str, Any
 	seed = spatial.load_seed()
 	devices = [*definition["inputs"], *definition["outputs"], *definition["displays"]]
 	placed = [device for device in devices if (device.get("spatial") or {}).get("placements")]
+	spots = measured["figures"]["spot_lights"]
 	moves = {name: item for found in measured["figures"]["photograph_spreads"] for name, item in found["parts"].items()}
 	return {
 		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
@@ -326,12 +337,13 @@ def audit(definition: dict[str, Any], measured: dict[str, Any]) -> dict[str, Any
 			"The bare boards' photographs do not show the apron end enclosed by controls. The trough's slot, the hole of the post between the flippers and the front holes lie beyond the controls of both; both photographs pass the hold-out for that distance and agree within 0.012.",
 			"The up-kicker's box lies 0.010 beyond the controls of the drawing of the underside, which passes the hold-out for that distance.",
 			"The back panel stands upright at the rear edge, so its ten lamps and three domes differ in height rather than in y.",
-			f"The three domes are placed on the assembly drawing, whose controls enclose them, and the retained table's own domes stand within 0.02 of it. The photographs do not settle them: another lens that the controls allow can put the domes up to {max(moves[f'dome-{number}']['worst'] for number in (25, 26, 27)):.3f} away. The same holds for the Meg spot light ({moves['spot-meg']['worst']:.3f}), which the table and the assembly drawing place. Stewie's post keeps the table's place; the photographs put it {measured['figures']['photographs']['stewie-post']['offset']:.3f} away with their best lenses, but two readers saw its blurred foot up to {moves['stewie-post']['read_error_pixels']:.0f} pixels apart, and all lenses and reads together can put it {moves['stewie-post']['worst']:.3f} away.",
+			f"The three domes are placed on the assembly drawing, whose controls enclose them, and the retained table's own domes stand within 0.02 of it. The photographs do not settle them: another lens that the controls allow can put the domes up to {max(moves[f'dome-{number}']['worst'] for number in (25, 26, 27)):.3f} away. The same holds for the Meg spot light ({moves['spot-meg']['worst']:.3f}). Stewie's post keeps the table's place; the photographs put it {measured['figures']['photographs']['stewie-post']['offset']:.3f} away with their best lenses, but two readers saw its blurred foot up to {moves['stewie-post']['read_error_pixels']:.0f} pixels apart, and all lenses and reads together can put it {moves['stewie-post']['worst']:.3f} away.",
 			"Lamps 5 and 6 of the back panel are hidden behind a dome on the assembly drawing. Their x is interpolated between lamps 4 and 7, and the photograph of the panel, which shows all ten, puts them within 0.006 of the panel's width.",
 			"The drawings are pages of one manual and count as one drawing, so none of them checks another.",
 			"The spot light at the rear of the mini playfield is placed by three photographs alone, which do not hold it within the limit; no drawing draws it, and the retained table's light stands 0.03 away.",
 			"On one picture of post 2987341 the reader marked the lamp beside the drop targets as doubtful, and the picture's read of the Meg spot light differs from four others by 23 pixels. Neither read is used.",
-			"The Lois spot light is not on the general illumination page. The assembly page counts it and draws it, and photographs show it.",
+			"The reflector beside the Lois figure is lamp 70, STEWIE SPOT LIGHT. The assembly page counts six reflectors and the general illumination page names five, none of them beside Lois; photographs show one reflector there, and its wires as far as they can be read. Its former general illumination placement, number 25, counted it twice.",
+			"A spot light turns on its bracket, and no page prints how the factory aimed it. On photographs of seven machines the ones at Meg, Brian and Lois stand up to " + ", ".join(f"{spots[name]['apart']:.3f}" for name in ("spot-meg", "spot-brian", "spot-lois")) + f" apart. The one at Brian takes the middle of the machines, because the assembly drawing puts it {spots['spot-brian']['middle_offset']:.3f} from there. The one at Peter was not compared, and rests on the drawing and the table.",
 			"The two coin-door G.I. bulbs are counted, not placed.",
 		],
 		"unresolved_geometry": [
@@ -340,12 +352,16 @@ def audit(definition: dict[str, Any], measured: dict[str, Any]) -> dict[str, Any
 		] + [
 			{"id": f"placement.gi-{number}.emitter", "reason": f"{measured['positions'][name]['text']}. Resolution path: a photograph straight down on the mini playfield, or one more photograph with controls all around the mini playfield, that shows the spot light at its rear"}
 			for number, name in register.GI.items() if name == "spot-mini-rear" and measured["positions"][name].get("status") == "observed"
+		] + [
+			{"id": identifier, "reason": f"{measured['positions'][name]['text']}. Resolution path: a factory page or an unaltered machine that shows how the factory aimed the reflector; until then a recreation can aim it freely"}
+			for identifier, name in (("placement.gi-22.emitter", "spot-meg"), ("placement.gi-24.emitter", "spot-brian"), ("placement.lamp-70.emitter", "spot-lois")) if measured["positions"][name].get("status") == "observed"
 		],
 		"promotion_decision": (
-			"partial: the ten general illumination lamps on top of the back panel and the spot light at the rear of the mini playfield are only observed. The assembly drawing (PDF 70) places them, and a photograph shows them in the same order and spacing along the panel. "
+			"partial: the ten general illumination lamps on top of the back panel, the spot light at the rear of the mini playfield and the spot lights at Meg, Brian and Lois are only observed. The assembly drawing (PDF 70) places the ten, and a photograph shows them in the same order and spacing along the panel. "
 			"How far the panel stands from the rear edge, and where its sides are on the playfield, rests on that drawing alone. Photographs of two machines show every lamp, but their cameras are fitted to inserts far in front of the panel and below it, and miss the drawn places by up to 0.087. "
 			"Resolution path: a photograph straight down on the rear of an opened machine that shows the lamps beside the playfield's rear corners, or one from above of a playfield lifted out with its back panel. An owner of the machine can take either. "
-			"The spot light rests on three photographs whose lenses are too loose to hold it. "
+			"The spot light at the rear of the mini playfield rests on three photographs whose lenses are too loose to hold it. "
+			"The other three are aimed by hand and stand differently from machine to machine. "
 			"Every other used or optional device has a placement that a bare board, a factory drawing or a photograph confirms, or a disclosed projection onto a confirmed part, or a controlled not-applicable record."
 		),
 	}

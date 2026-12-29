@@ -13,6 +13,9 @@ intersects the sight lines of three photographs or compares them with a table ob
 targets with the slot in a bare board, and ``trough`` compares the drawing of the underside with the slot the trough stands under.
 ``SHARED`` gives a coil the validated place of the switch it works on.
 
+A spot light is aimed by hand. ``family-guy-2007-spot-lights.json`` holds the photographs of more machines, and ``spot_lights`` finds
+where the necks of three reflectors stand on each. The one beside the Lois figure is lamp 70 and no general illumination.
+
 The ten lamps on top of the back panel are only observed. ``panel`` compares their order and spacing on the assembly drawing with a
 photograph, but ``panel_sight`` finds the sight lines of the photographs outside the limit.
 """
@@ -22,6 +25,7 @@ from __future__ import annotations
 import hashlib
 import math
 import os
+import statistics
 from pathlib import Path
 from typing import Any
 
@@ -37,9 +41,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SPATIAL_SEED = "tools/seeds/stern/family-guy-2007-spatial.json"
 REGISTER_SEED = "tools/seeds/stern/family-guy-2007-register.json"
 CAMERA_SEEDS = ("tools/seeds/stern/family-guy-2007-cameras.json", "tools/seeds/stern/family-guy-2007-mini-cameras.json")
+SPOT_SEED = "tools/seeds/stern/family-guy-2007-spot-lights.json"
 MANIFEST_KEY = "fg_1200ag"
 REGISTER_SOURCE = "register.family-guy.2026-12-24"
 PHOTO_SOURCE = "photos.family-guy.2026-12-24"
+SPOT_SOURCE = "review.family-guy-spot-lights-2026-12-29"
 
 PAGES = {
 	"board": "the table's picture of the drilled playfield", "bare-1": "a photograph of a bare playfield (IPDB image 57)", "bare-2": "a photograph of another bare playfield (IPDB image 56)",
@@ -55,6 +61,7 @@ DROP = "F stands nearest the player and T at the rear, as a photograph of the ma
 OPTO = "An opto pair across the {lane}; the place is the middle between its two boards. The two boards stand on the mini playfield."
 TROUGH = "The place is the switch on the ball trough under the apron, in the player's view of the machine."
 VUK = "Both beams of the opto pair cross the ball that rests at the up-kicker, 22 above 21, so the two switches and coil Q1 share one place."
+SPOT = "The lamp is the reflector that stands beside the Lois figure and points at Stewie. The assembly page (PDF 70) counts six reflectors, and the general illumination page names five of them, none beside Lois. On photographs of two machines a yellow wire leads to this one, and beside it a reddish or orange one whose colour is less certain, while the reflectors of general illumination circuit 2 have there a yellow and a white wire. The lamp chart prints a #44 bulb for lamp 70, the assembly page a #555 for all six reflectors. The place is the neck, where the reflector meets its lamp holder."
 MINI_FLIPPER = "The place is the flipper's shaft on the mini playfield."
 LETTER = "The place is the LED's round window on the mini playfield. The retained table lights the BRIAN and CHRIS letters under each other's names; the LED board's schematic decides which letter this lamp is."
 LETTERS = {84: 1, 83: 2, 82: 3, 81: 4, 97: 5, 98: 6, 99: 7, 100: 8, 114: 9, 89: 10, 90: 11, 91: 12, 92: 13, 108: 14, 107: 15, 106: 16, 105: 17, 125: 18, 124: 19, 123: 20, 122: 21, 121: 22}
@@ -108,6 +115,7 @@ PLAN: dict[tuple[str, int], tuple[str, list[tuple[str, str]], str]] = {
 	("solenoid", 32): ("emitter", [("", "flash-right")], "The place is the yellow dome."),
 	("lamp", 68): ("emitter", [("", "mini-shoot-again")], "The place is the insert on the mini playfield."),
 	("lamp", 69): ("emitter", [("", "centre-post")], "The lamp lights the up/down post between the flippers; the place is the post's hole."),
+	("lamp", 70): ("emitter", [("", "spot-lois")], SPOT),
 	**{("lamp", lamp): ("emitter", [("", f"letter-{number}")], LETTER) for lamp, number in LETTERS.items()},
 }
 # Coil -> the switch whose validated place it takes, and why.
@@ -117,11 +125,12 @@ SHARED: dict[int, tuple[int, str]] = {
 	6: (9, "The place is the drop target the coil raises."),
 	12: (1, "The coil works the up/down post, so the place is the post, which switches 1 and 2 share."),
 }
-# Emitter number -> position: 1-13 are the sockets of circuit 2, 14-21 those of circuit 4, 22-27 the spot lights, 28-37 the back panel from left to right.
-GI = dict(enumerate([
+# Emitter number -> position: 1-13 are the sockets of circuit 2, 14-21 those of circuit 4, 22-24, 26 and 27 the spot lights, 28-37 the back panel from left to right.
+# Number 25 was the reflector beside Lois, which is lamp 70, and is not used again.
+GI = {number: name for number, name in enumerate([
 	*(f"gi-{hole}" for hole in (1, 9, 15, 24, 36, 49, 68, 78, 111, 115, 146, 150, 155)), *(f"gi-{hole}" for hole in (22, 50, 106, 113, 122, 145, 153, 157)),
-	"spot-meg", "spot-peter", "spot-brian", "spot-lois", "spot-mini-front", "spot-mini-rear", *(f"panel-gi-{lamp}" for lamp in range(1, 11)),
-], start=1))
+	"spot-meg", "spot-peter", "spot-brian", None, "spot-mini-front", "spot-mini-rear", *(f"panel-gi-{lamp}" for lamp in range(1, 11)),
+], start=1) if name}
 # Measured, but not placed here: controls of the underside's drawing, the trough's slot and a second check of switch 33.
 CONTROL_ONLY = {"ramp-exit-switch", "trough-left", "trough-right", "launch-front", "front-big-hole", "front-right-hole-rear", "front-right-hole-front", "front-left-hole-rear", "front-left-hole-front"}
 GROUPS = {"switch": "pinmame.input.switch", "solenoid": "pinmame.output.solenoid", "lamp": "pinmame.output.lamp"}
@@ -226,6 +235,49 @@ def panel_sight(seed: dict[str, Any], view: dict[str, Any], objects: dict[str, A
 	return result
 
 
+def spot_lights(seed: dict[str, Any], view: dict[str, Any], objects: dict[str, Any], heights: dict[str, float], recorded: dict[str, dict[str, Any]], limit: float) -> dict[str, Any]:
+	"""Where the neck of each reflector stands on every machine whose photographs show it.
+
+	Two photographs of a machine locate it by themselves; a single one does at the height that the photographs of ``view`` give
+	together. ``reach`` says how far the place goes from there with every lens the controls allow and with the reads of both
+	readers. A lamp whose machines stand farther apart than the limit, or from its recorded place, has no one place: it is
+	``observed``, and it takes the middle of the machines when the recorded place lies farther than the limit from that.
+	"""
+	bounds = tuple(view["bounds"])
+	patches = {f"{key}:{index}": (x, y) for key, photo in seed["photos"].items() for index, (_, _, x, y) in enumerate(photo["controls"])}
+	photos = {key: {**photo, "reads": {name: photo["reads"][part["reads"][key]] for name, part in view["parts"].items() if key in part["reads"]} | {read: photo["reads"][read] for read in photo["controls"]}} for key, photo in view["photos"].items()}
+	for key, photo in seed["photos"].items():
+		marks = {f"{key}:{index}": [px, py] for index, (px, py, _, _) in enumerate(photo["controls"])}
+		width, height = photo["size"]
+		photos[key] = {"image": {"width": width, "height": height}, "start": photo["start"], "controls": {mark: mark for mark in marks}, "reads": marks | photo["reads"], "second_reads": photo["second_reads"]}
+	points, result = {**objects, **patches}, {}
+	for name in seed["lights"]:
+		machines = {}
+		for machine, keys in seed["machines"].items():
+			seen = [key for key in keys if name in photos[key]["reads"]]
+			if len(seen) > 1:
+				found = stability.spreads({"bounds": view["bounds"], "photos": {key: photos[key] for key in seen}, "parts": {name: {"reads": {key: name for key in seen}}}}, points)["parts"][name]
+				machines[machine] = {"x": found["x"], "y": found["y"], "height": found["height"], "photos": len(seen), "reach": found["worst"]}
+			elif seen:
+				photo = photos[seen[0]]
+				size = (photo["image"]["width"], photo["image"]["height"])
+				reads = [tuple(marks[name]) for marks in (photo["reads"], photo.get("second_reads", {})) if name in marks]
+				states = stability.lenses(photo, {}, bounds, points, "controls")
+				places = [cameras.locate_level(state, size, read, heights[name], bounds)[:2] for state in states for read in reads]
+				x, y = places[0]
+				machines[machine] = {"x": round(x, 3), "y": round(y, 3), "height": heights[name], "photos": 1, "reach": round(max(math.dist(place, (x, y)) for place in places), 3)}
+		if len(machines) < 2:
+			raise ValueError(f"{name}: only one machine shows it")
+		place = (recorded[name]["x"], recorded[name]["y"])
+		for item in machines.values():
+			item["offset"] = round(math.dist((item["x"], item["y"]), place), 3)
+		apart = max(math.dist((a["x"], a["y"]), (b["x"], b["y"])) for a in machines.values() for b in machines.values())
+		middle = tuple(round(statistics.median(item[axis] for item in machines.values()), 3) for axis in ("x", "y"))
+		away = math.dist(middle, place)
+		result[name] = {"machines": machines, "apart": round(apart, 3), "middle": {"x": middle[0], "y": middle[1]}, "middle_offset": round(away, 3), "agree": apart <= limit and all(item["offset"] <= limit for item in machines.values()), "moved": away > limit}
+	return result
+
+
 def measure(root: Path = ROOT) -> dict[str, Any]:
 	"""Run every check; ``{"figures": ..., "positions": {name: {"x", "y", "sources", "text"}}}``. Raises when one fails."""
 	seed, views = load_json(root / REGISTER_SEED), [load_json(root / path) for path in CAMERA_SEEDS]
@@ -298,6 +350,18 @@ def measure(root: Path = ROOT) -> dict[str, Any]:
 			add(name, item, [item["page"]], f"one ball radius before the upper end of the trough's slot, which two photographs of bare playfields place; {PAGES[item['page']]} puts the middle of the box around it {item['offset']:.3f} away", PHOTO_SOURCE)
 			continue
 		add(name, item, [item["page"]], f"measured on {PAGES[item['page']]}; it lies {item['beside']:.3f} beside the trough's slot, as two photographs of bare playfields place that slot, and {item['along']:.2f} of the way along it", PHOTO_SOURCE)
+	figures["spot_lights"] = spot_lights(load_json(root / SPOT_SEED), views[0], sight, {name: item["height"] for name, item in figures["photographs"].items()}, positions, seed["limit"])
+	for name, item in figures["spot_lights"].items():
+		position, count = positions[name], len(item["machines"])
+		near = sum(machine["offset"] <= seed["limit"] for machine in item["machines"].values())
+		if item["moved"]:
+			position.update(item["middle"], text=f"the middle of its places on photographs of {count} machines; the playfield assembly drawing (PDF 70) puts it {item['middle_offset']:.3f} away")
+			near = sum(math.dist((machine["x"], machine["y"]), (position["x"], position["y"])) <= seed["limit"] for machine in item["machines"].values())
+		position["sources"].append(SPOT_SOURCE)
+		position["text"] += f"; on {near} of the {count} machines it stands within {seed['limit']} of the place, and two of them hold it {item['apart']:.3f} apart"
+		if not item["agree"]:
+			position["status"] = "observed"
+			position["text"] += ", because the reflector is aimed by hand, so the place is only observed"
 	planned = {name for _, places, _ in PLAN.values() for _, name in places} | set(GI.values()) | CONTROL_ONLY
 	if planned != set(positions):
 		raise ValueError(f"measured and planned positions differ: {sorted(planned ^ set(positions))}")
@@ -328,7 +392,8 @@ def apply(definition: dict[str, Any], measured: dict[str, Any]) -> None:
 		if device.get("spatial"):
 			raise ValueError(f"{device['id']}: it is already placed")
 		name = identifier(category, address, role)
-		device["spatial"] = {"status": "validated", "placements": [placement(f"{name}{suffix}", role, positions[place]) for suffix, place in places]}
+		status = "observed" if any(positions[place].get("status") == "observed" for _, place in places) else "validated"
+		device["spatial"] = {"status": status, "placements": [placement(f"{name}{suffix}", role, positions[place]) for suffix, place in places]}
 		texts = [f"{'Placement' if len(places) == 1 else f'Placement {index}'}: {positions[place]['text']}." for index, (_, place) in enumerate(places, start=1)]
 		_describe(device, [ref for _, place in places for ref in positions[place]["sources"]], what, *texts)
 	for address, (switch, what) in SHARED.items():
@@ -350,10 +415,10 @@ def report(measured: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 	figures = measured["figures"]
 	return {
 		"seed": REGISTER_SEED, "seed_sha256": sha256(root / REGISTER_SEED), "camera_seeds": [{"path": path, "sha256": sha256(root / path)} for path in CAMERA_SEEDS],
-		"limit": seed["limit"], "read_by": seed["read_by"], "retained_artifacts": seed["retained_artifacts"],
+		"spot_light_seed": {"path": SPOT_SEED, "sha256": sha256(root / SPOT_SEED)}, "limit": seed["limit"], "read_by": seed["read_by"], "retained_artifacts": seed["retained_artifacts"],
 		"pages": {key: {"locator": page["locator"], "art": page["art"], "image": page["image"], **figures["pages"][key]} for key, page in seed["pages"].items()},
 		"panel_elevation": {key: seed["panel"]["elevation"][key] for key in ("locator", "art", "image")},
-		**{key: figures[key] for key in ("cameras", "positions", "confirmed", "raised", "photographs", "photograph_spreads", "panel", "panel_sight", "drop_targets", "trough")},
+		**{key: figures[key] for key in ("cameras", "positions", "confirmed", "raised", "photographs", "photograph_spreads", "spot_lights", "panel", "panel_sight", "drop_targets", "trough")},
 		"emitters": {str(number): name for number, name in GI.items()},
 	}
 
@@ -361,12 +426,11 @@ def report(measured: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 def verify_external(root: Path = ROOT) -> None:
 	"""Check the pages and the photographs against the retained files whose root is configured."""
 	roots = {name: Path(value).expanduser().resolve() for name, variable in (("vpx-sources", "PINMAME_VPX_SOURCES_ROOT"), ("review-artifacts", "PINMAME_REVIEW_ARTIFACTS_ROOT")) if (value := os.environ.get(variable))}
-	seed = load_json(root / REGISTER_SEED)
-	if "review-artifacts" in roots:
-		retained = seed["retained_artifacts"]
+	seed, spots = load_json(root / REGISTER_SEED), load_json(root / SPOT_SEED)
+	for retained in (seed["retained_artifacts"], spots["retained_artifacts"]) if "review-artifacts" in roots else ():
 		if check_manifest(roots["review-artifacts"] / retained["directory"], MANIFEST_KEY) != retained["manifest_sha256"]:
 			raise RuntimeError(f"retained evidence changed: {retained['directory']}")
-	for key, page in {**seed["pages"], "panel": seed["panel"]["elevation"], **{f"{path}:{key}": photo for path in CAMERA_SEEDS for key, photo in load_json(root / path)["photos"].items()}}.items():
+	for key, page in {**seed["pages"], "panel": seed["panel"]["elevation"], **{f"{path}:{key}": photo for path in CAMERA_SEEDS for key, photo in load_json(root / path)["photos"].items()}, **spots["photos"]}.items():
 		image = page["image"]
 		if image["root"] not in roots:
 			continue
