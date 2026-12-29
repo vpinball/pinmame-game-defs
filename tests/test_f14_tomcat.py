@@ -434,22 +434,22 @@ class MeasuredPlacementTests(unittest.TestCase):
                 self.assertGreaterEqual(page["hold_out_distance"], 2 * page["beyond_hull"], (name, key))
                 self.assertLessEqual(page["worst_held_out_error"], spatial.MACHINES_LIMIT, (name, key))
 
-    def test_parts_that_only_cameras_place_stay_open_when_the_reads_move_by_their_error(self):
+    def test_parts_that_only_cameras_place_hold_with_the_reads_of_both_readers(self):
         parts = self.results["apart"]
-        self.assertEqual(curator.OPEN_PLACES, sorted(parts))
-        errors = {name: item["stability"]["read_error"] for name, item in parts.items()}
-        self.assertIsNone(errors.pop("device.flasher-6c-bottom-blue.flasherbase11"))
-        self.assertEqual([5.0, 5.1, 6.0, 7.6, 10.7, 11.7], sorted(errors.values()))
-        for name, item in parts.items():
-            seen = item["stability"]
-            self.assertFalse(seen["stable"], name)
-            self.assertLessEqual(seen["disagreement"]["lenses only"], spatial.MACHINES_LIMIT, name)
-            if name in errors:
-                self.assertGreater(seen["disagreement"]["read error"], spatial.MACHINES_LIMIT, name)
-                self.assertLessEqual(seen["mixed_reads"], seen["disagreement"]["read error"], name)
+        self.assertEqual(7, len(parts))
+        self.assertEqual(curator.OPEN_PLACES, sorted(name for name, item in parts.items() if not item["stability"]["stable"]))
+        unread = parts["device.flasher-6c-bottom-blue.flasherbase11"]["stability"]
+        self.assertEqual((None, None, None), tuple(unread[key] for key in ("read_error", "mixed", "worst")))
+        # In every mixture of the two readers' reads the machines agree; with all reads moved the worst way some do not.
+        self.assertEqual({
+            "device.flasher-1c-yagov-white.flasherbase10": (7.6, 0.012, 0.023), "device.flasher-2c-left-lane.flasherbase8": (5.0, 0.012, 0.018),
+            "device.flasher-3c-right-lane.flasherbase7": (6.0, 0.006, 0.018), "device.flasher-4c-bottom-red.flasherbase6": (11.7, 0.008, 0.036),
+            "device.flasher-5c-bottom-white.flasherbase5": (10.7, 0.006, 0.027), "device.rescue-kickback-left-outlane.laserkick": (5.1, 0.019, 0.031),
+        }, {name: tuple(item["stability"][key] for key in ("read_error", "mixed", "worst")) for name, item in parts.items() if name not in curator.OPEN_PLACES})
         report = curator.spatial_report(self.definition, measurements=spatial.summary(self.seed, curator.ROOT))
         self.assertEqual("pinmame-spatial-blockers", report["format"])
         self.assertTrue(all("Resolution path:" in item for item in report["blockers"]))
+        self.assertIn("| 11.7 | 0.008 | 0.036 | validated |", curator.report_markdown(report))
 
     def test_a_part_is_settled_only_by_two_readers_on_both_machines(self):
         views = copy.deepcopy(self.seeds["cameras"])

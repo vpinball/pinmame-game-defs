@@ -38,8 +38,9 @@ The domes stand on the upright panel behind the playfield, which is the rear edg
 
 A second reader read the seven parts again on new crops of the same photographs. The largest distance between the two readers is
 7.6 (01C), 5.0 (02C), 6.0 (03C), 11.7 (04C), 10.7 (05C) and 5.1 pixels (coil). On the second machine the second reader could not make out
-06C. With every read moved that far at once, in the worst directions, and with lenses of 95 to 105 per cent of the best focal length, the
-machines differ by more than 0.02 on the other six, so all seven positions are observed, not validated. The spatial report gives every value.
+06C, so it is observed only. Over every lens that the controls allow, the machines differ by at most 0.012 on the other five domes, along
+the panel, and by at most 0.019 on the coil in every mixture of the two readers' reads. That is within 0.02, so the six are validated. With
+every read moved in the worst directions at once they differ by up to 0.036 and 0.031. The spatial report gives every value.
 
 ## What the photographs show
 
