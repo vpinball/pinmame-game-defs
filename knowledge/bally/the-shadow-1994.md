@@ -2,8 +2,9 @@
 
 Coverage: **partial**. Every address is enumerated and named; construction, polarity, mechanism and
 variant facts come from the factory operations manual, pinned PinMAME and the retained VPW table, and no conflict
-is open. Every playfield device has a position, but those of ramp ring 84, the four rear drop targets of the
-Battlefield (85-88) and their reset coil (24) are observed only. The spatial report says what would settle them.
+is open. Every playfield device has a position, but those of ramp rings 83 and 84, switch 58 on the clear exit
+tube, the left side targets (71-74) and rear drop targets (85-88) of the Battlefield, their reset coil (24) and the
+middle and right domes of the back panel (27, 28) are observed only. The spatial report says what would settle them.
 
 ## Identity and drivers
 

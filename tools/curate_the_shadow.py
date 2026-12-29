@@ -226,45 +226,47 @@ MINI_LEFT_TARGETS = (71, 72, 73, 74)
 UNSETTLED: dict[tuple[str, ...], str] = {
 	("lamp.matrix-83.emitter",): (
 		"Only the photographs place the jewel of ring 83. Both groups put it within 0.007 of each other, but with the lenses that the controls allow and "
-		"the reads as far off as two readers differ, the first group's place moves by up to 0.032 and the two places stand up to 0.049 apart; the limit is 0.03. The 2-39 drawing shows the ring "
+		"the reads as far off as two readers differ, the two places stand up to 0.032 apart in every mixture of the readers' reads, and up to 0.049 with all reads moved in the worst directions; the limit is 0.03. The 2-39 drawing shows the ring "
 		"only in an inset that has no controls around it. Resolution path: a photograph from above, or a second one with the lens of the first, that shows "
 		"the ring's jewel and marks of the playfield on all sides of it."
 	),
 	("lamp.matrix-84.emitter",): (
 		"The two groups of photographs put the jewel of ring 84 0.02 apart, but each group's place moves with the lens that is assumed for "
-		"its photographs. With the lenses that the controls allow and the reads off by one pixel, the two places stand up to "
-		"0.042 apart; the limit is 0.03. The table's rings stand up to 0.06 from the real ones, and the "
+		"its photographs. With the lenses that the controls allow the two places stand up to "
+		"0.031 apart with the readers' own reads, and up to 0.042 with all reads moved by a pixel in the worst directions; the limit is 0.03. The table's rings stand up to 0.06 from the real ones, and the "
 		"2-39 drawing shows the ring only in an inset that has no controls around it. Resolution path: two or more photographs of one machine "
 		"from above, taken with one lens, that show the ring's jewel and marks of the playfield on all sides of it."
 	),
 	("switch.matrix-58.sensor",): (
 		"The placement is the table's trigger. Four photographs show a switch on the clear exit tube 0.01 away, but a second reader found it on only two of "
-		"them, and with the lenses that the controls allow and the reads as far off as the two readers differ the place moves by up to 0.05; the limit is 0.03. "
+		"them, so half of the reads stand alone. With the lenses that the controls allow the place moves by up to 0.027 with the reads there are, and by up to 0.05 with all of them moved in the worst directions; the limit is 0.03. "
 		"The callout on the 2-41 drawing ends in the bare orbit, 0.15 away. Resolution path: a photograph from above that shows the switch and its lever on "
 		"the clear exit tube, with marks of the playfield around it."
 	),
 	(*(f"switch.matrix-{address}.sensor" for address in MINI_LEFT_TARGETS),): (
 		"The four left side targets come from the table's mini playfield, carried to its real place by the six side inserts, which all lie to the right of "
 		"them. The three photographs that show them look almost straight down past the cabinet's edge: they put them 0.03 to 0.047 away, and that place "
-		"moves by up to 0.091 with the lens and the reads, against a limit of 0.03. The 2-41 inset puts them within 0.03, but its ten controls, the inserts, do not surround "
+		"moves by up to 0.087 with the lens alone, and by up to 0.091 with the reads off by a pixel too, against a limit of 0.03. The 2-41 inset puts them within 0.03, but its ten controls, the inserts, do not surround "
 		"them. Resolution path: a bare mini playfield photographed square on that shows the slots of the four targets and the holes of the ten inserts."
 	),
 	(*(f"switch.matrix-{address}.sensor" for address in MINI_DROP_TARGETS), "device.mini-drop-bank.effect"): (
 		"The four rear drop targets come from the table's mini playfield, carried to its real place by the six side inserts, which all lie "
 		"in front of them. Three photographs show the targets within 0.025 of that place, but the photographs' own place moves with the "
-		"lenses that their controls allow and with reads off by one pixel: up to 0.06, 0.049, 0.041 and 0.035 for 85, 86, 87 and 88, against a limit of 0.03. "
+		"lenses that their controls allow: up to 0.058, 0.047, 0.04 and 0.033 for 85, 86, 87 and 88, and up to 0.06, 0.049, 0.041 and 0.035 with the reads off by one pixel too, against a limit of 0.03. "
 		"The 2-41 inset draws the bank, but its ten controls, the inserts, do not surround it either. The reset coil 24 is placed from targets 86 and 87. Resolution "
 		"path: a bare mini playfield photographed square on that shows the slots of the four targets and the holes of the ten inserts."
 	),
-	("device.left-back-flasher.emitter", "device.center-back-flasher.emitter", "device.right-back-flasher.emitter"): (
+	("device.center-back-flasher.emitter", "device.right-back-flasher.emitter"): (
 		"A part on the upright back panel needs two sources that put it at the same place along the panel within 0.02. Photographs of two groups of machines "
-		"put the three domes 0.006, 0.006 and 0.009 apart along the panel. With the lenses that the controls allow and the reads as far off as two readers differ, no group's place moves by more than "
-		"0.02, but the two places then stand up to 0.027, 0.033 and 0.047 apart, so neither confirms the other within 0.02. The 2-43 "
+		"put the middle and the right dome 0.006 and 0.009 apart along the panel. With the lenses that the controls allow no group's place moves by more than "
+		"0.02, but the two places then stand up to 0.022 and 0.033 apart in every mixture of two readers' reads, and up to 0.033 and 0.047 with all reads moved in the worst directions, so neither confirms the other within 0.02. The 2-43 "
 		"drawing crowds the three into the right corner. Resolution path: the back panel photographed square on, on another machine, with the ends of the panel or parts of known "
 		"place along it, or a drawing of the panel."
 	),
 }
 UNSETTLED_PLACEMENTS = frozenset(name for names in UNSETTLED for name in names)
+# How far apart along the back panel two groups of machines may put the same dome.
+PANEL_LIMIT = 0.02
 
 # --- The Battlefield mini-playfield. The table models it as one flat piece with the right layout, but sets it about 0.07
 # too far left and front of where every photographed machine carries it. The six side inserts are measured on ten
@@ -810,6 +812,10 @@ def unsettled_places() -> dict[str, dict[str, Any]]:
 			result[name]["offset"] = round(math.dist((item["x"], item["y"]), objects[parts[name]["object"]]), 3)
 		if "agrees_with" in parts[name]:
 			result[name].update(apart=item["apart_worst" + along], apart_mixed=item["apart_mixed" + along])
+	for name in domes:
+		holds = max(result[name]["mixed"], result[name].get("apart_mixed", 0.0)) <= PANEL_LIMIT
+		if parts[name]["placement"] not in UNSETTLED_PLACEMENTS and not holds:
+			raise RuntimeError(f"{name}: its place does not hold within {PANEL_LIMIT} along the panel: {result[name]}")
 	return result
 
 
@@ -1569,7 +1575,11 @@ def _solenoid_notes(address: int, printed_type: str) -> str:
 			"two groups of machines)."
 		)
 	if address in {26, 27, 28}:
-		notes += " B-12156 flasher on the back panel (printed '22-8802', which the page legend decodes as 24-8802 #906); the output also lights one #906 backbox bulb, which is not placed. Placement: its dome on the panel, located on photographs from above; the panel stands at the rear edge. The place is only observed: the places that two groups of machines give for it can stand more than 0.02 apart along the panel."
+		dome = unsettled_places()["left panel dome, other machines"]
+		notes += " B-12156 flasher on the back panel (printed '22-8802', which the page legend decodes as 24-8802 #906); the output also lights one #906 backbox bulb, which is not placed. Placement: its dome on the panel, located on photographs from above; the panel stands at the rear edge. " + (
+			f"Two groups of machines put it at the same place along the panel: over every lens and both readers' reads the two places stay within {dome['apart_mixed']} of each other, and within {dome['apart']} with all reads moved in the worst directions."
+			if address == 26 else "The place is only observed: the places that two groups of machines give for it can stand more than 0.02 apart along the panel."
+		)
 	if address in {33, 34}:
 		notes += (
 			" Upper right flipper (A-15849-R-4, FL-15411 orange coil) on the right side of the playfield. tsGameData sets "
@@ -2135,7 +2145,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"unsettled_on_photographs": {
 			"rule": (
 				"The place with the best lenses; worst: how far it moves with every photograph at a lens that raises the residual of its controls by at most a tenth, and with the reads as far off "
-				"as two readers differ, at least one pixel, in the worst directions; mixed: the same with every mixture of the two readers' reads. Apart: how far the places of two groups of machines stand from each other when both move so. For the domes all are along the panel."
+				"as two readers differ, at least one pixel, in the worst directions; mixed: the same with every mixture of the two readers' reads. Apart: how far the places of two groups of machines stand from each other when both move so. The mixed numbers decide, against 0.03 and, along the back panel, 0.02. For the domes all are along the panel."
 			),
 			"parts": unsettled_places(),
 			"lenses": lenses_tried(),
@@ -2216,10 +2226,12 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"- **Parts above the playfield.** Nine photographs from above carry fitted cameras, each with the lens that its own controls give. Two groups of machines, which share no photograph, "
 		f"measured each ramp ring, dome and ramp switch and the mini playfield's side inserts; the published place lies between them. The groups differ by at most {max(groups.values())} "
 		"with the best lens of each photograph. Another lens moves them: where every photograph takes the lens that its controls allow and that moves the part most, and the reads "
-		"are off by one pixel or by as much as two readers differ, the two places of rings 83 and 84 stand 0.049 and 0.042 apart and those of switches 76 and 77 0.029 and 0.037. The two rings are therefore observed only; "
+		"are off by one pixel or by as much as two readers differ, the two places of rings 83 and 84 stand 0.049 and 0.042 apart and those of switches 76 and 77 0.029 and 0.037. With the readers' own reads instead of the worst direction the rings still stand 0.032 and 0.031 apart, beyond the limit of 0.03, and are therefore observed only; "
 		"the two switches rest on their callouts too, 0.009 and 0.018 from their places.",
 		"- **The domes on the back panel** were read anew by two readers, and the first readings were replaced: they marked the middle of the whole lens with the ring behind it, "
-		"and the two readers the middle of the ribbed face that points to the viewer, up to 14 pixels away on the photographs from low down.",
+		"and the two readers the middle of the ribbed face that points to the viewer, up to 14 pixels away on the photographs from low down. Two groups of machines put the left dome at the same place along the panel: over every lens the two places stay within "
+		f"{loose['parts']['left panel dome, other machines']['apart_mixed']} of each other in every mixture of the two readers' reads, and within {loose['parts']['left panel dome, other machines']['apart']} with all reads moved in the worst directions. The first "
+		f"number decides, and the limit is {PANEL_LIMIT}, so the left dome is validated. The middle and the right dome are observed only.",
 		"- **The table's picture is stretched.** Read as table units, the round lamp holes of the bare board are about four percent wider than "
 		"long, and one fit of all photographs is closest when the playfield is 975 by 2122. The cameras use that shape. Places on the "
 		"wood are normalized to the playfield's edges, so the stretch does not touch them.",
@@ -2252,7 +2264,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	]
 	for group in report["second_measurements"].values():
 		lines += [f"- {name}: {offset}" for name, offset in group.items()]
-	lines += ["", "## Parts that the photographs do not settle", "", loose["rule"], "", photo_camera_stability.describe_ranges(loose["lenses"]), "", "| part | x | y | height | read error, pixels | worst | mixed | from its object | apart, worst | apart, mixed |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+	lines += ["", "## Parts whose place moves with the lens", "", loose["rule"], "", photo_camera_stability.describe_ranges(loose["lenses"]), "", "| part | x | y | height | read error, pixels | worst | mixed | from its object | apart, worst | apart, mixed |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
 	lines += [f"| {name} | {item['x']} | {item['y']} | {item['height']} | {item['read_error_pixels']} | {item['worst']} | {item['mixed']} | {item.get('offset', '-')} | {item.get('apart', '-')} | {item.get('apart_mixed', '-')} |" for name, item in loose["parts"].items()]
 	lines += ["", "## Callouts that were not checked", ""]
 	lines += [f"- `{name}`: {reason}" for name, reason in sorted(load_json(ROOT / CALLOUT_SEED_RELATIVE)["not_checked"].items())]

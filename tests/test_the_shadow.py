@@ -28,7 +28,7 @@ SEEDS = {
 OBSERVED = {
 	"lamp.matrix-83.emitter", "lamp.matrix-84.emitter", "switch.matrix-58.sensor",
 	"switch.matrix-71.sensor", "switch.matrix-72.sensor", "switch.matrix-73.sensor", "switch.matrix-74.sensor",
-	"device.left-back-flasher.emitter", "device.center-back-flasher.emitter", "device.right-back-flasher.emitter", "switch.matrix-85.sensor", "switch.matrix-86.sensor", "switch.matrix-87.sensor", "switch.matrix-88.sensor",
+	"device.center-back-flasher.emitter", "device.right-back-flasher.emitter", "switch.matrix-85.sensor", "switch.matrix-86.sensor", "switch.matrix-87.sensor", "switch.matrix-88.sensor",
 	"device.mini-drop-bank.effect",
 }
 KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "the-shadow-1994.md"
@@ -302,7 +302,7 @@ class TheShadowTests(unittest.TestCase):
 		self.assertEqual(OBSERVED, {name for blocker in report["blockers"] for name in blocker["placements"]})
 		self.assertTrue(all("Resolution path: " in blocker["reason"] for blocker in report["blockers"]))
 		self.assertEqual([58, 71, 72, 73, 74, 85, 86, 87, 88], report["observed_input_addresses"])
-		self.assertEqual({83, 84, 24, 26, 27, 28}, {item["address"] for item in report["observed_output_bindings"]})
+		self.assertEqual({83, 84, 24, 27, 28}, {item["address"] for item in report["observed_output_bindings"]})
 		for key, name in SEEDS.items():
 			path = ROOT / "tools/seeds/bally" / name
 			self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), report["source_hashes"][key])
@@ -314,21 +314,24 @@ class TheShadowTests(unittest.TestCase):
 		parts = report["unsettled_on_photographs"]["parts"]
 		reasons = {name: blocker["reason"] for blocker in report["blockers"] for name in blocker["placements"]}
 		quoted = {
-			"lamp.matrix-83.emitter": [parts["ring 83"]["worst"], parts["ring 83, other machines"]["apart"]],
-			"lamp.matrix-84.emitter": [parts["ring 84, other machines"]["apart"]],
-			"switch.matrix-58.sensor": [parts["switch 58, on the clear exit tube"][key] for key in ("offset", "worst")],
-			"switch.matrix-71.sensor": [max(parts[f"target {address}"]["worst"] for address in range(71, 75)), *(pick(parts[f"target {address}"]["offset"] for address in range(71, 75)) for pick in (min, max))],
-			"switch.matrix-85.sensor": [parts["target 85"]["offset"], *(parts[f"target {address}"]["worst"] for address in range(85, 89))],
-			"device.right-back-flasher.emitter": [parts[f"{side} panel dome, other machines"]["apart"] for side in ("left", "middle", "right")],
+			"lamp.matrix-83.emitter": [parts["ring 83, other machines"][key] for key in ("apart_mixed", "apart")],
+			"lamp.matrix-84.emitter": [parts["ring 84, other machines"][key] for key in ("apart_mixed", "apart")],
+			"switch.matrix-58.sensor": [parts["switch 58, on the clear exit tube"][key] for key in ("offset", "mixed", "worst")],
+			"switch.matrix-71.sensor": [*(max(parts[f"target {address}"][key] for address in range(71, 75)) for key in ("mixed", "worst")), *(pick(parts[f"target {address}"]["offset"] for address in range(71, 75)) for pick in (min, max))],
+			"switch.matrix-85.sensor": [parts["target 85"]["offset"], *(parts[f"target {address}"][key] for key in ("mixed", "worst") for address in range(85, 89))],
+			"device.right-back-flasher.emitter": [parts[f"{side} panel dome, other machines"][key] for key in ("apart_mixed", "apart") for side in ("middle", "right")],
 		}
 		for name, values in quoted.items():
 			for value in values:
 				self.assertRegex(reasons[name], rf"\b{value}\b".replace(".", r"\."), name)
-		self.assertTrue(all(max(item["worst"] for name, item in parts.items() if name.startswith(ring)) > 0.03 or item["apart"] > 0.03 for ring in ("ring 83", "ring 84") for name, item in parts.items() if name.startswith(ring) and "apart" in item))
+		self.assertTrue(all(item["apart_mixed"] > 0.03 for ring in ("ring 83", "ring 84") for name, item in parts.items() if name.startswith(ring) and "apart" in item))
 		domes = {name: item for name, item in parts.items() if "panel dome" in name}
 		self.assertEqual(6, len(domes))
 		self.assertLessEqual(max(item["worst"] for item in domes.values()), 0.02)
-		self.assertGreater(min(item["apart"] for item in domes.values() if "apart" in item), 0.02)
+		# The mixtures of the two readers' reads decide: the left dome holds, the other two do not.
+		self.assertEqual({"left": 0.015, "middle": 0.022, "right": 0.033}, {name.split()[0]: item["apart_mixed"] for name, item in domes.items() if "apart" in item})
+		self.assertIn("within 0.015 of each other", SPATIAL_REPORT_PATH.with_suffix(".md").read_text(encoding="utf-8"))
+		self.assertEqual("validated", self.solenoids[26]["spatial"]["status"])
 
 	def test_derived_placements_are_declared_projections(self) -> None:
 		import curate_the_shadow as curator
