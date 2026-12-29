@@ -2,8 +2,8 @@
 
 Only script-linked physical objects with a stored centre are selected: triggers, gates, hit targets,
 kickers, bumpers, plungers, lights, and the drag-point means of the drop target, slingshot and
-deflector walls. The only primitives used are the G.I. bulbs that have no bulb mesh on their light and the six
-flasher domes, whose stored position is the dome's centre; the light beside each dome is a lighting effect. Flasher sprites, duplicated G.I.
+deflector walls. The only primitives used are the G.I. bulbs that have no bulb mesh on their light, the two
+spotlights at the rear left and the six flasher domes, whose stored position is the dome's centre; the light beside each dome is a lighting effect. Flasher sprites, duplicated G.I.
 lights and other primitives are excluded.
 """
 from __future__ import annotations
@@ -41,6 +41,8 @@ FLASHERS = {
     28: ["Flasherbase5", "L128", "L128a"], 29: ["Flasherbase3", "Flasherbase4"], 30: ["L130"],
     32: ["l132", "l132a"],
 }
+# The two spotlights at the rear left, bulb and reflector: the script's G.I. routine switches their glowing texture.
+SPOTLIGHTS = {"Primitive086": "Primitive084", "Primitive085": "Primitive21"}
 # Lights with no modelled bulb and no callout arrow on them: they only corroborate the sockets measured on the drawing.
 CORROBORATING_LIGHTS = ("L127", "L131")
 # Lamp 9 is drawn only by the sprite F9 and 33-35 only by primitives; 13 and 36 are unused.
@@ -133,6 +135,13 @@ def build(vpx_root: Path) -> dict:
             entry = {"object": name, "type": "Primitive", "path": path.relative_to(extraction).as_posix(), "sha256": sha(path),
                      "method": "stored position of the bulb primitive", "bulb": "the bulb primitive", "light": entry["object"], **bounded(name, x, y)}
         sockets.append(entry)
+    for bulb, reflector in SPOTLIGHTS.items():
+        (kind, data, path), (_, holder, _) = objects[bulb.lower()], objects[reflector.lower()]
+        if data["position"] != holder["position"] or not data["is_visible"] or data["image"] != "Spot-Glow-Off":
+            raise ValueError(f"not a visible spotlight: {bulb}")
+        sockets.append({"object": data["name"], "type": kind, "path": path.relative_to(extraction).as_posix(), "sha256": sha(path),
+                        "method": "stored position of the spotlight primitive", "bulb": "the spotlight's glowing part",
+                        "reflector": reflector, **bounded(bulb, data["position"]["x"], data["position"]["y"])})
     placements["solenoid.11"] = sockets
     return {"table_bounds": {"left": 0, "top": 0, "right": WIDTH, "bottom": HEIGHT},
             "table_sha256": TABLE_SHA, "script_sha256": SCRIPT_SHA, "manifest_sha256": MANIFEST_SHA,

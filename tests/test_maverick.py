@@ -65,9 +65,11 @@ class MaverickDefinitionTests(unittest.TestCase):
         self.assertEqual(set(range(1, 65)), set(self.lamps))
         self.assertEqual({9, 10, 48}, {n for n in range(1, 65) if self.switches[n]["availability"] == "unused"})
         self.assertEqual({13, 36}, {n for n, d in self.lamps.items() if d["availability"] == "unused"})
-        self.assertEqual(set(range(37, 45)), {n for n, d in self.coils.items() if d["availability"] == "unknown"})
-        self.assertEqual({24, *range(33, 37), *range(49, 65)}, {n for n, d in self.coils.items() if d["availability"] == "unused"})
-        self.assertEqual("unknown", devices(self.definition, "inputs", "pinmame.input.dip")[0]["availability"])
+        self.assertFalse({n for n, d in self.coils.items() if d["availability"] == "unknown"})
+        self.assertEqual({24, *range(33, 45), *range(49, 65)}, {n for n, d in self.coils.items() if d["availability"] == "unused"})
+        jumper = devices(self.definition, "inputs", "pinmame.input.dip")[0]
+        self.assertEqual(("used", "validated"), (jumper["availability"], jumper["provenance"]["status"]))
+        self.assertIn("Leave the bit at 0", jumper["physical"]["notes"])
         self.assertEqual(("relay", "gi", "motor", "virtual"), tuple(self.coils[n]["kind"] for n in (10, 11, 16, 23)))
 
     def test_contacts_rest_open_and_optos_are_named_from_their_parts(self):
@@ -176,7 +178,7 @@ class MaverickDefinitionTests(unittest.TestCase):
 
     def test_runtime_claims_in_the_notes_match_the_runs(self):
         seen = {name: set(run["solenoid_addresses_seen"]) for name, run in self.runs.items()}
-        # Notes say 7, 9 and 13 were never seen to fire outside the service tests and the ball search.
+        # In the first set of runs 7, 9 and 13 fired only in the service tests and the ball search.
         for n in (7, 9, 13):
             self.assertIn(n, seen["ball-search"])
             for name in ("gameplay", "multiball", "drop-banks"):
@@ -185,14 +187,14 @@ class MaverickDefinitionTests(unittest.TestCase):
         self.assertTrue({1, 2, 3, 12, 16} <= seen["multiball"])
         for run in seen.values():
             self.assertFalse(set(range(37, 45)) & run)
-        # Each of these notes makes one claim about the harness, and it names exactly the runs that drove the output.
+        # The service sentence of each of these notes names exactly the service runs that drove the output.
         phrases = {"coil-test-a": "the coil test", "coil-test-b": "the coil test", "cycling": "the cycling test",
                    "ball-search": "the ball search", "release-100-coil-test": "release 1.00's coil test"}
         for n in (7, 9, 13):
             claims = [part for part in re.split(r"(?<=\.) (?=[A-Z])", self.coils[n]["physical"]["notes"])
-                      if re.search(r"in the harness|game ?play|in play|multiball|continuous|fired", part, re.IGNORECASE)]
+                      if part.startswith("Of the service runs")]
             self.assertEqual(1, len(claims), claims)
-            named = re.fullmatch(r"In the harness only (.+) fired it\.", claims[0]).group(1)
+            named = re.fullmatch(r"Of the service runs (.+) fired it\.", claims[0]).group(1)
             self.assertEqual({phrases[name] for name, run in seen.items() if n in run}, set(re.split(r", | and ", named)), n)
         mutated = copy.deepcopy(load_json(curator.RUNTIME_PATH))
         mutated["runtime"]["observations"]["runs"]["gameplay"]["solenoid_addresses_seen"].append(9)
@@ -228,7 +230,7 @@ class MaverickDefinitionTests(unittest.TestCase):
         self.assertEqual((len(seed["checks"]), len(seed["measurements"])), (checked, measured))
         check = self.report["drawing_callout_check"]
         self.assertEqual(curator.callout_check(self.definition), check)
-        self.assertEqual((130, 123, 11), (check["checked"], check["validated"], measured))
+        self.assertEqual((128, 122, 11), (check["checked"], check["validated"], measured))
         for page in check["pages"].values():
             self.assertLess(page["control_loo_max"], 0.02)
         self.assertIn(f"{check['validated']} of the {check['checked']} placements", curator.KNOWLEDGE_PATH.read_text(encoding="utf-8"))
@@ -277,11 +279,22 @@ class MaverickDefinitionTests(unittest.TestCase):
         # The Front lock position is the first ball out, nearer the backglass than the Back one.
         front, back = placements(self.switches[45])[0], placements(self.switches[46])[0]
         self.assertLess(front["y"], back["y"])
-        self.assertEqual(31, len(placements(self.coils[11])))
+        self.assertEqual(33, len(placements(self.coils[11])))
+        # The two spotlights are G.I. lamps; the fourth 4R arrow of the drawing ends on the inner one.
+        spots = [(p["x"], p["y"]) for p in placements(self.coils[11])[31:]]
+        self.assertEqual([(0.031162, 0.035118), (0.093643, 0.035701)], spots)
+        self.assertTrue(all(p["provenance"]["status"] == "observed" for p in placements(self.coils[11])))
+        self.assertEqual(["observed", "observed", "validated"], [p["provenance"]["status"] for p in placements(self.coils[28])])
+        seed = curator.CALLOUT_DATA
+        page = seed["pages"]["pdf-38"]
+        fit = curator.drawing_callouts.fit([(tuple(c["pixel"]), tuple(c["xy"])) for c in page["controls"]])
+        arrows = [curator.drawing_callouts.apply(fit, r["pixel"]) for r in page["reads"] if r["label"] == "4R" and r["region"] == "playfield"]
+        self.assertEqual(4, len(arrows))
+        self.assertLess(min(curator.drawing_callouts.distance(a, spots[1]) for a in arrows), 0.01)
         sockets = {p.get("light", p["object"]): p["type"] for p in self.report["placements"]["solenoid.11"]}
         self.assertTrue({"gi030", "gi031", "gi032"} <= set(sockets))
         self.assertFalse({"gi002", "gi006", "gi024"} & set(sockets))
-        self.assertEqual(12, sum(value == "Primitive" for value in sockets.values()))
+        self.assertEqual(14, sum(value == "Primitive" for value in sockets.values()))
         # The balloons of the switch drawing hide the trough switches, so they carry no position.
         for n in range(11, 15):
             self.assertNotIn("spatial", self.switches[n])
@@ -305,13 +318,37 @@ class MaverickDefinitionTests(unittest.TestCase):
         text = curator.DEFINITION_PATH.read_text(encoding="utf-8") + curator.KNOWLEDGE_PATH.read_text(encoding="utf-8")
         for sibling in ("frankst", "Frankenstein", "batman", "Batman"):
             self.assertNotIn(sibling, text)
-        self.assertEqual(("partial", ["input_semantics", "output_semantics", "mechanism_behavior", "spatial_placement", "unresolved_conflicts"]),
+        self.assertEqual(("partial", ["spatial_placement"]),
                          (self.definition["coverage"]["status"], self.definition["coverage"]["missing"]))
-        conflict, = self.definition["conflicts"]
-        self.assertEqual(("flasher-4r-socket-count", "unresolved"), (conflict["id"], conflict["status"]))
-        self.assertIn("Resolution path: ", conflict["description"])
-        self.assertEqual(f"/outputs/{self.coils[28]['id']}/physical/quantity", conflict["path"])
-        self.assertIn(conflict["id"], {b["id"] for b in self.report["blockers"]})
+        self.assertEqual([], self.definition["conflicts"])
+        self.assertEqual(4, self.coils[28]["physical"]["quantity"])
+        self.assertNotIn("quantity", self.coils[11]["physical"])
+        self.assertTrue({"rear-edge-hole", "gi-socket-survey", "spotlights"} <= {b["id"] for b in self.report["blockers"]})
+
+    def test_play_run_facts_carry_the_bank_and_gate_rules(self):
+        facts = curator.PLAY_FACTS
+        self.assertEqual({"mav_100", "mav_400", "mav_401", "mav_402", "mav_404g"}, set(facts["coins"]))
+        for coin in facts["coins"].values():
+            self.assertFalse(set(range(37, 45)) & set(coin["changed_outputs"]))
+        self.assertEqual({"mav_100", "mav_400", "mav_401", "mav_402", "mav_404g"}, {n for r in facts["cpu_roms"] for n in r["drivers"]})
+        for rom in facts["cpu_roms"]:
+            self.assertEqual((3, 4), (len(rom["port_access"]["2802"]["writes"]), len(rom["port_access"]["2800"]["reads"])))
+        resets = facts["bank_resets"]
+        self.assertGreater(resets["first_reset_pulse"]["13"] - resets["last_target_down"]["13"], 18)
+        self.assertGreater(resets["first_reset_pulse"]["7"] - resets["last_target_down"]["7"], 10)
+        self.assertLess(max(resets["first_reset_pulse_after_ball"].values()), resets["next_ball_lockout_1"])
+        gate = facts["ramp_gate"]
+        self.assertEqual((9, 2), (len(gate["entrances_before_multiball"]), len(gate["gate"])))
+        for passage in gate["gate"]:
+            self.assertLess(passage["on"] - passage["entrance_44"], 0.1)
+            self.assertAlmostEqual(1.6, passage["off"] - passage["on"], delta=0.06)
+        for reset in gate["bank_resets"].values():
+            self.assertLess(reset["first_reset_pulse"] - reset["last_target_down"], 0.2)
+        mech = {m["id"]: m for m in self.definition["mechanisms"]}
+        for name in ("center", "lower", "right"):
+            self.assertIn(curator.BANK_RULE, mech[f"mech.{name}-bank"]["behavior"])
+        self.assertIn("while a lock lamp (28, 19 or 10) is lit", mech["mech.ramp-diverter"]["behavior"])
+        self.assertEqual(curator.play_runs.excerpt(facts), curator.play_runs.EXCERPT.read_bytes().replace(b"\r\n", b"\n"))
 
     def test_curator_seed_and_all_generated_artifacts_are_deterministic(self):
         for path, payload in curator.artifacts():
@@ -440,6 +477,29 @@ class MaverickRetainedEvidenceTests(unittest.TestCase):
                 with self.subTest(message), patch.object(builder, "read_json", mutated(change)):
                     with self.assertRaisesRegex(ValueError, message):
                         builder.build(review)
+
+    def test_play_run_builder_refuses_changed_runs(self):
+        review, play = self.root("PINMAME_REVIEW_ARTIFACTS_ROOT"), curator.play_runs
+        self.assertEqual({k: v for k, v in curator.PLAY_FACTS.items() if k != "cpu_roms"}, play.build(review))
+        base = review / KEY / play.DIRECTORY
+        coins, resets, gate = (load_json(base / name / "run.json") for name in ("mav-402-coins", play.RESETS, play.GATE))
+
+        def without(run, number, kind="solenoid"):
+            return {**run, "events": [e for e in run["events"] if not (e["event"] == kind and e["number"] == number)]}
+
+        printer = {**coins, "events": [*coins["events"], {"event": "solenoid", "number": 37, "state": 1, "time_s": 9.0}]}
+        for check, run, message in ((play.coin_facts, printer, "printer line moved"),
+                                    (play.coin_facts, {**coins, "steps": coins["steps"][:4]}, "three chutes"),
+                                    (play.reset_facts, without(resets, 7), "bank resets in play"),
+                                    (play.reset_facts, without(resets, 21, "switch"), "bank resets in play"),
+                                    (play.gate_facts, without(gate, 9), "ramp gate no longer opens"),
+                                    (play.gate_facts, without(gate, 28, "lamp"), "lock lamp 28")):
+            with self.subTest(message), self.assertRaisesRegex(ValueError, message):
+                check(run)
+        with patch.object(play, "MANIFEST_SHA", "f" * 64), self.assertRaisesRegex(ValueError, "manifest changed"):
+            play.build(review)
+        with patch.object(curator, "PHOTOS_SHA", "f" * 64), self.assertRaisesRegex(ValueError, "photographs changed"):
+            curator.verify_external()
 
     def test_manual_pin_fails_when_the_declared_root_is_wrong(self):
         self.root("PINMAME_MANUALS_ROOT")

@@ -6,7 +6,7 @@
       "severity": "minor"
     },
     {
-      "detail": "The table models 31 G.I. bulbs under output 11, but the manual gives no list of the playfield's G.I. sockets or their strings, so the playfield count stays open. It draws 36 backbox G.I. sockets on two wire pairs (PDF 38) and two coin-door lamps (PDF 74).",
+      "detail": "The table models 31 G.I. bulbs and two spotlights under output 11, but the manual gives no list of the playfield's G.I. sockets or their strings, so the playfield count stays open. It draws 36 backbox G.I. sockets on two wire pairs (PDF 38) and two coin-door lamps (PDF 74).",
       "id": "gi-socket-survey",
       "severity": "major"
     },
@@ -16,24 +16,29 @@
       "severity": "minor"
     },
     {
-      "detail": "Unresolved conflict: the driver table gives flasher 4R three playfield sockets, the location drawing four. Three are placed; a survey of an original machine must settle whether a further one is missing.",
-      "id": "flasher-4r-socket-count",
+      "detail": "A 4R arrow of the location drawing ends on the small hole at the rear edge, near (0.16, 0.01), where the table has a G.I. bulb as well as a 4R light. On one photographed machine a socket near it has a violet and a yellow wire and no orange one. A look at the lamp in that hole while the COIL TEST fires 4R settles whether 4R placement 2 or G.I. placement 13 is right.",
+      "id": "rear-edge-hole",
+      "severity": "minor"
+    },
+    {
+      "detail": "The two G.I. spotlights are on brackets that an owner can turn. Their places are the table's; no machine was measured.",
+      "id": "spotlights",
       "severity": "minor"
     }
   ],
   "coordinate_convention": "x=0 left, x=1 right; y=0 rear, y=1 apron; x=raw_x/952, y=raw_y/2162. Six decimal places preserve deterministic table precision, not survey accuracy.",
   "drawing_callout_check": {
-    "checked": 130,
+    "checked": 128,
     "limit": 0.07,
     "not_validated": {
       "coil.riverboat-lock-post.effect.1": {
-        "callout_offset": 0.1066,
+        "callout_offset": 0.1064,
         "control_offset": 0.1044,
         "label": "12",
         "page": "pdf-38"
       },
       "coil.upper-5-bank-autodrop.effect.1": {
-        "callout_offset": 0.0743,
+        "callout_offset": 0.0744,
         "control_offset": 0.0782,
         "label": "4L",
         "page": "pdf-38"
@@ -42,12 +47,6 @@
         "callout_offset": 0.0604,
         "control_offset": 0.0722,
         "label": "1R",
-        "page": "pdf-38"
-      },
-      "flasher.flasher-4r-paddle-wheel.emitter.1": {
-        "callout_offset": 0.0735,
-        "control_offset": 0.071,
-        "label": "4R",
         "page": "pdf-38"
       },
       "switch.lower-5-bank-drop-target-10-of-spades.sensor.1": {
@@ -107,9 +106,9 @@
         "locator": "PDF 37: lamp location drawing, printed 33"
       },
       "pdf-38": {
-        "callout_fit_pairs": 27,
+        "callout_fit_pairs": 26,
         "callout_loo_max": 0.0604,
-        "callout_pairs": 30,
+        "callout_pairs": 28,
         "control_loo_max": 0.0135,
         "control_rms": 0.0042,
         "controls": 12,
@@ -132,8 +131,8 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/data-east/maverick-1994-callouts.json",
-    "seed_sha256": "3c7363f884998671c1580a681bfeb7249032aa9c4877e02a9cb1fd5aee21a503",
-    "validated": 123
+    "seed_sha256": "0a8081131dd2c21a19cf562cf3cff55293ba65b1a72fb2b731a4a437546a3562",
+    "validated": 122
   },
   "format": "pinmame-spatial-blockers",
   "machine_id": "data-east.maverick.1994",
@@ -438,7 +437,7 @@
     "switch.trough-ball-3",
     "switch.trough-ball-4-right"
   ],
-  "placement_count": 181,
+  "placement_count": 183,
   "placements": {
     "lamp.1": [
       {
@@ -1585,6 +1584,32 @@
         "type": "Light",
         "x": 0.052288,
         "y": 0.406517
+      },
+      {
+        "bulb": "the spotlight's glowing part",
+        "method": "stored position of the spotlight primitive",
+        "object": "Primitive086",
+        "path": "gameitems/Primitive.Primitive086.json",
+        "raw_x": 29.666697,
+        "raw_y": 75.925735,
+        "reflector": "Primitive084",
+        "sha256": "11eeb3b0157a17a8525e1ad24fe54c94abad067b12f6ce3e234132cb167d357a",
+        "type": "Primitive",
+        "x": 0.031162,
+        "y": 0.035118
+      },
+      {
+        "bulb": "the spotlight's glowing part",
+        "method": "stored position of the spotlight primitive",
+        "object": "Primitive085",
+        "path": "gameitems/Primitive.Primitive085.json",
+        "raw_x": 89.14816,
+        "raw_y": 77.18506,
+        "reflector": "Primitive21",
+        "sha256": "cd6554528a395a33658db7432f00ba6b1611369a1c1983bb76b767ee0a5cec13",
+        "type": "Primitive",
+        "x": 0.093643,
+        "y": 0.035701
       }
     ],
     "solenoid.12": [

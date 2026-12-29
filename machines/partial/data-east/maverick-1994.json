@@ -1,16 +1,5 @@
 {
-  "conflicts": [
-    {
-      "description": "The driver table (PDF 39), the wiring diagrams on PDF 40, 75 and 76 and the 4.04 ROM's COIL TEST (PW X2 BP X1 INS X1) give flasher 4R three playfield bulbs and one in the backbox insert. The location drawing (PDF 38) points four 4R arrows at the playfield's upper left corner besides the insert socket, and release 1.00's COIL TEST counts PW X3 BP X1 INS X1. The record keeps four sockets, three of them on the playfield, as the working count. Resolution path: a survey of the 4R sockets on an original machine, by an owner or technician who fires 4R in the COIL TEST and photographs every bulb it lights at the paddle wheel, the back panel and the insert.",
-      "id": "flasher-4r-socket-count",
-      "path": "/outputs/flasher.flasher-4r-paddle-wheel/physical/quantity",
-      "source_refs": [
-        "manual.maverick.with-schematics",
-        "runtime.maverick.mav-402"
-      ],
-      "status": "unresolved"
-    }
-  ],
+  "conflicts": [],
   "controller": {
     "hardware_generation": "0x8000",
     "inversion_applied_by_emulator": true,
@@ -21,7 +10,7 @@
       "address_enumeration": "validated",
       "catalog_identity": "validated",
       "causal_exercise": "observed",
-      "mechanisms": "observed",
+      "mechanisms": "validated",
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "runtime_observation": "observed",
@@ -30,11 +19,7 @@
       "variant_coverage": "validated"
     },
     "missing": [
-      "input_semantics",
-      "output_semantics",
-      "mechanism_behavior",
-      "spatial_placement",
-      "unresolved_conflicts"
+      "spatial_placement"
     ],
     "status": "partial"
   },
@@ -4809,7 +4794,7 @@
     },
     {
       "aliases": [],
-      "availability": "unknown",
+      "availability": "used",
       "binding": {
         "device": 0,
         "group": "pinmame.input.dip"
@@ -4818,14 +4803,15 @@
       "kind": "dip_switch",
       "label": "CPU Jumper J8",
       "physical": {
-        "notes": "s11.c pia2a_r returns core_getDip(0)<<7, PIA 11B PA7, under the comment Jumper W7. This manual's CPU schematic (PDF 82) draws that input pulled up through 4.7K with a dashed jumper J8 to ground. The CPU Jumper Table (PDF 2) lists Maverick as game 25 on CPU version 3 and installs J8 on the boards of games 14-25, so PA7 is grounded on the machine and the public input is 0, PinMAME's default. What the firmware does with the bit is not known."
+        "notes": "s11.c pia2a_r returns core_getDip(0)<<7, PIA 11B PA7, under the comment Jumper W7. This manual's CPU schematic (PDF 82) draws that input pulled up through 4.7K with a dashed jumper J8 to ground. The CPU Jumper Table (PDF 2) lists Maverick as game 25 on CPU version 3 and installs J8 on the boards of games 14-25, so PA7 is grounded on the machine and the public input is 0, PinMAME's default. The bit selects nothing: the CPU ROMs of 1.00, 4.00, 4.04 and German 4.04 set the whole port up as an output, and none of their four reads of it tests this bit. The ROM of 2.00 was not at hand. DE_COMPORTS declares no country setting for it. Leave the bit at 0."
       },
       "provenance": {
         "source_refs": [
           "pinmame.maverick.core",
-          "manual.maverick.with-schematics"
+          "manual.maverick.with-schematics",
+          "runtime.maverick.play-runs"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -4943,7 +4929,7 @@
         "coil.paddle-wheel-ball-deflector",
         "coil.riverboat-lock-post"
       ],
-      "behavior": "A relay on output 16 runs the paddle wheel motor; in the harness it turned on when a game started and stayed on. The spring-return ball deflector (PDF 67) stands up in the orbit at rest and turns a ball into the wheel; output 15 pulls it down so the ball runs on round the orbit. In the harness the right orbit rollover 60 turned 15 on and the left orbit rollunder 61 released it. A ball entering the wheel breaks opto 56, rides the turning wheel and drops into the riverboat's lock lane, where the post of output 12 holds up to two balls on optos 45 and 46. Three jokers from three ramp shots light a lock (Adjustment 54 sets the number of ramps). In the harness three ramps, 56 and then a ball resting on 46, and later one on 45, each made the ROM serve another ball, and the third trip through 56 fired 12 to release them.",
+      "behavior": "A relay on output 16 runs the paddle wheel motor; in the harness it turned on when a game started and stayed on. The spring-return ball deflector (PDF 67) stands up in the orbit at rest and turns a ball into the wheel; output 15 pulls it down so the ball runs on round the orbit. In the harness the right orbit rollover 60 turned 15 on and the left orbit rollunder 61 released it. A ball entering the wheel breaks opto 56, rides the turning wheel and drops into the riverboat's lock lane, where the post of output 12 holds up to two balls on optos 45 and 46. The instruction card says three jokers light the wheel for a lock, and Adjustment 54 sets the number of ramps; in the harness the first ramp shot already set lock lamp 28 flashing. In the harness three ramps, 56 and then a ball resting on 46, and later one on 45, each made the ROM serve another ball, and the third trip through 56 fired 12 to release them.",
       "id": "mech.paddle-wheel",
       "kind": "motorized",
       "label": "Riverboat paddle wheel and ball lock",
@@ -4968,7 +4954,7 @@
       "actuators": [
         "coil.ramp-diverter"
       ],
-      "behavior": "The ramp has an entrance gate 44 and an exit gate 32. Output 9 moves the lift gate at the back panel that decides where the ball leaving the ramp goes. The table drops its diverter wall while 9 is on, which lets the ball run on to the left instead of falling into the top lanes. No harness run in play fired 9, so the rule that opens the gate is not known.",
+      "behavior": "The ramp has an entrance gate 44 and an exit gate 32. Output 9 moves the lift gate at the back panel that decides where the ball leaving the ramp goes. The table drops its diverter wall while 9 is on, which lets the ball run on to the left instead of falling into the top lanes. The 4.04 ROM decides at both gates 44 and 32. It leaves the gate shut while a lock lamp (28, 19 or 10) is lit. Otherwise it opens it for about 1.6 s when a multiball is running, when all lock qualifications are used up, or when the next ramp shot will not complete a lock qualification. In the harness each ramp entrance in multiball fired 9 at once, and none before it did.",
       "id": "mech.ramp-diverter",
       "kind": "diverter",
       "label": "Back panel ramp diverter",
@@ -4977,7 +4963,8 @@
           "manual.maverick.with-schematics",
           "vpx-script.maverick.vpw-1-3",
           "pinmame.maverick.core",
-          "runtime.maverick.mav-402"
+          "runtime.maverick.mav-402",
+          "runtime.maverick.play-runs"
         ],
         "status": "validated"
       },
@@ -4991,7 +4978,7 @@
         "coil.upper-5-bank-autodrop",
         "coil.upper-5-bank-reset"
       ],
-      "behavior": "Five drop targets stand in front of the riverboat, with the captive ball and its stand-up target 30 behind the center three. Output 5 raises the bank and output 4, the autodrop, drops the center three to expose the captive ball. In the harness 4 pulsed at each game start and both appeared in the ball search. The table's autodrop drops all five, against the manual.",
+      "behavior": "Five drop targets stand in front of the riverboat, with the captive ball and its stand-up target 30 behind the center three. Output 5 raises the bank and output 4, the autodrop, drops the center three to expose the captive ball. In the harness 4 pulsed at each game start and both appeared in the ball search. Output 5 follows the rule of the other banks. The table's autodrop drops all five, against the manual.",
       "id": "mech.upper-bank",
       "kind": "other",
       "label": "Upper 5-bank with autodrop and captive ball",
@@ -5000,7 +4987,8 @@
           "manual.maverick.with-schematics",
           "vpx-script.maverick.vpw-1-3",
           "pinmame.maverick.core",
-          "runtime.maverick.mav-402"
+          "runtime.maverick.mav-402",
+          "runtime.maverick.play-runs"
         ],
         "status": "validated"
       },
@@ -5017,7 +5005,7 @@
       "actuators": [
         "coil.center-3-bank-reset"
       ],
-      "behavior": "Three drop targets below the bumpers. In the harness output 6 raised them once all three were down and the playfield had been idle for about three seconds.",
+      "behavior": "Three drop targets below the bumpers. In the harness output 6 raised them once all three were down and the playfield had been idle for about three seconds. The 4.04 ROM raises every bank that has a target down when it deals a new poker hand and when a ball starts, and tries up to three times. A completed bank that does not finish the hand stays down; in multiball a completed bank rises at once.",
       "id": "mech.center-bank",
       "kind": "other",
       "label": "Center 3-bank",
@@ -5026,7 +5014,8 @@
           "manual.maverick.with-schematics",
           "vpx-script.maverick.vpw-1-3",
           "pinmame.maverick.core",
-          "runtime.maverick.mav-402"
+          "runtime.maverick.mav-402",
+          "runtime.maverick.play-runs"
         ],
         "status": "validated"
       },
@@ -5040,7 +5029,7 @@
       "actuators": [
         "coil.lower-5-bank-reset"
       ],
-      "behavior": "Five drop targets on the left side, raised by output 13. In the harness only the service tests and the ball search fired 13.",
+      "behavior": "Five drop targets on the left side, raised by output 13. The 4.04 ROM raises every bank that has a target down when it deals a new poker hand and when a ball starts, and tries up to three times. A completed bank that does not finish the hand stays down; in multiball a completed bank rises at once. In the harness the completed bank stayed down in play until the center bank was completed as well, about 19 s later; then 13, 6 and 7 fired together. With one target down, 13 fired only before the next ball was served.",
       "id": "mech.lower-bank",
       "kind": "other",
       "label": "Lower left 5-bank",
@@ -5049,7 +5038,8 @@
           "manual.maverick.with-schematics",
           "vpx-script.maverick.vpw-1-3",
           "pinmame.maverick.core",
-          "runtime.maverick.mav-402"
+          "runtime.maverick.mav-402",
+          "runtime.maverick.play-runs"
         ],
         "status": "validated"
       },
@@ -5065,7 +5055,7 @@
       "actuators": [
         "coil.right-4-bank-reset"
       ],
-      "behavior": "Four drop targets on the right side, raised by output 7. In the harness only the service tests and the ball search fired 7 in the retained runs.",
+      "behavior": "Four drop targets on the right side, raised by output 7. The 4.04 ROM raises every bank that has a target down when it deals a new poker hand and when a ball starts, and tries up to three times. A completed bank that does not finish the hand stays down; in multiball a completed bank rises at once. In the harness it reset together with the lower left bank, both when the center bank was completed and before the next ball.",
       "id": "mech.right-bank",
       "kind": "other",
       "label": "Right 4-bank",
@@ -5074,7 +5064,8 @@
           "manual.maverick.with-schematics",
           "vpx-script.maverick.vpw-1-3",
           "pinmame.maverick.core",
-          "runtime.maverick.mav-402"
+          "runtime.maverick.mav-402",
+          "runtime.maverick.play-runs"
         ],
         "status": "validated"
       },
@@ -5578,7 +5569,8 @@
           "manual.maverick.with-schematics",
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
-          "vpx-script.maverick.vpw-1-3"
+          "vpx-script.maverick.vpw-1-3",
+          "runtime.maverick.play-runs"
         ],
         "status": "validated"
       },
@@ -5657,7 +5649,8 @@
           "manual.maverick.with-schematics",
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
-          "vpx-script.maverick.vpw-1-3"
+          "vpx-script.maverick.vpw-1-3",
+          "runtime.maverick.play-runs"
         ],
         "status": "validated"
       },
@@ -5726,7 +5719,7 @@
       "kind": "coil",
       "label": "Right 4-Bank Reset",
       "physical": {
-        "notes": "Driver table 7L: Coil: 4-Bank Drop Target; 32v L, 23-700. The ROM's COIL TEST prints #7L COIL: 4-BANK RESET with the wires YEL-VIO VIO-BLK and fires this address alone. Raises the right 4-bank. The ROM prints YEL-VIO as its power wire, but the driver table and both coil wiring diagrams print BRN, which this record follows. In the harness only the coil test, the cycling test, the ball search and release 1.00's coil test fired it. The keyed harness diagrams (PDF 75 and 76) put this line on PPB J2-3, which this record follows; the driver table prints J2-8 and PDF 40 J2-7. PDF 40 prints the BRN +32VL bus on PPB J6-2 and J6-3; the driver table and PDF 76 print J6-1 and J6-2, which this record follows.",
+        "notes": "Driver table 7L: Coil: 4-Bank Drop Target; 32v L, 23-700. The ROM's COIL TEST prints #7L COIL: 4-BANK RESET with the wires YEL-VIO VIO-BLK and fires this address alone. Raises the right 4-bank. The ROM prints YEL-VIO as its power wire, but the driver table and both coil wiring diagrams print BRN, which this record follows. Of the service runs the coil test, the cycling test, the ball search and release 1.00's coil test fired it. In play it fires when a new poker hand is dealt, when a ball starts and, in multiball, as soon as the bank is completed. The keyed harness diagrams (PDF 75 and 76) put this line on PPB J2-3, which this record follows; the driver table prints J2-8 and PDF 40 J2-7. PDF 40 prints the BRN +32VL bus on PPB J6-2 and J6-3; the driver table and PDF 76 print J6-1 and J6-2, which this record follows.",
         "part_number": "23-700",
         "quantity": 1
       },
@@ -5735,7 +5728,8 @@
           "manual.maverick.with-schematics",
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
-          "vpx-script.maverick.vpw-1-3"
+          "vpx-script.maverick.vpw-1-3",
+          "runtime.maverick.play-runs"
         ],
         "status": "validated"
       },
@@ -5873,7 +5867,7 @@
       "kind": "coil",
       "label": "Ramp Diverter",
       "physical": {
-        "notes": "Driver table 09: Coil: Plastic Ramp Diverter; 32v, 32-1800. The ROM's COIL TEST prints #09 COIL: RAMP DIVERTER with the wires RED BRN-BLK and fires this address alone. The back panel's ramp lift gate (\"BACKPANEL DIVERTER RAMP LIFT GATE\"), which decides where a ball leaving the ramp goes; the diagrams call it RIGHT RAMP DIVERTER. The table drops a wall at the end of the ramp while it is on. In the harness only the coil test, the cycling test, the ball search and release 1.00's coil test fired it.",
+        "notes": "Driver table 09: Coil: Plastic Ramp Diverter; 32v, 32-1800. The ROM's COIL TEST prints #09 COIL: RAMP DIVERTER with the wires RED BRN-BLK and fires this address alone. The back panel's ramp lift gate (\"BACKPANEL DIVERTER RAMP LIFT GATE\"), which decides where a ball leaving the ramp goes; the diagrams call it RIGHT RAMP DIVERTER. The table drops a wall at the end of the ramp while it is on. Of the service runs the coil test, the cycling test, the ball search and release 1.00's coil test fired it. In play it opened for about 1.6 s within 0.06 s of each ramp entrance 44 once multiball had started, and stayed shut for the ramp shots before it.",
         "part_number": "32-1800",
         "quantity": 1
       },
@@ -5882,7 +5876,8 @@
           "manual.maverick.with-schematics",
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
-          "vpx-script.maverick.vpw-1-3"
+          "vpx-script.maverick.vpw-1-3",
+          "runtime.maverick.play-runs"
         ],
         "status": "validated"
       },
@@ -5996,14 +5991,15 @@
       "kind": "gi",
       "label": "General Illumination Relay",
       "physical": {
-        "notes": "Driver table 11: Coil: Located on Power Supply Bd. G.I. Relay; 32v, 24v DC 10A DPDT. The ROM's COIL TEST prints #11 RELAY: G.I. RELAY with the wires RED BRN-ORG and fires this address alone. A relay on the power supply board switches the 6.3 VAC G.I. strings. PDF 40 puts BRN/ORG on PS CN7-1 and +32v on CN7-3, and the board schematic (PDF 85) wires the relay's diode that way; PDF 76 draws the two pins the other way round. The table lights its G.I. while 11 is off. Placements are the 31 positions where the table models a G.I. bulb (one per light cluster, at the bulb mesh or bulb primitive), observed in the table and not surveyed. The manual lists no playfield G.I. sockets; it draws 36 in the backbox, on BRN with WHT/BRN and GRN with WHT/GRN (PDF 38), and two lamps in the coin door on YEL/RED (PDF 74). In the harness coins and scoring flicker the G.I. through this output."
+        "notes": "Driver table 11: Coil: Located on Power Supply Bd. G.I. Relay; 32v, 24v DC 10A DPDT. The ROM's COIL TEST prints #11 RELAY: G.I. RELAY with the wires RED BRN-ORG and fires this address alone. A relay on the power supply board switches the 6.3 VAC G.I. strings. PDF 40 puts BRN/ORG on PS CN7-1 and +32v on CN7-3, and the board schematic (PDF 85) wires the relay's diode that way; PDF 76 draws the two pins the other way round. The table lights its G.I. while 11 is off. Placements are the 31 positions where the table models a G.I. bulb (one per light cluster, at the bulb mesh or bulb primitive), observed in the table and not surveyed, and the two spotlights at the rear left, which the table's G.I. routine switches and which photographs show lit with the G.I., the inner one on three machines and the outer one on two; an owner can turn them, so their places are the table's. Placement 13 stands in the hole at the rear edge where the location drawing puts a bulb of flasher 4R; which lamp is in it is open. The count is therefore not final and no quantity is given. The manual lists no playfield G.I. sockets; it draws 36 in the backbox, on BRN with WHT/BRN and GRN with WHT/GRN (PDF 38), and two lamps in the coin door on YEL/RED (PDF 74). In the harness coins and scoring flicker the G.I. through this output."
       },
       "provenance": {
         "source_refs": [
           "manual.maverick.with-schematics",
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
-          "vpx-script.maverick.vpw-1-3"
+          "vpx-script.maverick.vpw-1-3",
+          "photographs.maverick.rear-left"
         ],
         "status": "validated"
       },
@@ -6473,6 +6469,36 @@
             "space": "playfield",
             "x": 0.052288,
             "y": 0.406517
+          },
+          {
+            "id": "gi.general-illumination-relay.emitter.32",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.maverick.vpw-1-3",
+                "vpx-script.maverick.vpw-1-3",
+                "geometry.maverick.vpw-1-3"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.031162,
+            "y": 0.035118
+          },
+          {
+            "id": "gi.general-illumination-relay.emitter.33",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.maverick.vpw-1-3",
+                "vpx-script.maverick.vpw-1-3",
+                "geometry.maverick.vpw-1-3"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.093643,
+            "y": 0.035701
           }
         ],
         "status": "observed"
@@ -6518,7 +6544,7 @@
       "kind": "coil",
       "label": "Riverboat Lock Post",
       "physical": {
-        "notes": "Driver table 12: Coil: Riverboat Post Ball Lock Assembly; 32v, 27-1500. The ROM's COIL TEST prints #12 COIL: RIVERBOAT POST with the wires RED BRN-YEL and fires this address alone. Drops the post that holds the balls in the riverboat lock, releasing them for multiball. In the harness the third ball through the wheel fired it. The factory drawing (PDF 38) draws callout 12 without a leader, its label 0.107 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Driver table 12: Coil: Riverboat Post Ball Lock Assembly; 32v, 27-1500. The ROM's COIL TEST prints #12 COIL: RIVERBOAT POST with the wires RED BRN-YEL and fires this address alone. Drops the post that holds the balls in the riverboat lock, releasing them for multiball. In the harness the third ball through the wheel fired it. The factory drawing (PDF 38) draws callout 12 without a leader, its label 0.106 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
         "part_number": "27-1500",
         "quantity": 1
       },
@@ -6592,7 +6618,7 @@
       "kind": "coil",
       "label": "Lower 5-Bank Reset",
       "physical": {
-        "notes": "Driver table 13: Coil: 5-Bank Lower Left Drop Target; 32v, 23-700. The ROM's COIL TEST prints #13 COIL: LOWER 5-BANK RESET with the wires RED BRN-GRN and fires this address alone. Raises the lower left 5-bank. In the harness only the coil test, the cycling test and the ball search fired it.",
+        "notes": "Driver table 13: Coil: 5-Bank Lower Left Drop Target; 32v, 23-700. The ROM's COIL TEST prints #13 COIL: LOWER 5-BANK RESET with the wires RED BRN-GRN and fires this address alone. Raises the lower left 5-bank. Of the service runs the coil test, the cycling test and the ball search fired it. In play it fires when a new poker hand is dealt, when a ball starts and, in multiball, as soon as the bank is completed.",
         "part_number": "23-700",
         "quantity": 1
       },
@@ -6601,7 +6627,8 @@
           "manual.maverick.with-schematics",
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
-          "vpx-script.maverick.vpw-1-3"
+          "vpx-script.maverick.vpw-1-3",
+          "runtime.maverick.play-runs"
         ],
         "status": "validated"
       },
@@ -7805,7 +7832,7 @@
       "kind": "flasher",
       "label": "Flasher 4R Paddle Wheel",
       "physical": {
-        "notes": "Driver table 4R: Flashlamp: X3 P/F, Insert X1 Paddle Wheel Flash; 32v R, Bulb #89. The ROM's COIL TEST prints #4R FLASH: PW X2 BP X1 INS X1 with the wires ORG BLK-YEL and fires this address alone. The keyed harness diagrams (PDF 75 and 76) put this line on PPB J9-8, which this record follows; the driver table prints J9-4 and PDF 40 J9-4. Four sockets on this branch; the driver table's P/F and Insert counts split them between the playfield and the backbox insert, whose sockets are not in playfield space. PDF 75 prints the same split. The 4.04 ROM counts PW X2 BP X1 INS X1 and release 1.00 counts PW X3 BP X1 INS X1; the driver table, PDF 40, 75 and 76 print three on the playfield and one in the insert, which agrees with 4.04, so four is the working count. The location drawing (PDF 38) disagrees: it gives 4R four arrow ends at the playfield's upper left corner, one of them ending at the top edge, besides a 4R socket in the backbox view. The conflict record flasher-4r-socket-count keeps the question open. The factory drawing (PDF 38) ends callout 4R's leader 0.073 normalized from it, beyond the 0.07 limit, so placement flasher.flasher-4r-paddle-wheel.emitter.1 stays observed.",
+        "notes": "Driver table 4R: Flashlamp: X3 P/F, Insert X1 Paddle Wheel Flash; 32v R, Bulb #89. The ROM's COIL TEST prints #4R FLASH: PW X2 BP X1 INS X1 with the wires ORG BLK-YEL and fires this address alone. The keyed harness diagrams (PDF 75 and 76) put this line on PPB J9-8, which this record follows; the driver table prints J9-4 and PDF 40 J9-4. Four sockets on this branch; the driver table's P/F and Insert counts split them between the playfield and the backbox insert, whose sockets are not in playfield space. PDF 75 prints the same split. The 4.04 ROM counts PW X2 BP X1 INS X1 and release 1.00 counts PW X3 BP X1 INS X1; the driver table, PDF 40, 75 and 76 print three on the playfield and one in the insert, which agrees with 4.04, so four is the working count. The location drawing (PDF 38) gives 4R four arrow ends at the playfield's upper left corner, besides a 4R socket in the backbox view. The fourth, at (0.093, 0.040), ends on a spotlight that photographs show to be a G.I. lamp: on three machines it is lit while the 4R dome is dark, and on one of them its wires are yellow and white, not orange. The three others are the dome on the back panel, placement 1; the round insert left of the up-kicker, placement 3; and the small hole at the rear edge, placement 2, where the table also has a G.I. bulb, so that one stays open.",
         "part_number": "Bulb #89",
         "quantity": 4
       },
@@ -7814,7 +7841,8 @@
           "manual.maverick.with-schematics",
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
-          "vpx-script.maverick.vpw-1-3"
+          "vpx-script.maverick.vpw-1-3",
+          "photographs.maverick.rear-left"
         ],
         "status": "validated"
       },
@@ -7841,10 +7869,9 @@
               "source_refs": [
                 "vpx-table.maverick.vpw-1-3",
                 "vpx-script.maverick.vpw-1-3",
-                "geometry.maverick.vpw-1-3",
-                "drawing-callouts.maverick"
+                "geometry.maverick.vpw-1-3"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8414,7 +8441,7 @@
           "value": "37"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 37,
         "group": "pinmame.output.solenoid"
@@ -8423,15 +8450,16 @@
       "kind": "virtual",
       "label": "CN3 Printer Data Bit 0",
       "physical": {
-        "notes": "S11_PRINTERLINE publishes PIA2:B bit 0 here. The CPU schematic (PDF 82) takes PB0 of PIA 11B to CN3 pin 9 and the pinned pia2b_w comment agrees. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No run saw a transition here, Start pressed twice at Adjustment 59 with no printer attached included, and non-observation is not proof of non-use."
+        "notes": "S11_PRINTERLINE publishes PIA2:B bit 0 here. The CPU schematic (PDF 82) takes PB0 of PIA 11B to CN3 pin 9 and the pinned pia2b_w comment agrees. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No printer belongs to the game. The CPU ROMs of 1.00, 4.00, 4.04 and German 4.04 write the port in three places only: twice while the board is set up, and in the printer routine, which sends a character only after the printer's ready signal has come in on CA2. PinMAME gives PIA 2 no CA2 input, so the line stays 0: no run moved it, neither Start pressed twice at Adjustment 59 nor coins at all three chutes on mav_100, mav_400, mav_401, mav_402 and mav_404g. The ROM of 2.00 was not at hand to check."
       },
       "provenance": {
         "source_refs": [
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
+          "runtime.maverick.play-runs",
           "manual.maverick.with-schematics"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -8451,7 +8479,7 @@
           "value": "38"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 38,
         "group": "pinmame.output.solenoid"
@@ -8460,15 +8488,16 @@
       "kind": "virtual",
       "label": "CN3 Printer Data Bit 1",
       "physical": {
-        "notes": "S11_PRINTERLINE publishes PIA2:B bit 1 here. The CPU schematic (PDF 82) takes PB1 of PIA 11B to CN3 pin 8 and the pinned pia2b_w comment agrees. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No run saw a transition here, Start pressed twice at Adjustment 59 with no printer attached included, and non-observation is not proof of non-use."
+        "notes": "S11_PRINTERLINE publishes PIA2:B bit 1 here. The CPU schematic (PDF 82) takes PB1 of PIA 11B to CN3 pin 8 and the pinned pia2b_w comment agrees. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No printer belongs to the game. The CPU ROMs of 1.00, 4.00, 4.04 and German 4.04 write the port in three places only: twice while the board is set up, and in the printer routine, which sends a character only after the printer's ready signal has come in on CA2. PinMAME gives PIA 2 no CA2 input, so the line stays 0: no run moved it, neither Start pressed twice at Adjustment 59 nor coins at all three chutes on mav_100, mav_400, mav_401, mav_402 and mav_404g. The ROM of 2.00 was not at hand to check."
       },
       "provenance": {
         "source_refs": [
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
+          "runtime.maverick.play-runs",
           "manual.maverick.with-schematics"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -8488,7 +8517,7 @@
           "value": "39"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 39,
         "group": "pinmame.output.solenoid"
@@ -8497,15 +8526,16 @@
       "kind": "virtual",
       "label": "CN3 Printer Data Bit 2",
       "physical": {
-        "notes": "S11_PRINTERLINE publishes PIA2:B bit 2 here. The CPU schematic (PDF 82) takes PB2 of PIA 11B to CN3 pin 7 and the pinned pia2b_w comment agrees. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No run saw a transition here, Start pressed twice at Adjustment 59 with no printer attached included, and non-observation is not proof of non-use."
+        "notes": "S11_PRINTERLINE publishes PIA2:B bit 2 here. The CPU schematic (PDF 82) takes PB2 of PIA 11B to CN3 pin 7 and the pinned pia2b_w comment agrees. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No printer belongs to the game. The CPU ROMs of 1.00, 4.00, 4.04 and German 4.04 write the port in three places only: twice while the board is set up, and in the printer routine, which sends a character only after the printer's ready signal has come in on CA2. PinMAME gives PIA 2 no CA2 input, so the line stays 0: no run moved it, neither Start pressed twice at Adjustment 59 nor coins at all three chutes on mav_100, mav_400, mav_401, mav_402 and mav_404g. The ROM of 2.00 was not at hand to check."
       },
       "provenance": {
         "source_refs": [
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
+          "runtime.maverick.play-runs",
           "manual.maverick.with-schematics"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -8525,7 +8555,7 @@
           "value": "40"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 40,
         "group": "pinmame.output.solenoid"
@@ -8534,15 +8564,16 @@
       "kind": "virtual",
       "label": "CN3 Printer Data Bit 3",
       "physical": {
-        "notes": "S11_PRINTERLINE publishes PIA2:B bit 3 here. The CPU schematic (PDF 82) takes PB3 of PIA 11B to CN3 pin 5; the pinned pia2b_w comment elides this bit. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No run saw a transition here, Start pressed twice at Adjustment 59 with no printer attached included, and non-observation is not proof of non-use."
+        "notes": "S11_PRINTERLINE publishes PIA2:B bit 3 here. The CPU schematic (PDF 82) takes PB3 of PIA 11B to CN3 pin 5; the pinned pia2b_w comment elides this bit. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No printer belongs to the game. The CPU ROMs of 1.00, 4.00, 4.04 and German 4.04 write the port in three places only: twice while the board is set up, and in the printer routine, which sends a character only after the printer's ready signal has come in on CA2. PinMAME gives PIA 2 no CA2 input, so the line stays 0: no run moved it, neither Start pressed twice at Adjustment 59 nor coins at all three chutes on mav_100, mav_400, mav_401, mav_402 and mav_404g. The ROM of 2.00 was not at hand to check."
       },
       "provenance": {
         "source_refs": [
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
+          "runtime.maverick.play-runs",
           "manual.maverick.with-schematics"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -8562,7 +8593,7 @@
           "value": "41"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 41,
         "group": "pinmame.output.solenoid"
@@ -8571,15 +8602,16 @@
       "kind": "virtual",
       "label": "CN3 Printer Data Bit 4",
       "physical": {
-        "notes": "S11_PRINTERLINE publishes PIA2:B bit 4 here. The CPU schematic (PDF 82) takes PB4 of PIA 11B to CN3 pin 4; the pinned pia2b_w comment elides this bit. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No run saw a transition here, Start pressed twice at Adjustment 59 with no printer attached included, and non-observation is not proof of non-use."
+        "notes": "S11_PRINTERLINE publishes PIA2:B bit 4 here. The CPU schematic (PDF 82) takes PB4 of PIA 11B to CN3 pin 4; the pinned pia2b_w comment elides this bit. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No printer belongs to the game. The CPU ROMs of 1.00, 4.00, 4.04 and German 4.04 write the port in three places only: twice while the board is set up, and in the printer routine, which sends a character only after the printer's ready signal has come in on CA2. PinMAME gives PIA 2 no CA2 input, so the line stays 0: no run moved it, neither Start pressed twice at Adjustment 59 nor coins at all three chutes on mav_100, mav_400, mav_401, mav_402 and mav_404g. The ROM of 2.00 was not at hand to check."
       },
       "provenance": {
         "source_refs": [
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
+          "runtime.maverick.play-runs",
           "manual.maverick.with-schematics"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -8599,7 +8631,7 @@
           "value": "42"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 42,
         "group": "pinmame.output.solenoid"
@@ -8608,15 +8640,16 @@
       "kind": "virtual",
       "label": "CN3 Printer Data Bit 5",
       "physical": {
-        "notes": "S11_PRINTERLINE publishes PIA2:B bit 5 here. The CPU schematic (PDF 82) takes PB5 of PIA 11B to CN3 pin 3; the pinned pia2b_w comment elides this bit. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No run saw a transition here, Start pressed twice at Adjustment 59 with no printer attached included, and non-observation is not proof of non-use."
+        "notes": "S11_PRINTERLINE publishes PIA2:B bit 5 here. The CPU schematic (PDF 82) takes PB5 of PIA 11B to CN3 pin 3; the pinned pia2b_w comment elides this bit. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No printer belongs to the game. The CPU ROMs of 1.00, 4.00, 4.04 and German 4.04 write the port in three places only: twice while the board is set up, and in the printer routine, which sends a character only after the printer's ready signal has come in on CA2. PinMAME gives PIA 2 no CA2 input, so the line stays 0: no run moved it, neither Start pressed twice at Adjustment 59 nor coins at all three chutes on mav_100, mav_400, mav_401, mav_402 and mav_404g. The ROM of 2.00 was not at hand to check."
       },
       "provenance": {
         "source_refs": [
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
+          "runtime.maverick.play-runs",
           "manual.maverick.with-schematics"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -8636,7 +8669,7 @@
           "value": "43"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 43,
         "group": "pinmame.output.solenoid"
@@ -8645,15 +8678,16 @@
       "kind": "virtual",
       "label": "CN3 Printer Data Bit 6",
       "physical": {
-        "notes": "S11_PRINTERLINE publishes PIA2:B bit 6 here. The CPU schematic (PDF 82) takes PB6 of PIA 11B to CN3 pin 2; the pinned pia2b_w comment elides this bit. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No run saw a transition here, Start pressed twice at Adjustment 59 with no printer attached included, and non-observation is not proof of non-use."
+        "notes": "S11_PRINTERLINE publishes PIA2:B bit 6 here. The CPU schematic (PDF 82) takes PB6 of PIA 11B to CN3 pin 2; the pinned pia2b_w comment elides this bit. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No printer belongs to the game. The CPU ROMs of 1.00, 4.00, 4.04 and German 4.04 write the port in three places only: twice while the board is set up, and in the printer routine, which sends a character only after the printer's ready signal has come in on CA2. PinMAME gives PIA 2 no CA2 input, so the line stays 0: no run moved it, neither Start pressed twice at Adjustment 59 nor coins at all three chutes on mav_100, mav_400, mav_401, mav_402 and mav_404g. The ROM of 2.00 was not at hand to check."
       },
       "provenance": {
         "source_refs": [
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
+          "runtime.maverick.play-runs",
           "manual.maverick.with-schematics"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -8673,7 +8707,7 @@
           "value": "44"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 44,
         "group": "pinmame.output.solenoid"
@@ -8682,15 +8716,16 @@
       "kind": "virtual",
       "label": "CN3 Printer Data Bit 7",
       "physical": {
-        "notes": "S11_PRINTERLINE publishes PIA2:B bit 7 here. The CPU schematic (PDF 82) takes PB7 of PIA 11B to CN3 pin 1 and the pinned pia2b_w comment agrees. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No run saw a transition here, Start pressed twice at Adjustment 59 with no printer attached included, and non-observation is not proof of non-use."
+        "notes": "S11_PRINTERLINE publishes PIA2:B bit 7 here. The CPU schematic (PDF 82) takes PB7 of PIA 11B to CN3 pin 1 and the pinned pia2b_w comment agrees. The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. No printer belongs to the game. The CPU ROMs of 1.00, 4.00, 4.04 and German 4.04 write the port in three places only: twice while the board is set up, and in the printer routine, which sends a character only after the printer's ready signal has come in on CA2. PinMAME gives PIA 2 no CA2 input, so the line stays 0: no run moved it, neither Start pressed twice at Adjustment 59 nor coins at all three chutes on mav_100, mav_400, mav_401, mav_402 and mav_404g. The ROM of 2.00 was not at hand to check."
       },
       "provenance": {
         "source_refs": [
           "pinmame.maverick.core",
           "runtime.maverick.mav-402",
+          "runtime.maverick.play-runs",
           "manual.maverick.with-schematics"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -14298,7 +14333,7 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "build_maverick_places.py: script-linked object selection, stored centres and wall drag-point means; one recreation lineage; rejected helpers and omitted devices are listed.",
-      "sha256": "d26be0c5534f3132a5294393b9dc5230785de0958a60d2d332d96b6f2b76d63c",
+      "sha256": "f6e4c5d29e0ffd6a5c10c573974792ce09446f9fd1994ccce13c58fc9f645441",
       "uri": "internal:tools/maverick_places.json"
     },
     {
@@ -14307,7 +14342,7 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "Callouts of the manual's location drawings on PDF 35, 37 and 38, transcribed independently of the table, with the page fits and the 0.07 tolerance of tools/drawing_callouts.py",
-      "sha256": "3c7363f884998671c1580a681bfeb7249032aa9c4877e02a9cb1fd5aee21a503",
+      "sha256": "0a8081131dd2c21a19cf562cf3cff55293ba65b1a72fb2b731a4a437546a3562",
       "uri": "internal:tools/seeds/data-east/maverick-1994-callouts.json"
     },
     {
@@ -14339,6 +14374,48 @@
       "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
       "sha256": "c2fbe2ad987e885c779877a02c8292ab2f92a79492119a02550c63579c3dc618",
       "uri": "internal:evidence/runtime/data-east/maverick-mav_402-service-tests.json"
+    },
+    {
+      "attribution": "Primary curator; user-authorized existing ROMs",
+      "excerpts": [
+        {
+          "id": "play-runs",
+          "locator": "run times, digests, port accesses and what the program does there",
+          "method": "manual",
+          "path": "evidence/excerpts/data-east.maverick.1994/play-runs.md",
+          "reviewed": true,
+          "sha256": "ba971745778181b68fc276c56e35ef45c86fbbcc5ee19452847b4f55b06342d8",
+          "transcribed_by": "Curator; times and port accesses computed from the retained run traces and the CPU ROMs, the program read in their disassembly"
+        }
+      ],
+      "id": "runtime.maverick.play-runs",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "Fresh-state runs on 2026-12-29: coins and a start on mav_100, mav_400, mav_401, mav_402 and mav_404g, and the drop bank resets and the ramp gate in play on mav_402; the CPU ROMs' accesses to the printer port, read from the same ROM sets. Facts and run digests in tools/seeds/data-east/maverick-1994-play-runs.json.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "44a05f8b427f5faa46ea353e6abc64cef3bef55cf1dcf83533ca877377998997",
+      "uri": "external:pinmame-review-artifacts/data-east.maverick.1994/play-2026-12-29/manifest.json"
+    },
+    {
+      "attribution": "Pinside members; sources.json names the advertisement or post of each picture",
+      "excerpts": [
+        {
+          "id": "photographs",
+          "locator": "the rear left corner on four machines: spotlights, 4R dome, insert and wiring",
+          "method": "manual",
+          "path": "evidence/excerpts/data-east.maverick.1994/photographs.md",
+          "reviewed": true,
+          "sha256": "a97063384f327ae0e1bc2a19b1f37e3cdd1314526fafc5f8f7309d834e930568",
+          "transcribed_by": "Curator, read from the retained photographs"
+        }
+      ],
+      "id": "photographs.maverick.rear-left",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Owners' photographs from three Pinside advertisements and one forum post, fetched in a browser on 2026-12-29; sources.json in the folder gives every picture's page, address, time and digest",
+      "rights": "NOASSERTION",
+      "sha256": "a8129850b6447085e6a4327243fe7b6375094fd924786527939028a859d4b0ee",
+      "uri": "external:pinmame-review-artifacts/data-east.maverick.1994/photos-2026-12-29/manifest.json"
     }
   ]
 }

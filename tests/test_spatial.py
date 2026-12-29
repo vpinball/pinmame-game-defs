@@ -832,7 +832,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# NBA's settled pop-bumper sides remove one.
 		# Data East Star Trek's second bulb on lamp 36 is found, removing one.
 		# The Adventures of Rocky and Bullwinkle's settled hat targets remove one.
-		self.assertEqual(23, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# Maverick's settled 4R flash lamp count removes one.
+		self.assertEqual(22, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.

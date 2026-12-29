@@ -1,0 +1,88 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "mav_404g",
+  "notes": "Fresh four-ball trough. Three coins at the center chute, then one at each other chute and a start, to see whether the ROM drives the printer port lines 37-44.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    3,
+    4,
+    5,
+    6,
+    11,
+    12,
+    13,
+    14
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "boot-settle"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "center-coin-1"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "center-coin-2"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "center-coin-3"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "coin-5"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "coin-6"
+    },
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "after-coins"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 300,
+      "settle_s": 8,
+      "label": "start"
+    }
+  ]
+}

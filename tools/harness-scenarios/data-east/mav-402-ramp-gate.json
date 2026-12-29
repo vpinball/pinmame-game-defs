@@ -1,0 +1,740 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "mav_402",
+  "notes": "Fresh four-ball trough. The retained two-ball multiball, then two ramp shots and each lower drop bank completed while both balls are in play.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    3,
+    4,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    32,
+    33,
+    34,
+    35,
+    36,
+    41,
+    44,
+    45,
+    46,
+    47,
+    52,
+    56,
+    63,
+    64,
+    82,
+    84
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "boot-settle"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "coin-1"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "coin-2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "trough-lockout"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0,
+      "label": "trough-4-leaves"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball-at-trough-5"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 6,
+      "label": "ball-release"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0,
+      "label": "trough-5-clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball-at-shooter"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "shooter-clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0,
+      "label": "skill-launch-closed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "skill-launch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 1,
+      "label": "skill-launch-open"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "right-return"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-1-ramp-1-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-1-ramp-1-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-1-ramp-2-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-1-ramp-2-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-1-ramp-3-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-1-ramp-3-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "ball-1-wheel-entrance"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0,
+      "label": "back-lock-closed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "ball-2-lockout"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0,
+      "label": "ball-2-leaves-trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball-2-at-trough-5"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "ball-2-release"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0,
+      "label": "ball-2-clears-trough-5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball-2-shooter"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "ball-2-shooter-clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball-2-skill-closed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "ball-2-skill-launch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball-2-skill-open"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "ball-2-right-return"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-2-ramp-1-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-2-ramp-1-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-2-ramp-2-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-2-ramp-2-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-2-ramp-3-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-2-ramp-3-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "ball-2-wheel-entrance"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0,
+      "label": "front-lock-closed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "ball-3-lockout"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0,
+      "label": "ball-3-leaves-trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball-3-at-trough-5"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "ball-3-release"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0,
+      "label": "ball-3-clears-trough-5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball-3-shooter"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "ball-3-shooter-clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball-3-skill-closed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "ball-3-skill-launch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball-3-skill-open"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "ball-3-right-return"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-3-ramp-1-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-3-ramp-1-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-3-ramp-2-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-3-ramp-2-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "ball-3-ramp-3-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball-3-ramp-3-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "ball-3-wheel-entrance"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 12,
+      "label": "post-release"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "front-lock-opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 5,
+      "label": "back-lock-opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "multiball-ramp-1-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "multiball-ramp-1-exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "multiball-ramp-2-entrance"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "multiball-ramp-2-exit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "multiball-left-drop-17"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "multiball-left-drop-18"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "multiball-left-drop-19"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "multiball-left-drop-20"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "multiball-left-drop-21"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "multiball-left-reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "multiball-left-raise-17"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "multiball-left-raise-18"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "multiball-left-raise-19"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "multiball-left-raise-20"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "multiball-left-raise-21"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "multiball-right-drop-33"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "multiball-right-drop-34"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "multiball-right-drop-35"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "multiball-right-drop-36"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "multiball-right-reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "multiball-right-raise-33"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "multiball-right-raise-34"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "multiball-right-raise-35"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "multiball-right-raise-36"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "multiball-center-drop-22"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "multiball-center-drop-23"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "multiball-center-drop-24"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "multiball-center-reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "multiball-center-raise-22"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "multiball-center-raise-23"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "multiball-center-raise-24"
+    }
+  ]
+}

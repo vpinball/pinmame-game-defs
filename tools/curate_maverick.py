@@ -17,6 +17,8 @@ from pathlib import Path
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_bytes
 from pinmame_game_defs.conflicts import unresolved_conflicts
 import drawing_callouts
+import maverick_play_runs as play_runs
+from build_external_evidence_manifest import check_manifest
 from pinmame_flipper_column import (
     flipper_column_inputs, flipper_column_relationships, vpm_staged_flipper_notes,
     VPM_DE_LIBRARY_SOURCE, VPM_DE_LIBRARY_URI, VPM_DE_SHA256,
@@ -34,6 +36,10 @@ EXTRACTION = "vpx-extraction.maverick.vpw-1-3"
 RUNTIME = "runtime.maverick.mav-402"
 GEOMETRY = "geometry.maverick.vpw-1-3"
 CALLOUTS = "drawing-callouts.maverick"
+PLAY = "runtime.maverick.play-runs"
+PHOTOS = "photographs.maverick.rear-left"
+PHOTOS_DIRECTORY = "photos-2026-12-29"
+PHOTOS_SHA = "a8129850b6447085e6a4327243fe7b6375094fd924786527939028a859d4b0ee"
 DEFINITION_PATH = ROOT / f"machines/partial/data-east/{SLUG}.json"
 SEED_PATH = ROOT / f"tools/seeds/data-east/{SLUG}.json"
 READINGS_PATH = ROOT / f"tools/seeds/data-east/{SLUG}-runtime-readings.json"
@@ -43,7 +49,7 @@ KNOWLEDGE_PATH = ROOT / f"knowledge/data-east/{SLUG}.md"
 SPATIAL_REPORT_PATH = ROOT / f"reports/spatial/data-east/{SLUG}.json"
 PLACES_PATH = ROOT / "tools/maverick_places.json"
 EXCERPTS = ROOT / "evidence/excerpts" / KEY
-MISSING = ["input_semantics", "output_semantics", "mechanism_behavior", "spatial_placement"]
+MISSING = ["spatial_placement"]
 MANUAL_NAME = "Data_East_1994_Maverick_The_Movie_Game_Manual_with_paginated_schematics_OCR_searchable.pdf"
 ACQUIRED = "2026-12-23T08:16:21Z"
 MANUALS = {MANUAL_NAME: "427ff90b5c865d2feefac0261ccd39f3972c48d23e2f2055d062ee1672a50675"}
@@ -125,9 +131,16 @@ MERGED = "[merged with row above]"
 # Harness runs as the notes name them, in the order the notes list them.
 RUN_NAMES = {"coil-test-a": "the coil test", "coil-test-b": "the coil test", "cycling": "the cycling test",
              "ball-search": "the ball search", "release-100-coil-test": "release 1.00's coil test"}
+PLAY_FACTS = load_json(play_runs.SEED)
 CALLOUT_DATA = load_json(CALLOUT_SEED)
 # Addresses the earlier record of this machine also exposed in the pinmame.coil namespace.
 COIL_ALIASES = {*range(1, 10), *range(11, 23), *range(25, 33), 34, 46, 48}
+
+GATE = PLAY_FACTS["ramp_gate"]["gate"]
+# The rule the ROM applies to all four banks, and what the run with three banks showed.
+BANK_RULE = (" The 4.04 ROM raises every bank that has a target down when it deals a new poker hand and when a ball starts, and tries up to three times. "
+             "A completed bank that does not finish the hand stays down; in multiball a completed bank rises at once.")
+BANK_RESET_NOTE = " In play it fires when a new poker hand is dealt, when a ball starts and, in multiball, as soon as the bank is completed."
 
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -151,13 +164,13 @@ def aliases(group, n, manual=None):
 
 
 def only_fired_in(n):
-    """The sentence naming every retained run that drove output ``n``; a run in play has no name here and fails."""
+    """The sentence naming the service runs that drove output ``n``; the play runs are described separately."""
     runs = load_json(RUNTIME_PATH)["runtime"]["observations"]["runs"]
     fired = {name for name, run in runs.items() if n in run["solenoid_addresses_seen"]}
     if not fired or fired - set(RUN_NAMES):
         raise ValueError(f"output {n} fired outside the service tests and the ball search: {sorted(fired)}")
     names = list(dict.fromkeys(text for name, text in RUN_NAMES.items() if name in fired))
-    return f" In the harness only {', '.join(names[:-1])} and {names[-1]} fired it."
+    return f" Of the service runs {', '.join(names[:-1])} and {names[-1]} fired it."
 
 
 def table(filename, header):
@@ -177,11 +190,14 @@ def table(filename, header):
     return result
 
 
-def checked_excerpt(filename, locator):
+RENDERS = "Curator; direct visual verification of retained native-resolution renders"
+
+
+def checked_excerpt(filename, locator, transcribed_by=RENDERS):
     path = EXCERPTS / filename
     return {"id": slug(path.stem), "locator": locator, "path": path.relative_to(ROOT).as_posix(),
             "sha256": sha(path), "method": "manual",
-            "transcribed_by": "Curator; direct visual verification of retained native-resolution renders", "reviewed": True}
+            "transcribed_by": transcribed_by, "reviewed": True}
 
 
 def readings():
@@ -342,9 +358,9 @@ def build():
                 + f" That contact is not in the switch matrix (PDF 74, 94 and 95). The board's transistor {'Q7' if left else 'Q5'} feeds the button state back to the matrix, from drive GRN-GRY (CPU CN8-9) to the return of address {63 if left else 64}, which is where the ROM reads it. The switch list prints another part, 180-5124-00, for that matrix address."
                 + ("" if left else " For the upper right flipper the Flipper Solenoids table (PDF 39) prints a further return, WHT-GRY from SSFB CN1-10 to CPU CN10-2; the switch chart puts WHT-GRY on CN10-1 and WHT-VIO on CN10-2, and the board diagram (PDF 95) drives CN1-10 from a third transistor, Q13. The chart, the switch list and the ROM have one matrix address for the right button, 64."))
     inputs.append({"id": "dip.cpu-jumper-j8", "label": "CPU Jumper J8", "kind": "dip_switch",
-                   "binding": {"group": "pinmame.input.dip", "device": 0}, "aliases": [], "availability": "unknown",
-                   "physical": {"notes": "s11.c pia2a_r returns core_getDip(0)<<7, PIA 11B PA7, under the comment Jumper W7. This manual's CPU schematic (PDF 82) draws that input pulled up through 4.7K with a dashed jumper J8 to ground. The CPU Jumper Table (PDF 2) lists Maverick as game 25 on CPU version 3 and installs J8 on the boards of games 14-25, so PA7 is grounded on the machine and the public input is 0, PinMAME's default. What the firmware does with the bit is not known."},
-                   "provenance": prov(CORE, MANUAL, status="observed"), "spatial": na("dip_switch", CORE)})
+                   "binding": {"group": "pinmame.input.dip", "device": 0}, "aliases": [], "availability": "used",
+                   "physical": {"notes": "s11.c pia2a_r returns core_getDip(0)<<7, PIA 11B PA7, under the comment Jumper W7. This manual's CPU schematic (PDF 82) draws that input pulled up through 4.7K with a dashed jumper J8 to ground. The CPU Jumper Table (PDF 2) lists Maverick as game 25 on CPU version 3 and installs J8 on the boards of games 14-25, so PA7 is grounded on the machine and the public input is 0, PinMAME's default. The bit selects nothing: the CPU ROMs of 1.00, 4.00, 4.04 and German 4.04 set the whole port up as an output, and none of their four reads of it tests this bit. The ROM of 2.00 was not at hand. DE_COMPORTS declares no country setting for it. Leave the bit at 0."},
+                   "provenance": prov(CORE, MANUAL, PLAY), "spatial": na("dip_switch", CORE)})
 
     for n in range(1, 65):
         manual_number = f"{n}L" if n <= 8 else f"{n - 24}R" if 25 <= n <= 32 else f"{n:02d}"
@@ -370,13 +386,13 @@ def build():
                 4: " Drops the upper bank's center three targets, exposing the captive ball behind them (\"AUTODROP (attached to center 3 targets behind Upper 5-Bank Drops)\"). The table drops all five. In the harness it pulsed at each game start.",
                 5: " Raises the upper 5-bank. The driver table prints this row as a 50v PPB circuit (Q4, PPB J 8-4, YEL/VIO), but both coil wiring diagrams draw it from CPU Q42 on the BRN +32VL bus, one marks Q4 not used, and the ROM prints BRN; the wiring here follows them.",
                 6: " Raises the center 3-bank; in the harness it fired once all three targets were down and the playfield was idle. The driver table prints this row as a 50v PPB circuit (Q3, PPB J 8-7, YEL/VIO), but both coil wiring diagrams draw it from CPU Q41 on the BRN +32VL bus and give Q3 to the up-kicker, and the ROM prints BRN; the wiring here follows them. The location drawing labels this coil 3L.",
-                7: " Raises the right 4-bank. The ROM prints YEL-VIO as its power wire, but the driver table and both coil wiring diagrams print BRN, which this record follows." + only_fired_in(7),
+                7: " Raises the right 4-bank. The ROM prints YEL-VIO as its power wire, but the driver table and both coil wiring diagrams print BRN, which this record follows." + only_fired_in(7) + BANK_RESET_NOTE,
                 8: " Knocker 32v in the cabinet. Adjustment 44 External Replay Knocker lets the operator use it to drive an external device.",
-                9: " The back panel's ramp lift gate (\"BACKPANEL DIVERTER RAMP LIFT GATE\"), which decides where a ball leaving the ramp goes; the diagrams call it RIGHT RAMP DIVERTER. The table drops a wall at the end of the ramp while it is on." + only_fired_in(9),
+                9: " The back panel's ramp lift gate (\"BACKPANEL DIVERTER RAMP LIFT GATE\"), which decides where a ball leaving the ramp goes; the diagrams call it RIGHT RAMP DIVERTER. The table drops a wall at the end of the ramp while it is on." + only_fired_in(9) + f" In play it opened for about {GATE[0]['off'] - GATE[0]['on']:.1f} s within {max(g['on'] - g['entrance_44'] for g in GATE):.2f} s of each ramp entrance 44 once multiball had started, and stayed shut for the ramp shots before it.",
                 10: " K1 A/B relay on the PPB in the backbox selects the 1L-8L coil loads (off) or the 1R-8R flasher loads (on) on drives 1-8. The COIL TEST selects it before every R entry and has no entry of its own. The driver table prints CPU CN 12-5, row 12's pin, and PS CN 6-7; both coil wiring diagrams draw CPU CN12-2, and PDF 40 draws RED/WHT from PS CN3-5, which this record follows.",
-                11: " A relay on the power supply board switches the 6.3 VAC G.I. strings. PDF 40 puts BRN/ORG on PS CN7-1 and +32v on CN7-3, and the board schematic (PDF 85) wires the relay's diode that way; PDF 76 draws the two pins the other way round. The table lights its G.I. while 11 is off. Placements are the 31 positions where the table models a G.I. bulb (one per light cluster, at the bulb mesh or bulb primitive), observed in the table and not surveyed. The manual lists no playfield G.I. sockets; it draws 36 in the backbox, on BRN with WHT/BRN and GRN with WHT/GRN (PDF 38), and two lamps in the coin door on YEL/RED (PDF 74). In the harness coins and scoring flicker the G.I. through this output.",
+                11: " A relay on the power supply board switches the 6.3 VAC G.I. strings. PDF 40 puts BRN/ORG on PS CN7-1 and +32v on CN7-3, and the board schematic (PDF 85) wires the relay's diode that way; PDF 76 draws the two pins the other way round. The table lights its G.I. while 11 is off. Placements are the 31 positions where the table models a G.I. bulb (one per light cluster, at the bulb mesh or bulb primitive), observed in the table and not surveyed, and the two spotlights at the rear left, which the table's G.I. routine switches and which photographs show lit with the G.I., the inner one on three machines and the outer one on two; an owner can turn them, so their places are the table's. Placement 13 stands in the hole at the rear edge where the location drawing puts a bulb of flasher 4R; which lamp is in it is open. The count is therefore not final and no quantity is given. The manual lists no playfield G.I. sockets; it draws 36 in the backbox, on BRN with WHT/BRN and GRN with WHT/GRN (PDF 38), and two lamps in the coin door on YEL/RED (PDF 74). In the harness coins and scoring flicker the G.I. through this output.",
                 12: " Drops the post that holds the balls in the riverboat lock, releasing them for multiball. In the harness the third ball through the wheel fired it.",
-                13: " Raises the lower left 5-bank." + only_fired_in(13),
+                13: " Raises the lower left 5-bank." + only_fired_in(13) + BANK_RESET_NOTE,
                 14: " Lifts the ball at 31; in the harness each closure fired it. CPU Q25 drives the PPB helper transistor Q3 from the 50v bus. The driver table, PDF 40 and PDF 76 put the coil on PPB J8-7; the backbox diagram (PDF 75) prints the up-kicker on J8-3 and J8-4. The ROM prints the control wire first and the power wire second.",
                 15: " Pulls the paddle wheel ball deflector down. Assembly 500-5886-01 (PDF 67) carries the deflector on a shaft over a spring-return plunger: at rest it stands up in the orbit and turns a ball into the paddle wheel, and energized it drops so the ball runs on round the orbit. The table does the same, and also closes the wheel's mouth with a wall while 15 is on. In the harness the right orbit rollover 60 turned it on and the left orbit rollunder 61 released it. The location legend prints 50v; the driver table and the diagrams print the 32v RED bus, which this record follows.",
                 16: " CPU Q23 pulls in a relay board that switches the wheel motor's 25/28 VAC supply. In the harness it turned on when a game started and stayed on. The cabinet sheet's SHAKER MOTOR BD line \"SOLENOID DRIVE 16\" is not in this game's driver table.",
@@ -395,7 +411,7 @@ def build():
                 physical["notes"] += (" Four sockets on this branch; the driver table's P/F and Insert counts split them between the playfield and the backbox insert, whose sockets are not in playfield space. PDF 75 prints the same split."
                                       if n > 26 else " Four sockets on this branch, all on the playfield per the driver table.") + (" The coil wiring diagram (PDF 76) prints three No. 89 bulbs and one No. 906." if n in (30, 32) else "")
                 physical["notes"] += {27: " The location drawing ends the two 3R arrows on open circles between the bumpers, the first two placements here, and draws a third such circle without an arrow (PDF 37 and 38), the third placement.",
-                                      28: " The 4.04 ROM counts PW X2 BP X1 INS X1 and release 1.00 counts PW X3 BP X1 INS X1; the driver table, PDF 40, 75 and 76 print three on the playfield and one in the insert, which agrees with 4.04, so four is the working count. The location drawing (PDF 38) disagrees: it gives 4R four arrow ends at the playfield's upper left corner, one of them ending at the top edge, besides a 4R socket in the backbox view. The conflict record flasher-4r-socket-count keeps the question open.",
+                                      28: " The 4.04 ROM counts PW X2 BP X1 INS X1 and release 1.00 counts PW X3 BP X1 INS X1; the driver table, PDF 40, 75 and 76 print three on the playfield and one in the insert, which agrees with 4.04, so four is the working count. The location drawing (PDF 38) gives 4R four arrow ends at the playfield's upper left corner, besides a 4R socket in the backbox view. The fourth, at (0.093, 0.040), ends on a spotlight that photographs show to be a G.I. lamp: on three machines it is lit while the 4R dome is dark, and on one of them its wires are yellow and white, not orange. The three others are the dome on the back panel, placement 1; the round insert left of the up-kicker, placement 3; and the small hole at the rear edge, placement 2, where the table also has a G.I. bulb, so that one stays open.",
                                       29: " PDF 76 labels the branch \"(2) LOWER LEFT (2) INSERT\" over four drawn No. 89 bulbs, as the driver table does.",
                                       30: " PDF 76 prints \"(1) RIGHT DROP TARGET (3) INSERT\"; the driver table, PDF 40, the location drawing and the ROM all put two on the playfield, one at the 4-bank and one at the right slingshot.",
                                       31: " PDF 76 prints \"(3) 3 BANK DROP TARGET\"; the driver table, PDF 40, the location drawing and the ROM put one on the playfield and three in the insert.",
@@ -403,7 +419,8 @@ def build():
             item = {"id": identifier, "label": label, "kind": kind, "binding": {"group": "pinmame.output.solenoid", "device": n},
                     "aliases": aliases("solenoid", n, manual_number) + ([{"namespace": "manual.address", "value": SPECIAL_NAMES[n]}] if n in SPECIAL_NAMES else []),
                     "availability": "used", "physical": physical,
-                    "provenance": prov(MANUAL, CORE, RUNTIME, *([] if n == 10 or 17 <= n <= 21 else [SCRIPT]))}
+                    "provenance": prov(MANUAL, CORE, RUNTIME, *([] if n == 10 or 17 <= n <= 21 else [SCRIPT]),
+                                       *([PLAY] if n in (5, 6, 7, 9, 13) else []), *([PHOTOS] if n in (11, 28) else []))}
             item["wiring"] = {"board": printed[3], "driver_transistor": printed[2],
                               "control_wire": printed[4], "control_connection": printed[5],
                               "power_wire": printed[6], "power_connection": printed[7]}
@@ -428,14 +445,14 @@ def build():
             note = ("S11_PRINTERLINE publishes PIA2:B bit " + str(n - 37) + " here. "
                     + f"The CPU schematic (PDF 82) takes PB{n - 37} of PIA 11B to CN3 pin {CN3_PINS[n]}" + (" and the pinned pia2b_w comment agrees. " if n in (37, 38, 39, 44) else "; the pinned pia2b_w comment elides this bit. ")
                     + "The cabinet wiring diagram connects CPU CN3 pins 1-9 to a PRINTER BOARD as DATA LINES, and Adjustment 59 Printer Interface prints on Start, so these are an optional printer's data lines. "
-                      "No run saw a transition here, Start pressed twice at Adjustment 59 with no printer attached included, and non-observation is not proof of non-use."
+                      "No printer belongs to the game. The CPU ROMs of 1.00, 4.00, 4.04 and German 4.04 write the port in three places only: twice while the board is set up, and in the printer routine, which sends a character only after the printer's ready signal has come in on CA2. PinMAME gives PIA 2 no CA2 input, so the line stays 0: no run moved it, neither Start pressed twice at Adjustment 59 nor coins at all three chutes on mav_100, mav_400, mav_401, mav_402 and mav_404g. The ROM of 2.00 was not at hand to check."
                     if is_aux else
                     "core_updateSw fabricates the paired power/hold states together from cabinet button " + str(82 if n <= 46 else 84) + " while 23 enables flippers; they are not independently wired CPU coils. The table's sLRFlipper callback (46) moves the lower right flipper and sLLFlipper (48) the lower left; its sURFlipper callback moves the upper right flipper. The VPM library's constant for that callback is 34, which PinMAME does not drive here, so the library's own flipper handling calls it from the right key; the manual enables both right flippers from the same button."
                     if is_flip else
                     "No Maverick load or producer is present at this address: 24 has no Data East state producer, 33-36 have no core_getSol path, 49 is a simulator slot with no Maverick simulator, 50 is reserved, and 51-64 would need a custom solenoid count or getSol, which INITGAMES11 does not declare.")
             item = {"id": identifier, "label": label, "kind": "virtual", "binding": {"group": "pinmame.output.solenoid", "device": n},
-                    "aliases": aliases("solenoid", n), "availability": "used" if is_flip or n == 23 else "unknown" if is_aux else "unused",
-                    "provenance": prov(CORE, *([RUNTIME, SCRIPT] if is_flip else [RUNTIME, MANUAL] if is_aux else []), status="observed" if is_aux else "validated"),
+                    "aliases": aliases("solenoid", n), "availability": "used" if is_flip or n == 23 else "unused",
+                    "provenance": prov(CORE, *([RUNTIME, SCRIPT] if is_flip else [RUNTIME, PLAY, MANUAL] if is_aux else [])),
                     "physical": {"notes": note}, "spatial": na("virtual" if is_aux or is_flip or n == 23 else "unused", CORE)}
             if n == 23:
                 item["id"] = "virtual.game-on-enable"
@@ -503,17 +520,17 @@ def build():
     mech("vuk", "Vertical up-kicker", "kicker", [14], [31],
          "A ball in the saucer at the upper left closes 31 and output 14 lifts it out (observed in the harness gameplay run and the LASER KICK TEST). The table drops it back onto the playfield from above.")
     mech("paddle-wheel", "Riverboat paddle wheel and ball lock", "motorized", [16, 15, 12], [60, 61, 56, 45, 46],
-         "A relay on output 16 runs the paddle wheel motor; in the harness it turned on when a game started and stayed on. The spring-return ball deflector (PDF 67) stands up in the orbit at rest and turns a ball into the wheel; output 15 pulls it down so the ball runs on round the orbit. In the harness the right orbit rollover 60 turned 15 on and the left orbit rollunder 61 released it. A ball entering the wheel breaks opto 56, rides the turning wheel and drops into the riverboat's lock lane, where the post of output 12 holds up to two balls on optos 45 and 46. Three jokers from three ramp shots light a lock (Adjustment 54 sets the number of ramps). In the harness three ramps, 56 and then a ball resting on 46, and later one on 45, each made the ROM serve another ball, and the third trip through 56 fired 12 to release them.")
+         "A relay on output 16 runs the paddle wheel motor; in the harness it turned on when a game started and stayed on. The spring-return ball deflector (PDF 67) stands up in the orbit at rest and turns a ball into the wheel; output 15 pulls it down so the ball runs on round the orbit. In the harness the right orbit rollover 60 turned 15 on and the left orbit rollunder 61 released it. A ball entering the wheel breaks opto 56, rides the turning wheel and drops into the riverboat's lock lane, where the post of output 12 holds up to two balls on optos 45 and 46. The instruction card says three jokers light the wheel for a lock, and Adjustment 54 sets the number of ramps; in the harness the first ramp shot already set lock lamp 28 flashing. In the harness three ramps, 56 and then a ball resting on 46, and later one on 45, each made the ROM serve another ball, and the third trip through 56 fired 12 to release them.")
     mech("ramp-diverter", "Back panel ramp diverter", "diverter", [9], [44, 32],
-         "The ramp has an entrance gate 44 and an exit gate 32. Output 9 moves the lift gate at the back panel that decides where the ball leaving the ramp goes. The table drops its diverter wall while 9 is on, which lets the ball run on to the left instead of falling into the top lanes. No harness run in play fired 9, so the rule that opens the gate is not known.")
+         "The ramp has an entrance gate 44 and an exit gate 32. Output 9 moves the lift gate at the back panel that decides where the ball leaving the ramp goes. The table drops its diverter wall while 9 is on, which lets the ball run on to the left instead of falling into the top lanes. The 4.04 ROM decides at both gates 44 and 32. It leaves the gate shut while a lock lamp (28, 19 or 10) is lit. Otherwise it opens it for about 1.6 s when a multiball is running, when all lock qualifications are used up, or when the next ramp shot will not complete a lock qualification. In the harness each ramp entrance in multiball fired 9 at once, and none before it did.", (MANUAL, SCRIPT, CORE, RUNTIME, PLAY))
     mech("upper-bank", "Upper 5-bank with autodrop and captive ball", "other", [4, 5], [25, 26, 27, 28, 29, 30],
-         "Five drop targets stand in front of the riverboat, with the captive ball and its stand-up target 30 behind the center three. Output 5 raises the bank and output 4, the autodrop, drops the center three to expose the captive ball. In the harness 4 pulsed at each game start and both appeared in the ball search. The table's autodrop drops all five, against the manual.")
+         "Five drop targets stand in front of the riverboat, with the captive ball and its stand-up target 30 behind the center three. Output 5 raises the bank and output 4, the autodrop, drops the center three to expose the captive ball. In the harness 4 pulsed at each game start and both appeared in the ball search. Output 5 follows the rule of the other banks. The table's autodrop drops all five, against the manual.", (MANUAL, SCRIPT, CORE, RUNTIME, PLAY))
     mech("center-bank", "Center 3-bank", "other", [6], [22, 23, 24],
-         "Three drop targets below the bumpers. In the harness output 6 raised them once all three were down and the playfield had been idle for about three seconds.")
+         "Three drop targets below the bumpers. In the harness output 6 raised them once all three were down and the playfield had been idle for about three seconds." + BANK_RULE, (MANUAL, SCRIPT, CORE, RUNTIME, PLAY))
     mech("lower-bank", "Lower left 5-bank", "other", [13], [17, 18, 19, 20, 21],
-         "Five drop targets on the left side, raised by output 13. In the harness only the service tests and the ball search fired 13.")
+         "Five drop targets on the left side, raised by output 13." + BANK_RULE + " In the harness the completed bank stayed down in play until the center bank was completed as well, about 19 s later; then 13, 6 and 7 fired together. With one target down, 13 fired only before the next ball was served.", (MANUAL, SCRIPT, CORE, RUNTIME, PLAY))
     mech("right-bank", "Right 4-bank", "other", [7], [33, 34, 35, 36],
-         "Four drop targets on the right side, raised by output 7. In the harness only the service tests and the ball search fired 7 in the retained runs.")
+         "Four drop targets on the right side, raised by output 7." + BANK_RULE + " In the harness it reset together with the lower left bank, both when the center bank was completed and before the next ball.", (MANUAL, SCRIPT, CORE, RUNTIME, PLAY))
     mech("laser-kick", "Left outlane Laser Kick", "kicker", [22], [57],
          "While '21' (lamp 17) is lit, left outlane switch 57 fires output 22, the kick back under the arch, which returns the ball to play (observed in the harness gameplay run). Winning a hand of Blackjack at the up-kicker, dealt while the Kickback is unlit, relights it (PDF 13, \"Winning the hand relights the Kickback\"). The rules page gives ties to the player, but Adjustment 48 Player Wins 21 on Tie decides that and its factory setting is No (PDF 24). Adjustment 46 Laser Kick Criterion sets how it can be reset during play. The LASER KICK TEST does not fire 22 for a closed 57 alone.")
     mech("bumpers", "Three turbo bumpers", "other", [17, 18, 19], [41, 42, 43],
@@ -530,13 +547,7 @@ def build():
         relationships.append({"id": f"relationship.mux-{n}", "kind": "relay_gated", "source": sol[10], "destination": sol[n], "provenance": prov(MANUAL, CORE, RUNTIME)})
     for s, o in ((41, 17), (42, 18), (43, 19), (59, 20), (51, 21)):
         relationships.append({"id": f"relationship.switch-{s}-coil-{o}", "kind": "pulse", "source": sw[s], "destination": sol[o], "provenance": prov(MANUAL, CORE, RUNTIME)})
-    conflicts = [{
-        "id": "flasher-4r-socket-count", "path": "/outputs/flasher.flasher-4r-paddle-wheel/physical/quantity", "status": "unresolved",
-        "description": "The driver table (PDF 39), the wiring diagrams on PDF 40, 75 and 76 and the 4.04 ROM's COIL TEST (PW X2 BP X1 INS X1) give flasher 4R three playfield bulbs and one in the backbox insert. "
-                       "The location drawing (PDF 38) points four 4R arrows at the playfield's upper left corner besides the insert socket, and release 1.00's COIL TEST counts PW X3 BP X1 INS X1. "
-                       "The record keeps four sockets, three of them on the playfield, as the working count. "
-                       "Resolution path: a survey of the 4R sockets on an original machine, by an owner or technician who fires 4R in the COIL TEST and photographs every bulb it lights at the paddle wheel, the back panel and the insert.",
-        "source_refs": [MANUAL, RUNTIME]}]
+    conflicts = []
     definition = {
         "format": "pinmame-machine-definition", "schema_version": 2,
         "machine": {"id": KEY, "name": "Maverick", "manufacturer": "Data East", "year": 1994, "kind": "physical_pinball",
@@ -545,7 +556,7 @@ def build():
         "controller": {"platform": "pinmame.dataeast", "hardware_generation": "0x8000", "inversion_applied_by_emulator": True},
         "coverage": {"status": "partial", "missing": MISSING + (["unresolved_conflicts"] if unresolved_conflicts({"conflicts": conflicts}) else []),
                      "dimensions": {"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
-                                    "physical_wiring": "validated", "mechanisms": "observed", "variant_coverage": "validated",
+                                    "physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated",
                                     "recreation_knowledge": "validated", "runtime_observation": "observed", "causal_exercise": "observed",
                                     "spatial_placement": "observed"}},
         "drivers": [{"id": n, "description": label, "year": "1994", "manufacturer": maker, "flags": 0,
@@ -610,6 +621,16 @@ def build_sources():
         {"id": RUNTIME, "kind": "runtime_scenario", "uri": "internal:" + RUNTIME_PATH.relative_to(ROOT).as_posix(), "sha256": sha(RUNTIME_PATH), "revision": REV,
          "locator": "Fresh-state mav_402 (CPU 4.04, display 4.02) ACTIVE SWITCH, SINGLE LAMP, COIL, CYCLING and LASER KICK tests, gameplay, multiball, ball search, drop bank and printer runs, and a mav_100 COIL TEST; visually read DMD frames pinned to pixel digests in " + READINGS_PATH.relative_to(ROOT).as_posix() + "; raw runs, frames and NVRAM external under review-artifacts/" + KEY + "/final.",
          "license": "NOASSERTION", "attribution": "Primary curator; user-authorized existing ROMs"},
+        {"id": PLAY, "kind": "runtime_scenario", "uri": f"external:pinmame-review-artifacts/{KEY}/{play_runs.DIRECTORY}/manifest.json", "sha256": play_runs.MANIFEST_SHA, "revision": REV,
+         "locator": "Fresh-state runs on 2026-12-29: coins and a start on mav_100, mav_400, mav_401, mav_402 and mav_404g, and the drop bank resets and the ramp gate in play on mav_402; the CPU ROMs' accesses to the printer port, read from the same ROM sets. Facts and run digests in " + play_runs.SEED.relative_to(ROOT).as_posix() + ".",
+         "license": "NOASSERTION", "attribution": "Primary curator; user-authorized existing ROMs",
+         "excerpts": [checked_excerpt("play-runs.md", "run times, digests, port accesses and what the program does there",
+                                      "Curator; times and port accesses computed from the retained run traces and the CPU ROMs, the program read in their disassembly")]},
+        {"id": PHOTOS, "kind": "human_review", "uri": f"external:pinmame-review-artifacts/{KEY}/{PHOTOS_DIRECTORY}/manifest.json", "sha256": PHOTOS_SHA,
+         "locator": "Owners' photographs from three Pinside advertisements and one forum post, fetched in a browser on 2026-12-29; sources.json in the folder gives every picture's page, address, time and digest",
+         "license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "Pinside members; sources.json names the advertisement or post of each picture",
+         "excerpts": [checked_excerpt("photographs.md", "the rear left corner on four machines: spotlights, 4R dome, insert and wiring",
+                                      "Curator, read from the retained photographs")]},
     ]
 
 
@@ -625,6 +646,14 @@ def verify_external():
 
         if build_runtime(Path(review_root)) != load_json(RUNTIME_PATH):
             raise ValueError("Maverick runtime evidence differs from the retained runs")
+        if play_runs.build(Path(review_root)) != {k: v for k, v in PLAY_FACTS.items() if k != "cpu_roms"}:
+            raise ValueError("Maverick's play run facts differ from the retained runs")
+        if check_manifest(Path(review_root) / KEY / PHOTOS_DIRECTORY, KEY) != PHOTOS_SHA:
+            raise ValueError("Maverick's retained photographs changed")
+    if (EXCERPTS / "play-runs.md").read_bytes().replace(b"\r\n", b"\n") != play_runs.excerpt(PLAY_FACTS):
+        raise ValueError("Maverick's play run excerpt differs from its seed")
+    if rom_root := os.environ.get("PINMAME_ROM_LIBRARY_ROOT"):
+        play_runs.rom_facts(Path(rom_root), PLAY_FACTS)
     if vpx_root:
         from build_maverick_places import build as build_places
 
@@ -651,9 +680,10 @@ def artifacts():
         "drawing_callout_check": callout_check(definition),
         "blockers": [
             {"id": "missing-object-geometry", "severity": "minor", "detail": places["omitted"] + " The manual's location drawings supply positions, at three decimals, for the lock-out, the four lamps, the missing 2R, 3R and 6R sockets and the 7R socket; they are listed under measured_placements, each with its second reading. The lock-out alone has none and lies in front of the drawing's lowest controls, so it is extrapolated. The trough switches 11-14 stay unplaced: the switch drawing covers them with leaderless balloons, and the trough assembly drawing (PDF 53) shows them only in side elevation."},
-            {"id": "gi-socket-survey", "severity": "major", "detail": "The table models 31 G.I. bulbs under output 11, but the manual gives no list of the playfield's G.I. sockets or their strings, so the playfield count stays open. It draws 36 backbox G.I. sockets on two wire pairs (PDF 38) and two coin-door lamps (PDF 74)."},
+            {"id": "gi-socket-survey", "severity": "major", "detail": "The table models 31 G.I. bulbs and two spotlights under output 11, but the manual gives no list of the playfield's G.I. sockets or their strings, so the playfield count stays open. It draws 36 backbox G.I. sockets on two wire pairs (PDF 38) and two coin-door lamps (PDF 74)."},
             {"id": "flasher-insert-sockets", "severity": "minor", "detail": "Flasher placements are playfield sockets; the driver table's backbox insert sockets have no playfield position."},
-            {"id": "flasher-4r-socket-count", "severity": "minor", "detail": "Unresolved conflict: the driver table gives flasher 4R three playfield sockets, the location drawing four. Three are placed; a survey of an original machine must settle whether a further one is missing."},
+            {"id": "rear-edge-hole", "severity": "minor", "detail": "A 4R arrow of the location drawing ends on the small hole at the rear edge, near (0.16, 0.01), where the table has a G.I. bulb as well as a 4R light. On one photographed machine a socket near it has a violet and a yellow wire and no orange one. A look at the lamp in that hole while the COIL TEST fires 4R settles whether 4R placement 2 or G.I. placement 13 is right."},
+            {"id": "spotlights", "severity": "minor", "detail": "The two G.I. spotlights are on brackets that an owner can turn. Their places are the table's; no machine was measured."},
         ],
         "projection_notes": {
             "switch.15": "The table's ball release kicker, which its script reads as 15, not the microswitch.",
