@@ -26,15 +26,24 @@ Distance between each published place and the other measurement of the same part
 - dome 25 top: 0.004
 - dome 26 base: 0.002
 
-Dome 26 was read again on its three photographs by a second reader. Over every lens their controls allow it lies at most 0.008 from the table's dome with every mixture of the two readers' reads, and 0.027 with all reads moved in the worst directions at once. The limit is 0.0125. The first distance decides. The focal lengths tried, in lengths of each photograph's long side: `1027` 0.589 to 0.647; `17` 0.75 to 0.783; `93` 0.629 to 0.672. A range ends where the residual of the controls has grown by 10 %.
+Dome 26, the rivet of flasher 18 and the spotlight's bolt and bulb were read again on all their photographs by second readers who had not seen the first reads. Every lens that the photographs' controls allow was tried. "Mixed" takes every mixture of the two readers' reads and decides; "worst" moves all reads in the worst directions at once. The limit is 0.0125.
 
-Flashers 18 and 27 are placed by the photographs themselves, and so was the Clear Matrix coil; the drawing's callouts are their only second measurement, and a callout only tells which part is meant. The spotlight's bulb has none: its bolt, read on the same photographs, lies 0.002 from the bolt in the table's mesh.
+- Dome 26 lies at most 0.008 from the table's dome (mixed), 0.027 (worst).
+- The rivet beside flasher 18 moves by at most 0.001 (mixed), 0.001 (worst), on eight photographs.
+- The spotlight can be turned, and its bulb shows on one machine only, so its place is the bolt that holds its bracket to the ramp. On that machine the bolt lies at most 0.003 from the bolt in the table's mesh (mixed), 0.009 (worst). A second machine puts it at (0.146, 0.27), at most 0.006 from the first (mixed), 0.012 (worst). Each machine measures the bolt's height itself: 158 to 170 and 154 to 170 units. Two more machines show the bolt on one photograph each, which can't give its height, so they don't count.
+- The ramp hides the artwork beside it, so every artwork control lies to the right of the spotlight's bolt. The check on its left is dome 25, further left on the same ramp: photographs of both machines show it, and it lies 0.007 from the dome in the table's mesh.
+- The spotlight's bulb at (0.161, 0.249) lies 0.029 from that placement. It moves by at most 0.002 (mixed), 0.003 (worst).
+
+The focal lengths tried, in lengths of each photograph's long side: `1023` 0.762 to 0.782; `1027` 0.589 to 0.647; `105` 0.704 to 0.722; `106` 0.718 to 0.73; `108` 0.643 to 0.671; `109` 0.692 to 0.733; `111` 0.655 to 0.679; `13` 0.771 to 0.808; `14` 0.77 to 0.804; `15` 0.767 to 0.801; `17` 0.75 to 0.783; `21` 0.807 to 0.84; `22` 0.771 to 0.79; `24` 0.765 to 0.781; `71` 0.722 to 0.743; `72` 0.712 to 0.745; `9` 0.777 to 0.791; `93` 0.629 to 0.672. A range ends where the residual of the controls has grown by 10 %.
+
+Flashers 18 and 27 are placed by the photographs themselves, and so was the Clear Matrix coil; the drawing's callouts are their only second measurement, and a callout only tells which part is meant.
 
 ## Weaker points
 
 - Flasher 18's bulb is hidden behind its sign, so its place is that of the sign's rivet beside its leads.
+- The spotlight of G.I. string 4 can be turned. It is placed at the bolt of its bracket, and on the one machine that shows its bulb the bulb lies 0.029 from it.
 - Flasher 28 rests on the table's modelled dome and the drawing's callout; photographs from the front put its base about 0.02 away, outside their controls.
-- Reads that disagreed most with the others were left out of the camera seed, which lists them under `omitted_reads`. With them every place moves by at most 0.003.
+- Reads that disagreed most with the others were left out of the camera seed, which lists them under `omitted_reads`. With them every place moves by at most 0.003. For the spotlight's bolt they are the single photographs of two more machines.
 - The switch-location drawing prints the callouts of the two hand encoder pairs at each other's drive. They are placed by the Hand Assembly drawing's mechanics instead (74/75 on the fixed X motor, 76/77 on the travelling Y motor). The solenoid location drawing exchanges the two motors' lines the same way, so both location drawings speak against this reading; the retained script's X mechanism speaks for it. No photograph shows the boards.
 - Switches 37, 76, 77 and 115 travel with the hand, so their places hold only for the drawn or projected position.
 - Bulb 8 of G.I. string 1 is assigned by elimination.
@@ -49,6 +58,7 @@ Flashers 18 and 27 are placed by the photographs themselves, and so was the Clea
 - pinmame.output.solenoid 18: The bulb is hidden behind the Crazy Bob's sign; placed at the sign's rivet beside which its leads enter.
 - pinmame.output.gi 1: Bulb 11 stands in the right jet bumper and is placed at its centre.
 - pinmame.output.gi 2: Bulbs 11 and 12 stand in the bottom and left jet bumpers and are placed at their centres.
+- pinmame.output.gi 3: The spotlight can be turned, so it is placed at the bolt that holds its bracket to the left ramp, not at its bulb.
 
 ## Unsettled places
 

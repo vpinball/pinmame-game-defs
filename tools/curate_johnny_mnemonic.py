@@ -379,7 +379,8 @@ FLASHER_POSITIONS = {
 }
 # Flashers whose plain circle on the location drawing (printed 2-37) gives the position.
 DRAWN_FLASHERS = {17, 19, 20, 25, 26}
-SPOTLIGHT_POSITION = (0.161, 0.249)
+# The bolt that holds the spotlight's bracket to the left ramp; the lamp itself can be turned.
+SPOTLIGHT_POSITION = (0.145, 0.273)
 # Centres of the lamp domes and of the spotlight's bolt in the retained table's baked mesh
 # Primitive.BM_Parts (external:pinmame-review-artifacts/johnny-mnemonic/photographs/mesh_pieces.txt).
 MESH_DOMES = {
@@ -387,10 +388,12 @@ MESH_DOMES = {
 	"dome 28": (0.928, 0.037), "spotlight bolt": (0.1452, 0.2753),
 }
 # Parts whose published place is itself the photographs' measurement; their check only guards the literal above.
-PHOTOGRAPH_PLACED = {"sign right rivet", "spotlight bulb", "clear matrix coil", "flasher 27 bulb"}
+PHOTOGRAPH_PLACED = {"sign right rivet", "spotlight bolt", "clear matrix coil", "flasher 27 bulb"}
 # Solenoids whose place no source holds within the record's limit; the reasons are in ``unsettled_parts``.
 OBSERVED_SOLENOIDS = {5: "clear matrix coil", 27: "flasher 27 bulb"}
 COVERAGE_MISSING = ("spatial_placement",)
+# Parts of the camera seed that a second reader has read on every photograph.
+READ_TWICE = {"dome 26 base", "sign right rivet", "spotlight bolt", "spotlight bolt on a second machine", "spotlight bulb"}
 # How far a bumper's centre may lie from the middle of its two switch-spoon holes.
 BUMPER_LIMIT = 0.005
 
@@ -602,14 +605,14 @@ def camera_result(seed: dict[str, Any] | None = None) -> dict[str, Any]:
 
 
 @functools.lru_cache(maxsize=1)
-def dome_stability() -> dict[str, Any]:
-	"""How far dome 26 can lie from the table's dome over every lens and both sets of reads; refuse one that leaves the limit."""
+def raised_stability() -> dict[str, Any]:
+	"""How far the parts that two readers read can move over every lens and both sets of reads; refuse one that leaves the limit."""
 	seed = load_json(ROOT / CAMERA_SEED_RELATIVE)
 	points = {name: tuple(point) for name, point in (seed["frame_points"] | seed["table_objects"]).items()}
 	names = [name for name, part in seed["parts"].items() if all(read in seed["photos"][key].get("second_reads", {}) for key, read in part["reads"].items())]
 	found = photo_camera_stability.measure(seed, points, names, lens_range="controls")
-	if set(found) != {"dome 26 base"} or found["dome 26 base"]["mixed"] > seed["limit"]:
-		raise RuntimeError(f"Dome 26 has no second reads or does not hold within {seed['limit']}: {found}")
+	if set(found) != READ_TWICE or any(max(part["mixed"], part.get("apart_mixed", 0)) > seed["limit"] for part in found.values()):
+		raise RuntimeError(f"A part has no second reads or does not hold within {seed['limit']}: {found}")
 	used = {key for name in names for key in seed["parts"][name]["reads"]}
 	return {
 		"limit": seed["limit"], "parts": found,
@@ -773,11 +776,11 @@ def placement_checks(placements: dict[str, tuple[float, float]]) -> dict[str, An
 
 
 def gi_spatial(address: int) -> dict[str, Any]:
-	"""Every bulb of one playfield string: measured holes, the bulbs in the jet bumpers and the spotlight."""
+	"""Every bulb of one playfield string: measured holes, the bulbs in the jet bumpers and the spotlight's bolt."""
 	identifier = f"gi.string-{address + 1}"
 	wires = (PROJECT_PHOTO_SOURCE, HARNESS_PHOTO_SOURCE, RESTORED_PHOTO_SOURCE)
 	if address == 3:
-		return located(identifier, "emitter", [SPOTLIGHT_POSITION], MANUAL_SOURCE, CAMERA_SOURCE, PROJECT_PHOTO_SOURCE, SECOND_PROJECT_PHOTO_SOURCE, HARNESS_PHOTO_SOURCE, LOADED_PHOTO_SOURCE)
+		return located(identifier, "emitter", [SPOTLIGHT_POSITION], MANUAL_SOURCE, CAMERA_SOURCE, PROJECT_PHOTO_SOURCE, SECOND_PROJECT_PHOTO_SOURCE, HARNESS_PHOTO_SOURCE, LOADED_PHOTO_SOURCE, VPX_TABLE_SOURCE)
 	placements = []
 	for index in range(1, GI_BULBS[address] + 1):
 		name = f"{identifier}.emitter.{index}"
@@ -1125,8 +1128,8 @@ def source_records() -> list[dict[str, Any]]:
 		),
 		_seed_record(
 			CAMERA_SOURCE, CAMERA_SEED_RELATIVE,
-			"Cameras of 19 photographs from above, each solved from 20 points of the playfield artwork by tools/photo_cameras.py, and "
-			"pixel reads of the flasher domes, the rivet of the Crazy Bob's sign and the spotlight on the left ramp. Dome 26 was read twice.",
+			"Cameras of 21 photographs from above, each solved from 20 points of the playfield artwork by tools/photo_cameras.py, and "
+			"pixel reads of the flasher domes, the rivet of the Crazy Bob's sign and the spotlight on the left ramp. Dome 26, the rivet and the spotlight were read twice.",
 		),
 		_seed_record(
 			UNDERSIDE_SOURCE, UNDERSIDE_SEED_RELATIVE,
@@ -1836,6 +1839,10 @@ def gi_outputs() -> list[dict[str, Any]]:
 			extra["spatial"] = gi_spatial(address)
 			refs = (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
 		elif address == 3:
+			steady = raised_stability()["parts"]
+			bolt, other, bulb = steady["spotlight bolt"], steady["spotlight bolt on a second machine"], steady["spotlight bulb"]
+			bolt_offset = round(math.dist(SPOTLIGHT_POSITION, MESH_DOMES["spotlight bolt"]), 3)
+			bulb_offset = round(math.dist(SPOTLIGHT_POSITION, (bulb["x"], bulb["y"])), 3)
 			physical["quantity"] = GI_BULBS[address]
 			notes += (
 				" A playfield string: the solenoid table gives it only playfield connections and a #44 playfield lamp type, and its J121-10 feed is "
@@ -1843,8 +1850,11 @@ def gi_outputs() -> list[dict[str, Any]]:
 				"misprint because every other J121 pin runs to the playfield and every insert-panel G.I. pin is on J120. It lights one bulb, the spotlight that is bolted "
 				"to the left ramp and aimed at the hand. No socket on the wood is wired with green. On two machines the green pair ends in its own two-pin connector, whose lead goes up "
 				"through the cable passage below that ramp; on another machine the spotlight's two leads follow the ramp's edge towards the passage. The short stretch "
-				"between them is hidden in every photograph. The parts list (printed 2-30) names the lamp under Not Shown as 04-10094 Reflector and Socket. The placement is the bulb, located on five "
-				"photographs. The retained script dispatches the string to the light l143a, which is parked at the cabinet edge."
+				"between them is hidden in every photograph. The parts list (printed 2-30) names the lamp under Not Shown as 04-10094 Reflector and Socket. The lamp sits on a bracket that can be turned, "
+				f"and its bulb shows on one machine only, at ({bulb['x']}, {bulb['y']}). The placement is therefore not the bulb but the lamp's fixed mounting, a projection of the "
+				f"emitter: the bolt that holds the bracket to the ramp and doesn't move when the lamp is turned. On two machines, each of which measures its height itself, two readers put it at ({bolt['x']}, {bolt['y']}) and "
+				f"({other['x']}, {other['y']}), at most {other['apart_mixed']} apart over every lens with their own points, which decides, and {other['apart_worst']} with all reads moved the worst way at once. The placement is the first machine's bolt, {bolt_offset} from the bolt in the table's mesh, and the bulb lies "
+				f"{bulb_offset} from the placement. The retained script dispatches the string to the light l143a, which is parked at the cabinet edge."
 			)
 			extra["spatial"] = gi_spatial(address)
 			refs = (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
@@ -2171,7 +2181,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"bumpers": checks["register"]["bumpers"],
 		},
 		"photo_cameras": checks["cameras"],
-		"dome_stability": dome_stability(),
+		"raised_stability": raised_stability(),
 		"underside_cameras": checks["underside"],
 		"underside_stability": underside_stability(),
 		"second_measurements": {name: offset for name, offset in checks["offsets"].items() if name not in PHOTOGRAPH_PLACED},
@@ -2191,12 +2201,13 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			{"group": "pinmame.output.solenoid", "address": 18, "reason": "The bulb is hidden behind the Crazy Bob's sign; placed at the sign's rivet beside which its leads enter."},
 			{"group": "pinmame.output.gi", "address": 1, "reason": "Bulb 11 stands in the right jet bumper and is placed at its centre."},
 			{"group": "pinmame.output.gi", "address": 2, "reason": "Bulbs 11 and 12 stand in the bottom and left jet bumpers and are placed at their centres."},
+			{"group": "pinmame.output.gi", "address": 3, "reason": "The spotlight can be turned, so it is placed at the bolt that holds its bracket to the left ramp, not at its bulb."},
 		],
 		"coordinate_origins": {
 			"drag_point_means": ["Wall Leftslingshot (switch 25, solenoid 9)", "Wall Rightslingshot (switch 26, solenoid 10)", "Wall sw38", "Wall sw43 (switch 43, solenoids 15/16)", "Wall LeftDiverterOpen (solenoids 33/34)", "Wall RightDiverterOpen (solenoids 35/36)"],
 			"object_centers": "every other table placement uses its retained object's own center",
 			"drawing_measurements": "flashers 17, 19, 20, 25 and 26, the plain circles of the solenoid drawing, and the hand's switches 12, 37 and 74-77, the callout ends of the switch drawing, rounded to three places",
-			"photograph_measurements": "the G.I. sockets on the wood, the spotlight of G.I. string 4 and flashers 18 and 27, rounded to three places; the Clear Matrix coil (5) is at the middle of its cutout, which the photographs' reading of the coil also gave",
+			"photograph_measurements": "the G.I. sockets on the wood, the bolt of G.I. string 4's spotlight and flashers 18 and 27, rounded to three places; the Clear Matrix coil (5) is at the middle of its cutout, which the photographs' reading of the coil also gave",
 			"baked_mesh": "flasher 28, the centre of the dome in Primitive.BM_Parts",
 		},
 		"excluded_object_classes": [
@@ -2245,21 +2256,33 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 	]
 	lines += [f"- {name}: {offset}" for name, offset in report["second_measurements"].items()]
-	dome = report["dome_stability"]
+	steady = report["raised_stability"]
+	dome, rivet, bolt, others, bulb = (steady["parts"][name] for name in ("dome 26 base", "sign right rivet", "spotlight bolt", "spotlight bolt on a second machine", "spotlight bulb"))
 	lines += [
 		"",
-		f"Dome 26 was read again on its three photographs by a second reader. Over every lens their controls allow it lies at most {dome['parts']['dome 26 base']['mixed']} from the table's dome with every "
-		f"mixture of the two readers' reads, and {dome['parts']['dome 26 base']['worst']} with all reads moved in the worst directions at once. The limit is {dome['limit']}. The first distance decides. "
-		+ photo_camera_stability.describe_ranges(dome["focal_lengths_in_long_sides"]),
+		f"Dome 26, the rivet of flasher 18 and the spotlight's bolt and bulb were read again on all their photographs by second readers who had not seen the first reads. Every lens that the photographs' controls "
+		f"allow was tried. \"Mixed\" takes every mixture of the two readers' reads and decides; \"worst\" moves all reads in the worst directions at once. The limit is {steady['limit']}.",
+		"",
+		f"- Dome 26 lies at most {dome['mixed']} from the table's dome (mixed), {dome['worst']} (worst).",
+		f"- The rivet beside flasher 18 moves by at most {rivet['mixed']} (mixed), {rivet['worst']} (worst), on eight photographs.",
+		f"- The spotlight can be turned, and its bulb shows on one machine only, so its place is the bolt that holds its bracket to the ramp. On that machine the bolt lies at most {bolt['mixed']} from the bolt in the "
+		f"table's mesh (mixed), {bolt['worst']} (worst). A second machine puts it at ({others['x']}, {others['y']}), at most {others['apart_mixed']} from the first (mixed), {others['apart_worst']} (worst). Each machine measures the bolt's height itself: "
+		f"{bolt['lowest']} to {bolt['highest']} and {others['lowest']} to {others['highest']} units. Two more machines show the bolt on one photograph each, which can't give its height, so they don't count.",
+		f"- The ramp hides the artwork beside it, so every artwork control lies to the right of the spotlight's bolt. The check on its left is dome 25, further left on the same ramp: photographs of both machines "
+		f"show it, and it lies {report['photo_cameras']['parts']['dome 25 top']['offset']} from the dome in the table's mesh.",
+		f"- The spotlight's bulb at ({bulb['x']}, {bulb['y']}) lies {round(math.dist((bulb['x'], bulb['y']), SPOTLIGHT_POSITION), 3)} from that placement. It moves by at most {bulb['mixed']} (mixed), {bulb['worst']} (worst).",
+		"",
+		photo_camera_stability.describe_ranges(steady["focal_lengths_in_long_sides"]),
 		"",
 		"Flashers 18 and 27 are placed by the photographs themselves, and so was the Clear Matrix coil; the drawing's callouts are their only second "
-		"measurement, and a callout only tells which part is meant. The spotlight's bulb has none: its bolt, read on the same photographs, lies 0.002 from the bolt in the table's mesh.",
+		"measurement, and a callout only tells which part is meant.",
 		"",
 		"## Weaker points",
 		"",
 		"- Flasher 18's bulb is hidden behind its sign, so its place is that of the sign's rivet beside its leads.",
+		f"- The spotlight of G.I. string 4 can be turned. It is placed at the bolt of its bracket, and on the one machine that shows its bulb the bulb lies {round(math.dist((bulb['x'], bulb['y']), SPOTLIGHT_POSITION), 3)} from it.",
 		"- Flasher 28 rests on the table's modelled dome and the drawing's callout; photographs from the front put its base about 0.02 away, outside their controls.",
-		"- Reads that disagreed most with the others were left out of the camera seed, which lists them under `omitted_reads`. With them every place moves by at most 0.003.",
+		"- Reads that disagreed most with the others were left out of the camera seed, which lists them under `omitted_reads`. With them every place moves by at most 0.003. For the spotlight's bolt they are the single photographs of two more machines.",
 		"- The switch-location drawing prints the callouts of the two hand encoder pairs at each other's drive. They are placed by the Hand Assembly drawing's "
 		"mechanics instead (74/75 on the fixed X motor, 76/77 on the travelling Y motor). The solenoid location drawing exchanges the two motors' lines "
 		"the same way, so both location drawings speak against this reading; the retained script's X mechanism speaks for it. No photograph shows the boards.",

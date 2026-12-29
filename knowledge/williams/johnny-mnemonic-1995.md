@@ -69,7 +69,10 @@ record's limit. The spatial report says what would settle them and lists the wea
   the playfield, so that is read as a misprint.
 - G.I. bulbs on the playfield: 11 on string 1, 11 on string 2, 12 on string 3 and one on string 4. The
   manual prints no bulb list, so these are counted on photographs. String 4's bulb is the spotlight on
-  the left ramp, a socket in a bracket aimed at the hand (04-10094 Reflector and Socket). The retained
+  the left ramp, a socket in a bracket aimed at the hand (04-10094 Reflector and Socket). The bracket
+  can be turned, so the record places the lamp at the bolt that holds the bracket to the ramp, where
+  two machines have it. On the one machine whose bulb shows, the bulb is 0.029 away, to the rear
+  and the right. The retained
   table has no bulb for string 1's eleventh socket and parks string 4's light at the cabinet edge.
   The excerpt `gi-sockets-and-wires.md` says how each bulb's string was settled.
 - The country DIP chart on the quick-reference sheet sets SW1/SW2 Off and SW3/SW4 On for every
@@ -172,7 +175,7 @@ sits at the top of the left orbit and its right diverter at the rear, just right
   slingshots, 25 a blue dome on the left ramp at the left rail, 26 a blue dome beside the right loop,
   and 28 a red dome at the right end of the back panel.
 - 18 is hidden behind the upper right corner of the Crazy Bob's sign. The record places it at the rivet
-  there.
+  there. With a second reader's points it moves by at most 0.001.
 - 27 hangs in the popper's frame three to four inches below the wood. Its place is observed only.
 - The location drawing prints no callout 25. Its one unlabelled circle stands where photographs show the
   only dome on the left ramp, and the 2020 archive table (Alessio) drives its solenoid-25 glow there.

@@ -211,7 +211,7 @@ class JohnnyMnemonicTests(unittest.TestCase):
 			self.assertEqual([f"gi.string-{address + 1}.emitter.{index}" for index in range(1, count + 1)], [item["id"] for item in placements])
 			self.assertEqual(count, self.gis[address]["physical"]["quantity"])
 		self.assertEqual(["gi.string-4.emitter"], [item["id"] for item in self.gis[3]["spatial"]["placements"]])
-		self.assertEqual((0.161, 0.249), first_xy(self.gis[3]))
+		self.assertEqual((0.145, 0.273), first_xy(self.gis[3]))
 		self.assertEqual(1, self.gis[3]["physical"]["quantity"])
 		self.assertIn("hidden in every photograph", self.gis[3]["physical"]["notes"])
 		self.assertIn("by elimination", self.gis[0]["physical"]["notes"])
@@ -325,15 +325,49 @@ class JohnnyMnemonicTests(unittest.TestCase):
 		self.assertEqual([["device.hand-popper-flasher.emitter"], ["device.clear-matrix.effect"]], [item["placements"] for item in blockers])
 		self.assertTrue(all("Resolution path: " in item["reason"] for item in blockers))
 
-	def test_dome_26_holds_with_the_reads_of_both_readers(self) -> None:
+	def test_the_raised_parts_hold_with_the_reads_of_both_readers(self) -> None:
 		import curate_johnny_mnemonic as curator
 
-		found = curator.dome_stability()
-		self.assertEqual({"dome 26 base"}, set(found["parts"]))
-		self.assertEqual({"17", "93", "1027"}, set(found["focal_lengths_in_long_sides"]))
+		found = curator.raised_stability()
+		self.assertEqual(curator.READ_TWICE, set(found["parts"]))
 		dome = found["parts"]["dome 26 base"]
 		self.assertEqual((0.0125, 0.008, 0.027), (found["limit"], dome["mixed"], dome["worst"]))
-		self.assertIn("at most 0.008 from the table's dome", (ROOT / "reports/spatial/williams/johnny-mnemonic-1995.md").read_text(encoding="utf-8"))
+		report = (ROOT / "reports/spatial/williams/johnny-mnemonic-1995.md").read_text(encoding="utf-8")
+		self.assertIn("at most 0.008 from the table's dome", report)
+		rivet, bulb = found["parts"]["sign right rivet"], found["parts"]["spotlight bulb"]
+		self.assertEqual((0.001, 0.001, 0.002, 0.003), (rivet["mixed"], rivet["worst"], bulb["mixed"], bulb["worst"]))
+		self.assertIn("moves by at most 0.001 (mixed), 0.001 (worst), on eight photographs", report)
+
+	def test_the_spotlight_stands_at_the_bolt_that_two_machines_share(self) -> None:
+		import curate_johnny_mnemonic as curator
+
+		seed = load_json(ROOT / curator.CAMERA_SEED_RELATIVE)
+		parts = {name: seed["parts"][name] for name in ("spotlight bolt", "spotlight bolt on a second machine")}
+		first, second = ({seed["photos"][key]["image"]["path"].split("/")[-1].split(".")[1] for key in part["reads"]} for part in parts.values())
+		self.assertEqual({"ohnny-mnemonic-project-1", "ohnny-mnemonic-project-2"}, first)
+		self.assertEqual({"le-johnny-mnemonicloaded"}, second)
+		self.assertTrue(all(len(part["reads"]) > 1 for part in parts.values()))
+		found = curator.raised_stability()["parts"]
+		self.assertEqual((0.003, 0.009), tuple(found["spotlight bolt"][key] for key in ("mixed", "worst")))
+		self.assertEqual((0.006, 0.012), tuple(found["spotlight bolt on a second machine"][key] for key in ("apart_mixed", "apart_worst")))
+		lamp = next(item for item in self.definition["outputs"] if item["id"] == "gi.string-4")
+		self.assertEqual("validated", lamp["spatial"]["status"])
+		self.assertEqual([(0.145, 0.273)], [(item["x"], item["y"]) for item in lamp["spatial"]["placements"]])
+		self.assertIn("a projection of the emitter", lamp["physical"]["notes"])
+		self.assertIn("the bulb lies 0.029 from the placement", lamp["physical"]["notes"])
+		# Dome 25 checks the cameras to the left of the bolt on both machines, so the bolt is enclosed without its own check.
+		dome = set(seed["parts"]["dome 25 top"]["reads"])
+		self.assertTrue(all(dome & set(part["reads"]) for part in parts.values()))
+		unchecked = copy.deepcopy(seed)
+		del unchecked["parts"]["spotlight bolt"]["object"]
+		self.assertEqual((0.145, 0.273), tuple(curator.camera_result(unchecked)["parts"]["spotlight bolt"][axis] for axis in ("x", "y")))
+		# A second machine whose bolt stands elsewhere stops the build.
+		moved = copy.deepcopy(seed)
+		for key in parts["spotlight bolt on a second machine"]["reads"]:
+			for reads in ("reads", "second_reads"):
+				moved["photos"][key][reads]["spotlight bolt"][0] += 90
+		with self.assertRaises(ValueError):
+			curator.camera_result(moved)
 
 	def test_moved_placements_are_refused(self) -> None:
 		import curate_johnny_mnemonic as curator
