@@ -29,7 +29,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 23 | 2014 | The Walking Dead Pro | Stern | author_ready | 100% |
 | 24 | 2013 | Avengers The Pin | Stern | partial | 44% |
 | 25 | 2013 | Metallica Premium / Limited Edition | Stern | author_ready | 100% |
-| 26 | 2013 | Metallica Pro | Stern | partial | 94% |
+| 26 | 2013 | Metallica Pro | Stern | author_ready | 100% |
 | 27 | 2013 | Star Trek Premium / Limited Edition | Stern | author_ready | 100% |
 | 28 | 2013 | Star Trek Pro | Stern | partial | 88% |
 | 29 | 2012 | AC/DC Premium / Limited Edition / LUCI Premium | Stern | author_ready | 100% |

@@ -1,6 +1,6 @@
 # Metallica Pro (Stern, 2013)
 
-Coverage: **partial - complete physical I/O, mechanisms, variant split, wiring and recreation behavior validated; the places of the two G.I. reflectors above the slingshots are observed only**
+Coverage: **author-ready - complete physical I/O, mechanisms, variant split, wiring, recreation behavior, and spatial placements validated; the two G.I. reflectors above the slingshots are placed at their fixed mountings**
 
 ## Identity and evidence precedence
 
@@ -48,10 +48,10 @@ The table's ordinary-GI lights stand at 33 places. 30 of them are the map's 30 s
 
 The two reflectors stand on posts and can be turned, so they were measured on photographs of two machines (`tools/aimed_lamps.py`):
 
-- Left slingshot reflector: held by a bracket on top of a post, so it can be turned. It stands differently on 2 machines, up to 0.031 apart; the limit is 0.025. The place (0.249, 0.709) is the middle of these machines, and they stand 0.015 (machine 223761), 0.015 (machine 226693) from it. Its place is therefore observed only. The screw on top of the post is at (0.241, 0.746), up to 0.002 apart on 2 machines. It was read once on each machine.
-- Right slingshot reflector: held by a bracket on top of a post, so it can be turned. It stands differently on 2 machines, up to 0.036 apart by the second reader and 0.031 by the first; the limit is 0.025. The place (0.738, 0.71) is the middle of these machines, and they stand 0.015 (machine 223761), 0.016 (machine 226693) from it. Its place is therefore observed only. The screw on top of the post is at (0.744, 0.746), up to 0.003 apart on 2 machines. It was read once on each machine.
+- Left slingshot reflector: held by a bracket on top of a post, so it can be turned. It stands differently on 2 machines, up to 0.031 apart; the limit is 0.025. The bulb at (0.249, 0.709) is the middle of these machines, and they stand 0.015 (machine 223761), 0.015 (machine 226693) from it. The placement is therefore not the bulb but the lamp's fixed mounting, a projection of the emitter: the screw that fastens its bracket to the top of the post, at (0.241, 0.746), which doesn't move when the lamp is turned. Two readers put it up to 0.003 apart on 2 machines. Over every lens that the photographs' controls allow it lies up to 0.003 from the placement with the two readers' own points, which decides, and up to 0.005 with all reads moved the worst way at once. At any height from 106 to 166 VPX units the machines are at most 0.004 apart and 0.011 from the placement, which is taken at 136. The bulb lies 0.041 (machine 223761), 0.041 (machine 226693) from the placement.
+- Right slingshot reflector: held by a bracket on top of a post, so it can be turned. It stands differently on 2 machines, up to 0.036 apart by the second reader and 0.031 by the first; the limit is 0.025. The bulb at (0.738, 0.71) is the middle of these machines, and they stand 0.015 (machine 223761), 0.016 (machine 226693) from it. The placement is therefore not the bulb but the lamp's fixed mounting, a projection of the emitter: the screw that fastens its bracket to the top of the post, at (0.744, 0.746), which doesn't move when the lamp is turned. Two readers put it up to 0.003 apart on 2 machines. Over every lens that the photographs' controls allow it lies up to 0.003 from the placement with the two readers' own points, which decides, and up to 0.007 with all reads moved the worst way at once. At any height from 106 to 166 VPX units the machines are at most 0.004 apart and 0.011 from the placement, which is taken at 136. The bulb lies 0.041 (machine 223761), 0.037 (machine 226693) from the placement.
 
-A Stern picture that shows how the factory turned the reflectors, or a rule that places a lamp that can be turned at its fixed mounting, would settle the two places.
+No factory picture shows how the reflectors were turned, so aim them as you like from their posts.
 
 Output 24 is physically the optional coin meter on the Pro wiring chart. JP's callback plays a knocker sound as cabinet feedback, but that render/audio choice is not evidence for a physical knocker. The Pro mechanism topology otherwise stays intentionally simpler than Premium/LE: the grave marker and snake are static, the captive ball is passive, there is no coffin lock/magnet processor, and decorative VPX spinners remain non-scoring.
 

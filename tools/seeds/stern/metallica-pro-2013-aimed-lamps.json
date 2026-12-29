@@ -17,7 +17,8 @@
 	"read_by": {
 		"date": "2026-12-25",
 		"first": "the curator, on enlarged crops",
-		"second": "another reader, on crops that named neither the machine nor the first reads; a read this reader left empty is missing"
+		"second": "another reader, on crops that named neither the machine nor the first reads; a read this reader left empty is missing",
+		"mounts, second": "a third reader on 2026-12-29, on new crops that named neither the machine nor any earlier read"
 	},
 	"controls_from": "Patches of printed artwork that a feature matcher found on the photograph and on the table's playfield picture, spread over the part that shows the playfield, with the height 0. Each control is the pixel, then the place on the playfield and the height above it.",
 	"bounds": [952, 2162],
@@ -179,6 +180,7 @@
 	},
 	"lamps": {
 		"left": {
+			"settled": "left-post",
 			"label": "Left slingshot reflector",
 			"turns": "held by a bracket on top of a post, so it can be turned.",
 			"height": 150,
@@ -201,6 +203,7 @@
 			"from": "machines"
 		},
 		"right": {
+			"settled": "right-post",
 			"label": "Right slingshot reflector",
 			"turns": "held by a bracket on top of a post, so it can be turned.",
 			"height": 150,
@@ -226,32 +229,42 @@
 	"mounts": {
 		"left-post": {
 			"of": "left",
-			"label": "The screw on top of the post",
+			"label": "The screw that fastens its bracket to the top of the post",
 			"height": 136,
+			"height_range": [106, 166],
 			"height_from": "The height of the post's top on the Premium edition.",
 			"level": [
 				"223761"
 			],
-			"says": "It was read once on each machine.",
 			"reads": {
 				"223761-19": [276.4, 1366.0],
 				"223761-8": [254.0, 1277.0],
 				"226693-1": [692.0, 1913.0]
+			},
+			"second_reads": {
+				"223761-19": [273.0, 1364.5],
+				"223761-8": [253.5, 1274.5],
+				"226693-1": [689.5, 1911.0]
 			}
 		},
 		"right-post": {
 			"of": "right",
-			"label": "The screw on top of the post",
+			"label": "The screw that fastens its bracket to the top of the post",
 			"height": 136,
+			"height_range": [106, 166],
 			"height_from": "The height of the post's top on the Premium edition.",
 			"level": [
 				"223761"
 			],
-			"says": "It was read once on each machine.",
 			"reads": {
 				"223761-19": [875.7, 1362.5],
 				"223761-8": [898.0, 1284.0],
 				"226693-1": [1609.0, 1923.0]
+			},
+			"second_reads": {
+				"223761-19": [877.0, 1363.0],
+				"223761-8": [898.0, 1282.0],
+				"226693-1": [1609.0, 1915.5]
 			}
 		}
 	},

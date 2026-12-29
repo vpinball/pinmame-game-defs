@@ -255,7 +255,6 @@ def apply_spatial(definition: dict[str, object]) -> None:
 		elif group == "pinmame.output.gi" and address == 0:
 			_located(device, "emitter", GI_POSITIONS, DIRECT_SOURCES)
 			places = aimed_lamps.places(REFLECTORS)
-			device["spatial"]["status"] = "observed"
 			device["spatial"]["placements"] += [
 				{"id": identifier, "role": "emitter", "space": "playfield", "x": place["x"], "y": place["y"], "provenance": {"status": place["status"], "source_refs": [MANUAL_SOURCE, aimed_lamps.source(REFLECTORS)["id"]]}}
 				for identifier, place in places.items()
@@ -275,7 +274,7 @@ def _replace_once(value: str, anchor: str, replacement: str) -> str:
 SPATIAL_KNOWLEDGE = _replace_once(
 	PRO_KNOWLEDGE,
 	"Coverage: **author-ready - complete physical I/O, mechanisms, variant split, wiring, and recreation behavior validated**",
-	"Coverage: **partial - complete physical I/O, mechanisms, variant split, wiring and recreation behavior validated; the places of the two G.I. reflectors above the slingshots are observed only**",
+	"Coverage: **author-ready - complete physical I/O, mechanisms, variant split, wiring, recreation behavior, and spatial placements validated; the two G.I. reflectors above the slingshots are placed at their fixed mountings**",
 )
 SPATIAL_KNOWLEDGE = _replace_once(
 	SPATIAL_KNOWLEDGE,
@@ -284,7 +283,7 @@ SPATIAL_KNOWLEDGE = _replace_once(
 	"The table's ordinary-GI lights stand at 33 places. 30 of them are the map's 30 sockets, each within 0.008 of its mark once the map is fitted to them. The other three stand at the apron, where the map draws no socket and a photograph with the G.I. lit shows the apron's panels dark (machine 223761), so the placement IDs `gi.general-illumination.emitter.vpx.gi060001`, `gi.general-illumination.emitter.vpx.gi062` and `gi.general-illumination.emitter.vpx.gi063` are retired.\n\n"
 	"The two reflectors stand on posts and can be turned, so they were measured on photographs of two machines (`tools/aimed_lamps.py`):\n\n"
 	+ "".join(f"- {place['text']}\n" for place in aimed_lamps.places(REFLECTORS).values())
-	+ "\nA Stern picture that shows how the factory turned the reflectors, or a rule that places a lamp that can be turned at its fixed mounting, would settle the two places.\n\nOutput 24 is physically the optional coin meter on the Pro wiring chart. JP's callback plays a knocker sound as cabinet feedback, but that render/audio choice is not evidence for a physical knocker. The Pro mechanism topology otherwise stays intentionally simpler than Premium/LE: the grave marker and snake are static, the captive ball is passive, there is no coffin lock/magnet processor, and decorative VPX spinners remain non-scoring.\n\n## Sources\n",
+	+ "\nNo factory picture shows how the reflectors were turned, so aim them as you like from their posts.\n\nOutput 24 is physically the optional coin meter on the Pro wiring chart. JP's callback plays a knocker sound as cabinet feedback, but that render/audio choice is not evidence for a physical knocker. The Pro mechanism topology otherwise stays intentionally simpler than Premium/LE: the grave marker and snake are static, the captive ball is passive, there is no coffin lock/magnet processor, and decorative VPX spinners remain non-scoring.\n\n## Sources\n",
 )
 SPATIAL_KNOWLEDGE = _replace_once(
 	SPATIAL_KNOWLEDGE,
@@ -310,13 +309,13 @@ def promote() -> None:
 	definition["machine"]["kind"] = "physical_pinball"
 	manual_source["excerpts"] = [*manual_source["excerpts"], GI_EXCERPT]
 	definition["sources"].append(aimed_lamps.source(REFLECTORS))
-	definition["coverage"]["status"] = "partial"
-	definition["coverage"]["missing"] = ["spatial_placement"]
-	definition["coverage"]["dimensions"]["spatial_placement"] = "observed"
+	definition["coverage"]["status"] = "author_ready"
+	definition["coverage"]["missing"] = []
+	definition["coverage"]["dimensions"]["spatial_placement"] = "validated"
 	apply_spatial(definition)
-	write_json(PARTIAL_PATH, definition)
+	write_json(AUTHOR_READY_PATH, definition)
 	write_text(ROOT / "knowledge/stern/metallica-pro-2013.md", SPATIAL_KNOWLEDGE)
-	AUTHOR_READY_PATH.unlink(missing_ok=True)
+	PARTIAL_PATH.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

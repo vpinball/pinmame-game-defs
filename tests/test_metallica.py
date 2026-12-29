@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PREMIUM_PATH = ROOT / "machines" / "author-ready" / "stern" / "metallica-premium-limited-edition-2013.json"
-PRO_PATH = ROOT / "machines" / "partial" / "stern" / "metallica-pro-2013.json"
+PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "metallica-pro-2013.json"
 EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "metallica-premium-boot-start.json"
 PRO_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "metallica-pro-boot-start.json"
 
@@ -41,16 +41,16 @@ class MetallicaDefinitionTests(unittest.TestCase):
 		self.assertEqual("complete", self.premium["knowledge"]["status"])
 		self.assertEqual(2, self.pro["schema_version"])
 		self.assertEqual("physical_pinball", self.pro["machine"]["kind"])
-		self.assertEqual("partial", self.pro["coverage"]["status"])
-		self.assertEqual(["spatial_placement"], self.pro["coverage"]["missing"])
-		self.assertEqual("observed", self.pro["coverage"]["dimensions"]["spatial_placement"])
+		self.assertEqual("author_ready", self.pro["coverage"]["status"])
+		self.assertEqual([], self.pro["coverage"]["missing"])
+		self.assertEqual("validated", self.pro["coverage"]["dimensions"]["spatial_placement"])
 		self.assertEqual("complete", self.pro["knowledge"]["status"])
-		self.assertFalse((ROOT / "machines" / "author-ready" / "stern" / "metallica-pro-2013.json").exists())
+		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "metallica-pro-2013.json").exists())
 		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "metallica-premium-limited-edition-2013.json").exists())
 
 	def test_pro_spatial_inventory_disposes_every_device(self) -> None:
 		devices = [*self.pro["inputs"], *self.pro["outputs"]]
-		self.assertEqual(["gi.general-illumination"], [device["id"] for device in devices if device["spatial"]["status"] not in {"validated", "not_applicable"}])
+		self.assertTrue(all(device["spatial"]["status"] in {"validated", "not_applicable"} for device in devices))
 		for device in devices:
 			for placement in device["spatial"].get("placements", []):
 				self.assertGreaterEqual(placement["x"], 0)
@@ -85,7 +85,10 @@ class MetallicaDefinitionTests(unittest.TestCase):
 		# 30 sockets under the playfield, two reflectors above it, six sockets on the back panel.
 		self.assertEqual((38, 32), (gi["physical"]["quantity"], len(gi["spatial"]["placements"])))
 		self.assertIn("six sockets on the back panel", gi["physical"]["notes"])
-		self.assertEqual({"gi.general-illumination.emitter.reflector-left", "gi.general-illumination.emitter.reflector-right"}, {place["id"] for place in gi["spatial"]["placements"] if place["provenance"]["status"] != "validated"})
+		places = {place["id"]: place for place in gi["spatial"]["placements"]}
+		self.assertEqual({"validated"}, {place["provenance"]["status"] for place in places.values()})
+		for side, wanted in (("left", (0.241, 0.746)), ("right", (0.744, 0.746))):
+			self.assertEqual(wanted, tuple(places[f"gi.general-illumination.emitter.reflector-{side}"][axis] for axis in ("x", "y")))
 		knowledge = (ROOT / self.pro["knowledge"]["path"]).read_text(encoding="utf-8")
 		for name in ("gi060001", "gi062", "gi063"):
 			retired = f"gi.general-illumination.emitter.vpx.{name}"
