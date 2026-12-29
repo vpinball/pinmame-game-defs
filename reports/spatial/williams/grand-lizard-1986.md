@@ -182,6 +182,15 @@ The two eyes and the ramp-tongue switch stand above the playfield. Each part is 
 
 The manual's drawing puts the tongue switch's wire 0.403 of the way from the lugs to the slit. The second machine gives a point 0.006 away, and the table's own trigger lies 0.017 away.
 
+A second reader read the pupils again on all four photographs, without the first reads. Every lens that the controls of each photograph allow was tried. "Mixed" takes every mixture of the two readers' reads and decides; "worst" moves all reads in the worst directions at once. The limit is 0.025. The focal lengths tried, in lengths of each photograph's long side: `machine-1-close` 0.685 to 0.751; `machine-1-whole` 0.711 to 0.76; `machine-2-head` 0.787 to 1.459; `machine-2-upper` 1.167 to 1.315. A range ends where the residual of the controls has grown by 10 %.
+
+| Eye | Read error, pixels | Moves, mixed | Moves, worst | Machines apart, mixed | Machines apart, worst |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| left-eye | 1.1 | 0.004 | 0.006 | - | - |
+| left-eye machine 2 | 5.3 | 0.005 | 0.01 | 0.016 | 0.022 |
+| right-eye | 9.8 | 0.008 | 0.022 | - | - |
+| right-eye machine 2 | 8.5 | 0.005 | 0.013 | 0.017 | 0.041 |
+
 Not used: mouth, fangs and tongue tips: the head's mouth lies in front of the actuator wire of switch 42 and the prongs of the tongue move, so neither places the switch.
 
 ## Unswitched general illumination

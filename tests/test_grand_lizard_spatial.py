@@ -77,6 +77,17 @@ class GrandLizardSpatialTest(unittest.TestCase):
         # The wire is behind the slit of the tongue and in front of the ramps' lugs.
         self.assertTrue(seen["ramp-tab-left"]["y"] < wire["y"] < seen["tongue-fork"]["y"])
 
+    def test_eyes_hold_over_every_lens_and_both_readers_reads(self) -> None:
+        eyes = self.report["raised"]["eye_stability"]["parts"]
+        self.assertEqual({f"{eye}{machine}" for eye in spatial.EYES for machine in ("", " machine 2")}, set(eyes))
+        self.assertEqual((0.016, 0.022), tuple(eyes["left-eye machine 2"][key] for key in ("apart_mixed", "apart_worst")))
+        self.assertEqual((0.017, 0.041), tuple(eyes["right-eye machine 2"][key] for key in ("apart_mixed", "apart_worst")))
+        self.assertIn("| right-eye machine 2 | 8.5 | 0.005 | 0.013 | 0.017 | 0.041 |", (ROOT / "reports/spatial/williams/grand-lizard-1986.md").read_text(encoding="utf-8"))
+        seed = spatial.camera_seed(ROOT)
+        seed["limit"] = 0.016
+        with mock.patch.object(spatial, "camera_seed", lambda root: seed), self.assertRaisesRegex(RuntimeError, "right-eye"):
+            spatial.eye_stability(ROOT)
+
     def test_moved_reads_stop_the_build(self) -> None:
         seen = spatial.located(ROOT)["parts"]
         moved = copy.deepcopy(seen)

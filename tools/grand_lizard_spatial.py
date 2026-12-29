@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from pinmame_game_defs.jsonio import load_json
+import photo_camera_stability
 import photo_cameras as cameras
 import photo_register_placements as placements
 import playfield_register as register
@@ -17,7 +18,7 @@ PHOTOS = "photos.grand-lizard.owners"
 PHOTO_FOLDER = Path("grand-lizard-1986/owner-photographs")
 PHOTO_MANIFEST = "f4167bf964ee6e55b0456e4cc848679d49ecaa74c4105193e08f183024b1ed05"
 CAMERAS = Path("tools/seeds/williams/grand-lizard-1986-photo-cameras.json")
-CAMERAS_SHA = "0ad6c103d0ff54753056f113ad5ce597321cf0166e34ecd8968f98e142ff6f69"
+CAMERAS_SHA = "7c16f2c87a820d6b86ee9802b658bff8317aa055f1f5d12feaec2f0ca4671e34"
 
 ROLLOVERS = (11, 15, 16, 17, 18, 19, 28, 29, 30, 31)
 TARGETS = (35, 36, 37, 38, 39, 40, 41)
@@ -103,14 +104,30 @@ def _objects(root: Path) -> dict[str, register.Point]:
 	return {name: (o["x"], o["y"]) for name, o in load_json(root / GAME.geometry)["objects"].items()}
 
 
-def located(root: Path) -> dict[str, Any]:
-	"""The raised parts, seen by cameras that are fitted to the reads of the playfield picture and checked on a register position."""
+def camera_points(root: Path) -> dict[str, register.Point]:
+	"""The places of the cameras' controls: the reads of the playfield picture and the register's positions."""
 	_, seed = placements.read_seeds(GAME, root)
 	[frame] = [page for page in seed["pages"].values() if page.get("frame") == "table"]
 	size = (frame["image"]["width"], frame["image"]["height"])
 	points = {name: (read["pixel"][0] / size[0], read["pixel"][1] / size[1]) for name, read in frame["reads"].items()}
 	points.update({name: (item["x"], item["y"]) for name, item in register.evaluate(seed, _objects(root))["positions"].items()})
-	return cameras.evaluate(camera_seed(root), points)
+	return points
+
+
+def located(root: Path) -> dict[str, Any]:
+	"""The raised parts, seen by cameras that are fitted to the reads of the playfield picture and checked on a register position."""
+	return cameras.evaluate(camera_seed(root), camera_points(root))
+
+
+def eye_stability(root: Path) -> dict[str, Any]:
+	"""How far the two machines can put each eye from its place and from each other, over every lens and both readers' reads; refuse an eye that leaves the limit."""
+	seed, points = camera_seed(root), camera_points(root)
+	names = [name for name, part in seed["parts"].items() if name in EYES or part.get("agrees_with") in EYES]
+	found = photo_camera_stability.measure(seed, points, names, lens_range="controls")
+	loose = {name: item for name, item in found.items() if max(item["mixed"], item.get("apart_mixed", 0.0)) > seed["limit"]}
+	if loose:
+		raise RuntimeError(f"an eye does not hold within {seed['limit']}: {loose}")
+	return {"parts": found, "lenses": photo_camera_stability.lens_ranges(seed, points), "read_by": seed["second_reads_by"]}
 
 
 def tongue_switch(root: Path, parts: dict[str, Any]) -> dict[str, Any]:
@@ -174,7 +191,7 @@ def report(definition: dict[str, Any], root: Path) -> dict[str, Any]:
 	data, seed, seen = placements.report(GAME, definition, root), camera_seed(root), located(root)
 	data["seeds"][CAMERAS.as_posix()] = CAMERAS_SHA
 	data["raised"] = {"limit": seed["limit"], "pixel_limit": seed["pixel_limit"], "parts": seen["parts"], "placements": raised_rows(definition, root), "not_used": seed["not_used"],
-		"tongue_switch": tongue_switch(root, seen["parts"]),
+		"tongue_switch": tongue_switch(root, seen["parts"]), "eye_stability": eye_stability(root),
 		"photos": {key: {"image": seed["photos"][key]["image"]["path"], "sha256": seed["photos"][key]["image"]["sha256"], "machine": seed["photos"][key]["machine"], **values}
 			for key, values in seen["photos"].items()}}
 	data["unswitched_illumination"] = illumination(root)
@@ -182,7 +199,7 @@ def report(definition: dict[str, Any], root: Path) -> dict[str, Any]:
 
 
 def report_markdown(data: dict[str, Any]) -> str:
-	raised, wire = data["raised"], data["raised"]["tongue_switch"]
+	raised, wire, eyes = data["raised"], data["raised"]["tongue_switch"], data["raised"]["eye_stability"]
 	lines = [placements.report_markdown(GAME, data).rstrip("\n"), "", "## Lizard head", "",
 		"The two eyes and the ramp-tongue switch stand above the playfield. Each part is located from two photographs of one assembled machine, whose cameras are fitted to flat parts of the playfield, "
 		f"and again on a second machine, which has to agree within {raised['limit']}. The bolt of the right ramp, above the hole of its post, checks the cameras. All three placements are `validated`.", "",
@@ -193,6 +210,10 @@ def report_markdown(data: dict[str, Any]) -> str:
 		*(f"- `{p['placement_id']}` ({p['x']}, {p['y']}): {p['projection']}." for p in raised["placements"]), "",
 		f"The manual's drawing puts the tongue switch's wire {wire['share']} of the way from the lugs to the slit. The second machine gives a point {wire['offsets']['machine 2']} away, "
 		f"and the table's own trigger lies {wire['offsets'][TONGUE_OBJECT]} away.", "",
+		"A second reader read the pupils again on all four photographs, without the first reads. Every lens that the controls of each photograph allow was tried. \"Mixed\" takes every mixture of the two readers' reads and decides; "
+		f"\"worst\" moves all reads in the worst directions at once. The limit is {raised['limit']}. {photo_camera_stability.describe_ranges(eyes['lenses'])}", "",
+		"| Eye | Read error, pixels | Moves, mixed | Moves, worst | Machines apart, mixed | Machines apart, worst |", "| --- | ---: | ---: | ---: | ---: | ---: |",
+		*(f"| {name} | {p['read_error_pixels']} | {p['mixed']} | {p['worst']} | {p.get('apart_mixed', '-')} | {p.get('apart_worst', '-')} |" for name, p in eyes["parts"].items()), "",
 		*(f"Not used: {name}: {reason}." for name, reason in raised["not_used"].items()), "",
 		"## Unswitched general illumination", "",
 		f"The playfield's {len(data['unswitched_illumination'])} general-illumination sockets are always lit while the machine is on. No controller output reaches them, so the definition has no device for them. "
