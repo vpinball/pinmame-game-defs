@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import aimed_lamps  # noqa: E402
+import photo_camera_stability  # noqa: E402
 import drawing_callouts  # noqa: E402
 import star_wars_trilogy_spatial as spatial  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text  # noqa: E402
@@ -1428,7 +1429,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"lamp": (
 				"The insert light the script drives for each lamp, checked with the lamp location drawing. The table draws no bulb under an insert, so each "
 				"point is the insert. Lamp 59 is placed in the bumper's opening, 0.03 to the right of the table's light. The four LEDs of each Han Solo board "
-				"stand one above another, so 49-52 and 53-56 are placed at the foot of their board. The green LEDs 63 and 64 are the ends of the gun barrels at rest."
+				"stand one above another, so 49-52 and 53-56 are placed at the foot of their board; the photographs do not settle the places of the single LEDs, and no placement rests on them. The green LEDs 63 and 64 are the ends of the gun barrels at rest."
 			),
 			"solenoid": (
 				"The coil or magnet itself, the bumper's opening, the slingshot's kicker slot, the flipper's shaft or the flasher's insert. Projected: the trip "
@@ -1476,6 +1477,12 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines += ["", "## Parts above the board", "", f"[Seed](../../../{views['seed']}). Each photograph is solved as a camera from {min(photo['controls'] for photo in views['photos'].values())} printed features; the largest miss of a control is {max(photo['largest_pixels'] for photo in views['photos'].values())} pixels. A checked part lies within {views['limit']} of its place on the board or a drawing.", ""]
 	lines += ["| Part | x | y | Height | Photographs | Largest miss (px) | Compared with | Offset |", "| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |"]
 	lines += [f"| {name} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {part['largest_pixels']} | {part.get('object', 'at the height of ' + part['level_with'] if 'level_with' in part else '')} | {part.get('offset', '')} |" for name, part in views["parts"].items()]
+	steady = views["board_stability"]
+	lines += ["", (
+		"The feet of the two Han Solo boards carry lamps 49-56. A second reader read them again on every photograph, without the first reads, and every lens that the controls of each photograph allow was tried. "
+		+ " ".join(f"The {name.replace(' base', '')} then lies up to {item['mixed']:.3f} from its end on the drawing with every mixture of the two readers' reads, which decides, and up to {item['worst']:.3f} with all reads moved in the worst directions at once{', which is beyond the limit' if item['worst'] > views['limit'] else ''}." for name, item in steady["parts"].items())
+		+ f" The limit is {views['limit']}. {photo_camera_stability.describe_ranges(steady['lenses'])}"
+	)]
 	lines += ["", f"The {measured['assembly_plan']['locator']}, laid over the two photographed gun barrels, predicts " + " and ".join(f"`{name}` at {item['x']}, {item['y']} ({item['offset']} away)" for name, item in measured["assembly_plan"]["predicted"].items()) + "."]
 	below = measured["cameras_below"]
 	lines += ["", "## Units under the board", "", f"[Seed](../../../{below['seed']}). {len(below['photos'])} undersides are solved as cameras in the same way, from holes, sockets and corners of the board ({', '.join(str(photo['controls']) for photo in below['photos'].values())} controls, largest miss {max(photo['largest_pixels'] for photo in below['photos'].values())} pixels). A height below zero is a depth under the board.", ""]

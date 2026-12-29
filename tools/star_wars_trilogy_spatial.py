@@ -17,6 +17,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+import photo_camera_stability
 import photo_cameras as cameras
 import playfield_register as register
 from build_external_evidence_manifest import check_manifest
@@ -26,7 +27,7 @@ MACHINE_ID = "sega.star-wars-trilogy.1997"
 GAME = "swtril43"
 SEEDS = {
 	"register": (Path("tools/seeds/sega/star-wars-trilogy-1997-photo-register.json"), "342e0a087c8846cb57ab5e8f91c9210260cff3d69dff5ab1e4a8c60fa4dd14c4"),
-	"cameras": (Path("tools/seeds/sega/star-wars-trilogy-1997-cameras.json"), "b2b61165eed3e123a6cf24791e731dbff377440fa55b2bd34532bd7a88658e0b"),
+	"cameras": (Path("tools/seeds/sega/star-wars-trilogy-1997-cameras.json"), "02ddf9fdb16e5efba808040937c6bc186164538b13dc42c672baf7f0c31d9c6a"),
 	"below": (Path("tools/seeds/sega/star-wars-trilogy-1997-cameras-below.json"), "2202ba7191044051b89fe395dfeb8f2e2a4bbeb6586b32c800b4d6ab03491918"),
 }
 WIDTH, HEIGHT = 952.0, 2162.0
@@ -34,6 +35,7 @@ WIDTH, HEIGHT = 952.0, 2162.0
 FOLDERS = {
 	"star-wars-trilogy-1997/photos": "dac86649af06e75c9661eeb37ee508009d119f0ed1e5699a76b2347c5bf00b81",
 	"star-wars-trilogy-1997/placement-reads": "392ec08f85ce74f605eeed5133ff1f29ad815f21d70b11836719f045d0016d9e",
+	"star-wars-trilogy-1997/led-reads": "428d2eecc11bb08c51a716850c5d02ccaaaef3246bc35cb5bbf52a2a3b789063",
 }
 EXTRACTION = Path("sega/star-wars-trilogy-1997/Star Wars Trilogy (Sega 1997)")
 
@@ -110,8 +112,7 @@ PLAN_NAMES = {
 }
 # The four LEDs of each upright board beside the Han Solo relief: the placement is the board's foot on the playfield.
 LED_BOARDS = {
-	"left LED board base": ("lamp.49-", "lamp.50-", "lamp.51-", "lamp.52-"),
-	"right LED board base": ("lamp.53-", "lamp.54-", "lamp.55-", "lamp.56-"),
+	f"{side} LED board base": tuple(f"lamp.{first + index}-han-solo-{side}-{index + 1}.emitter" for index in range(4)) for side, first in (("left", 49), ("right", 53))
 }
 
 
@@ -268,6 +269,16 @@ def drawings_alone(row: dict[str, Any]) -> bool:
 	return all(page.startswith("pdf") for page in pages) and not {"below", "drawing", "plan"} & set(row)
 
 
+def board_stability(seeds: dict[str, dict[str, Any]], objects: dict[str, tuple[float, float]]) -> dict[str, Any]:
+	"""How far the foot of each LED board can lie from its end on the drawing, over every lens and both readers' reads; refuse one that leaves the limit."""
+	seed = seeds["cameras"]
+	found = photo_camera_stability.measure(seed, objects, list(LED_BOARDS), lens_range="controls")
+	loose = {name: item for name, item in found.items() if item["mixed"] > seed["limit"]}
+	if loose:
+		raise ValueError(f"the foot of an LED board does not hold within {seed['limit']}: {loose}")
+	return {"parts": found, "lenses": photo_camera_stability.lens_ranges(seed, objects)}
+
+
 @functools.lru_cache(maxsize=2)
 def _resolve(root: Path) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
 	seeds = read_seeds(root)
@@ -279,16 +290,17 @@ def _resolve(root: Path) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
 		if not item["enclosed"]:
 			raise ValueError(f"{name}: the controls do not enclose it")
 		rows[name] = {"x": item["x"], "y": item["y"], "measurement": item}
-	boards = {prefix: board for board, prefixes in LED_BOARDS.items() for prefix in prefixes}
+	steady = board_stability(seeds, objects)
+	for board, names in LED_BOARDS.items():
+		foot = located["parts"][board]
+		rows.update({name: {"x": foot["x"], "y": foot["y"], "cameras": foot, "board": board} for name in names})
 	for part, item in seeds["cameras"]["parts"].items():
 		if "placement" not in item:
 			continue
 		name, seen = item["placement"], located["parts"][part]
 		if name in rows:
 			raise ValueError(f"{name} is placed twice")
-		board = next((board for prefix, board in boards.items() if name.startswith(prefix)), None)
-		foot = located["parts"][board] if board else seen
-		rows[name] = {"x": foot["x"], "y": foot["y"], "cameras": seen, **({"board": board, "foot": foot} if board else {})}
+		rows[name] = {"x": seen["x"], "y": seen["y"], "cameras": seen}
 	x, y = objects["drawn q25"]
 	slide = "device.q25-magnet-slide.effect"
 	rows[slide] = {"x": round(x, 3), "y": round(y, 3)}
@@ -301,7 +313,7 @@ def _resolve(root: Path) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
 	alone = [name for name, row in rows.items() if drawings_alone(row)]
 	if alone:
 		raise ValueError(f"only the manual's drawings place {', '.join(alone)}")
-	return rows, {"register": measured, "cameras": located, "plan": plan, "below": below}
+	return rows, {"register": measured, "cameras": located, "plan": plan, "below": below, "boards": steady}
 
 
 def settled(root: Path) -> dict[str, dict[str, Any]]:
@@ -351,12 +363,12 @@ def sentence(identifier: str, rows: dict[str, dict[str, Any]]) -> str:
 	what = next((text for prefix, text in MEASURED_PART.items() if identifier.startswith(prefix)), None)
 	name, row = next(iter(rows.items()))
 	if "board" in row:
-		seen, foot = row["cameras"], row["foot"]
+		foot = row["cameras"]
 		side = row["board"].split(" ", 1)[0]
 		return (
 			f" Placement: the four LEDs of this side stand one above another on an upright board, so the placement is the foot of the {side} board, located on "
-			f"{foot['photos']} photographs, {foot['offset']} from the board's end on the manual's top view (PDF page 72); this LED was located on {seen['photos']} "
-			f"photographs at {seen['x']}, {seen['y']}, about {seen['height']} table units above the playfield."
+			f"{foot['photos']} photographs, {foot['offset']} from the board's end on the manual's top view (PDF page 72). The LED's own place up the board is not "
+			"given: the photographs do not settle it."
 		)
 	if "cameras" in row:
 		seen = row["cameras"]
@@ -392,7 +404,7 @@ def summary(root: Path) -> dict[str, Any]:
 		"photo_cameras": {
 			**entry("cameras"), "limit": views["limit"], "pixel_limit": views["pixel_limit"],
 			"photos": {key: {**value, "locator": views["photos"][key]["locator"], "image_sha256": views["photos"][key]["image"]["sha256"]} for key, value in results["cameras"]["photos"].items()},
-			"parts": results["cameras"]["parts"],
+			"parts": results["cameras"]["parts"], "board_stability": results["boards"],
 		},
 		"cameras_below": {
 			**entry("below"), "limit": under["limit"], "pixel_limit": under["pixel_limit"],

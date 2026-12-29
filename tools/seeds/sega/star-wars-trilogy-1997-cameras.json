@@ -7,7 +7,7 @@
 	"pixel_limit": 12,
 	"read_by": {
 		"date": "2026-12-24",
-		"transcription": "The parts were read by independent readers who saw gridded crops of one photograph at a time and no table data.",
+		"transcription": "The parts were read by independent readers who saw gridded crops of one photograph at a time and no table data. The LEDs beside Han Solo were read a second time: the left board's second LED on 212814-8 has the second reading, because the first one stood out of the row, and the left board's fourth LED was dropped, because the second reader could not make it out on sale-5. No part rests on these reads: with them the single LEDs do not come out at settled places. 'second_reads' holds the lower corners of the two boards, read again by a reader who had not seen the first reads.",
 		"notes": "The controls (art-01 to art-32 of each photograph) are printed features of the playfield that were matched automatically between the photograph and the table's flat scan; 'scan_points' holds their places on the scan in its pixels."
 	},
 	"scan_points": {
@@ -1099,6 +1099,9 @@
 				"ramp magnet coil": [387.0, 1123.0],
 				"left LED board base": [2353.0, 1673.0],
 				"target 4": [1921.0, 1179.0]
+			},
+			"second_reads": {
+				"left LED board base": [2366.0, 1680.0]
 			}
 		},
 		"bench": {
@@ -1509,6 +1512,10 @@
 				"right LED 4 from the top": [609.0, 278.0],
 				"left LED board base": [541.0, 285.0],
 				"right LED board base": [599.0, 291.0]
+			},
+			"second_reads": {
+				"left LED board base": [538.2, 286.0],
+				"right LED board base": [599.2, 290.0]
 			}
 		},
 		"sale-5": {
@@ -1593,13 +1600,16 @@
 				"left LED 1 from the top": [460.0, 100.0],
 				"left LED 2 from the top": [459.0, 123.0],
 				"left LED 3 from the top": [459.0, 145.0],
-				"left LED 4 from the top": [455.0, 177.0],
 				"right LED 1 from the top": [530.0, 105.0],
 				"right LED 2 from the top": [527.0, 127.0],
 				"right LED 3 from the top": [523.0, 150.0],
 				"right LED 4 from the top": [519.0, 171.0],
 				"left LED board base": [462.0, 185.0],
 				"right LED board base": [514.0, 185.0]
+			},
+			"second_reads": {
+				"left LED board base": [460.5, 181.0],
+				"right LED board base": [513.0, 185.0]
 			}
 		},
 		"167879-5": {
@@ -1681,8 +1691,10 @@
 				"art-32": [1024.3, 1645.6],
 				"rail screw rear": [2685.0, 1115.0],
 				"left LED 3 from the top": [2392.0, 637.0],
-				"left LED 4 from the top": [2366.0, 682.0],
 				"right LED board base": [2599.0, 775.0]
+			},
+			"second_reads": {
+				"right LED board base": [2596.0, 775.0]
 			}
 		},
 		"212814-8": {
@@ -1764,7 +1776,7 @@
 				"art-32": [1226.6, 474.9],
 				"rail screw front": [2393.0, 1013.0],
 				"left LED 1 from the top": [2048.0, 233.0],
-				"left LED 2 from the top": [2033.0, 337.0],
+				"left LED 2 from the top": [2029.0, 307.5],
 				"left LED 3 from the top": [2013.0, 385.0],
 				"right LED 1 from the top": [2284.0, 256.0],
 				"right LED 2 from the top": [2259.0, 337.0],
@@ -1952,77 +1964,6 @@
 				"167879-5": "right LED board base"
 			},
 			"object": "drawn board right"
-		},
-		"left LED 1 from the top": {
-			"reads": {
-				"sale-10": "left LED 1 from the top",
-				"sale-5": "left LED 1 from the top",
-				"212814-8": "left LED 1 from the top"
-			},
-			"object": "drawn board left",
-			"placement": "lamp.49-han-solo-left-1.emitter"
-		},
-		"left LED 2 from the top": {
-			"reads": {
-				"212814-6": "left LED 2 from the top",
-				"sale-5": "left LED 2 from the top",
-				"212814-8": "left LED 2 from the top"
-			},
-			"object": "drawn board left",
-			"placement": "lamp.50-han-solo-left-2.emitter"
-		},
-		"left LED 3 from the top": {
-			"reads": {
-				"sale-5": "left LED 3 from the top",
-				"167879-5": "left LED 3 from the top",
-				"212814-8": "left LED 3 from the top"
-			},
-			"object": "drawn board left",
-			"placement": "lamp.51-han-solo-left-3.emitter"
-		},
-		"left LED 4 from the top": {
-			"reads": {
-				"sale-5": "left LED 4 from the top",
-				"167879-5": "left LED 4 from the top"
-			},
-			"object": "drawn board left",
-			"placement": "lamp.52-han-solo-left-4.emitter"
-		},
-		"right LED 1 from the top": {
-			"reads": {
-				"sale-10": "right LED 1 from the top",
-				"sale-5": "right LED 1 from the top",
-				"212814-8": "right LED 1 from the top"
-			},
-			"object": "drawn board right",
-			"placement": "lamp.53-han-solo-right-1.emitter"
-		},
-		"right LED 2 from the top": {
-			"reads": {
-				"sale-10": "right LED 2 from the top",
-				"sale-5": "right LED 2 from the top",
-				"212814-8": "right LED 2 from the top"
-			},
-			"object": "drawn board right",
-			"placement": "lamp.54-han-solo-right-2.emitter"
-		},
-		"right LED 3 from the top": {
-			"reads": {
-				"sale-10": "right LED 3 from the top",
-				"sale-5": "right LED 3 from the top",
-				"212814-8": "right LED 3 from the top"
-			},
-			"object": "drawn board right",
-			"placement": "lamp.55-han-solo-right-3.emitter"
-		},
-		"right LED 4 from the top": {
-			"reads": {
-				"sale-10": "right LED 4 from the top",
-				"sale-5": "right LED 4 from the top",
-				"212814-8": "right LED 4 from the top"
-			},
-			"object": "drawn board right",
-			"placement": "lamp.56-han-solo-right-4.emitter"
 		}
 	}
 }

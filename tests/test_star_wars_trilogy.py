@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
+import aimed_lamps  # noqa: E402
 import curate_star_wars_trilogy as curator  # noqa: E402
 import drawing_callouts  # noqa: E402
 import photo_cameras as cameras  # noqa: E402
@@ -230,7 +231,7 @@ class StarWarsTrilogyTests(unittest.TestCase):
 		self.assertEqual({f"switch.{number}-" for number in (43, 49, 50, 51, 52)}, {re.match(r"switch\.\d+-", name).group() for name in seed["excluded_checks"]})
 
 	def test_the_evidence_kinds_behind_the_measured_placements(self) -> None:
-		rows = spatial.settled(ROOT)
+		rows, results = spatial._resolve(ROOT)
 		self.assertTrue(all(row["measurement"]["enclosed"] for row in rows.values() if "measurement" in row))
 		self.assertEqual({f"gi.relay.emitter.{index}" for index in SPOTLIGHTS}, {name for name, row in rows.items() if name.startswith("gi.") and "cameras" in row})
 		self.assertEqual({"device.q7-ramp-magnet.effect", "device.q25-magnet-slide.effect"}, {name for name, row in rows.items() if "plan" in row})
@@ -244,19 +245,65 @@ class StarWarsTrilogyTests(unittest.TestCase):
 			self.assertIn(spatial.PHOTOS, spatial.references(rows[name]), name)
 		for side, addresses in (("left", range(49, 53)), ("right", range(53, 57))):
 			points = set()
-			heights = []
 			for address in addresses:
 				device = self.device("output.lamp", address)
 				(placement,) = device["spatial"]["placements"]
 				points.add((placement["x"], placement["y"]))
-				heights.append(rows[placement["id"]]["cameras"]["height"])
 				self.assertIn(f"the foot of the {side} board", device["physical"]["notes"])
-			self.assertEqual(1, len(points), side)
-			self.assertEqual(sorted(heights, reverse=True), heights, "the first LED of a side is the top one")
+				self.assertNotIn("this LED was located", device["physical"]["notes"])
+			foot = results["cameras"]["parts"][f"{side} LED board base"]
+			self.assertEqual({(foot["x"], foot["y"])}, points, side)
 		for address in (3, 20, 21, 22, 23):
 			self.assertIn("projection", self.device("output.solenoid", address)["physical"]["notes"], address)
 		for address in (49, 50, 51, 52, 81, 83):
 			self.assertIn("project", self.device("input.switch", address)["physical"]["notes"], address)
+
+	def test_the_leds_of_a_board_stand_in_an_even_row(self) -> None:
+		photos = spatial.read_seeds(ROOT)["cameras"]["photos"]
+		rows = 0
+		for name, photo in photos.items():
+			for side in ("left", "right"):
+				reads = [photo["reads"].get(f"{side} LED {number} from the top") for number in range(1, 5)]
+				for before, middle, after in zip(reads, reads[1:], reads[2:]):
+					if before and middle and after:
+						rows += 1
+						for axis in (0, 1):
+							self.assertAlmostEqual((before[axis] + after[axis]) / 2, middle[axis], delta=8, msg=f"{name}, {side}")
+		self.assertEqual(8, rows)
+
+	def test_the_photographs_do_not_settle_the_single_leds(self) -> None:
+		seeds = spatial.read_seeds(ROOT)
+		views = seeds["cameras"]
+		self.assertEqual({"left LED board base", "right LED board base"}, {name for name in views["parts"] if "LED" in name})
+		name = "left LED 2 from the top"
+		reads = {key: name for key, photo in views["photos"].items() if name in photo["reads"]}
+		self.assertEqual(3, len(reads))
+		views["parts"] = {name: {"object": "drawn board left", "reads": reads}}
+		with self.assertRaisesRegex(ValueError, "left LED 2 from the top: 0.044 from drawn board left"):
+			cameras.evaluate(views, spatial.object_points(seeds))
+
+	def test_the_feet_of_the_boards_hold_over_every_lens_and_both_readers_reads(self) -> None:
+		found = spatial._resolve(ROOT)[1]["boards"]["parts"]
+		self.assertEqual({"left LED board base": (0.026, 0.055), "right LED board base": (0.017, 0.023)}, {name: (item["mixed"], item["worst"]) for name, item in found.items()})
+		text = (ROOT / "reports/spatial/sega/star-wars-trilogy-1997.md").read_text(encoding="utf-8")
+		self.assertIn("The left LED board then lies up to 0.026 from its end on the drawing", text)
+		self.assertIn("up to 0.055 with all reads moved in the worst directions at once, which is beyond the limit", text)
+		seeds = spatial.read_seeds(ROOT)
+		seeds["cameras"]["limit"] = 0.025
+		with self.assertRaisesRegex(ValueError, "left LED board base"):
+			spatial.board_stability(seeds, spatial.object_points(seeds))
+
+	def test_the_bracket_screws_do_not_settle_the_spotlights(self) -> None:
+		seed = json.loads((ROOT / "tools/seeds/sega/star-wars-trilogy-1997-aimed-lamps.json").read_text(encoding="utf-8"))
+		found = aimed_lamps.compare(seed)
+		screw = found["mounts"]["1-foot"]
+		self.assertEqual(0.032, aimed_lamps._play(seed, seed["mounts"]["1-foot"], screw["middle"])["apart"])
+		self.assertEqual(0.033, found["mounts"]["2-foot"]["farthest_apart"])
+		for name, mount in (("1", "1-foot"), ("2", "2-foot")):
+			moved = copy.deepcopy(seed)
+			moved["lamps"][name]["settled"] = mount
+			with self.assertRaises(ValueError):
+				aimed_lamps.compare(moved)
 
 	def test_a_moved_reading_is_refused(self) -> None:
 		seeds = spatial.read_seeds(ROOT)
