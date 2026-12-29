@@ -50,7 +50,7 @@ The five spotlights are one on the left ramp, a stack of three left of the slam 
 - Upper right spotlight of the stack: its socket is clipped to a bracket, so it can be turned. It was measured on 2 machines, up to 0.018 apart by the second reader and 0.015 by the first; the limit is 0.025. The place (0.326, 0.283) is the middle of these machines, and they stand 0.007 (machine 224124), 0.008 (machine 225173) from it. The place that the record had before is 0.034 from it. The upper left one on the same post points differently on the same two machines, 0.023 across and 76 VPX units in height, so their agreement doesn't settle this one. Its place is therefore observed only.
 - Lower spotlight of the stack: its socket is clipped to a bracket, so it can be turned. One machine alone shows it, at the place (0.323, 0.302). It was read once on each photograph. The place that the record had before is 0.061 from it. The two others on the same post don't stand where the table has them, so one machine can't settle this one. Its place is therefore observed only.
 
-A Williams picture that shows how the factory turned them, or a rule that places a lamp that can be turned at its fixed mounting, would settle the places.
+A Williams picture that shows how the factory turned them, or photographs of two machines that put the same mounting within the limit, would settle the places.
 
 The manual's solenoid table transposes J105/J106 *designators* for the first three strings. Its wire colors and the complete interboard wiring list settle the physical destinations; do not copy the transposed connector names.
 

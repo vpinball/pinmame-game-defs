@@ -237,7 +237,7 @@ def apply(device: dict[str, Any], path: str, root: Path = ROOT) -> None:
 
 def unresolved(path: str, root: Path = ROOT) -> list[dict[str, str]]:
 	"""What a spatial report lists as open."""
-	path_out = "Resolution path: a picture from the maker that shows how the factory turned this lamp, or a rule that places a lamp that can be turned at its fixed mounting."
+	path_out = "Resolution path: a picture from the maker that shows how the factory turned this lamp, or photographs of two machines that put the same mounting within the limit."
 	return [{"id": identifier, "reason": f"{place['text']} {path_out}"} for identifier, place in places(path, root).items() if place["status"] == "observed"]
 
 
