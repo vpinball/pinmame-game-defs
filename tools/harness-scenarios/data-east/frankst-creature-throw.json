@@ -1,0 +1,646 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "game": "frankst",
+ "notes": "Fresh state: six balls on 9-14, two coins and Start; the host moves balls only after the ROM's own outputs. Four ramp shots (45 then 46) light Creature 2 Ball. Three balls enter the North Pole up-kicker 53: checkpoints for the left trap door 12, the kick 7 and the throw 13; for the right trap door 9 and the kick; and for the kick, the throw and three more balls. No simulator or mechanism model.",
+ "initial_switches": [
+  {
+   "switch": 9,
+   "state": 1
+  },
+  {
+   "switch": 10,
+   "state": 1
+  },
+  {
+   "switch": 11,
+   "state": 1
+  },
+  {
+   "switch": 12,
+   "state": 1
+  },
+  {
+   "switch": 13,
+   "state": 1
+  },
+  {
+   "switch": 14,
+   "state": 1
+  }
+ ],
+ "watch_switches": [
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  31,
+  32,
+  45,
+  46,
+  53,
+  55
+ ],
+ "actions": [
+  {
+   "type": "wait",
+   "seconds": 4,
+   "label": "boot"
+  },
+  {
+   "type": "pulse",
+   "switch": 4,
+   "hold_ms": 80,
+   "settle_s": 1.5,
+   "label": "coin1"
+  },
+  {
+   "type": "pulse",
+   "switch": 4,
+   "hold_ms": 80,
+   "settle_s": 1.5,
+   "label": "coin2"
+  },
+  {
+   "type": "pulse",
+   "switch": 3,
+   "hold_ms": 300,
+   "settle_s": 0,
+   "label": "start"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    1
+   ],
+   "active_only": true,
+   "timeout_s": 25,
+   "label": "lockout-1"
+  },
+  {
+   "type": "set_switch",
+   "switch": 9,
+   "state": 0,
+   "settle_s": 0,
+   "label": "trough-1"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 1,
+   "settle_s": 0,
+   "label": "up7-1"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    2
+   ],
+   "active_only": true,
+   "timeout_s": 8,
+   "label": "upkick-1"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 0,
+   "settle_s": 0,
+   "label": "c7-1"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 1,
+   "settle_s": 1,
+   "label": "lane-1"
+  },
+  {
+   "type": "pulse_until_output",
+   "switch": 62,
+   "hold_ms": 300,
+   "settle_s": 1,
+   "channel": "solenoid",
+   "addresses": [
+    3
+   ],
+   "max_pulses": 3,
+   "label": "launch"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 0,
+   "settle_s": 2,
+   "label": "lane-clear"
+  },
+  {
+   "type": "pulse",
+   "switch": 41,
+   "hold_ms": 80,
+   "settle_s": 1.0,
+   "label": "bumper"
+  },
+  {
+   "type": "pulse",
+   "switch": 33,
+   "hold_ms": 80,
+   "settle_s": 1.0,
+   "label": "orbit-l"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 80,
+   "settle_s": 1.0,
+   "label": "orbit-l2"
+  },
+  {
+   "type": "pulse",
+   "switch": 45,
+   "hold_ms": 60,
+   "settle_s": 1,
+   "label": "ramp-1-entrance"
+  },
+  {
+   "type": "pulse",
+   "switch": 46,
+   "hold_ms": 60,
+   "settle_s": 1,
+   "label": "ramp-1-exit"
+  },
+  {
+   "type": "wait",
+   "seconds": 3,
+   "label": "ramp-1-settled"
+  },
+  {
+   "type": "pulse",
+   "switch": 45,
+   "hold_ms": 60,
+   "settle_s": 1,
+   "label": "ramp-2-entrance"
+  },
+  {
+   "type": "pulse",
+   "switch": 46,
+   "hold_ms": 60,
+   "settle_s": 1,
+   "label": "ramp-2-exit"
+  },
+  {
+   "type": "wait",
+   "seconds": 3,
+   "label": "ramp-2-settled"
+  },
+  {
+   "type": "pulse",
+   "switch": 45,
+   "hold_ms": 60,
+   "settle_s": 1,
+   "label": "ramp-3-entrance"
+  },
+  {
+   "type": "pulse",
+   "switch": 46,
+   "hold_ms": 60,
+   "settle_s": 1,
+   "label": "ramp-3-exit"
+  },
+  {
+   "type": "wait",
+   "seconds": 3,
+   "label": "ramp-3-settled"
+  },
+  {
+   "type": "pulse",
+   "switch": 45,
+   "hold_ms": 60,
+   "settle_s": 1,
+   "label": "ramp-4-entrance"
+  },
+  {
+   "type": "pulse",
+   "switch": 46,
+   "hold_ms": 60,
+   "settle_s": 1,
+   "label": "ramp-4-exit"
+  },
+  {
+   "type": "wait",
+   "seconds": 3,
+   "label": "ramp-4-settled"
+  },
+  {
+   "type": "set_switch",
+   "switch": 53,
+   "state": 1,
+   "settle_s": 0,
+   "label": "vuk-1-closed"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    12
+   ],
+   "active_only": true,
+   "timeout_s": 12,
+   "label": "left-trap-door"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    7
+   ],
+   "active_only": true,
+   "timeout_s": 12,
+   "label": "vuk-1-kick"
+  },
+  {
+   "type": "set_switch",
+   "switch": 53,
+   "state": 0,
+   "settle_s": 0,
+   "label": "vuk-1-open"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    1
+   ],
+   "active_only": true,
+   "timeout_s": 25,
+   "label": "lockout-2"
+  },
+  {
+   "type": "set_switch",
+   "switch": 10,
+   "state": 0,
+   "settle_s": 0,
+   "label": "trough-2"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 1,
+   "settle_s": 0,
+   "label": "up7-2"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    2
+   ],
+   "active_only": true,
+   "timeout_s": 8,
+   "label": "upkick-2"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 0,
+   "settle_s": 0,
+   "label": "c7-2"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 1,
+   "settle_s": 0,
+   "label": "lane-2"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    3
+   ],
+   "active_only": true,
+   "timeout_s": 12,
+   "label": "autolaunch-2"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 0,
+   "settle_s": 0,
+   "label": "lane-clear-2"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    13
+   ],
+   "active_only": true,
+   "timeout_s": 12,
+   "label": "throw-1"
+  },
+  {
+   "type": "wait",
+   "seconds": 8,
+   "label": "two-ball-play"
+  },
+  {
+   "type": "pulse",
+   "switch": 41,
+   "hold_ms": 80,
+   "settle_s": 1,
+   "label": "jet-in-play"
+  },
+  {
+   "type": "set_switch",
+   "switch": 53,
+   "state": 1,
+   "settle_s": 0,
+   "label": "vuk-2-closed"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    9
+   ],
+   "active_only": true,
+   "timeout_s": 12,
+   "label": "right-trap-door"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    7
+   ],
+   "active_only": true,
+   "timeout_s": 12,
+   "label": "vuk-2-kick"
+  },
+  {
+   "type": "set_switch",
+   "switch": 53,
+   "state": 0,
+   "settle_s": 0,
+   "label": "vuk-2-open"
+  },
+  {
+   "type": "wait",
+   "seconds": 12,
+   "label": "ball-held"
+  },
+  {
+   "type": "set_switch",
+   "switch": 53,
+   "state": 1,
+   "settle_s": 0,
+   "label": "vuk-3-closed"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    7
+   ],
+   "active_only": true,
+   "timeout_s": 15,
+   "label": "vuk-3-kick"
+  },
+  {
+   "type": "set_switch",
+   "switch": 53,
+   "state": 0,
+   "settle_s": 0,
+   "label": "vuk-3-open"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    13
+   ],
+   "active_only": true,
+   "timeout_s": 12,
+   "label": "throw-2"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    1
+   ],
+   "active_only": true,
+   "timeout_s": 25,
+   "label": "lockout-3"
+  },
+  {
+   "type": "set_switch",
+   "switch": 11,
+   "state": 0,
+   "settle_s": 0,
+   "label": "trough-3"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 1,
+   "settle_s": 0,
+   "label": "up7-3"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    2
+   ],
+   "active_only": true,
+   "timeout_s": 8,
+   "label": "upkick-3"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 0,
+   "settle_s": 0,
+   "label": "c7-3"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 1,
+   "settle_s": 0,
+   "label": "lane-3"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    3
+   ],
+   "active_only": true,
+   "timeout_s": 12,
+   "label": "autolaunch-3"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 0,
+   "settle_s": 0,
+   "label": "lane-clear-3"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    1
+   ],
+   "active_only": true,
+   "timeout_s": 25,
+   "label": "lockout-4"
+  },
+  {
+   "type": "set_switch",
+   "switch": 12,
+   "state": 0,
+   "settle_s": 0,
+   "label": "trough-4"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 1,
+   "settle_s": 0,
+   "label": "up7-4"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    2
+   ],
+   "active_only": true,
+   "timeout_s": 8,
+   "label": "upkick-4"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 0,
+   "settle_s": 0,
+   "label": "c7-4"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 1,
+   "settle_s": 0,
+   "label": "lane-4"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    3
+   ],
+   "active_only": true,
+   "timeout_s": 12,
+   "label": "autolaunch-4"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 0,
+   "settle_s": 0,
+   "label": "lane-clear-4"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    1
+   ],
+   "active_only": true,
+   "timeout_s": 25,
+   "label": "lockout-5"
+  },
+  {
+   "type": "set_switch",
+   "switch": 13,
+   "state": 0,
+   "settle_s": 0,
+   "label": "trough-5"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 1,
+   "settle_s": 0,
+   "label": "up7-5"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    2
+   ],
+   "active_only": true,
+   "timeout_s": 8,
+   "label": "upkick-5"
+  },
+  {
+   "type": "set_switch",
+   "switch": 15,
+   "state": 0,
+   "settle_s": 0,
+   "label": "c7-5"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 1,
+   "settle_s": 0,
+   "label": "lane-5"
+  },
+  {
+   "type": "wait_until_output",
+   "channel": "solenoid",
+   "addresses": [
+    3
+   ],
+   "active_only": true,
+   "timeout_s": 12,
+   "label": "autolaunch-5"
+  },
+  {
+   "type": "set_switch",
+   "switch": 16,
+   "state": 0,
+   "settle_s": 0,
+   "label": "lane-clear-5"
+  },
+  {
+   "type": "wait",
+   "seconds": 8,
+   "label": "multiball"
+  },
+  {
+   "type": "pulse",
+   "switch": 41,
+   "hold_ms": 80,
+   "settle_s": 1,
+   "label": "jet-in-multiball"
+  },
+  {
+   "type": "wait",
+   "seconds": 2,
+   "label": "tail-settle"
+  }
+ ]
+}

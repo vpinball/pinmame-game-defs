@@ -144,7 +144,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 138 | 1995 | Apollo 13 | Sega | partial | 94% |
 | 139 | 1995 | Batman Forever | Sega | partial | 94% |
 | 140 | 1995 | Baywatch | Sega | partial | 94% |
-| 141 | 1995 | Mary Shelley's Frankenstein | Sega | partial | 75% |
+| 141 | 1995 | Mary Shelley's Frankenstein | Sega | partial | 94% |
 | 142 | 1995 | Jolly Park | Spinball (Spain) | partial | 13% |
 | 143 | 1995 | Congo | Williams | author_ready | 100% |
 | 144 | 1995 | Dirty Harry | Williams | partial | 94% |

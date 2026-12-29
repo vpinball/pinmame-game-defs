@@ -1,8 +1,8 @@
 """Deterministically curate Sega Mary Shelley's Frankenstein (1995), Data East 3b, from reviewed evidence.
 
 The complete printed regions in evidence/excerpts are the tabular input; the ROM's own service-test
-readings are pinned in tools/seeds and evidence/runtime; frankenstein_places.json holds recomputable
-observed geometry. No external evidence is needed to regenerate. Optional evidence roots are verified
+readings are pinned in tools/seeds and evidence/runtime; frankenstein_spatial.py places the parts on
+photographs, location drawings and the table. No external evidence is needed to regenerate. Optional evidence roots are verified
 fail-closed when provided. A partial cannot overwrite an author-ready record.
 """
 from __future__ import annotations
@@ -13,6 +13,7 @@ import os
 import re
 from pathlib import Path
 
+import frankenstein_spatial
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_bytes
 from pinmame_game_defs.conflicts import unresolved_conflicts
 from pinmame_flipper_column import (
@@ -33,15 +34,20 @@ TABLE = "vpx-table.mary-shelley-s-frankenstein.1-2"
 EXTRACTION = "vpx-extraction.mary-shelley-s-frankenstein.1-2"
 RUNTIME = "runtime.mary-shelley-s-frankenstein.frankst"
 GEOMETRY = "geometry.mary-shelley-s-frankenstein.1-2"
+OWNERS = frankenstein_spatial.OWNERS
+ROM = "rom.mary-shelley-s-frankenstein.franka-103"
+THROW = "runtime.mary-shelley-s-frankenstein.creature-throw"
 DEFINITION_PATH = ROOT / f"machines/partial/sega/{SLUG}.json"
 SEED_PATH = ROOT / f"tools/seeds/sega/{SLUG}.json"
 READINGS_PATH = ROOT / f"tools/seeds/sega/{SLUG}-runtime-readings.json"
 RUNTIME_PATH = ROOT / "evidence/runtime/data-east/mary-shelley-s-frankenstein-frankst-service-tests.json"
+THROW_PATH = ROOT / "evidence/runtime/data-east/mary-shelley-s-frankenstein-frankst-creature-throw.json"
 KNOWLEDGE_PATH = ROOT / f"knowledge/sega/{SLUG}.md"
 SPATIAL_REPORT_PATH = ROOT / f"reports/spatial/sega/{SLUG}.json"
+SPATIAL_MARKDOWN_PATH = ROOT / f"reports/spatial/sega/{SLUG}.md"
 PLACES_PATH = ROOT / "tools/frankenstein_places.json"
 EXCERPTS = ROOT / "evidence/excerpts" / KEY
-MISSING = ["input_semantics", "output_semantics", "mechanism_behavior", "spatial_placement"]
+MISSING = ["spatial_placement"]
 MANUAL_NAME = "Sega_1995_Mary_Shelley_s_Frankenstein_English_Manual_pages_1_66_which_excludes_schematics_OCR_searchable.pdf"
 SCHEMATICS_NAME = "Sega_1995_Mary_Shelley_s_Frankenstein_English_Manual_pages_67_93_which_are_the_schematics_OCR_searchable.pdf"
 CHART_NAME = "Sega_1995_Mary_Shelley_s_Frankenstein_Solenoid_Switch_and_Lamp_Matrix_Charts.pdf"
@@ -149,16 +155,6 @@ def readings():
     return found
 
 
-def spatial(key, identifier, role, places, *refs):
-    hits = places["placements"].get(key, [])
-    if not hits:
-        return None
-    sources = refs or (TABLE, SCRIPT, GEOMETRY)
-    return {"status": "observed", "placements": [
-        {"id": f"{identifier}.{role}.{i}", "role": role, "space": "playfield", "x": h["x"], "y": h["y"],
-         "provenance": prov(*sources, status="observed")} for i, h in enumerate(hits, 1)]}
-
-
 def switch_type(n):
     return "tilt" if n in (1, 7) else "button" if n in (3, 8) else "other"
 
@@ -192,7 +188,6 @@ def build():
     if len(SWITCH_LABELS) != 64 or len(LAMP_LABELS) != 64:
         raise ValueError("incomplete Frankenstein semantic inventory")
     rom = readings()
-    places = load_json(PLACES_PATH)
     inputs, outputs = [], []
 
     for n in range(1, 65):
@@ -245,8 +240,6 @@ def build():
             item["spatial"] = na("unused", MANUAL, RUNTIME)
         elif n in CABINET_SWITCHES:
             item["spatial"] = na("cabinet_or_service", MANUAL, CORE)
-        elif (s := spatial(f"switch.{n}", identifier, "sensor", places)):
-            item["spatial"] = s
         inputs.append(item)
 
     for n, label in ((-7, "Black Begin Test / Step Button"), (-6, "Green Forward/Reverse Button")):
@@ -270,10 +263,10 @@ def build():
             item["normally_closed"] = False
             item["provenance"]["source_refs"].append(MANUAL)
             item["physical"]["notes"] += " The Flipper Solenoids table (PDF 40) wires each cabinet switch from the matrix drive GRN-GRY to the 3-flipper board as an ordinary switch input."
-    inputs.append({"id": "dip.country-jumper-w7", "label": "Country Jumper W7", "kind": "dip_switch",
-                   "binding": {"group": "pinmame.input.dip", "device": 0}, "aliases": [], "availability": "unknown",
-                   "physical": {"notes": "s11.c pia2a_r reads core_getDip(0)<<7 under the comment Jumper W7. No retained Frankenstein evidence assigns its two values to a country or a fitted jumper position."},
-                   "provenance": prov(CORE, status="observed"), "spatial": na("dip_switch", CORE)})
+    inputs.append({"id": "dip.country-jumper-w7", "label": "CPU Jumper J8 (Jumper W7)", "kind": "dip_switch",
+                   "binding": {"group": "pinmame.input.dip", "device": 0}, "aliases": [], "availability": "used",
+                   "physical": {"notes": "One jumper on the CPU board, not a DIP bank. s11.c pia2a_r returns core_getDip(0)<<7 on PIA 2 PA7 under the comment Jumper W7. On this board the jumper on that line is J8: it grounds PIA 11B pin 9 against a 4.7K pull-up, and every line of the manual's CPU Jumper Table lists it as installed. A fitted J8 reads 0, PinMAME's default. The CPU ROM, which all three drivers share, never tests the bit, so it selects nothing, no country either. Leave it at 0."},
+                   "provenance": prov(CORE, MANUAL, SCHEMATICS, ROM), "spatial": na("dip_switch", CORE)})
 
     for n in range(1, 65):
         manual_number = f"{n}L" if n <= 8 else f"{n - 24}R" if 25 <= n <= 32 else f"{n:02d}"
@@ -301,11 +294,11 @@ def build():
                 6: " The Ice Cave playfield ball eject at the upper left. The driver table and the Tech Chart print board PPB on this row and CPU on its flasher row 6R, which share the CPU drive transistor Q41; the cells are kept as printed. The driver table and Tech Chart print coil 24-940; the coil wiring diagram (schematics PDF 6) and the coil chart page (PDF 41) print EJECT 26-1200, so no coil part number is asserted.",
                 7: " The North Pole vertical up-kicker lifts the ball from 53 to the upper level ramp, which carries the trap doors to the creature and continues as the wire ramp to the right return lane. The driver table and Tech Chart print coil 24-940; the coil wiring diagram prints RIGHT VUK 24-1240 and the coil chart page 25-1240, so no coil part number is asserted.",
                 8: " Knocker 32v in the cabinet. Adjustment 44 External Replay Knocker lets the operator use it to drive an external device.",
-                9: " Opens the right trap door in the upper level ramp; the overview labels the trap doors \"TO LEFT (LONG TROUGH) & RIGHT (SHORT TROUGH) CREATURE HANDS\". The table names this callback SolTrapLeftHand after the creature's left hand, which is on the player's right.",
+                9: " Opens the right trap door in the upper level ramp; the overview labels the trap doors \"TO LEFT (LONG TROUGH) & RIGHT (SHORT TROUGH) CREATURE HANDS\". In the harness it fired .5 s before the North Pole kicked up the ball that is to stay locked. The table names this callback SolTrapLeftHand after the creature's left hand, which is on the player's right.",
                 10: " K1 A/B relay on the PPB in the backbox selects the 1L-8L coil loads (off) or the 1R-8R flasher loads (on) on drives 1-8. The COIL TEST selects it before every R entry and has no entry of its own.",
-                11: " A 24v DC relay on the power supply board switches the G.I. supply. The table lights its G.I. while the relay is off. Placements are the table's 22 G.I. bulb lights; the manual gives no complete G.I. socket list.",
-                12: " Opens the left trap door in the upper level ramp, dropping the ball into the creature's right hand on the player's left.",
-                13: " Swings both creature arms to throw the balls held in the creature's hands (\"WHICH CAN HOLD 1 BALL IN EACH HAND TO THROW\"); the ROM calls it CREATURE THROW. Adjustment 51 Enable Creature Throw set to NO disables the arms and the trap doors, and Adjustment 52 sets the throw pulse. The five service-test runs, booted with an empty trough, saw the ROM pulse 13 once about 3.8 s after power-up; the gameplay run, booted with six balls in the trough, did not. The Tech Chart prints Monster Arms 50v with Q26/Q3 on PPB J 8-7 (VIO-YEL, PPB J 7-3); the manual's driver table, the coil wiring diagram (MONSTER ARMS 23-800 on CPU CN12-6) and the ROM's RED power wire agree on 32v from the power supply, which this record follows.",
+                11: " A 24v DC relay on the power supply board switches the G.I. supply. The table lights its G.I. while the relay is off. The placements are the 32 lamp sockets with a G.I. wire on the bare underside of a playfield; the table draws 22 of them. The bulbs on plastics, at least one pair of spotlights that turn on their posts, and the backbox are not counted, so no quantity is given.",
+                12: " Opens the left trap door in the upper level ramp, dropping the ball into the creature's right hand on the player's left. In the harness it fired .5 s before the North Pole kicked up the first ball of Creature 2 Ball.",
+                13: " Swings both creature arms to throw the balls held in the creature's hands (\"WHICH CAN HOLD 1 BALL IN EACH HAND TO THROW\"); the ROM calls it CREATURE THROW. One coil drives both arms through a link plate. In the harness it fired twice after the second ball of Creature 2 Ball had been launched, and again .3 s after the kick that starts five-ball play. Adjustment 51 Enable Creature Throw set to NO disables the arms and the trap doors, and Adjustment 52 sets the throw pulse. The five service-test runs, booted with an empty trough, saw the ROM pulse 13 once about 3.8 s after power-up; the gameplay run, booted with six balls in the trough, did not. The Tech Chart prints Monster Arms 50v with Q26/Q3 on PPB J 8-7 (VIO-YEL, PPB J 7-3); the manual's driver table, the coil wiring diagram (MONSTER ARMS 23-800 on CPU CN12-6) and the ROM's RED power wire agree on 32v from the power supply, which this record follows.",
                 14: " The right orbit ball diverter (\"DIVERTER ASSEMBLY (UNDER THE RAMPS)\"). In the harness a spin of the Ingolstadt spinner 54 fired it. The ROM's other entries print the power wire first and the control wire second; here it prints BRN-BLU VIO-YEL, where the driver table prints power RED and control BRN-BLU, which this record follows.",
                 15: " The driver table prints type 27-1500 for this flashlamp; the coil wiring diagram draws it as \"(4) UPPER RIGHT PLAYFIELD\" with four No. 89 bulbs on BRN/VIO \"(TO Q24)\", which this record follows. In the harness each ramp entrance closure flashed it. The driver table prints power RED from PS CN 3-6,7, but the coil wiring diagram feeds this group with ORG 15 from \"+32VDCR PPBJ6-4/5\", the flasher bus the driver table prints ORN on PPB J 6-4, 5 for 1R-7R, and the ROM's COIL TEST also prints ORG. The record follows the diagram and the ROM, in the driver table's spelling for that bus.",
                 16: " The Laser Kick, the kick back under the arch at the left outlane: with Alive lit, left outlane switch 37 fires it (observed in the harness gameplay run). The platform's cabinet wiring sheet shows a SHAKER MOTOR BD on PPB J8-12 \"SOLENOID DRIVE 16\"; this game's driver table, the ROM and the table bind 16 to the kickback. The driver table and the cabinet sheet print the control line on PPB J8-12; the playfield coil diagram (schematics PDF 6) draws the Laser Kick's BRN/GRY line to J8 pin 10. The record follows the two that agree. Adjustment 46 Laser Kick Present allows a game without the coil: with it set to NO, a lit Alive returns a left-outlane drain to the shooter lane instead.",
@@ -313,10 +306,10 @@ def build():
                 22: " The ROM prints RED VIO-YEL, a VIO-YEL control wire; the driver table and the special coil diagram print BLU-BLK and BLU/BLK, which this record follows. The Tech Chart's transistor cell is smudged; the manual prints Q13.",
             }.get(n, "")
             if kind == "flasher" and n != 15:
-                physical["notes"] += (" Three No. 89 sockets and one No. 906 on this branch per the coil wiring diagram, where the driver table prints Bulb #89" if n == 30 else " Four No. 89 sockets on this branch per the coil wiring diagram") + "; the driver table's P/F and Insert counts split them between the playfield and the backbox insert, whose sockets are not in playfield space."
+                physical["notes"] += (" Three No. 89 sockets and one No. 906 on this branch per the coil wiring diagram, where the driver table prints Bulb #89" if n == 30 else " Four No. 89 sockets on this branch per the coil wiring diagram") + "; the driver table's P/F and Insert counts put " + {25: "1 on the playfield and 3", 26: "2 on the playfield and 2", 27: "1 on the playfield and 3", 28: "all 4 on the playfield and none", 29: "2 on the playfield and 2", 30: "3 on the playfield and 1", 31: "3 on the playfield and 1"}[n] + " in the backbox insert, which is not in playfield space."
             item = {"id": identifier, "label": label, "kind": kind, "binding": {"group": "pinmame.output.solenoid", "device": n},
                     "aliases": aliases("solenoid", n, manual_number), "availability": "used", "physical": physical,
-                    "provenance": prov(MANUAL, CHART, SCHEMATICS, CORE, RUNTIME, *([] if n == 10 else [SCRIPT]))}
+                    "provenance": prov(MANUAL, CHART, SCHEMATICS, CORE, RUNTIME, *([] if n == 10 else [SCRIPT]), *([THROW] if n in (7, 9, 12, 13) else []))}
             item["wiring"] = {"board": printed[3], "driver_transistor": printed[2],
                               "control_wire": printed[4], "control_connection": printed[5],
                               "power_wire": printed[6], "power_connection": printed[7]}
@@ -324,8 +317,6 @@ def build():
                 item["wiring"].update(power_wire=coils["1R"][6], power_connection=coils["1R"][7])
             if n in (8, 10):
                 item["spatial"] = na("cabinet_or_service", MANUAL)
-            elif (s := spatial(f"solenoid.{n}", identifier, "emitter" if kind in ("gi", "flasher") else "effect", places)):
-                item["spatial"] = s
         elif n in UNUSED_DRIVERS:
             label = f"Unused Driver {manual_number}"
             identifier = "virtual." + slug(label)
@@ -338,23 +329,25 @@ def build():
                     "wiring": {"board": printed[3], "driver_transistor": printed[2]}}
         else:
             is_aux, is_flip = 37 <= n <= 44, 45 <= n <= 48
+            servo = {37: "Clock", 38: "Data", 44: "Enable"}.get(n)
             label = (f"CN3 Printer Data Bit {n - 37}" if is_aux else
                      f"Synthetic Lower {'Right' if n <= 46 else 'Left'} Flipper {'Power' if n % 2 else 'Hold'}" if is_flip else
                      f"Unused Solenoid Address {n}")
             identifier = f"virtual.{slug(label)}"
-            printer_pin = {37: 9, 38: 8, 39: 7, 44: 1}.get(n)
-            note = ("S11_PRINTERLINE publishes PIA2:B bit " + str(n - 37) + " here. "
-                    + (f"The pinned pia2b_w comment names CN3 pin {printer_pin}, which the backbox wiring sheet labels DATA LINE TO PRINTER. " if printer_pin is not None else "The pinned pia2b_w comment elides bits 3-6, so no connector pin is asserted. ") + "The manual's adjustments 58-61 describe an audit print-out, Reset Printer? and a Printer Interface that prints on Start, so a printer is an option on this machine. "
-                    + ("The ROM drives this bit, so PinMAME publishes meaningful state here: in every run it toggles at power-up, and in the SERVO TEST it toggles around every creature head command, where 44 rises and falls while 37 and 38 toggle. The servo board takes a clock, data and an active-high enable from the CPU (its CN1-2, CN1-3, CN1-4), but no retained drawing connects it to CPU CN3, and CPU CN1-9 is printed SERVO ENABLE; which line carries which servo signal is not settled."
-                       if n in (37, 38, 44) else "No run saw a transition here, and non-observation is not proof of non-use.")
+            printer_pin = {37: 9, 38: 8, 39: 7, 40: 5, 41: 4, 42: 3, 43: 2, 44: 1}.get(n)
+            note = (f"Bit {n - 37} of the CPU board's PIA 2 port B, CN3 pin {printer_pin}, which PinMAME publishes here because the driver sets S11_PRINTERLINE. "
+                    + (f"This is the {servo.lower()} line of the creature's head servo board. The CPU ROM sends that board 8-bit words here, lowest bit first: 44 is on for the length of a word, 37 changes once per data bit and 38 carries the bits, as the servo board's sheet draws clock, data and enable. $22 goes out at the start of each ball and at the first press of Start in the head test; $21 goes out at power-up, at the end of a game, when the test is entered or left, and at the second press. "
+                       "At $21 the data line rises together with the first clock edge, at $22 one step later. The wiring sheets lead CN3 to the plug of an optional printer and do not draw the servo board's cable; the ROM's stores and the matching signal settle the assignment. See printer-port.md."
+                       if servo else
+                       "The wiring sheets lead the line to the plug of a printer board, an option of this machine (Adjustments 60 and 61), and no part of the game hangs on it. The state stays 0: apart from start-up and the servo words on bits 0, 1 and 7, the only store to the port is the printer routine, which first waits for the printer's busy line on CA2, and PinMAME gives that PIA no CA2 input. No run moves it, also not with coins inserted, and no store to the port serves the coin meter. See printer-port.md.")
                     if is_aux else
                     "core_updateSw fabricates the paired power/hold states together from cabinet button " + str(82 if n <= 46 else 84) + " while 23 enables flippers; they are not independently wired CPU coils. The table's sLRFlipper callback (46) moves both the lower right and the upper right flipper, matching the shared right button; sLLFlipper (48) moves the lower left flipper."
                     if is_flip else
                     "No Frankenstein load or producer is present at this address: 24 has no Data East state producer, 33-36 have no core_getSol path, 49 is a simulator slot with no Frankenstein simulator, 50 is reserved, and 51-64 would need a custom solenoid count or getSol, which INITGAMES11 does not declare.")
             item = {"id": identifier, "label": label, "kind": "virtual", "binding": {"group": "pinmame.output.solenoid", "device": n},
-                    "aliases": aliases("solenoid", n), "availability": "used" if is_flip or n in (23, 37, 38, 44) else "unknown" if is_aux else "unused",
-                    "provenance": prov(CORE, *([RUNTIME, SCRIPT] if is_flip else [RUNTIME, SCHEMATICS] if n in (37, 38, 44) else []), status="observed" if is_aux else "validated"),
-                    "physical": {"notes": note}, "spatial": na("virtual" if is_aux or is_flip or n == 23 else "unused", CORE)}
+                    "aliases": aliases("solenoid", n), "availability": "used" if is_flip or n in (23, 37, 38, 44) else "unused",
+                    "provenance": prov(CORE, *([RUNTIME, SCRIPT] if is_flip else [MANUAL, SCHEMATICS, ROM, RUNTIME, THROW] if is_aux else [])),
+                    "physical": {"notes": note}, "spatial": na("virtual" if servo or is_flip or n == 23 else "unused", CORE)}
             if n == 23:
                 item["id"] = "virtual.game-on-enable"
                 item["label"] = "Game On / Switched Solenoid Enable"
@@ -381,12 +374,12 @@ def build():
                 15: " The lamp in the middle right turbo bumper cap.", 16: " The lamp in the bottom turbo bumper cap.",
                 29: " A bulb on the plastic at the Geneva (lower) scoop; the table draws it as a plastic bulb.",
                 30: " A bulb on the plastic at the Sarcophagus (upper) scoop.",
-                31: " One of three VUK entrance bulbs; the table draws it only as a Flasher sprite sharing another lamp's light, so no placement is recorded.",
-                32: " One of three VUK entrance bulbs; the table draws it only as a Flasher sprite sharing another lamp's light, so no placement is recorded.",
+                31: " The left one of the three bulbs under the front edge of the North Pole sign; the table draws it only as a Flasher sprite sharing another lamp's light.",
+                32: " The right one of the three bulbs under the front edge of the North Pole sign; the table draws it only as a Flasher sprite sharing another lamp's light.",
                 33: " The Alive lamp of the Kick Back: lit, a drain into the left outlane returns to play.",
-                39: " The table also binds its lamp-40 insert l40 to this number (TimerInterval 39); only l39 is placed here.",
-                40: " The table's insert l40 at this lamp's position carries TimerInterval 39, a table defect, so the table never lights it from 40. Its position is retained as this lamp's insert, not as a script binding.",
-                48: " A bulb at the shooter lane.", 56: " The middle of the three VUK entrance bulbs.",
+                39: " The table also binds its lamp-40 insert l40 to this number (TimerInterval 39).",
+                40: " The table's insert l40 at this lamp's position carries TimerInterval 39, a table defect, so the table never lights it from 40.",
+                48: " A bulb at the shooter lane.", 56: " The middle one of the three bulbs under the front edge of the North Pole sign.",
             }.get(n, "")
         item = {"id": identifier, "label": label, "kind": "lamp", "binding": {"group": "pinmame.output.lamp", "device": n},
                 "aliases": aliases("lamp", n, f"{n:02d}"), "availability": "unused" if unused else "used", "physical": physical,
@@ -399,10 +392,6 @@ def build():
             item["spatial"] = na("unused", MANUAL, RUNTIME)
         elif n in CABINET_LAMPS:
             item["spatial"] = na("cabinet_or_service", MANUAL)
-        elif n == 40:
-            item["spatial"] = spatial("lamp.40", identifier, "emitter", places, TABLE, GEOMETRY, MANUAL)
-        elif (s := spatial(f"lamp.{n}", identifier, "emitter", places)):
-            item["spatial"] = s
         outputs.append(item)
 
     sw = {x["binding"]["device"]: x["id"] for x in inputs if x["binding"]["group"] == "pinmame.input.switch"}
@@ -424,8 +413,8 @@ def build():
     mech("ice-cave", "Ice Cave ball eject", "kicker", [6], [55],
          "The Ice Cave saucer at the upper left behind a 1-way gate: a ball closes 55 and output 6 ejects it (observed in the harness). The Ice Cave relights Alive.")
     mech("north-pole", "North Pole VUK and creature lock", "kicker", [7, 9, 12, 13], [53, 45, 46],
-         "A ball at the North Pole closes 53 and output 7 lifts it to the upper level ramp, which carries trap doors to the creature's hands and continues as the wire ramp to the right return lane. Shooting the large ramp (45 entrance, 46 exit) lights lock; locks are made at the North Pole, and the creature \"CAN HOLD 1 BALL IN EACH HAND TO THROW\". Outputs 9 (right trap door) and 12 (left trap door) open the doors so a ball drops into a hand, and 13 swings both arms to throw the held balls. In the harness the ROM answered every 53 closure with 7; three ramp shots and VUK closures did not reach a lock, so the ROM's trap-door and throw sequence was not observed. The table opens trap 9 into the creature's left hand (player's right) and 12 into the right hand, and 13 throws both and closes the doors. Adjustment 51 set to NO disables the arms and the trap doors; Adjustment 52 sets the throw pulse.",
-         refs=(MANUAL, SCHEMATICS, SCRIPT, CORE, RUNTIME))
+         "A ball at the North Pole closes 53 and output 7 lifts it to the upper level ramp, which carries trap doors to the creature's hands and continues as the wire ramp to the right return lane. Shooting the large ramp (45 entrance, 46 exit) lights lock; locks are made at the North Pole, and the creature \"CAN HOLD 1 BALL IN EACH HAND TO THROW\". Outputs 9 (right trap door) and 12 (left trap door) open the doors so a ball drops into a hand, and 13 swings both arms to throw the held balls. In the harness four ramp shots made Creature 2 Ball ready. The next ball at 53 fired 12 and .5 s later 7, so it drops into the hand on the player's left; the ROM then served and launched a second ball and fired 13 half a second after the launch and again 2.4 s later. With LOCK LIT the next ball fired 9 and then 7, the display read BALL LOCKED, and 13 stayed off: that ball waits in the hand on the player's right. The third ball fired 7 with both doors shut, 13 threw the held ball .3 s later, and three more balls were served for CREATURE MULTIBALL, 5 BALL. One coil swings both arms through a link plate. The table opens trap 9 into the creature's left hand (player's right) and 12 into the right hand, and 13 throws both and closes the doors. Adjustment 51 set to NO disables the arms and the trap doors; Adjustment 52 sets the throw pulse.",
+         refs=(MANUAL, SCHEMATICS, SCRIPT, CORE, RUNTIME, THROW))
     mech("diverter", "Right orbit ball diverter", "diverter", [14], [54, 35, 36],
          "Output 14 moves the diverter under the ramps at the right orbit. In the harness one spin of the Ingolstadt spinner 54 fired 14. The table makes its diverter ramp collidable while 14 is on.")
     mech("laser-kick", "Left outlane Laser Kick", "kicker", [16], [37],
@@ -439,17 +428,17 @@ def build():
     mech("knocker", "Cabinet knocker", "other", [8], [], "Output 8 pulses the knocker in the cabinet; it has no playfield sensor or placement.")
     mech("lighting-control", "PPB bank selection and G.I. control", "other", [10, 11], [],
          "Relay 10 on the PPB switches drives 1-8 between the coil loads 1L-8L and the flasher loads 1R-8R (25-32). Relay 11 on the power supply board switches the G.I. supply; the table's G.I. is lit while 11 is off.")
-    mech("creature-head", "Creature head servo", "motorized", [], [],
+    mech("creature-head", "Creature head servo", "motorized", [37, 38, 44], [],
          "A servo motor turns the creature's head. It hangs off the Monster Head Motion Board (PN. 520-5113-00), of whose four servo outputs only #1 is used. "
          "The CPU clocks 8-bit command words to that board serially at 125 BPS with a transition-sensitive clock (four clock pulses per word) and an active-high enable, on the board's CN1-2, CN1-3 and CN1-4; "
          "each word triggers a pre-recorded routine stored in the board's micro-controller, so the CPU never positions the head itself. "
          "The servo pulse lasts 0.3 to 1.7 ms, repeats every 16.3 ms and centres the head at 1 ms. At power-up the board blinks its LED a few times and holds the servo centred until it receives a command code. "
          "The Creature Head Motion Test sends the routines from the service menu, and the manual says the motion should be the same as in game play. "
-         "In the harness, public outputs 37, 38 and 44 toggled at power-up in every run and around every command of that test, 44 rising before and falling after each burst while 37 and 38 toggled. "
-         "That pattern fits an enable with a clock and data pair, but no retained drawing connects the servo board to the CPU lines PinMAME publishes there, so the mechanism names no actuator. "
-         "The command codes and the routine each one plays are not documented, so PinMAME's state cannot yet be mapped to a head movement. No switch reports the head's position. "
+         "PinMAME publishes the clock at 37, the data at 38 and the enable at 44. The CPU ROM knows two words. $22 goes out at the start of each ball and at the first press of Start in the head test, $21 at power-up, at the end of a game, when the test is entered or left and at the second press; so $22 starts the head's movement and $21 ends it. "
+         "To drive the head from PinMAME, tell the words apart by the data line: at $21 it rises together with the first clock edge, at $22 one step later. "
+         "The shape of the movement is stored in the micro-controller on the servo board and no source describes it, so it belongs to the table. No switch reports the head's position. "
          "The retained table animates the head from its own timers (AnimateFranksHead), not from any PinMAME output.",
-         refs=(MANUAL, SCHEMATICS, SCRIPT, CORE, RUNTIME))
+         refs=(MANUAL, SCHEMATICS, SCRIPT, CORE, ROM, RUNTIME, THROW))
     relationships = flipper_column_relationships(flip_swno=(63, 64), matrix_ids={63: sw[63], 64: sw[64]}, refs=(CORE, RUNTIME))
     for n in range(25, 33):
         relationships.append({"id": f"relationship.mux-{n}", "kind": "relay_gated", "source": sol[10], "destination": sol[n], "provenance": prov(MANUAL, CORE, RUNTIME)})
@@ -464,8 +453,8 @@ def build():
         "controller": {"platform": "pinmame.dataeast", "hardware_generation": "0x8000", "inversion_applied_by_emulator": True},
         "coverage": {"status": "partial", "missing": MISSING + (["unresolved_conflicts"] if unresolved_conflicts({"conflicts": conflicts}) else []),
                      "dimensions": {"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
-                                    "physical_wiring": "validated", "mechanisms": "observed", "variant_coverage": "validated",
-                                    "recreation_knowledge": "validated", "runtime_observation": "observed", "causal_exercise": "observed",
+                                    "physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated",
+                                    "recreation_knowledge": "validated", "runtime_observation": "validated", "causal_exercise": "validated",
                                     "spatial_placement": "observed"}},
         "drivers": [{"id": n, "description": label, "year": year, "manufacturer": "Sega", "flags": 0,
                      **({"clone_of": "frankst"} if n != "frankst" else {}), "physical_compatibility": "identical",
@@ -477,7 +466,7 @@ def build():
         "mechanisms": mechanisms, "relationships": relationships, "sources": build_sources(),
         "conflicts": conflicts, "knowledge": {"path": KNOWLEDGE_PATH.relative_to(ROOT).as_posix(), "status": "complete"},
     }
-    return definition
+    return frankenstein_spatial.apply(definition, ROOT)
 
 
 def build_sources():
@@ -496,17 +485,20 @@ def build_sources():
         {"id": "pinmame.mary-shelley-s-frankenstein.catalog", "kind": "pinmame_catalog", "uri": "https://github.com/vpinball/pinmame", "revision": REV,
          "locator": "PinmameGetGames and degames.c frankst root plus clones frankstg and franksti", "license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
         {"id": MANUAL, **ipdb(MANUAL_NAME),
-         "locator": machine + " Manual pages 1-66; PDF 10 playfield overview and instruction card (printed 6), PDF 30 game adjustments (printed 26), PDF 33 head motion and laser kick tests (printed 29), PDF 34-41 switch, lamp and coil tables, drawings and tests (printed 30-37).",
+         "locator": machine + " Manual pages 1-66; PDF 10 playfield overview and instruction card (printed 6), PDF 30 game adjustments (printed 26), PDF 33 head motion and laser kick tests (printed 29), PDF 34-41 switch, lamp and coil tables, drawings and tests (printed 30-37), PDF 55 the playfield from below and PDF 57 the trough (printed 51 and 53).",
          **base, "excerpts": [
              checked_excerpt("switches.md", "PDF 34-35, printed 30-31, switch matrix chart and complete switch list"),
              checked_excerpt("lamps.md", "PDF 36-38, printed 32-34, lamp matrix chart, location list and lamp-test text"),
              checked_excerpt("coils.md", "PDF 38-41, printed 34-37, driver and flipper tables, location legend; schematics PDF 6-7 coil wiring"),
-             checked_excerpt("mechanisms.md", "PDF 10, printed 6, playfield overview callouts and instruction card; PDF 30, printed 26, game adjustments 43-99; PDF 33, printed 29, head motion and laser kick tests")]},
+             checked_excerpt("mechanisms.md", "PDF 10, printed 6, playfield overview callouts and instruction card; PDF 30, printed 26, game adjustments 43-99; PDF 33, printed 29, head motion and laser kick tests"),
+             checked_excerpt("cpu-jumper-j8.md", "PDF 2, the CPU Jumper Table")]},
         {"id": SCHEMATICS, **ipdb(SCHEMATICS_NAME),
          "locator": machine + " Schematics pages 67-93; PDF 4-9 cabinet, backbox, coil, special coil, switch and lamp wiring (printed 70-75), PDF 27 creature head servo board (printed 93).",
          **base, "excerpts": [
              checked_excerpt("matrix-sheets.md", "PDF 8-9, printed 74-75, switch and lamp wiring tables and connectors"),
              checked_excerpt("servo.md", "PDF 5 CPU CN1-CN3, PDF 27 servo board theory, PDF 4 shaker line"),
+             checked_excerpt("printer-port.md", "PDF 4, printed 70, printer board; PDF 12, printed 78, PIA 11B"),
+             checked_excerpt("cpu-jumper-j8.md", "PDF 12, printed 78, PIA 11B pin 9"),
              checked_excerpt("coils.md", "PDF 6-7, printed 72-73, coil and flashlamp wiring and special coil diagram")]},
         {"id": CHART, **ipdb(CHART_NAME),
          "locator": "One-page Tech Chart 820-6104-06 (driver table, switch and lamp matrix charts, fuse lists); " + machine,
@@ -525,7 +517,7 @@ def build_sources():
          "locator": "vpxtool git:v0.33.3; 888 payload files / 179,073,322 bytes; tools/build_external_evidence_manifest.py --game frankst sorts relative POSIX paths, records size/SHA256, canonical JSON plus LF; manifest files excluded from their own payload",
          "license": "NOASSERTION", "attribution": "Schreibi34 and Herweh; extraction by project contributors"},
         {"id": GEOMETRY, "kind": "human_review", "uri": "internal:tools/frankenstein_places.json", "sha256": sha(PLACES_PATH),
-         "locator": "build_frankenstein_places.py: script-linked object selection, stored centres and wall/ramp drag-point means; one recreation lineage, all positions observed; rejected helpers and omitted devices are listed.",
+         "locator": "build_frankenstein_places.py: script-linked object selection, stored centres and wall/ramp drag-point means. It selects the table objects that frankenstein_spatial.py compares with photographs and drawings, and lists the rejected helpers.",
          "license": "NOASSERTION", "attribution": "Primary curator; table geometry by the retained table's authors"},
         {"id": VPM_DE_LIBRARY_SOURCE, "kind": "vpx_script", "uri": VPM_DE_LIBRARY_URI, "sha256": VPM_DE_SHA256,
          "locator": "de.vbs lines 20-36 and vpmKeyDown/vpmKeyUp 66-114; retained machine-neutral library loaded by LoadVPM at script line 171",
@@ -533,6 +525,17 @@ def build_sources():
         {"id": RUNTIME, "kind": "runtime_scenario", "uri": "internal:" + RUNTIME_PATH.relative_to(ROOT).as_posix(), "sha256": sha(RUNTIME_PATH), "revision": REV,
          "locator": "Fresh-state frankst (USA CPU 1.03, display A1.03) ACTIVE SWITCH, SINGLE LAMP, COIL, CYCLING, SERVO and LASER KICK tests and a gameplay run; visually read DMD frames pinned to pixel digests in tools/seeds/sega/mary-shelley-s-frankenstein-1995-runtime-readings.json; raw runs, frames and NVRAM external under review-artifacts/" + KEY + "/final.",
          "license": "NOASSERTION", "attribution": "Primary curator; user-authorized existing ROM"},
+        {"id": THROW, "kind": "runtime_scenario", "uri": "internal:" + THROW_PATH.relative_to(ROOT).as_posix(), "sha256": sha(THROW_PATH), "revision": REV,
+         "locator": "Fresh-state frankst game with six balls and two coins: four ramp shots, both trap doors, the throws of Creature 2 Ball and five-ball play, and the servo words; visually read DMD frames pinned to pixel digests. Raw run, frames and NVRAM external under review-artifacts/" + KEY + "/creature-throw.",
+         "license": "NOASSERTION", "attribution": "Primary curator; user-authorized existing ROM"},
+        {"id": ROM, "kind": "rom_static_analysis", "uri": "external:vpinmame-roms/frankst.zip", "sha256": "aa00032c0fd0da8b602be523c0631a2a84da057858ea19a42edc5ec3b7e12287", "revision": "1.03",
+         "locator": "User-authorized read-only archive; franka.103, CRC32 a9aba9be, the CPU ROM of all three drivers. Addresses only.",
+         "license": "NOASSERTION", "attribution": "Sega Pinball game code; ROM bytes remain external",
+         "excerpts": [checked_excerpt("printer-port.md", "every store to port B of PIA 2 and the servo words"), checked_excerpt("cpu-jumper-j8.md", "every read of port A of PIA 2")]},
+        {"id": OWNERS, "kind": "human_review", "uri": f"external:pinmame-manuals/{frankenstein_spatial.PHOTOS.as_posix()}/manifest.json", "sha256": frankenstein_spatial.PHOTO_MANIFEST, "acquired_at": "2026-12-25T23:02:08Z",
+         "locator": "16 photographs from two Pinside forum topics and ten market listings of machines and bare boards; sources.json beside them gives the page and digest of each. The digest is the canonical manifest's.",
+         "license": "NOASSERTION", "rights": "Photographers retain copyright; images kept external", "attribution": "Pinside contributors",
+         "excerpts": [checked_excerpt("owner-photographs.md", "what the photographs show: illumination, flash lamps, diverter, raised lamps")]},
     ]
 
 
@@ -548,6 +551,10 @@ def verify_external():
 
         if build_runtime(Path(review_root)) != load_json(RUNTIME_PATH):
             raise ValueError("Frankenstein runtime evidence differs from the retained runs")
+        from build_frankenstein_throw import build as build_throw
+
+        if build_throw(Path(review_root)) != load_json(THROW_PATH):
+            raise ValueError("Frankenstein creature-throw evidence differs from the retained run")
     if vpx_root:
         from build_frankenstein_places import build as build_places
 
@@ -556,36 +563,20 @@ def verify_external():
             raise ValueError("Frankenstein placements differ from the retained extraction")
 
 
+def configured_root(name):
+    value = os.environ.get(name)
+    if value and not Path(value).is_dir():
+        raise ValueError(f"configured evidence root unavailable: {name}={value!r}")
+    return Path(value) if value else None
+
+
 def artifacts():
     definition = build()
-    places = load_json(PLACES_PATH)
-    count = sum(len(d.get("spatial", {}).get("placements", [])) for group in ("inputs", "outputs") for d in definition[group])
-    absent = [d["id"] for group in ("inputs", "outputs") for d in definition[group] if d.get("availability") in ("used", "unknown") and "spatial" not in d]
-    report = {
-        "format": "pinmame-spatial-blockers", "version": 1, "machine_id": KEY, "status": "partial",
-        "coordinate_convention": "x=0 left, x=1 right; y=0 rear, y=1 apron; x=raw_x/952, y=raw_y/2080. Six decimal places preserve deterministic table precision, not survey accuracy.",
-        "placement_count": count,
-        "source": {"table_sha256": places["table_sha256"], "extraction_manifest_sha256": places["manifest_sha256"]},
-        "placements": places["placements"], "omitted_spatial_key_devices": absent,
-        "blockers": [
-            {"id": "single-recreation-lineage", "severity": "major", "detail": "All table coordinates come from one recreation (Schreibi34 and Herweh's v1.2). No factory location drawing has been checked against them: the manual's coil, flash lamp and lamp location drawings exist but were not measured, so every placement stays observed."},
-            {"id": "missing-trough-and-vuk-entrance-geometry", "severity": "major", "detail": places["omitted"]},
-            {"id": "gi-socket-survey", "severity": "major", "detail": "The table supplies 22 G.I. lights under output 11, but the manual gives no complete G.I. socket list or string allocation; the physical G.I. total is not asserted."},
-            {"id": "flasher-insert-sockets", "severity": "minor", "detail": "Flasher placements are the table's playfield flash-lamp lights, one per socket; the driver table's backbox insert sockets have no playfield position."},
-        ],
-        "projection_notes": {
-            "solenoid.13": "The two creature-hand kickers stand for the arms the coil swings, not for the coil under the creature.",
-            "solenoid.14": "Mean of the diverter ramp's drag points: the diverter the coil moves, not the coil under the ramps.",
-            "solenoid.9": "The trap-door trigger in the upper level ramp, not the coil.",
-            "solenoid.12": "The trap-door trigger in the upper level ramp, not the coil.",
-            "lamp.40": "l40 sits at lamp 40's insert; the table binds it to 39 by TimerInterval.",
-        },
-        "rejected": places["rejected"],
-        "mechanical_anchors": places["mechanical_anchors"],
-    }
+    report = frankenstein_spatial.report(definition, ROOT)
     knowledge = (ROOT / "tools/frankenstein_knowledge.md").read_bytes()
     return [(DEFINITION_PATH, canonical_bytes(definition)), (SEED_PATH, canonical_bytes(definition)),
-            (KNOWLEDGE_PATH, knowledge), (SPATIAL_REPORT_PATH, canonical_bytes(report))]
+            (KNOWLEDGE_PATH, knowledge), (SPATIAL_REPORT_PATH, canonical_bytes(report)),
+            (SPATIAL_MARKDOWN_PATH, frankenstein_spatial.report_markdown(report).encode("utf-8"))]
 
 
 def main():
@@ -597,6 +588,7 @@ def main():
     args = parser.parse_args()
     root = args.repository_root.resolve()
     verify_external()
+    frankenstein_spatial.verify_external(ROOT, configured_root)
     existing = root / f"machines/author-ready/sega/{SLUG}.json"
     if existing.exists():
         raise ValueError(f"refusing to overwrite an existing author-ready Frankenstein artifact: {existing}")

@@ -61,8 +61,8 @@ class FrankensteinDefinitionTests(unittest.TestCase):
         self.assertEqual(set(range(1, 65)), set(self.lamps))
         self.assertEqual({30, 49, 50, 51, 52, 57, 58, 59, 60, 61},
                          {n for n in range(1, 65) if self.switches[n]["availability"] == "unused"})
-        self.assertEqual(set(range(39, 44)), {n for n, d in self.coils.items() if d["availability"] == "unknown"})
-        self.assertEqual({24, 32, *range(33, 37), *range(49, 65)}, {n for n, d in self.coils.items() if d["availability"] == "unused"})
+        self.assertFalse([d["id"] for group in (self.switches, self.coils, self.lamps) for d in group.values() if d["availability"] == "unknown"])
+        self.assertEqual({24, 32, *range(33, 37), *range(39, 44), *range(49, 65)}, {n for n, d in self.coils.items() if d["availability"] == "unused"})
         self.assertEqual({*range(1, 24), *range(25, 32), 37, 38, 44, *range(45, 49)}, {n for n, d in self.coils.items() if d["availability"] == "used"})
         self.assertEqual({*range(49, 55), *range(57, 63)}, {n for n, d in self.lamps.items() if d["availability"] == "unused"})
 
@@ -167,25 +167,29 @@ class FrankensteinDefinitionTests(unittest.TestCase):
         observations = self.runtime["observations"]["runs"]["gameplay"]["named_action_observations"]
         self.assertEqual({(45, 46), (47, 48)}, {tuple(o["held_synthetic_solenoid_addresses"]) for o in observations if "held_synthetic_solenoid_addresses" in o})
 
-    def test_printer_lines_are_used_only_where_the_rom_drives_them(self):
-        for n in range(37, 45):
-            coil = self.coils[n]
-            driven = n in (37, 38, 44)
-            self.assertEqual(("virtual", "used" if driven else "unknown", "observed"),
-                             (coil["kind"], coil["availability"], coil["provenance"]["status"]), n)
-            self.assertIn("printer is an option", coil["physical"]["notes"])
-            self.assertEqual("virtual", coil["spatial"]["reason"])
-            if not driven:
-                self.assertIn("non-observation is not proof of non-use", coil["physical"]["notes"])
-        self.assertIn("CN3 pin 9", self.coils[37]["physical"]["notes"])
-        self.assertIn("elides bits 3-6", self.coils[40]["physical"]["notes"])
-        for n in (37, 38, 44):
-            self.assertIn("SERVO TEST", self.coils[n]["physical"]["notes"])
-        for n in (37, 38, 44):
-            self.assertIn("not settled", self.coils[n]["physical"]["notes"])
-        for run in self.runtime["observations"]["runs"].values():
+    def test_port_lines_split_into_servo_signals_and_an_optional_printer(self):
+        pins = {37: 9, 38: 8, 39: 7, 40: 5, 41: 4, 42: 3, 43: 2, 44: 1}
+        for n, pin in pins.items():
+            coil, notes = self.coils[n], self.coils[n]["physical"]["notes"]
+            self.assertIn(f"CN3 pin {pin},", notes)
+            self.assertEqual("validated", coil["provenance"]["status"])
+            self.assertIn(curator.ROM, coil["provenance"]["source_refs"])
+            if n in (37, 38, 44):
+                self.assertEqual(("virtual", "used", "virtual"), (coil["kind"], coil["availability"], coil["spatial"]["reason"]))
+            else:
+                self.assertEqual(("virtual", "unused", "unused"), (coil["kind"], coil["availability"], coil["spatial"]["reason"]))
+                self.assertIn("The state stays 0", notes)
+        for n, signal in ((37, "clock"), (38, "data"), (44, "enable")):
+            self.assertIn(f"This is the {signal} line", self.coils[n]["physical"]["notes"])
+        for run in (*self.runtime["observations"]["runs"].values(), {"solenoid_addresses_seen": load_json(curator.THROW_PATH)["runtime"]["observations"]["solenoid_addresses_seen"]}):
             self.assertTrue({37, 38, 44} <= set(run["solenoid_addresses_seen"]))
-        self.assertFalse(set(range(39, 44)) & set(self.runtime["observations"]["solenoid_addresses_seen"]))
+            self.assertFalse(set(range(39, 44)) & set(run["solenoid_addresses_seen"]))
+
+    def test_cpu_jumper_is_fitted_and_selects_nothing(self):
+        jumper = next(d for d in self.definition["inputs"] if d["binding"]["group"] == "pinmame.input.dip")
+        self.assertEqual(("used", "validated"), (jumper["availability"], jumper["provenance"]["status"]))
+        for text in ("J8", "reads 0", "never tests the bit"):
+            self.assertIn(text, jumper["physical"]["notes"])
 
     def test_mechanisms_own_the_right_devices(self):
         mech = {m["id"]: m for m in self.definition["mechanisms"]}
@@ -200,12 +204,13 @@ class FrankensteinDefinitionTests(unittest.TestCase):
         self.assertEqual(([sol[16]], [ids[37]]), (mech["mech.laser-kick"]["actuators"], mech["mech.laser-kick"]["sensors"]))
         self.assertEqual(([sol[4]], [ids[32]]), (mech["mech.lower-scoop"]["actuators"], mech["mech.lower-scoop"]["sensors"]))
         self.assertEqual(([sol[5]], [ids[31]]), (mech["mech.upper-scoop"]["actuators"], mech["mech.upper-scoop"]["sensors"]))
-        # The head servo board's link to the CPU lines PinMAME publishes is not drawn, so it names no actuator.
+        for text in ("fired 12 and .5 s later 7", "fired 9 and then 7", "7 with both doors shut"):
+            self.assertIn(text, mech["mech.north-pole"]["behavior"])
         head = mech["mech.creature-head"]
-        self.assertEqual(("motorized", [], []), (head["kind"], head["actuators"], head["sensors"]))
-        for text in ("520-5113-00", "only #1 is used", "125 BPS", "pre-recorded routine", "AnimateFranksHead", "not documented"):
+        self.assertEqual(("motorized", [sol[37], sol[38], sol[44]], []), (head["kind"], head["actuators"], head["sensors"]))
+        for text in ("520-5113-00", "only #1 is used", "125 BPS", "pre-recorded routine", "AnimateFranksHead", "$22 starts the head's movement and $21 ends it"):
             self.assertIn(text, head["behavior"])
-        self.assertEqual("observed", self.definition["coverage"]["dimensions"]["mechanisms"])
+        self.assertEqual("validated", self.definition["coverage"]["dimensions"]["mechanisms"])
         pulses = {(r["source"], r["destination"]) for r in self.definition["relationships"] if r["kind"] == "pulse"}
         self.assertEqual({(ids[s], sol[o]) for s, o in ((41, 17), (42, 18), (43, 19), (44, 20), (47, 21), (48, 22))}, pulses)
         gated = {r["destination"] for r in self.definition["relationships"] if r["kind"] == "relay_gated"}
@@ -233,44 +238,51 @@ class FrankensteinDefinitionTests(unittest.TestCase):
         self.assertEqual({"north-pole-vuk-53-closed": [7], "ice-cave-eject-55-closed": [6], "upper-scoop-31-closed": [5],
                           "lower-scoop-32-closed": [4], "shooter-lane-16-closed": [3]}, kick)
 
-    def test_placements_are_observed_with_explicit_omissions(self):
+    def test_every_used_part_is_placed_and_the_unconfirmed_ones_are_named(self):
         report = load_json(curator.SPATIAL_REPORT_PATH)
-        for n in range(9, 15):
-            self.assertNotIn("spatial", self.switches[n])
-            self.assertIn(self.switches[n]["id"], report["omitted_spatial_key_devices"])
-        for n in (31, 32):
-            self.assertNotIn("spatial", self.lamps[n])
-            self.assertIn(self.lamps[n]["id"], report["omitted_spatial_key_devices"])
-        statuses = {}
-        for group in (self.switches, self.coils, self.lamps):
-            for item in group.values():
-                for placement in item.get("spatial", {}).get("placements", []):
-                    statuses[placement["provenance"]["status"]] = statuses.get(placement["provenance"]["status"], 0) + 1
-                    self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1)
-        self.assertEqual({"observed": 146}, statuses)
-        self.assertEqual(146, report["placement_count"])
-        self.assertEqual(22, len(self.coils[11]["spatial"]["placements"]))
-        self.assertEqual(2, len(self.coils[13]["spatial"]["placements"]))
+        every = [(d, p) for group in (self.switches, self.coils, self.lamps) for d in group.values() for p in d["spatial"].get("placements", [])]
+        ids = [p["id"] for _, p in every]
+        self.assertEqual(163, len(ids))
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue(all(0 <= p["x"] <= 1 and 0 <= p["y"] <= 1 for _, p in every))
+        observed = {p["id"] for _, p in every if p["provenance"]["status"] == "observed"}
+        self.assertEqual((21, 163), (len(observed), report["placement_count"]))
+        self.assertEqual(observed, {row["placement_id"] for row in report["unresolved"]})
+        self.assertTrue(all(row["reason"] and row["resolution_path"] for row in report["unresolved"]))
+        for group, addresses in ((self.switches, {*range(9, 15)}), (self.lamps, {29, 30, 31, 32, 48, 56}), (self.coils, {1, 15, 26, 28, 30})):
+            self.assertEqual(addresses, {n for n, d in group.items() if d["spatial"]["status"] == "observed"})
+        self.assertEqual([32, 1, 1, 4, 1, 2, 1, 4, 2, 3, 3], [len(self.coils[n]["spatial"]["placements"]) for n in (11, 13, 14, 15, 25, 26, 27, 28, 29, 30, 31)])
+        trough = [self.switches[n]["spatial"]["placements"][0] for n in range(9, 15)]
+        self.assertEqual(sorted(p["x"] for p in trough), [p["x"] for p in trough])
         # Output 9 opens the trap door on the player's right; 12 the one on the left.
         self.assertGreater(self.coils[9]["spatial"]["placements"][0]["x"], 0.5)
         self.assertLess(self.coils[12]["spatial"]["placements"][0]["x"], 0.5)
         self.assertIn("player's right", self.coils[9]["physical"]["notes"])
-        placement = self.lamps[40]["spatial"]["placements"][0]
-        self.assertNotIn(curator.SCRIPT, placement["provenance"]["source_refs"])
         self.assertNotIn(curator.SCRIPT, self.lamps[40]["provenance"]["source_refs"])
         self.assertIn("TimerInterval 39", self.lamps[40]["physical"]["notes"])
-        self.assertEqual(1, len(self.lamps[39]["spatial"]["placements"]))
         for n in (8, 10):
             self.assertEqual("cabinet_or_service", self.coils[n]["spatial"]["reason"])
-        self.assertEqual({"solenoid.9", "solenoid.12", "solenoid.13", "solenoid.14", "lamp.40"}, set(report["projection_notes"]))
-        self.assertEqual({"single-recreation-lineage", "missing-trough-and-vuk-entrance-geometry", "gi-socket-survey", "flasher-insert-sockets"},
-                         {b["id"] for b in report["blockers"]})
+
+    def test_given_up_placement_ids_are_not_used_again(self):
+        ids = {p["id"] for group in (self.switches, self.coils, self.lamps) for d in group.values() for p in d["spatial"].get("placements", [])}
+        for gone in ("coil.creature-arms-throw.effect.1", "coil.creature-arms-throw.effect.2", "coil.laser-kick-kickback.effect.1", "coil.right-orbit-ball-diverter.effect.1",
+                     "coil.geneva-lower-scoop-kick-big.effect.1", "coil.sarcophagus-upper-scoop-kick-big.effect.1", "switch.sarcophagus-upper-scoop.sensor.1", "switch.geneva-lower-scoop.sensor.1",
+                     "flasher.flasher-4r-pop-bumpers.emitter.3", "flasher.flasher-4r-pop-bumpers.emitter.4", "flasher.flasher-5r-by-spinner.emitter.2", "flasher.flasher-6r-upper-left-corner.emitter.3", "lamp.vuk-entrance-middle.emitter.1"):
+            self.assertNotIn(gone, ids)
+        self.assertIn("rests on one drawing alone", self.coils[16]["physical"]["notes"])
+        self.assertIn("rests on one factory drawing alone", curator.SPATIAL_MARKDOWN_PATH.read_text(encoding="utf-8"))
+
+    def test_spatial_report_refuses_a_machine_that_is_not_partial(self):
+        promoted = copy.deepcopy(self.definition)
+        promoted["coverage"].update(status="author_ready", missing=[])
+        with self.assertRaisesRegex(RuntimeError, "keep this machine partial"):
+            curator.frankenstein_spatial.report(promoted, ROOT)
 
     def test_no_sibling_record_leak_and_precise_partial_dimensions(self):
         text = curator.DEFINITION_PATH.read_text(encoding="utf-8")
         for sibling in ("batman", "Batman", "baywatch", "Baywatch", "Batcave"):
             self.assertNotIn(sibling, text)
-        self.assertEqual(["input_semantics", "output_semantics", "mechanism_behavior", "spatial_placement"], self.definition["coverage"]["missing"])
+        self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
         self.assertEqual([], self.definition["conflicts"])
         self.assertEqual("partial", self.definition["coverage"]["status"])
         self.assertTrue(curator.DEFINITION_PATH.parent.name == "sega" and "partial" in curator.DEFINITION_PATH.parts)
@@ -360,6 +372,27 @@ class FrankensteinRetainedEvidenceTests(unittest.TestCase):
     def test_raw_runtime_manifest_frame_readings_and_checkpoints_recompute(self):
         from build_frankenstein_runtime import build
         self.assertEqual(load_json(RUNTIME), build(self.root("PINMAME_REVIEW_ARTIFACTS_ROOT")))
+
+    def test_retained_pictures_and_table_match_the_spatial_module(self):
+        for name in ("PINMAME_MANUALS_ROOT", "PINMAME_VPX_SOURCES_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT"):
+            self.root(name)
+        curator.frankenstein_spatial.verify_external(ROOT, curator.configured_root)
+
+    def test_creature_throw_recomputes_and_refuses_another_order(self):
+        import build_frankenstein_throw as builder
+        review = self.root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+        self.assertEqual(load_json(curator.THROW_PATH), builder.build(review))
+        original = builder.verified_run
+
+        def silent(root):
+            seed, runs, folder, run = original(root)
+            run = copy.deepcopy(run)
+            run["events"] = [e for e in run["events"] if not (e["event"] == "solenoid" and e["number"] == 12)]
+            return seed, runs, folder, run
+
+        with patch.object(builder, "verified_run", silent):
+            with self.assertRaisesRegex(ValueError, "no longer answers as recorded: first ball"):
+                builder.build(review)
 
     def test_runtime_builder_refuses_changed_runs_scenarios_and_claims(self):
         import build_frankenstein_runtime as builder
