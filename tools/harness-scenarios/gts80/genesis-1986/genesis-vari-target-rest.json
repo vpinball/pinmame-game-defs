@@ -1,0 +1,249 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "genesis",
+  "notes": "Fresh empty NVRAM, PinMAME's default option switches, binary output mode, HandleMechanics 0, no keyboard; matrix numbers are driven directly. The vari-target's wiper stands on contact 1 at rest, as the factory matrix draws it: 40 is closed from before power-up, opens when the target leaves and closes when it is back. One short push to contact 2, one to contact 4 and one full stroke.",
+  "initial_switches": [
+    {
+      "switch": 74,
+      "state": 1
+    },
+    {
+      "switch": 40,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "001 boot with both balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 left coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "003 start one player"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 1,
+      "label": "004 ball 1 leaves the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "005 pop bumper with the vari-target at rest"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 0.03,
+      "label": "006 push to contact 2: leaves 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "007 push to contact 2: stops on 50"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "008 push to contact 2: release coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "009 push to contact 2: leaves 50 on the way back"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 5,
+      "label": "010 push to contact 2: at rest on 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 0.03,
+      "label": "011 push to contact 4: leaves 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "012 push to contact 4: over 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "013 push to contact 4: leaves 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "014 push to contact 4: stops on 60"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "015 push to contact 4: release coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "016 push to contact 4: leaves 60 on the way back"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "017 push to contact 4: back over 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "018 push to contact 4: leaves 50 on the way back"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 5,
+      "label": "019 push to contact 4: at rest on 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 0.03,
+      "label": "020 full stroke: leaves 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "021 full stroke: over 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "022 full stroke: leaves 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "023 full stroke: over 60"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "024 full stroke: leaves 60"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "025 full stroke: stops on 70"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "026 full stroke: release coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "027 full stroke: leaves 70 on the way back"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "028 full stroke: back over 60"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "029 full stroke: leaves 60 on the way back"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "030 full stroke: back over 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "031 full stroke: leaves 50 on the way back"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 5,
+      "label": "032 full stroke: at rest on 40"
+    }
+  ]
+}

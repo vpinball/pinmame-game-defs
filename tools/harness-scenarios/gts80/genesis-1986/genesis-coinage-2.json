@@ -1,0 +1,47 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "genesis",
+  "notes": "Coins under chosen option switches: run with tools/frontier_dip_harness.py and --dip-bank 0=0x02 --dip-bank 1=0xC8 --dip-bank 2=0x01 --dip-bank 3=0xDF, which turns on S2, S12, S17 and, for 20 credits at most, S15 and S16, and turns S30 and the other switches of the first three banks off. Fresh empty NVRAM, binary output mode, HandleMechanics 0.",
+  "initial_switches": [
+    {
+      "switch": 74,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "001 boot with both balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "002 left coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "003 right coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "004 center coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "005 center coin 2"
+    }
+  ]
+}

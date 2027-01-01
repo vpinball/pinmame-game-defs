@@ -1,0 +1,448 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "genesis",
+  "notes": "Fresh empty NVRAM, PinMAME's default option switches, binary output mode, HandleMechanics 0, no keyboard; matrix numbers are driven directly. Completes the four body parts, lights the Lifeforce lamp and drives the vari-target home under it. The target's four positions close in turn; the last one stays closed until the ROM fires the release coil, solenoid 1.",
+  "initial_switches": [
+    {
+      "switch": 74,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "001 boot with both balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 left coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "003 start one player"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 1,
+      "label": "004 ball 1 leaves the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "005 side lane 1: BRAIN letter"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "006 side lane 2: BRAIN letter"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "007 side lane 3: BRAIN letter"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "008 side lane 4: BRAIN letter"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "009 side lane 5: BRAIN letter"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "010 stroke without Lifeforce: vari-target reaches 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "011 stroke without Lifeforce: vari-target leaves 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "012 stroke without Lifeforce: vari-target reaches 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "013 stroke without Lifeforce: vari-target leaves 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "014 stroke without Lifeforce: vari-target reaches 60"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "015 stroke without Lifeforce: vari-target leaves 60"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "016 stroke without Lifeforce: vari-target at the end, 70"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "017 stroke without Lifeforce: release coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 0,
+      "settle_s": 4,
+      "label": "018 stroke without Lifeforce: vari-target returns"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "019 top rollovers, round 1: 42"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "020 top rollovers, round 1: 52"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "021 top rollovers, round 1: 62"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "022 top rollovers, round 2: 42"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "023 top rollovers, round 2: 52"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "024 top rollovers, round 2: 62"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "025 top rollovers, round 3: 42"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "026 top rollovers, round 3: 52"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "027 top rollovers, round 3: 62"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "028 top rollovers, round 4: 42"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "029 top rollovers, round 4: 52"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "030 top rollovers, round 4: 62"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "031 BODY is complete"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 6,
+      "label": "032 ball in the top left hole 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "033 top left hole 1: other ball meets a pop bumper"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 2,
+      "label": "034 top left hole empty 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 6,
+      "label": "035 ball in the top left hole 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "036 top left hole 2: other ball meets a pop bumper"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 2,
+      "label": "037 top left hole empty 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 6,
+      "label": "038 ball in the top left hole 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "039 top left hole 3: other ball meets a pop bumper"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 2,
+      "label": "040 top left hole empty 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 1,
+      "settle_s": 6,
+      "label": "041 ball in the top right kicker 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "042 top right kicker 1: other ball meets a pop bumper"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 0,
+      "settle_s": 2,
+      "label": "043 top right kicker empty 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 1,
+      "settle_s": 6,
+      "label": "044 ball in the top right kicker 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "045 top right kicker 2: other ball meets a pop bumper"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 0,
+      "settle_s": 2,
+      "label": "046 top right kicker empty 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 1,
+      "settle_s": 6,
+      "label": "047 ball in the top right kicker 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "048 top right kicker 3: other ball meets a pop bumper"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 0,
+      "settle_s": 2,
+      "label": "049 top right kicker empty 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 1,
+      "settle_s": 6,
+      "label": "050 ball in the top right kicker 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "051 top right kicker 4: other ball meets a pop bumper"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 0,
+      "settle_s": 2,
+      "label": "052 top right kicker empty 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "053 all four parts are complete"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "054 stroke under Lifeforce: vari-target reaches 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "055 stroke under Lifeforce: vari-target leaves 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "056 stroke under Lifeforce: vari-target reaches 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "057 stroke under Lifeforce: vari-target leaves 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "058 stroke under Lifeforce: vari-target reaches 60"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "059 stroke under Lifeforce: vari-target leaves 60"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "060 stroke under Lifeforce: vari-target at the end, 70"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "061 stroke under Lifeforce: release coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 0,
+      "settle_s": 30,
+      "label": "062 stroke under Lifeforce: vari-target returns"
+    }
+  ]
+}

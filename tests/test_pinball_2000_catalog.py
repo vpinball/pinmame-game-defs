@@ -148,13 +148,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 				# Six Million Dollar Man moved from partial to author_ready.
 				# Pinball Magic moved from partial to author_ready.
 		# Jokerz! moved from partial to author_ready.
-				"author_ready_count": 117,
+				# Genesis moved from partial to author_ready.
+				"author_ready_count": 118,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
 				# World Poker Tour's likewise.
-				"partial_count": 702,
+				# Genesis moved from partial to author_ready.
+				"partial_count": 701,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

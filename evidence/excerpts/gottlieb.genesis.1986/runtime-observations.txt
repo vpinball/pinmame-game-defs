@@ -34,7 +34,4 @@ Run 2: Gameplay Causality Probe
 - Tilt (57) drops Sol 10, raises L01 / Sol 11 (Tilt Relay), and displays TILT.
 - Solenoid 3 never fired in gameplay (only swept in Step 17 self-test).
 
-Sound ROM static opcode scan (genesis.zip):
-- GTS80BS1 maps s80bs1_sound_input_r (DIPs 33, 37-42 + speech DRQ bit 7) only at Y-CPU $6000 (gts80s.c:999).
-- Scanning common 6502 absolute/indexed read opcodes finds 0 reads of $6000 in drom1.snd and yrom1.snd.
-- yrom2.snd reads $6000 at 0xe0e0 (BIT $6000; BVS +3 -> tests bit 6 = inverse of DIP 33 sound test) and at 0xe115 and 0xe7fc (LDA $6000; AND #$80 -> tests bit 7 = speech DRQ). DIPs 34-36 have no PinMAME read path on GTS80BS1; DIPs 37-42 are wired into s80bs1_sound_input_r bits 0-5 and remain unknown without the factory sound-board parts list.
+The sound ROM scan that stood here is now sound-dip-scan.txt.

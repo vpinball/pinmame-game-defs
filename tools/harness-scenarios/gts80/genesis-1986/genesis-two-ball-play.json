@@ -1,0 +1,296 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "genesis",
+  "notes": "Fresh empty NVRAM, PinMAME's default option switches, binary output mode, HandleMechanics 0, no keyboard; matrix numbers are driven directly. Two-ball play: a ball comes to rest in the top left hole before and after a body part is complete, and on ball 2 in the top right kicker. Each ball is taken out of its hole when the ROM fires the coil.",
+  "initial_switches": [
+    {
+      "switch": 74,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "001 boot with both balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 left coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "003 start one player"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 1,
+      "label": "004 ball 1 leaves the trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "005 no part complete: ball in the top left hole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "006 no part complete: top left hole coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 3,
+      "label": "007 no part complete: hole empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "008 side lane 1: BRAIN letter"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "009 side lane 2: BRAIN letter"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "010 side lane 3: BRAIN letter"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "011 side lane 4: BRAIN letter"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "012 side lane 5: BRAIN letter"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "013 BRAIN complete: ball in the top left hole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        14
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "014 BRAIN complete: second ball is released"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "015 BRAIN complete: first ball still rests in the hole"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.1,
+      "label": "016 second ball meets a pop bumper"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "017 top left hole coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 4,
+      "label": "018 top left hole empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "019 two-ball play: pop bumper 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "020 two-ball play: pop bumper 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "021 two-ball play: pop bumper 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "022 first ball drains"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "023 outhole coil fires for the first ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 0,
+      "settle_s": 8,
+      "label": "024 first ball is in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "025 one ball left: pop bumper"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "026 last ball drains"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "027 outhole coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "028 last ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 1,
+      "settle_s": 8,
+      "label": "029 both balls are in the trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 2,
+      "label": "030 ball 2 leaves the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "031 ball 2, side lane 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "032 ball 2, side lane 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "033 ball 2, side lane 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "034 ball 2, side lane 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "035 ball 2, side lane 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "036 ball 2: ball in the top right kicker"
+    },
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "037 ball 2: it rests there"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 5,
+      "label": "038 ball 2: pop bumper"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 0,
+      "settle_s": 3,
+      "label": "039 ball 2: top right kicker empty"
+    }
+  ]
+}

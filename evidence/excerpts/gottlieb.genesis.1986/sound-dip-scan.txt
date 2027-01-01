@@ -1,0 +1,19 @@
+Genesis sound-board DIP inputs: static scan of the Y-CPU sound ROMs
+
+Retained at external:pinmame-review-artifacts/gottlieb.genesis.1986/sound-dip-scan-20270101
+94001d2c7be140bb3b3e08c687f89378339b88ae1a162726caf125c17131fa65  scan_sound_dip_port.py
+c6fc95ffc931bf328afe4c8804bee26ee913bb106bd8498ab46822cf29d22a02  scan-output.json
+24c9d3ba8231a2beed158cc2db9bf06ff3af2dec484e3ec7b7b28c901c9af563  analysis.txt
+
+Analysis (analysis.txt, verbatim):
+
+    Genesis Y-CPU sound ROMs (genesis.zip yrom1.snd, CRC 4869b0ec, at $E000, and yrom2.snd, CRC 0528c024, at $C000) against the PinMAME DIP port.
+
+    PinMAME 46e1a01a maps s80bs1_sound_input_r only at Y-CPU address $6000. Bits 0-3 are inputs 37-40, bits 4 and 5 inputs 41 and 42, bit 6 the
+    reverse of input 33, bit 7 the speech chip's request. Inputs 34-36 have no read path at all. The D-CPU has no such port.
+    scan_sound_dip_port.py finds three reads of $6000, all in yrom2.snd:
+    - 0xc0e0 BIT $6000; BVS +3: tests bit 6 (and the instruction's N flag, bit 7, is not used), so it looks at input 33;
+    - 0xc115 LDA $6000; AND #$80; BEQ back: waits for bit 7;
+    - 0xc7fc LDA $6000; AND #$80; BNE +1; RTS: tests bit 7.
+    It finds no indexed read that reaches $6000 and no high byte $5F or $60 stored to the zero page, so there is no pointer to the port.
+    No instruction looks at bits 0-5, so nothing consumes inputs 37-42.

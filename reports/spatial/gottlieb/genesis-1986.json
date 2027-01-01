@@ -1,77 +1,4901 @@
 {
-  "blockers": [
-    "No factory instruction manual or playboard location drawing for Genesis (#705) is retained (Gottlieb manuals are absent from open archives and Cloudflare-gated on pintech.app and pinside.com), so no drawing callout check can validate table placements.",
-    "Trough switch 74 and flipper lane-change switch 75 have no dedicated VPX objects (the table uses cvpmBallStack and sets Switch(75) in SolLFlipper/SolRFlipper), so both omit spatial placements.",
-    "GI 0 (playboard illumination via Tilt Relay T) has no factory socket list and the VPX GI objects are render helpers, so GI 0 omits spatial placements.",
-    "The 17 body-part letter lamps (L28-L44: A-R-M-S, B-R-A-I-N, B-O-D-Y, L-E-G-S) are bound in the retained VPX table only to upright Flasher decal sprites at y=414.09, which are not sockets (excluded per docs/SPATIAL.md); all 17 omit spatial placements until the factory manual locates them.",
-    "No insert light or Regenerator lamp in the retained VPX table models a bulb mesh; insert lamps are projected onto insert centers (l20a-l23a render doubles collapsed; l25F/l25F2-l27f/l27F2 glow helpers excluded), mid-playfield Regenerator lamps L15/L17 and L16/L18 are co-located light pairs at y~0.515, and ramp flashers on Solenoids 4 and 7 are taken from script-bound lights fl2/fl3 and fr2/fr3, all remaining observed.",
-    "Coil placements (Solenoids 1, 2, 5, 6, 9 and Lamp 14 Ball Release) are effect anchors on their mechanism objects rather than measured coil centers.",
-    "Solenoid 3, complement lamp drivers 48-50, and 32 unmapped switch matrix addresses remain unknown pending the factory manual."
-  ],
-  "coordinate_space": {
-    "bounds": {
+  "coordinate_convention": {
+    "precision": "table objects six decimals, register measurements three",
+    "source_bounds": {
       "bottom": 1974.0,
       "left": 0.0,
       "right": 952.0,
       "top": 0.0
     },
-    "formula": "x_norm = x / 952.0; y_norm = y / 1974.0 (rounded to 6 decimal places)",
-    "source": "vpx-sources/gottlieb/genesis-1986/extracted-vpxtool/gamedata.json"
+    "space": "playfield",
+    "x": "x/952.0; 0=left, 1=right",
+    "y": "y/1974.0; 0=rear/backglass, 1=apron/player"
   },
-  "format": "pinmame-spatial-blockers",
-  "located_observations": 65,
-  "machine_id": "gottlieb.genesis.1986",
-  "missing_spatial_ids": [
-    "switch.trough-ball-2",
-    "switch.flipper-lane-change",
-    "lamp.arms-a",
-    "lamp.arms-r",
-    "lamp.arms-m",
-    "lamp.arms-s",
-    "lamp.brain-b",
-    "lamp.brain-r",
-    "lamp.brain-a",
-    "lamp.brain-i",
-    "lamp.brain-n",
-    "lamp.body-b",
-    "lamp.body-o",
-    "lamp.body-d",
-    "lamp.body-y",
-    "lamp.legs-l",
-    "lamp.legs-e",
-    "lamp.legs-g",
-    "lamp.legs-s",
-    "gi.playboard-illumination"
-  ],
-  "promotion_decision": "remain_partial",
-  "retained_artifacts": [
+  "counts": {
+    "lamp": 23,
+    "solenoid": 7,
+    "switch": 23
+  },
+  "extraction": {
+    "byte_count": 133085824,
+    "file_count": 1663,
+    "manifest_algorithm": "tools/build_external_evidence_manifest.py canonical sorted POSIX path/size/SHA256 entries, compact sorted-key JSON plus LF; exclude only manifest.json/manifest.sha256",
+    "manifest_sha256": "2a25a32413a9cd5178f65e6b7aeec0dee9873204d48d08d3d656ec706b9b5e15",
+    "path": "gottlieb/genesis-1986/extracted-vpxtool"
+  },
+  "extrapolations": [
     {
-      "environment": "PINMAME_VPX_SOURCES_ROOT",
-      "relative_path": "gottlieb/genesis-1986/source/Genesis (Gottlieb 1986) 1.0.vpx",
-      "role": "retained_vpx_table",
-      "sha256": "100bd3b4f600b0bf905310fd499a94d751defdb361b245e09c483fb3d6f686fb"
-    },
-    {
-      "directory_manifest": true,
-      "environment": "PINMAME_VPX_SOURCES_ROOT",
-      "relative_path": "gottlieb/genesis-1986/extracted-vpxtool",
-      "role": "vpxtool_extraction",
-      "sha256": "2a25a32413a9cd5178f65e6b7aeec0dee9873204d48d08d3d656ec706b9b5e15"
-    },
-    {
-      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
-      "relative_path": "genesis-1986/ipdb-996.html",
-      "role": "ipdb_wayback_capture",
-      "sha256": "d6618618711b0243e4a4924e2126be0b5fb844750f3e6aeab78bcab35ce846a1"
-    },
-    {
-      "environment": "PINMAME_REVIEW_ARTIFACTS_ROOT",
-      "relative_path": "vpm-script-libs/sys80.vbs",
-      "role": "vpm_platform_library",
-      "sha256": "5e14a206222039389c220aac40bf410e35fd7c730786bb6686d1b8ab6494de8c"
+      "disagreement": 0.0094,
+      "pages": {
+        "underside-b": {
+          "beyond_hull": 0.0465,
+          "held_out": 2,
+          "hold_out_distance": 0.11,
+          "worst_held_out_error": 0.0091
+        },
+        "underside-c": {
+          "beyond_hull": 0.0,
+          "leave_one_out_max": 0.0056
+        }
+      },
+      "placement_id": "switch.tilt.playboard-contact"
     }
   ],
-  "source_seed_sha256": "c66f15fb3f96b3a5f97b3917a4903b8a02ad7781857ac4d7ddd5bbd1139736c0",
-  "validated_placements": 0,
+  "format": "pinmame-spatial-audit",
+  "general_illumination": [
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.top-1",
+      "position": "gi-hole-top-1",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.38,
+      "y": 0.104
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.top-2",
+      "position": "gi-hole-top-2",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.461,
+      "y": 0.097
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.top-3",
+      "position": "gi-hole-top-3",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.541,
+      "y": 0.091
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.top-4",
+      "position": "gi-hole-top-4",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.622,
+      "y": 0.084
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.behind-bumpers",
+      "position": "gi-hole-behind-bumpers",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.327,
+      "y": 0.153
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.right-side",
+      "position": "gi-hole-right-side",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.858,
+      "y": 0.235
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.below-bumpers",
+      "position": "gi-hole-below-bumpers",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.547,
+      "y": 0.383
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.above-right-target",
+      "position": "gi-hole-above-right-target",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.845,
+      "y": 0.473
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.above-left-target",
+      "position": "gi-hole-above-left-target",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.062,
+      "y": 0.479
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.left-kicking-rubber",
+      "position": "gi-hole-left-kicking-rubber",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.18,
+      "y": 0.686
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.right-kicking-rubber",
+      "position": "gi-hole-right-kicking-rubber",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.728,
+      "y": 0.686
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.left-target-corner",
+      "position": "left-target-corner",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.046,
+      "y": 0.531
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.right-target-corner",
+      "position": "right-target-corner",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.852,
+      "y": 0.532
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.bumper-top-left",
+      "position": "bumper-top-left",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.515,
+      "y": 0.203
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.bumper-top-right",
+      "position": "bumper-top-right",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.734,
+      "y": 0.184
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.bumper-bottom-left",
+      "position": "bumper-bottom-left",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.439,
+      "y": 0.302
+    },
+    {
+      "address": 0,
+      "device_id": "gi.playboard-illumination",
+      "group": "gi",
+      "placement_id": "gi.playboard-illumination.bumper-bottom-right",
+      "position": "bumper-bottom-right",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.66,
+      "y": 0.286
+    }
+  ],
+  "machine_id": "gottlieb.genesis.1986",
+  "not_applicable": {
+    "coil.knocker": "cabinet_or_service",
+    "coil.unknown-solenoid-3": "unused",
+    "control_signal.sound-command-bit-16": "internal_nonvisual",
+    "dip.cpu-1": "dip_switch",
+    "dip.cpu-10": "dip_switch",
+    "dip.cpu-11": "dip_switch",
+    "dip.cpu-12": "dip_switch",
+    "dip.cpu-13": "dip_switch",
+    "dip.cpu-14": "dip_switch",
+    "dip.cpu-15": "dip_switch",
+    "dip.cpu-16": "dip_switch",
+    "dip.cpu-17": "dip_switch",
+    "dip.cpu-18": "dip_switch",
+    "dip.cpu-19": "dip_switch",
+    "dip.cpu-2": "dip_switch",
+    "dip.cpu-20": "dip_switch",
+    "dip.cpu-21": "dip_switch",
+    "dip.cpu-22": "dip_switch",
+    "dip.cpu-23": "dip_switch",
+    "dip.cpu-24": "dip_switch",
+    "dip.cpu-25": "dip_switch",
+    "dip.cpu-26": "dip_switch",
+    "dip.cpu-27": "dip_switch",
+    "dip.cpu-28": "dip_switch",
+    "dip.cpu-29": "dip_switch",
+    "dip.cpu-3": "dip_switch",
+    "dip.cpu-30": "dip_switch",
+    "dip.cpu-31": "dip_switch",
+    "dip.cpu-32": "dip_switch",
+    "dip.cpu-4": "dip_switch",
+    "dip.cpu-5": "dip_switch",
+    "dip.cpu-6": "dip_switch",
+    "dip.cpu-7": "dip_switch",
+    "dip.cpu-8": "dip_switch",
+    "dip.cpu-9": "dip_switch",
+    "dip.sound-37": "virtual",
+    "dip.sound-38": "virtual",
+    "dip.sound-39": "virtual",
+    "dip.sound-40": "virtual",
+    "dip.sound-41": "virtual",
+    "dip.sound-42": "virtual",
+    "dip.sound-test-33": "virtual",
+    "display.row-1": "cabinet_or_service",
+    "display.row-2": "cabinet_or_service",
+    "lamp.complement-driver-48": "unused",
+    "lamp.complement-driver-49": "unused",
+    "lamp.complement-driver-50": "unused",
+    "relay.game-over-q": "internal_nonvisual",
+    "relay.motor": "internal_nonvisual",
+    "relay.tilt-t": "internal_nonvisual",
+    "switch.center-coin": "cabinet_or_service",
+    "switch.left-coin": "cabinet_or_service",
+    "switch.left-flipper-button": "cabinet_or_service",
+    "switch.left-flipper-matrix-copy": "virtual",
+    "switch.replay-start": "cabinet_or_service",
+    "switch.right-coin": "cabinet_or_service",
+    "switch.right-flipper-button": "cabinet_or_service",
+    "switch.right-flipper-matrix-copy": "virtual",
+    "switch.self-test": "cabinet_or_service",
+    "switch.slam-tilt": "cabinet_or_service",
+    "switch.unmapped-00": "unused",
+    "switch.unmapped-01": "unused",
+    "switch.unmapped-02": "unused",
+    "switch.unmapped-03": "unused",
+    "switch.unmapped-04": "unused",
+    "switch.unmapped-05": "unused",
+    "switch.unmapped-10": "unused",
+    "switch.unmapped-11": "unused",
+    "switch.unmapped-12": "unused",
+    "switch.unmapped-13": "unused",
+    "switch.unmapped-14": "unused",
+    "switch.unmapped-15": "unused",
+    "switch.unmapped-20": "unused",
+    "switch.unmapped-21": "unused",
+    "switch.unmapped-22": "unused",
+    "switch.unmapped-23": "unused",
+    "switch.unmapped-24": "unused",
+    "switch.unmapped-25": "unused",
+    "switch.unmapped-26": "unused",
+    "switch.unmapped-30": "unused",
+    "switch.unmapped-31": "unused",
+    "switch.unmapped-32": "unused",
+    "switch.unmapped-33": "unused",
+    "switch.unmapped-34": "unused",
+    "switch.unmapped-35": "unused",
+    "switch.unmapped-36": "unused",
+    "switch.unmapped-46": "unused",
+    "switch.unmapped-56": "unused",
+    "switch.unmapped-66": "unused",
+    "switch.unmapped-67": "unused",
+    "switch.unmapped-76": "unused",
+    "switch.unmapped-77": "unused",
+    "virtual.game-on-relay-state": "virtual",
+    "virtual.left-flipper-hold": "virtual",
+    "virtual.left-flipper-power": "virtual",
+    "virtual.right-flipper-hold": "virtual",
+    "virtual.right-flipper-power": "virtual",
+    "virtual.solenoid-1-lamp-mirror": "virtual",
+    "virtual.solenoid-2-lamp-mirror": "virtual",
+    "virtual.solenoid-3-lamp-mirror": "virtual",
+    "virtual.solenoid-4-lamp-mirror": "virtual",
+    "virtual.solenoid-5-lamp-mirror": "virtual",
+    "virtual.solenoid-6-lamp-mirror": "virtual",
+    "virtual.solenoid-7-lamp-mirror": "virtual",
+    "virtual.solenoid-8-lamp-mirror": "virtual",
+    "virtual.solenoid-9-lamp-mirror": "virtual",
+    "virtual.tilt-relay-state": "virtual",
+    "virtual.unused-flipper-col-111": "virtual",
+    "virtual.unused-flipper-col-113": "virtual",
+    "virtual.unused-flipper-col-115": "virtual",
+    "virtual.unused-flipper-col-116": "virtual",
+    "virtual.unused-flipper-col-117": "virtual",
+    "virtual.unused-flipper-col-118": "virtual",
+    "virtual.unused-sound-dip-34": "virtual",
+    "virtual.unused-sound-dip-35": "virtual",
+    "virtual.unused-sound-dip-36": "virtual",
+    "virtual.unused-switch-minus-2": "virtual",
+    "virtual.unused-switch-minus-3": "virtual",
+    "virtual.unused-switch-minus-4": "virtual",
+    "virtual.unused-switch-minus-5": "virtual",
+    "virtual.unused-switch-minus-6": "virtual",
+    "virtual.unused-switch-minus-7": "virtual",
+    "virtual.unused-switch-minus-8": "virtual",
+    "virtual.unwritten-lamp-61": "virtual",
+    "virtual.unwritten-lamp-62": "virtual",
+    "virtual.unwritten-lamp-63": "virtual"
+  },
+  "picture_folders": {
+    "gottlieb.genesis.1986/pinside": "2156b56ede4e8d9230f8c61fd11af82e7cf6c7a3c7dc21da20d43ed4b518ab51"
+  },
+  "placement_count": 59,
+  "placements": [
+    {
+      "address": 2,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.extra-ball",
+      "group": "lamp",
+      "placement_id": "lamp.extra-ball.l2",
+      "position": "insert-2",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.411,
+      "y": 0.801
+    },
+    {
+      "address": 3,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.shoot-again",
+      "group": "lamp",
+      "placement_id": "lamp.shoot-again.l3",
+      "position": "insert-3",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.497,
+      "y": 0.801
+    },
+    {
+      "address": 5,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.vari-target-10k",
+      "group": "lamp",
+      "placement_id": "lamp.vari-target-10k.l5",
+      "position": "insert-5",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.323,
+      "y": 0.34
+    },
+    {
+      "address": 6,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.vari-target-20k",
+      "group": "lamp",
+      "placement_id": "lamp.vari-target-20k.l6",
+      "position": "insert-6",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.312,
+      "y": 0.314
+    },
+    {
+      "address": 7,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.vari-target-30k",
+      "group": "lamp",
+      "placement_id": "lamp.vari-target-30k.l7",
+      "position": "insert-7",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.299,
+      "y": 0.288
+    },
+    {
+      "address": 8,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.vari-target-40k",
+      "group": "lamp",
+      "placement_id": "lamp.vari-target-40k.l8",
+      "position": "insert-8",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.286,
+      "y": 0.262
+    },
+    {
+      "address": 9,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.drop-target-1",
+      "group": "lamp",
+      "placement_id": "lamp.drop-target-1.l9",
+      "position": "insert-9",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.405,
+      "y": 0.466
+    },
+    {
+      "address": 10,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.drop-target-2",
+      "group": "lamp",
+      "placement_id": "lamp.drop-target-2.l10",
+      "position": "insert-10",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.462,
+      "y": 0.476
+    },
+    {
+      "address": 11,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.drop-target-3",
+      "group": "lamp",
+      "placement_id": "lamp.drop-target-3.l11",
+      "position": "insert-11",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.52,
+      "y": 0.486
+    },
+    {
+      "address": 14,
+      "basis": "measured in the photo register",
+      "device_id": "coil.ball-release",
+      "group": "lamp",
+      "placement_id": "coil.ball-release.ballrelease",
+      "position": "ball-release-opening",
+      "projection": "the cut-out at the shooter end of the trough, where the coil's lever pushes the ball out",
+      "role": "effect",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.843,
+      "y": 0.957
+    },
+    {
+      "address": 19,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.spot-letter",
+      "group": "lamp",
+      "placement_id": "lamp.spot-letter.l19",
+      "position": "insert-19",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.336,
+      "y": 0.373
+    },
+    {
+      "address": 20,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.arms-letter",
+      "group": "lamp",
+      "placement_id": "lamp.arms-letter.l20",
+      "position": "insert-20",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.235,
+      "y": 0.432
+    },
+    {
+      "address": 21,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.legs-letter",
+      "group": "lamp",
+      "placement_id": "lamp.legs-letter.l21",
+      "position": "insert-21",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.634,
+      "y": 0.458
+    },
+    {
+      "address": 22,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.left-brain-letter",
+      "group": "lamp",
+      "placement_id": "lamp.left-brain-letter.l22",
+      "position": "insert-22",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.146,
+      "y": 0.457
+    },
+    {
+      "address": 23,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.right-brain-letter",
+      "group": "lamp",
+      "placement_id": "lamp.right-brain-letter.l23",
+      "position": "insert-23",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.759,
+      "y": 0.455
+    },
+    {
+      "address": 24,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.lifeforce-generator",
+      "group": "lamp",
+      "placement_id": "lamp.lifeforce-generator.l24",
+      "position": "insert-24",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.36,
+      "y": 0.419
+    },
+    {
+      "address": 25,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.top-lane-a",
+      "group": "lamp",
+      "placement_id": "lamp.top-lane-a.l25",
+      "position": "insert-25",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.399,
+      "y": 0.044
+    },
+    {
+      "address": 26,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.top-lane-b",
+      "group": "lamp",
+      "placement_id": "lamp.top-lane-b.l26",
+      "position": "insert-26",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.479,
+      "y": 0.037
+    },
+    {
+      "address": 27,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.top-lane-c",
+      "group": "lamp",
+      "placement_id": "lamp.top-lane-c.l27",
+      "position": "insert-27",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.56,
+      "y": 0.03
+    },
+    {
+      "address": 45,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.left-special",
+      "group": "lamp",
+      "placement_id": "lamp.left-special.l45",
+      "position": "insert-45",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.142,
+      "y": 0.573
+    },
+    {
+      "address": 46,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.right-special",
+      "group": "lamp",
+      "placement_id": "lamp.right-special.l46",
+      "position": "insert-46",
+      "projection": "the insert; its bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.753,
+      "y": 0.573
+    },
+    {
+      "address": 47,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.right-outlane-50k-and-left-kicker-10k",
+      "group": "lamp",
+      "placement_id": "lamp.right-outlane-50k-and-left-kicker-10k.l47",
+      "position": "insert-47-outlane",
+      "projection": "the insert at the outside lane and the one in front of the kicking target; a bulb stands below each",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.85,
+      "y": 0.626
+    },
+    {
+      "address": 47,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.right-outlane-50k-and-left-kicker-10k",
+      "group": "lamp",
+      "placement_id": "lamp.right-outlane-50k-and-left-kicker-10k.l47b",
+      "position": "insert-47-target",
+      "projection": "the insert at the outside lane and the one in front of the kicking target; a bulb stands below each",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.169,
+      "y": 0.519
+    },
+    {
+      "address": 51,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.left-outlane-50k-and-right-kicker-10k",
+      "group": "lamp",
+      "placement_id": "lamp.left-outlane-50k-and-right-kicker-10k.l51",
+      "position": "insert-51-outlane",
+      "projection": "the insert at the outside lane and the one in front of the kicking target; a bulb stands below each",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.055,
+      "y": 0.626
+    },
+    {
+      "address": 51,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.left-outlane-50k-and-right-kicker-10k",
+      "group": "lamp",
+      "placement_id": "lamp.left-outlane-50k-and-right-kicker-10k.l51b",
+      "position": "insert-51-target",
+      "projection": "the insert at the outside lane and the one in front of the kicking target; a bulb stands below each",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.724,
+      "y": 0.52
+    },
+    {
+      "address": 1,
+      "basis": "measured in the photo register",
+      "device_id": "coil.vari-target-reset",
+      "group": "solenoid",
+      "placement_id": "coil.vari-target-reset.varitarget",
+      "position": "vari-target-slot-front",
+      "projection": "the front end of the vari-target's slot, where the coil lets the target return to; the coil is on the assembly below the board",
+      "role": "effect",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.267,
+      "y": 0.225
+    },
+    {
+      "address": 2,
+      "basis": "measured in the photo register",
+      "device_id": "coil.legs-lock-kicker",
+      "group": "solenoid",
+      "placement_id": "coil.legs-lock-kicker.legslock",
+      "position": "top-right-kicker-hole",
+      "projection": "the hole that the coil empties",
+      "role": "effect",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.902,
+      "y": 0.05
+    },
+    {
+      "address": 4,
+      "basis": "measured in the photo register",
+      "device_id": "flasher.left-ramp-flashers",
+      "group": "solenoid",
+      "placement_id": "flasher.left-ramp-flashers.fl2",
+      "position": "left-ramp-flash-hole-rear",
+      "projection": "the two holes in the board under the ramp, the rear one first, in which its bulbs stand",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.302,
+      "y": 0.083
+    },
+    {
+      "address": 4,
+      "basis": "measured in the photo register",
+      "device_id": "flasher.left-ramp-flashers",
+      "group": "solenoid",
+      "placement_id": "flasher.left-ramp-flashers.fl3",
+      "position": "left-ramp-flash-hole-front",
+      "projection": "the two holes in the board under the ramp, the rear one first, in which its bulbs stand",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.173,
+      "y": 0.295
+    },
+    {
+      "address": 5,
+      "basis": "measured in the photo register",
+      "device_id": "coil.arms-lock-kicker",
+      "group": "solenoid",
+      "placement_id": "coil.arms-lock-kicker.armslock",
+      "position": "top-left-hole",
+      "projection": "the hole that the coil empties",
+      "role": "effect",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.142,
+      "y": 0.194
+    },
+    {
+      "address": 6,
+      "basis": "measured in the photo register",
+      "device_id": "coil.drop-target-bank-reset",
+      "group": "solenoid",
+      "placement_id": "coil.drop-target-bank-reset.dt-mean",
+      "position": "drop-target-2",
+      "projection": "the middle one of the three drop targets, which the coil below the board raises at once",
+      "role": "effect",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.506,
+      "y": 0.421
+    },
+    {
+      "address": 7,
+      "basis": "measured in the photo register",
+      "device_id": "flasher.right-ramp-flashers",
+      "group": "solenoid",
+      "placement_id": "flasher.right-ramp-flashers.fr2",
+      "position": "right-ramp-flash-hole-rear",
+      "projection": "the two holes in the board under the ramp, the rear one first, in which its bulbs stand",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.747,
+      "y": 0.081
+    },
+    {
+      "address": 7,
+      "basis": "measured in the photo register",
+      "device_id": "flasher.right-ramp-flashers",
+      "group": "solenoid",
+      "placement_id": "flasher.right-ramp-flashers.fr3",
+      "position": "right-ramp-flash-hole-front",
+      "projection": "the two holes in the board under the ramp, the rear one first, in which its bulbs stand",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.752,
+      "y": 0.331
+    },
+    {
+      "address": 9,
+      "basis": "measured in the photo register",
+      "device_id": "coil.outhole-kicker",
+      "group": "solenoid",
+      "placement_id": "coil.outhole-kicker.drain",
+      "position": "outhole-slot",
+      "projection": "the slot of the outhole, where the coil's arm strikes the ball",
+      "role": "effect",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.496,
+      "y": 0.928
+    },
+    {
+      "address": 40,
+      "basis": "measured in the photo register",
+      "device_id": "switch.vari-target-1",
+      "group": "switch",
+      "placement_id": "switch.vari-target-1.varitarget1",
+      "position": "vari-target-slot-front",
+      "projection": "the front end of the slot in which the vari-target travels, where the target rests; the four contacts are on the assembly below the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.267,
+      "y": 0.225
+    },
+    {
+      "address": 41,
+      "basis": "measured in the photo register",
+      "device_id": "switch.drop-target-1",
+      "group": "switch",
+      "placement_id": "switch.drop-target-1.dt1",
+      "position": "drop-target-1",
+      "projection": "the drop target in its slot; the contact that reads it is on the bank below the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.448,
+      "y": 0.409
+    },
+    {
+      "address": 42,
+      "basis": "measured in the photo register",
+      "device_id": "switch.top-lane-a",
+      "group": "switch",
+      "placement_id": "switch.top-lane-a.toplane1",
+      "position": "top-lane-1",
+      "projection": "the slot of the rollover's wire",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.42,
+      "y": 0.098
+    },
+    {
+      "address": 43,
+      "basis": "measured in the photo register",
+      "device_id": "switch.arms-lock",
+      "group": "switch",
+      "placement_id": "switch.arms-lock.armslock",
+      "position": "top-left-hole",
+      "projection": "the hole in which the ball comes to rest",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.142,
+      "y": 0.194
+    },
+    {
+      "address": 44,
+      "basis": "measured in the photo register",
+      "device_id": "switch.return-inlanes",
+      "group": "switch",
+      "placement_id": "switch.return-inlanes.left-inlane",
+      "position": "left-return-slot",
+      "projection": "the slot of the rollover's wire",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.128,
+      "y": 0.684
+    },
+    {
+      "address": 44,
+      "basis": "measured in the photo register",
+      "device_id": "switch.return-inlanes",
+      "group": "switch",
+      "placement_id": "switch.return-inlanes.right-inlane",
+      "position": "right-return-slot",
+      "projection": "the slot of the rollover's wire",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.781,
+      "y": 0.684
+    },
+    {
+      "address": 45,
+      "basis": "measured in the photo register",
+      "device_id": "switch.left-kicking-target",
+      "group": "switch",
+      "placement_id": "switch.left-kicking-target.leftkick2",
+      "position": "left-target-opening",
+      "projection": "the opening of the kicking target, behind whose rubber the contact stands",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.083,
+      "y": 0.536
+    },
+    {
+      "address": 50,
+      "basis": "measured in the photo register",
+      "device_id": "switch.vari-target-2",
+      "group": "switch",
+      "placement_id": "switch.vari-target-2.varitarget2",
+      "position": "vari-target-slot-front",
+      "projection": "the front end of the slot in which the vari-target travels, where the target rests; the four contacts are on the assembly below the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.267,
+      "y": 0.225
+    },
+    {
+      "address": 51,
+      "basis": "measured in the photo register",
+      "device_id": "switch.drop-target-2",
+      "group": "switch",
+      "placement_id": "switch.drop-target-2.dt2",
+      "position": "drop-target-2",
+      "projection": "the drop target in its slot; the contact that reads it is on the bank below the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.506,
+      "y": 0.421
+    },
+    {
+      "address": 52,
+      "basis": "measured in the photo register",
+      "device_id": "switch.top-lane-b",
+      "group": "switch",
+      "placement_id": "switch.top-lane-b.toplane2",
+      "position": "top-lane-2",
+      "projection": "the slot of the rollover's wire",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.5,
+      "y": 0.091
+    },
+    {
+      "address": 53,
+      "basis": "measured in the photo register",
+      "device_id": "switch.left-lane",
+      "group": "switch",
+      "placement_id": "switch.left-lane.leftlane",
+      "position": "left-lane-slot",
+      "projection": "the slot of the rollover's wire",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.056,
+      "y": 0.143
+    },
+    {
+      "address": 54,
+      "basis": "measured in the photo register",
+      "device_id": "switch.left-outlane",
+      "group": "switch",
+      "placement_id": "switch.left-outlane.leftoutlane",
+      "position": "left-outlane-slot",
+      "projection": "the slot of the rollover's wire",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.057,
+      "y": 0.684
+    },
+    {
+      "address": 55,
+      "basis": "measured in the photo register",
+      "device_id": "switch.outhole",
+      "group": "switch",
+      "placement_id": "switch.outhole.drain",
+      "position": "outhole-slot",
+      "projection": "the slot of the outhole",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.496,
+      "y": 0.928
+    },
+    {
+      "address": 57,
+      "basis": "measured in the photo register",
+      "device_id": "switch.tilt",
+      "extrapolation": {
+        "disagreement": 0.0094,
+        "pages": {
+          "underside-b": {
+            "beyond_hull": 0.0465,
+            "held_out": 2,
+            "hold_out_distance": 0.11,
+            "worst_held_out_error": 0.0091
+          },
+          "underside-c": {
+            "beyond_hull": 0.0,
+            "leave_one_out_max": 0.0056
+          }
+        }
+      },
+      "group": "switch",
+      "placement_id": "switch.tilt.playboard-contact",
+      "position": "playboard-contact",
+      "projection": "the playboard's own tilt contact, a weighted leaf switch below the board. The plumb-bob and ball-roll contacts are in the cabinet and have no placement",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.807,
+      "y": 0.322
+    },
+    {
+      "address": 60,
+      "basis": "measured in the photo register",
+      "device_id": "switch.vari-target-3",
+      "group": "switch",
+      "placement_id": "switch.vari-target-3.varitarget3",
+      "position": "vari-target-slot-front",
+      "projection": "the front end of the slot in which the vari-target travels, where the target rests; the four contacts are on the assembly below the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.267,
+      "y": 0.225
+    },
+    {
+      "address": 61,
+      "basis": "measured in the photo register",
+      "device_id": "switch.drop-target-3",
+      "group": "switch",
+      "placement_id": "switch.drop-target-3.dt3",
+      "position": "drop-target-3",
+      "projection": "the drop target in its slot; the contact that reads it is on the bank below the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.563,
+      "y": 0.43
+    },
+    {
+      "address": 62,
+      "basis": "measured in the photo register",
+      "device_id": "switch.top-lane-c",
+      "group": "switch",
+      "placement_id": "switch.top-lane-c.toplane3",
+      "position": "top-lane-3",
+      "projection": "the slot of the rollover's wire",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.58,
+      "y": 0.084
+    },
+    {
+      "address": 63,
+      "basis": "measured in the photo register",
+      "device_id": "switch.right-lane",
+      "group": "switch",
+      "placement_id": "switch.right-lane.sw63",
+      "position": "right-lane-slot",
+      "projection": "the slot through which the rollunder's wire reaches up into the lane; the switch itself is below the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.86,
+      "y": 0.182
+    },
+    {
+      "address": 64,
+      "basis": "measured in the photo register",
+      "device_id": "switch.right-outlane",
+      "group": "switch",
+      "placement_id": "switch.right-outlane.rightoutlane",
+      "position": "right-outlane-slot",
+      "projection": "the slot of the rollover's wire",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.852,
+      "y": 0.684
+    },
+    {
+      "address": 65,
+      "basis": "measured in the photo register",
+      "device_id": "switch.right-kicking-target",
+      "group": "switch",
+      "placement_id": "switch.right-kicking-target.rightkick2",
+      "position": "right-target-opening",
+      "projection": "the opening of the kicking target, behind whose rubber the contact stands",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.816,
+      "y": 0.537
+    },
+    {
+      "address": 70,
+      "basis": "measured in the photo register",
+      "device_id": "switch.vari-target-4",
+      "group": "switch",
+      "placement_id": "switch.vari-target-4.varitarget4",
+      "position": "vari-target-slot-front",
+      "projection": "the front end of the slot in which the vari-target travels, where the target rests; the four contacts are on the assembly below the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.267,
+      "y": 0.225
+    },
+    {
+      "address": 72,
+      "basis": "measured in the photo register",
+      "device_id": "switch.slingshots",
+      "group": "switch",
+      "placement_id": "switch.slingshots.left-slingshot",
+      "position": "left-kicking-rubber-slot",
+      "projection": "the slots of the two kicking rubbers, the left one first, in which the scoring contacts stand",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.216,
+      "y": 0.672
+    },
+    {
+      "address": 72,
+      "basis": "measured in the photo register",
+      "device_id": "switch.slingshots",
+      "group": "switch",
+      "placement_id": "switch.slingshots.right-slingshot",
+      "position": "right-kicking-rubber-slot",
+      "projection": "the slots of the two kicking rubbers, the left one first, in which the scoring contacts stand",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.692,
+      "y": 0.672
+    },
+    {
+      "address": 73,
+      "basis": "measured in the photo register",
+      "device_id": "switch.legs-lock",
+      "group": "switch",
+      "placement_id": "switch.legs-lock.legslock",
+      "position": "top-right-kicker-hole",
+      "projection": "the hole in which the ball comes to rest",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.902,
+      "y": 0.05
+    },
+    {
+      "address": 74,
+      "basis": "measured in the photo register",
+      "device_id": "switch.trough-ball-2",
+      "group": "switch",
+      "placement_id": "switch.trough-ball-2.trough-slot",
+      "position": "trough-slot",
+      "projection": "the slot in the trough through which the second ball presses the switch",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-extraction.genesis",
+        "photos.genesis.owners",
+        "manual.genesis"
+      ],
+      "status": "validated",
+      "x": 0.764,
+      "y": 0.87
+    }
+  ],
+  "positions": {
+    "ball-release-opening": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0137,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "top-b-front"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.843,
+        "y": 0.957
+      },
+      "status": "validated",
+      "x": 0.843,
+      "y": 0.957
+    },
+    "drop-target-1": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "top-b"
+        }
+      ],
+      "measured": {
+        "page": "bare-top-a",
+        "x": 0.448,
+        "y": 0.409
+      },
+      "status": "validated",
+      "x": 0.448,
+      "y": 0.409
+    },
+    "drop-target-2": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "top-b"
+        }
+      ],
+      "measured": {
+        "page": "bare-top-a",
+        "x": 0.506,
+        "y": 0.421
+      },
+      "status": "validated",
+      "x": 0.506,
+      "y": 0.421
+    },
+    "drop-target-3": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "top-b"
+        }
+      ],
+      "measured": {
+        "page": "bare-top-a",
+        "x": 0.563,
+        "y": 0.43
+      },
+      "status": "validated",
+      "x": 0.563,
+      "y": 0.43
+    },
+    "gi-hole-above-left-target": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.062,
+        "y": 0.479
+      },
+      "status": "validated",
+      "x": 0.062,
+      "y": 0.479
+    },
+    "gi-hole-above-right-target": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "bare-top-a"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.845,
+        "y": 0.473
+      },
+      "status": "validated",
+      "x": 0.845,
+      "y": 0.473
+    },
+    "gi-hole-behind-bumpers": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.004,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.327,
+        "y": 0.153
+      },
+      "status": "validated",
+      "x": 0.327,
+      "y": 0.153
+    },
+    "gi-hole-below-bumpers": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0036,
+          "page": "underside-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.547,
+        "y": 0.383
+      },
+      "status": "validated",
+      "x": 0.547,
+      "y": 0.383
+    },
+    "gi-hole-left-kicking-rubber": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0042,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.18,
+        "y": 0.686
+      },
+      "status": "validated",
+      "x": 0.18,
+      "y": 0.686
+    },
+    "gi-hole-right-kicking-rubber": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0048,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.728,
+        "y": 0.686
+      },
+      "status": "validated",
+      "x": 0.728,
+      "y": 0.686
+    },
+    "gi-hole-right-side": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0041,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0086,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.858,
+        "y": 0.235
+      },
+      "status": "validated",
+      "x": 0.858,
+      "y": 0.235
+    },
+    "gi-hole-top-1": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0052,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.38,
+        "y": 0.104
+      },
+      "status": "validated",
+      "x": 0.38,
+      "y": 0.104
+    },
+    "gi-hole-top-2": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0044,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.461,
+        "y": 0.097
+      },
+      "status": "validated",
+      "x": 0.461,
+      "y": 0.097
+    },
+    "gi-hole-top-3": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0045,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0064,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.541,
+        "y": 0.091
+      },
+      "status": "validated",
+      "x": 0.541,
+      "y": 0.091
+    },
+    "gi-hole-top-4": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0055,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.622,
+        "y": 0.084
+      },
+      "status": "validated",
+      "x": 0.622,
+      "y": 0.084
+    },
+    "insert-10": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "top-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0044,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.462,
+        "y": 0.476
+      },
+      "status": "validated",
+      "x": 0.462,
+      "y": 0.476
+    },
+    "insert-11": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "top-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.52,
+        "y": 0.486
+      },
+      "status": "validated",
+      "x": 0.52,
+      "y": 0.486
+    },
+    "insert-19": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0058,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.006,
+          "page": "top-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0068,
+          "page": "underside-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0077,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.336,
+        "y": 0.373
+      },
+      "status": "validated",
+      "x": 0.336,
+      "y": 0.373
+    },
+    "insert-2": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "top-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "top-b-front"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.411,
+        "y": 0.801
+      },
+      "status": "validated",
+      "x": 0.411,
+      "y": 0.801
+    },
+    "insert-20": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.001,
+          "page": "underside-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.235,
+        "y": 0.432
+      },
+      "status": "validated",
+      "x": 0.235,
+      "y": 0.432
+    },
+    "insert-21": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.634,
+        "y": 0.458
+      },
+      "status": "validated",
+      "x": 0.634,
+      "y": 0.458
+    },
+    "insert-22": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0088,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.146,
+        "y": 0.457
+      },
+      "status": "validated",
+      "x": 0.146,
+      "y": 0.457
+    },
+    "insert-23": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0056,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.759,
+        "y": 0.455
+      },
+      "status": "validated",
+      "x": 0.759,
+      "y": 0.455
+    },
+    "insert-24": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "top-b"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0024,
+          "page": "underside-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.36,
+        "y": 0.419
+      },
+      "status": "validated",
+      "x": 0.36,
+      "y": 0.419
+    },
+    "insert-25": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0108,
+          "page": "top-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.399,
+        "y": 0.044
+      },
+      "status": "validated",
+      "x": 0.399,
+      "y": 0.044
+    },
+    "insert-26": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0067,
+          "page": "top-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.479,
+        "y": 0.037
+      },
+      "status": "validated",
+      "x": 0.479,
+      "y": 0.037
+    },
+    "insert-27": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0042,
+          "page": "top-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.56,
+        "y": 0.03
+      },
+      "status": "validated",
+      "x": 0.56,
+      "y": 0.03
+    },
+    "insert-3": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "top-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "top-b-front"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.497,
+        "y": 0.801
+      },
+      "status": "validated",
+      "x": 0.497,
+      "y": 0.801
+    },
+    "insert-45": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "top-b"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0075,
+          "page": "top-b-front"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.142,
+        "y": 0.573
+      },
+      "status": "validated",
+      "x": 0.142,
+      "y": 0.573
+    },
+    "insert-46": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "top-b"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.004,
+          "page": "top-b-front"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.753,
+        "y": 0.573
+      },
+      "status": "validated",
+      "x": 0.753,
+      "y": 0.573
+    },
+    "insert-47-outlane": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "top-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.85,
+        "y": 0.626
+      },
+      "status": "validated",
+      "x": 0.85,
+      "y": 0.626
+    },
+    "insert-47-target": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0057,
+          "page": "top-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.169,
+        "y": 0.519
+      },
+      "status": "validated",
+      "x": 0.169,
+      "y": 0.519
+    },
+    "insert-5": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "top-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.323,
+        "y": 0.34
+      },
+      "status": "validated",
+      "x": 0.323,
+      "y": 0.34
+    },
+    "insert-51-outlane": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0055,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0018,
+          "page": "top-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.055,
+        "y": 0.626
+      },
+      "status": "validated",
+      "x": 0.055,
+      "y": 0.626
+    },
+    "insert-51-target": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "top-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.724,
+        "y": 0.52
+      },
+      "status": "validated",
+      "x": 0.724,
+      "y": 0.52
+    },
+    "insert-6": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "underside-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.312,
+        "y": 0.314
+      },
+      "status": "validated",
+      "x": 0.312,
+      "y": 0.314
+    },
+    "insert-7": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "underside-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.299,
+        "y": 0.288
+      },
+      "status": "validated",
+      "x": 0.299,
+      "y": 0.288
+    },
+    "insert-8": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0061,
+          "page": "top-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "underside-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.286,
+        "y": 0.262
+      },
+      "status": "validated",
+      "x": 0.286,
+      "y": 0.262
+    },
+    "insert-9": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "top-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.405,
+        "y": 0.466
+      },
+      "status": "validated",
+      "x": 0.405,
+      "y": 0.466
+    },
+    "left-kicking-rubber-slot": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "bare-top-a"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.216,
+        "y": 0.672
+      },
+      "status": "validated",
+      "x": 0.216,
+      "y": 0.672
+    },
+    "left-lane-slot": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0042,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0031,
+          "page": "underside-b"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.002,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.056,
+        "y": 0.143
+      },
+      "status": "validated",
+      "x": 0.056,
+      "y": 0.143
+    },
+    "left-outlane-slot": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0048,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0055,
+          "page": "top-b"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.004,
+          "page": "top-b-front"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0052,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.057,
+        "y": 0.684
+      },
+      "status": "validated",
+      "x": 0.057,
+      "y": 0.684
+    },
+    "left-ramp-flash-hole-front": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0055,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.173,
+        "y": 0.295
+      },
+      "status": "validated",
+      "x": 0.173,
+      "y": 0.295
+    },
+    "left-ramp-flash-hole-rear": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0026,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.302,
+        "y": 0.083
+      },
+      "status": "validated",
+      "x": 0.302,
+      "y": 0.083
+    },
+    "left-return-slot": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0043,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0055,
+          "page": "top-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0039,
+          "page": "top-b-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.128,
+        "y": 0.684
+      },
+      "status": "validated",
+      "x": 0.128,
+      "y": 0.684
+    },
+    "left-target-corner": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0059,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0037,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.046,
+        "y": 0.531
+      },
+      "status": "validated",
+      "x": 0.046,
+      "y": 0.531
+    },
+    "left-target-opening": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "bare-top-a"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.083,
+        "y": 0.536
+      },
+      "status": "validated",
+      "x": 0.083,
+      "y": 0.536
+    },
+    "outhole-slot": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0038,
+          "page": "top-b-front"
+        }
+      ],
+      "measured": {
+        "page": "bare-top-a",
+        "x": 0.496,
+        "y": 0.928
+      },
+      "status": "validated",
+      "x": 0.496,
+      "y": 0.928
+    },
+    "playboard-contact": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0094,
+          "page": "underside-b"
+        }
+      ],
+      "extrapolation": {
+        "disagreement": 0.0094,
+        "pages": {
+          "underside-b": {
+            "beyond_hull": 0.0465,
+            "held_out": 2,
+            "hold_out_distance": 0.11,
+            "worst_held_out_error": 0.0091
+          },
+          "underside-c": {
+            "beyond_hull": 0.0,
+            "leave_one_out_max": 0.0056
+          }
+        }
+      },
+      "measured": {
+        "page": "underside-c",
+        "x": 0.807,
+        "y": 0.322
+      },
+      "status": "validated",
+      "x": 0.807,
+      "y": 0.322
+    },
+    "right-kicking-rubber-slot": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "bare-top-a"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.692,
+        "y": 0.672
+      },
+      "status": "validated",
+      "x": 0.692,
+      "y": 0.672
+    },
+    "right-lane-slot": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0063,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0054,
+          "page": "underside-b"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0024,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.86,
+        "y": 0.182
+      },
+      "status": "validated",
+      "x": 0.86,
+      "y": 0.182
+    },
+    "right-outlane-slot": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0046,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0049,
+          "page": "top-b"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0032,
+          "page": "top-b-front"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.852,
+        "y": 0.684
+      },
+      "status": "validated",
+      "x": 0.852,
+      "y": 0.684
+    },
+    "right-ramp-flash-hole-front": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0048,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.752,
+        "y": 0.331
+      },
+      "status": "validated",
+      "x": 0.752,
+      "y": 0.331
+    },
+    "right-ramp-flash-hole-rear": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0033,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0051,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.747,
+        "y": 0.081
+      },
+      "status": "validated",
+      "x": 0.747,
+      "y": 0.081
+    },
+    "right-return-slot": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0051,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0055,
+          "page": "top-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0043,
+          "page": "top-b-front"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.781,
+        "y": 0.684
+      },
+      "status": "validated",
+      "x": 0.781,
+      "y": 0.684
+    },
+    "right-target-corner": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.007,
+          "page": "bare-top-a"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.852,
+        "y": 0.532
+      },
+      "status": "validated",
+      "x": 0.852,
+      "y": 0.532
+    },
+    "right-target-opening": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "bare-top-a"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.816,
+        "y": 0.537
+      },
+      "status": "validated",
+      "x": 0.816,
+      "y": 0.537
+    },
+    "top-lane-1": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "underside-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0035,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.42,
+        "y": 0.098
+      },
+      "status": "validated",
+      "x": 0.42,
+      "y": 0.098
+    },
+    "top-lane-2": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0052,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "underside-b"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0015,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.5,
+        "y": 0.091
+      },
+      "status": "validated",
+      "x": 0.5,
+      "y": 0.091
+    },
+    "top-lane-3": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0042,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "underside-b"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0012,
+          "page": "underside-c"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.58,
+        "y": 0.084
+      },
+      "status": "validated",
+      "x": 0.58,
+      "y": 0.084
+    },
+    "top-left-hole": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "bare-top-a"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.142,
+        "y": 0.194
+      },
+      "status": "validated",
+      "x": 0.142,
+      "y": 0.194
+    },
+    "top-right-kicker-hole": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0036,
+          "page": "underside-b"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.902,
+        "y": 0.05
+      },
+      "status": "validated",
+      "x": 0.902,
+      "y": 0.05
+    },
+    "trough-slot": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "bare-top-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "top-b-front"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.764,
+        "y": 0.87
+      },
+      "status": "validated",
+      "x": 0.764,
+      "y": 0.87
+    },
+    "vari-target-slot-front": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "bare-top-a"
+        }
+      ],
+      "measured": {
+        "page": "playfield-picture",
+        "x": 0.267,
+        "y": 0.225
+      },
+      "status": "validated",
+      "x": 0.267,
+      "y": 0.225
+    }
+  },
+  "projections": [
+    {
+      "placement_id": "lamp.extra-ball.l2",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.shoot-again.l3",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.vari-target-10k.l5",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.vari-target-20k.l6",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.vari-target-30k.l7",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.vari-target-40k.l8",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.drop-target-1.l9",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.drop-target-2.l10",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.drop-target-3.l11",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "coil.ball-release.ballrelease",
+      "projection": "the cut-out at the shooter end of the trough, where the coil's lever pushes the ball out"
+    },
+    {
+      "placement_id": "lamp.spot-letter.l19",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.arms-letter.l20",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.legs-letter.l21",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.left-brain-letter.l22",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.right-brain-letter.l23",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.lifeforce-generator.l24",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.top-lane-a.l25",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.top-lane-b.l26",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.top-lane-c.l27",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.left-special.l45",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.right-special.l46",
+      "projection": "the insert; its bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.right-outlane-50k-and-left-kicker-10k.l47",
+      "projection": "the insert at the outside lane and the one in front of the kicking target; a bulb stands below each"
+    },
+    {
+      "placement_id": "lamp.right-outlane-50k-and-left-kicker-10k.l47b",
+      "projection": "the insert at the outside lane and the one in front of the kicking target; a bulb stands below each"
+    },
+    {
+      "placement_id": "lamp.left-outlane-50k-and-right-kicker-10k.l51",
+      "projection": "the insert at the outside lane and the one in front of the kicking target; a bulb stands below each"
+    },
+    {
+      "placement_id": "lamp.left-outlane-50k-and-right-kicker-10k.l51b",
+      "projection": "the insert at the outside lane and the one in front of the kicking target; a bulb stands below each"
+    },
+    {
+      "placement_id": "coil.vari-target-reset.varitarget",
+      "projection": "the front end of the vari-target's slot, where the coil lets the target return to; the coil is on the assembly below the board"
+    },
+    {
+      "placement_id": "coil.legs-lock-kicker.legslock",
+      "projection": "the hole that the coil empties"
+    },
+    {
+      "placement_id": "flasher.left-ramp-flashers.fl2",
+      "projection": "the two holes in the board under the ramp, the rear one first, in which its bulbs stand"
+    },
+    {
+      "placement_id": "flasher.left-ramp-flashers.fl3",
+      "projection": "the two holes in the board under the ramp, the rear one first, in which its bulbs stand"
+    },
+    {
+      "placement_id": "coil.arms-lock-kicker.armslock",
+      "projection": "the hole that the coil empties"
+    },
+    {
+      "placement_id": "coil.drop-target-bank-reset.dt-mean",
+      "projection": "the middle one of the three drop targets, which the coil below the board raises at once"
+    },
+    {
+      "placement_id": "flasher.right-ramp-flashers.fr2",
+      "projection": "the two holes in the board under the ramp, the rear one first, in which its bulbs stand"
+    },
+    {
+      "placement_id": "flasher.right-ramp-flashers.fr3",
+      "projection": "the two holes in the board under the ramp, the rear one first, in which its bulbs stand"
+    },
+    {
+      "placement_id": "coil.outhole-kicker.drain",
+      "projection": "the slot of the outhole, where the coil's arm strikes the ball"
+    },
+    {
+      "placement_id": "switch.vari-target-1.varitarget1",
+      "projection": "the front end of the slot in which the vari-target travels, where the target rests; the four contacts are on the assembly below the board"
+    },
+    {
+      "placement_id": "switch.drop-target-1.dt1",
+      "projection": "the drop target in its slot; the contact that reads it is on the bank below the board"
+    },
+    {
+      "placement_id": "switch.top-lane-a.toplane1",
+      "projection": "the slot of the rollover's wire"
+    },
+    {
+      "placement_id": "switch.arms-lock.armslock",
+      "projection": "the hole in which the ball comes to rest"
+    },
+    {
+      "placement_id": "switch.return-inlanes.left-inlane",
+      "projection": "the slot of the rollover's wire"
+    },
+    {
+      "placement_id": "switch.return-inlanes.right-inlane",
+      "projection": "the slot of the rollover's wire"
+    },
+    {
+      "placement_id": "switch.left-kicking-target.leftkick2",
+      "projection": "the opening of the kicking target, behind whose rubber the contact stands"
+    },
+    {
+      "placement_id": "switch.vari-target-2.varitarget2",
+      "projection": "the front end of the slot in which the vari-target travels, where the target rests; the four contacts are on the assembly below the board"
+    },
+    {
+      "placement_id": "switch.drop-target-2.dt2",
+      "projection": "the drop target in its slot; the contact that reads it is on the bank below the board"
+    },
+    {
+      "placement_id": "switch.top-lane-b.toplane2",
+      "projection": "the slot of the rollover's wire"
+    },
+    {
+      "placement_id": "switch.left-lane.leftlane",
+      "projection": "the slot of the rollover's wire"
+    },
+    {
+      "placement_id": "switch.left-outlane.leftoutlane",
+      "projection": "the slot of the rollover's wire"
+    },
+    {
+      "placement_id": "switch.outhole.drain",
+      "projection": "the slot of the outhole"
+    },
+    {
+      "placement_id": "switch.tilt.playboard-contact",
+      "projection": "the playboard's own tilt contact, a weighted leaf switch below the board. The plumb-bob and ball-roll contacts are in the cabinet and have no placement"
+    },
+    {
+      "placement_id": "switch.vari-target-3.varitarget3",
+      "projection": "the front end of the slot in which the vari-target travels, where the target rests; the four contacts are on the assembly below the board"
+    },
+    {
+      "placement_id": "switch.drop-target-3.dt3",
+      "projection": "the drop target in its slot; the contact that reads it is on the bank below the board"
+    },
+    {
+      "placement_id": "switch.top-lane-c.toplane3",
+      "projection": "the slot of the rollover's wire"
+    },
+    {
+      "placement_id": "switch.right-lane.sw63",
+      "projection": "the slot through which the rollunder's wire reaches up into the lane; the switch itself is below the board"
+    },
+    {
+      "placement_id": "switch.right-outlane.rightoutlane",
+      "projection": "the slot of the rollover's wire"
+    },
+    {
+      "placement_id": "switch.right-kicking-target.rightkick2",
+      "projection": "the opening of the kicking target, behind whose rubber the contact stands"
+    },
+    {
+      "placement_id": "switch.vari-target-4.varitarget4",
+      "projection": "the front end of the slot in which the vari-target travels, where the target rests; the four contacts are on the assembly below the board"
+    },
+    {
+      "placement_id": "switch.slingshots.left-slingshot",
+      "projection": "the slots of the two kicking rubbers, the left one first, in which the scoring contacts stand"
+    },
+    {
+      "placement_id": "switch.slingshots.right-slingshot",
+      "projection": "the slots of the two kicking rubbers, the left one first, in which the scoring contacts stand"
+    },
+    {
+      "placement_id": "switch.legs-lock.legslock",
+      "projection": "the hole in which the ball comes to rest"
+    },
+    {
+      "placement_id": "switch.trough-ball-2.trough-slot",
+      "projection": "the slot in the trough through which the second ball presses the switch"
+    }
+  ],
+  "raised": {
+    "controls_from": "The controls were not read by eye. Each photograph was matched to the table's playfield picture, a scan of a bare board, by its printed artwork; one control was kept in each cell of the board, and matches farther than 6 pixels from a common camera were left out. The parts were read by eye, twice.",
+    "holes": {
+      "bumper-bottom-left": {
+        "read": "bumper-bottom-left",
+        "x": 0.439,
+        "y": 0.302
+      },
+      "bumper-bottom-right": {
+        "read": "bumper-bottom-right",
+        "x": 0.66,
+        "y": 0.286
+      },
+      "bumper-top-left": {
+        "read": "bumper-top-left",
+        "x": 0.515,
+        "y": 0.203
+      },
+      "bumper-top-right": {
+        "read": "bumper-top-right",
+        "x": 0.734,
+        "y": 0.184
+      },
+      "left-flipper": {
+        "read": "left-flipper-hole",
+        "x": 0.284,
+        "y": 0.802
+      },
+      "right-flipper": {
+        "read": "right-flipper-hole",
+        "x": 0.624,
+        "y": 0.802
+      }
+    },
+    "limit": 0.02,
+    "not_used": {
+      "bumper-top-right on 3640491-01": "both readers noted that the crop shows two caps and took the neighbouring one.",
+      "bumper-top-right on ad124742-77a": "both readers noted that the crop shows two caps and took the neighbouring one."
+    },
+    "notes": [
+      "The cameras see the four pop bumpers and the two flipper shafts within 0.010 and 0.004 of the holes that the scanned board has for them; the holes are the recorded places.",
+      "The ten bulbs of the auxiliary lamps hang 34 to 73 units below the board's surface in the window of the robot, so no bare board shows a place for them. The four coloured windows with their lettering lie deeper, 68 to 144 units below it.",
+      "The seventeen letters stand upright on the panel behind the board's rear edge, about 127 to 138 units above its surface. A camera cannot tell a letter's depth well, so they are recorded where the sight lines meet the plane of the panel, at the rear edge; free of that plane the sight lines meet within 0.014 of it."
+    ],
+    "parts": {
+      "arms-window": {
+        "height": -70,
+        "largest_pixels": 20.9,
+        "photos": 6,
+        "x": 0.341,
+        "y": 0.526
+      },
+      "body-window": {
+        "height": -138,
+        "largest_pixels": 19.9,
+        "photos": 6,
+        "x": 0.567,
+        "y": 0.511
+      },
+      "brain-window": {
+        "height": -111,
+        "largest_pixels": 23.9,
+        "photos": 6,
+        "x": 0.331,
+        "y": 0.523
+      },
+      "bumper-bottom-left": {
+        "height": 80,
+        "largest_pixels": 14.3,
+        "object": "bumper-bottom-left",
+        "offset": 0.003,
+        "photos": 6,
+        "x": 0.436,
+        "y": 0.301
+      },
+      "bumper-bottom-right": {
+        "height": 76,
+        "largest_pixels": 10.3,
+        "object": "bumper-bottom-right",
+        "offset": 0.002,
+        "photos": 6,
+        "x": 0.662,
+        "y": 0.285
+      },
+      "bumper-top-left": {
+        "height": 65,
+        "largest_pixels": 20.2,
+        "object": "bumper-top-left",
+        "offset": 0.01,
+        "photos": 6,
+        "x": 0.52,
+        "y": 0.194
+      },
+      "bumper-top-right": {
+        "height": 84,
+        "largest_pixels": 5.2,
+        "object": "bumper-top-right",
+        "offset": 0.001,
+        "photos": 4,
+        "x": 0.733,
+        "y": 0.185
+      },
+      "left-bulb-1": {
+        "height": -41,
+        "largest_pixels": 4.1,
+        "photos": 5,
+        "x": 0.311,
+        "y": 0.532
+      },
+      "left-bulb-2": {
+        "height": -40,
+        "largest_pixels": 10.7,
+        "photos": 5,
+        "x": 0.319,
+        "y": 0.57
+      },
+      "left-bulb-3": {
+        "height": -49,
+        "largest_pixels": 16.2,
+        "photos": 6,
+        "x": 0.348,
+        "y": 0.609
+      },
+      "left-bulb-4": {
+        "height": -48,
+        "largest_pixels": 6.3,
+        "photos": 5,
+        "x": 0.376,
+        "y": 0.654
+      },
+      "left-bulb-5": {
+        "height": -55,
+        "largest_pixels": 23.0,
+        "photos": 5,
+        "x": 0.394,
+        "y": 0.697
+      },
+      "left-flipper": {
+        "height": 38,
+        "largest_pixels": 5.8,
+        "object": "left-flipper",
+        "offset": 0.004,
+        "photos": 7,
+        "x": 0.28,
+        "y": 0.802
+      },
+      "legs-window": {
+        "height": -96,
+        "largest_pixels": 25.5,
+        "photos": 6,
+        "x": 0.567,
+        "y": 0.514
+      },
+      "letter-28": {
+        "height": 127,
+        "largest_pixels": 5.5,
+        "located_y": 0.008,
+        "photos": 4,
+        "x": 0.109,
+        "y": 0.0
+      },
+      "letter-29": {
+        "height": 127,
+        "largest_pixels": 4.9,
+        "located_y": 0.009,
+        "photos": 4,
+        "x": 0.155,
+        "y": 0.0
+      },
+      "letter-30": {
+        "height": 128,
+        "largest_pixels": 4.4,
+        "located_y": 0.009,
+        "photos": 4,
+        "x": 0.206,
+        "y": 0.0
+      },
+      "letter-31": {
+        "height": 129,
+        "largest_pixels": 4.2,
+        "located_y": 0.009,
+        "photos": 4,
+        "x": 0.256,
+        "y": 0.0
+      },
+      "letter-32": {
+        "height": 126,
+        "largest_pixels": 3.5,
+        "located_y": 0.008,
+        "photos": 4,
+        "x": 0.305,
+        "y": 0.0
+      },
+      "letter-33": {
+        "height": 127,
+        "largest_pixels": 3.5,
+        "located_y": 0.008,
+        "photos": 4,
+        "x": 0.354,
+        "y": 0.0
+      },
+      "letter-34": {
+        "height": 131,
+        "largest_pixels": 2.4,
+        "located_y": 0.011,
+        "photos": 4,
+        "x": 0.404,
+        "y": 0.0
+      },
+      "letter-35": {
+        "height": 129,
+        "largest_pixels": 3.2,
+        "located_y": 0.009,
+        "photos": 4,
+        "x": 0.453,
+        "y": 0.0
+      },
+      "letter-36": {
+        "height": 129,
+        "largest_pixels": 3.2,
+        "located_y": 0.008,
+        "photos": 4,
+        "x": 0.503,
+        "y": 0.0
+      },
+      "letter-37": {
+        "height": 128,
+        "largest_pixels": 4.3,
+        "located_y": 0.008,
+        "photos": 4,
+        "x": 0.554,
+        "y": 0.0
+      },
+      "letter-38": {
+        "height": 130,
+        "largest_pixels": 4.5,
+        "located_y": 0.01,
+        "photos": 4,
+        "x": 0.603,
+        "y": 0.0
+      },
+      "letter-39": {
+        "height": 129,
+        "largest_pixels": 5.3,
+        "located_y": 0.008,
+        "photos": 4,
+        "x": 0.654,
+        "y": 0.0
+      },
+      "letter-40": {
+        "height": 131,
+        "largest_pixels": 5.9,
+        "located_y": 0.01,
+        "photos": 4,
+        "x": 0.705,
+        "y": 0.0
+      },
+      "letter-41": {
+        "height": 130,
+        "largest_pixels": 6.7,
+        "located_y": 0.008,
+        "photos": 4,
+        "x": 0.752,
+        "y": 0.0
+      },
+      "letter-42": {
+        "height": 136,
+        "largest_pixels": 6.1,
+        "located_y": 0.012,
+        "photos": 4,
+        "x": 0.801,
+        "y": 0.0
+      },
+      "letter-43": {
+        "height": 138,
+        "largest_pixels": 6.3,
+        "located_y": 0.014,
+        "photos": 4,
+        "x": 0.849,
+        "y": 0.0
+      },
+      "letter-44": {
+        "height": 138,
+        "largest_pixels": 7.0,
+        "located_y": 0.014,
+        "photos": 4,
+        "x": 0.898,
+        "y": 0.0
+      },
+      "right-bulb-1": {
+        "height": -39,
+        "largest_pixels": 5.8,
+        "photos": 4,
+        "x": 0.599,
+        "y": 0.533
+      },
+      "right-bulb-2": {
+        "height": -54,
+        "largest_pixels": 9.4,
+        "photos": 5,
+        "x": 0.594,
+        "y": 0.575
+      },
+      "right-bulb-3": {
+        "height": -57,
+        "largest_pixels": 11.1,
+        "photos": 6,
+        "x": 0.572,
+        "y": 0.606
+      },
+      "right-bulb-4": {
+        "height": -73,
+        "largest_pixels": 13.6,
+        "photos": 4,
+        "x": 0.545,
+        "y": 0.644
+      },
+      "right-bulb-5": {
+        "height": -34,
+        "largest_pixels": 12.3,
+        "photos": 4,
+        "x": 0.515,
+        "y": 0.695
+      },
+      "right-flipper": {
+        "height": 24,
+        "largest_pixels": 5.4,
+        "object": "right-flipper",
+        "offset": 0.003,
+        "photos": 7,
+        "x": 0.627,
+        "y": 0.8
+      }
+    },
+    "photos": {
+      "3640491-01": {
+        "controls": 29,
+        "image": "gottlieb.genesis.1986/pinside/genesis-3640491-01.jpg",
+        "largest_pixels": 4.8,
+        "machine": "board B",
+        "rms_pixels": 2.0,
+        "sha256": "1491397aa8675967b35a21f543221177882cbe52e93e8667794e28fae16d7da7"
+      },
+      "3640491-03": {
+        "controls": 24,
+        "image": "gottlieb.genesis.1986/pinside/genesis-3640491-03.jpg",
+        "largest_pixels": 5.7,
+        "machine": "board B",
+        "rms_pixels": 2.4,
+        "sha256": "f93f441ac06a947939eb7a100a15ca47283cf173f4353e41aa6ce8b62fd5617c"
+      },
+      "3640491-04": {
+        "controls": 30,
+        "image": "gottlieb.genesis.1986/pinside/genesis-3640491-04.jpg",
+        "largest_pixels": 5.0,
+        "machine": "board B",
+        "rms_pixels": 2.2,
+        "sha256": "5eb6a828807bfcef71efb734312af697e2dc3a2e04064e3a8eba5e74459c829e"
+      },
+      "3640491-05": {
+        "controls": 23,
+        "image": "gottlieb.genesis.1986/pinside/genesis-3640491-05.jpg",
+        "largest_pixels": 3.6,
+        "machine": "board B",
+        "rms_pixels": 1.9,
+        "sha256": "71498b5898a5a5483c3e68f29927a0a7c4c609e26018be82fe6169427b7a8651"
+      },
+      "5768577-02": {
+        "controls": 35,
+        "image": "gottlieb.genesis.1986/pinside/genesis-5768577-02.jpg",
+        "largest_pixels": 1.7,
+        "machine": "machine E",
+        "rms_pixels": 0.7,
+        "sha256": "8ad027e998ca9de6979270149caf929020e73ec11c600c650325372e225fece9"
+      },
+      "5773385-01": {
+        "controls": 45,
+        "image": "gottlieb.genesis.1986/pinside/genesis-5773385-01.jpg",
+        "largest_pixels": 2.7,
+        "machine": "board A",
+        "rms_pixels": 1.1,
+        "sha256": "f2890f0c58bbc5bf540f0d0fedcaedc14f28c232747dc5069a2515da8af2e02c"
+      },
+      "5773385-02": {
+        "controls": 33,
+        "image": "gottlieb.genesis.1986/pinside/genesis-5773385-02.jpg",
+        "largest_pixels": 2.0,
+        "machine": "board A",
+        "rms_pixels": 0.7,
+        "sha256": "c100c202d79742fe0a05cf566b9187fea50554907294c1adab5db87487bde31e"
+      },
+      "5878424-02": {
+        "controls": 27,
+        "image": "gottlieb.genesis.1986/pinside/genesis-5878424-02.jpg",
+        "largest_pixels": 3.9,
+        "machine": "machine D",
+        "rms_pixels": 1.7,
+        "sha256": "71cce146d062b61adad5d3c927b923fc9db213bd691d82994372427f8113243b"
+      },
+      "5878424-03": {
+        "controls": 20,
+        "image": "gottlieb.genesis.1986/pinside/genesis-5878424-03.jpg",
+        "largest_pixels": 3.5,
+        "machine": "machine D",
+        "rms_pixels": 1.8,
+        "sha256": "7786e6d34573335d03d26167deeb57fcff64cd64195afb0ffbd05d8a43dc2ad1"
+      },
+      "ad124742-77a": {
+        "controls": 30,
+        "image": "gottlieb.genesis.1986/pinside/ad124742-77a436199b4d.jpg",
+        "largest_pixels": 1.8,
+        "machine": "machine G",
+        "rms_pixels": 0.8,
+        "sha256": "8bc603ce751224b8a86eb33179a119829661ab77b3960c399877e4c76762b3f9"
+      },
+      "ad210183-42d": {
+        "controls": 24,
+        "image": "gottlieb.genesis.1986/pinside/ad210183-42d46b96a084.jpg",
+        "largest_pixels": 2.3,
+        "machine": "machine F",
+        "rms_pixels": 1.3,
+        "sha256": "9c4b0a8466dc6c305c68944b18d84c326a9f5b90820c402fd4af3f7e19f601e5"
+      },
+      "ad210183-ac7": {
+        "controls": 31,
+        "image": "gottlieb.genesis.1986/pinside/ad210183-ac77b868344a.jpg",
+        "largest_pixels": 1.5,
+        "machine": "machine F",
+        "rms_pixels": 0.8,
+        "sha256": "510d878e39a86e11666783a582dc8935a131360922a4371d294571d8bdc07e7d"
+      }
+    },
+    "pixel_limit": 30,
+    "placements": [
+      {
+        "address": 13,
+        "device_id": "relay.aux-lamp",
+        "group": "lamp",
+        "part": "left-bulb-1",
+        "placement_id": "relay.aux-lamp.left-bulb-1",
+        "projection": "the ten bulbs of the playboard's auxiliary lamps, five down each side of the robot's window, the rearmost first on each side. They hang below the board; photographs of three machines place them through cameras, the rearmost right one photographs of one machine. The relay itself is below the board and has no placement",
+        "role": "effect",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.311,
+        "y": 0.532
+      },
+      {
+        "address": 13,
+        "device_id": "relay.aux-lamp",
+        "group": "lamp",
+        "part": "left-bulb-2",
+        "placement_id": "relay.aux-lamp.left-bulb-2",
+        "projection": "the ten bulbs of the playboard's auxiliary lamps, five down each side of the robot's window, the rearmost first on each side. They hang below the board; photographs of three machines place them through cameras, the rearmost right one photographs of one machine. The relay itself is below the board and has no placement",
+        "role": "effect",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.319,
+        "y": 0.57
+      },
+      {
+        "address": 13,
+        "device_id": "relay.aux-lamp",
+        "group": "lamp",
+        "part": "left-bulb-3",
+        "placement_id": "relay.aux-lamp.left-bulb-3",
+        "projection": "the ten bulbs of the playboard's auxiliary lamps, five down each side of the robot's window, the rearmost first on each side. They hang below the board; photographs of three machines place them through cameras, the rearmost right one photographs of one machine. The relay itself is below the board and has no placement",
+        "role": "effect",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.348,
+        "y": 0.609
+      },
+      {
+        "address": 13,
+        "device_id": "relay.aux-lamp",
+        "group": "lamp",
+        "part": "left-bulb-4",
+        "placement_id": "relay.aux-lamp.left-bulb-4",
+        "projection": "the ten bulbs of the playboard's auxiliary lamps, five down each side of the robot's window, the rearmost first on each side. They hang below the board; photographs of three machines place them through cameras, the rearmost right one photographs of one machine. The relay itself is below the board and has no placement",
+        "role": "effect",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.376,
+        "y": 0.654
+      },
+      {
+        "address": 13,
+        "device_id": "relay.aux-lamp",
+        "group": "lamp",
+        "part": "left-bulb-5",
+        "placement_id": "relay.aux-lamp.left-bulb-5",
+        "projection": "the ten bulbs of the playboard's auxiliary lamps, five down each side of the robot's window, the rearmost first on each side. They hang below the board; photographs of three machines place them through cameras, the rearmost right one photographs of one machine. The relay itself is below the board and has no placement",
+        "role": "effect",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.394,
+        "y": 0.697
+      },
+      {
+        "address": 13,
+        "device_id": "relay.aux-lamp",
+        "group": "lamp",
+        "part": "right-bulb-1",
+        "placement_id": "relay.aux-lamp.right-bulb-1",
+        "projection": "the ten bulbs of the playboard's auxiliary lamps, five down each side of the robot's window, the rearmost first on each side. They hang below the board; photographs of three machines place them through cameras, the rearmost right one photographs of one machine. The relay itself is below the board and has no placement",
+        "role": "effect",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.599,
+        "y": 0.533
+      },
+      {
+        "address": 13,
+        "device_id": "relay.aux-lamp",
+        "group": "lamp",
+        "part": "right-bulb-2",
+        "placement_id": "relay.aux-lamp.right-bulb-2",
+        "projection": "the ten bulbs of the playboard's auxiliary lamps, five down each side of the robot's window, the rearmost first on each side. They hang below the board; photographs of three machines place them through cameras, the rearmost right one photographs of one machine. The relay itself is below the board and has no placement",
+        "role": "effect",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.594,
+        "y": 0.575
+      },
+      {
+        "address": 13,
+        "device_id": "relay.aux-lamp",
+        "group": "lamp",
+        "part": "right-bulb-3",
+        "placement_id": "relay.aux-lamp.right-bulb-3",
+        "projection": "the ten bulbs of the playboard's auxiliary lamps, five down each side of the robot's window, the rearmost first on each side. They hang below the board; photographs of three machines place them through cameras, the rearmost right one photographs of one machine. The relay itself is below the board and has no placement",
+        "role": "effect",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.572,
+        "y": 0.606
+      },
+      {
+        "address": 13,
+        "device_id": "relay.aux-lamp",
+        "group": "lamp",
+        "part": "right-bulb-4",
+        "placement_id": "relay.aux-lamp.right-bulb-4",
+        "projection": "the ten bulbs of the playboard's auxiliary lamps, five down each side of the robot's window, the rearmost first on each side. They hang below the board; photographs of three machines place them through cameras, the rearmost right one photographs of one machine. The relay itself is below the board and has no placement",
+        "role": "effect",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.545,
+        "y": 0.644
+      },
+      {
+        "address": 13,
+        "device_id": "relay.aux-lamp",
+        "group": "lamp",
+        "part": "right-bulb-5",
+        "placement_id": "relay.aux-lamp.right-bulb-5",
+        "projection": "the ten bulbs of the playboard's auxiliary lamps, five down each side of the robot's window, the rearmost first on each side. They hang below the board; photographs of three machines place them through cameras, the rearmost right one photographs of one machine. The relay itself is below the board and has no placement",
+        "role": "effect",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.515,
+        "y": 0.695
+      },
+      {
+        "address": 15,
+        "device_id": "lamp.regenerator-blue",
+        "group": "lamp",
+        "part": "arms-window",
+        "placement_id": "lamp.regenerator-blue.l15",
+        "projection": "the coloured window with its lettering at the rear edge of the robot's window. It lies below the board, next to or under the other window of its side; photographs of three machines place it through cameras",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.341,
+        "y": 0.526
+      },
+      {
+        "address": 16,
+        "device_id": "lamp.regenerator-green",
+        "group": "lamp",
+        "part": "legs-window",
+        "placement_id": "lamp.regenerator-green.l16",
+        "projection": "the coloured window with its lettering at the rear edge of the robot's window. It lies below the board, next to or under the other window of its side; photographs of three machines place it through cameras",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.567,
+        "y": 0.514
+      },
+      {
+        "address": 17,
+        "device_id": "lamp.regenerator-orange",
+        "group": "lamp",
+        "part": "brain-window",
+        "placement_id": "lamp.regenerator-orange.l17",
+        "projection": "the coloured window with its lettering at the rear edge of the robot's window. It lies below the board, next to or under the other window of its side; photographs of three machines place it through cameras",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.331,
+        "y": 0.523
+      },
+      {
+        "address": 18,
+        "device_id": "lamp.regenerator-red",
+        "group": "lamp",
+        "part": "body-window",
+        "placement_id": "lamp.regenerator-red.l18",
+        "projection": "the coloured window with its lettering at the rear edge of the robot's window. It lies below the board, next to or under the other window of its side; photographs of three machines place it through cameras",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.567,
+        "y": 0.511
+      },
+      {
+        "address": 28,
+        "device_id": "lamp.arms-a",
+        "group": "lamp",
+        "part": "letter-28",
+        "placement_id": "lamp.arms-a.l28",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.109,
+        "y": 0.0
+      },
+      {
+        "address": 29,
+        "device_id": "lamp.arms-r",
+        "group": "lamp",
+        "part": "letter-29",
+        "placement_id": "lamp.arms-r.l29",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.155,
+        "y": 0.0
+      },
+      {
+        "address": 30,
+        "device_id": "lamp.arms-m",
+        "group": "lamp",
+        "part": "letter-30",
+        "placement_id": "lamp.arms-m.l30",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.206,
+        "y": 0.0
+      },
+      {
+        "address": 31,
+        "device_id": "lamp.arms-s",
+        "group": "lamp",
+        "part": "letter-31",
+        "placement_id": "lamp.arms-s.l31",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.256,
+        "y": 0.0
+      },
+      {
+        "address": 32,
+        "device_id": "lamp.brain-b",
+        "group": "lamp",
+        "part": "letter-32",
+        "placement_id": "lamp.brain-b.l32",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.305,
+        "y": 0.0
+      },
+      {
+        "address": 33,
+        "device_id": "lamp.brain-r",
+        "group": "lamp",
+        "part": "letter-33",
+        "placement_id": "lamp.brain-r.l33",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.354,
+        "y": 0.0
+      },
+      {
+        "address": 34,
+        "device_id": "lamp.brain-a",
+        "group": "lamp",
+        "part": "letter-34",
+        "placement_id": "lamp.brain-a.l34",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.404,
+        "y": 0.0
+      },
+      {
+        "address": 35,
+        "device_id": "lamp.brain-i",
+        "group": "lamp",
+        "part": "letter-35",
+        "placement_id": "lamp.brain-i.l35",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.453,
+        "y": 0.0
+      },
+      {
+        "address": 36,
+        "device_id": "lamp.brain-n",
+        "group": "lamp",
+        "part": "letter-36",
+        "placement_id": "lamp.brain-n.l36",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.503,
+        "y": 0.0
+      },
+      {
+        "address": 37,
+        "device_id": "lamp.body-b",
+        "group": "lamp",
+        "part": "letter-37",
+        "placement_id": "lamp.body-b.l37",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.554,
+        "y": 0.0
+      },
+      {
+        "address": 38,
+        "device_id": "lamp.body-o",
+        "group": "lamp",
+        "part": "letter-38",
+        "placement_id": "lamp.body-o.l38",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.603,
+        "y": 0.0
+      },
+      {
+        "address": 39,
+        "device_id": "lamp.body-d",
+        "group": "lamp",
+        "part": "letter-39",
+        "placement_id": "lamp.body-d.l39",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.654,
+        "y": 0.0
+      },
+      {
+        "address": 40,
+        "device_id": "lamp.body-y",
+        "group": "lamp",
+        "part": "letter-40",
+        "placement_id": "lamp.body-y.l40",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.705,
+        "y": 0.0
+      },
+      {
+        "address": 41,
+        "device_id": "lamp.legs-l",
+        "group": "lamp",
+        "part": "letter-41",
+        "placement_id": "lamp.legs-l.l41",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.752,
+        "y": 0.0
+      },
+      {
+        "address": 42,
+        "device_id": "lamp.legs-e",
+        "group": "lamp",
+        "part": "letter-42",
+        "placement_id": "lamp.legs-e.l42",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.801,
+        "y": 0.0
+      },
+      {
+        "address": 43,
+        "device_id": "lamp.legs-g",
+        "group": "lamp",
+        "part": "letter-43",
+        "placement_id": "lamp.legs-g.l43",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.849,
+        "y": 0.0
+      },
+      {
+        "address": 44,
+        "device_id": "lamp.legs-s",
+        "group": "lamp",
+        "part": "letter-44",
+        "placement_id": "lamp.legs-s.l44",
+        "projection": "the letter on the upright panel behind the board's rear edge. Photographs of four machines place it through cameras, on the plane of the panel",
+        "role": "emitter",
+        "source_refs": [
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.898,
+        "y": 0.0
+      },
+      {
+        "address": 71,
+        "device_id": "switch.pop-bumpers",
+        "group": "switch",
+        "offset": 0.01,
+        "part": "bumper-top-left",
+        "placement_id": "switch.pop-bumpers.bumper-1",
+        "projection": "the centres of the four pop bumpers, which are their holes in the board: top left, top right, bottom left, bottom right",
+        "role": "sensor",
+        "source_refs": [
+          "vpx-extraction.genesis",
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.515,
+        "y": 0.203
+      },
+      {
+        "address": 71,
+        "device_id": "switch.pop-bumpers",
+        "group": "switch",
+        "offset": 0.001,
+        "part": "bumper-top-right",
+        "placement_id": "switch.pop-bumpers.bumper-2",
+        "projection": "the centres of the four pop bumpers, which are their holes in the board: top left, top right, bottom left, bottom right",
+        "role": "sensor",
+        "source_refs": [
+          "vpx-extraction.genesis",
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.734,
+        "y": 0.184
+      },
+      {
+        "address": 71,
+        "device_id": "switch.pop-bumpers",
+        "group": "switch",
+        "offset": 0.003,
+        "part": "bumper-bottom-left",
+        "placement_id": "switch.pop-bumpers.bumper-3",
+        "projection": "the centres of the four pop bumpers, which are their holes in the board: top left, top right, bottom left, bottom right",
+        "role": "sensor",
+        "source_refs": [
+          "vpx-extraction.genesis",
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.439,
+        "y": 0.302
+      },
+      {
+        "address": 71,
+        "device_id": "switch.pop-bumpers",
+        "group": "switch",
+        "offset": 0.002,
+        "part": "bumper-bottom-right",
+        "placement_id": "switch.pop-bumpers.bumper-4",
+        "projection": "the centres of the four pop bumpers, which are their holes in the board: top left, top right, bottom left, bottom right",
+        "role": "sensor",
+        "source_refs": [
+          "vpx-extraction.genesis",
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.66,
+        "y": 0.286
+      },
+      {
+        "address": 75,
+        "device_id": "switch.flipper-lane-change",
+        "group": "switch",
+        "offset": 0.003,
+        "part": "right-flipper",
+        "placement_id": "switch.flipper-lane-change.right-flipper",
+        "projection": "the shaft of the right flipper, which closes the contact below the board",
+        "role": "sensor",
+        "source_refs": [
+          "vpx-extraction.genesis",
+          "photos.genesis.owners",
+          "manual.genesis"
+        ],
+        "status": "validated",
+        "x": 0.624,
+        "y": 0.802
+      }
+    ],
+    "stability": {
+      "lenses": "The focal lengths tried, in lengths of each photograph's long side: `3640491-01` 0.833 to 0.858; `3640491-03` 0.807 to 0.85; `3640491-04` 0.835 to 0.868; `3640491-05` 0.844 to 0.906; `5768577-02` 0.808 to 0.82; `5773385-01` 0.793 to 0.827; `5773385-02` 0.814 to 0.824; `5878424-02` 0.813 to 0.85; `5878424-03` 0.853 to 0.866; `ad124742-77a` 0.809 to 0.825; `ad210183-42d` 0.699 to 0.722; `ad210183-ac7` 0.707 to 0.722. A range ends where the residual of the controls has grown by 10 %.",
+      "parts": {
+        "arms-window": {
+          "height": -70,
+          "highest": -68,
+          "lowest": -73,
+          "mixed": 0.002,
+          "read_error_pixels": 3.0,
+          "worst": 0.005,
+          "x": 0.341,
+          "y": 0.526
+        },
+        "body-window": {
+          "height": -138,
+          "highest": -134,
+          "lowest": -144,
+          "mixed": 0.003,
+          "read_error_pixels": 7.0,
+          "worst": 0.01,
+          "x": 0.567,
+          "y": 0.511
+        },
+        "brain-window": {
+          "height": -111,
+          "highest": -104,
+          "lowest": -115,
+          "mixed": 0.004,
+          "read_error_pixels": 6.3,
+          "worst": 0.011,
+          "x": 0.331,
+          "y": 0.523
+        },
+        "bumper-bottom-left": {
+          "height": 80,
+          "highest": 86,
+          "lowest": 73,
+          "mixed": 0.005,
+          "read_error_pixels": 18.5,
+          "worst": 0.019,
+          "x": 0.436,
+          "y": 0.301
+        },
+        "bumper-bottom-right": {
+          "height": 76,
+          "highest": 85,
+          "lowest": 71,
+          "mixed": 0.006,
+          "read_error_pixels": 12.5,
+          "worst": 0.018,
+          "x": 0.662,
+          "y": 0.285
+        },
+        "bumper-top-left": {
+          "height": 65,
+          "highest": 70,
+          "lowest": 58,
+          "mixed": 0.013,
+          "read_error_pixels": 8.5,
+          "worst": 0.025,
+          "x": 0.52,
+          "y": 0.194
+        },
+        "bumper-top-right": {
+          "height": 84,
+          "highest": 85,
+          "lowest": 76,
+          "mixed": 0.003,
+          "read_error_pixels": 6.0,
+          "worst": 0.015,
+          "x": 0.733,
+          "y": 0.185
+        },
+        "left-bulb-1": {
+          "height": -41,
+          "highest": -36,
+          "lowest": -43,
+          "mixed": 0.002,
+          "read_error_pixels": 5.4,
+          "worst": 0.004,
+          "x": 0.311,
+          "y": 0.532
+        },
+        "left-bulb-2": {
+          "height": -40,
+          "highest": -39,
+          "lowest": -45,
+          "mixed": 0.001,
+          "read_error_pixels": 6.8,
+          "worst": 0.004,
+          "x": 0.319,
+          "y": 0.57
+        },
+        "left-bulb-3": {
+          "height": -49,
+          "highest": -47,
+          "lowest": -50,
+          "mixed": 0.001,
+          "read_error_pixels": 4.2,
+          "worst": 0.003,
+          "x": 0.348,
+          "y": 0.609
+        },
+        "left-bulb-4": {
+          "height": -48,
+          "highest": -38,
+          "lowest": -50,
+          "mixed": 0.004,
+          "read_error_pixels": 4.6,
+          "worst": 0.006,
+          "x": 0.376,
+          "y": 0.654
+        },
+        "left-bulb-5": {
+          "height": -55,
+          "highest": -53,
+          "lowest": -58,
+          "mixed": 0.001,
+          "read_error_pixels": 2.1,
+          "worst": 0.002,
+          "x": 0.394,
+          "y": 0.697
+        },
+        "left-flipper": {
+          "height": 38,
+          "highest": 43,
+          "lowest": 19,
+          "mixed": 0.009,
+          "read_error_pixels": 14.3,
+          "worst": 0.017,
+          "x": 0.28,
+          "y": 0.802
+        },
+        "legs-window": {
+          "height": -96,
+          "highest": -91,
+          "lowest": -99,
+          "mixed": 0.003,
+          "read_error_pixels": 3.4,
+          "worst": 0.005,
+          "x": 0.567,
+          "y": 0.514
+        },
+        "letter-28": {
+          "depth": [
+            0.001,
+            0.016
+          ],
+          "height": 127,
+          "highest": 135,
+          "lowest": 121,
+          "mixed": 0.006,
+          "mixed_along": 0.003,
+          "read_error_pixels": 1.0,
+          "worst": 0.009,
+          "worst_along": 0.005,
+          "x": 0.109,
+          "y": 0.008
+        },
+        "letter-29": {
+          "depth": [
+            0.001,
+            0.017
+          ],
+          "height": 127,
+          "highest": 135,
+          "lowest": 119,
+          "mixed": 0.006,
+          "mixed_along": 0.003,
+          "read_error_pixels": 1.1,
+          "worst": 0.009,
+          "worst_along": 0.004,
+          "x": 0.155,
+          "y": 0.009
+        },
+        "letter-30": {
+          "depth": [
+            0.001,
+            0.017
+          ],
+          "height": 128,
+          "highest": 136,
+          "lowest": 120,
+          "mixed": 0.006,
+          "mixed_along": 0.003,
+          "read_error_pixels": 1.0,
+          "worst": 0.009,
+          "worst_along": 0.004,
+          "x": 0.206,
+          "y": 0.009
+        },
+        "letter-31": {
+          "depth": [
+            0.001,
+            0.018
+          ],
+          "height": 129,
+          "highest": 137,
+          "lowest": 120,
+          "mixed": 0.006,
+          "mixed_along": 0.002,
+          "read_error_pixels": 1.0,
+          "worst": 0.009,
+          "worst_along": 0.004,
+          "x": 0.256,
+          "y": 0.009
+        },
+        "letter-32": {
+          "depth": [
+            -0.001,
+            0.016
+          ],
+          "height": 126,
+          "highest": 135,
+          "lowest": 118,
+          "mixed": 0.006,
+          "mixed_along": 0.002,
+          "read_error_pixels": 1.0,
+          "worst": 0.009,
+          "worst_along": 0.003,
+          "x": 0.305,
+          "y": 0.008
+        },
+        "letter-33": {
+          "depth": [
+            -0.002,
+            0.019
+          ],
+          "height": 127,
+          "highest": 136,
+          "lowest": 118,
+          "mixed": 0.007,
+          "mixed_along": 0.002,
+          "read_error_pixels": 1.6,
+          "worst": 0.011,
+          "worst_along": 0.003,
+          "x": 0.354,
+          "y": 0.008
+        },
+        "letter-34": {
+          "depth": [
+            0.002,
+            0.021
+          ],
+          "height": 131,
+          "highest": 140,
+          "lowest": 122,
+          "mixed": 0.008,
+          "mixed_along": 0.001,
+          "read_error_pixels": 1.3,
+          "worst": 0.01,
+          "worst_along": 0.003,
+          "x": 0.404,
+          "y": 0.011
+        },
+        "letter-35": {
+          "depth": [
+            -0.0,
+            0.019
+          ],
+          "height": 129,
+          "highest": 138,
+          "lowest": 121,
+          "mixed": 0.006,
+          "mixed_along": 0.001,
+          "read_error_pixels": 1.2,
+          "worst": 0.01,
+          "worst_along": 0.002,
+          "x": 0.453,
+          "y": 0.009
+        },
+        "letter-36": {
+          "depth": [
+            -0.004,
+            0.021
+          ],
+          "height": 129,
+          "highest": 138,
+          "lowest": 120,
+          "mixed": 0.007,
+          "mixed_along": 0.001,
+          "read_error_pixels": 2.2,
+          "worst": 0.013,
+          "worst_along": 0.003,
+          "x": 0.503,
+          "y": 0.008
+        },
+        "letter-37": {
+          "depth": [
+            -0.004,
+            0.019
+          ],
+          "height": 128,
+          "highest": 139,
+          "lowest": 119,
+          "mixed": 0.009,
+          "mixed_along": 0.002,
+          "read_error_pixels": 1.9,
+          "worst": 0.012,
+          "worst_along": 0.003,
+          "x": 0.554,
+          "y": 0.008
+        },
+        "letter-38": {
+          "depth": [
+            0.001,
+            0.019
+          ],
+          "height": 130,
+          "highest": 139,
+          "lowest": 121,
+          "mixed": 0.006,
+          "mixed_along": 0.002,
+          "read_error_pixels": 1.0,
+          "worst": 0.009,
+          "worst_along": 0.003,
+          "x": 0.603,
+          "y": 0.01
+        },
+        "letter-39": {
+          "depth": [
+            -0.001,
+            0.017
+          ],
+          "height": 129,
+          "highest": 139,
+          "lowest": 121,
+          "mixed": 0.007,
+          "mixed_along": 0.002,
+          "read_error_pixels": 1.0,
+          "worst": 0.009,
+          "worst_along": 0.003,
+          "x": 0.654,
+          "y": 0.008
+        },
+        "letter-40": {
+          "depth": [
+            -0.0,
+            0.019
+          ],
+          "height": 131,
+          "highest": 140,
+          "lowest": 123,
+          "mixed": 0.007,
+          "mixed_along": 0.003,
+          "read_error_pixels": 1.2,
+          "worst": 0.01,
+          "worst_along": 0.004,
+          "x": 0.705,
+          "y": 0.01
+        },
+        "letter-41": {
+          "depth": [
+            -0.002,
+            0.018
+          ],
+          "height": 130,
+          "highest": 140,
+          "lowest": 122,
+          "mixed": 0.007,
+          "mixed_along": 0.003,
+          "read_error_pixels": 1.5,
+          "worst": 0.011,
+          "worst_along": 0.005,
+          "x": 0.752,
+          "y": 0.008
+        },
+        "letter-42": {
+          "depth": [
+            0.004,
+            0.021
+          ],
+          "height": 136,
+          "highest": 144,
+          "lowest": 128,
+          "mixed": 0.006,
+          "mixed_along": 0.003,
+          "read_error_pixels": 1.0,
+          "worst": 0.009,
+          "worst_along": 0.005,
+          "x": 0.801,
+          "y": 0.012
+        },
+        "letter-43": {
+          "depth": [
+            0.006,
+            0.022
+          ],
+          "height": 138,
+          "highest": 146,
+          "lowest": 130,
+          "mixed": 0.007,
+          "mixed_along": 0.003,
+          "read_error_pixels": 1.0,
+          "worst": 0.009,
+          "worst_along": 0.005,
+          "x": 0.849,
+          "y": 0.014
+        },
+        "letter-44": {
+          "depth": [
+            0.006,
+            0.022
+          ],
+          "height": 138,
+          "highest": 147,
+          "lowest": 131,
+          "mixed": 0.007,
+          "mixed_along": 0.004,
+          "read_error_pixels": 1.2,
+          "worst": 0.01,
+          "worst_along": 0.006,
+          "x": 0.898,
+          "y": 0.014
+        },
+        "right-bulb-1": {
+          "height": -39,
+          "highest": -38,
+          "lowest": -42,
+          "mixed": 0.001,
+          "read_error_pixels": 5.1,
+          "worst": 0.004,
+          "x": 0.599,
+          "y": 0.533
+        },
+        "right-bulb-2": {
+          "height": -54,
+          "highest": -52,
+          "lowest": -57,
+          "mixed": 0.002,
+          "read_error_pixels": 7.1,
+          "worst": 0.005,
+          "x": 0.594,
+          "y": 0.575
+        },
+        "right-bulb-3": {
+          "height": -57,
+          "highest": -55,
+          "lowest": -59,
+          "mixed": 0.002,
+          "read_error_pixels": 5.8,
+          "worst": 0.004,
+          "x": 0.572,
+          "y": 0.606
+        },
+        "right-bulb-4": {
+          "height": -73,
+          "highest": -62,
+          "lowest": -74,
+          "mixed": 0.003,
+          "read_error_pixels": 7.0,
+          "worst": 0.007,
+          "x": 0.545,
+          "y": 0.644
+        },
+        "right-bulb-5": {
+          "height": -34,
+          "highest": -34,
+          "lowest": -38,
+          "mixed": 0.001,
+          "read_error_pixels": 3.4,
+          "worst": 0.002,
+          "x": 0.515,
+          "y": 0.695
+        },
+        "right-flipper": {
+          "height": 24,
+          "highest": 29,
+          "lowest": 20,
+          "mixed": 0.004,
+          "read_error_pixels": 4.5,
+          "worst": 0.007,
+          "x": 0.627,
+          "y": 0.8
+        }
+      },
+      "text": "\"Worst\" is the largest distance of a part from its recorded place when its reads all move by the largest difference between the two readers, and every photograph takes any lens that its controls allow. \"Mixed\" is the same over every mixture of the two readers' reads, and decides: it stays within the limit for every part. \"Worst\" does so too, except for the top left bumper."
+    }
+  },
+  "read_by": {
+    "method": "The holes, slots and inserts of the playfield picture were outlined on it, and every photograph was read from enlarged crops under running numbers in shuffled order. The reader was told what feature to mark and was shown neither positions nor other reads. Eleven controls near the edges of the board (`artwork ...`) were not read by eye: they are points of the printed artwork matched between a photograph and the picture.",
+    "verification": "A reader marked the outlined parts of the playfield picture as well, in the same way; the largest difference is 0.0067 of the board. Features that a photograph shows more than 0.006 from their place on the picture were left out of its controls: the right lane slot on `bare-top-a` (0.007), insert 25 on `top-b` (0.0105), the general illumination hole at the right side on `underside-b` (0.0086), and inserts 19 and 22 on `underside-c` (0.0077 and 0.0088). Their places still agree within the limit."
+  },
+  "register": {
+    "limit": 0.015,
+    "pages": {
+      "bare-top-a": {
+        "controls": 69,
+        "image": "gottlieb.genesis.1986/pinside/genesis-5773385-01.jpg",
+        "leave_one_out_max": 0.0058,
+        "locator": "Pinside picture 5773385-01: board A from above, with its plastics and ramps off",
+        "residual_max": 0.0056,
+        "sha256": "f2890f0c58bbc5bf540f0d0fedcaedc14f28c232747dc5069a2515da8af2e02c"
+      },
+      "playfield-picture": {
+        "controls": 0,
+        "image": "gottlieb/genesis-1986/extracted-vpxtool/images/GenisisPF.png",
+        "locator": "GenisisPF.png, the table's playfield picture: a scan of a bare board",
+        "sha256": "c2ba08384a2cb63b8d072fd83139d898cbfe4905e94a830defbc229cfa807d92"
+      },
+      "top-b": {
+        "controls": 33,
+        "image": "gottlieb.genesis.1986/pinside/genesis-3640491-01.jpg",
+        "leave_one_out_max": 0.0067,
+        "locator": "Pinside picture 3640491-01: board B from above, its lower half",
+        "residual_max": 0.0055,
+        "sha256": "1491397aa8675967b35a21f543221177882cbe52e93e8667794e28fae16d7da7"
+      },
+      "top-b-front": {
+        "controls": 24,
+        "image": "gottlieb.genesis.1986/pinside/genesis-3640491-05.jpg",
+        "leave_one_out_max": 0.0075,
+        "locator": "Pinside picture 3640491-05: the front half of board B from above, its apron off and its release coil out",
+        "residual_max": 0.0051,
+        "sha256": "71498b5898a5a5483c3e68f29927a0a7c4c609e26018be82fe6169427b7a8651"
+      },
+      "underside-b": {
+        "controls": 28,
+        "image": "gottlieb.genesis.1986/pinside/genesis-3640491-08.jpg",
+        "leave_one_out_max": 0.0084,
+        "locator": "Pinside picture 3640491-08: board B from below",
+        "residual_max": 0.006,
+        "sha256": "2c35bef14ba58c01d398d57fb42463533eb7058892b1144790e941f98389a1f1"
+      },
+      "underside-c": {
+        "controls": 20,
+        "image": "gottlieb.genesis.1986/pinside/ad108763-4469b59b2fb6.jpg",
+        "leave_one_out_max": 0.0056,
+        "locator": "Pinside picture ad108763-4469b59b2fb6: board C from below",
+        "residual_max": 0.0044,
+        "sha256": "79fb0bffd59631b1d56d5d953007f655451b4c00860775bd7d44f398514898e1"
+      }
+    }
+  },
+  "retained_reads": {
+    "directory": "gottlieb.genesis.1986/photo-reads-20270101",
+    "manifest_sha256": "1de0691f4f338ff301441b7de6375d604c30ad7a07a8fa88333665cd54877a82"
+  },
+  "seeds": {
+    "tools/seeds/gottlieb/genesis-1986-geometry.json": "f7f567317ed7d92b61ba549ad7e0c6065c4bff401a1b84fd83a44e6c5138d380",
+    "tools/seeds/gottlieb/genesis-1986-photo-cameras.json": "ab83aa4169feea1cf3d22739382e71e8b831521feb4a6e29b0832f48363d14ca",
+    "tools/seeds/gottlieb/genesis-1986-photo-register.json": "019fcd304891e54352528ab04a590b2d9185e81dc13ea3376b4f4f2d1575413f"
+  },
+  "status": "validated and promoted to machines/author-ready/gottlieb/genesis-1986.json",
+  "table": {
+    "path": "gottlieb/genesis-1986/source/Genesis (Gottlieb 1986) 1.0.vpx",
+    "sha256": "100bd3b4f600b0bf905310fd499a94d751defdb361b245e09c483fb3d6f686fb",
+    "size": 63459328,
+    "transformation": "x/952, y/1974, rounded once to six decimals"
+  },
+  "unresolved": [],
   "version": 1
 }

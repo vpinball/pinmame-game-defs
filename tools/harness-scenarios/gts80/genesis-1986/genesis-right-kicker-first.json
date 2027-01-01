@@ -1,0 +1,117 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "genesis",
+  "notes": "Fresh empty NVRAM, PinMAME's default option switches, binary output mode, HandleMechanics 0, no keyboard; matrix numbers are driven directly. One part complete, then a ball comes to rest in the top right kicker first and in the top left hole second. A pop bumper closure stands for the other ball.",
+  "initial_switches": [
+    {
+      "switch": 74,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "001 boot with both balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 left coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "003 start one player"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 1,
+      "label": "004 ball 1 leaves the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "005 side lane 1: BRAIN letter"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "006 side lane 2: BRAIN letter"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "007 side lane 3: BRAIN letter"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "008 side lane 4: BRAIN letter"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "009 side lane 5: BRAIN letter"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 1,
+      "settle_s": 12,
+      "label": "010 BRAIN complete: ball in the top right kicker"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "011 pop bumper, ball still in the kicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 0,
+      "settle_s": 3,
+      "label": "012 top right kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 8,
+      "label": "013 ball in the top left hole"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "014 pop bumper, ball still in the hole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 3,
+      "label": "015 top left hole empty"
+    }
+  ]
+}
