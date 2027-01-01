@@ -1,0 +1,397 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "twst_405",
+  "notes": "Boot twst_405 with the recorded initial switches, built-in mechanisms off. Skill shot with the diverter magnet, every shot once, an outlane drain.",
+  "initial_switches": [
+    {
+      "switch": 10,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 15,
+      "label": "boot stabilization into attract mode with five balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "center coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "center coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        17
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the lock ball coil Q17 lets the ball through"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "trough switch 10 opens, the balls roll down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "up-kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "the ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "the plunged ball leaves the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 3,
+      "label": "a ball over the diverter magnet"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 1,
+      "label": "right flipper button pressed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "right flipper button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the ball leaves the diverter magnet"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "middle top lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "left top lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "right top lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "left turbo bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "bottom turbo bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "right turbo bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 59,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "left slingshot"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "right slingshot"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "target 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "target 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "target 35"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "target 36"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "target 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "target 38"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "target 39"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "West stand-up"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "Northwest stand-up"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "North stand-up"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "Northeast stand-up"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "East stand-up"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "Southeast stand-up"
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "left return lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "right return lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "left spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "left spinner again"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "left orbit switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 80,
+      "settle_s": 2.5,
+      "label": "right orbit switch after the left orbit"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "right spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "right orbit switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 80,
+      "settle_s": 2.5,
+      "label": "left orbit switch after the right orbit"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "ramp enter"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 2.5,
+      "label": "ramp exit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 3,
+      "label": "a ball over the disc magnet"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 3,
+      "label": "the ball leaves the disc magnet"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "left outlane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 12,
+      "label": "the ball back in the trough, trough switch 10 closes"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "next ball"
+    }
+  ]
+}

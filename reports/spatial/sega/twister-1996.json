@@ -1,0 +1,3269 @@
+{
+  "coordinate_convention": {
+    "source_bounds": {
+      "bottom": 2100.0,
+      "left": 0.0,
+      "right": 952.0,
+      "top": 0.0
+    },
+    "space": "playfield",
+    "x": "x/952; 0=left, 1=right",
+    "y": "y/2100; 0=rear/backglass, 1=apron/player"
+  },
+  "extraction": {
+    "fail_closed": true,
+    "file_count": 611,
+    "manifest_sha256": "140f36437a787867a07557734917b5d29ea43defd60d1bbedc40adf1366f5201",
+    "source_ref": "vpx-extraction.twister",
+    "total_bytes": 53506141
+  },
+  "format": "pinmame-spatial-audit",
+  "machine_id": "sega.twister.1996",
+  "not_applicable_device_count": 83,
+  "placed_device_count": 133,
+  "placement_count": 183,
+  "promotion_decision": "author_ready: every used or optional playfield device has a validated placement, and every other device has a controlled not-applicable record.",
+  "register": {
+    "along": {
+      "trough": {
+        "flange_beyond_controls": [
+          0.0134,
+          0.0
+        ],
+        "image": {
+          "height": 1146,
+          "path": "twister-1996-positions-2027-01-01/manual/pdf-085.png",
+          "root": "review-artifacts",
+          "sha256": "7be19ad3d8135ba47c48718b0fcd8f7efe1d46a737dfb0de5134e9f0672cd2ec",
+          "width": 827
+        },
+        "locator": "The side view of the five-ball trough (PDF 85, printed page 71)",
+        "offsets": {
+          "flange_drawn": [
+            0.0085,
+            0.0028
+          ],
+          "slot_drawn": [
+            0.0104,
+            0.0112
+          ]
+        },
+        "places": {
+          "trough-1": {
+            "aside": 0.0087,
+            "share": 0.186,
+            "x": 0.575,
+            "y": 0.942
+          },
+          "trough-2": {
+            "aside": 0.0093,
+            "share": 0.309,
+            "x": 0.621,
+            "y": 0.93
+          },
+          "trough-3": {
+            "aside": 0.01,
+            "share": 0.43,
+            "x": 0.666,
+            "y": 0.918
+          },
+          "trough-4": {
+            "aside": 0.0106,
+            "share": 0.551,
+            "x": 0.711,
+            "y": 0.907
+          },
+          "trough-5": {
+            "aside": 0.0112,
+            "share": 0.672,
+            "x": 0.756,
+            "y": 0.895
+          },
+          "trough-opto": {
+            "aside": 0.0125,
+            "share": 0.908,
+            "x": 0.843,
+            "y": 0.873
+          }
+        },
+        "roller_spacing": 49.5
+      }
+    },
+    "cameras": {
+      "figures": "tools/seeds/sega/twister-1996-camera-stability.json",
+      "figures_sha256": "0416b3bffdb9bb6aa37587349f38893f0c4b74a33f58670e517a8b17a490cb2c",
+      "lenses": "The focal lengths tried, in lengths of each photograph's long side: `ad142736-394` 0.732 to 0.753; `ad142736-398` 0.762 to 0.784; `252` 0.747 to 0.791; `256` 0.7 to 0.75; `257` 0.798 to 0.847; `gallery-035` 0.682 to 0.76. A range ends where the residual of the controls has grown by 10 %.",
+      "seed": "tools/seeds/sega/twister-1996-cameras.json",
+      "seed_sha256": "1fa72e3185aaf623708218eda1a8724d400e727f7dd69d4150008e943bf42c01"
+    },
+    "confirmed": {
+      "disc": {
+        "checks": [
+          {
+            "offset": 0.0016,
+            "page": "switch-map",
+            "read": "disc"
+          },
+          {
+            "offset": 0.0019,
+            "page": "assemblies",
+            "read": "disc"
+          }
+        ],
+        "object": "TrMagMag",
+        "x": 0.391041,
+        "y": 0.505753
+      },
+      "diverter": {
+        "checks": [
+          {
+            "offset": 0.0067,
+            "page": "switch-map",
+            "read": "diverter"
+          },
+          {
+            "offset": 0.0065,
+            "page": "assemblies",
+            "read": "diverter"
+          },
+          {
+            "offset": 0.0076,
+            "page": "top",
+            "read": "diverter"
+          }
+        ],
+        "object": "TrMagDiv",
+        "x": 0.610148,
+        "y": 0.036262
+      },
+      "flash-30-front": {
+        "checks": [
+          {
+            "offset": 0.0031,
+            "page": "assemblies",
+            "read": "flash-30-front"
+          }
+        ],
+        "object": "S130a",
+        "x": 0.044689,
+        "y": 0.541067
+      },
+      "flash-31": {
+        "checks": [
+          {
+            "offset": 0.0053,
+            "page": "assemblies",
+            "read": "flash-31"
+          }
+        ],
+        "object": "S131a",
+        "x": 0.561829,
+        "y": 0.353703
+      },
+      "ramp-enter": {
+        "checks": [
+          {
+            "offset": 0.0083,
+            "page": "switch-map",
+            "read": "ramp-enter"
+          }
+        ],
+        "object": "sw24",
+        "x": 0.782363,
+        "y": 0.27805
+      },
+      "spinner-20": {
+        "checks": [
+          {
+            "offset": 0.0049,
+            "page": "switch-map",
+            "read": "spinner-20"
+          },
+          {
+            "offset": 0.0065,
+            "page": "assemblies",
+            "read": "spinner-20"
+          }
+        ],
+        "object": "sw20",
+        "x": 0.11683,
+        "y": 0.428179
+      },
+      "spinner-22": {
+        "checks": [
+          {
+            "offset": 0.0185,
+            "page": "switch-map",
+            "read": "spinner-22"
+          },
+          {
+            "offset": 0.0194,
+            "page": "assemblies",
+            "read": "spinner-22"
+          }
+        ],
+        "object": "sw22",
+        "x": 0.86147,
+        "y": 0.387545
+      },
+      "target-26": {
+        "checks": [
+          {
+            "offset": 0.0031,
+            "page": "switch-map",
+            "read": "target-26"
+          }
+        ],
+        "object": "sw26",
+        "x": 0.080761,
+        "y": 0.570883
+      },
+      "target-27": {
+        "checks": [
+          {
+            "offset": 0.0042,
+            "page": "switch-map",
+            "read": "target-27"
+          }
+        ],
+        "object": "sw27",
+        "x": 0.101345,
+        "y": 0.531703
+      },
+      "target-28": {
+        "checks": [
+          {
+            "offset": 0.0023,
+            "page": "switch-map",
+            "read": "target-28"
+          }
+        ],
+        "object": "sw28",
+        "x": 0.609032,
+        "y": 0.422367
+      },
+      "target-29": {
+        "checks": [
+          {
+            "offset": 0.0068,
+            "page": "switch-map",
+            "read": "target-29"
+          }
+        ],
+        "object": "sw29",
+        "x": 0.754911,
+        "y": 0.442562
+      },
+      "target-30": {
+        "checks": [
+          {
+            "offset": 0.0051,
+            "page": "switch-map",
+            "read": "target-30"
+          }
+        ],
+        "object": "sw30",
+        "x": 0.867284,
+        "y": 0.50216
+      },
+      "target-31": {
+        "checks": [
+          {
+            "offset": 0.0021,
+            "page": "switch-map",
+            "read": "target-31"
+          }
+        ],
+        "object": "sw31",
+        "x": 0.890424,
+        "y": 0.540266
+      },
+      "target-33": {
+        "checks": [
+          {
+            "offset": 0.0014,
+            "page": "switch-map",
+            "read": "target-33"
+          }
+        ],
+        "object": "sw33",
+        "x": 0.191647,
+        "y": 0.397849
+      },
+      "target-34": {
+        "checks": [
+          {
+            "offset": 0.0023,
+            "page": "switch-map",
+            "read": "target-34"
+          }
+        ],
+        "object": "sw34",
+        "x": 0.205613,
+        "y": 0.371385
+      },
+      "target-35": {
+        "checks": [
+          {
+            "offset": 0.0049,
+            "page": "switch-map",
+            "read": "target-35"
+          }
+        ],
+        "object": "sw35",
+        "x": 0.219641,
+        "y": 0.345816
+      },
+      "target-36": {
+        "checks": [
+          {
+            "offset": 0.0008,
+            "page": "switch-map",
+            "read": "target-36"
+          }
+        ],
+        "object": "sw36",
+        "x": 0.379961,
+        "y": 0.270525
+      },
+      "target-37": {
+        "checks": [
+          {
+            "offset": 0.0041,
+            "page": "switch-map",
+            "read": "target-37"
+          }
+        ],
+        "object": "sw37",
+        "x": 0.50715,
+        "y": 0.347675
+      },
+      "target-38": {
+        "checks": [
+          {
+            "offset": 0.0044,
+            "page": "switch-map",
+            "read": "target-38"
+          }
+        ],
+        "object": "sw38",
+        "x": 0.532095,
+        "y": 0.373712
+      },
+      "target-39": {
+        "checks": [
+          {
+            "offset": 0.0069,
+            "page": "switch-map",
+            "read": "target-39"
+          }
+        ],
+        "object": "sw39",
+        "x": 0.556415,
+        "y": 0.399483
+      }
+    },
+    "drawn": {
+      "flash-26-ramp": {
+        "checks": [],
+        "page": "flash-map",
+        "part": "the dome's base on the ramp with its two mounting ears",
+        "read": "flash-26-ramp",
+        "reason": "The dome stands under the spiral of the ramp, behind the sensor ball: no hole of the board belongs to it, and the photographs show no more of it than its light behind the ball. The table has no dome there, only a light in the plane of the playfield, S126a, 0.022 away, which stands for the glow and not for the part.",
+        "x": 0.856,
+        "y": 0.176
+      }
+    },
+    "gi_emitters": {
+      "1": "gi-0a",
+      "10": "gi-0m",
+      "11": "gi-0f",
+      "12": "gi-0k",
+      "13": "gi-0n",
+      "14": "gi-0l",
+      "15": "gi-0p",
+      "16": "gi-0o",
+      "17": "gi-1a",
+      "18": "gi-1d",
+      "19": "gi-1b",
+      "2": "gi-0b",
+      "20": "gi-1e",
+      "21": "gi-1c",
+      "22": "gi-1f",
+      "23": "gi-1g",
+      "24": "gi-1h",
+      "25": "gi-1i",
+      "26": "gi-2d",
+      "27": "gi-2e",
+      "28": "gi-2a",
+      "29": "gi-2f",
+      "3": "gi-0h",
+      "30": "gi-2b",
+      "31": "gi-spot-rear",
+      "32": "gi-2c",
+      "33": "gi-spot-front",
+      "34": "gi-3d",
+      "35": "gi-3b",
+      "36": "gi-4d",
+      "37": "gi-4a",
+      "38": "gi-4g",
+      "39": "gi-4e",
+      "4": "gi-0c",
+      "40": "gi-4h",
+      "41": "gi-4f",
+      "5": "gi-0g",
+      "6": "gi-0d",
+      "7": "gi-0i",
+      "8": "gi-0e",
+      "9": "gi-0j"
+    },
+    "insets": {
+      "l17": {
+        "image": {
+          "height": 1146,
+          "path": "twister-1996-positions-2027-01-01/manual/pdf-092.png",
+          "root": "review-artifacts",
+          "sha256": "1c8cd6f2ecd31285172866f4192e84b13a7add046e4089cccc6d2a64cb388846",
+          "width": 827
+        },
+        "locator": "The ball lock canister from above (PDF 92, printed page 78)",
+        "page": "assemblies",
+        "seen": {
+          "object": "l17b",
+          "offset": 0.0186
+        },
+        "view_off": 0.0014,
+        "x": 0.096,
+        "y": 0.092
+      },
+      "l18": {
+        "image": {
+          "height": 1146,
+          "path": "twister-1996-positions-2027-01-01/manual/pdf-092.png",
+          "root": "review-artifacts",
+          "sha256": "1c8cd6f2ecd31285172866f4192e84b13a7add046e4089cccc6d2a64cb388846",
+          "width": 827
+        },
+        "locator": "The ball lock canister from above (PDF 92, printed page 78)",
+        "page": "assemblies",
+        "seen": {
+          "object": "l18b",
+          "offset": 0.018
+        },
+        "view_off": 0.0014,
+        "x": 0.127,
+        "y": 0.103
+      },
+      "l19": {
+        "image": {
+          "height": 1146,
+          "path": "twister-1996-positions-2027-01-01/manual/pdf-092.png",
+          "root": "review-artifacts",
+          "sha256": "1c8cd6f2ecd31285172866f4192e84b13a7add046e4089cccc6d2a64cb388846",
+          "width": 827
+        },
+        "locator": "The ball lock canister from above (PDF 92, printed page 78)",
+        "page": "assemblies",
+        "seen": {
+          "object": "l19b",
+          "offset": 0.0146
+        },
+        "view_off": 0.0014,
+        "x": 0.169,
+        "y": 0.107
+      },
+      "l20": {
+        "image": {
+          "height": 1146,
+          "path": "twister-1996-positions-2027-01-01/manual/pdf-092.png",
+          "root": "review-artifacts",
+          "sha256": "1c8cd6f2ecd31285172866f4192e84b13a7add046e4089cccc6d2a64cb388846",
+          "width": 827
+        },
+        "locator": "The ball lock canister from above (PDF 92, printed page 78)",
+        "page": "assemblies",
+        "seen": {
+          "object": "l20b",
+          "offset": 0.0097
+        },
+        "view_off": 0.0014,
+        "x": 0.21,
+        "y": 0.103
+      },
+      "l21": {
+        "image": {
+          "height": 1146,
+          "path": "twister-1996-positions-2027-01-01/manual/pdf-092.png",
+          "root": "review-artifacts",
+          "sha256": "1c8cd6f2ecd31285172866f4192e84b13a7add046e4089cccc6d2a64cb388846",
+          "width": 827
+        },
+        "locator": "The ball lock canister from above (PDF 92, printed page 78)",
+        "page": "assemblies",
+        "seen": {
+          "object": "l21b",
+          "offset": 0.0157
+        },
+        "view_off": 0.0014,
+        "x": 0.24,
+        "y": 0.091
+      },
+      "left-eos": {
+        "image": {
+          "height": 1146,
+          "path": "twister-1996-positions-2027-01-01/manual/pdf-086.png",
+          "root": "review-artifacts",
+          "sha256": "c377aef03cc59736a18ffed6b8b1faf04c418f8d683285a89cf9319e10c529f5",
+          "width": 827
+        },
+        "locator": "The left flipper assembly (PDF 86, printed page 72)",
+        "page": "assemblies",
+        "seen": {
+          "offset": 0.0183,
+          "page": "under"
+        },
+        "view_off": 0.0009,
+        "x": 0.261,
+        "y": 0.833
+      },
+      "right-eos": {
+        "image": {
+          "height": 1146,
+          "path": "twister-1996-positions-2027-01-01/manual/pdf-087.png",
+          "root": "review-artifacts",
+          "sha256": "025e0e7ce474b95e4146e7cdb6b108cb7bc412fe43d5cfe5cace116cb897190d",
+          "width": 827
+        },
+        "locator": "The right flipper assembly (PDF 87, printed page 73)",
+        "page": "assemblies",
+        "seen": {
+          "offset": 0.0197,
+          "page": "under"
+        },
+        "view_off": 0.0004,
+        "x": 0.649,
+        "y": 0.832
+      }
+    },
+    "limit": 0.03,
+    "limit_reason": "The manual's drawings are 150 dpi scans on which one pixel is 0.003 of the playfield and a line is two pixels wide, and the photograph of the bare playfield is 208 pixels wide, so 0.03 is a reading error of about six pixels.",
+    "pages": {
+      "assemblies": {
+        "controls": 34,
+        "image": {
+          "height": 1146,
+          "path": "twister-1996-positions-2027-01-01/manual/pdf-070.png",
+          "root": "review-artifacts",
+          "sha256": "7fdc160632d6fa94ef447d51936ce66cfe4e3d811ddba2981601a310a09e25c8",
+          "width": 827
+        },
+        "leave_one_out_max": 0.0129,
+        "locator": "The major assemblies (PDF 70, printed page 56)",
+        "residual_max": 0.0111
+      },
+      "board": {
+        "controls": 0,
+        "image": {
+          "height": 4096,
+          "path": "sega/twister-1996/Twister (1996)/images/pf_twister.jpg",
+          "root": "vpx-sources",
+          "sha256": "2e7838cadf54e80f6c92714458005c7bacd06397ee766588316c6c686f9026ef",
+          "width": 2048
+        },
+        "locator": "The playfield picture of the retained table, which shows the bare board with every routed hole and every insert."
+      },
+      "flash-map": {
+        "controls": 31,
+        "image": {
+          "height": 1146,
+          "path": "twister-1996-positions-2027-01-01/manual/pdf-009.png",
+          "root": "review-artifacts",
+          "sha256": "d9187a693c56a24f14a6a7d2a5b960a199c259779e8688e2b8b7c3dd686337c8",
+          "width": 827
+        },
+        "leave_one_out_max": 0.0178,
+        "locator": "The coil and flash lamp location maps (PDF 9, printed page vii), the flash lamp map",
+        "residual_max": 0.0088
+      },
+      "sockets": {
+        "controls": 22,
+        "image": {
+          "height": 1146,
+          "path": "twister-1996-positions-2027-01-01/manual/pdf-078.png",
+          "root": "review-artifacts",
+          "sha256": "b4d0d9389612189af90a4f6ee2e59558962abc597e9a0bcdaf907378a0755db0",
+          "width": 827
+        },
+        "leave_one_out_max": 0.0062,
+        "locator": "The drawing of the underside with every light board and socket (PDF 78)",
+        "residual_max": 0.0047
+      },
+      "switch-map": {
+        "controls": 26,
+        "image": {
+          "height": 1146,
+          "path": "twister-1996-positions-2027-01-01/manual/pdf-035.png",
+          "root": "review-artifacts",
+          "sha256": "0dd1d7253ad91383c709202ff31cd4148901524b93a97340b7f61859c667b1cf",
+          "width": 827
+        },
+        "leave_one_out_max": 0.0182,
+        "locator": "The switch location map (PDF 35, printed page 21)",
+        "residual_max": 0.0127
+      },
+      "top": {
+        "controls": 133,
+        "image": {
+          "height": 380,
+          "path": "twister-1996-positions-2027-01-01/photos/wtb-twister-nos-playfield-279.jpg",
+          "root": "review-artifacts",
+          "sha256": "3d505a9ffc27d4a2abea97527dc45a9fbd10f7a2bf568b129ca266f0a7bad9ab",
+          "width": 208
+        },
+        "leave_one_out_max": 0.0203,
+        "locator": "A playfield from new old stock without its parts, from above, Pinside ad wtb-twister-nos-playfield; its front end, beyond the flippers, is bent by up to 0.04 by the lens, so nothing there is measured on it",
+        "residual_max": 0.0179
+      },
+      "under": {
+        "controls": 41,
+        "image": {
+          "height": 2731,
+          "path": "twister-1996-positions-2027-01-01/photos/gallery-037.jpg",
+          "root": "review-artifacts",
+          "sha256": "d0bd948e85a41e0e396e9638e31cc3dd0f588846af45a747f7502422652eb249",
+          "width": 2048
+        },
+        "leave_one_out_max": 0.0172,
+        "locator": "The underside of a complete machine, Pinside's gallery of the game",
+        "residual_max": 0.0161
+      }
+    },
+    "positions": {
+      "bumper-bottom": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "top"
+          },
+          {
+            "object": "Bumper2",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "pop-bottom",
+        "x": 0.538,
+        "y": 0.287
+      },
+      "bumper-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "top"
+          },
+          {
+            "object": "Bumper3",
+            "offset": 0.0021
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "pop-left",
+        "x": 0.377,
+        "y": 0.227
+      },
+      "bumper-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "top"
+          },
+          {
+            "object": "Bumper1",
+            "offset": 0.003
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "pop-right",
+        "x": 0.586,
+        "y": 0.189
+      },
+      "drop-target": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0077,
+            "page": "assemblies"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "flash-map"
+          },
+          {
+            "object": "sw9",
+            "offset": 0.0067
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "small-d",
+        "x": 0.259,
+        "y": 0.271
+      },
+      "flash-22-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0089,
+            "page": "assemblies"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L0f",
+        "x": 0.062,
+        "y": 0.135
+      },
+      "flash-22-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "assemblies"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L0c",
+        "x": 0.403,
+        "y": 0.03
+      },
+      "flash-23": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0142,
+            "page": "assemblies"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L0e",
+        "x": 0.925,
+        "y": 0.023
+      },
+      "flash-25-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "top"
+          },
+          {
+            "object": "S125b",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "F25b",
+        "x": 0.718,
+        "y": 0.381
+      },
+      "flash-25-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "top"
+          },
+          {
+            "object": "S125a",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "F25a",
+        "x": 0.745,
+        "y": 0.345
+      },
+      "flash-26-jackpot": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0118,
+            "page": "sockets"
+          },
+          {
+            "object": "S126b",
+            "offset": 0.0043
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L9",
+        "x": 0.663,
+        "y": 0.464
+      },
+      "flash-27-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "top"
+          },
+          {
+            "object": "S127a",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "LD3",
+        "x": 0.228,
+        "y": 0.491
+      },
+      "flash-27-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "top"
+          },
+          {
+            "object": "S127b",
+            "offset": 0.0032
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "LD1",
+        "x": 0.315,
+        "y": 0.436
+      },
+      "flash-28-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "top"
+          },
+          {
+            "object": "S128a",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "F28c",
+        "x": 0.654,
+        "y": 0.242
+      },
+      "flash-28-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "top"
+          },
+          {
+            "object": "S128b",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "F28b",
+        "x": 0.461,
+        "y": 0.178
+      },
+      "flash-28-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "top"
+          },
+          {
+            "object": "S128c",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "F28a",
+        "x": 0.665,
+        "y": 0.139
+      },
+      "flash-29-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "top"
+          },
+          {
+            "object": "S129a",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "F29",
+        "x": 0.877,
+        "y": 0.367
+      },
+      "flash-30-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "top"
+          },
+          {
+            "object": "S130b",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "F30",
+        "x": 0.103,
+        "y": 0.388
+      },
+      "flash-32": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0077,
+            "page": "assemblies"
+          },
+          {
+            "object": "S132a",
+            "offset": 0.0071
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L1a",
+        "x": 0.17,
+        "y": 0.246
+      },
+      "gi-0a": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0a",
+        "x": 0.46,
+        "y": 0.027
+      },
+      "gi-0b": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0b",
+        "x": 0.85,
+        "y": 0.027
+      },
+      "gi-0c": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0c",
+        "x": 0.906,
+        "y": 0.05
+      },
+      "gi-0d": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0d",
+        "x": 0.685,
+        "y": 0.071
+      },
+      "gi-0e": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0e",
+        "x": 0.766,
+        "y": 0.091
+      },
+      "gi-0f": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0f",
+        "x": 0.817,
+        "y": 0.116
+      },
+      "gi-0g": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0g",
+        "x": 0.287,
+        "y": 0.057
+      },
+      "gi-0h": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0h",
+        "x": 0.35,
+        "y": 0.047
+      },
+      "gi-0i": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0i",
+        "x": 0.59,
+        "y": 0.087
+      },
+      "gi-0j": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0j",
+        "x": 0.505,
+        "y": 0.103
+      },
+      "gi-0k": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0k",
+        "x": 0.42,
+        "y": 0.119
+      },
+      "gi-0l": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0l",
+        "x": 0.339,
+        "y": 0.132
+      },
+      "gi-0m": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0m",
+        "x": 0.123,
+        "y": 0.112
+      },
+      "gi-0n": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0n",
+        "x": 0.099,
+        "y": 0.125
+      },
+      "gi-0o": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0o",
+        "x": 0.303,
+        "y": 0.164
+      },
+      "gi-0p": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s0p",
+        "x": 0.838,
+        "y": 0.152
+      },
+      "gi-1a": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s1a",
+        "x": 0.157,
+        "y": 0.208
+      },
+      "gi-1b": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s1b",
+        "x": 0.123,
+        "y": 0.237
+      },
+      "gi-1c": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s1c",
+        "x": 0.157,
+        "y": 0.288
+      },
+      "gi-1d": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s1d",
+        "x": 0.823,
+        "y": 0.223
+      },
+      "gi-1e": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s1e",
+        "x": 0.81,
+        "y": 0.243
+      },
+      "gi-1f": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s1f",
+        "x": 0.598,
+        "y": 0.328
+      },
+      "gi-1g": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s1g",
+        "x": 0.614,
+        "y": 0.345
+      },
+      "gi-1h": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s1h",
+        "x": 0.631,
+        "y": 0.364
+      },
+      "gi-1i": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s1i",
+        "x": 0.948,
+        "y": 0.371
+      },
+      "gi-2a": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s2a",
+        "x": 0.062,
+        "y": 0.473
+      },
+      "gi-2b": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s2b",
+        "x": 0.052,
+        "y": 0.498
+      },
+      "gi-2c": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s2c",
+        "x": 0.057,
+        "y": 0.518
+      },
+      "gi-2d": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s2d",
+        "x": 0.905,
+        "y": 0.435
+      },
+      "gi-2e": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0051,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s2e",
+        "x": 0.934,
+        "y": 0.467
+      },
+      "gi-2f": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s2f",
+        "x": 0.953,
+        "y": 0.497
+      },
+      "gi-3b": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0057,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s3b",
+        "x": 0.185,
+        "y": 0.724
+      },
+      "gi-3d": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s3d",
+        "x": 0.728,
+        "y": 0.723
+      },
+      "gi-4a": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0051,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s4a",
+        "x": 0.211,
+        "y": 0.764
+      },
+      "gi-4d": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0034,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s4d",
+        "x": 0.703,
+        "y": 0.762
+      },
+      "gi-4e": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.006,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s4e",
+        "x": 0.154,
+        "y": 0.81
+      },
+      "gi-4f": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.007,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s4f",
+        "x": 0.219,
+        "y": 0.83
+      },
+      "gi-4g": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0072,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s4g",
+        "x": 0.761,
+        "y": 0.807
+      },
+      "gi-4h": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0052,
+            "page": "sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s4h",
+        "x": 0.693,
+        "y": 0.828
+      },
+      "l1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "top"
+          },
+          {
+            "object": "l1",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L1",
+        "x": 0.455,
+        "y": 0.881
+      },
+      "l2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "switch-map"
+          },
+          {
+            "object": "l2",
+            "offset": 0.0003
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L2",
+        "x": 0.057,
+        "y": 0.699
+      },
+      "l22": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "top"
+          },
+          {
+            "object": "l22",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L22",
+        "x": 0.32,
+        "y": 0.086
+      },
+      "l23": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "top"
+          },
+          {
+            "object": "l23",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L23",
+        "x": 0.404,
+        "y": 0.071
+      },
+      "l24": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "top"
+          },
+          {
+            "object": "l24",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L24",
+        "x": 0.496,
+        "y": 0.057
+      },
+      "l25": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "switch-map"
+          },
+          {
+            "object": "l25",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L25",
+        "x": 0.139,
+        "y": 0.663
+      },
+      "l26": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "assemblies"
+          },
+          {
+            "object": "l26",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L26",
+        "x": 0.149,
+        "y": 0.579
+      },
+      "l27": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "assemblies"
+          },
+          {
+            "object": "l27",
+            "offset": 0.0028
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L27",
+        "x": 0.169,
+        "y": 0.548
+      },
+      "l28": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "assemblies"
+          },
+          {
+            "object": "l28",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L28",
+        "x": 0.581,
+        "y": 0.456
+      },
+      "l29": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "assemblies"
+          },
+          {
+            "object": "l29",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L29",
+        "x": 0.737,
+        "y": 0.477
+      },
+      "l3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "switch-map"
+          },
+          {
+            "object": "l3",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L3",
+        "x": 0.855,
+        "y": 0.695
+      },
+      "l30": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "assemblies"
+          },
+          {
+            "object": "l30",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L30",
+        "x": 0.803,
+        "y": 0.517
+      },
+      "l31": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0073,
+            "page": "assemblies"
+          },
+          {
+            "object": "l31",
+            "offset": 0.0025
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L31",
+        "x": 0.819,
+        "y": 0.555
+      },
+      "l32": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "switch-map"
+          },
+          {
+            "object": "l32",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L32",
+        "x": 0.777,
+        "y": 0.659
+      },
+      "l33": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "top"
+          },
+          {
+            "object": "l33",
+            "offset": 0.0036
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L33",
+        "x": 0.545,
+        "y": 0.74
+      },
+      "l34": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "top"
+          },
+          {
+            "object": "l34",
+            "offset": 0.0039
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L34",
+        "x": 0.531,
+        "y": 0.701
+      },
+      "l35": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "top"
+          },
+          {
+            "object": "l35",
+            "offset": 0.0065
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L35",
+        "x": 0.508,
+        "y": 0.661
+      },
+      "l36": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "top"
+          },
+          {
+            "object": "l36",
+            "offset": 0.0061
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L36",
+        "x": 0.437,
+        "y": 0.637
+      },
+      "l37": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "top"
+          },
+          {
+            "object": "l37",
+            "offset": 0.0023
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L37",
+        "x": 0.513,
+        "y": 0.629
+      },
+      "l38": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "top"
+          },
+          {
+            "object": "l38",
+            "offset": 0.0111
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L38",
+        "x": 0.515,
+        "y": 0.596
+      },
+      "l39": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "top"
+          },
+          {
+            "object": "l39",
+            "offset": 0.0094
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L39",
+        "x": 0.487,
+        "y": 0.562
+      },
+      "l40": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "top"
+          },
+          {
+            "object": "l40",
+            "offset": 0.0109
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L40",
+        "x": 0.421,
+        "y": 0.58
+      },
+      "l41": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "switch-map"
+          },
+          {
+            "object": "l41",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L41",
+        "x": 0.173,
+        "y": 0.508
+      },
+      "l42": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "switch-map"
+          },
+          {
+            "object": "l42",
+            "offset": 0.002
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L42",
+        "x": 0.157,
+        "y": 0.482
+      },
+      "l43": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "top"
+          },
+          {
+            "object": "l43",
+            "offset": 0.0106
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L43",
+        "x": 0.127,
+        "y": 0.443
+      },
+      "l44": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "top"
+          },
+          {
+            "object": "l44",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L44",
+        "x": 0.66,
+        "y": 0.503
+      },
+      "l45": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "top"
+          },
+          {
+            "object": "l45",
+            "offset": 0.005
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L45",
+        "x": 0.594,
+        "y": 0.505
+      },
+      "l46": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "top"
+          },
+          {
+            "object": "l46",
+            "offset": 0.0046
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L46",
+        "x": 0.646,
+        "y": 0.555
+      },
+      "l47": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "top"
+          },
+          {
+            "object": "l47",
+            "offset": 0.0063
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L47",
+        "x": 0.576,
+        "y": 0.557
+      },
+      "l48": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "top"
+          },
+          {
+            "object": "l48",
+            "offset": 0.0056
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L48",
+        "x": 0.59,
+        "y": 0.606
+      },
+      "l49": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "switch-map"
+          },
+          {
+            "object": "l49",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L49",
+        "x": 0.799,
+        "y": 0.483
+      },
+      "l50": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "switch-map"
+          },
+          {
+            "object": "l50",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L50",
+        "x": 0.822,
+        "y": 0.456
+      },
+      "l51": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "top"
+          },
+          {
+            "object": "l51",
+            "offset": 0.0133
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L51",
+        "x": 0.839,
+        "y": 0.419
+      },
+      "l6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "top"
+          },
+          {
+            "object": "l6",
+            "offset": 0.0052
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L6",
+        "x": 0.391,
+        "y": 0.604
+      },
+      "l60": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "switch-map"
+          },
+          {
+            "object": "l60",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L60",
+        "x": 0.371,
+        "y": 0.351
+      },
+      "l61": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "switch-map"
+          },
+          {
+            "object": "l61",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L61",
+        "x": 0.374,
+        "y": 0.379
+      },
+      "l62": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "switch-map"
+          },
+          {
+            "object": "l62",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L62",
+        "x": 0.379,
+        "y": 0.404
+      },
+      "l63": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "switch-map"
+          },
+          {
+            "object": "l63",
+            "offset": 0.0003
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L63",
+        "x": 0.379,
+        "y": 0.431
+      },
+      "l64": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "top"
+          },
+          {
+            "object": "l64",
+            "offset": 0.0021
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "LD2",
+        "x": 0.262,
+        "y": 0.461
+      },
+      "l65": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L65",
+        "x": 0.263,
+        "y": 0.409
+      },
+      "l66": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L66",
+        "x": 0.275,
+        "y": 0.382
+      },
+      "l67": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "top"
+          },
+          {
+            "object": "l67",
+            "offset": 0.0167
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L67",
+        "x": 0.294,
+        "y": 0.356
+      },
+      "l68": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "top"
+          },
+          {
+            "object": "l68",
+            "offset": 0.0105
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L68",
+        "x": 0.381,
+        "y": 0.308
+      },
+      "l69": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "top"
+          },
+          {
+            "object": "l69",
+            "offset": 0.0109
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L69",
+        "x": 0.445,
+        "y": 0.363
+      },
+      "l70": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "top"
+          },
+          {
+            "object": "l70",
+            "offset": 0.0121
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L70",
+        "x": 0.469,
+        "y": 0.392
+      },
+      "l71": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "top"
+          },
+          {
+            "object": "l71",
+            "offset": 0.0123
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L71",
+        "x": 0.492,
+        "y": 0.418
+      },
+      "l72": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "top"
+          },
+          {
+            "object": "l72",
+            "offset": 0.0117
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L72",
+        "x": 0.304,
+        "y": 0.318
+      },
+      "l9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "top"
+          },
+          {
+            "object": "l9",
+            "offset": 0.0122
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "L9",
+        "x": 0.663,
+        "y": 0.464
+      },
+      "left-flipper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0046,
+            "page": "assemblies"
+          },
+          {
+            "object": "LeftFlipper",
+            "offset": 0.0035
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "shaft-left",
+        "x": 0.288,
+        "y": 0.851
+      },
+      "left-sling-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s4b",
+        "x": 0.238,
+        "y": 0.755
+      },
+      "left-sling-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s3a",
+        "x": 0.204,
+        "y": 0.713
+      },
+      "left-slingshot": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sling-left",
+        "x": 0.215,
+        "y": 0.735
+      },
+      "lock-ball-coil": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "switch-map"
+          }
+        ],
+        "enclosed": true,
+        "page": "under",
+        "read": "lock-ball-coil",
+        "x": 0.663,
+        "y": 0.898
+      },
+      "ramp-exit": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "assemblies"
+          },
+          {
+            "object": "sw40",
+            "offset": 0.0263
+          }
+        ],
+        "enclosed": true,
+        "page": "switch-map",
+        "read": "ramp-exit",
+        "x": 0.638,
+        "y": 0.215
+      },
+      "right-flipper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0055,
+            "page": "assemblies"
+          },
+          {
+            "object": "RightFlipper",
+            "offset": 0.0036
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "shaft-right",
+        "x": 0.624,
+        "y": 0.85
+      },
+      "right-sling-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s4c",
+        "x": 0.674,
+        "y": 0.753
+      },
+      "right-sling-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "s3c",
+        "x": 0.709,
+        "y": 0.71
+      },
+      "right-slingshot": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sling-right",
+        "x": 0.693,
+        "y": 0.734
+      },
+      "shooter-lane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0073,
+            "page": "flash-map"
+          },
+          {
+            "object": "sw16",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "under",
+        "read": "shooter-lane",
+        "x": 0.944,
+        "y": 0.884
+      },
+      "slot-17": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "flash-map"
+          },
+          {
+            "object": "sw17",
+            "offset": 0.0035
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "slot-17",
+        "x": 0.374,
+        "y": 0.126
+      },
+      "slot-18": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "flash-map"
+          },
+          {
+            "object": "sw18",
+            "offset": 0.0047
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "slot-18",
+        "x": 0.456,
+        "y": 0.108
+      },
+      "slot-19": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "flash-map"
+          },
+          {
+            "object": "sw19",
+            "offset": 0.0026
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "slot-19",
+        "x": 0.544,
+        "y": 0.095
+      },
+      "slot-21": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0083,
+            "page": "flash-map"
+          },
+          {
+            "object": "sw21",
+            "offset": 0.0043
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "slot-21",
+        "x": 0.068,
+        "y": 0.267
+      },
+      "slot-23": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "assemblies"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0178,
+            "page": "flash-map"
+          },
+          {
+            "object": "sw23",
+            "offset": 0.0034
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "slot-23",
+        "x": 0.915,
+        "y": 0.102
+      },
+      "slot-57": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "assemblies"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "flash-map"
+          },
+          {
+            "object": "sw57",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "slot-57",
+        "x": 0.06,
+        "y": 0.776
+      },
+      "slot-58": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "assemblies"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "flash-map"
+          },
+          {
+            "object": "sw58",
+            "offset": 0.0023
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "slot-58",
+        "x": 0.128,
+        "y": 0.74
+      },
+      "slot-60": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "assemblies"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "flash-map"
+          },
+          {
+            "object": "sw62",
+            "offset": 0.0039
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "slot-60",
+        "x": 0.857,
+        "y": 0.774
+      },
+      "slot-61": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "assemblies"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "flash-map"
+          },
+          {
+            "object": "sw61",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "slot-61",
+        "x": 0.778,
+        "y": 0.738
+      },
+      "super-vuk": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0068,
+            "page": "flash-map"
+          },
+          {
+            "object": "Kicker2",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "vuk",
+        "x": 0.168,
+        "y": 0.057
+      }
+    },
+    "raised": {
+      "flash-29-front": {
+        "check": {
+          "object": "S129b",
+          "offset": 0.0073
+        },
+        "height": 121,
+        "machines": 3,
+        "mixed": 0.007,
+        "photographs": [
+          "257",
+          "ad142736-398",
+          "gallery-035"
+        ],
+        "worst": 0.03,
+        "x": 0.917,
+        "y": 0.5
+      },
+      "gi-spot-front": {
+        "check": {
+          "offset": 0.0075,
+          "page": "assemblies"
+        },
+        "height": 192,
+        "machines": 1,
+        "mixed": 0.002,
+        "photographs": [
+          "ad142736-394",
+          "ad142736-398"
+        ],
+        "second_machine": 0.0148,
+        "worst": 0.005,
+        "x": 0.861,
+        "y": 0.528
+      },
+      "gi-spot-rear": {
+        "check": {
+          "offset": 0.0084,
+          "page": "assemblies"
+        },
+        "height": 192,
+        "machines": 1,
+        "mixed": 0.002,
+        "photographs": [
+          "ad142736-394",
+          "ad142736-398"
+        ],
+        "second_machine": 0.0197,
+        "worst": 0.006,
+        "x": 0.874,
+        "y": 0.504
+      },
+      "l4": {
+        "check": {
+          "offset": 0.0189,
+          "page": "switch-map"
+        },
+        "height": 243,
+        "machines": 1,
+        "mixed": 0.008,
+        "photographs": [
+          "ad142736-394",
+          "ad142736-398"
+        ],
+        "worst": 0.021,
+        "x": 0.755,
+        "y": 0.263
+      },
+      "l5": {
+        "check": {
+          "offset": 0.019,
+          "page": "switch-map"
+        },
+        "height": 244,
+        "machines": 1,
+        "mixed": 0.011,
+        "photographs": [
+          "ad142736-394",
+          "ad142736-398"
+        ],
+        "worst": 0.017,
+        "x": 0.81,
+        "y": 0.267
+      }
+    },
+    "read_by": {
+      "date": "2027-01-01",
+      "method": "Holes, slots and inserts were read on the table's playfield picture as the middle of their outline, and found again on the photograph of the bare playfield by matching the printed picture, or read there by eye where the match was too weak. Parts on the photograph of the underside and on the manual's drawings were read at the picture's own size as the middle of the drawn or visible outline. The controls are holes, inserts, slots and corners of the board that a page shares with the playfield picture."
+    },
+    "retained_artifacts": {
+      "directory": "twister-1996-positions-2027-01-01",
+      "manifest_sha256": "7814211382136e2270f9911f1790b1ca3e66798ab52e998f840fa98e717e3d2d"
+    },
+    "row": {
+      "lock": {
+        "image": {
+          "height": 1146,
+          "path": "twister-1996-positions-2027-01-01/manual/pdf-093.png",
+          "root": "review-artifacts",
+          "sha256": "e823712b2df00076ad4ac63c3c356e1cf2766977f2af5c1334ba60360919b0e6",
+          "width": 827
+        },
+        "locator": "The side view of the six assemblies in the upper left corner (PDF 93, printed page 79)",
+        "places": {
+          "switch-41": {
+            "label": {
+              "offset": 0.0166,
+              "read": "label-44"
+            },
+            "number": 1,
+            "x": 0.179,
+            "y": 0.08
+          },
+          "switch-42": {
+            "label": {
+              "offset": 0.0195,
+              "read": "label-43"
+            },
+            "number": 2,
+            "x": 0.19,
+            "y": 0.104
+          },
+          "switch-43": {
+            "label": {
+              "offset": 0.0241,
+              "read": "label-42"
+            },
+            "number": 3,
+            "x": 0.2,
+            "y": 0.127
+          },
+          "switch-44": {
+            "label": {
+              "offset": 0.0275,
+              "read": "label-41"
+            },
+            "number": 4,
+            "x": 0.211,
+            "y": 0.15
+          }
+        },
+        "row_middle": 125.0,
+        "switch_plate": 114.7
+      }
+    },
+    "seed": "tools/seeds/sega/twister-1996-register.json",
+    "seed_sha256": "08f15e06da820b27a5b5bd3889b9bbb0d3ebcde2b3917f0b8edfb390e3044945",
+    "table_objects": "tools/seeds/sega/twister-1996-spatial.json",
+    "table_objects_sha256": "867fec4eda9bd6aa87598f866d6dd6a15311e01a80aa4d1891c37ec079a0fa17"
+  },
+  "source_hashes": {
+    "manual_sha256": "d89a6870351e55852338fbc4ce614a447185bdf92e6e18348bd0080acc015506",
+    "script_sha256": "4f1d8ba120fde6383e7714cae46271da2d215cfa0d11e531c9eada1bd21293bf",
+    "table_sha256": "cb20ff753b5eedfd27890eb66c00573600d321a6cd7287d1c368aa9a79c5d55f"
+  },
+  "unresolved_geometry": [],
+  "version": 1
+}

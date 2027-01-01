@@ -1,0 +1,472 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "twst_405",
+  "notes": "Boot twst_405 with the recorded initial switches, built-in mechanisms off. Lock three balls on switches 45, 41 and 42 and start the canister multiball.",
+  "initial_switches": [
+    {
+      "switch": 10,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 15,
+      "label": "boot stabilization into attract mode with five balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "center coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "center coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        17
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the lock ball coil Q17 lets the ball through"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "trough switch 10 opens, the balls roll down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "up-kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "the ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the plunged ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "middle top lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "lock 1: the ball knocks the drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0,
+      "label": "lock 1: the ball rests on switch 45"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 8,
+      "active_only": true,
+      "label": "lock 1: the drop target reset Q3 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 4,
+      "label": "lock 1: the drop target is up again"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        17
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the lock ball coil Q17 lets the next ball through"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "trough switch 11 opens, the balls roll down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "up-kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the next ball in the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "the auto launch Q2 fires by itself for the next ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the next ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "middle top lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "lock 2: the ball knocks the drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0,
+      "label": "lock 2: the ball rests on switch 41"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 8,
+      "active_only": true,
+      "label": "lock 2: the drop target reset Q3 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 4,
+      "label": "lock 2: the drop target is up again"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        17
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the lock ball coil Q17 lets the next ball through"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "trough switch 12 opens, the balls roll down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "up-kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the next ball in the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "the auto launch Q2 fires by itself for the next ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the next ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "middle top lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "lock 3: the ball knocks the drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "lock 3: the ball rests on switch 42"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 0,
+      "label": "lock 3: the drop target is opened by hand, because the program holds its reset back here"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the super up-kicker Q14 fires for ball 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 1 leaves the up-kicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball 1 comes down the wire ramp onto the disc"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball 1 leaves the disc magnet"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the row moves up, switch 42 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "the next ball rests in the up-kicker"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the super up-kicker Q14 fires for ball 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 2 leaves the up-kicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball 2 comes down the wire ramp onto the disc"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball 2 leaves the disc magnet"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the row moves up, switch 41 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "the next ball rests in the up-kicker"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the super up-kicker Q14 fires for ball 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 3 leaves the up-kicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball 3 comes down the wire ramp onto the disc"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball 3 leaves the disc magnet"
+    },
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "end of the run"
+    }
+  ]
+}

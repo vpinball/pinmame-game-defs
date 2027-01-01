@@ -121,7 +121,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 115 | 1996 | GoldenEye | Sega | partial | 94% |
 | 116 | 1996 | Independence Day | Sega | author_ready | 100% |
 | 117 | 1996 | Space Jam | Sega | partial | 13% |
-| 118 | 1996 | Twister | Sega | partial | 13% |
+| 118 | 1996 | Twister | Sega | author_ready | 100% |
 | 119 | 1996 | Io Moon | Sleic (Spain) | partial | 13% |
 | 120 | 1996 | Gun Shot | Spinball (Spain) | partial | 6% |
 | 121 | 1996 | Verne's World | Spinball (Spain) | partial | 13% |

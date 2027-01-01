@@ -1,0 +1,260 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "twst_405",
+  "notes": "Boot twst_405 with the recorded initial switches, built-in mechanisms off. Walk Portals into the two magnet tests of the game's own menu: run each magnet and close its sensing switch.",
+  "initial_switches": [
+    {
+      "switch": 10,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with five balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 5.0,
+      "label": "Black ENTER (public 0): Portals opens, MAIN MENU with DIAG selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "Black ENTER: DIAGNOSTICS MENU with SW selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 1 of 12 to TWI"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 2 of 12 to TWI"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 3 of 12 to TWI"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 4 of 12 to TWI"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 5 of 12 to TWI"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 6 of 12 to TWI"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 7 of 12 to TWI"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 8 of 12 to TWI"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 9 of 12 to TWI"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 10 of 12 to TWI"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 11 of 12 to TWI"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 12 of 12 to TWI"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: the TWI menu with the disc magnet test selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: disc magnet test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 1,
+      "settle_s": 2,
+      "label": "Start held: the disc magnet test runs"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 0,
+      "settle_s": 2,
+      "label": "Start released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 2,
+      "label": "disc magnet switch 25 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 2,
+      "label": "disc magnet switch 25 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 2,
+      "label": "diverter magnet switch 32 closed in the disc magnet test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 2,
+      "label": "diverter magnet switch 32 open"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT: PREV selected in the disc magnet test"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER on PREV: back to the TWI menu"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT: the diverter magnet test selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: diverter magnet test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 1,
+      "settle_s": 2,
+      "label": "Start held: the diverter magnet test runs"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 0,
+      "settle_s": 2,
+      "label": "Start released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 2,
+      "label": "diverter magnet switch 32 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 2,
+      "label": "diverter magnet switch 32 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 2,
+      "label": "disc magnet switch 25 closed in the diverter magnet test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 2,
+      "label": "disc magnet switch 25 open"
+    }
+  ]
+}

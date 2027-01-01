@@ -1,0 +1,694 @@
+{
+  "driver_ids": [
+    "twst_404"
+  ],
+  "extractor": {
+    "id": "tools/twister_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "sega.twister.1996"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game twst_404 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --ready-timeout 30 --scenario tools/harness-scenarios/whitestar/<run>.json --dmd-dir <external-dmd-dir> --output <external-run.json>; built-in mechanisms stay disabled (--handle-mechanics 0) and keyboard handling stays off",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "twst_404",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "* SEGA PINBALL * / TWISTER / DISPLAY A4.00",
+          "label": "twst_404-flippers-and-tilt snapshot: booted",
+          "nonzero_pixels": 1058,
+          "pixel_sha256": "3d56a210875fc56412864fea80f926a7cfd4d88686c02db516779cd74e441caf"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SKILL SHOT MISSED / 5,000,000",
+          "label": "twst_404-flippers-and-tilt snapshot: middle top lane",
+          "nonzero_pixels": 2164,
+          "pixel_sha256": "c941d50ba8f652348203896554514eaf4c1cc095177f68f0e86603361f57ad9c"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "5,500,000 / PLAYER 1 BALL 1 CREDITS 5",
+          "label": "twst_404-flippers-and-tilt snapshot: plumb bob tilt, closure 1",
+          "nonzero_pixels": 2366,
+          "pixel_sha256": "36de23b5e38ed3878b613ad9acef9e3adcb6e07d2458a96d5f018aa701217bf5"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "TILT",
+          "label": "twst_404-flippers-and-tilt snapshot: plumb bob tilt, closure 3",
+          "nonzero_pixels": 1340,
+          "pixel_sha256": "2bafd14974b5e485fa312c81b2371127f9d12add215e7dcada249ff33b481e83"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "TILT",
+          "label": "twst_404-flippers-and-tilt snapshot: right button held after the tilt",
+          "nonzero_pixels": 1350,
+          "pixel_sha256": "69024aa10542cdc602112b3d8898e26d4ceafdd550d35bd1a9fd90f1c110e2b8"
+        }
+      ],
+      "display_indices_seen": [
+        0
+      ],
+      "gi_addresses_seen": [
+        0
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            24,
+            28
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 2: center coin; GI 0 states during the step: 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24,
+            28
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            28
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 3: center coin again; GI 0 states during the step: 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24,
+            28
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 4: Start button",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 6: trough switch 10 opens, the balls roll down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 7: ball in the beam of the up-kicker opto",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 9: up-kicker empty",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6,
+            27,
+            34
+          ],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 10: the ball in the shooter lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            6,
+            27,
+            34
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 11: the plunged ball leaves the shooter lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 12: middle top lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            6,
+            34
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 13: left button 84 held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 14: left button 84 released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 15: right button 82 held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 16: right button 82 released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 17: left end-of-stroke input 83 held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 18: left end-of-stroke input 83 released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 19: right end-of-stroke input 81 held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 20: right end-of-stroke input 81 released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 21: input 88 held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 22: input 88 released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 23: plumb bob tilt, closure 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 24: plumb bob tilt, closure 2; GI 0 states during the step: 0",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            2
+          ],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 25: plumb bob tilt, closure 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 26: left button held after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 27: left button released after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 28: right button held after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "twst_404-flippers-and-tilt step 29: right button released after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        5,
+        6,
+        17,
+        24,
+        27,
+        28,
+        34,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 29,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 10
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          }
+        ],
+        "name": "twst_404-flippers-and-tilt",
+        "nvram_initialization": "empty; each run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/twister-1996/harness/twst_404-flippers-and-tilt/run.json",
+        "scenario_path": "tools/harness-scenarios/whitestar/twst_404-flippers-and-tilt.json",
+        "scenario_sha256": "d459d338c0bcd522627d52c5aa307df4974d0ea78b0d1e43966653e9b6ca3755",
+        "self_test_pulses": 0,
+        "sha256": "c48aadf7537464294787f854f9541fb2c87116b3d2a3c51aa635544cfb7f9db8"
+      }
+    ],
+    "rom_archive_sha256": "efc01607029062f6d2a7ee76c99447a7c4b0103e1f5ce8beeb2d3ea50a5a99a4"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Each run directory's manifest (tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/twister-1996/harness/twst_404-flippers-and-tilt/manifest.json",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "36749ecd8c64097fac963cdfbd35cafdff46bb9890371bd586bd4de3f6a17784"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

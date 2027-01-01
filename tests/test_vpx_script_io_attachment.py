@@ -104,9 +104,10 @@ CORPUS_REPOSITORIES = (
 # Teenage Mutant Ninja Turtles' curation replaces its 79 imported candidate devices from one corpus script.
 # Riverboat Gambler's curation replaces its 88 imported candidate devices from one corpus script.
 # Pool Sharks' curation replaces its 26 imported candidate devices from one corpus script.
-EXPECTED_ATTACHED_MACHINES = 188
-EXPECTED_ATTACHED_DEVICES = 7718
-EXPECTED_ATTACHED_SCRIPTS = 214
+# Twister's curation replaces its 59 imported candidate devices from one corpus script.
+EXPECTED_ATTACHED_MACHINES = 187
+EXPECTED_ATTACHED_DEVICES = 7659
+EXPECTED_ATTACHED_SCRIPTS = 213
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:
