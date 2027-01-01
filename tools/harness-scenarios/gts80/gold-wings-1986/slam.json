@@ -1,0 +1,93 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "goldwing",
+  "notes": "Fresh empty NVRAM, binary output mode, HandleMechanics 0, no keyboard; matrix numbers are driven directly and the flippers through 112 and 114. The slam contact in the coin door during play.",
+  "initial_switches": [
+    {
+      "switch": 46,
+      "state": 1
+    },
+    {
+      "switch": 56,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    46,
+    56
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "001 boot with both balls in the trough, 46 and 56 closed"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 left coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "003 left coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 0,
+      "label": "004 replay button starts one player"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "005 ball release, lamp 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "006 ball 1 leaves the trough, 56 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "007 top rollover 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": -1,
+      "state": 1,
+      "settle_s": 3,
+      "label": "008 slam contact opens, input -1"
+    },
+    {
+      "type": "set_switch",
+      "switch": -1,
+      "state": 0,
+      "settle_s": 4,
+      "label": "009 slam contact closes"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 6,
+      "label": "010 replay button: a new game starts"
+    }
+  ]
+}

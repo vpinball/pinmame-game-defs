@@ -1,0 +1,997 @@
+{
+  "format": "gts80b-runtime-claims",
+  "game": "goldwing",
+  "lamp_test": {
+    "from_s": 12.3,
+    "numbers": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "opposites": {
+      "44": 48,
+      "45": 49,
+      "46": 50,
+      "47": 51
+    },
+    "run": "service-sweep",
+    "until_s": 38.6
+  },
+  "library_sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5",
+  "machine_id": "gottlieb.gold-wings.1986",
+  "observed_runs": [
+    "scoring",
+    "capture-and-release"
+  ],
+  "only_in_tests": [
+    3,
+    7
+  ],
+  "output": "evidence/runtime/gts80/gold-wings-1986-harness.json",
+  "output_test": {
+    "from_s": 38.6,
+    "lamps": [
+      0,
+      1,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "run": "service-sweep",
+    "solenoids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "until_s": 64.6
+  },
+  "pinmame_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+  "power_on": {
+    "coils": [
+      4,
+      8,
+      9
+    ],
+    "until_s": 2.0
+  },
+  "retained_root": "external:pinmame-review-artifacts/gold-wings-1986/harness",
+  "rom_archive_sha256": "7102547420bdd662b639c0ba7be00eea9c344c53d619348716ca5cba0a948c8b",
+  "runs": {
+    "capture-and-release": {
+      "file": "capture-and-release.json",
+      "note": "With CAPTURE (21) flashing the ROM keeps the ball in the hole and feeds the second one. The bottom return rollunder makes RELEASE (22) and 100,000 (23) flash; the top right rollunder then scores 100,000 and solenoid 1 ejects the first ball. With both balls in play the ROM shows MULTI-MULTIPLIER and multiplies every score by it. The outhole coil fires once for each drained ball, and the turn ends with the second.",
+      "scenario": "capture-and-release.json",
+      "sha256": "84260be68d67505570e5962f4f3e2ef93f19ffab588580d2ebff3eb04ea48b40"
+    },
+    "five-balls": {
+      "file": "five-balls.json",
+      "note": "Option switch 25 off, five balls: lamp 24 now changes with every closure of a bumper, a kicking rubber or a rubber switch, which is the rule the manual prints for five-ball play.",
+      "scenario": "five-balls.json",
+      "sha256": "482968a8752710143b98bc81c240cd3f2724e3b41d659f73b95786f3e222bd0b"
+    },
+    "scoring": {
+      "file": "scoring.json",
+      "note": "One ball through every scoring contact. A top rollover scores 10,000 with its lamp lit and puts it out, 1,000 without. The right flipper's contact 76 moves the lit lamp, the cabinet buttons alone do not. The third rollover moves the multiplier from 1X (33) to 2X (34). Each loop scores 50,000 and exchanges lamps 47 and 51. The left return rollover scores 5,000 and makes the multiplier lamp 20 flash; the next loop advances it, 33 and 34 together for 3X. The exit of the vertical loop scores only after its entrance: 50,000, 100,000, 150,000, 200,000, then the special, which scores 500,000 more, fires the knocker five times and runs the siren relay, lamp output 2. Ramp 10,000; each closure of the spinner 100; rubber switch and kicking rubber 30; bumper 1,000; top right rollunder 10,000, and 100,000 after the bottom return rollunder (3,000) has made 23 flash. Tilt releases relay Q (0) and switches T (1) on.",
+      "scenario": "scoring.json",
+      "sha256": "0e886457d9be4dc3608e6f9d4f96ca1d7ea399ae01bf958f3540ca5a156002da"
+    },
+    "service-sweep": {
+      "file": "service-sweep.json",
+      "note": "TEST MODE is entered with the self-test contact 07; the replay button then starts LAMP TEST, which prints the numbers 2 to 11 and 20 to 47 and lights that output for about 0.13 s each. 48 to 51 are the opposites of 44 to 47. RELAY+SOLENOID TEST prints LAMP 0, 1 and 12 to 19, then SOLENOID 1 to 9, and pulses each: every printed number is the public one. LAMP 0 and 1 are the relays Q and T, which PinMAME repeats as solenoids 10 and 11. The ROM pulses 3, 4 and 7 here although nothing is fitted to them; in the other runs it drives 3 and 7 never and 4 only at power-on. SWITCH MATRIX TEST prints SWITCH nn CLOSED with the strobe as the first digit and the return as the second, which is the public number; 60 closures were named, among them 06 and 16 from the flipper buttons 114 and 112.",
+      "scenario": "service-sweep.json",
+      "sha256": "8085eabec8e51107a017bae954c88b01f917be4dc69d8339fbe583c63ff4ff7e"
+    },
+    "shooter-lane": {
+      "file": "shooter-lane.json",
+      "note": "The 500,000 lamp of the shooter lane (24) is dark at the serve and comes on after the first contacts; then a ball that falls back onto 42 scores 500,000 and runs the siren relay.",
+      "scenario": "shooter-lane.json",
+      "sha256": "27c2452b0c5a7437d8fa22de3fcba137df52be07f1c46142660c740448e239f4"
+    },
+    "slam": {
+      "file": "slam.json",
+      "note": "The slam switch is normally closed, and the run starts with the public input at rest (0). Opening it (1) drops the relay Q and ends the game; the display shows all segments. After it has closed again the ROM restarts and takes a new game.",
+      "scenario": "slam.json",
+      "sha256": "f4dba24333bb98a8c668a33a77d228ff70cba4c89f12b60104a9190a6986e74c"
+    },
+    "spot-targets": {
+      "file": "spot-targets.json",
+      "note": "Each spot target's lamp goes from lit to flashing to dark; it scores 15,000, 10,000 and 5,000. The eighth lamp out lights the extra ball at the right loop (11) and starts the eight again; each scoring contact then exchanges 10 and 11. The lit loop scores 500,000 more, because option switch 28, novelty, is on in PinMAME's defaults and turns an extra ball into points, fires the knocker five times and runs the siren relay. The shooter lane rollover with 24 lit scores 500,000 and runs the siren.",
+      "scenario": "spot-targets.json",
+      "sha256": "b9c8810112898b5148981cab64333160040522f5d87642660332bb989709e274"
+    }
+  },
+  "scenario_dir": "tools/harness-scenarios/gts80/gold-wings-1986",
+  "steps": [
+    {
+      "coils": [],
+      "off": [
+        44
+      ],
+      "on": [
+        48
+      ],
+      "run": "scoring",
+      "score": 10000,
+      "step": "008 top rollover 1, lit"
+    },
+    {
+      "run": "scoring",
+      "score": 11000,
+      "step": "009 top rollover 1, unlit",
+      "unchanged": [
+        44,
+        45,
+        46,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "coils": [],
+      "run": "scoring",
+      "step": "010 right flipper button held",
+      "unchanged": [
+        44,
+        45,
+        46,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "coils": [],
+      "run": "scoring",
+      "step": "011 right flipper released",
+      "unchanged": [
+        44,
+        45,
+        46,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "coils": [],
+      "run": "scoring",
+      "step": "013 left flipper button held",
+      "unchanged": [
+        44,
+        45,
+        46,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "coils": [],
+      "run": "scoring",
+      "step": "014 left flipper released",
+      "unchanged": [
+        44,
+        45,
+        46,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        45,
+        48
+      ],
+      "on": [
+        44,
+        49
+      ],
+      "run": "scoring",
+      "step": "012 right flipper switch 76: lane change"
+    },
+    {
+      "off": [
+        44
+      ],
+      "on": [
+        48
+      ],
+      "run": "scoring",
+      "score": 21000,
+      "step": "015 top rollover 1"
+    },
+    {
+      "run": "scoring",
+      "score": 22000,
+      "step": "016 top rollover 2"
+    },
+    {
+      "off": [
+        33
+      ],
+      "on": [
+        34
+      ],
+      "run": "scoring",
+      "score": 32000,
+      "step": "017 top rollover 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        51
+      ],
+      "on": [
+        47
+      ],
+      "run": "scoring",
+      "score": 82000,
+      "step": "018 left loop rollunder"
+    },
+    {
+      "coils": [],
+      "off": [
+        47
+      ],
+      "on": [
+        51
+      ],
+      "run": "scoring",
+      "score": 132000,
+      "step": "019 right loop rollunder"
+    },
+    {
+      "off": [
+        51
+      ],
+      "on": [
+        47
+      ],
+      "run": "scoring",
+      "score": 182000,
+      "step": "020 left loop again"
+    },
+    {
+      "off": [
+        47
+      ],
+      "on": [
+        51
+      ],
+      "run": "scoring",
+      "score": 232000,
+      "step": "021 right loop again"
+    },
+    {
+      "flashing": [
+        20
+      ],
+      "run": "scoring",
+      "score": 237000,
+      "step": "022 left return rollover: multiplier starts flashing",
+      "unchanged": [
+        33,
+        34
+      ]
+    },
+    {
+      "flashing": [
+        20
+      ],
+      "on": [
+        33
+      ],
+      "run": "scoring",
+      "score": 287000,
+      "step": "023 left loop with the multiplier flashing"
+    },
+    {
+      "coils": [],
+      "run": "scoring",
+      "step": "024 vertical loop exit without entrance 1",
+      "unchanged": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "coils": [
+        2,
+        5
+      ],
+      "run": "scoring",
+      "step": "025 vertical loop entrance, pass 1",
+      "unchanged": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "off": [
+        5
+      ],
+      "on": [
+        6
+      ],
+      "pulsed": [
+        14
+      ],
+      "run": "scoring",
+      "score": 337000,
+      "step": "026 vertical loop exit, pass 1"
+    },
+    {
+      "off": [
+        6
+      ],
+      "on": [
+        7
+      ],
+      "pulsed": [
+        14
+      ],
+      "run": "scoring",
+      "score": 437000,
+      "step": "028 vertical loop exit, pass 2"
+    },
+    {
+      "off": [
+        7
+      ],
+      "on": [
+        8
+      ],
+      "pulsed": [
+        14
+      ],
+      "run": "scoring",
+      "score": 587000,
+      "step": "030 vertical loop exit, pass 3"
+    },
+    {
+      "off": [
+        8
+      ],
+      "on": [
+        9
+      ],
+      "run": "scoring",
+      "score": 787000,
+      "step": "032 vertical loop exit, pass 4"
+    },
+    {
+      "on": [
+        2
+      ],
+      "run": "scoring",
+      "score": 1287000,
+      "step": "034 vertical loop exit, pass 5"
+    },
+    {
+      "off": [
+        2,
+        9
+      ],
+      "on": [
+        5
+      ],
+      "run": "scoring",
+      "step": "036 vertical loop exit, pass 6"
+    },
+    {
+      "flashing": [
+        14
+      ],
+      "run": "scoring",
+      "score": 1297000,
+      "step": "037 ramp rollunder"
+    },
+    {
+      "coils": [],
+      "run": "scoring",
+      "score": 1297100,
+      "step": "038 spinner 1"
+    },
+    {
+      "coils": [],
+      "run": "scoring",
+      "score": 1297200,
+      "step": "039 spinner 2"
+    },
+    {
+      "coils": [],
+      "run": "scoring",
+      "score": 1297300,
+      "step": "040 spinner 3"
+    },
+    {
+      "coils": [],
+      "run": "scoring",
+      "score": 1297400,
+      "step": "041 spinner 4"
+    },
+    {
+      "coils": [],
+      "run": "scoring",
+      "score": 1297500,
+      "step": "042 spinner 5"
+    },
+    {
+      "coils": [],
+      "run": "scoring",
+      "score": 1297600,
+      "step": "043 spinner 6"
+    },
+    {
+      "coils": [],
+      "run": "scoring",
+      "score": 1297630,
+      "step": "045 rubber switch"
+    },
+    {
+      "coils": [],
+      "run": "scoring",
+      "score": 1297660,
+      "step": "046 kicking rubber"
+    },
+    {
+      "coils": [],
+      "run": "scoring",
+      "score": 1298660,
+      "step": "047 pop bumper"
+    },
+    {
+      "run": "scoring",
+      "score": 1308660,
+      "step": "048 top right rollunder, unlit"
+    },
+    {
+      "flashing": [
+        23
+      ],
+      "run": "scoring",
+      "score": 1311660,
+      "step": "049 bottom return rollunder: 100,000 starts flashing"
+    },
+    {
+      "coils": [
+        6,
+        6,
+        6
+      ],
+      "flashing": [
+        23
+      ],
+      "run": "scoring",
+      "score": 1411660,
+      "step": "050 top right rollunder, flashing"
+    },
+    {
+      "coils": [],
+      "off": [
+        0
+      ],
+      "on": [
+        1
+      ],
+      "run": "scoring",
+      "shows": "TILT",
+      "step": "052 tilt"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "run": "scoring",
+      "step": "054 outhole kicker, solenoid 9"
+    },
+    {
+      "coils": [
+        6
+      ],
+      "flashing": [
+        25
+      ],
+      "run": "spot-targets",
+      "score": 15000,
+      "step": "007 round 1: spot target 1, switch 60"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        26
+      ],
+      "run": "spot-targets",
+      "score": 30000,
+      "step": "008 round 1: spot target 2, switch 70"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        27
+      ],
+      "run": "spot-targets",
+      "score": 45000,
+      "step": "009 round 1: spot target 3, switch 51"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        28
+      ],
+      "run": "spot-targets",
+      "score": 60000,
+      "step": "010 round 1: spot target 4, switch 61"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        29
+      ],
+      "run": "spot-targets",
+      "score": 75000,
+      "step": "011 round 1: spot target 5, switch 71"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        30
+      ],
+      "run": "spot-targets",
+      "score": 90000,
+      "step": "012 round 1: spot target 6, switch 52"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        31
+      ],
+      "run": "spot-targets",
+      "score": 105000,
+      "step": "013 round 1: spot target 7, switch 62"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        32
+      ],
+      "run": "spot-targets",
+      "score": 120000,
+      "step": "014 round 1: spot target 8, switch 72"
+    },
+    {
+      "coils": [],
+      "off": [
+        25
+      ],
+      "run": "spot-targets",
+      "score": 130000,
+      "step": "015 round 2: spot target 1, switch 60"
+    },
+    {
+      "coils": [],
+      "off": [
+        26
+      ],
+      "run": "spot-targets",
+      "score": 140000,
+      "step": "016 round 2: spot target 2, switch 70"
+    },
+    {
+      "coils": [],
+      "run": "spot-targets",
+      "score": 150000,
+      "step": "017 round 2: spot target 3, switch 51"
+    },
+    {
+      "coils": [],
+      "run": "spot-targets",
+      "score": 160000,
+      "step": "018 round 2: spot target 4, switch 61"
+    },
+    {
+      "coils": [],
+      "run": "spot-targets",
+      "score": 170000,
+      "step": "019 round 2: spot target 5, switch 71"
+    },
+    {
+      "coils": [],
+      "off": [
+        30
+      ],
+      "run": "spot-targets",
+      "score": 180000,
+      "step": "020 round 2: spot target 6, switch 52"
+    },
+    {
+      "coils": [],
+      "run": "spot-targets",
+      "score": 190000,
+      "step": "021 round 2: spot target 7, switch 62"
+    },
+    {
+      "on": [
+        11,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "run": "spot-targets",
+      "score": 200000,
+      "step": "022 round 2: spot target 8, switch 72"
+    },
+    {
+      "off": [
+        11
+      ],
+      "on": [
+        10
+      ],
+      "run": "spot-targets",
+      "step": "023 pop bumper with the extra ball lit"
+    },
+    {
+      "off": [
+        10
+      ],
+      "on": [
+        11
+      ],
+      "run": "spot-targets",
+      "step": "024 rubber switch with the extra ball lit"
+    },
+    {
+      "off": [
+        51
+      ],
+      "on": [
+        47
+      ],
+      "run": "spot-targets",
+      "score": 251030,
+      "step": "025 left loop"
+    },
+    {
+      "coils": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "off": [
+        11
+      ],
+      "on": [
+        2
+      ],
+      "run": "spot-targets",
+      "score": 801030,
+      "step": "026 right loop"
+    },
+    {
+      "run": "spot-targets",
+      "score": 831030,
+      "step": "028 round 3: spot target 2, switch 70"
+    },
+    {
+      "on": [
+        2
+      ],
+      "run": "spot-targets",
+      "score": 1421030,
+      "step": "035 shooter lane rollover"
+    },
+    {
+      "on": [
+        12
+      ],
+      "run": "capture-and-release",
+      "step": "010 ball 2 leaves the trough, 46 opens"
+    },
+    {
+      "flashing": [
+        20
+      ],
+      "run": "capture-and-release",
+      "score": 45000,
+      "step": "014 left return rollover"
+    },
+    {
+      "coils": [
+        6,
+        6,
+        6
+      ],
+      "flashing": [
+        22,
+        23
+      ],
+      "run": "capture-and-release",
+      "score": 48000,
+      "step": "015 bottom return rollunder"
+    },
+    {
+      "run": "capture-and-release",
+      "score": 148000,
+      "step": "018 hole kicker, solenoid 1"
+    },
+    {
+      "coils": [
+        1,
+        5
+      ],
+      "run": "capture-and-release",
+      "shows": "MULTI-MULTIPLIER= 1X",
+      "step": "019 ball 1 leaves the hole, 74 opens"
+    },
+    {
+      "run": "capture-and-release",
+      "score": 158000,
+      "shows": "MULTI-MULTIPLIER= 2X",
+      "step": "020 two balls in play: top rollover 3"
+    },
+    {
+      "run": "capture-and-release",
+      "score": 258000,
+      "step": "022 two balls in play: vertical loop exit"
+    },
+    {
+      "run": "capture-and-release",
+      "score": 358000,
+      "step": "023 two balls in play: left loop"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "run": "capture-and-release",
+      "step": "026 66 opens"
+    },
+    {
+      "run": "capture-and-release",
+      "score": 408000,
+      "step": "028 one ball left: right loop"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "run": "capture-and-release",
+      "step": "031 66 opens"
+    },
+    {
+      "flashing": [
+        18
+      ],
+      "run": "capture-and-release",
+      "step": "036 hole held"
+    },
+    {
+      "run": "shooter-lane",
+      "score": 1000,
+      "step": "007 pop bumper"
+    },
+    {
+      "on": [
+        24
+      ],
+      "run": "shooter-lane",
+      "score": 1030,
+      "step": "008 rubber switch"
+    },
+    {
+      "coils": [],
+      "on": [
+        2
+      ],
+      "run": "shooter-lane",
+      "score": 501030,
+      "step": "009 ball falls back onto the shooter lane rollover"
+    },
+    {
+      "off": [
+        2
+      ],
+      "run": "shooter-lane",
+      "step": "010 42 opens"
+    },
+    {
+      "on": [
+        2
+      ],
+      "run": "shooter-lane",
+      "score": 1001060,
+      "step": "012 shooter lane rollover again"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "run": "shooter-lane",
+      "step": "015 outhole kicker, solenoid 9"
+    },
+    {
+      "on": [
+        24
+      ],
+      "run": "five-balls",
+      "step": "007 rubber switch"
+    },
+    {
+      "off": [
+        24
+      ],
+      "run": "five-balls",
+      "step": "008 pop bumper 1"
+    },
+    {
+      "on": [
+        24
+      ],
+      "run": "five-balls",
+      "step": "009 pop bumper 2"
+    },
+    {
+      "off": [
+        24
+      ],
+      "run": "five-balls",
+      "step": "010 pop bumper 3"
+    },
+    {
+      "on": [
+        24
+      ],
+      "run": "five-balls",
+      "step": "011 kicking rubber 1"
+    },
+    {
+      "off": [
+        24
+      ],
+      "run": "five-balls",
+      "step": "012 kicking rubber 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        0
+      ],
+      "run": "slam",
+      "step": "008 slam contact opens, input -1"
+    },
+    {
+      "on": [
+        1
+      ],
+      "run": "slam",
+      "step": "010 replay button: a new game starts"
+    }
+  ],
+  "switch_test": {
+    "numbers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77
+    ],
+    "run": "service-sweep"
+  }
+}

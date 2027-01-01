@@ -1,0 +1,1752 @@
+{
+  "driver_ids": [
+    "goldwing"
+  ],
+  "extractor": {
+    "id": "tools/gts80b_runtime_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "gottlieb.gold-wings.1986"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game <driver> --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/gts80/gold-wings-1986/<scenario>.json --output <external-run.json>. Every closure is a host stimulus. The claims each run is checked against are in tools/seeds/gottlieb/gold-wings-1986-runtime.json (SHA-256 00e8a803051f6699e255e48e58ad6966928a24e1ab81cd78e9c6537f767eb1c9).",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "goldwing",
+    "observations": {
+      "display_indices_seen": [
+        0,
+        1
+      ],
+      "lamp_addresses_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "scoring: 002 left coin 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "scoring: 003 left coin 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            47
+          ],
+          "input_address": 47,
+          "input_kind": "switch",
+          "label": "scoring: 004 replay button starts one player",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "scoring: 006 ball 1 leaves the trough, 56 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            42
+          ],
+          "input_address": 42,
+          "input_kind": "switch",
+          "label": "scoring: 007 shooter lane rollover, unlit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            53
+          ],
+          "input_address": 53,
+          "input_kind": "switch",
+          "label": "scoring: 008 top rollover 1, lit",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            53
+          ],
+          "input_address": 53,
+          "input_kind": "switch",
+          "label": "scoring: 009 top rollover 1, unlit",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            112
+          ],
+          "input_address": 112,
+          "input_kind": "switch",
+          "label": "scoring: 010 right flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            112
+          ],
+          "input_address": 112,
+          "input_kind": "switch",
+          "label": "scoring: 011 right flipper released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            76
+          ],
+          "input_address": 76,
+          "input_kind": "switch",
+          "label": "scoring: 012 right flipper switch 76: lane change",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            114
+          ],
+          "input_address": 114,
+          "input_kind": "switch",
+          "label": "scoring: 013 left flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            114
+          ],
+          "input_address": 114,
+          "input_kind": "switch",
+          "label": "scoring: 014 left flipper released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            53
+          ],
+          "input_address": 53,
+          "input_kind": "switch",
+          "label": "scoring: 015 top rollover 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            63
+          ],
+          "input_address": 63,
+          "input_kind": "switch",
+          "label": "scoring: 016 top rollover 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            73
+          ],
+          "input_address": 73,
+          "input_kind": "switch",
+          "label": "scoring: 017 top rollover 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "scoring: 018 left loop rollunder",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            41
+          ],
+          "input_address": 41,
+          "input_kind": "switch",
+          "label": "scoring: 019 right loop rollunder",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "scoring: 020 left loop again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            41
+          ],
+          "input_address": 41,
+          "input_kind": "switch",
+          "label": "scoring: 021 right loop again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            50
+          ],
+          "input_address": 50,
+          "input_kind": "switch",
+          "label": "scoring: 022 left return rollover: multiplier starts flashing",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "scoring: 023 left loop with the multiplier flashing",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "scoring: 024 vertical loop exit without entrance 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "scoring: 025 vertical loop entrance, pass 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            5,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "scoring: 026 vertical loop exit, pass 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            5,
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "scoring: 027 vertical loop entrance, pass 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            5,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "scoring: 028 vertical loop exit, pass 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            5,
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "scoring: 029 vertical loop entrance, pass 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            5,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "scoring: 030 vertical loop exit, pass 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            5,
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "scoring: 031 vertical loop entrance, pass 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            5,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "scoring: 032 vertical loop exit, pass 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            5,
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "scoring: 033 vertical loop entrance, pass 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            5,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            10,
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "scoring: 034 vertical loop exit, pass 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            6,
+            8,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "scoring: 035 vertical loop entrance, pass 6",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "scoring: 036 vertical loop exit, pass 6",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            5,
+            6,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "scoring: 037 ramp rollunder",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            5,
+            6,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            43
+          ],
+          "input_address": 43,
+          "input_kind": "switch",
+          "label": "scoring: 038 spinner 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            43
+          ],
+          "input_address": 43,
+          "input_kind": "switch",
+          "label": "scoring: 039 spinner 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            43
+          ],
+          "input_address": 43,
+          "input_kind": "switch",
+          "label": "scoring: 040 spinner 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            43
+          ],
+          "input_address": 43,
+          "input_kind": "switch",
+          "label": "scoring: 041 spinner 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            43
+          ],
+          "input_address": 43,
+          "input_kind": "switch",
+          "label": "scoring: 042 spinner 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            43
+          ],
+          "input_address": 43,
+          "input_kind": "switch",
+          "label": "scoring: 043 spinner 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            75
+          ],
+          "input_address": 75,
+          "input_kind": "switch",
+          "label": "scoring: 045 rubber switch",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "scoring: 046 kicking rubber",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            55
+          ],
+          "input_address": 55,
+          "input_kind": "switch",
+          "label": "scoring: 047 pop bumper",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            64
+          ],
+          "input_address": 64,
+          "input_kind": "switch",
+          "label": "scoring: 048 top right rollunder, unlit",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            65
+          ],
+          "input_address": 65,
+          "input_kind": "switch",
+          "label": "scoring: 049 bottom return rollunder: 100,000 starts flashing",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            64
+          ],
+          "input_address": 64,
+          "input_kind": "switch",
+          "label": "scoring: 050 top right rollunder, flashing",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            57
+          ],
+          "input_address": 57,
+          "input_kind": "switch",
+          "label": "scoring: 052 tilt",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            66
+          ],
+          "input_address": 66,
+          "input_kind": "switch",
+          "label": "scoring: 053 ball 1 drains, outhole 66 closes",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            66
+          ],
+          "input_address": 66,
+          "input_kind": "switch",
+          "label": "scoring: 055 66 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "scoring: 056 ball 1 back in the trough",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            6,
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "capture-and-release: 002 left coin 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "capture-and-release: 003 left coin 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            47
+          ],
+          "input_address": 47,
+          "input_kind": "switch",
+          "label": "capture-and-release: 004 replay button starts one player",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "capture-and-release: 006 ball 1 leaves the trough, 56 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            53
+          ],
+          "input_address": 53,
+          "input_kind": "switch",
+          "label": "capture-and-release: 007 top rollover 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            74
+          ],
+          "input_address": 74,
+          "input_kind": "switch",
+          "label": "capture-and-release: 008 ball 1 rests in the hole, 74 closed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            46
+          ],
+          "input_address": 46,
+          "input_kind": "switch",
+          "label": "capture-and-release: 010 ball 2 leaves the trough, 46 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            42
+          ],
+          "input_address": 42,
+          "input_kind": "switch",
+          "label": "capture-and-release: 011 ball 2 passes the shooter lane rollover",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            63
+          ],
+          "input_address": 63,
+          "input_kind": "switch",
+          "label": "capture-and-release: 012 top rollover 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            64
+          ],
+          "input_address": 64,
+          "input_kind": "switch",
+          "label": "capture-and-release: 013 top right rollunder before the bottom return",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            50
+          ],
+          "input_address": 50,
+          "input_kind": "switch",
+          "label": "capture-and-release: 014 left return rollover",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            65
+          ],
+          "input_address": 65,
+          "input_kind": "switch",
+          "label": "capture-and-release: 015 bottom return rollunder",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            6,
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            64
+          ],
+          "input_address": 64,
+          "input_kind": "switch",
+          "label": "capture-and-release: 016 top right rollunder with RELEASE flashing",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            6,
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            64
+          ],
+          "input_address": 64,
+          "input_kind": "switch",
+          "label": "capture-and-release: 017 top right rollunder opens",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            74
+          ],
+          "input_address": 74,
+          "input_kind": "switch",
+          "label": "capture-and-release: 019 ball 1 leaves the hole, 74 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            73
+          ],
+          "input_address": 73,
+          "input_kind": "switch",
+          "label": "capture-and-release: 020 two balls in play: top rollover 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "capture-and-release: 021 two balls in play: vertical loop entrance",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            5,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "capture-and-release: 022 two balls in play: vertical loop exit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            5,
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "capture-and-release: 023 two balls in play: left loop",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            66
+          ],
+          "input_address": 66,
+          "input_kind": "switch",
+          "label": "capture-and-release: 024 ball 2 drains, outhole 66 closes",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            66
+          ],
+          "input_address": 66,
+          "input_kind": "switch",
+          "label": "capture-and-release: 026 66 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            46
+          ],
+          "input_address": 46,
+          "input_kind": "switch",
+          "label": "capture-and-release: 027 ball 2 in the trough, 46 closed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            41
+          ],
+          "input_address": 41,
+          "input_kind": "switch",
+          "label": "capture-and-release: 028 one ball left: right loop",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            66
+          ],
+          "input_address": 66,
+          "input_kind": "switch",
+          "label": "capture-and-release: 029 ball 1 drains, outhole 66 closes",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            66
+          ],
+          "input_address": 66,
+          "input_kind": "switch",
+          "label": "capture-and-release: 031 66 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "capture-and-release: 032 ball 1 in the trough, 56 closed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "capture-and-release: 034 56 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            11
+          ],
+          "host_stimulus_switch_addresses": [
+            74
+          ],
+          "input_address": 74,
+          "input_kind": "switch",
+          "label": "capture-and-release: 035 next ball in the hole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "named_output_addresses": {
+        "lamp-0": 0,
+        "lamp-1": 1,
+        "lamp-10": 10,
+        "lamp-11": 11,
+        "lamp-12": 12,
+        "lamp-13": 13,
+        "lamp-14": 14,
+        "lamp-15": 15,
+        "lamp-16": 16,
+        "lamp-17": 17,
+        "lamp-18": 18,
+        "lamp-19": 19,
+        "lamp-2": 2,
+        "lamp-20": 20,
+        "lamp-21": 21,
+        "lamp-22": 22,
+        "lamp-23": 23,
+        "lamp-24": 24,
+        "lamp-25": 25,
+        "lamp-26": 26,
+        "lamp-27": 27,
+        "lamp-28": 28,
+        "lamp-29": 29,
+        "lamp-3": 3,
+        "lamp-30": 30,
+        "lamp-31": 31,
+        "lamp-32": 32,
+        "lamp-33": 33,
+        "lamp-34": 34,
+        "lamp-35": 35,
+        "lamp-36": 36,
+        "lamp-37": 37,
+        "lamp-38": 38,
+        "lamp-39": 39,
+        "lamp-4": 4,
+        "lamp-40": 40,
+        "lamp-41": 41,
+        "lamp-42": 42,
+        "lamp-43": 43,
+        "lamp-44": 44,
+        "lamp-45": 45,
+        "lamp-46": 46,
+        "lamp-47": 47,
+        "lamp-5": 5,
+        "lamp-6": 6,
+        "lamp-7": 7,
+        "lamp-8": 8,
+        "lamp-9": 9
+      },
+      "physical_service_solenoid_to_public": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9
+      },
+      "runs": {
+        "capture-and-release": {
+          "note": "With CAPTURE (21) flashing the ROM keeps the ball in the hole and feeds the second one. The bottom return rollunder makes RELEASE (22) and 100,000 (23) flash; the top right rollunder then scores 100,000 and solenoid 1 ejects the first ball. With both balls in play the ROM shows MULTI-MULTIPLIER and multiplies every score by it. The outhole coil fires once for each drained ball, and the turn ends with the second."
+        },
+        "five-balls": {
+          "note": "Option switch 25 off, five balls: lamp 24 now changes with every closure of a bumper, a kicking rubber or a rubber switch, which is the rule the manual prints for five-ball play."
+        },
+        "scoring": {
+          "note": "One ball through every scoring contact. A top rollover scores 10,000 with its lamp lit and puts it out, 1,000 without. The right flipper's contact 76 moves the lit lamp, the cabinet buttons alone do not. The third rollover moves the multiplier from 1X (33) to 2X (34). Each loop scores 50,000 and exchanges lamps 47 and 51. The left return rollover scores 5,000 and makes the multiplier lamp 20 flash; the next loop advances it, 33 and 34 together for 3X. The exit of the vertical loop scores only after its entrance: 50,000, 100,000, 150,000, 200,000, then the special, which scores 500,000 more, fires the knocker five times and runs the siren relay, lamp output 2. Ramp 10,000; each closure of the spinner 100; rubber switch and kicking rubber 30; bumper 1,000; top right rollunder 10,000, and 100,000 after the bottom return rollunder (3,000) has made 23 flash. Tilt releases relay Q (0) and switches T (1) on."
+        },
+        "service-sweep": {
+          "note": "TEST MODE is entered with the self-test contact 07; the replay button then starts LAMP TEST, which prints the numbers 2 to 11 and 20 to 47 and lights that output for about 0.13 s each. 48 to 51 are the opposites of 44 to 47. RELAY+SOLENOID TEST prints LAMP 0, 1 and 12 to 19, then SOLENOID 1 to 9, and pulses each: every printed number is the public one. LAMP 0 and 1 are the relays Q and T, which PinMAME repeats as solenoids 10 and 11. The ROM pulses 3, 4 and 7 here although nothing is fitted to them; in the other runs it drives 3 and 7 never and 4 only at power-on. SWITCH MATRIX TEST prints SWITCH nn CLOSED with the strobe as the first digit and the return as the second, which is the public number; 60 closures were named, among them 06 and 16 from the flipper buttons 114 and 112."
+        },
+        "shooter-lane": {
+          "note": "The 500,000 lamp of the shooter lane (24) is dark at the serve and comes on after the first contacts; then a ball that falls back onto 42 scores 500,000 and runs the siren relay."
+        },
+        "slam": {
+          "note": "The slam switch is normally closed, and the run starts with the public input at rest (0). Opening it (1) drops the relay Q and ends the game; the display shows all segments. After it has closed again the ROM restarts and takes a new game."
+        },
+        "spot-targets": {
+          "note": "Each spot target's lamp goes from lit to flashing to dark; it scores 15,000, 10,000 and 5,000. The eighth lamp out lights the extra ball at the right loop (11) and starts the eight again; each scoring contact then exchanges 10 and 11. The lit loop scores 500,000 more, because option switch 28, novelty, is on in PinMAME's defaults and turns an extra ball into points, fires the knocker five times and runs the siren relay. The shooter lane rollover with 24 lit scores 500,000 and runs the siren."
+        }
+      },
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 46
+          },
+          {
+            "state": 1,
+            "switch": 56
+          }
+        ],
+        "name": "capture-and-release",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/gold-wings-1986/harness/capture-and-release.json",
+        "scenario_path": "tools/harness-scenarios/gts80/gold-wings-1986/capture-and-release.json",
+        "scenario_sha256": "a06e4a4dd79eb3463d8761017d10677d36caa5bc480e77b3faf1cb34fe885850",
+        "self_test_pulses": 0,
+        "sha256": "84260be68d67505570e5962f4f3e2ef93f19ffab588580d2ebff3eb04ea48b40",
+        "snapshot_count": 37,
+        "watch_switches": [
+          17,
+          40,
+          41,
+          42,
+          44,
+          46,
+          47,
+          50,
+          53,
+          54,
+          56,
+          63,
+          64,
+          65,
+          66,
+          73,
+          74
+        ]
+      },
+      {
+        "action_count": 14,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 46
+          },
+          {
+            "state": 1,
+            "switch": 56
+          }
+        ],
+        "name": "five-balls",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/gold-wings-1986/harness/five-balls.json",
+        "scenario_path": "tools/harness-scenarios/gts80/gold-wings-1986/five-balls.json",
+        "scenario_sha256": "d015b70f9ae4abb4830eb6ac0100c3427f3f7d8de491721e2b64b53027a69282",
+        "self_test_pulses": 0,
+        "sha256": "482968a8752710143b98bc81c240cd3f2724e3b41d659f73b95786f3e222bd0b",
+        "snapshot_count": 15,
+        "watch_switches": [
+          17,
+          30,
+          46,
+          47,
+          53,
+          55,
+          56,
+          60,
+          75
+        ]
+      },
+      {
+        "action_count": 56,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 46
+          },
+          {
+            "state": 1,
+            "switch": 56
+          }
+        ],
+        "name": "scoring",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/gold-wings-1986/harness/scoring.json",
+        "scenario_path": "tools/harness-scenarios/gts80/gold-wings-1986/scoring.json",
+        "scenario_sha256": "d31184334d89b3f4aae9c8b251ef8dac9840565c91852952b94841bef741bfd2",
+        "self_test_pulses": 0,
+        "sha256": "0e886457d9be4dc3608e6f9d4f96ca1d7ea399ae01bf958f3540ca5a156002da",
+        "snapshot_count": 57,
+        "watch_switches": [
+          6,
+          16,
+          17,
+          30,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          50,
+          53,
+          54,
+          55,
+          56,
+          57,
+          63,
+          64,
+          65,
+          66,
+          73,
+          75,
+          76,
+          112,
+          114
+        ]
+      },
+      {
+        "action_count": 136,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 46
+          },
+          {
+            "state": 1,
+            "switch": 56
+          }
+        ],
+        "name": "service-sweep",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/gold-wings-1986/harness/service-sweep.json",
+        "scenario_path": "tools/harness-scenarios/gts80/gold-wings-1986/service-sweep.json",
+        "scenario_sha256": "10ade25a81963155e797687326301c55fb28a25e4631b86b88b3656ed3ec5ed3",
+        "self_test_pulses": 5,
+        "sha256": "8085eabec8e51107a017bae954c88b01f917be4dc69d8339fbe583c63ff4ff7e",
+        "snapshot_count": 137,
+        "watch_switches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          112,
+          114
+        ]
+      },
+      {
+        "action_count": 21,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 46
+          },
+          {
+            "state": 1,
+            "switch": 56
+          }
+        ],
+        "name": "shooter-lane",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/gold-wings-1986/harness/shooter-lane.json",
+        "scenario_path": "tools/harness-scenarios/gts80/gold-wings-1986/shooter-lane.json",
+        "scenario_sha256": "6d664116834aafb54a281a95fb35674c53bf05aab2225f5ef366480eceb71732",
+        "self_test_pulses": 0,
+        "sha256": "27c2452b0c5a7437d8fa22de3fcba137df52be07f1c46142660c740448e239f4",
+        "snapshot_count": 22,
+        "watch_switches": [
+          17,
+          30,
+          42,
+          46,
+          47,
+          55,
+          56,
+          66,
+          75
+        ]
+      },
+      {
+        "action_count": 10,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 46
+          },
+          {
+            "state": 1,
+            "switch": 56
+          }
+        ],
+        "name": "slam",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/gold-wings-1986/harness/slam.json",
+        "scenario_path": "tools/harness-scenarios/gts80/gold-wings-1986/slam.json",
+        "scenario_sha256": "1e83c69cffc60f1bbf44380c3c18526fa336e5315ab7f1e97477e6bd6eb8fe7f",
+        "self_test_pulses": 0,
+        "sha256": "f4dba24333bb98a8c668a33a77d228ff70cba4c89f12b60104a9190a6986e74c",
+        "snapshot_count": 11,
+        "watch_switches": [
+          -1,
+          17,
+          46,
+          47,
+          53,
+          56
+        ]
+      },
+      {
+        "action_count": 35,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 46
+          },
+          {
+            "state": 1,
+            "switch": 56
+          }
+        ],
+        "name": "spot-targets",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/gold-wings-1986/harness/spot-targets.json",
+        "scenario_path": "tools/harness-scenarios/gts80/gold-wings-1986/spot-targets.json",
+        "scenario_sha256": "3dd63a3f8b2e18675c5b1b286085fdde8c633de530bf1e0fc4e6a8533741ee9c",
+        "self_test_pulses": 0,
+        "sha256": "b9c8810112898b5148981cab64333160040522f5d87642660332bb989709e274",
+        "snapshot_count": 36,
+        "watch_switches": [
+          17,
+          40,
+          41,
+          42,
+          46,
+          47,
+          51,
+          52,
+          55,
+          56,
+          60,
+          61,
+          62,
+          70,
+          71,
+          72,
+          75
+        ]
+      }
+    ],
+    "rom_archive_sha256": "7102547420bdd662b639c0ba7be00eea9c344c53d619348716ca5cba0a948c8b"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is the SHA-256 of the directory's manifest.json, built by tools/build_external_evidence_manifest.py over every other file below source.path. Individual run hashes are in runtime.raw_runs.",
+    "path": "external:pinmame-review-artifacts/gold-wings-1986/harness",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "9f043669f5796ba7237ef648839d72fe1f363075b4dc22924789a7ac866a367b"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

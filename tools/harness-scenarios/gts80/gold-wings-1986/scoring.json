@@ -1,0 +1,419 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "goldwing",
+  "notes": "Fresh empty NVRAM, binary output mode, HandleMechanics 0, no keyboard; matrix numbers are driven directly and the flippers through 112 and 114. Option switches as PinMAME sets them (five of S1 to S32 off). One ball through every scoring switch, then a tilt.",
+  "initial_switches": [
+    {
+      "switch": 46,
+      "state": 1
+    },
+    {
+      "switch": 56,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    6,
+    16,
+    46,
+    56,
+    66,
+    112,
+    114
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "001 boot with both balls in the trough, 46 and 56 closed"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 left coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "003 left coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 0,
+      "label": "004 replay button starts one player"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "005 ball release, lamp 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "006 ball 1 leaves the trough, 56 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "007 shooter lane rollover, unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "008 top rollover 1, lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "009 top rollover 1, unlit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "010 right flipper button held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "011 right flipper released"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "012 right flipper switch 76: lane change"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "013 left flipper button held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "014 left flipper released"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "015 top rollover 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "016 top rollover 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 73,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "017 top rollover 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "018 left loop rollunder"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "019 right loop rollunder"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "020 left loop again"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "021 right loop again"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "022 left return rollover: multiplier starts flashing"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "023 left loop with the multiplier flashing"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "024 vertical loop exit without entrance 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "025 vertical loop entrance, pass 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "026 vertical loop exit, pass 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "027 vertical loop entrance, pass 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "028 vertical loop exit, pass 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "029 vertical loop entrance, pass 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "030 vertical loop exit, pass 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "031 vertical loop entrance, pass 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "032 vertical loop exit, pass 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "033 vertical loop entrance, pass 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "034 vertical loop exit, pass 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "035 vertical loop entrance, pass 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "036 vertical loop exit, pass 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "037 ramp rollunder"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 40,
+      "settle_s": 0.1,
+      "label": "038 spinner 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 40,
+      "settle_s": 0.1,
+      "label": "039 spinner 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 40,
+      "settle_s": 0.1,
+      "label": "040 spinner 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 40,
+      "settle_s": 0.1,
+      "label": "041 spinner 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 40,
+      "settle_s": 0.1,
+      "label": "042 spinner 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 40,
+      "settle_s": 0.1,
+      "label": "043 spinner 6"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "044 spinner settles"
+    },
+    {
+      "type": "pulse",
+      "switch": 75,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "045 rubber switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "046 kicking rubber"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "047 pop bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "048 top right rollunder, unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "049 bottom return rollunder: 100,000 starts flashing"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "050 top right rollunder, flashing"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "051 before the tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "052 tilt"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 0,
+      "label": "053 ball 1 drains, outhole 66 closes"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "054 outhole kicker, solenoid 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "055 66 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 1,
+      "settle_s": 6,
+      "label": "056 ball 1 back in the trough"
+    }
+  ]
+}

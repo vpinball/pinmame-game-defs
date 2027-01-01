@@ -1,0 +1,177 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "goldwing",
+  "notes": "Fresh empty NVRAM, binary output mode, HandleMechanics 0, no keyboard; matrix numbers are driven directly and the flippers through 112 and 114. Shooter lane rollover and the 500,000 lamp.",
+  "initial_switches": [
+    {
+      "switch": 46,
+      "state": 1
+    },
+    {
+      "switch": 56,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    42,
+    46,
+    56
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "001 boot with both balls in the trough, 46 and 56 closed"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 left coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "003 left coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 0,
+      "label": "004 replay button starts one player"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "005 ball release, lamp 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "006 ball 1 leaves the trough, 56 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "007 pop bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 75,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "008 rubber switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "009 ball falls back onto the shooter lane rollover"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 8,
+      "label": "010 42 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "011 kicking rubber"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "012 shooter lane rollover again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 8,
+      "label": "013 42 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 0,
+      "label": "014 ball 1 drains, outhole 66 closes"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "015 outhole kicker, solenoid 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "016 66 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 1,
+      "settle_s": 0,
+      "label": "017 ball 1 in the trough"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "018 ball released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 0,
+      "settle_s": 2,
+      "label": "019 56 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "020 ball 2 of the game at the plunger tip passes 42"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 3,
+      "label": "021 42 opens"
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "goldwing",
+  "notes": "Fresh empty NVRAM, binary output mode, HandleMechanics 0, no keyboard; matrix numbers are driven directly and the flippers through 112 and 114. The eight spot targets three times round, with the loops after the second.",
+  "initial_switches": [
+    {
+      "switch": 46,
+      "state": 1
+    },
+    {
+      "switch": 56,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    46,
+    56
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "001 boot with both balls in the trough, 46 and 56 closed"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 left coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "003 left coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 0,
+      "label": "004 replay button starts one player"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "005 ball release, lamp 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "006 ball 1 leaves the trough, 56 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "007 round 1: spot target 1, switch 60"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "008 round 1: spot target 2, switch 70"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "009 round 1: spot target 3, switch 51"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "010 round 1: spot target 4, switch 61"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "011 round 1: spot target 5, switch 71"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "012 round 1: spot target 6, switch 52"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "013 round 1: spot target 7, switch 62"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "014 round 1: spot target 8, switch 72"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "015 round 2: spot target 1, switch 60"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "016 round 2: spot target 2, switch 70"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "017 round 2: spot target 3, switch 51"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "018 round 2: spot target 4, switch 61"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "019 round 2: spot target 5, switch 71"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "020 round 2: spot target 6, switch 52"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "021 round 2: spot target 7, switch 62"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "022 round 2: spot target 8, switch 72"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "023 pop bumper with the extra ball lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 75,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "024 rubber switch with the extra ball lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "025 left loop"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "026 right loop"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "027 round 3: spot target 1, switch 60"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "028 round 3: spot target 2, switch 70"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "029 round 3: spot target 3, switch 51"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "030 round 3: spot target 4, switch 61"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "031 round 3: spot target 5, switch 71"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "032 round 3: spot target 6, switch 52"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "033 round 3: spot target 7, switch 62"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "034 round 3: spot target 8, switch 72"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "035 shooter lane rollover"
+    }
+  ]
+}

@@ -1,0 +1,978 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "goldwing",
+  "notes": "Fresh empty NVRAM, binary output mode, HandleMechanics 0, no keyboard; matrix numbers are driven directly and the flippers through 112 and 114. System 80B self-test: PLAY/TEST (07) enters bookkeeping and the replay button (47) starts the lamp test (step 16), which runs on into the relay and solenoid test (17); PLAY/TEST then steps through the switch test (18), the option switches (19), the displays (20) and the memory test (21).",
+  "initial_switches": [
+    {
+      "switch": 46,
+      "state": 1
+    },
+    {
+      "switch": 56,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    6,
+    16,
+    46,
+    56
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "001 boot settle"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "002 PLAY/TEST: bookkeeping"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "003 replay button: lamp test, step 16"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 240,
+      "label": "004 relay and solenoid test reaches solenoid 1"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "active_only": true,
+      "timeout_s": 60,
+      "label": "005 relay and solenoid test reaches solenoid 9"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "006 solenoid 9 pulse ends"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "007 advance to switch test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "008 46 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 0,
+      "settle_s": 2,
+      "label": "009 all switches open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "010 switch test hold 00"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "011 switch test release 00"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "012 switch test hold 01"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "013 switch test release 01"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "014 switch test hold 02"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "015 switch test release 02"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "016 switch test hold 03"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "017 switch test release 03"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "018 switch test hold 04"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "019 switch test release 04"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "020 switch test hold 05"
+    },
+    {
+      "type": "set_switch",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "021 switch test release 05"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "022 switch test hold 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "023 switch test release 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "024 switch test hold 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "025 switch test release 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "026 switch test hold 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "027 switch test release 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "028 switch test hold 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "029 switch test release 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "030 switch test hold 14"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "031 switch test release 14"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "032 switch test hold 15"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "033 switch test release 15"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "034 switch test hold 17"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "035 switch test release 17"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "036 switch test hold 20"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "037 switch test release 20"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "038 switch test hold 21"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "039 switch test release 21"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "040 switch test hold 22"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "041 switch test release 22"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "042 switch test hold 23"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "043 switch test release 23"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "044 switch test hold 24"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "045 switch test release 24"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "046 switch test hold 25"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "047 switch test release 25"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "048 switch test hold 26"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "049 switch test release 26"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "050 switch test hold 27"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "051 switch test release 27"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "052 switch test hold 30"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "053 switch test release 30"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "054 switch test hold 31"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "055 switch test release 31"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "056 switch test hold 32"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "057 switch test release 32"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "058 switch test hold 33"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "059 switch test release 33"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "060 switch test hold 34"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "061 switch test release 34"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "062 switch test hold 35"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "063 switch test release 35"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "064 switch test hold 36"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "065 switch test release 36"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "066 switch test hold 37"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "067 switch test release 37"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "068 switch test hold 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "069 switch test release 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "070 switch test hold 41"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "071 switch test release 41"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "072 switch test hold 42"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "073 switch test release 42"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "074 switch test hold 43"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "075 switch test release 43"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "076 switch test hold 44"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "077 switch test release 44"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "078 switch test hold 45"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "079 switch test release 45"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "080 switch test hold 46"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "081 switch test release 46"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "082 switch test hold 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "083 switch test release 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "084 switch test hold 51"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "085 switch test release 51"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "086 switch test hold 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "087 switch test release 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "088 switch test hold 53"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "089 switch test release 53"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "090 switch test hold 54"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "091 switch test release 54"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "092 switch test hold 55"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "093 switch test release 55"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "094 switch test hold 56"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "095 switch test release 56"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "096 switch test hold 57"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "097 switch test release 57"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "098 switch test hold 60"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "099 switch test release 60"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "100 switch test hold 61"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "101 switch test release 61"
+    },
+    {
+      "type": "set_switch",
+      "switch": 62,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "102 switch test hold 62"
+    },
+    {
+      "type": "set_switch",
+      "switch": 62,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "103 switch test release 62"
+    },
+    {
+      "type": "set_switch",
+      "switch": 63,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "104 switch test hold 63"
+    },
+    {
+      "type": "set_switch",
+      "switch": 63,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "105 switch test release 63"
+    },
+    {
+      "type": "set_switch",
+      "switch": 64,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "106 switch test hold 64"
+    },
+    {
+      "type": "set_switch",
+      "switch": 64,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "107 switch test release 64"
+    },
+    {
+      "type": "set_switch",
+      "switch": 65,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "108 switch test hold 65"
+    },
+    {
+      "type": "set_switch",
+      "switch": 65,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "109 switch test release 65"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "110 switch test hold 66"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "111 switch test release 66"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "112 switch test hold 67"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "113 switch test release 67"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "114 switch test hold 70"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "115 switch test release 70"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "116 switch test hold 71"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "117 switch test release 71"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "118 switch test hold 72"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "119 switch test release 72"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "120 switch test hold 73"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "121 switch test release 73"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "122 switch test hold 74"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "123 switch test release 74"
+    },
+    {
+      "type": "set_switch",
+      "switch": 75,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "124 switch test hold 75"
+    },
+    {
+      "type": "set_switch",
+      "switch": 75,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "125 switch test release 75"
+    },
+    {
+      "type": "set_switch",
+      "switch": 76,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "126 switch test hold 76"
+    },
+    {
+      "type": "set_switch",
+      "switch": 76,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "127 switch test release 76"
+    },
+    {
+      "type": "set_switch",
+      "switch": 77,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "128 switch test hold 77"
+    },
+    {
+      "type": "set_switch",
+      "switch": 77,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "129 switch test release 77"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "130 switch test hold 114 (copied to 06)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "131 switch test release 114"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "132 switch test hold 112 (copied to 16)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "133 switch test release 112"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "134 advance to DIP settings"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 150,
+      "settle_s": 12,
+      "label": "135 advance to display test"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 150,
+      "settle_s": 20,
+      "label": "136 advance to memory test"
+    }
+  ]
+}

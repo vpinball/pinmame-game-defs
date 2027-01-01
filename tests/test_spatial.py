@@ -408,7 +408,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Teenage Mutant Ninja Turtles moved from partial to author_ready.
 		# Riverboat Gambler moved from partial to author_ready.
 		# Pool Sharks moved from partial to author_ready.
-		self.assertEqual(130, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
+		# Gold Wings moved from partial to author_ready.
+		self.assertEqual(131, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		report = build_coverage_report(ROOT)
 		self.assertEqual(catalog["summary"]["machine_count"], report["catalog_record_count"])
@@ -472,7 +473,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Teenage Mutant Ninja Turtles moved from partial to author_ready.
 		# Riverboat Gambler moved from partial to author_ready.
 		# Pool Sharks moved from partial to author_ready.
-		self.assertEqual(130, report["author_ready_count"])
+		# Gold Wings moved from partial to author_ready.
+		self.assertEqual(131, report["author_ready_count"])
 		# The 2026-08-28 Junk Yard curation and the Big Buck Hunter Pro pass each replaced one
 		# stub with an honest partial, and the 2026-08-29 catalog-wide identity promotion
 		# converted every residual generated stub into an identity-only partial, so no stubs
@@ -594,7 +596,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Teenage Mutant Ninja Turtles moved from partial to author_ready, and its A-07 prototype was split from it as a partial of its own.
 		# Riverboat Gambler moved from partial to author_ready.
 		# Pool Sharks moved from partial to author_ready.
-		self.assertEqual(677, report["partial_count"])
+		# Gold Wings moved from partial to author_ready.
+		self.assertEqual(676, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
 		# Saturn 2, split from Spy Hunter, adds one more.
@@ -849,7 +852,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Teenage Mutant Ninja Turtles moved from partial to author_ready, and its A-07 prototype was split from it as a partial of its own.
 		# Riverboat Gambler moved from partial to author_ready.
 		# Pool Sharks moved from partial to author_ready.
-		self.assertEqual(665, report["missing_requirement_counts"]["spatial_placement"])
+		# Gold Wings moved from partial to author_ready.
+		self.assertEqual(664, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
@@ -1026,7 +1030,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Teenage Mutant Ninja Turtles moved from partial to author_ready.
 		# Riverboat Gambler moved from partial to author_ready.
 		# Pool Sharks moved from partial to author_ready.
-		self.assertEqual(130, catalog["summary"]["author_ready_count"])
+		# Gold Wings moved from partial to author_ready.
+		self.assertEqual(131, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
 		# test-fixture/test-chip records classified diagnostic_software by the 2026-08-30 review
@@ -1133,7 +1138,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# High Roller Casino moved from partial to author_ready.
 		# Riverboat Gambler moved from partial to author_ready.
 		# Pool Sharks moved from partial to author_ready.
-		self.assertEqual(691, catalog["summary"]["partial_count"])
+		# Gold Wings moved from partial to author_ready.
+		self.assertEqual(690, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
 		self.assertEqual(2, len(note_paths))

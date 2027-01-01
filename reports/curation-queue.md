@@ -366,7 +366,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 360 | 1986 | L'Hexagone | Christian Tabart (France) | partial | 13% |
 | 361 | 1986 | Kidnap | CICPlay | partial | 6% |
 | 362 | 1986 | Genesis | Gottlieb | author_ready | 100% |
-| 363 | 1986 | Gold Wings | Gottlieb | partial | 13% |
+| 363 | 1986 | Gold Wings | Gottlieb | author_ready | 100% |
 | 364 | 1986 | Hollywood Heat | Gottlieb | author_ready | 100% |
 | 365 | 1986 | Raven | Gottlieb | author_ready | 100% |
 | 366 | 1986 | 301/Bullseye | Grand Products Inc. | partial | 13% |
