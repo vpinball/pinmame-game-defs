@@ -4238,8 +4238,10 @@
 			"id": "switch.black-step-service-button",
 			"kind": "switch",
 			"label": "Black Step Service Button",
+			"normally_closed": false,
 			"physical": {
 				"location": "coin door service panel",
+				"notes": "The STEP push-button, momentary: public 1 is the pressed button, and the cabinet diagram (PDF page 66) draws its contact open.",
 				"switch_type": "button"
 			},
 			"provenance": {
@@ -4275,8 +4277,10 @@
 			"id": "switch.green-forward-reverse-service-button",
 			"kind": "switch",
 			"label": "Green Forward Reverse Service Button",
+			"normally_closed": true,
 			"physical": {
 				"location": "coin door service panel",
+				"notes": "The FORWARD/REVERSE push-button, which latches: up is FORWARD, down is REVERSE. The cabinet diagram (PDF page 66) draws every contact open and does not say in which position this one closes. CPU sheet 1 (PDF page 73, printed 69) pulls CN14-4 up and gates it with the interrupt through an LS02, so the PIA's CB1 changes at every interrupt only while the contact is closed. s11.c changes CB1 at every interrupt only for public 0. So the contact is closed at public 0, the FORWARD position, and open at public 1; the service runs hold it at 1 to enter the diagnostics, which the manual reaches in REVERSE.",
 				"switch_type": "button"
 			},
 			"provenance": {

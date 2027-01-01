@@ -181,7 +181,7 @@ class DefinitionTests(unittest.TestCase):
             if address in UNUSED_SWITCHES:
                 self.assertNotIn("normally_closed", item, address)
         self.assertIs(False, self.inputs[-7]["normally_closed"])
-        self.assertIs(False, self.inputs[-6]["normally_closed"])
+        self.assertIs(True, self.inputs[-6]["normally_closed"])
         self.assertIn("public 0 is FORWARD and public 1 is REVERSE", self.inputs[-6]["physical"]["notes"])
         self.assertIs(False, self.inputs[82]["normally_closed"])
         self.assertIs(False, self.inputs[84]["normally_closed"])

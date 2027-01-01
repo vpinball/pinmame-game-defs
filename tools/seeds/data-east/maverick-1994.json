@@ -4449,10 +4449,10 @@
       "id": "switch.service-select",
       "kind": "switch",
       "label": "Green Forward/Reverse Button",
-      "normally_closed": false,
+      "normally_closed": true,
       "physical": {
         "location": "inside coin door",
-        "notes": "The manual's FORWARD/REVERSE push-button switch (up = forward). des11 uses DE_COMPORTS, whose Green input toggles (COREPORT_BITTOG); de.vbs also toggles -6 on each key press. The harness held -6 at 1 so Black and Start stepped forward.",
+        "notes": "The manual's FORWARD/REVERSE push-button switch (up = forward). des11 uses DE_COMPORTS, whose Green input toggles (COREPORT_BITTOG); de.vbs also toggles -6 on each key press. The harness held -6 at 1, which is REVERSE, the position in which Black opens the diagnostics. The cabinet diagram (PDF page 74) draws every contact open and does not say in which position this one closes. CPU sheet 1 (PDF page 81, printed 77) pulls CN14-4 up and gates it with the interrupt through an LS02, so the PIA's CB1 changes at every interrupt only while the contact is closed. s11.c changes CB1 at every interrupt only for public 0. So the contact is closed in FORWARD (up, public 0) and open in REVERSE (down, public 1).",
         "switch_type": "button"
       },
       "provenance": {

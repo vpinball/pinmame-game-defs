@@ -273,7 +273,7 @@ CPU PIA11B PA7 pin 9 connects both to a +5V pull-up through RA4, 4.7K, and to tw
 
 The inherited s11 machine driver declares one DIP-style bit, and pia2a_r returns core_getDip(0)<<7. Thus public bit 0 at value 0 supplies low PA7, corresponding to the documented grounded J8 configuration; value 1 supplies high PA7, corresponding electrically to removing J8. S11_COMPORTS declares a Country input; DE_COMPORTS used by poto does not. Neither this transport nor the jumper drawing establishes Phantom's firmware purpose. Do not rename J8 as Williams W7 or assert a Country function without game-specific evidence. The CPU runs in cpu-runs.md show that the checked firmware, 2.9 and 3.2, does nothing with the input.
 
-The cabinet drawing depicts open STEP and Forward/Reverse contacts into CN14 (STEP pin 4, BLU; Forward/Reverse pin 3, GRN; common ground pin 2, WHT). The CPU logic sheet 1 inverts both through LS02 gates before the PIA control inputs. The emulator presents public Advance inverted to PIA2 CA1 and Up/Down directly to CB1; consume its public states as delivered. Physical normally-open construction is separate from the maintained/toggled service convention.
+The cabinet drawing depicts open STEP and Forward/Reverse contacts into CN14 (STEP pin 4, BLU; Forward/Reverse pin 3, GRN; common ground pin 2, WHT). The CPU logic sheet 1 inverts both through LS02 gates before the PIA control inputs. The emulator presents public Advance inverted to PIA2 CA1 and Up/Down directly to CB1; consume its public states as delivered. Under FOR / REV the drawing prints (CLOSED) below FOR and (OPENED) below REV, so the open symbol is not that button's rest state: its contact is closed in Forward and open in Reverse. STEP has no such legend.
 """
     text += "\n## Complete CPU Jumper Table\n\n"
     text += "| Game | CPU* Version | ROM Location | Jumpers Installed | Jumpers Removed |\n"
@@ -637,10 +637,16 @@ def inputs(data: dict) -> list[dict]:
             },
             "aliases": aliases("pinmame.switch", n),
             "availability": "used",
-            "normally_closed": False,
+            "normally_closed": n == -6,
             "physical": {
                 "location": "coin door",
-                "notes": "Own-game cabinet drawing shows an open contact; the Green Forward/Reverse button is maintained/toggled in the DE_COMPORTS and de.vbs public contract. A public inactive/active level is not by itself a physical construction measurement."
+                "notes": (
+                    "Momentary push-button; the cabinet drawing shows its contact open, and it rests released." if n == -7 else
+                    "Latching push-button, a toggle in DE_COMPORTS and de.vbs. The cabinet drawing (PDF page 42) draws every contact open, but prints (CLOSED) under FOR and (OPENED) under REV: "
+                    "the contact is closed in Forward, with the button up, and open in Reverse, with it down. "
+                    "CPU sheet 1 (PDF page 52) gates the line with the interrupt, so the PIA input changes at every interrupt only while the contact is closed; "
+                    "s11.c does that for public 0. Public 0 is Forward and public 1 Reverse."
+                )
             },
             "spatial": na("cabinet_or_service", MANUAL, CORE, LIBRARY),
             "provenance": prov(MANUAL, CORE, LIBRARY)

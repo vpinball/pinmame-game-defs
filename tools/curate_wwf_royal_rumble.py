@@ -144,7 +144,13 @@ def build(root=ROOT):
         button_normally_closed=False))
     for n,label in [(-7,"Black Step Service Button"),(-6,"Green Forward Reverse Service Button")]:
         d=device("switch",label,"pinmame.input.switch",n,"switch",[S11,MANUAL])
-        d["physical"]={"location":"coin door service panel","switch_type":"button"}
+        d["physical"]={"location":"coin door service panel","switch_type":"button","notes":(
+            "The STEP push-button, momentary: public 1 is the pressed button, and the cabinet diagram (PDF page 66) draws its contact open." if n==-7 else
+            "The FORWARD/REVERSE push-button, which latches: up is FORWARD, down is REVERSE. The cabinet diagram (PDF page 66) draws every contact open and does not say in which position this one closes. "
+            "CPU sheet 1 (PDF page 73, printed 69) pulls CN14-4 up and gates it with the interrupt through an LS02, so the PIA's CB1 changes at every interrupt only while the contact is closed. "
+            "s11.c changes CB1 at every interrupt only for public 0. So the contact is closed at public 0, the FORWARD position, and open at public 1; "
+            "the service runs hold it at 1 to enter the diagnostics, which the manual reaches in REVERSE.")}
+        d["normally_closed"]=n==-6
         d["spatial"]=na("cabinet_or_service",MANUAL);inputs.append(d)
     inputs.append({"id":"dip.pia2-port-a-bit7","label":"Jumper W7 (J8 on the CPU board)","kind":"dip_switch",
         "binding":{"group":"pinmame.input.dip","device":0},"availability":"used","aliases":[],

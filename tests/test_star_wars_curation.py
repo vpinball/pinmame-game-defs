@@ -90,6 +90,8 @@ class StarWarsCurationTests(unittest.TestCase):
         self.assertEqual("500-5023-00", tilt["physical"]["assembly_part_number"])
         for address in set(range(1, 65)) - FACTORY_UNUSED_MATRIX | {82, 84}:
             self.assertFalse(self.inputs[("pinmame.input.switch", address)]["normally_closed"], address)
+        self.assertIs(False, self.inputs[("pinmame.input.switch", -7)]["normally_closed"])
+        self.assertIs(True, self.inputs[("pinmame.input.switch", -6)]["normally_closed"])
 
         solenoids = {
             address: record for (group, address), record in self.outputs.items()

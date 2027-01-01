@@ -59,7 +59,7 @@ The contributor-supplied manual has **no text layer whatsoever** - 93 pages, 0 c
 
 **Illumination.** The relay on solenoid 11 switches 33 playfield bulbs and the backbox bulbs, which no source counts.
 
-**Switch polarity.** In the ROM's Active Switch Test no name shows while every public input is 0, and each address names itself while it is held at 1. All contacts are normally open.
+**Switch polarity.** In the ROM's Active Switch Test no name shows while every public input is 0, and each address names itself while it is held at 1. All fitted matrix contacts are normally open.
 
 **The CPU Board's jumper** that PinMAME calls W7 is J8 on this board. The manual's jumper table lists it as fitted for this game, which reads 0, PinMAME's default.
 

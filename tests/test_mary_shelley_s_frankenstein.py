@@ -79,7 +79,8 @@ class FrankensteinDefinitionTests(unittest.TestCase):
         for n in range(1, 65):
             if self.switches[n]["availability"] == "used":
                 self.assertIs(False, self.switches[n]["normally_closed"], n)
-        for n in (-7, -6, 82, 84):
+        self.assertIs(True, self.switches[-6]["normally_closed"])
+        for n in (-7, 82, 84):
             self.assertIs(False, self.switches[n]["normally_closed"])
         self.assertTrue(self.switches[-7]["pulse"])
         self.assertFalse(self.switches[-6]["pulse"])

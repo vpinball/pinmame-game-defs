@@ -73,7 +73,8 @@ class MaverickDefinitionTests(unittest.TestCase):
         self.assertEqual(("relay", "gi", "motor", "virtual"), tuple(self.coils[n]["kind"] for n in (10, 11, 16, 23)))
 
     def test_contacts_rest_open_and_optos_are_named_from_their_parts(self):
-        for n in (-7, -6, 82, 84, *(n for n in range(1, 65) if self.switches[n]["availability"] == "used")):
+        self.assertIs(True, self.switches[-6]["normally_closed"])
+        for n in (-7, 82, 84, *(n for n in range(1, 65) if self.switches[n]["availability"] == "used")):
             self.assertIs(False, self.switches[n]["normally_closed"], n)
         self.assertEqual({45, 46, 56}, {n for n, d in self.switches.items() if d.get("physical", {}).get("switch_type") == "opto"})
         for n in (45, 46, 56):

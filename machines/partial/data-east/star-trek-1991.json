@@ -188,10 +188,10 @@
       "id": "switch.green-forward-reverse",
       "kind": "switch",
       "label": "Green Forward Reverse",
-      "normally_closed": false,
+      "normally_closed": true,
       "physical": {
         "location": "Coin door",
-        "notes": "Maintained selector. Closed in Reverse."
+        "notes": "Latching push-button: up is Forward (public 0), down is Reverse (public 1). The cabinet diagram draws every contact open, but prints (CLOSED) under FOR and (OPENED) under REV, so the contact is closed in Forward and open in Reverse. CPU sheet 1 (PDF page 55) gates the line with the interrupt, so the PIA input changes at every interrupt only while the contact is closed; s11.c does that for public 0."
       },
       "provenance": {
         "source_refs": [
@@ -12065,7 +12065,7 @@
           "method": "manual",
           "path": "evidence/excerpts/data-east.star-trek.1991/cabinet-and-motor.md",
           "reviewed": true,
-          "sha256": "d0eaeb2fe9452b24754579d62036211455d58f9a1b12b9fba072b7d18d7d0fa7",
+          "sha256": "99c37c1a8dd170f2fd9396ea91323d8053f4d4a6356c7a33641b0ff03adf17e6",
           "transcribed_by": "Curation session"
         },
         {

@@ -450,7 +450,7 @@ for address, suffix, label, port_label in (
         "binding": {"group": "pinmame.input.switch", "device": address},
         "aliases": [{"namespace": "pinmame.switch", "value": str(address)}],
         "availability": "used",
-        "provenance": prov("validated", [S11_H, S11_C, MANUAL, RUNTIME_SRC] + ([PORT_B_SRC] if address == -6 else [])),
+        "provenance": prov("validated", [S11_H, S11_C, MANUAL, RUNTIME_SRC] + ([PORT_B_SRC, SCHEMATICS] if address == -6 else [])),
         "physical": {"notes": (
             f"Coin-door diagnostic button, named '{port_label}' by s11.h's DE_COMPORTS and placed in switch column 0 rather than the playfield matrix; Data East defines only "
             "these two (DE_SWADVANCE -7, DE_SWUPDN -6). "
@@ -466,10 +466,12 @@ for address, suffix, label, port_label in (
                 "public 1 it opens DIAGNOSTICS, so public 0 is FORWARD and public 1 is REVERSE. Black also "
                 "steps backwards through the adjustments with 1. Only the Lamp Test runs the other way from the manual's text, which gives FORWARD the higher numbers: with 0 it went from lamp "
                 "1 to 64, 63 and down. " + door_wiring(address) + " It draws the contact open and prints "
-                "'CLOSE ??????' under the switch's label, so it does not say in which of the two positions the contact closes. A consumer sets the public level and never sees the contact."
+                "'CLOSE ??????' under the switch's label, so the page itself does not say in which position the contact closes. The CPU board does: CPU sheet 1 (printed page 55) pulls CN14-4 up and "
+                "gates it with the interrupt through an LS02, so the PIA's CB1 changes at every interrupt only while the contact is closed. s11.c changes CB1 at every interrupt only for "
+                "public 0. So the contact is closed in FORWARD, with the button up (public 0), and open in REVERSE, with it down (public 1). A consumer sets the public level and never sees the contact."
             )
         )},
-        "normally_closed": False,
+        "normally_closed": address == -6,
         "spatial": not_applicable("cabinet_or_service", [S11_H, S11_C, MANUAL]),
     })
 

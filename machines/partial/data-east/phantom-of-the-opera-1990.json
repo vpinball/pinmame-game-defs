@@ -4453,7 +4453,7 @@
       "normally_closed": false,
       "physical": {
         "location": "coin door",
-        "notes": "Own-game cabinet drawing shows an open contact; the Green Forward/Reverse button is maintained/toggled in the DE_COMPORTS and de.vbs public contract. A public inactive/active level is not by itself a physical construction measurement."
+        "notes": "Momentary push-button; the cabinet drawing shows its contact open, and it rests released."
       },
       "provenance": {
         "source_refs": [
@@ -4491,10 +4491,10 @@
       "id": "switch.diagnostic-6",
       "kind": "switch",
       "label": "Green Forward/Reverse Button",
-      "normally_closed": false,
+      "normally_closed": true,
       "physical": {
         "location": "coin door",
-        "notes": "Own-game cabinet drawing shows an open contact; the Green Forward/Reverse button is maintained/toggled in the DE_COMPORTS and de.vbs public contract. A public inactive/active level is not by itself a physical construction measurement."
+        "notes": "Latching push-button, a toggle in DE_COMPORTS and de.vbs. The cabinet drawing (PDF page 42) draws every contact open, but prints (CLOSED) under FOR and (OPENED) under REV: the contact is closed in Forward, with the button up, and open in Reverse, with it down. CPU sheet 1 (PDF page 52) gates the line with the interrupt, so the PIA input changes at every interrupt only while the contact is closed; s11.c does that for public 0. Public 0 is Forward and public 1 Reverse."
       },
       "provenance": {
         "source_refs": [
@@ -12627,7 +12627,7 @@
           "method": "manual",
           "path": "evidence/excerpts/data-east.phantom-of-the-opera.1990/controller-contract.md",
           "reviewed": true,
-          "sha256": "23e81b48b51dbd8548c3761b14d659efbbeef9568f9b83ae7cd5b6648058775e",
+          "sha256": "6b928b906183b10a455ab62b0b7fe8470fe76728aa1730035bf6a5fff0360df0",
           "transcribed_by": "project curator"
         }
       ],

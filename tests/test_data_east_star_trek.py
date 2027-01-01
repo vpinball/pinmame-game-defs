@@ -54,6 +54,8 @@ class DataEastStarTrekTests(unittest.TestCase):
 		self.assertEqual(dip["availability"], "used")
 		self.assertFalse(dip["initial_active"])
 		self.assertIn(curator.PA7_ROM, dip["provenance"]["source_refs"])
+		self.assertIs(self.switches[-7]["normally_closed"], False)
+		self.assertIs(self.switches[-6]["normally_closed"], True)
 		for address, label, wire in ((28, "Upper Left Hole Top", "GRN-YEL"), (52, "Upper Left Hole Bottom", "GRN-VIO")):
 			contact = self.switches[address]
 			self.assertEqual(contact["label"], label)

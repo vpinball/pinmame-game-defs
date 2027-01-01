@@ -328,13 +328,14 @@ for address, suffix, label, port_label in (
                 "The manual calls it the FORWARD/REVERSE push-button switch, up for FORWARD and down for REVERSE: a maintained button, which PinMAME's port declares as a toggle "
                 "(COREPORT_BITTOG). ROM evidence (3.20): with public 0 the first press of Black opens AUDITS & ADJUSTMENTS, with public 1 it opens DIAGNOSTICS. The manual reaches the "
                 "audits in FORWARD and the diagnostics in REVERSE, so public 0 is FORWARD and public 1 is REVERSE. The Cabinet Wiring Diagram draws the contact open, like the STEP "
-                "button's, between CN14-4 (BLU) and the ground on CN14-2 (WHT), and prints 'CLOSE ??????' below it. It leaves open in which of the two positions the contact closes. "
-                "The clues disagree: the name at CN14-4 bars REVERSE, while the CPU board's gates make the PIA's input change at every interrupt only with "
-                "the contact closed, which is what PinMAME does for public 0, FORWARD. "
+                "button's, between CN14-4 (BLU) and the ground on CN14-2 (WHT), and prints 'CLOSE ??????' below it, so the page itself does not say in which position the contact closes. "
+                "The CPU board does: CPU sheet 1 (PDF page 61) pulls CN14-4 up and gates it with the interrupt through an LS02, so the PIA's CB1 changes at every interrupt only while "
+                "the contact is closed. s11.c changes CB1 at every interrupt only for public 0. So the contact is closed in FORWARD, with the button up (public 0), and open in REVERSE, "
+                "with it down (public 1). "
                 "A consumer sets the public level and never sees the contact."
             )
         )},
-        "normally_closed": False,
+        "normally_closed": address == -6,
         "spatial": not_applicable("cabinet_or_service", [S11_H, S11_C, MANUAL]),
     })
 

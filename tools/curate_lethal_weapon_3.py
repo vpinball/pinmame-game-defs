@@ -225,7 +225,7 @@ for _address, _label, _port_label in (
         "binding": {"group": "pinmame.input.switch", "device": _address},
         "aliases": [{"namespace": "pinmame.switch", "value": str(_address)}],
         "availability": "used",
-        "normally_closed": False,
+        "normally_closed": _address == -6,
         "roles": CABINET_ROLES[_address],
         "provenance": prov("validated", [CORE, RUNTIME]),
         "physical": {"notes": (
@@ -236,6 +236,11 @@ for _address, _label, _port_label in (
             "here. s11.c reads Advance inverted on Data East, as !core_getSw(DE_SWADVANCE). Public 1 "
             "is the pressed state: in the retained service runs each press of Black steps to the next "
             "test, and Green is a maintained push button that selects the direction."
+            + ("" if _address == -7 else
+               " The cabinet diagram (PDF page 46) draws its contact open and prints 'CLOSE ??????' under FOR / REV, so it does not say in "
+               "which position the contact closes. CPU sheet 1 (PDF page 61) pulls CN14-4 up and gates it with the interrupt through an "
+               "LS02, so the PIA's CB1 changes at every interrupt only while the contact is closed. s11.c changes CB1 at every interrupt "
+               "only for public 0. So the contact is closed at public 0, with the button up (FORWARD), and open at public 1 (REVERSE).")
         )},
         "spatial": not_applicable("cabinet_or_service", [CORE]),
     })
@@ -1705,7 +1710,7 @@ The contributor-supplied manual has **no text layer whatsoever** - {TRANSCRIPTIO
 
 **Illumination.** The relay on solenoid 11 switches 33 playfield bulbs and the backbox bulbs, which no source counts.
 
-**Switch polarity.** In the ROM's Active Switch Test no name shows while every public input is 0, and each address names itself while it is held at 1. All contacts are normally open.
+**Switch polarity.** In the ROM's Active Switch Test no name shows while every public input is 0, and each address names itself while it is held at 1. All fitted matrix contacts are normally open.
 
 **The CPU Board's jumper** that PinMAME calls W7 is J8 on this board. The manual's jumper table lists it as fitted for this game, which reads 0, PinMAME's default.
 

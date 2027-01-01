@@ -777,14 +777,17 @@ class LethalWeapon3DefinitionTests(unittest.TestCase):
         self.assertEqual(["spatial_placement"], coverage["missing"])
         self.assertEqual({"spatial_placement": "observed"}, {name: state for name, state in coverage["dimensions"].items() if state != "validated"})
 
-    def test_every_contact_is_normally_open_as_the_rom_reads_it(self) -> None:
-        """The Active Switch Test names an address while it is held at 1, so public 1 is the closed contact."""
+    def test_every_contact_but_the_green_button_rests_open(self) -> None:
+        """The Active Switch Test names an address while it is held at 1, so public 1 is the closed contact.
+
+        The Green button latches; the CPU board shows that its contact is closed at public 0.
+        """
         named = load_json(RUNTIME_SEED_PATH)["switches"]
         for address, switch in self.switches.items():
             if switch["availability"] != "used":
                 self.assertNotIn("normally_closed", switch, address)
                 continue
-            self.assertIs(False, switch["normally_closed"], address)
+            self.assertIs(address == -6, switch["normally_closed"], address)
             # The service buttons navigate the test itself, and 15/16 are overwritten from 84/82.
             if address not in {-7, -6, 15, 16}:
                 self.assertIn(str(address), named, address)

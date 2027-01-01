@@ -423,11 +423,15 @@ def inputs():
 		result[address] = record
 	for address, label in ((-7, "Black Step"), (-6, "Green Forward Reverse")):
 		record = device(group, address, label, "switch", "used", CORE, SCHEMATIC)
-		record["normally_closed"] = False
+		record["normally_closed"] = address == -6
 		record["spatial"] = no_position("cabinet_or_service", CORE, SCHEMATIC)
 		record["physical"] = {"location": "Coin door"}
 		if address == -6:
-			record["physical"]["notes"] = "Maintained selector. Closed in Reverse."
+			record["physical"]["notes"] = (
+				"Latching push-button: up is Forward (public 0), down is Reverse (public 1). The cabinet diagram draws every contact open, "
+				"but prints (CLOSED) under FOR and (OPENED) under REV, so the contact is closed in Forward and open in Reverse. "
+				"CPU sheet 1 (PDF page 55) gates the line with the interrupt, so the PIA input changes at every interrupt only while the contact is closed; s11.c does that for public 0."
+			)
 		result[address] = record
 	flippers = flipper_column_inputs(
 		flip_swno=FLIP_SWNO, flip_swno_text="FLIP1516 = FLIP_SWNO(15,16)",

@@ -3869,9 +3869,9 @@
       "id": "switch.diagnostic-6",
       "kind": "switch",
       "label": "Up/Down (Green Button)",
-      "normally_closed": false,
+      "normally_closed": true,
       "physical": {
-        "notes": "Coin-door diagnostic button, named 'Green Button' by s11.h's DE_COMPORTS, which places it in switch column 0 rather than the playfield matrix. Data East defines only these two (DE_SWADVANCE -7, DE_SWUPDN -6); the -5 and -4 addresses beside them are S11_SWCPUDIAG and S11_SWSOUNDDIAG, which exist on Williams System 11 and not here. s11.c reads Advance inverted on Data East, as !core_getSw(DE_SWADVANCE). Public 1 is the pressed state: in the retained service runs each press of Black steps to the next test, and Green is a maintained push button that selects the direction."
+        "notes": "Coin-door diagnostic button, named 'Green Button' by s11.h's DE_COMPORTS, which places it in switch column 0 rather than the playfield matrix. Data East defines only these two (DE_SWADVANCE -7, DE_SWUPDN -6); the -5 and -4 addresses beside them are S11_SWCPUDIAG and S11_SWSOUNDDIAG, which exist on Williams System 11 and not here. s11.c reads Advance inverted on Data East, as !core_getSw(DE_SWADVANCE). Public 1 is the pressed state: in the retained service runs each press of Black steps to the next test, and Green is a maintained push button that selects the direction. The cabinet diagram (PDF page 46) draws its contact open and prints 'CLOSE ??????' under FOR / REV, so it does not say in which position the contact closes. CPU sheet 1 (PDF page 61) pulls CN14-4 up and gates it with the interrupt through an LS02, so the PIA's CB1 changes at every interrupt only while the contact is closed. s11.c changes CB1 at every interrupt only for public 0. So the contact is closed at public 0, with the button up (FORWARD), and open at public 1 (REVERSE)."
       },
       "provenance": {
         "source_refs": [

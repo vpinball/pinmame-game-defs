@@ -176,7 +176,8 @@ def build() -> dict:
             device["pulse"] = True
         elif address == -6:
             device["wiring"] = {"board": "CPU service inputs", "control_connection": "CN14-4", "return_connection": "CN14-2 GND"}
-            device["physical"]["notes"] = "Green Forward/Reverse: maintained push-on/push-off service selector. Up/forward is public 0, down/reverse 1; keep that state between Advance pulses. This is the contact's up/released reference, not a spring-return button. Internal LS02/PIA polarity is already handled by PinMAME."
+            device["physical"]["notes"] = "Green Forward/Reverse: maintained push-on/push-off service selector. Up/forward is public 0, down/reverse 1; keep that state between Advance pulses. The button latches; it does not spring back. CN14-4 is pulled up and gated with the interrupt through an LS02, so the PIA's CB1 changes at every interrupt only while the contact is closed, and PinMAME changes CB1 at every interrupt only for public 0: the contact is closed up/forward and open down/reverse. A consumer sets the public level and applies no inversion."
+            device["normally_closed"] = True
             device["pulse"] = False
         elif address in (82, 84):
             device["provenance"]["source_refs"].append(VPM_DE_LIBRARY_SOURCE)

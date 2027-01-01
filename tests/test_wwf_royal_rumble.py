@@ -80,6 +80,8 @@ class WWFDefinitionTests(unittest.TestCase):
         for n in range(1,65):
             if self.inputs[n]["availability"] == "used":
                 self.assertFalse(self.inputs[n]["normally_closed"], n)
+        self.assertIs(False, self.inputs[-7]["normally_closed"])
+        self.assertIs(True, self.inputs[-6]["normally_closed"])
 
     def test_independent_switch_and_wiring_facts(self):
         for n, label in {16:"Shooter Lane",19:"Left Slingshot",20:"Super VUK (Right Side)",

@@ -6,11 +6,11 @@ All three pinned PinMAME drivers stay on this record: `frankst` (USA), `frankstg
 
 ## Controller contract
 
-Read the public state as PinMAME delivers it. The 8 × 8 switch matrix uses sequential addresses 1-64, column-major, with no inversion. With every switch open the ROM's ACTIVE SWITCH TEST reads NONE, so every fitted contact rests open.
+Read the public state as PinMAME delivers it. The 8 × 8 switch matrix uses sequential addresses 1-64, column-major, with no inversion. With every switch open the ROM's ACTIVE SWITCH TEST reads NONE, so every fitted matrix contact rests open.
 
 Drive the cabinet flipper buttons at 84 (left) and 82 (right). PinMAME copies them into matrix 63 and 64 on every update and overwrites any direct write there; the table's direct writes to 63/64 are commented out and its de.vbs call writes 84/82. The ROM's switch test names those copies LEFT and RIGHT END OF STROKE, while the manual lists them as the cabinet flipper switches; both describe the same button input. Outputs 45/46 and 47/48 are paired synthetic states fabricated from the buttons, not independent windings. The left button enables the lower left flipper; the right button enables both the lower right and the upper right flipper on the solid state 3-flipper board, which takes no CPU driver. The lower flippers have board-local E.O.S. switches; the upper flipper's is printed Not Used.
 
-The service buttons are Black (-7, step) and Green (-6, forward/reverse). This driver's Green input toggles (`DE_COMPORTS`); PinMAME notes that later games used a non-toggling switch, and the table's de.vbs toggles -6 too. Switch 62 is "The Switch", the cabinet lever that fires the autolaunch.
+The service buttons are Black (-7, step) and Green (-6, forward/reverse). This driver's Green input toggles (`DE_COMPORTS`); PinMAME notes that later games used a non-toggling switch, and the table's de.vbs toggles -6 too. Its contact is closed in Forward (button up, public 0) and open in Reverse (button down, public 1). Switch 62 is "The Switch", the cabinet lever that fires the autolaunch.
 
 The PPB's A/B relay at 10 switches the eight drives 1-8 between the coil loads 1L-8L and the flasher circuits 1R-8R (public 25-32). 8R has no load: the driver table prints it "Not Used in this Game." with dashes in every wiring cell, the wiring diagram prints "(4) NOT USED", and the ROM's coil test prints "#8R FLASH:NOT USED". The diagnostics still pulse 32 behind relay 10. Special solenoids follow the Data East permutation, and the ROM's coil test confirms the order: top, middle left, middle right and bottom turbo bumpers 17-20, left and right slings 21-22. Output 23 is the virtual game-on enable.
 

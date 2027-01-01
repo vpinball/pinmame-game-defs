@@ -27,8 +27,9 @@ diagnostic wire codes and full source-literal tables are retained in
 `evidence/excerpts/data-east.phantom-of-the-opera.1990/`. The game's open-contact matrix schematic,
 zero inversion initializer and uninverted `pia4a_r` read establish normally-open contacts. The organ
 service procedure independently says its two limit contacts are electrically open midway.
-The cabinet service contacts are also drawn normally open. The maintained/toggled Green input
-is a runtime convention, separate from physical contact construction. The CPU schematic shows
+The cabinet service contacts are also drawn open. The Green button latches, and the page prints
+`(CLOSED)` under `FOR` and `(OPENED)` under `REV`: its contact is closed with the button up
+(Forward, public 0) and open with it down (Reverse, public 1). The CPU schematic shows
 PIA11B PA7 pin 9 connected both to RA4, a 4.7K pull-up to +5V, and to jumper J8 to ground.
 The CPU Board Assembly Drawing independently labels J8, and the complete CPU Jumper Table
 documents it installed for Phantom CPU Ver 2, ROMs 5B,5C. The documented factory PA7 level is

@@ -177,8 +177,10 @@ class PhantomDefinitionTests(unittest.TestCase):
         })
         for n in set(range(1, 65)) - unused - {15, 16}:
             self.assertIs(self.switches[n]["normally_closed"], False, n)
-        for n in (-7, -6, 82, 84):
+        for n in (-7, 82, 84):
             self.assertIs(self.switches[n]["normally_closed"], False, n)
+        self.assertIs(self.switches[-6]["normally_closed"], True)
+        self.assertIn("(CLOSED) under FOR", self.switches[-6]["physical"]["notes"])
         for n, label, initial in ((52, "Organ Open", False),
                                   (53, "Organ Closed", True)):
             switch = self.switches[n]
