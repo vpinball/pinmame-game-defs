@@ -1,0 +1,1742 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "abv106",
+  "notes": "Airborne C1 01 Switch Test from fresh state with a full trough (29, 30, 31 at 1). The flipper buttons browse the ROM's own switch list, so the first pass steps through every record of it. Then each public switch 1-4 and 9-80 is closed and opened while the DMD names it with its ROM switch number and wire colours. 5-8 (flipper buttons, Start, coin door) drive the menu and are not walked. Flipper buttons are pressed through PinMAME's flipper-column button bits (public 84 left, 82 right), because core_updateSw copies those bits into matrix switches 5/6 on every frame.",
+  "initial_switches": [
+    {
+      "switch": 29,
+      "state": 1
+    },
+    {
+      "switch": 30,
+      "state": 1
+    },
+    {
+      "switch": 31,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25.0,
+      "label": "boot into attract"
+    },
+    {
+      "type": "set_switch",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "open the coin door (public 8): main menu, SET VOLUME highlighted"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "main menu right 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "main menu right 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "main menu right 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "main menu right 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "main menu right 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "main menu right 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "main menu right 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "main menu right 8 (C DIAGNOSTICS)"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "Start: enter C DIAGNOSTICS on C1 STANDARD TESTS"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "Start: enter C1 STANDARD TESTS on 01 SWITCH TEST"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 100,
+      "settle_s": 4.0,
+      "label": "Start: enter 01 SWITCH TEST"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 15"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 18"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 19"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 27"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 29"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 35"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 36"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 38"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 39"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 40"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 41"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 42"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 44"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 45"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 46"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 47"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 48"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 49"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 50"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 51"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 52"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 53"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 54"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 55"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 56"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 57"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 58"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 59"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 60"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 61"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 62"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 63"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 64"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 65"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 66"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 67"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 68"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 69"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 70"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 71"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 72"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 73"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 74"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 75"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 76"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 77"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 78"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 79"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 80"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "browse right 81"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 14"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 14"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 15"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 15"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 17"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 17"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 18"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 18"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 19"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 19"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 20"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 20"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 21"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 21"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 22"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 22"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 23"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 23"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 24"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 24"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 25"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 25"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 26"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 26"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 27"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 27"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 28"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 28"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "open public 29"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 29"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "open public 30"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 30"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "open public 31"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 31"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 32"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 32"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 33"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 33"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 34"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 34"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 35"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 35"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 36"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 36"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 37"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 37"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 41"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 41"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 42"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 42"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 43"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 43"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 44"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 44"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 45"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 45"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 46"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 46"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 47"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 47"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 48"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 48"
+    },
+    {
+      "type": "set_switch",
+      "switch": 49,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 49"
+    },
+    {
+      "type": "set_switch",
+      "switch": 49,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 49"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 50"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 51"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 51"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 53"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 53"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 54"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 54"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 55"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 55"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 56"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 56"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 57"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 57"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 58"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 58"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 59"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 59"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 60"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 60"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 61"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 61"
+    },
+    {
+      "type": "set_switch",
+      "switch": 62,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 62"
+    },
+    {
+      "type": "set_switch",
+      "switch": 62,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 62"
+    },
+    {
+      "type": "set_switch",
+      "switch": 63,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 63"
+    },
+    {
+      "type": "set_switch",
+      "switch": 63,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 63"
+    },
+    {
+      "type": "set_switch",
+      "switch": 64,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 64"
+    },
+    {
+      "type": "set_switch",
+      "switch": 64,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 64"
+    },
+    {
+      "type": "set_switch",
+      "switch": 65,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 65"
+    },
+    {
+      "type": "set_switch",
+      "switch": 65,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 65"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 66"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 66"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 67"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 67"
+    },
+    {
+      "type": "set_switch",
+      "switch": 68,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 68"
+    },
+    {
+      "type": "set_switch",
+      "switch": 68,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 68"
+    },
+    {
+      "type": "set_switch",
+      "switch": 69,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 69"
+    },
+    {
+      "type": "set_switch",
+      "switch": 69,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 69"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 70"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 70"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 71"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 71"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 72"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 72"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 73"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 73"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 74"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 74"
+    },
+    {
+      "type": "set_switch",
+      "switch": 75,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 75"
+    },
+    {
+      "type": "set_switch",
+      "switch": 75,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 75"
+    },
+    {
+      "type": "set_switch",
+      "switch": 76,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 76"
+    },
+    {
+      "type": "set_switch",
+      "switch": 76,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 76"
+    },
+    {
+      "type": "set_switch",
+      "switch": 77,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 77"
+    },
+    {
+      "type": "set_switch",
+      "switch": 77,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 77"
+    },
+    {
+      "type": "set_switch",
+      "switch": 78,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 78"
+    },
+    {
+      "type": "set_switch",
+      "switch": 78,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 78"
+    },
+    {
+      "type": "set_switch",
+      "switch": 79,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 79"
+    },
+    {
+      "type": "set_switch",
+      "switch": 79,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 79"
+    },
+    {
+      "type": "set_switch",
+      "switch": 80,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "close public 80"
+    },
+    {
+      "type": "set_switch",
+      "switch": 80,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open public 80"
+    }
+  ]
+}

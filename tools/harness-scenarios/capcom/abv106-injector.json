@@ -1,0 +1,284 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "abv106",
+  "notes": "Airborne on fresh state with a full trough (29-31 at 1): flipper presses while the plunged ball is on its way fire the back kicker (29) once a ball, and a second ball shot into the occupied jet lock fires the center lock coil (30). Flipper buttons are pressed through PinMAME's flipper-column button bits (public 84 left, 82 right).",
+  "initial_switches": [
+    {
+      "switch": 29,
+      "state": 1
+    },
+    {
+      "switch": 30,
+      "state": 1
+    },
+    {
+      "switch": 31,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 40.0,
+      "label": "boot into attract with three balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "label": "coin chute 1 (first coin)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "label": "coin chute 1 (second coin)"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 150,
+      "settle_s": 5.0,
+      "label": "Start with a credit and a full trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 1 leaves the trough (31 clears)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "ball 1 reaches the shooter lane (27)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "ball 1 leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "left flipper button 1 during ball 1's plunger shot"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "right flipper button 2 during ball 1's plunger shot"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "left flipper button 3 during ball 1's plunger shot"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "right flipper button 4 during ball 1's plunger shot"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "left flipper button 5 during ball 1's plunger shot"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "right flipper button 6 during ball 1's plunger shot"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 150,
+      "settle_s": 0.2,
+      "label": "ball 1 passes the back of the jet lock (46)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "ball 1 rests at the front of the jet lock (47)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 2 leaves the trough (30 clears)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "ball 2 reaches the shooter lane (27)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "ball 2 leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "left flipper button 1 during ball 2's plunger shot"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "right flipper button 2 during ball 2's plunger shot"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "left flipper button 3 during ball 2's plunger shot"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "right flipper button 4 during ball 2's plunger shot"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 10.0,
+      "label": "ball 2 rests behind ball 1 (46)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "the released ball leaves the front of the lock (47)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 6.0,
+      "label": "the back of the lock clears (46)"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 150,
+      "settle_s": 0.1,
+      "label": "right ramp (55)"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "left flipper button 1 after the right ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "right flipper button 2 after the right ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "left flipper button 3 after the right ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "right flipper button 4 after the right ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "left flipper button 5 after the right ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "right flipper button 6 after the right ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 75,
+      "hold_ms": 150,
+      "settle_s": 0.1,
+      "label": "high orbit (75)"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "left flipper button 1 after the high orbit"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "right flipper button 2 after the high orbit"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "left flipper button 3 after the high orbit"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 120,
+      "settle_s": 0.35,
+      "label": "right flipper button 4 after the high orbit"
+    },
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "wait"
+    }
+  ]
+}

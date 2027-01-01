@@ -137,13 +137,14 @@ class Pinball2000CatalogTests(unittest.TestCase):
 				# World Poker Tour's promotion moves one more.
 				# Bobby Orr's Power Play moved from partial to author_ready.
 				# Star Trek (Bally) moved from partial to author_ready.
-				"author_ready_count": 107,
+				# Airborne moved from partial to author_ready.
+				"author_ready_count": 108,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
 				# World Poker Tour's likewise.
-				"partial_count": 712,
+				"partial_count": 711,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

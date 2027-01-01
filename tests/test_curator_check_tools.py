@@ -176,7 +176,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Star Trek (Bally) now has a game-specific manual/table/photo/runtime seed.
 		# Lost World now has a game-specific manual/table/photo/runtime seed.
 		# Vector now has a game-specific manual/table/photo/runtime seed.
-		self.assertEqual(552, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# Airborne now has a game-specific manual/table/photo/runtime seed.
+		self.assertEqual(551, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -234,7 +235,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Star Trek (Bally) likewise replaces its promotion identity-only marker.
 		# Lost World likewise replaces its promotion identity-only marker.
 		# Vector now has a game-specific manual/table/photo/runtime seed.
-		self.assertEqual(552, int(output.split("check OK: ")[1].split(" ")[0]))
+		# Airborne likewise replaces its promotion identity-only marker.
+		self.assertEqual(551, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:

@@ -1,0 +1,515 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "abv106",
+  "notes": "Airborne on fresh state with a full trough (29-31 at 1): both pairs of standups and the outlane each one qualifies, both drop banks, a ball locked in each saucer and the jet lock, and the end of the first ball. Each step records the solenoids the ROM fires in answer. Flipper buttons are pressed through PinMAME's flipper-column button bits (public 84 left, 82 right).",
+  "initial_switches": [
+    {
+      "switch": 29,
+      "state": 1
+    },
+    {
+      "switch": 30,
+      "state": 1
+    },
+    {
+      "switch": 31,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 40.0,
+      "label": "boot into attract with three balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "label": "coin chute 1 (first coin)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "label": "coin chute 1 (second coin)"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 150,
+      "settle_s": 5.0,
+      "label": "Start with a credit and a full trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 1 leaves the trough (31 clears)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball 1 reaches the shooter lane (27)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "ball 1 leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "right flipper button during the plunger shot"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "right flipper button again"
+    },
+    {
+      "type": "pulse",
+      "switch": 69,
+      "hold_ms": 150,
+      "settle_s": 3.0,
+      "label": "top lane J (69)"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "control: right flipper button after the jet lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "right ramp (55)"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "left flipper button right after the right ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "upper right standup (49)"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 60,
+      "settle_s": 2.0,
+      "label": "lower right standup (50)"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "right inlane (37)"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 150,
+      "settle_s": 4.0,
+      "label": "right outlane (38) after both right standups"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "upper left standup (65)"
+    },
+    {
+      "type": "pulse",
+      "switch": 66,
+      "hold_ms": 60,
+      "settle_s": 2.0,
+      "label": "lower left standup (66)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "left outlane (36) after both left standups"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "the ball clears the left outlane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "the ball rests at the left lock opto (39)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "the ball leaves the left lock opto"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 150,
+      "settle_s": 3.0,
+      "label": "the ball comes back up the left outlane (36)"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "left ramp standup (62)"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "center standup L (41)"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "center standup C (42)"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "center standup R (43)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "AIR bank: 53 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "AIR bank: 52 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "AIR bank: 51 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "AIR bank: 53 back up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "AIR bank: 52 back up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "AIR bank: 51 back up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 1,
+      "settle_s": 10.0,
+      "label": "ball 1 locked in the right saucer (56)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 2 leaves the trough (30 clears)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball 2 reaches the shooter lane (27)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "ball 2 leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "label": "top lane E (70)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "SHOW bank: 61 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "SHOW bank: 60 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "SHOW bank: 59 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "SHOW bank: 58 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "SHOW bank: 61 back up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "SHOW bank: 60 back up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "SHOW bank: 59 back up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "SHOW bank: 58 back up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 1,
+      "settle_s": 10.0,
+      "label": "ball 2 locked in the left saucer (57)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 3 leaves the trough (29 clears)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball 3 reaches the shooter lane (27)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "ball 3 leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 150,
+      "settle_s": 0.3,
+      "label": "ball 3 passes the back of the jet lock (46)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 14.0,
+      "label": "ball 3 rests at the front of the jet lock (47): three locked balls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "the left saucer clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "the right saucer clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 6.0,
+      "label": "the jet lock clears"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "label": "ball under the left ramp (72)"
+    },
+    {
+      "type": "pulse",
+      "switch": 73,
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "label": "left center ramp opto (73)"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "label": "right center ramp opto (74)"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "label": "left loop opto (44)"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 150,
+      "settle_s": 2.0,
+      "label": "right loop opto (45)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball 1 drains to the outhole (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the outhole clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "ball 1 is back in the trough (29)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball 2 drains to the outhole (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the outhole clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "ball 2 is back in the trough (30)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball 3 drains to the outhole (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the outhole clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "ball 3 is back in the trough (31)"
+    },
+    {
+      "type": "wait",
+      "seconds": 25.0,
+      "label": "end-of-ball bonus and the next serve"
+    }
+  ]
+}

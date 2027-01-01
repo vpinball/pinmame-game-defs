@@ -214,7 +214,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 263 | Flash | `williams.flash.1979` | 100% |
 | 264 | Riverboat Gambler | `williams.riverboat-gambler.1990` | 19% |
 | 265 | Wipe Out | `gottlieb.wipe-out.1993` | 94% |
-| 266 | Airborne | `capcom.airborne.1996` | 19% |
+| 266 | Airborne | `capcom.airborne.1996` | 100% |
 | 267 | KISS | `bally.kiss.1979` | 100% |
 | 268 | Jokerz! | `williams.jokerz.1988` | 19% |
 | 269 | Vector | `bally.vector.1981` | 100% |
