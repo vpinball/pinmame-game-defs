@@ -1,0 +1,668 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jplstw22",
+  "notes": "Boot jplstw22 with the recorded initial switches, built-in mechanisms off. Complete the drop target three times, lock two balls with the snagger, start the multiball at the inner loop and score both ramp jackpots and the loop.",
+  "initial_switches": [
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 1
+    },
+    {
+      "switch": 35,
+      "state": 1
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 15,
+      "label": "boot stabilization into attract mode with four balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "center coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "center coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires the first ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the up-kicker is empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "the first ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "the balls roll down, trough switch 12 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the next ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait",
+      "seconds": 2.5,
+      "label": "the ball waits in the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 200,
+      "settle_s": 0,
+      "label": "launch button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 5,
+      "active_only": true,
+      "label": "the auto launch Q2 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "the ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "left top lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "completion step 1: drop target down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 5,
+      "active_only": true,
+      "label": "completion step 1: the reset coil Q3 raises the drop target"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "completion step 1: the drop target is up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "completion step 2: drop target down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 5,
+      "active_only": true,
+      "label": "completion step 2: the reset coil Q3 raises the drop target"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "completion step 2: the drop target is up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "completion step 3: drop target down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 5,
+      "active_only": true,
+      "label": "completion step 3: the reset coil Q3 raises the drop target"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "completion step 3: the drop target is up"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "left orbit"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "lock 1: inner loop gate, the playfield magnet Q14 holds the ball"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "timeout_s": 8,
+      "active_only": true,
+      "label": "lock 1: the coil Q20 pulls the drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 0,
+      "label": "lock 1: the drop target is down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        18
+      ],
+      "timeout_s": 8,
+      "active_only": true,
+      "label": "lock 1: the snagger motor Q18 starts"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.2,
+      "label": "lock 1: the motor has started"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.3,
+      "label": "lock 1: the snagger leaves home, switch 35 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0,
+      "label": "lock 1: the snagger lies on the board, switch 36 closes"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 6,
+      "active_only": true,
+      "label": "lock 1: the pickup magnet Q7 takes the ball"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.3,
+      "label": "lock 1: the relay Q19 is on and the motor runs back"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 1.3,
+      "label": "lock 1: the snagger leaves the board, switch 36 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "lock 1: the snagger is home, switch 35 closes"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 5,
+      "active_only": true,
+      "label": "lock 1: the reset coil Q3 raises the drop target"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "lock 1: the drop target is up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0,
+      "label": "lock 1: the ball has rolled under the board to the scoop, switch 46 closes"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "lock 1: the scoop coil Q4 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 3,
+      "label": "lock 1: the scoop is empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "right orbit"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "lock 2: inner loop gate, the playfield magnet Q14 holds the ball"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "timeout_s": 8,
+      "active_only": true,
+      "label": "lock 2: the coil Q20 pulls the drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 0,
+      "label": "lock 2: the drop target is down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        18
+      ],
+      "timeout_s": 8,
+      "active_only": true,
+      "label": "lock 2: the snagger motor Q18 starts"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.2,
+      "label": "lock 2: the motor has started"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.3,
+      "label": "lock 2: the snagger leaves home, switch 35 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0,
+      "label": "lock 2: the snagger lies on the board, switch 36 closes"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 6,
+      "active_only": true,
+      "label": "lock 2: the pickup magnet Q7 takes the ball"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.3,
+      "label": "lock 2: the relay Q19 is on and the motor runs back"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 1.3,
+      "label": "lock 2: the snagger leaves the board, switch 36 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "lock 2: the snagger is home, switch 35 closes"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 5,
+      "active_only": true,
+      "label": "lock 2: the reset coil Q3 raises the drop target"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "lock 2: the drop target is up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0,
+      "label": "lock 2: the ball has rolled under the board to the scoop, switch 46 closes"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "lock 2: the scoop coil Q4 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 3,
+      "label": "lock 2: the scoop is empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 80,
+      "settle_s": 0,
+      "label": "lock 3: inner loop switch"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires the second ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the up-kicker is empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "the second ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "the balls roll down, trough switch 13 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the next ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "the auto launch Q2 fires by itself"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the second ball leaves the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires the third ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the up-kicker is empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "the third ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "the balls roll down, trough switch 14 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the next ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "the auto launch Q2 fires by itself"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the third ball leaves the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires the fourth ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the up-kicker and the trough are empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the fourth ball in the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "the auto launch Q2 fires by itself"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the fourth ball leaves the shooter lane"
+    },
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "four balls in play"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "multiball: left ramp enter"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "multiball: left ramp exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "multiball: right ramp enter"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "multiball: right ramp exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "multiball: inner loop"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "multiball: inner loop gate"
+    }
+  ]
+}

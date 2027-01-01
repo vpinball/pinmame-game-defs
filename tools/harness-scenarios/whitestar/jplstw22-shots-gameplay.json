@@ -1,0 +1,510 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jplstw22",
+  "notes": "Boot jplstw22 with the recorded initial switches, built-in mechanisms off. Play one ball over every playfield switch in the order a ball can take.",
+  "initial_switches": [
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 1
+    },
+    {
+      "switch": 35,
+      "state": 1
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 15,
+      "label": "boot stabilization into attract mode with four balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "center coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "center coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires the first ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the up-kicker is empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "the first ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "the balls roll down, trough switch 12 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the next ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait",
+      "seconds": 2.5,
+      "label": "the ball waits in the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 200,
+      "settle_s": 0,
+      "label": "launch button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 5,
+      "active_only": true,
+      "label": "the auto launch Q2 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "the ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "left top lane, lamp 31 lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "right flipper button 82 held: lane change"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 1,
+      "label": "right flipper button released"
+    },
+    {
+      "type": "pulse",
+      "switch": 48,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "right top lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "left top lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "left bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "bottom bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "right bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 59,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "left slingshot"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "right slingshot"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 38"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 39"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 40"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 41"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 42"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 44"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 45"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "left spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "left spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "left orbit"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "right spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "right spinner"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "right orbit"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "inner loop"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "inner loop gate"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "left ramp enter"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "left ramp exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "left return lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "right ramp enter"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "right ramp exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "right return lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0,
+      "label": "first scoop: ball in the scoop"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the scoop coil Q4 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 3,
+      "label": "the scoop is empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0,
+      "label": "second scoop: ball in the scoop"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the scoop coil Q4 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 3,
+      "label": "the scoop is empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0,
+      "label": "third scoop: ball in the scoop"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the scoop coil Q4 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 3,
+      "label": "the scoop is empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "the egg"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "right outlane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the ball drains, trough switch 12 closes"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires the next ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the up-kicker is empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "the next ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "the balls roll down, trough switch 12 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the next ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "second ball"
+    }
+  ]
+}

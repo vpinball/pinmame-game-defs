@@ -245,7 +245,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 294 | Back to the Future: The Pinball | `data-east.back-to-the-future.1990` | 94% |
 | 295 | Blackwater 100 | `bally.blackwater-100.1988` | 13% |
 | 296 | Hurricane | `williams.hurricane.1991` | 100% |
-| 296 | The Lost World Jurassic Park | `sega.the-lost-world-jurassic-park.1997` | 13% |
+| 296 | The Lost World Jurassic Park | `sega.the-lost-world-jurassic-park.1997` | 100% |
 | 298 | The Six Million Dollar Man | `bally.six-million-dollar-man.1977` | 100% |
 | 299 | Lost World | `bally.lost-world.1978` | 100% |
 | 300 | Space Invaders | `bally.space-invaders.1980` | 100% |

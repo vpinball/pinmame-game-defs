@@ -1,0 +1,120 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jplstw22",
+  "notes": "Boot jplstw22 with the recorded initial switches, built-in mechanisms off. Walk Portals to FIRE KNOCKER and press Black ENTER twice.",
+  "initial_switches": [
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 1
+    },
+    {
+      "switch": 35,
+      "state": 1
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 5.0,
+      "label": "Black ENTER (public 0): Portals opens, MAIN MENU with DIAG selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "Black ENTER: DIAGNOSTICS MENU with SW selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 1 of 8 to KNOCKER"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 2 of 8 to KNOCKER"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 3 of 8 to KNOCKER"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 4 of 8 to KNOCKER"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 5 of 8 to KNOCKER"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 6 of 8 to KNOCKER"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 7 of 8 to KNOCKER"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 8 of 8 to KNOCKER"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "Black ENTER: FIRE KNOCKER"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "Black ENTER: FIRE KNOCKER again"
+    }
+  ]
+}

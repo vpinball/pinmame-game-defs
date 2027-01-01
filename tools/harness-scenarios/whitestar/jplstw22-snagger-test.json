@@ -1,0 +1,276 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "jplstw22",
+  "notes": "Boot jplstw22 with the recorded initial switches, built-in mechanisms off. Walk Portals into the Snagger Test of the LOST menu and run it once, with switches 29, 35, 36 and 37 following.",
+  "initial_switches": [
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 1
+    },
+    {
+      "switch": 35,
+      "state": 1
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 5.0,
+      "label": "Black ENTER (public 0): Portals opens, MAIN MENU with DIAG selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "Black ENTER: DIAGNOSTICS MENU with SW selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 1 of 12 to LOST"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 2 of 12 to LOST"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 3 of 12 to LOST"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 4 of 12 to LOST"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 5 of 12 to LOST"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 6 of 12 to LOST"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 7 of 12 to LOST"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 8 of 12 to LOST"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 9 of 12 to LOST"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 10 of 12 to LOST"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 11 of 12 to LOST"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 12 of 12 to LOST"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "Black ENTER: LOST WORLD SPECIFIC menu with SNAGGER TEST selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "Black ENTER: Snagger Test entered on RUN"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "Black ENTER on RUN"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 200,
+      "settle_s": 0,
+      "label": "Start button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "timeout_s": 5,
+      "active_only": true,
+      "label": "the playfield magnet Q14 comes on"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "a ball in the inner loop: inner loop gate, the playfield magnet Q14 holds the ball"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "timeout_s": 8,
+      "active_only": true,
+      "label": "a ball in the inner loop: the coil Q20 pulls the drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 0,
+      "label": "a ball in the inner loop: the drop target is down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        18
+      ],
+      "timeout_s": 8,
+      "active_only": true,
+      "label": "a ball in the inner loop: the snagger motor Q18 starts"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.2,
+      "label": "a ball in the inner loop: the motor has started"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.3,
+      "label": "a ball in the inner loop: the snagger leaves home, switch 35 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0,
+      "label": "a ball in the inner loop: the snagger lies on the board, switch 36 closes"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 6,
+      "active_only": true,
+      "label": "a ball in the inner loop: the pickup magnet Q7 takes the ball"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.3,
+      "label": "a ball in the inner loop: the relay Q19 is on and the motor runs back"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 1.3,
+      "label": "a ball in the inner loop: the snagger leaves the board, switch 36 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "a ball in the inner loop: the snagger is home, switch 35 closes"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 5,
+      "active_only": true,
+      "label": "a ball in the inner loop: the reset coil Q3 raises the drop target"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "a ball in the inner loop: the drop target is up"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "the test has ended"
+    }
+  ]
+}

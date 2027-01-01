@@ -1,0 +1,729 @@
+{
+  "driver_ids": [
+    "jplstw20"
+  ],
+  "extractor": {
+    "id": "tools/the_lost_world_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "sega.the-lost-world-jurassic-park.1997"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game jplstw20 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --ready-timeout 30 --scenario tools/harness-scenarios/whitestar/<run>.json --dmd-dir <external-dmd-dir> --output <external-run.json>; built-in mechanisms stay disabled (--handle-mechanics 0) and keyboard handling stays off",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "jplstw20",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "* SEGA PINBALL * / THE LOST WORLD / DISPLAY VER A2.01",
+          "label": "jplstw20-flippers-and-tilt snapshot: booted",
+          "nonzero_pixels": 1346,
+          "pixel_sha256": "3515c44eb286ab9f9825c562f4ecdd62aabe1bef6a01e214494010092ce8aaa2"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "100,000 / PLAYER 1 BALL 1 CREDITS 5",
+          "label": "jplstw20-flippers-and-tilt snapshot: the ball leaves the shooter lane",
+          "nonzero_pixels": 1255,
+          "pixel_sha256": "dec46ac1a9f9c2b8dfaf3f05f395893a3e3c57f23a4edf87b81ad5e0ccb84111"
+        },
+        {
+          "active_solenoid_addresses": [
+            13,
+            20
+          ],
+          "display_index": 0,
+          "interpreted_text": "DANGER",
+          "label": "jplstw20-flippers-and-tilt snapshot: plumb bob tilt, closure 1",
+          "nonzero_pixels": 1768,
+          "pixel_sha256": "1f1f6dfb99fb12e06aa195ac7c86a634247d88358c3dc2bcc56f9f5ff86c8535"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "TILT",
+          "label": "jplstw20-flippers-and-tilt snapshot: plumb bob tilt, closure 2",
+          "nonzero_pixels": 709,
+          "pixel_sha256": "51adef06f1deae65373924d4e0715a9d7a265c12fecab321ca535781295326fa"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "TILT",
+          "label": "jplstw20-flippers-and-tilt snapshot: right button held after the tilt",
+          "nonzero_pixels": 709,
+          "pixel_sha256": "51adef06f1deae65373924d4e0715a9d7a265c12fecab321ca535781295326fa"
+        }
+      ],
+      "display_indices_seen": [
+        0
+      ],
+      "gi_addresses_seen": [
+        0
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            24,
+            25
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            12,
+            13,
+            14,
+            15,
+            35
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 2: center coin; GI 0 states during the step: 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24,
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            25
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            12,
+            13,
+            14,
+            15,
+            35
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 3: center coin again; GI 0 states during the step: 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24,
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            15,
+            35,
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 4: Start button",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            15,
+            35
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 6: the up-kicker is empty",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            16,
+            35
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 7: the first ball in the shooter lane; GI 0 states during the step: 0",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            16,
+            35
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 8: the balls roll down, trough switch 12 opens",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            16,
+            35
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 9: the next ball in the beam of the up-kicker opto",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            2,
+            6,
+            26
+          ],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            16,
+            35,
+            53
+          ],
+          "input_address": 53,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 11: launch button; GI 0 states during the step: 9, 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            6,
+            26
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            26
+          ],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            16,
+            35
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 13: the ball leaves the shooter lane; GI 0 states during the step: 9, 0, 9, 0, 9, 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            26
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 14: left button 84 held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 15: left button 84 released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 16: right button 82 held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 17: right button 82 released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 18: upper flipper input 88 held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 19: upper flipper input 88 released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 20: right end-of-stroke input 81 held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 21: right end-of-stroke input 81 released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 22: left end-of-stroke input 83 held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 23: left end-of-stroke input 83 released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            2,
+            4,
+            5,
+            9,
+            10,
+            11,
+            12,
+            13,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 24: plumb bob tilt, closure 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            4,
+            5,
+            9,
+            10,
+            11,
+            12,
+            13,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            20,
+            21
+          ],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 25: plumb bob tilt, closure 2; GI 0 states during the step: 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            20,
+            21
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            2
+          ],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 26: plumb bob tilt, closure 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 27: right button held after the tilt",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 28: right button released after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 29: left button held after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            35,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "jplstw20-flippers-and-tilt step 30: left button released after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        20,
+        21,
+        24,
+        25,
+        26,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 30,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 1,
+            "switch": 15
+          },
+          {
+            "state": 1,
+            "switch": 35
+          }
+        ],
+        "name": "jplstw20-flippers-and-tilt",
+        "nvram_initialization": "empty; each run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/the-lost-world-jurassic-park-1997/harness/jplstw20-flippers-and-tilt/run.json",
+        "scenario_path": "tools/harness-scenarios/whitestar/jplstw20-flippers-and-tilt.json",
+        "scenario_sha256": "c1fcd3b17628e49d2cf465e74bd848f186fcb9243ac87355a898da3f4ff442c3",
+        "self_test_pulses": 0,
+        "sha256": "7039cb5aa72956ae154e67be9e092cba28fb4b04193b7ff572a86879489512a9"
+      }
+    ],
+    "rom_archive_sha256": "082de0c6e66b82107c860efaea1dacf0a6c86f645da04b178cff6fe5c91ab4ce"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Each run directory's manifest (tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/the-lost-world-jurassic-park-1997/harness/jplstw20-flippers-and-tilt/manifest.json",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "725b33d21a6a99c21294d1057f47fa05b7f297c128bce71945783109d24231cc"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

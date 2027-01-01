@@ -101,7 +101,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 95 | 1997 | NBA Fastbreak | Bally | partial | 94% |
 | 96 | 1997 | Star Wars Trilogy | Sega | partial | 94% |
 | 97 | 1997 | Starship Troopers | Sega | partial | 94% |
-| 98 | 1997 | The Lost World Jurassic Park | Sega | partial | 13% |
+| 98 | 1997 | The Lost World: Jurassic Park | Sega | author_ready | 100% |
 | 99 | 1997 | The X Files | Sega | author_ready | 100% |
 | 100 | 1997 | Medieval Madness | Williams | author_ready | 100% |
 | 101 | 1997 | No Good Gofers | Williams | partial | 94% |
