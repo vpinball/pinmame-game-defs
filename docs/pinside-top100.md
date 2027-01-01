@@ -218,7 +218,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 267 | KISS | `bally.kiss.1979` | 100% |
 | 268 | Jokerz! | `williams.jokerz.1988` | 100% |
 | 269 | Vector | `bally.vector.1981` | 100% |
-| 270 | Independence Day | `sega.independence-day.1996` | 13% |
+| 270 | Independence Day | `sega.independence-day.1996` | 100% |
 | 271 | Strange Science | `bally.strange-science.1986` | 13% |
 | 272 | Big Guns | `williams.big-guns.1987` | 94% |
 | 273 | Future Spa | `bally.future-spa.1979` | 100% |

@@ -1,0 +1,516 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "id4",
+  "notes": "Boot id4 with the recorded initial switches, built-in mechanisms off. Play one ball over every playfield switch in the order a ball can take.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 15,
+      "label": "boot stabilization into attract mode with four balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "center coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "center coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        17
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the lock ball coil Q17 lets a ball through"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "trough switch 11 opens, the balls roll down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "up-kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 200,
+      "settle_s": 0,
+      "label": "launch button"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "middle top lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "left top lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 80,
+      "settle_s": 2.5,
+      "label": "right top lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "left turbo bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "bottom turbo bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "right turbo bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 59,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "left slingshot"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "right slingshot"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 27"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 29"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 47"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "unlit right orbit: bottom switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "unlit right orbit: top switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "unlit left orbit: bottom switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "unlit left orbit: top switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "left return lane lights the right orbit"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "lit right orbit: bottom right switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "lit right orbit: top right switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "lit right orbit: top left switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "lit right orbit: bottom left switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "right return lane lights the left orbit"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "lit left orbit: bottom left switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "lit left orbit: top left switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "lit left orbit: top right switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "lit left orbit: bottom right switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "mini-loop"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "mini-loop: top right orbit switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "mini-loop: bottom right orbit switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 80,
+      "settle_s": 0.7,
+      "label": "left ramp enter"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "left ramp exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 80,
+      "settle_s": 0.7,
+      "label": "center ramp enter"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "center ramp exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 80,
+      "settle_s": 0.7,
+      "label": "right ramp enter"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "right ramp exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "ball passes the front entrance of the super up-kicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball on the super up-kicker"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the super up-kicker Q3 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 2,
+      "label": "super up-kicker empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 35"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "target 36"
+    },
+    {
+      "type": "pulse",
+      "switch": 48,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "target 48"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "left orbit in the hurry-up: bottom switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "left orbit in the hurry-up: top switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "right outlane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball drains, trough switch 11 closes"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        17
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the lock ball coil Q17 lets the next ball through"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "trough switch 11 opens, the balls roll down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "up-kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball in the shooter lane again"
+    }
+  ]
+}

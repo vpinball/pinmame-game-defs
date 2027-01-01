@@ -1,0 +1,744 @@
+{
+  "driver_ids": [
+    "id4_201f"
+  ],
+  "extractor": {
+    "id": "tools/independence_day_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "sega.independence-day.1996"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game id4_201f --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --ready-timeout 30 --scenario tools/harness-scenarios/whitestar/<run>.json --dmd-dir <external-dmd-dir> --output <external-run.json>; built-in mechanisms stay disabled (--handle-mechanics 0) and keyboard handling stays off",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "id4_201f",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            15
+          ],
+          "display_index": 0,
+          "interpreted_text": "DANGER",
+          "label": "id4_201f-flippers-and-tilt snapshot: plumb bob tilt, closure 1",
+          "nonzero_pixels": 2363,
+          "pixel_sha256": "e84d45f302aa3cff6841d358caef7fcd07107ac978a00ffab9652ac727f3b571"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "TILT",
+          "label": "id4_201f-flippers-and-tilt snapshot: plumb bob tilt, closure 2",
+          "nonzero_pixels": 392,
+          "pixel_sha256": "33d74748712d8c21809d2fbda5acaf5b11a9cfb8097c767bb54b67956477bd75"
+        }
+      ],
+      "display_indices_seen": [
+        0
+      ],
+      "gi_addresses_seen": [
+        0
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        63,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            23,
+            24
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            11,
+            12,
+            13,
+            14
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 2: center coin; GI 0 states during the step: 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            23,
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            23,
+            24
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            11,
+            12,
+            13,
+            14
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 3: center coin again; GI 0 states during the step: 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            23,
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            33
+          ],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 4: Start button; GI 0 states during the step: 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            33
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 6: trough switch 11 opens, the balls roll down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 7: ball in the beam of the up-kicker opto",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 9: up-kicker empty",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 10: ball in the shooter lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            2,
+            15,
+            33
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            16,
+            53
+          ],
+          "input_address": 53,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 11: launch button; GI 0 states during the step: 9, 0, 9, 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            15,
+            33
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 12: ball leaves the shooter lane; GI 0 states during the step: 9, 0, 9, 0, 9, 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            33
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            30
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 13: middle top lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 14: left button 84 held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 15: left button 84 released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 16: right button 82 held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 17: right button 82 released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            14
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 18: upper flipper input 88 held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 19: upper flipper input 88 released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 20: right end-of-stroke input 81 held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 21: right end-of-stroke input 81 released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 22: left end-of-stroke input 83 held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 23: left end-of-stroke input 83 released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 24: right button 82 held again",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            14
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            82,
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 25: upper flipper input 88 held with it",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            82,
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 26: upper flipper input 88 released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 27: right button 82 released again",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 28: plumb bob tilt, closure 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 29: plumb bob tilt, closure 2; GI 0 states during the step: 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            15
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            2
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 30: plumb bob tilt, closure 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 31: right button held after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            82,
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 32: upper flipper input held after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            82,
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 33: upper flipper input released after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "id4_201f-flippers-and-tilt step 34: right button released after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        14,
+        15,
+        17,
+        23,
+        24,
+        30,
+        33,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 34,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          }
+        ],
+        "name": "id4_201f-flippers-and-tilt",
+        "nvram_initialization": "empty; each run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/independence-day-1996/harness/id4_201f-flippers-and-tilt/run.json",
+        "scenario_path": "tools/harness-scenarios/whitestar/id4_201f-flippers-and-tilt.json",
+        "scenario_sha256": "f132fc7ec7e0536065886c6901e131234460b64b79b4a3a2099db497b370849a",
+        "self_test_pulses": 0,
+        "sha256": "a533c75b0e7df82858e89a0dd6515d8f075ad837e744ca392108e199be1e0a56"
+      }
+    ],
+    "rom_archive_sha256": "b4ea4d249ca967ae95223d7c43c9835a7f1e0278d0f65423460f11c497da1c9b"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Each run directory's manifest (tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/independence-day-1996/harness/id4_201f-flippers-and-tilt/manifest.json",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "97f766d2dd12480ba3002fa154b3c197ba7738a2bba8607bb37cde04f464251f"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

@@ -1,0 +1,179 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "id4",
+  "notes": "Boot id4 with the recorded initial switches, built-in mechanisms off. Walk Portals into the ID4 menu and run the Head Servo Test, with switch 52 following the head.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 5.0,
+      "label": "Black ENTER (public 0): Portals opens, MAIN MENU with DIAG selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "Black ENTER: DIAGNOSTICS MENU with SW selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 1 of 12 to ID4"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 2 of 12 to ID4"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 3 of 12 to ID4"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 4 of 12 to ID4"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 5 of 12 to ID4"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 6 of 12 to ID4"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 7 of 12 to ID4"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 8 of 12 to ID4"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 9 of 12 to ID4"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 10 of 12 to ID4"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 11 of 12 to ID4"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 12 of 12 to ID4"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "Black ENTER: Head Servo Test entered"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 0.3,
+      "label": "Black ENTER on RUN: the head opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "switch 52 closes"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 0.3,
+      "label": "Black ENTER on RUN: the head closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "switch 52 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 100,
+      "settle_s": 0.3,
+      "label": "Black ENTER on RUN: the head opens again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "switch 52 closes again"
+    }
+  ]
+}

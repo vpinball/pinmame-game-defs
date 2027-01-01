@@ -1,0 +1,558 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "id4",
+  "notes": "Boot id4 with the recorded initial switches, built-in mechanisms off. Lock three balls in the alien head, serve the multiball and shoot one jackpot.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 15,
+      "label": "boot stabilization into attract mode with four balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "center coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "center coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        17
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the lock ball coil Q17 lets a ball through"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "trough switch 11 opens, the balls roll down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "up-kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 200,
+      "settle_s": 0,
+      "label": "launch button"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "middle top lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "lock 1: ball hits the closed head"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "the head is open, switch 52 closes"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "lock 1: ball into the open head"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "ball passes the front under-trough switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "ball enters the super up-kicker from the side"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball on the super up-kicker"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the super up-kicker Q3 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 2,
+      "label": "super up-kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "the head is closed, switch 52 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "lock 2: ball hits the closed head"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "the head is open, switch 52 closes"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "lock 2: ball into the open head"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "ball passes the rear under-trough switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "ball enters the super up-kicker from the side"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball on the super up-kicker"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the super up-kicker Q3 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 2,
+      "label": "super up-kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "the head is closed, switch 52 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "lock 3: ball hits the closed head"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "the head is open, switch 52 closes"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "lock 3: ball into the open head"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "ball passes the front under-trough switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "ball enters the super up-kicker from the side"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball on the super up-kicker"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the super up-kicker Q3 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 2,
+      "label": "super up-kicker empty"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        17
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the lock ball coil Q17 lets the second ball through"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "trough switch 12 opens, the balls roll down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "up-kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the second ball in the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "the auto launch Q2 fires by itself"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the second ball leaves the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        17
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the lock ball coil Q17 lets the third ball through"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "trough switch 13 opens, the balls roll down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "up-kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the third ball in the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "the auto launch Q2 fires by itself"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the third ball leaves the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        17
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the lock ball coil Q17 lets the fourth ball through"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "trough switch 14 opens, the balls roll down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the beam of the up-kicker opto"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the trough up-kicker Q1 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "up-kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the fourth ball in the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "the auto launch Q2 fires by itself"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the fourth ball leaves the shooter lane"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "four balls in play"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "multiball: ball into the open head"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "ball passes the rear under-trough switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "ball enters the super up-kicker from the side"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball on the super up-kicker"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "the super up-kicker Q3 fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 2,
+      "label": "super up-kicker empty"
+    }
+  ]
+}

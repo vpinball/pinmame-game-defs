@@ -284,6 +284,10 @@ PAGE_SCALE_DRAWINGS = {
 	"excerpt.the-x-files.coil-locations",
 	"excerpt.the-x-files.flash-locations",
 	"excerpt.the-x-files.playfield-parts-below",
+	"excerpt.independence-day.switch-locations",
+	"excerpt.independence-day.lamp-locations",
+	"excerpt.independence-day.playfield-parts-below",
+	"excerpt.independence-day.ramps-and-troughs",
 }
 
 

@@ -119,7 +119,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 113 | 1996 | NBA MAC | MAC S.A. | partial | 6% |
 | 114 | 1996 | Cut The Cheese (Redemption) | Sega | partial | 6% |
 | 115 | 1996 | GoldenEye | Sega | partial | 94% |
-| 116 | 1996 | Independence Day | Sega | partial | 13% |
+| 116 | 1996 | Independence Day | Sega | author_ready | 100% |
 | 117 | 1996 | Space Jam | Sega | partial | 13% |
 | 118 | 1996 | Twister | Sega | partial | 13% |
 | 119 | 1996 | Io Moon | Sleic (Spain) | partial | 13% |

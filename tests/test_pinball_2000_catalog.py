@@ -153,7 +153,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Jokerz! moved from partial to author_ready.
 				# Genesis moved from partial to author_ready.
 				# Banzai Run moved from partial to author_ready.
-				"author_ready_count": 123,
+				"author_ready_count": 124,
 				"driver_count": 2981,
 				"game_count": 823,
 				"machine_count": 846,
@@ -161,7 +161,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 				# World Poker Tour's likewise.
 				# Genesis moved from partial to author_ready.
 				# Banzai Run moved from partial to author_ready.
-				"partial_count": 697,
+				"partial_count": 696,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
