@@ -1,0 +1,917 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Back to the Future three-ball game on bttf_a28 with the balls on trough switches 11, 12 and 13. Ball 1 makes the skill shot and hits every standup target, the spinner, the bumpers, the slingshots and the clock tower eject. Each completed DMC bank lets the vertical up kicker lift a ball onto the lock; the third one starts multiball. Every ball movement follows the ROM output that causes it on the machine: output 26 sends a ball out of the trough, 29 lifts it to the lock, 27 opens the lock, 28 empties the clock tower eject, 30 resets the drop targets and 25 empties the outhole.",
+  "watch_switches": [
+    -7,
+    -6
+  ],
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "power-up and attract mode with three balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "coin 1 at the right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "coin 2 at the right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "coin 3 at the right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 100,
+      "settle_s": 0.2,
+      "label": "start a game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        26
+      ],
+      "timeout_s": 60,
+      "active_only": true,
+      "label": "ball 1: the ROM fires the ball trough coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "ball 1 leaves the trough at switch 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the balls behind it roll forward"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "the next ball reaches switch 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball 1 rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 1 is plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 60,
+      "settle_s": 3.0,
+      "label": "skill shot: ball 1 goes up the left ramp first"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "ball 1 goes up the right ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "DOC target D"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "DOC target O"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "DOC target C"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "DOC complete"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "McFLY target M"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "McFLY target c"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "McFLY target F"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "McFLY target L"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "McFLY target Y"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "McFLY complete"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "the spinner turns once"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 46,
+      "channel": "solenoid",
+      "addresses": [
+        17
+      ],
+      "max_pulses": 1,
+      "hold_ms": 60,
+      "settle_s": 0.5,
+      "label": "the ball hits the left turbo bumper"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 47,
+      "channel": "solenoid",
+      "addresses": [
+        18
+      ],
+      "max_pulses": 1,
+      "hold_ms": 60,
+      "settle_s": 0.5,
+      "label": "the ball hits the centre turbo bumper"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 48,
+      "channel": "solenoid",
+      "addresses": [
+        19
+      ],
+      "max_pulses": 1,
+      "hold_ms": 60,
+      "settle_s": 0.5,
+      "label": "the ball hits the right turbo bumper"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 21,
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "max_pulses": 1,
+      "hold_ms": 60,
+      "settle_s": 0.5,
+      "label": "the ball hits the left slingshot"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 22,
+      "channel": "solenoid",
+      "addresses": [
+        21
+      ],
+      "max_pulses": 1,
+      "hold_ms": 60,
+      "settle_s": 0.5,
+      "label": "the ball hits the right slingshot"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball 1 rests in the clock tower eject"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM fires the clock tower eject"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball 1 leaves the eject"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "first bank: drop target D falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "first bank: drop target M falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "first bank: drop target C falls and stays down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        30
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "first bank: the ROM resets the drop targets"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "first bank: drop target D stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "first bank: drop target M stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "first bank: drop target C stands again"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "first bank: the lock lamps after the bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "first lock: the ball drops into the vertical up kicker"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "first lock: the ROM fires the vertical up kicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "first lock: the ball leaves the kicker"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 60,
+      "settle_s": 0.1,
+      "label": "first lock: the ball rolls over lock switch 40"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 60,
+      "settle_s": 0.1,
+      "label": "first lock: the ball rolls over lock switch 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "first lock: the ball rests on lock switch 38"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        26
+      ],
+      "timeout_s": 60,
+      "active_only": true,
+      "label": "ball 2: the ROM fires the ball trough coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "ball 2 leaves the trough at switch 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the balls behind it roll forward"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "the next ball reaches switch 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball 2 rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 2 is plunged"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "second bank: drop target D falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "second bank: drop target M falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "second bank: drop target C falls and stays down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        30
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "second bank: the ROM resets the drop targets"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "second bank: drop target D stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "second bank: drop target M stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "second bank: drop target C stands again"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "second bank: the lock lamps after the bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "second lock: the ball drops into the vertical up kicker"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "second lock: the ROM fires the vertical up kicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "second lock: the ball leaves the kicker"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 60,
+      "settle_s": 0.1,
+      "label": "second lock: the ball rolls over lock switch 40"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "second lock: the ball rests on lock switch 39"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        26
+      ],
+      "timeout_s": 60,
+      "active_only": true,
+      "label": "ball 3: the ROM fires the ball trough coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "ball 3 leaves the trough at switch 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball 3 rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 3 is plunged"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "third bank: drop target D falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "third bank: drop target M falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "third bank: drop target C falls and stays down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        30
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "third bank: the ROM resets the drop targets"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "third bank: drop target D stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "third bank: drop target M stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "third bank: drop target C stands again"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "third bank: the lock lamps after the bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "third lock: the ball drops into the vertical up kicker"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "third lock: the ROM fires the vertical up kicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "third lock: the ball leaves the kicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "third lock: the ball rests on lock switch 40"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        27
+      ],
+      "timeout_s": 40,
+      "active_only": true,
+      "label": "multiball: the ROM fires the ball lock coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "multiball: the ball leaves lock switch 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "multiball: the ball leaves lock switch 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "multiball: the ball leaves lock switch 40"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "multiball: the lamps after the release"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "jackpot bank: drop target D falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "jackpot bank: drop target M falls and stays down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "jackpot bank: drop target C falls and stays down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        30
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "jackpot bank: the ROM resets the drop targets"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "jackpot bank: drop target D stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "jackpot bank: drop target M stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "jackpot bank: drop target C stands again"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "jackpot bank: the lock lamps after the bank"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 60,
+      "settle_s": 3.0,
+      "label": "multiball: a ball goes up the left ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 60,
+      "settle_s": 3.0,
+      "label": "multiball: a ball goes up the right ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "the first ball of multiball leaves through the left outlane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "the first ball of multiball rests on the outhole switch"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        25
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the first ball of multiball: the ROM fires the outhole coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "the first ball of multiball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "the first ball of multiball reaches trough switch 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "the second ball of multiball leaves through the right outlane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "the second ball of multiball rests on the outhole switch"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        25
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the second ball of multiball: the ROM fires the outhole coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "the second ball of multiball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "the second ball of multiball reaches trough switch 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "single ball: ramp shot 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "single ball: ramp shot 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "single ball: ramp shot 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "single ball: ramp shot 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "single ball: ramp shot 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "single ball: ramp shot 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "the ball crosses the left return lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "the ball crosses the right return lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "the last ball leaves through the left outlane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "the last ball rests on the outhole switch"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        25
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the last ball: the ROM fires the outhole coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "the last ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "the last ball reaches trough switch 11"
+    },
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "the bonus count and the next serve"
+    }
+  ]
+}

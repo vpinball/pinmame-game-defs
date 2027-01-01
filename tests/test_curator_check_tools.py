@@ -195,7 +195,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# The Bally Game Show now has a game-specific manual/table/photo/runtime seed.
 		# Raven now has a game-specific manual/table/photo/runtime seed.
 		# Bone Busters Inc. now has a game-specific manual/table/photo/runtime seed.
-		self.assertEqual(532, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# Back to the Future (Data East 1990) now has a game-specific manual/table/photo/runtime seed.
+		self.assertEqual(531, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -272,7 +273,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# The Bally Game Show likewise replaces its promotion identity-only marker.
 		# Raven likewise replaces its promotion identity-only marker.
 		# Bone Busters Inc. likewise replaces its promotion identity-only marker.
-		self.assertEqual(532, int(output.split("check OK: ")[1].split(" ")[0]))
+		# Back to the Future (Data East 1990) likewise replaces its promotion identity-only marker.
+		self.assertEqual(531, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:
