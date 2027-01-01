@@ -424,9 +424,10 @@ class RepositoryValidationTests(unittest.TestCase):
 		# Flash adds the uncontrolled illumination of the System 6 profile.
 		# Black Hole adds the uncontrolled illumination of the System 80 profile.
 		# Hollywood Heat adds the hard-wired coils and the free-running chaser lamps of the System 80B profile.
+		# Spy Hunter adds the lamp of a ball gate to the AS-2518-35 profile.
 		self.assertEqual(25, len(profiles))
 		self.assertEqual(64, sum(group.get("notes_format") == "markdown" for group in groups))
-		self.assertEqual(48, sum("notes" in group and "notes_format" not in group for group in groups))
+		self.assertEqual(49, sum("notes" in group and "notes_format" not in group for group in groups))
 		self.assertEqual(9, sum("notes" not in group for group in groups))
 		for group in groups:
 			if group.get("notes_format") != "markdown":

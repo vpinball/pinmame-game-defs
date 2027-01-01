@@ -155,6 +155,20 @@
       ],
       "transports": {},
       "notes": "Profile-local physical identities for the transformer-fed general illumination strings a machine documents: 1 is the playfield, 2 and 3 are the back box strings and 4 is the coin door. They are not PinMAME output addresses and have no controller transport. The machine definition supplies their wiring and socket evidence."
+    },
+    {
+      "id": "physical.output.direct-lamp",
+      "direction": "controlled_device",
+      "kind": "lamp",
+      "label": "Playfield lamps lit through a relay contact",
+      "address_rules": [
+        {
+          "minimum": 1,
+          "maximum": 1
+        }
+      ],
+      "transports": {},
+      "notes": "Machine-local physical identities for lamps that no lamp driver output feeds and that a contact beside a relay coil switches, such as the arrow of a ball gate. A number has no meaning of its own: the machine definition names the lamp and the output its state follows. They are not PinMAME output addresses and have no controller transport."
     }
   ],
   "sources": [

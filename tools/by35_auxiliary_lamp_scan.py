@@ -98,6 +98,10 @@ GAMES = {
 		"m_mpac": (("872-04_2.732", 0x5E542882), ("720-53_6.732", 0xC2E92F80)),
 		"m_mpaca": (("872-04_2.732", 0x5E542882), ("7536fn.u6", 0x5C892AF6)),
 	},
+	"spy-hunter-1984": {
+		"spyhuntr": (("spy-2732.u2", 0x9E930F2D), ("720-5332.u6", 0xC2E92F80)),
+		"spyhunta": (("spy-2732.u2", 0x9E930F2D), ("7536fn.u6", 0x5C892AF6)),
+	},
 }
 # Other revisions that a ROM archive holds under a driver's name: game -> name in the result -> (archive, members with their
 # own CRC32). They say nothing certain about the pinned set; they show whether its author kept the loop.
@@ -106,6 +110,8 @@ NEIGHBOURS = {
 		"modified rules rev. 24": ("eballdlb", (("8bd24.u2", 0x9ECA22AE), ("8bd24.u6", 0xBEDB8C64))),
 	},
 }
+# An archive may leave out a ROM that it shares with its parent's; PinMAME then takes it from there.
+PARENTS = {"spyhunta": "spyhuntr"}
 # LDX #table; LDAB #first; loop: STAB $88; LDAA #$3D; SEI; STAA $91; LDAA #$35; STAA $91 (the falling strobe latches the
 # selector); LDAA 0,X; STAA $88 (the lamp data); CLI; INX; INCB; CMPB end; BNE loop. The end is an operand of the
 # loop or, with the later operating system ROM, a constant that the game ROM holds at a fixed address.
@@ -122,9 +128,10 @@ def program(archive: Path, members: tuple[tuple[str, int], ...]) -> dict[int, by
 	"""CPU address -> 2 KB block of the program ROMs, after their CRC32 matched."""
 	blocks = {}
 	contents = []
-	with zipfile.ZipFile(archive) as roms:
+	parent = archive.with_name(f"{PARENTS.get(archive.stem, archive.stem)}.zip")
+	with zipfile.ZipFile(archive) as own, zipfile.ZipFile(parent) as shared:
 		for name, crc in members:
-			data = roms.read(name)
+			data = (own if name in own.namelist() else shared).read(name)
 			if zlib.crc32(data) != crc:
 				raise ValueError(f"{archive.name}: {name} is not the pinned ROM")
 			contents.append(data)

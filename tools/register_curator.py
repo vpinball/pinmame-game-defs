@@ -446,6 +446,8 @@ class RegisterCurator:
         if beyond:
             report["extrapolated_placements"] = beyond
             report["promotion_decision"] = f"Promoted: a photograph measures or confirms every placement inside its controls, except {len(beyond)} that photographs of two boards extrapolate, and no used playfield device is unplaced."
+        if "unplaced_part" in spatial_seed:
+            report["promotion_decision"] = f"{report['promotion_decision'][:-1]} but {spatial_seed['unplaced_part']}."
         machine = definition["machine"]
         lines = [
             f"# {machine['name']} ({machine['manufacturer']} {machine['year']}) spatial audit",

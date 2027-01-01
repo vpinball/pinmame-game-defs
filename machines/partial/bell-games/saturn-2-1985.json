@@ -1,0 +1,131 @@
+{
+  "conflicts": [],
+  "coverage": {
+    "dimensions": {
+      "address_enumeration": "unknown",
+      "catalog_identity": "candidate",
+      "mechanisms": "unknown",
+      "physical_wiring": "unknown",
+      "recreation_knowledge": "unknown",
+      "semantic_naming": "unknown",
+      "spatial_placement": "unknown",
+      "variant_coverage": "candidate"
+    },
+    "missing": [
+      "identity",
+      "controller_platform",
+      "input_enumeration",
+      "input_semantics",
+      "output_enumeration",
+      "output_semantics",
+      "display_inventory",
+      "mechanism_inventory",
+      "mechanism_behavior",
+      "polarity",
+      "variant_differences",
+      "recreation_notes",
+      "provenance",
+      "spatial_placement"
+    ],
+    "status": "partial"
+  },
+  "displays": [],
+  "drivers": [
+    {
+      "clone_of": "spyhuntr",
+      "description": "Saturn 2",
+      "flags": 0,
+      "id": "saturn2",
+      "manufacturer": "Bell Games",
+      "physical_compatibility": "identical",
+      "variant_notes": "The program of the kit. Its U2 is the one of Spy Hunter, its U6 and its sound ROM sat2_snd.764 are its own, and nuova.c gives it another display layout. Not run.",
+      "year": "1985"
+    },
+    {
+      "clone_of": "spyhuntr",
+      "description": "Saturn 2 (Free Play)",
+      "flags": 0,
+      "id": "saturnfp",
+      "manufacturer": "Bell Games / Quench",
+      "physical_compatibility": "unknown",
+      "variant_notes": "A free play modification with other ROMs in both program sockets and the sound ROM of the kit. Its ROMs were not available. Not run.",
+      "year": "2021"
+    }
+  ],
+  "format": "pinmame-machine-definition",
+  "inputs": [],
+  "knowledge": {
+    "path": "knowledge/bell-games/saturn-2-1985.md",
+    "status": "partial"
+  },
+  "machine": {
+    "id": "bell-games.saturn-2.1985",
+    "ipdb_id": 3542,
+    "kind": "physical_pinball",
+    "manufacturer": "Bell Games",
+    "model_number": "12838",
+    "name": "Saturn 2",
+    "year": 1985
+  },
+  "mechanisms": [],
+  "outputs": [],
+  "relationships": [],
+  "schema_version": 2,
+  "sources": [
+    {
+      "acquired_at": "2026-10-25T20:16:49Z",
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.catalog.46e1a01a0f73",
+      "kind": "pinmame_catalog",
+      "license": "BSD-3-Clause",
+      "locator": "PinmameGetGames entries saturn2 and saturnfp; acquired_at is the pinned revision's commit time",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "https://github.com/vpinball/pinmame"
+    },
+    {
+      "acquired_at": "2026-10-25T20:16:49Z",
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.core.46e1a01a0f73",
+      "kind": "pinmame_core",
+      "license": "BSD-3-Clause",
+      "locator": "src/wpc/nuova.c lines 326-347 (the two sets) and the display layout dispNB. acquired_at is the pinned revision's commit time",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "https://github.com/vpinball/pinmame"
+    },
+    {
+      "acquired_at": "2027-01-01T15:15:00Z",
+      "attribution": "The Internet Pinball Database",
+      "id": "ipdb.3542",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "IPDB machine id 3542, Saturn 2, conversion kit of Bell Games. Page text retained as external:pinmame-review-artifacts/spy-hunter-1984/ipdb/ipdb-3542-saturn-2.txt",
+      "original_filename": "ipdb-3542-saturn-2.txt",
+      "rights": "Rights not asserted; the retained copy is kept locally for curation",
+      "sha256": "0a54842507f611a21b3b64ae4f59d5095020f258a0c562a12add4f92770fbde1",
+      "uri": "https://www.ipdb.org/machine.cgi?id=3542"
+    },
+    {
+      "acquired_at": "2027-01-01T15:15:48Z",
+      "attribution": "Bell Games; hosted by the Internet Pinball Machine Database, machine 3542",
+      "excerpts": [
+        {
+          "id": "conversion-kit",
+          "locator": "PDF pages 1 to 7",
+          "method": "manual",
+          "path": "evidence/excerpts/bell-games.saturn-2.1985/conversion-kit.md",
+          "reviewed": true,
+          "sha256": "5e8ca7002fa14de72bfeb0c1ab92cad2f31287a3f452569016fcbf338783a676",
+          "transcribed_by": "primary curator, checked against the rendered page"
+        }
+      ],
+      "id": "manual.bell-games.saturn-2.1985",
+      "kind": "manual",
+      "license": "NOASSERTION",
+      "locator": "Complete kit manual, 7 pages, image only. Retained as external:pinmame-manuals/by-machine/bell-games.saturn-2.1985/1985_Saturn_2_Manual_Red_Cover_undated_6_pages.pdf",
+      "original_filename": "1985_Saturn_2_Manual_Red_Cover_undated_6_pages.pdf",
+      "rights": "Copyright original publisher; retained locally, not redistributed",
+      "sha256": "8c466e4bbc5391f81a01649965c8f75ffb9929d64f41b9b5c46d92f5bdce4c38",
+      "uri": "https://www.ipdb.org/files/3542/1985_Saturn_2_Manual_Red_Cover_undated_6_pages.pdf"
+    }
+  ]
+}

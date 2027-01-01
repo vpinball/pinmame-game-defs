@@ -63,7 +63,8 @@ class MachineKindClassificationTests(unittest.TestCase):
 		# Star Wars Episode I's prototype playfield adds one more.
 		# Flash Gordon's 6801-family prototype adds one more.
 		# The Party Zone's build with conventional flippers adds one more.
-		self.assertEqual(822, report["machine_count"])
+		# Saturn 2, split from Spy Hunter, adds one more.
+		self.assertEqual(823, report["machine_count"])
 
 
 if __name__ == "__main__":

@@ -273,6 +273,6 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 324 | The Rolling Stones | `stern.the-rolling-stones-standard.2011` | 100% |
 | 324 | The Rolling Stones | `stern.the-rolling-stones-limited-edition.2011` | 100% |
 | 325 | Hardbody | `bally.hardbody.1987` | 13% |
-| 326 | Spy Hunter | `bally.spy-hunter.1984` | 19% |
+| 326 | Spy Hunter | `bally.spy-hunter.1984` | 100% |
 | 327 | Bugs Bunny's Birthday Ball | `bally.bugs-bunny-s-birthday-ball.1990` | 13% |
 | 328 | Hercules | `atari.hercules.1979` | 13% |
