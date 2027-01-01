@@ -1,0 +1,339 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Road Kings ramp, lock and multiball probe with direct writes, keyboard off. The ramp switch is closed, opened and closed again; then two locks start multiball and two time locks follow. Outputs and lamps are the evidence. Host readback is not.",
+  "watch_switches": [
+    23,
+    37,
+    38
+  ],
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "left trough ball present"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "right trough ball present"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ramp switch closed before the ramp test"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "auto up"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "attract mode with the ramp switch closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ramp switch opened in attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ramp switch closed again in attract mode"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 3,
+      "channel": "solenoid",
+      "addresses": [
+        23
+      ],
+      "max_pulses": 3,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "start game"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "settle the serve"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "left trough clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 1,
+      "label": "first ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 1,
+      "label": "first ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "target R"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "target O"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "target A"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "target D"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after R-O-A-D"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 3,
+      "label": "first ball in the upper left kicker"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "the ROM raises the ramp while the switch stays closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ramp switch opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 1,
+      "label": "second ball fed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 1,
+      "label": "second ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 1,
+      "label": "second ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "target K of KINGS"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "target I of KINGS"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "target N of KINGS"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "target G of KINGS"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "target S of KINGS"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "after K-I-N-G-S"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 6,
+      "label": "second ball in the left eject"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "upper left kicker empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 3,
+      "label": "left eject empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "multiball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 2,
+      "label": "ramp switch closed in multiball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ramp switch opens in multiball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 4,
+      "label": "time lock: ball in the center eject"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 5,
+      "label": "time lock: ball in the left eject"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after both time locks"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 1,
+      "label": "center eject empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 3,
+      "label": "left eject empty after the time lock"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "right ramp entered"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "right ramp left exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 150,
+      "settle_s": 0.4,
+      "label": "right rollunder"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "left rollunder after the right one"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 25,
+      "label": "drop target down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 1,
+      "label": "drop target raised"
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Road Kings gameplay probe, two balls in the trough, direct writes, keyboard off. One input changes per step; outputs and lamps that follow are the evidence. Host readback is not.",
+  "watch_switches": [
+    20,
+    21,
+    23,
+    47,
+    48
+  ],
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "left trough ball present"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "right trough ball present"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "auto up"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "stabilize initialized ROM"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "right coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "right coin 2"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 3,
+      "channel": "solenoid",
+      "addresses": [
+        23
+      ],
+      "max_pulses": 3,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "start game"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "settle the serve"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "left trough clears as the ball is fed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "control without a stimulus"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "lane 1",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "lane 2",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "lane switch 20",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after lane switch 20"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "left flipper button held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "left flipper button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "right flipper button held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "right flipper button released"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "lane switch 21",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after lane switch 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "top jet",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left jet",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right jet",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "bottom jet",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left slingshot",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right slingshot",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right ten point",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left ten point",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "target R",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "target O",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "target A",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "target D",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after R-O-A-D"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left outlane with the kickback lit",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after the kickback"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left outlane again",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after the second outlane"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "centre ramp enter",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "centre ramp right exit",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "drop target",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after the drop target"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 4,
+      "label": "ball in the left eject hole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 1,
+      "label": "left eject hole empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after left eject"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 4,
+      "label": "ball in the centre eject hole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 1,
+      "label": "centre eject hole empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after centre eject"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right ramp 1 enter",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right ramp 2 exit",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 4,
+      "label": "ball in the upper left kicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 1,
+      "label": "upper left kicker empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after the upper left kicker"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right rollunder",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left rollunder",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after the loop"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "playfield tilt",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "after the playfield tilt"
+    }
+  ]
+}

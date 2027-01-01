@@ -399,7 +399,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 393 | 1986 | Grand Lizard | Williams | author_ready | 100% |
 | 394 | 1986 | High Speed | Williams | author_ready | 100% |
 | 395 | 1986 | Pinbot | Williams | author_ready | 100% |
-| 396 | 1986 | Road Kings | Williams | partial | 19% |
+| 396 | 1986 | Road Kings | Williams | partial | 94% |
 | 397 | 1986 | Tic-Tac-Strike (Shuffle) (L-2) | Williams | partial | 13% |
 | 398 | 1986 | Blackbelt | Zaccaria | partial | 13% |
 | 399 | 1986 | Mexico 86 | Zaccaria | partial | 13% |

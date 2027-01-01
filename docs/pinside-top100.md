@@ -255,7 +255,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 306 | Rescue 911 | `gottlieb.rescue-911.1994` | 13% |
 | 307 | Checkpoint | `data-east.checkpoint.1991` | 19% |
 | 307 | Star Trek | `bally.star-trek.1979` | 100% |
-| 309 | Road Kings | `williams.road-kings.1986` | 19% |
+| 309 | Road Kings | `williams.road-kings.1986` | 94% |
 | 310 | Hollywood Heat | `gottlieb.hollywood-heat.1986` | 13% |
 | 311 | Cue Ball Wizard | `gottlieb.cue-ball-wizard.1992` | 13% |
 | 312 | Teenage Mutant Ninja Turtles | `data-east.teenage-mutant-ninja-turtles.1991` | 19% |
