@@ -1,0 +1,87 @@
+{
+  "conflicts": [],
+  "controller": {
+    "hardware_generation": "0x2000",
+    "inversion_applied_by_emulator": true,
+    "platform": "pinmame.dataeast"
+  },
+  "coverage": {
+    "dimensions": {
+      "address_enumeration": "unknown",
+      "catalog_identity": "candidate",
+      "mechanisms": "unknown",
+      "physical_wiring": "unknown",
+      "recreation_knowledge": "candidate",
+      "semantic_naming": "unknown",
+      "spatial_placement": "unknown",
+      "variant_coverage": "candidate"
+    },
+    "missing": [
+      "identity",
+      "input_enumeration",
+      "input_semantics",
+      "output_enumeration",
+      "output_semantics",
+      "display_inventory",
+      "mechanism_inventory",
+      "mechanism_behavior",
+      "polarity",
+      "variant_differences",
+      "recreation_notes",
+      "provenance",
+      "spatial_placement"
+    ],
+    "status": "partial"
+  },
+  "displays": [],
+  "drivers": [
+    {
+      "clone_of": "tmnt_104",
+      "description": "Teenage Mutant Ninja Turtles (A 0.7 VUK Prototype)",
+      "flags": 0,
+      "id": "tmnt_a07",
+      "manufacturer": "Data East",
+      "physical_compatibility": "identical",
+      "variant_notes": "Firmware 0.7 with its own display ROM. degames.c says that this game had a different topper and mentioned a VUK in the captive ball area, which the production machine does not have.",
+      "year": "1991"
+    }
+  ],
+  "format": "pinmame-machine-definition",
+  "inputs": [],
+  "knowledge": {
+    "path": "knowledge/data-east/teenage-mutant-ninja-turtles-a07-prototype-1991.md",
+    "status": "partial"
+  },
+  "machine": {
+    "id": "data-east.teenage-mutant-ninja-turtles-a07-prototype.1991",
+    "kind": "physical_pinball",
+    "manufacturer": "Data East",
+    "name": "Teenage Mutant Ninja Turtles (A 0.7 VUK Prototype)",
+    "year": 1991
+  },
+  "mechanisms": [],
+  "outputs": [],
+  "relationships": [],
+  "schema_version": 2,
+  "sources": [
+    {
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.catalog.46e1a01a0f73",
+      "kind": "pinmame_catalog",
+      "license": "BSD-3-Clause",
+      "locator": "PinmameGetGames; tmnt_104 and its clones tmnt_101, tmnt_103, tmnt_104g, tmnt_200 and tmnt_a07",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "https://github.com/vpinball/pinmame"
+    },
+    {
+      "attribution": "PinMAME contributors",
+      "id": "pinmame.core.46e1a01a0f73",
+      "kind": "pinmame_core",
+      "license": "BSD-3-Clause",
+      "locator": "INITGAMES11 (77-80), FLIP1516 (88), de_128x16DMD (106-108), tmnt (427-494)",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "223623584396cc530c8baef577772d4b96d39784aa2624f04746871c8f89f5d8",
+      "uri": "https://github.com/vpinball/pinmame/blob/46e1a01a0f73dc5ce163d98db1ae435883ecc450/src/wpc/degames.c"
+    }
+  ]
+}

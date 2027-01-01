@@ -405,7 +405,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Hurricane moved from partial to author_ready.
 		# Raven moved from partial to author_ready.
 		# High Roller Casino moved from partial to author_ready.
-		self.assertEqual(127, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
+		# Teenage Mutant Ninja Turtles moved from partial to author_ready.
+		self.assertEqual(128, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		report = build_coverage_report(ROOT)
 		self.assertEqual(catalog["summary"]["machine_count"], report["catalog_record_count"])
@@ -428,7 +429,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Flash Gordon's prototype on the 6801-family board is split from the production machine as a partial of its own.
 		# The Party Zone's machines with conventional flippers are split from the Fliptronic ones as a partial of their own.
 		# Saturn 2, split from Spy Hunter, adds one more.
-		self.assertEqual(823, report["machine_count"])
+		# The A-07 prototype, split from Teenage Mutant Ninja Turtles, adds one more.
+		self.assertEqual(824, report["machine_count"])
 		# Congo's and Whirlwind's promotions each move one more partial to author_ready.
 		# X-Men Limited Edition moved back from author_ready to partial.
 		# Apollo 13 moved back from author_ready to partial.
@@ -465,7 +467,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Hurricane moved from partial to author_ready.
 		# Raven moved from partial to author_ready.
 		# High Roller Casino moved from partial to author_ready.
-		self.assertEqual(127, report["author_ready_count"])
+		# Teenage Mutant Ninja Turtles moved from partial to author_ready.
+		self.assertEqual(128, report["author_ready_count"])
 		# The 2026-08-28 Junk Yard curation and the Big Buck Hunter Pro pass each replaced one
 		# stub with an honest partial, and the 2026-08-29 catalog-wide identity promotion
 		# converted every residual generated stub into an identity-only partial, so no stubs
@@ -584,11 +587,13 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Hurricane moved from partial to author_ready.
 		# Raven moved from partial to author_ready.
 		# High Roller Casino moved from partial to author_ready.
+		# Teenage Mutant Ninja Turtles moved from partial to author_ready, and its A-07 prototype was split from it as a partial of its own.
 		self.assertEqual(679, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
 		# Saturn 2, split from Spy Hunter, adds one more.
-		self.assertEqual(846, report["catalog_record_count"])
+		# The A-07 prototype, split from Teenage Mutant Ninja Turtles, adds one more.
+		self.assertEqual(847, report["catalog_record_count"])
 		# The Pinball 2000 baseline adds Revenge From Mars and Star Wars Episode I as two
 		# honest physical-game stubs. Its other new root, taf_i4bs, joins the existing
 		# Addams Family definition and therefore does not add another physical record.
@@ -835,6 +840,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Hurricane moved from partial to author_ready.
 		# Raven moved from partial to author_ready.
 		# High Roller Casino moved from partial to author_ready.
+		# Teenage Mutant Ninja Turtles moved from partial to author_ready, and its A-07 prototype was split from it as a partial of its own.
 		self.assertEqual(667, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
@@ -967,11 +973,14 @@ class SpatialMigrationTests(unittest.TestCase):
 		# The Party Zone's split by flipper circuit adds one record.
 		# Judge Dredd's prototype split adds one record.
 		# Saturn 2, split from Spy Hunter, adds one more.
-		self.assertEqual(846, len(catalog["machines"]))
+		# The A-07 prototype, split from Teenage Mutant Ninja Turtles, adds one more.
+		self.assertEqual(847, len(catalog["machines"]))
 		# Saturn 2, split from Spy Hunter, adds one more.
-		self.assertEqual(823, catalog["summary"]["game_count"])
+		# The A-07 prototype, split from Teenage Mutant Ninja Turtles, adds one more.
+		self.assertEqual(824, catalog["summary"]["game_count"])
 		# Saturn 2, split from Spy Hunter, adds one more.
-		self.assertEqual(846, catalog["summary"]["machine_count"])
+		# The A-07 prototype, split from Teenage Mutant Ninja Turtles, adds one more.
+		self.assertEqual(847, catalog["summary"]["machine_count"])
 		# Apollo 13 moved back from author_ready to partial.
 		# TX-Sector moved from partial to author_ready.
 		# Silverball Mania moved from partial to author_ready.
@@ -1006,7 +1015,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Hurricane moved from partial to author_ready.
 		# Raven moved from partial to author_ready.
 		# High Roller Casino moved from partial to author_ready.
-		self.assertEqual(127, catalog["summary"]["author_ready_count"])
+		# Teenage Mutant Ninja Turtles moved from partial to author_ready.
+		self.assertEqual(128, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
 		# test-fixture/test-chip records classified diagnostic_software by the 2026-08-30 review

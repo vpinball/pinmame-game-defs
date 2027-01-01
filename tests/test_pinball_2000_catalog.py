@@ -155,10 +155,13 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# High Roller Casino moved from partial to author_ready.
 				# Genesis moved from partial to author_ready.
 				# Banzai Run moved from partial to author_ready.
-				"author_ready_count": 127,
+				# Teenage Mutant Ninja Turtles moved from partial to author_ready.
+				"author_ready_count": 128,
 				"driver_count": 2981,
-				"game_count": 823,
-				"machine_count": 846,
+				# The A-07 prototype, split from Teenage Mutant Ninja Turtles, adds one more.
+				"game_count": 824,
+				# The A-07 prototype, split from Teenage Mutant Ninja Turtles, adds one more.
+				"machine_count": 847,
 				"non_game_count": 23,
 				# World Poker Tour's likewise.
 				# Genesis moved from partial to author_ready.

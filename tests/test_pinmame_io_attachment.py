@@ -16,7 +16,7 @@ EXPECTED_PLATFORM_COUNTS = {
 	"pinmame.by35": 24,  # Spy Hunter, Mr. & Mrs. Pac-Man, Six Million Dollar Man, Space Invaders, Vector, Lost World, Star Trek, Dolly Parton, Future Spa, Silverball Mania, Viking, Medusa, Frontier, Xenon, Embryon, Playboy and Elektra now cite game-specific pinned sources rather than the attachment pass.
 	# Kingpin (curated 2026-09-25) now declares its platform from the curated definition.
 	"pinmame.capcom": 1,  # Airborne and Pinball Magic now declare their platform through their curators.
-	"pinmame.dataeast": 6,  # Back to the Future, The Simpsons and Star Trek also replace the bulk attachment with their own pinned sources.
+	"pinmame.dataeast": 5,  # Back to the Future, Teenage Mutant Ninja Turtles, The Simpsons and Star Trek also replace the bulk attachment with their own pinned sources.
 	# NBA now declares SAM through its game-specific curator.
 	"pinmame.sam": 3,  # World Poker Tour, Family Guy, Shrek and Indiana Jones now declare SAM through their game-specific curators.
 	# Seawitch, Nine Ball and Galaxy now declare their platform through their game-specific curators.

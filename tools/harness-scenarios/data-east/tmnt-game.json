@@ -1,0 +1,644 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Teenage Mutant Ninja Turtles game run, for tools/data_east_dmd16_harness.py. Direct inputs only. Three balls are kept on the trough, manhole and shooter-lane switches in the order in which the ball would close them. A switch value read back after a host write is stimulus, not ROM evidence.",
+  "watch_switches": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    41,
+    82,
+    84
+  ],
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball rests on trough switch 11 (left)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball rests on trough switch 12 (center)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball rests on trough switch 13 (right)"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "attract mode with three balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left coin switch 6 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right coin switch 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "center coin switch 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "credit button, game starts"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "first ball is served"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the left trough switch opens, one ball has left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 4,
+      "label": "ball rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball is plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "skill shot: left ramp exit, switch 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "skill shot: right ramp exit, switch 40"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left turbo bumper, switch 46"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "center turbo bumper, switch 47"
+    },
+    {
+      "type": "pulse",
+      "switch": 48,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right turbo bumper, switch 48"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left slingshot, switch 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right slingshot, switch 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "spinner, switch 56"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left return lane, switch 18"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "ransom target, switch 55"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right return lane, switch 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "captive ball at the bottom rollover, switch 50"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "captive ball target, switch 49"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 400,
+      "settle_s": 1.0,
+      "label": "left flipper button, switch 84"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 400,
+      "settle_s": 1.0,
+      "label": "right flipper button, switch 82"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "red arrow target, switch 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "red arrow target, switch 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "red arrow target, switch 27"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "the red bank is complete"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "purple arrow target, switch 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "purple arrow target, switch 29"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "purple arrow target, switch 30"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "the purple bank is complete"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "amber arrow target, switch 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "amber arrow target, switch 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "amber arrow target, switch 35"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "the amber bank is complete"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball 1 rests in the manhole, switch 41"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "multiball: the trough ejects a ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the center trough switch opens, the second ball has left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the second ball rests in the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the turbo boost kicker launches the second ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "the second ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 0,
+      "label": "the second ball leaves the right ramp, switch 40"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the trough ejects the third ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the right trough switch opens, the third ball has left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the third ball rests in the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the turbo boost kicker launches the third ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "the third ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 0,
+      "label": "the third ball leaves the left ramp, switch 32"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the manhole kicks its ball up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 5,
+      "label": "the manhole switch opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0,
+      "label": "multiball: a ball in the manhole again, switch 41"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the manhole kicks the ball up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 3,
+      "label": "the manhole switch opens again"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "multiball: left ramp, switch 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "multiball: right ramp, switch 40"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "blue arrow target, switch 36"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "blue arrow target, switch 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "blue arrow target, switch 38"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball 1 in the left outlane, switch 17"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball 1 drains onto the outhole switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball 1 leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 1,
+      "label": "ball 1 rests on trough switch 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball 2 in the right outlane, switch 19"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball 2 drains onto the outhole switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball 2 leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 1,
+      "label": "ball 2 rests on trough switch 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball 3 drains onto the outhole switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball 3 leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 1,
+      "label": "ball 3 rests on trough switch 11"
+    },
+    {
+      "type": "wait",
+      "seconds": 14,
+      "label": "end-of-ball bonus and next serve"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the left trough switch opens for ball 2 of the game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2,
+      "label": "ball 2 of the game in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball 2 of the game is plunged"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0,
+      "label": "a ball in the manhole in single-ball play, switch 41"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the manhole kicks the ball up in single-ball play"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 3,
+      "label": "the manhole switch opens in single-ball play"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "plumb tilt first closure, switch 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "plumb tilt second closure, switch 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "plumb tilt third closure, switch 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 400,
+      "settle_s": 1.0,
+      "label": "left flipper button after the tilt, switch 84"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "tilted ball on the outhole switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "tilted ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 8,
+      "label": "tilted ball rests on trough switch 11"
+    }
+  ]
+}

@@ -64,7 +64,8 @@ class MachineKindClassificationTests(unittest.TestCase):
 		# Flash Gordon's 6801-family prototype adds one more.
 		# The Party Zone's build with conventional flippers adds one more.
 		# Saturn 2, split from Spy Hunter, adds one more.
-		self.assertEqual(823, report["machine_count"])
+		# The A-07 prototype, split from Teenage Mutant Ninja Turtles, adds one more.
+		self.assertEqual(824, report["machine_count"])
 
 
 if __name__ == "__main__":

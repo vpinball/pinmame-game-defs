@@ -258,7 +258,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 309 | Road Kings | `williams.road-kings.1986` | 94% |
 | 310 | Hollywood Heat | `gottlieb.hollywood-heat.1986` | 100% |
 | 311 | Cue Ball Wizard | `gottlieb.cue-ball-wizard.1992` | 13% |
-| 312 | Teenage Mutant Ninja Turtles | `data-east.teenage-mutant-ninja-turtles.1991` | 19% |
+| 312 | Teenage Mutant Ninja Turtles | `data-east.teenage-mutant-ninja-turtles.1991` | 100% |
 | 313 | Space Jam | `sega.space-jam.1996` | 13% |
 | 314 | Waterworld | `gottlieb.waterworld.1995` | 13% |
 | 315 | Mr. & Mrs. Pac-Man | `bally.mr-mrs-pac-man.1982` | 100% |
