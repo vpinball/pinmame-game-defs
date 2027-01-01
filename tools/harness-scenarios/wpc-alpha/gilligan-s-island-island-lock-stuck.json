@@ -1,0 +1,66 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "Escape out of the fresh-NVRAM loop",
+      "settle_s": 0.1,
+      "switch": 5,
+      "type": "pulse"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        2
+      ],
+      "channel": "solenoid",
+      "label": "lock coil 2 fires",
+      "timeout_s": 20.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "76 stays at 1",
+      "seconds": 20.0,
+      "type": "wait"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 0,
+      "switch": 22
+    },
+    {
+      "state": 1,
+      "switch": 24
+    },
+    {
+      "state": 1,
+      "switch": 16
+    },
+    {
+      "state": 1,
+      "switch": 17
+    },
+    {
+      "state": 1,
+      "switch": 76
+    },
+    {
+      "state": 0,
+      "switch": 77
+    }
+  ],
+  "notes": "Gilligan's Island L-9 after power-on with the lock switch 76 held at 1, as if the pin never left its slot. Only PinMAME's built-in ramp mechanism is enabled.",
+  "version": 1,
+  "watch_switches": [
+    61,
+    62,
+    76,
+    77
+  ]
+}

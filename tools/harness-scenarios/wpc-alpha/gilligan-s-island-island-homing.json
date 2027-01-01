@@ -1,0 +1,258 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "Escape out of the fresh-NVRAM loop",
+      "settle_s": 0.1,
+      "switch": 5,
+      "type": "pulse"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        2
+      ],
+      "channel": "solenoid",
+      "label": "lock coil 2 fires",
+      "timeout_s": 20.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "pin retracted, 76 -> 0",
+      "settle_s": 0.05,
+      "state": 0,
+      "switch": 76,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        9
+      ],
+      "channel": "solenoid",
+      "label": "island motor 9 starts",
+      "timeout_s": 20.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "beam blocked 1",
+      "settle_s": 0.35,
+      "state": 1,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "notch 1",
+      "settle_s": 0.08,
+      "state": 0,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "beam blocked 2",
+      "settle_s": 0.35,
+      "state": 1,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "notch 2",
+      "settle_s": 0.35,
+      "state": 0,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "beam blocked 3",
+      "settle_s": 0.35,
+      "state": 1,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "notch 3",
+      "settle_s": 0.08,
+      "state": 0,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "beam blocked 4",
+      "settle_s": 0.35,
+      "state": 1,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "notch 4",
+      "settle_s": 0.08,
+      "state": 0,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "beam blocked 5",
+      "settle_s": 0.35,
+      "state": 1,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "notch 5",
+      "settle_s": 0.08,
+      "state": 0,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "beam blocked 6",
+      "settle_s": 0.35,
+      "state": 1,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "notch 6",
+      "settle_s": 0.08,
+      "state": 0,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "beam blocked 7",
+      "settle_s": 0.35,
+      "state": 1,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "notch 7",
+      "settle_s": 0.35,
+      "state": 0,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "beam blocked 8",
+      "settle_s": 0.35,
+      "state": 1,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "notch 8",
+      "settle_s": 0.08,
+      "state": 0,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "beam blocked 9",
+      "settle_s": 0.35,
+      "state": 1,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "notch 9",
+      "settle_s": 0.08,
+      "state": 0,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "beam blocked 10",
+      "settle_s": 0.35,
+      "state": 1,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "notch 10",
+      "settle_s": 0.08,
+      "state": 0,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "beam blocked 11",
+      "settle_s": 0.35,
+      "state": 1,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "notch 11",
+      "settle_s": 0.08,
+      "state": 0,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "beam blocked 12",
+      "settle_s": 0.35,
+      "state": 1,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "notch 12",
+      "settle_s": 0.35,
+      "state": 0,
+      "switch": 77,
+      "type": "set_switch"
+    },
+    {
+      "label": "after the last notch",
+      "seconds": 3.0,
+      "type": "wait"
+    },
+    {
+      "label": "pin up, 76 -> 1",
+      "settle_s": 15.0,
+      "state": 1,
+      "switch": 76,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 0,
+      "switch": 22
+    },
+    {
+      "state": 1,
+      "switch": 24
+    },
+    {
+      "state": 1,
+      "switch": 16
+    },
+    {
+      "state": 1,
+      "switch": 17
+    },
+    {
+      "state": 1,
+      "switch": 76
+    },
+    {
+      "state": 0,
+      "switch": 77
+    }
+  ],
+  "notes": "Gilligan's Island L-9 finds the island's home position after power-on. The scenario plays the island: the lock switch 76 goes to 0 when coil 2 pulls the pin, and the opto 77 alternates between blocked (1) and a notch (0); every fifth notch is the wide one. Only PinMAME's built-in ramp mechanism is enabled.",
+  "version": 1,
+  "watch_switches": [
+    61,
+    62,
+    76,
+    77
+  ]
+}

@@ -1,0 +1,545 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 20.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "Escape out of the fresh-NVRAM loop",
+      "settle_s": 25.0,
+      "switch": 5,
+      "type": "pulse"
+    },
+    {
+      "label": "attract mode",
+      "seconds": 5.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 1",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 2",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 3",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 4",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "start button",
+      "settle_s": 0.2,
+      "switch": 13,
+      "type": "pulse"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        10
+      ],
+      "channel": "solenoid",
+      "label": "trough coil fires for the first ball",
+      "timeout_s": 60.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "first ball leaves the trough",
+      "settle_s": 0.3,
+      "state": 0,
+      "switch": 16,
+      "type": "set_switch"
+    },
+    {
+      "label": "first ball in the shooter lane 78",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 78,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball plunged",
+      "settle_s": 0.8,
+      "state": 0,
+      "switch": 78,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 150,
+      "label": "top right lane 68",
+      "settle_s": 0.8,
+      "switch": 68,
+      "type": "pulse"
+    },
+    {
+      "label": "ball in the top eject hole 67",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 67,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        16
+      ],
+      "channel": "solenoid",
+      "label": "top eject coil fires",
+      "timeout_s": 30.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball leaves 67",
+      "settle_s": 1.0,
+      "state": 0,
+      "switch": 67,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 80,
+      "label": "left bank target 36",
+      "settle_s": 1.5,
+      "switch": 36,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "left bank target 37",
+      "settle_s": 1.5,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "left bank target 38",
+      "settle_s": 1.5,
+      "switch": 38,
+      "type": "pulse"
+    },
+    {
+      "label": "pineapples",
+      "seconds": 3.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 80,
+      "label": "right bank target 46",
+      "settle_s": 1.5,
+      "switch": 46,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "right bank target 47",
+      "settle_s": 1.5,
+      "switch": 47,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "right bank target 48",
+      "settle_s": 1.5,
+      "switch": 48,
+      "type": "pulse"
+    },
+    {
+      "label": "coconuts",
+      "seconds": 3.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 80,
+      "label": "left standup 35: shrunken head",
+      "settle_s": 4.0,
+      "switch": 35,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "left loop 63",
+      "settle_s": 0.3,
+      "switch": 63,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "top left loop 83",
+      "settle_s": 0.5,
+      "switch": 83,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "top right loop 84",
+      "settle_s": 0.3,
+      "switch": 84,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "right loop 64",
+      "settle_s": 4.0,
+      "switch": 64,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "right loop 64: rope",
+      "settle_s": 0.3,
+      "switch": 64,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "top right loop 84 after it",
+      "settle_s": 0.3,
+      "switch": 84,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "top left loop 83 after it",
+      "settle_s": 0.3,
+      "switch": 83,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "left loop 63 after it",
+      "settle_s": 4.0,
+      "switch": 63,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "ramp standup 57: bananas",
+      "settle_s": 4.0,
+      "switch": 57,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "lagoon target 51",
+      "settle_s": 1.2,
+      "switch": 51,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "lagoon target 52",
+      "settle_s": 1.2,
+      "switch": 52,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "lagoon target 53",
+      "settle_s": 1.2,
+      "switch": 53,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "lagoon target 54",
+      "settle_s": 1.2,
+      "switch": 54,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "lagoon target 55",
+      "settle_s": 1.2,
+      "switch": 55,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "lagoon target 56",
+      "settle_s": 1.2,
+      "switch": 56,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "lock lane 75: lagoon award",
+      "settle_s": 12.0,
+      "switch": 75,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "lock lane 75: shells",
+      "settle_s": 5.0,
+      "switch": 75,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "left loop 63, second turtle shot",
+      "settle_s": 0.3,
+      "switch": 63,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "top left loop 83, second turtle shot",
+      "settle_s": 5.0,
+      "switch": 83,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "left loop 63, third turtle shot",
+      "settle_s": 0.3,
+      "switch": 63,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "top left loop 83, third turtle shot",
+      "settle_s": 5.0,
+      "switch": 83,
+      "type": "pulse"
+    },
+    {
+      "label": "all seven ingredients",
+      "seconds": 6.0,
+      "type": "wait"
+    },
+    {
+      "label": "ball in the popper 66",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 66,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        4
+      ],
+      "channel": "solenoid",
+      "label": "ball popper coil fires",
+      "timeout_s": 60,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball leaves 66",
+      "settle_s": 1.0,
+      "state": 0,
+      "switch": 66,
+      "type": "set_switch"
+    },
+    {
+      "label": "lava seltzer mixed",
+      "seconds": 4.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "jungle run 1: island entrance 61",
+      "settle_s": 0.8,
+      "switch": 61,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "jungle run 1: payoff bottom left 74",
+      "settle_s": 2.2,
+      "switch": 74,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "jungle run 2: island entrance 61",
+      "settle_s": 0.8,
+      "switch": 61,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "jungle run 2: payoff bottom left 74",
+      "settle_s": 2.2,
+      "switch": 74,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "jungle run 3: island entrance 61",
+      "settle_s": 0.8,
+      "switch": 61,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "jungle run 3: payoff bottom left 74",
+      "settle_s": 2.2,
+      "switch": 74,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "jungle run 4: island entrance 61",
+      "settle_s": 0.8,
+      "switch": 61,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "jungle run 4: payoff bottom left 74",
+      "settle_s": 2.2,
+      "switch": 74,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "jungle run 5: island entrance 61",
+      "settle_s": 0.8,
+      "switch": 61,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "jungle run 5: payoff bottom left 74",
+      "settle_s": 2.2,
+      "switch": 74,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "jungle run 6: island entrance 61",
+      "settle_s": 0.8,
+      "switch": 61,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "jungle run 6: payoff bottom left 74",
+      "settle_s": 2.2,
+      "switch": 74,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "jungle run 7: island entrance 61",
+      "settle_s": 0.8,
+      "switch": 61,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "jungle run 7: payoff bottom left 74",
+      "settle_s": 2.2,
+      "switch": 74,
+      "type": "pulse"
+    },
+    {
+      "label": "after the runs",
+      "seconds": 2,
+      "type": "wait"
+    },
+    {
+      "label": "after the runs, later",
+      "seconds": 4,
+      "type": "wait"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 16
+    },
+    {
+      "state": 1,
+      "switch": 17
+    },
+    {
+      "state": 1,
+      "switch": 22
+    },
+    {
+      "state": 1,
+      "switch": 24
+    }
+  ],
+  "notes": "Play the Gilligan's Island L-9 ROM to the lava seltzer and beyond: collect the seven ingredients, mix the lava seltzer with a ball in the popper 66, and then make seven jungle runs in a row, each over the island entrance 61 and the payoff bottom left 74. PinMAME's built-in ramp and island mechanisms are enabled; the scenario plays the ball.",
+  "version": 1,
+  "watch_switches": [
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    35,
+    36,
+    37,
+    38,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    83,
+    84,
+    112,
+    114
+  ]
+}

@@ -215,7 +215,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 209 | 1992 | Strike Master (L-4) | Williams | partial | 13% |
 | 210 | 1992 | The Getaway: High Speed II | Williams | partial | 94% |
 | 211 | 1991 | A.G. Soccer-Ball | Alvin G | partial | 13% |
-| 212 | 1991 | Gilligan's Island | Bally | partial | 13% |
+| 212 | 1991 | Gilligan's Island | Bally | author_ready | 100% |
 | 213 | 1991 | Harley Davidson | Bally | partial | 13% |
 | 214 | 1991 | The Party Zone | Bally | partial | 94% |
 | 215 | 1991 | The Party Zone (Conventional Flippers) | Bally | partial | 88% |

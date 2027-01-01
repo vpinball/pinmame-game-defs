@@ -1,0 +1,860 @@
+{
+  "driver_ids": [
+    "gi_l9"
+  ],
+  "extractor": {
+    "id": "tools/gilligans_island_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.gilligan-s-island.1991"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game gi_l9 --rom-path <read-only-roms> --work-dir <fresh-state> --handle-mechanics <0, 1 or 3> --scenario <committed-scenario> --dmd-dir <frames> --output <external-run.json>",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "gi_l9",
+    "observations": {
+      "runs": {
+        "ball-in-play": {
+          "limitation": "Switch writes stand in for the ball. An output that stayed still is not proved unused.",
+          "note": "One ball by direct switch writes, two balls in the trough. 10 serves the ball and 31 comes on with it; 23 raises the ramp as the ball leaves the trough. A ball held on 67 is ejected by 16 while 2, 11 and 9 turn the island and 24 lowers the ramp. 41, 42 and 43 fire 13, 14 and 15; 44 fires 6 and 45 fires 5; 25 fires 8. 36 and 37 flash 19, 46 and 47 flash 25, 51, 53 and 56 flash 18, 75 flashes 20 and 21. Each closure of 61 raises the ramp with 23, and 71, 72, 73 and 74 lower it with 24. 31 moves nothing by itself; a ball on 33 lowers the ramp and is kicked out by 1. A ball on 66 is thrown by 4. 18 fires 3, and with the trough full again 10 serves the next ball. From the first ball in play on, 12 blinks all the time."
+        },
+        "flasher-test": {
+          "limitation": "A name and a pulse do not prove that a load is fitted, nor where it is.",
+          "note": "T.5 FLASHER TEST, the public output that pulses with each name and wire pair: [{\"address\":17,\"name\":\"FLS HEAD 1\",\"wires\":[\"Black-Brown\",\"Red-White\"]},{\"address\":18,\"name\":\"FLS ISLAND\",\"wires\":[\"Black-Red\",\"Red-White\"]},{\"address\":19,\"name\":\"FLS LEFT BANK\",\"wires\":[\"Black-Orange\",\"Red-White\"]},{\"address\":20,\"name\":\"FLS LEFT FLIP\",\"wires\":[\"Black-Yellow\",\"Red-White\"]},{\"address\":21,\"name\":\"FLS RIGHT FLIP\",\"wires\":[\"Blue-Green\",\"Red-White\"]},{\"address\":22,\"name\":\"FLS HEAD 2\",\"wires\":[\"Blue-Black\",\"Red-White\"]},{\"address\":25,\"name\":\"FLS RIGHT BANK\",\"wires\":[\"Blue-Brown\",\"Red-White\"]},{\"address\":26,\"name\":\"FLS JACKPOT -2-\",\"wires\":[\"Blue-Red\",\"Red-White\"]},{\"address\":27,\"name\":\"FLS TITLE -2-\",\"wires\":[\"Blue-Orange\",\"Red-White\"]},{\"address\":28,\"name\":\"FLS INS. PROF.\",\"wires\":[\"Blue-Yellow\",\"Red-White\"]}]"
+        },
+        "flippers-in-play": {
+          "limitation": "On the machine the cabinet buttons switch the flipper coils themselves.",
+          "note": "31 comes on when the game starts and goes off at the third plumb-bob closure. While it is on, public 112 moves 45 and 46 and public 114 moves 47 and 48 for as long as they are held; in attract mode and after the tilt they move nothing. Writing 11 or 12 directly changes nothing. At the third plumb-bob closure all five illumination strings go dark."
+        },
+        "gi-information": {
+          "limitation": "The ROM prints one fixed set of pins for both connectors of every string; it does not know which one this game plugs in.",
+          "note": "T.6 information screens, the wires, playfield and backbox pins, fuse and driver of each public string while it alone is lit: [{\"address\":0,\"name\":\"INSERT RIGHT 4\",\"screens\":[\"WHT-BRN BRN\",\"P.F. J120-7 120-1\",\"B.B. J121-7 121-1\",\"F110 5 AMP S.B.\",\"DRIVER Q18\"]},{\"address\":1,\"name\":\"PYFLD BOT. STRG 2\",\"screens\":[\"WHT-ORN ORN\",\"P.F. J120-8 120-2\",\"B.B. J121-8 121-2\",\"F109 5 AMP S.B.\",\"DRIVER Q10\"]},{\"address\":2,\"name\":\"PYFLD MID. STRG 3\",\"screens\":[\"WHT-YEL YEL\",\"P.F. J120-9 120-3\",\"B.B. J121-9 121-3\",\"F108 5 AMP S.B.\",\"DRIVER Q14\"]},{\"address\":3,\"name\":\"INSERT LEFT 1\",\"screens\":[\"WHT-GRN GRN\",\"P.F. J120-10 120-5\",\"B.B. J121-10 121-5\",\"F107 5 AMP S.B.\",\"DRIVER Q16\"]},{\"address\":4,\"name\":\"PYFLD TOP STRING\",\"screens\":[\"WHT-VIO VIO\",\"P.F. J120-11 120-6\",\"B.B. J121-11 121-6\",\"F106 5 AMP S.B.\",\"DRIVER Q12\"]}]"
+        },
+        "gi-test": {
+          "limitation": "The run shows the strings, not their bulbs.",
+          "note": "T.6 GENERAL ILLUMINATION in run mode: all strings at each brightness, then each of the public strings 0 to 4 alone."
+        },
+        "island-homing": {
+          "limitation": "The scenario plays the lock switch and the opto, with lengths of its own choosing.",
+          "note": "The ROM looks for the island's home position after power-on. 2 and 11 fire together. When 76 goes to 0, 9 starts and 2 drops. The scenario then alternates 77 between blocked, 1, and a notch, 0, with every fifth notch held longer. 11 drops while the beam is blocked before the second long notch and 9 stops in that notch; nothing else follows."
+        },
+        "island-lock-stuck": {
+          "limitation": "The run covers the power-on search only.",
+          "note": "The same start with 76 held at 1: 2 and 11 fire and drop again, and motor 9 never starts."
+        },
+        "lava-seltzer": {
+          "limitation": "Switch writes stand in for the ball. An output that stayed still is not proved unused.",
+          "note": "Kona's Treasure by direct switch writes. Formula lamps lit after each ingredient, in the order played: 44 after 36, 37 and 38; 41 after 46, 47 and 48; 43 after 35; 47 after the right loop, 64 to 84, 83 and 63; 42 after 57; 45 after 75; 46, together with 37 and 38, after the third shot over 63 and 83. 67 and 68 are lit before the mixture is complete. 66 then fires 4, and only after that are 65 and 66 lit. Each of the first six runs, 61 and then 71, raises the ramp with 23, lowers it with 24 and turns the island with 2, 11 and 9; the sixth fires the knocker 7 and flashes 17, 18, 19, 20, 22 and 26."
+        },
+        "lava-seltzer-other-exit": {
+          "limitation": "Observed only; the run does not explain why the motor stays off.",
+          "note": "The same mixture, with every run ending on 74 instead of 71. The first two runs turn the island with 2, 11 and 9 and lower the ramp with 24. In runs 3 to 6, 2 and 11 fire but neither 9 nor 24 follows; the sixth still fires the knocker 7."
+        },
+        "motor-test": {
+          "limitation": "The two switches come from PinMAME's simulation of the island. It lets 76 follow 77, which the machine's lock switch does not do.",
+          "note": "T.14 MOTOR TEST with PinMAME's own island. Each move turns 11 on, pulses 2, runs 9 for less than a second and then drops 9 and 11. Five moves follow each other after about three seconds each, then the test waits longer and goes on. The display reads OPTO SWITCH 1 and LOCK SWITCH 1 at rest and O for both while the island turns."
+        },
+        "single-lamps": {
+          "limitation": "A name does not say where the bulb is.",
+          "note": "T.8 SINGLE LAMPS, the one public lamp that blinks with each name: [{\"address\":11,\"name\":\"OUTLN B.BALL\"},{\"address\":12,\"name\":\"OUTLN 2 MILL\"},{\"address\":13,\"name\":\"OUTLN GODS\"},{\"address\":14,\"name\":\"OUTLN 500K\"},{\"address\":15,\"name\":\"OUTLN 100K\"},{\"address\":16,\"name\":\"LEFT RETURN\"},{\"address\":17,\"name\":\"RIGHT RETURN\"},{\"address\":18,\"name\":\"RIGHT OUTLN\"},{\"address\":21,\"name\":\"LAGOON - N\"},{\"address\":22,\"name\":\"LAGOON - O\"},{\"address\":23,\"name\":\"LAGOON - O\"},{\"address\":24,\"name\":\"LAGOON - G\"},{\"address\":25,\"name\":\"LAGOON - A\"},{\"address\":26,\"name\":\"LAGOON - L\"},{\"address\":27,\"name\":\"TOP LOCK TOP\"},{\"address\":28,\"name\":\"TOP LOCK BOT.\"},{\"address\":31,\"name\":\"LEFT BK LEFT\"},{\"address\":32,\"name\":\"LEFT BK MIDDLE\"},{\"address\":33,\"name\":\"LEFT BK RIGHT\"},{\"address\":34,\"name\":\"RIGHT BK LEFT\"},{\"address\":35,\"name\":\"RIGHT BK MIDDLE\"},{\"address\":36,\"name\":\"RIGHT BK RIGHT\"},{\"address\":37,\"name\":\"POP READY TOP\"},{\"address\":38,\"name\":\"POP READY BOT.\"},{\"address\":41,\"name\":\"ITEM 7\"},{\"address\":42,\"name\":\"ITEM 6\"},{\"address\":43,\"name\":\"ITEM 5\"},{\"address\":44,\"name\":\"ITEM 1\"},{\"address\":45,\"name\":\"ITEM 2\"},{\"address\":46,\"name\":\"ITEM 4\"},{\"address\":47,\"name\":\"ITEM 3\"},{\"address\":48,\"name\":\"BONUS BALL\"},{\"address\":51,\"name\":\"LEAF 1\"},{\"address\":52,\"name\":\"LEAF 2\"},{\"address\":53,\"name\":\"LEAF 3\"},{\"address\":54,\"name\":\"LEAF 4\"},{\"address\":55,\"name\":\"LEAF 5\"},{\"address\":56,\"name\":\"TREASURE\"},{\"address\":57,\"name\":\"HEAD HUNTER\"},{\"address\":58,\"name\":\"BANANAS\"},{\"address\":61,\"name\":\"TURTLE TOP\"},{\"address\":62,\"name\":\"TURTLE BOTTOM\"},{\"address\":63,\"name\":\"TURTLE 2\"},{\"address\":64,\"name\":\"TURTLE 3\"},{\"address\":65,\"name\":\"KONA TOP\"},{\"address\":66,\"name\":\"KONA BOTTOM\"},{\"address\":67,\"name\":\"JUNGLE RUN TOP\"},{\"address\":68,\"name\":\"JUNGLE RUN BOT.\"},{\"address\":71,\"name\":\"EJECT KICKER\"},{\"address\":72,\"name\":\"EJECT RMP DN\"},{\"address\":73,\"name\":\"EJECT SPOT\"},{\"address\":74,\"name\":\"EJECT RMP DN\"},{\"address\":75,\"name\":\"NU\"},{\"address\":76,\"name\":\"ROPE TOP\"},{\"address\":77,\"name\":\"ROPE BOTTOM\"},{\"address\":78,\"name\":\"NU\"},{\"address\":81,\"name\":\"NU\"},{\"address\":82,\"name\":\"NU\"},{\"address\":83,\"name\":\"NU\"},{\"address\":84,\"name\":\"NU\"},{\"address\":85,\"name\":\"NU\"},{\"address\":86,\"name\":\"NU\"},{\"address\":87,\"name\":\"NU\"},{\"address\":88,\"name\":\"START BUTTON\"}]"
+        },
+        "solenoid-test": {
+          "limitation": "A name and a pulse do not prove that a load is fitted, nor where it is. The test skips 9 and 11, which T.14 uses.",
+          "note": "T.4 SOLENOID TEST, the public output that pulses with each name and wire pair: [{\"address\":1,\"name\":\"LEFT LOCK\",\"wires\":[\"Violet-Brown\",\"Violet-Yellow\"]},{\"address\":2,\"name\":\"ISLAND-LOCK\",\"wires\":[\"Violet-Red\",\"Violet-Yellow\"]},{\"address\":3,\"name\":\"OUTHOLE\",\"wires\":[\"Violet-Orange\",\"Violet-Yellow\"]},{\"address\":4,\"name\":\"BALL-POPPER\",\"wires\":[\"Violet-Yellow\",\"Violet-Yellow\"]},{\"address\":5,\"name\":\"R-SLING\",\"wires\":[\"Violet-Green\",\"Violet-Yellow\"]},{\"address\":6,\"name\":\"L-SLING\",\"wires\":[\"Violet-Blue\",\"Violet-Yellow\"]},{\"address\":7,\"name\":\"KNOCKER\",\"wires\":[\"Violet-Black\",\"Violet-Yellow\"]},{\"address\":8,\"name\":\"KICK-BACK\",\"wires\":[\"Violet-Gray\",\"Violet-Yellow\"]},{\"address\":10,\"name\":\"TROUGH\",\"wires\":[\"Brown-Red\",\"Violet-Orange\"]},{\"address\":12,\"name\":\"ISLAND LIGHT\",\"wires\":[\"Brown-Yellow\",\"Violet-Orange\"]},{\"address\":13,\"name\":\"L-JET\",\"wires\":[\"Brown-Green\",\"Violet-Orange\"]},{\"address\":14,\"name\":\"R-JET\",\"wires\":[\"Brown-Blue\",\"Violet-Orange\"]},{\"address\":15,\"name\":\"B-JET\",\"wires\":[\"Brown-Violet\",\"Violet-Orange\"]},{\"address\":16,\"name\":\"TOP-EJECT\",\"wires\":[\"Brown-Gray\",\"Violet-Orange\"]},{\"address\":23,\"name\":\"RAMP-UP\",\"wires\":[\"Blue-Violet\",\"Violet-Green\"]},{\"address\":24,\"name\":\"RAMP-DOWN\",\"wires\":[\"Blue-Gray\",\"Violet-Green\"]}]"
+        },
+        "switch-edges": {
+          "limitation": "Public 24, 76 and 77 show their names when they go to 0. 11 and 12 are rewritten from the flipper column, so 112 and 114 reach them. A name does not prove that a switch is fitted.",
+          "note": "T.1 SWITCH EDGES, the name and wires that each public switch shows when it closes; null means that no name appeared: [{\"address\":11,\"name\":null,\"wires\":[\"White-Brown\",\"Green-Brown\"]},{\"address\":12,\"name\":null,\"wires\":[\"White-Red\",\"Green-Brown\"]},{\"address\":13,\"name\":\"START BUTTON\",\"wires\":[\"White-Orange\",\"Green-Brown\"]},{\"address\":14,\"name\":\"PLUMB BOB TILT\",\"wires\":[\"White-Yellow\",\"Green-Brown\"]},{\"address\":15,\"name\":\"NOT USED\",\"wires\":[\"White-Green\",\"Green-Brown\"]},{\"address\":16,\"name\":\"TROUGH LEFT\",\"wires\":[\"White-Blue\",\"Green-Brown\"]},{\"address\":17,\"name\":\"TROUGH RIGHT\",\"wires\":[\"White-Violet\",\"Green-Brown\"]},{\"address\":18,\"name\":\"OUTHOLE\",\"wires\":[\"White-Gray\",\"Green-Brown\"]},{\"address\":21,\"name\":\"SLAM TILT\",\"wires\":[\"White-Brown\",\"Green-Red\"]},{\"address\":22,\"name\":\"COIN DOOR CLOSED\",\"wires\":[\"White-Red\",\"Green-Red\"]},{\"address\":23,\"name\":\"TICKET OPTO.\",\"wires\":[\"White-Orange\",\"Green-Red\"]},{\"address\":24,\"name\":\"ALWAYS CLOSED\",\"wires\":[\"White-Yellow\",\"Green-Red\"]},{\"address\":25,\"name\":\"LEFT OUT LANE\",\"wires\":[\"White-Green\",\"Green-Red\"]},{\"address\":26,\"name\":\"LEFT RETURN LN\",\"wires\":[\"White-Blue\",\"Green-Red\"]},{\"address\":27,\"name\":\"RIGHT RETURN LN\",\"wires\":[\"White-Violet\",\"Green-Red\"]},{\"address\":28,\"name\":\"RIGHT OUT LANE\",\"wires\":[\"White-Gray\",\"Green-Red\"]},{\"address\":31,\"name\":\"PAYOFF MID. LEFT\",\"wires\":[\"White-Brown\",\"Green-Orange\"]},{\"address\":32,\"name\":\"RIGHT 10PT\",\"wires\":[\"White-Red\",\"Green-Orange\"]},{\"address\":33,\"name\":\"LEFT LOCK\",\"wires\":[\"White-Orange\",\"Green-Orange\"]},{\"address\":34,\"name\":\"NOT USED\",\"wires\":[\"White-Yellow\",\"Green-Orange\"]},{\"address\":35,\"name\":\"LEFT STAND UP\",\"wires\":[\"White-Green\",\"Green-Orange\"]},{\"address\":36,\"name\":\"LEFT BANK LEFT\",\"wires\":[\"White-Blue\",\"Green-Orange\"]},{\"address\":37,\"name\":\"LEFT BANK MIDDLE\",\"wires\":[\"White-Violet\",\"Green-Orange\"]},{\"address\":38,\"name\":\"LEFT BANK RIGHT\",\"wires\":[\"White-Gray\",\"Green-Orange\"]},{\"address\":41,\"name\":\"LEFT JET\",\"wires\":[\"White-Brown\",\"Green-Yellow\"]},{\"address\":42,\"name\":\"RIGHT JET\",\"wires\":[\"White-Red\",\"Green-Yellow\"]},{\"address\":43,\"name\":\"BOTTOM JET\",\"wires\":[\"White-Orange\",\"Green-Yellow\"]},{\"address\":44,\"name\":\"LEFT SLING\",\"wires\":[\"White-Yellow\",\"Green-Yellow\"]},{\"address\":45,\"name\":\"RIGHT SLING\",\"wires\":[\"White-Green\",\"Green-Yellow\"]},{\"address\":46,\"name\":\"RIGHT BANK LEFT\",\"wires\":[\"White-Blue\",\"Green-Yellow\"]},{\"address\":47,\"name\":\"RIGHT BANK MID.\",\"wires\":[\"White-Violet\",\"Green-Yellow\"]},{\"address\":48,\"name\":\"RIGHT BANK RIGHT\",\"wires\":[\"White-Gray\",\"Green-Yellow\"]},{\"address\":51,\"name\":\"LAGOON - N\",\"wires\":[\"White-Brown\",\"Green-Black\"]},{\"address\":52,\"name\":\"LAGOON - O\",\"wires\":[\"White-Red\",\"Green-Black\"]},{\"address\":53,\"name\":\"LAGOON - O\",\"wires\":[\"White-Orange\",\"Green-Black\"]},{\"address\":54,\"name\":\"LAGOON - G\",\"wires\":[\"White-Yellow\",\"Green-Black\"]},{\"address\":55,\"name\":\"LAGOON - A\",\"wires\":[\"White-Green\",\"Green-Black\"]},{\"address\":56,\"name\":\"LAGOON - L\",\"wires\":[\"White-Blue\",\"Green-Black\"]},{\"address\":57,\"name\":\"RAMP-SUP\",\"wires\":[\"White-Violet\",\"Green-Black\"]},{\"address\":58,\"name\":\"JET 10PTS\",\"wires\":[\"White-Gray\",\"Green-Black\"]},{\"address\":61,\"name\":\"ISLAND ENTRANCE\",\"wires\":[\"White-Brown\",\"Green-Blue\"]},{\"address\":62,\"name\":\"RAMP STATUS\",\"wires\":[\"White-Red\",\"Green-Blue\"]},{\"address\":63,\"name\":\"LEFT LOOP\",\"wires\":[\"White-Orange\",\"Green-Blue\"]},{\"address\":64,\"name\":\"RIGHT LOOP\",\"wires\":[\"White-Yellow\",\"Green-Blue\"]},{\"address\":65,\"name\":\"S-TURN\",\"wires\":[\"White-Green\",\"Green-Blue\"]},{\"address\":66,\"name\":\"BALL POPPER\",\"wires\":[\"White-Blue\",\"Green-Blue\"]},{\"address\":67,\"name\":\"TOP EJECT\",\"wires\":[\"White-Violet\",\"Green-Blue\"]},{\"address\":68,\"name\":\"TOP RIGHT\",\"wires\":[\"White-Gray\",\"Green-Blue\"]},{\"address\":71,\"name\":\"PAYOFF TOP LEFT\",\"wires\":[\"White-Brown\",\"Green-Violet\"]},{\"address\":72,\"name\":\"PAYOFF TOP RITE\",\"wires\":[\"White-Red\",\"Green-Violet\"]},{\"address\":73,\"name\":\"PAYOFF BOT RITE\",\"wires\":[\"White-Orange\",\"Green-Violet\"]},{\"address\":74,\"name\":\"PAYOFF BOT. LEFT\",\"wires\":[\"White-Yellow\",\"Green-Violet\"]},{\"address\":75,\"name\":\"LOCK LANE\",\"wires\":[\"White-Green\",\"Green-Violet\"]},{\"address\":76,\"name\":\"WHEEL LOCK\",\"wires\":[\"White-Blue\",\"Green-Violet\"]},{\"address\":77,\"name\":\"WHEEL OPTO\",\"wires\":[\"White-Violet\",\"Green-Violet\"]},{\"address\":78,\"name\":\"SHOOTER\",\"wires\":[\"White-Gray\",\"Green-Violet\"]},{\"address\":81,\"name\":\"NOT USED\",\"wires\":[\"White-Brown\",\"Green-Gray\"]},{\"address\":82,\"name\":\"NOT USED\",\"wires\":[\"White-Red\",\"Green-Gray\"]},{\"address\":83,\"name\":\"TOP LEFT LOOP\",\"wires\":[\"White-Orange\",\"Green-Gray\"]},{\"address\":84,\"name\":\"TOP RIGHT LOOP\",\"wires\":[\"White-Yellow\",\"Green-Gray\"]},{\"address\":85,\"name\":\"NOT USED\",\"wires\":[\"White-Green\",\"Green-Gray\"]},{\"address\":86,\"name\":\"NOT USED\",\"wires\":[\"White-Blue\",\"Green-Gray\"]},{\"address\":87,\"name\":\"NOT USED\",\"wires\":[\"White-Violet\",\"Green-Gray\"]},{\"address\":88,\"name\":\"NOT USED\",\"wires\":[\"White-Gray\",\"Green-Gray\"]},{\"address\":111,\"name\":null,\"wires\":null},{\"address\":112,\"name\":\"RIGHT FLIPPER\",\"wires\":null,\"seen_as\":11},{\"address\":113,\"name\":null,\"wires\":null},{\"address\":114,\"name\":\"LEFT FLIPPER\",\"wires\":null,\"seen_as\":12},{\"address\":115,\"name\":null,\"wires\":null},{\"address\":116,\"name\":null,\"wires\":null},{\"address\":117,\"name\":null,\"wires\":null},{\"address\":118,\"name\":null,\"wires\":null}]"
+        },
+        "switch-levels": {
+          "limitation": "The grid shows what the ROM reads, not how a contact is built.",
+          "note": "The grid of T.2, which draws every closed switch as a ring. With public 76 and 77 at 0 the grid shows 24, 76 and 77 closed; public 76 at 1 opens 76 and public 77 at 1 opens 77. Public 112 closes 11 and public 114 closes 12."
+        }
+      },
+      "service_language": "English"
+    },
+    "raw_runs": [
+      {
+        "action_count": 152,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "switch-edges",
+        "nvram_initialization": "Empty state; the ROM restores its factory settings at power-on.",
+        "retained_from": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness/switch-edges-run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/gilligan-s-island-switch-edges.json",
+        "scenario_sha256": "c6c4c3bfd40370ee9f9e9c81a2ac7aa55df2cffcdb002093c7d95133698116fe",
+        "self_test_pulses": 5,
+        "sha256": "3cf487fb29322cd95c703bbdf498287f81f03a1c62e5757ecf7741ddb53df8f8",
+        "snapshot_count": 153,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118
+        ]
+      },
+      {
+        "action_count": 19,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "switch-levels",
+        "nvram_initialization": "Empty state; the ROM restores its factory settings at power-on.",
+        "retained_from": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness/switch-levels-run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/gilligan-s-island-switch-levels.json",
+        "scenario_sha256": "a3ae045abf272b820c1de29a786dbc250ba99198669f0c27335edea883a5bac5",
+        "self_test_pulses": 5,
+        "sha256": "6e611849c34e47e65c292836abfa27f2b32b3d715bd747a40537e082111293c4",
+        "snapshot_count": 20,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          11,
+          12,
+          22,
+          24,
+          76,
+          77,
+          112,
+          114
+        ]
+      },
+      {
+        "action_count": 101,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "solenoid-test",
+        "nvram_initialization": "Empty state; the ROM restores its factory settings at power-on.",
+        "retained_from": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness/solenoid-test-run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/gilligan-s-island-solenoid-test.json",
+        "scenario_sha256": "d392ffb4d8b6b9cc784b98ef36e9aa07420d4e45aef5c0255c2e7abb92678ebf",
+        "self_test_pulses": 5,
+        "sha256": "16eaaf69d8a90f3996bda0b0e1b270a0200d9a4914fbb3b8934fd4c53e1eb6ce",
+        "snapshot_count": 102,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22,
+          24
+        ]
+      },
+      {
+        "action_count": 92,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "flasher-test",
+        "nvram_initialization": "Empty state; the ROM restores its factory settings at power-on.",
+        "retained_from": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness/flasher-test-run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/gilligan-s-island-flasher-test.json",
+        "scenario_sha256": "aa1016d7c249716fe64c1b8fc5fd6b6074b6b00eec38d7b03478819609c12cd4",
+        "self_test_pulses": 5,
+        "sha256": "0b9d4be311ffa96d8ccec1d10d112cd2a55a8f969316d71e2d8d6a156eb0aa14",
+        "snapshot_count": 93,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22,
+          24
+        ]
+      },
+      {
+        "action_count": 114,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "gi-test",
+        "nvram_initialization": "Empty state; the ROM restores its factory settings at power-on.",
+        "retained_from": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness/gi-test-run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/gilligan-s-island-gi-test.json",
+        "scenario_sha256": "e4674a14348b56708f5eae2945c15d221b2af7f64622c41ce7caa4626bfbd748",
+        "self_test_pulses": 6,
+        "sha256": "0e24081d8036d018604d3b05cef5f3e9f0b5df4834921189a263d1c3087a203f",
+        "snapshot_count": 115,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22,
+          24
+        ]
+      },
+      {
+        "action_count": 50,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "gi-information",
+        "nvram_initialization": "Empty state; the ROM restores its factory settings at power-on.",
+        "retained_from": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness/gi-information-run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/gilligan-s-island-gi-information.json",
+        "scenario_sha256": "15323a7dfae7f1b8f0e6b08639084449f816f3442b78d0f96e0d00828802fb14",
+        "self_test_pulses": 6,
+        "sha256": "c2bdc680b528972b449cc8e4300ccff7cfef78c48004e6496c24a2054d3d9943",
+        "snapshot_count": 51,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          13,
+          22,
+          24
+        ]
+      },
+      {
+        "action_count": 275,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "single-lamps",
+        "nvram_initialization": "Empty state; the ROM restores its factory settings at power-on.",
+        "retained_from": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness/single-lamps-run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/gilligan-s-island-single-lamps.json",
+        "scenario_sha256": "5c2f2511aa13792a4709a916c7422b7244ba3b51124d550640f04f8956da800a",
+        "self_test_pulses": 5,
+        "sha256": "e741d575cc97ce30ea548bb03fe27e64e6d0a5b9506669f705794af1274f3933",
+        "snapshot_count": 276,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22,
+          24
+        ]
+      },
+      {
+        "action_count": 160,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "motor-test",
+        "nvram_initialization": "Empty state; the ROM restores its factory settings at power-on.",
+        "retained_from": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness/motor-test-run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/gilligan-s-island-motor-test.json",
+        "scenario_sha256": "3bea4f47c9fc78f9680a8fe7eb69c17c52755870c2839afb0390e79d4fbe67d7",
+        "self_test_pulses": 4,
+        "sha256": "a9237d9ddd498711c65628e9f09c16314ff7b6043ecdb396c42dea3049b98dfb",
+        "snapshot_count": 161,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22,
+          24,
+          61,
+          62,
+          76,
+          77
+        ]
+      },
+      {
+        "action_count": 31,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          },
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 17
+          },
+          {
+            "state": 1,
+            "switch": 76
+          },
+          {
+            "state": 0,
+            "switch": 77
+          }
+        ],
+        "name": "island-homing",
+        "nvram_initialization": "Empty state; the ROM restores its factory settings at power-on.",
+        "retained_from": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness/island-homing-run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/gilligan-s-island-island-homing.json",
+        "scenario_sha256": "832344de0278224cf0ea9b6f4fce3c2ee0aafde56aafc83fa1f3843e701f0d9e",
+        "self_test_pulses": 0,
+        "sha256": "313f26c2087d98ecc347c41eba8b829b386be3b7e334000066f380ff6b8a58c9",
+        "snapshot_count": 32,
+        "watch_switches": [
+          5,
+          16,
+          17,
+          22,
+          24,
+          61,
+          62,
+          76,
+          77
+        ]
+      },
+      {
+        "action_count": 4,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          },
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 17
+          },
+          {
+            "state": 1,
+            "switch": 76
+          },
+          {
+            "state": 0,
+            "switch": 77
+          }
+        ],
+        "name": "island-lock-stuck",
+        "nvram_initialization": "Empty state; the ROM restores its factory settings at power-on.",
+        "retained_from": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness/island-lock-stuck-run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/gilligan-s-island-island-lock-stuck.json",
+        "scenario_sha256": "15c7c547efa99c892430cd68f6b009c9cc26da3ee49251bc6042454b4a19305d",
+        "self_test_pulses": 0,
+        "sha256": "4cadec610c5a810fc18626ce3d38346a0b805a872c6f37f4a6583eaf5133aec5",
+        "snapshot_count": 5,
+        "watch_switches": [
+          5,
+          16,
+          17,
+          22,
+          24,
+          61,
+          62,
+          76,
+          77
+        ]
+      },
+      {
+        "action_count": 26,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 17
+          },
+          {
+            "state": 1,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "flippers-in-play",
+        "nvram_initialization": "Empty state; the ROM restores its factory settings at power-on.",
+        "retained_from": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness/flippers-in-play-run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/gilligan-s-island-flippers-in-play.json",
+        "scenario_sha256": "216c9b4358088835e712ccda1720598e1995d9d588dba420232abc6d59521fb1",
+        "self_test_pulses": 0,
+        "sha256": "86855bdf8406434209cdfc77f63e1f27b27f996ac99405ec0310cf763c97ec3a",
+        "snapshot_count": 33,
+        "watch_switches": [
+          1,
+          5,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          31,
+          32,
+          33,
+          35,
+          36,
+          37,
+          38,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          83,
+          84,
+          112,
+          114
+        ]
+      },
+      {
+        "action_count": 78,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 17
+          },
+          {
+            "state": 1,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "ball-in-play",
+        "nvram_initialization": "Empty state; the ROM restores its factory settings at power-on.",
+        "retained_from": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness/ball-in-play-run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/gilligan-s-island-ball-in-play.json",
+        "scenario_sha256": "04c955b8b619c9b6f2c2f5994edbc7b66358a1d40a1fb8fd9ca6b889b5c7f241",
+        "self_test_pulses": 0,
+        "sha256": "7adc7ce9c9118175af73d78fc858909bad49a8f10861b98da576753ca40564e9",
+        "snapshot_count": 79,
+        "watch_switches": [
+          1,
+          5,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          31,
+          32,
+          33,
+          35,
+          36,
+          37,
+          38,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          83,
+          84,
+          112,
+          114
+        ]
+      },
+      {
+        "action_count": 67,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 17
+          },
+          {
+            "state": 1,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "lava-seltzer",
+        "nvram_initialization": "Empty state; the ROM restores its factory settings at power-on.",
+        "retained_from": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness/lava-seltzer-run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/gilligan-s-island-lava-seltzer.json",
+        "scenario_sha256": "ad64b12559ae1ef939cdb150211456a5b5c7821a62eae78849316f50fc067a7b",
+        "self_test_pulses": 0,
+        "sha256": "01ec5e8b651715c8c440f76e7d53e967bec078dd84fddee4e3eeccff8cd87a7b",
+        "snapshot_count": 68,
+        "watch_switches": [
+          1,
+          5,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          31,
+          32,
+          33,
+          35,
+          36,
+          37,
+          38,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          83,
+          84,
+          112,
+          114
+        ]
+      },
+      {
+        "action_count": 67,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 17
+          },
+          {
+            "state": 1,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          }
+        ],
+        "name": "lava-seltzer-other-exit",
+        "nvram_initialization": "Empty state; the ROM restores its factory settings at power-on.",
+        "retained_from": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness/lava-seltzer-other-exit-run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/gilligan-s-island-lava-seltzer-other-exit.json",
+        "scenario_sha256": "417132e3e29fbb7f6651b38a7f4f98d2087b1b4f3e5be2d36e39aa421df331bd",
+        "self_test_pulses": 0,
+        "sha256": "6390266807f1cf1a6cba748ed20bbc2bfdc3423a8c543f2fd471fe42760f3639",
+        "snapshot_count": 68,
+        "watch_switches": [
+          1,
+          5,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          31,
+          32,
+          33,
+          35,
+          36,
+          37,
+          38,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          83,
+          84,
+          112,
+          114
+        ]
+      }
+    ],
+    "rom_archive_sha256": "2ee2fe74b0be545e4cb7af1d56b11a018f604eb609d049ed75bca8ca96ebb042"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and a ROM set from the owner's library; ROM bytes and NVRAM remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "SHA-256 of canonical manifest.json bytes with one LF; tools/build_external_evidence_manifest.py lists every file recursively except root manifest.json and manifest.sha256, sorted by case-sensitive POSIX path.",
+    "path": "external:pinmame-review-artifacts/gilligan-s-island-1991/harness",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "62dbed5869845c30f5ae8fdad6cf747e6323abf4b6f129b60e039526565723ee"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

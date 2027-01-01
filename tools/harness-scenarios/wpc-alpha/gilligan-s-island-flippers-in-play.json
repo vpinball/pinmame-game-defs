@@ -1,0 +1,270 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 20.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "Escape out of the fresh-NVRAM loop",
+      "settle_s": 25.0,
+      "switch": 5,
+      "type": "pulse"
+    },
+    {
+      "label": "attract mode",
+      "seconds": 5.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 400,
+      "label": "right flipper button in attract mode",
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "switch": 112,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 400,
+      "label": "left flipper button in attract mode",
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "switch": 114,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 1",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 2",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 3",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 4",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "start button",
+      "settle_s": 0.2,
+      "switch": 13,
+      "type": "pulse"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        10
+      ],
+      "channel": "solenoid",
+      "label": "trough coil fires for the first ball",
+      "timeout_s": 60.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "first ball leaves the trough",
+      "settle_s": 0.3,
+      "state": 0,
+      "switch": 16,
+      "type": "set_switch"
+    },
+    {
+      "label": "first ball in the shooter lane 78",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 78,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 400,
+      "label": "right flipper button in play",
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "switch": 112,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 400,
+      "label": "left flipper button in play",
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "switch": 114,
+      "type": "pulse"
+    },
+    {
+      "label": "ball plunged",
+      "settle_s": 0.5,
+      "state": 0,
+      "switch": 78,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 150,
+      "label": "top right lane 68",
+      "settle_s": 1.0,
+      "switch": 68,
+      "type": "pulse"
+    },
+    {
+      "label": "matrix switch 11 closed directly in play",
+      "settle_s": 1.0,
+      "state": 1,
+      "switch": 11,
+      "type": "set_switch"
+    },
+    {
+      "label": "matrix switch 11 opened",
+      "settle_s": 0.5,
+      "state": 0,
+      "switch": 11,
+      "type": "set_switch"
+    },
+    {
+      "label": "matrix switch 12 closed directly in play",
+      "settle_s": 1.0,
+      "state": 1,
+      "switch": 12,
+      "type": "set_switch"
+    },
+    {
+      "label": "matrix switch 12 opened",
+      "settle_s": 0.5,
+      "state": 0,
+      "switch": 12,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 100,
+      "label": "plumb-bob tilt 1",
+      "settle_s": 2.0,
+      "switch": 14,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 100,
+      "label": "plumb-bob tilt 2",
+      "settle_s": 2.0,
+      "switch": 14,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 100,
+      "label": "plumb-bob tilt 3",
+      "settle_s": 2.0,
+      "switch": 14,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 400,
+      "label": "right flipper button after the tilt",
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "switch": 112,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 400,
+      "label": "left flipper button after the tilt",
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "switch": 114,
+      "type": "pulse"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 16
+    },
+    {
+      "state": 1,
+      "switch": 17
+    },
+    {
+      "state": 1,
+      "switch": 22
+    },
+    {
+      "state": 1,
+      "switch": 24
+    }
+  ],
+  "notes": "Boot the Gilligan's Island L-9 ROM from an empty NVRAM with the coin door closed (public 22 set) and two balls in the trough (16 and 17 set). PinMAME's built-in ramp and island mechanisms are enabled. Compare what the ROM and PinMAME publish for the flippers: press both cabinet buttons (112 right, 114 left) in attract mode, start a game, serve the ball (16 released when the trough coil 10 fires, then the shooter lane 78), press both buttons in play, write the matrix inputs 11 and 12 directly, tilt the game with three plumb-bob pulses (14) and press both buttons again.",
+  "version": 1,
+  "watch_switches": [
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    35,
+    36,
+    37,
+    38,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    83,
+    84,
+    112,
+    114
+  ]
+}
