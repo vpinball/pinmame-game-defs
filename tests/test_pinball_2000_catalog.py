@@ -140,6 +140,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Jokerz! moved from partial to author_ready.
 		# Police Force moved from partial to author_ready.
 		# Time Machine (Data East) moved from partial to author_ready.
+		# Mr. & Mrs. Pac-Man moved from partial to author_ready.
 		self.assertEqual(
 			{
 				# World Poker Tour's promotion moves one more.
@@ -151,7 +152,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Jokerz! moved from partial to author_ready.
 				# Genesis moved from partial to author_ready.
 				# Banzai Run moved from partial to author_ready.
-				"author_ready_count": 121,
+				"author_ready_count": 122,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
@@ -159,7 +160,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 				# World Poker Tour's likewise.
 				# Genesis moved from partial to author_ready.
 				# Banzai Run moved from partial to author_ready.
-				"partial_count": 698,
+				"partial_count": 697,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

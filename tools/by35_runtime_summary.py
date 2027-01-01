@@ -4,8 +4,9 @@
 The raw traces stay outside the repository.  A claims seed names every run with its driver, its
 scenario and its SHA-256, and states what the run must show: the solenoid test's pairing of printed
 and public numbers, the switch test's displayed numbers, and, step by step, the coils a closure
-fired, the lamps it lit or put out and the score it led to.  A run that differs from its digest or
-does not show a claim stops the build.  The seed's notes are the prose for those claims.
+fired, the lamps it lit or put out, the score it led to and what the other displays showed after
+it.  A run that differs from its digest or does not show a claim stops the build.  The seed's notes
+are the prose for those claims.
 
     python tools/by35_runtime_summary.py --seed tools/seeds/bally/<game>-runtime.json --runs <runs> [--check]
 """
@@ -54,11 +55,17 @@ def coils_on(run: dict[str, Any], start: float = 0.0, end: float = float("inf"))
     return [e["number"] for e in run["events"] if e["event"] == "solenoid" and e["state"] == 1 and start <= e["time_s"] < end]
 
 
+def solenoid_test_start(run: dict[str, Any], shown: list[tuple[float, str]]) -> float | None:
+    """When 01 first shows after the last press of the self-test button; a score display can show 01 before the test."""
+    pressed = max((e["time_s"] for e in run["events"] if e["event"] == "switch" and e["number"] == SELF_TEST and e["state"] == 1), default=0.0)
+    return next((time for time, text in shown if text == "01" and time >= pressed), None)
+
+
 def solenoid_test(run: dict[str, Any]) -> list[tuple[int, int]]:
     """(displayed number, public number) for the first full cycle; every later cycle must repeat it."""
     shown = readings(run)
     times = [time for time, _ in shown]
-    first = next((time for time, text in shown if text == "01"), None)
+    first = solenoid_test_start(run, shown)
     _require(first is not None, "the solenoid test never showed 01")
     pulses = [(e["time_s"], e["number"]) for e in run["events"] if e["event"] == "solenoid" and e["state"] == 1 and e["time_s"] >= first - 0.25]
     pairs: list[tuple[int, int]] = []
@@ -78,7 +85,7 @@ def relay_numbers(run: dict[str, Any], lamp: int) -> list[int]:
     """Displayed numbers of the solenoid test that fired while the lamp output held the solenoid expander's relay."""
     shown = readings(run)
     times = [time for time, _ in shown]
-    first = next(time for time, text in shown if text == "01")
+    first = solenoid_test_start(run, shown)
     texts = {shown[bisect.bisect_right(times, e["time_s"] + 0.25) - 1][1] for e in run["events"]
              if e["event"] == "solenoid" and e["state"] == 1 and e["time_s"] >= first - 0.25 and lamp in lit_at(run, e["time_s"])}
     return sorted(int(text) for text in texts)
@@ -135,6 +142,9 @@ def check_step(name: str, run: dict[str, Any], claim: dict[str, Any]) -> None:
     changes = [e["number"] for e in run["events"] if e["event"] == "lamp" and start <= e["time_s"] < end]
     _require(all(changes.count(number) >= 3 for number in claim.get("flashing", [])), f"{name}: {label!r} did not flash {claim.get('flashing')}")
     _require(not set(claim.get("unchanged", [])) & set(changes), f"{name}: {label!r} changed one of {claim.get('unchanged')}")
+    for index, text in claim.get("displays", {}).items():
+        shown = [reading for time, reading in readings(run, int(index)) if time < end]
+        _require(bool(shown) and shown[-1] == text, f"{name}: {label!r} left display {index} at {shown[-1:]}, not {text}")
     for time_from, time_to, key in ((0.0, start, "score_before"), (start, end, "score")):
         if key in claim:
             shown = [text for time, text in readings(run) if time_from <= time < time_to]

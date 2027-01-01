@@ -94,6 +94,10 @@ GAMES = {
 		# the archive names them as rev. 4 does, but they carry the CRC32 values of rev. 5
 		"vectorb": (("vectoru2.732", 0x6B2CBD42), ("vectoru6.732", 0xFE504D05)),
 	},
+	"mr-mrs-pac-man-1982": {
+		"m_mpac": (("872-04_2.732", 0x5E542882), ("720-53_6.732", 0xC2E92F80)),
+		"m_mpaca": (("872-04_2.732", 0x5E542882), ("7536fn.u6", 0x5C892AF6)),
+	},
 }
 # Other revisions that a ROM archive holds under a driver's name: game -> name in the result -> (archive, members with their
 # own CRC32). They say nothing certain about the pinned set; they show whether its author kept the loop.
