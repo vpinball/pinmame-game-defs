@@ -207,7 +207,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 255 | Star Wars Episode I | `williams.star-wars-episode-i.1999` | 88% |
 | 256 | Genie | `gottlieb.genie.1979` | 13% |
 | 258 | The Simpsons | `data-east.the-simpsons.1990` | 19% |
-| 259 | Bobby Orr's Power Play | `bally.bobby-orr-s-power-play.1977` | 13% |
+| 259 | Bobby Orr's Power Play | `bally.bobby-orr-s-power-play.1977` | 100% |
 | 260 | Silverball Mania | `bally.silverball-mania.1978` | 100% |
 | 261 | South Park | `sega.south-park.1999` | 94% |
 | 261 | CSI: Crime Scene Investigation | `stern.csi-crime-scene-investigation.2008` | 19% |

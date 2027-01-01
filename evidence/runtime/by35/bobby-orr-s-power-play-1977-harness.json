@@ -1,0 +1,2357 @@
+{
+  "driver_ids": [
+    "pwerplab",
+    "pwerplay"
+  ],
+  "extractor": {
+    "id": "tools/by35_runtime_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.bobby-orr-s-power-play.1977"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game <driver> --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/by35/<scenario>.json --output <external-run.json>. ROM archives of the other drivers, SHA-256: pwerplab ac295ed566aaa7d495e19da7d93db13a20aedfe232741c882846b1bea4ec1bb5. Every closure is a host stimulus. The claims each run is checked against are in tools/seeds/bally/bobby-orr-s-power-play-1977-runtime.json (SHA-256 f558fb2efabd0f0f9a793c217e9371174257a64a5d60fa48e1bbb8ac2b4d044c).",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "pwerplay",
+    "observations": {
+      "display_indices_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "lamp_decoder_holes_not_seen": [
+        16,
+        32,
+        48,
+        64
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 10 coin chute I",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 10 coin chute I again",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 6 credit button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            5,
+            7,
+            13,
+            15,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 37 left slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 36 right slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 40 left thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 39 right thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 38 bottom thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 2 50-point rebound",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 3 drop target rebound",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 40 left thumper bumper after the multiple scores",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 38 bottom thumper bumper after the multiple scores",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 33 top rollover button or center target",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 25 post-down rollover button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 33 top rollover button or center target again",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 1 flipper feeder lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            26
+          ],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 26 center rollover button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 30 left alley rollover button, top",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 35 left alley rollover button, center",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 5 left alley rollover button, bottom",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 29 right alley rollover button, top",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 34 right alley rollover button, center",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 4 right alley rollover button, bottom",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 28 left outlane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 27 right outlane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 32 ball in the top saucer",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 32 ball leaves the top saucer",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 31 unassigned position 31",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 12 unassigned position 12",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 84 left flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 84 left flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 82 right flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 82 right flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 33 center target before the drain",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 8 ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            4,
+            7,
+            13,
+            15,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 8 ball 2 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 33 center target on ball 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 7 tilt",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 82 right flipper button held after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 82 right flipper button released after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 36 right slingshot after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 8 tilted ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            7,
+            13,
+            15,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "pwerplay-gameplay: public 16 slam",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 10 coin chute I",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 10 coin chute I again",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 6 credit button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            5,
+            7,
+            13,
+            15,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 24 left drop target A (top) down, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 23 left drop target B down, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 22 left drop target C down, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 21 left drop target D (bottom) down, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            4,
+            13,
+            15
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 24 left drop target A (top) raised, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 23 left drop target B raised, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 22 left drop target C raised, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 21 left drop target D (bottom) raised, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 20 right drop target A (top) down, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 19 right drop target B down, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 18 right drop target C down, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 17 right drop target D (bottom) down, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            4,
+            13,
+            15
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 20 right drop target A (top) raised, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 19 right drop target B raised, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 18 right drop target C raised, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 17 right drop target D (bottom) raised, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 24 left drop target A (top) down, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 23 left drop target B down, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 22 left drop target C down, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 21 left drop target D (bottom) down, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            4,
+            13,
+            15
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 24 left drop target A (top) raised, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 23 left drop target B raised, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 22 left drop target C raised, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 21 left drop target D (bottom) raised, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 20 right drop target A (top) down, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 19 right drop target B down, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 18 right drop target C down, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 17 right drop target D (bottom) down, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            4,
+            5,
+            13,
+            15
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 20 right drop target A (top) raised, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 19 right drop target B raised, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 18 right drop target C raised, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 17 right drop target D (bottom) raised, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 24 left drop target A (top) down, bank round 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 23 left drop target B down, bank round 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 22 left drop target C down, bank round 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 21 left drop target D (bottom) down, bank round 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            4,
+            5,
+            13,
+            15
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 24 left drop target A (top) raised, bank round 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 23 left drop target B raised, bank round 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 22 left drop target C raised, bank round 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 21 left drop target D (bottom) raised, bank round 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 20 right drop target A (top) down, bank round 6",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 19 right drop target B down, bank round 6",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 18 right drop target C down, bank round 6",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 17 right drop target D (bottom) down, bank round 6",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            4,
+            5,
+            13,
+            15
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 20 right drop target A (top) raised, bank round 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 19 right drop target B raised, bank round 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 18 right drop target C raised, bank round 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 17 right drop target D (bottom) raised, bank round 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 8 ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            4,
+            7,
+            13,
+            15,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 8 next ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "pwerplay-drop-targets: public 8 next ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            7,
+            13,
+            15
+          ]
+        }
+      ],
+      "physical_service_solenoid_to_public": {
+        "1": 7,
+        "10": 10,
+        "11": 11,
+        "12": 13,
+        "13": 15,
+        "14": 12,
+        "15": 14,
+        "16": 17,
+        "17": 18,
+        "18": 19,
+        "2": 6,
+        "3": 8,
+        "4": 1,
+        "5": 2,
+        "6": 3,
+        "7": 4,
+        "8": 5,
+        "9": 9
+      },
+      "runs": {
+        "pwerplab-bonus": {
+          "note": "The same scenario on the 2008 free-play set. Thirty presses of the center rollover button 26, 1,000 each. The bonus lamps step 1, 17, 33, 49, 2, 18, 34, 50, 3, 19 for 1,000 to 10,000, then 19 stays lit under 1 to 3 for 11,000 to 19,000, 35 alone shows 20,000 and 35 with 1 to 3 the values to 29,000, where the count stops. A ball that drains before it has scored is served again on the same ball. The game's end drops 19, lights 45 and 27 and shows the match number."
+        },
+        "pwerplab-drop-targets": {
+          "note": "The same scenario on the 2008 free-play set. Six banks knocked down, left and right in turn. Each target scores 300, the last one of a bank another 3,000, three bonus steps and the pulse of both bank resets, 13 and 15. The award follows the lamps 5, 21, 37, 53, 6: 2X with 57, 3X with 41, 5X with 25, and then 50,000 points each time, where the option switches S31 and S32 stood at PinMAME's defaults, both off, which the manual calls novelty. The fourth bank lights the special lamp 6, which stays lit. The drain pays 19,000 five times."
+        },
+        "pwerplab-four-players": {
+          "note": "The same scenario on the 2008 free-play set. Eight coins on 10 stop at five credits, and at the limit the coin lockout 18 drops for each coin. Four presses of the credit button light 14, 30, 46 and 62 in turn. The players' lamps follow as 15, 31, 47 and 63. Coin chute III 9 then adds one credit and chute II 11 two."
+        },
+        "pwerplab-gameplay": {
+          "note": "The same scenario on the 2008 free-play set. Two coins on 10, one of which rings the extra chime once and the other twice, and the credit button 6 with the ball held on the outhole 8: the start pulses 1, 13, 15, 5 and 7 and raises 19. In play the slingshots 37 and 36 fire 12 and 14 for 10 points, the thumper bumpers 40, 39 and 38 fire 9, 10 and 11, the upper two for 100 and the bottom one for 1,000 while lamp 58 is lit and 42 is not. The rebound 2 scores 50 and the rebounds 3 score 10. The top button or center target 33 raises the post (17) with lamp 26, scores 300, advances the bonus and exchanges 42 and 58. The button 25 and the feeder lanes 1 lower it (1) and put 26 out. The center rollover button 26 scores 1,000 and the outlanes 28 and 27 score 1,000 each. The six alley buttons 30, 35, 5, 29, 34 and 4 score 100 each and move no bonus lamp while their own lamps are dark. The saucer 32 scores 3,000, advances the bonus by three and fires 8. The unassigned positions 31 and 12 do nothing. Holding 84 raises 47 and 48, holding 82 raises 45 and 46. The drain 8 adds the bonus and then pulses 1, 13, 15 and 7. The tilt 7 pulses 1, drops 19, lights 61 and puts 26 out; the flipper button and a slingshot then do nothing. The slam 16 restarts the program, which repeats the power-on pulse of 17 to 20."
+        },
+        "pwerplab-saucer": {
+          "note": "The same scenario on the 2008 free-play set. Seven visits to the top saucer score 3,000, 6,000, 9,000, 12,000 and then 15,000 each time, and step the lamps 7, 23, 39, 55 and 8. Each visit advances the bonus by three and fires 8. The second visit, with the 6,000 lamp lit, lights the left alley lamps 52 and 36; the fourth, with the 12,000 lamp lit, lights the right alley lamps 20 and 4. An alley button scores 100 either way and advances the bonus only while its lamp is lit. With 15,000 lit the outlane specials 44 and 60 stay dark: S29 and S30 are off, which the manual calls do not lite."
+        },
+        "pwerplab-solenoid-test": {
+          "note": "The same scenario on the 2008 free-play set. Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 top hole saucer (8), 4 post down (1), 5 chime 10 (2), 6 chime 100 (3), 7 chime 1000 (4), 8 extra chime (5), 9 left (9), 10 right (10) and 11 bottom thumper bumper (11), 12 left (13) and 13 right drop target bank (15), 14 left (12) and 15 right slingshot (14), 16 post up (17), 17 coin lockout (18), 18 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, pulses the post-down coil (1), both bank resets (13, 15) and the saucer (8), raises 18 and plays a tune on the four chimes."
+        },
+        "pwerplab-switch-test": {
+          "note": "The same scenario on the 2008 free-play set. The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. It fires no coil."
+        },
+        "pwerplay-bonus": {
+          "note": "Thirty presses of the center rollover button 26, 1,000 each. The bonus lamps step 1, 17, 33, 49, 2, 18, 34, 50, 3, 19 for 1,000 to 10,000, then 19 stays lit under 1 to 3 for 11,000 to 19,000, 35 alone shows 20,000 and 35 with 1 to 3 the values to 29,000, where the count stops. A ball that drains before it has scored is served again on the same ball. The game's end drops 19, lights 45 and 27 and shows the match number."
+        },
+        "pwerplay-drop-targets": {
+          "note": "Six banks knocked down, left and right in turn. Each target scores 300, the last one of a bank another 3,000, three bonus steps and the pulse of both bank resets, 13 and 15. The award follows the lamps 5, 21, 37, 53, 6: 2X with 57, 3X with 41, 5X with 25, and then 50,000 points each time, where the option switches S31 and S32 stood at PinMAME's defaults, both off, which the manual calls novelty. The fourth bank lights the special lamp 6, which stays lit. The drain pays 19,000 five times."
+        },
+        "pwerplay-four-players": {
+          "note": "Eight coins on 10 stop at five credits, and at the limit the coin lockout 18 drops for each coin. Four presses of the credit button light 14, 30, 46 and 62 in turn. The players' lamps follow as 15, 31, 47 and 63. Coin chute III 9 then adds one credit and chute II 11 two."
+        },
+        "pwerplay-gameplay": {
+          "note": "Two coins on 10, one of which rings the extra chime once and the other twice, and the credit button 6 with the ball held on the outhole 8: the start pulses 1, 13, 15, 5 and 7 and raises 19. In play the slingshots 37 and 36 fire 12 and 14 for 10 points, the thumper bumpers 40, 39 and 38 fire 9, 10 and 11, the upper two for 100 and the bottom one for 1,000 while lamp 58 is lit and 42 is not. The rebound 2 scores 50 and the rebounds 3 score 10. The top button or center target 33 raises the post (17) with lamp 26, scores 300, advances the bonus and exchanges 42 and 58. The button 25 and the feeder lanes 1 lower it (1) and put 26 out. The center rollover button 26 scores 1,000 and the outlanes 28 and 27 score 1,000 each. The six alley buttons 30, 35, 5, 29, 34 and 4 score 100 each and move no bonus lamp while their own lamps are dark. The saucer 32 scores 3,000, advances the bonus by three and fires 8. The unassigned positions 31 and 12 do nothing. Holding 84 raises 47 and 48, holding 82 raises 45 and 46. The drain 8 adds the bonus and then pulses 1, 13, 15 and 7. The tilt 7 pulses 1, drops 19, lights 61 and puts 26 out; the flipper button and a slingshot then do nothing. The slam 16 restarts the program, which repeats the power-on pulse of 17 to 20."
+        },
+        "pwerplay-saucer": {
+          "note": "Seven visits to the top saucer score 3,000, 6,000, 9,000, 12,000 and then 15,000 each time, and step the lamps 7, 23, 39, 55 and 8. Each visit advances the bonus by three and fires 8. The second visit, with the 6,000 lamp lit, lights the left alley lamps 52 and 36; the fourth, with the 12,000 lamp lit, lights the right alley lamps 20 and 4. An alley button scores 100 either way and advances the bonus only while its lamp is lit. With 15,000 lit the outlane specials 44 and 60 stay dark: S29 and S30 are off, which the manual calls do not lite."
+        },
+        "pwerplay-solenoid-test": {
+          "note": "Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 top hole saucer (8), 4 post down (1), 5 chime 10 (2), 6 chime 100 (3), 7 chime 1000 (4), 8 extra chime (5), 9 left (9), 10 right (10) and 11 bottom thumper bumper (11), 12 left (13) and 13 right drop target bank (15), 14 left (12) and 15 right slingshot (14), 16 post up (17), 17 coin lockout (18), 18 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, pulses the post-down coil (1), both bank resets (13, 15) and the saucer (8), raises 18 and plays a tune on the four chimes."
+        },
+        "pwerplay-switch-test": {
+          "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. It fires no coil."
+        }
+      },
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 44,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "pwerplab-bonus",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness/pwerplab-bonus.json",
+        "scenario_path": "tools/harness-scenarios/by35/pwerplay-bonus.json",
+        "scenario_sha256": "aa19c77b2efe3491db241e3f018e0bcd1231391b23e85ed0b730a144ed2e5ee2",
+        "self_test_pulses": 0,
+        "sha256": "d1059c2645211d66cb2e16e0af583e8d752cb796bdeb674cd696413897410ddf",
+        "snapshot_count": 45,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          26,
+          36
+        ]
+      },
+      {
+        "action_count": 56,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "pwerplab-drop-targets",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness/pwerplab-drop-targets.json",
+        "scenario_path": "tools/harness-scenarios/by35/pwerplay-drop-targets.json",
+        "scenario_sha256": "c08a1c2f78eacc61728f33450ddea21ecb1369dfaca5179f3a774201e4dcae69",
+        "self_test_pulses": 0,
+        "sha256": "ee28fe8531ffa1d987c9de7556ee9cadf717b06d593e0f07a505a190916d14cb",
+        "snapshot_count": 57,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      },
+      {
+        "action_count": 27,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "pwerplab-four-players",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness/pwerplab-four-players.json",
+        "scenario_path": "tools/harness-scenarios/by35/pwerplay-four-players.json",
+        "scenario_sha256": "a0249f22aa1f107a3d438d3a01a97466d9ebd73d535b25c2b7c5ade49339bcd1",
+        "self_test_pulses": 0,
+        "sha256": "3ca15c89b490012f76bd1cf1632db4382ea7d20bc58f47aabed051b15a9722a3",
+        "snapshot_count": 28,
+        "watch_switches": [
+          6,
+          8,
+          9,
+          10,
+          11,
+          36
+        ]
+      },
+      {
+        "action_count": 45,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "pwerplab-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness/pwerplab-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/pwerplay-gameplay.json",
+        "scenario_sha256": "3b5eb5398a642a3150a3fb852c80252024ad225d1e3a8391d81aea7604597bf3",
+        "self_test_pulses": 0,
+        "sha256": "50640c40896999c26f121328fa010864c3419d329f825417928e1daebd28ea94",
+        "snapshot_count": 46,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          16,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 42,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "pwerplab-saucer",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness/pwerplab-saucer.json",
+        "scenario_path": "tools/harness-scenarios/by35/pwerplay-saucer.json",
+        "scenario_sha256": "e0634b3c39a5477156713301736908d9adc09d23f71430442dadf1b5d6b79a39",
+        "self_test_pulses": 0,
+        "sha256": "9068f18613c29e8842928f476510264d125853ca87e3429fa45a7c3cb8f153b7",
+        "snapshot_count": 43,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          27,
+          28,
+          29,
+          30,
+          32,
+          36,
+          37
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "pwerplab-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness/pwerplab-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/pwerplay-solenoid-test.json",
+        "scenario_sha256": "9d77eb04ee614bfdf650ce3a23bfed5d0be058556acf957ce37dbdbbe57680d4",
+        "self_test_pulses": 3,
+        "sha256": "81b893cf9ccddbbbf039a6394909baa0404091be719d72cf08afd9537af28f93",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 102,
+        "name": "pwerplab-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness/pwerplab-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/pwerplay-switch-test.json",
+        "scenario_sha256": "e4d732099ab38b9452482d8037f55c240b37a83722a7eda66115f7f292ef7f2b",
+        "self_test_pulses": 4,
+        "sha256": "f5b252b402eef8c770cbf12d077a72aed5569c33fcd9249339311225e08dc8df",
+        "snapshot_count": 103,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "action_count": 44,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "pwerplay-bonus",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness/pwerplay-bonus.json",
+        "scenario_path": "tools/harness-scenarios/by35/pwerplay-bonus.json",
+        "scenario_sha256": "aa19c77b2efe3491db241e3f018e0bcd1231391b23e85ed0b730a144ed2e5ee2",
+        "self_test_pulses": 0,
+        "sha256": "4a45a4b4c31be297ce26bc88a7ba8684b9cccc8fba00829f284b60b1629c5f9b",
+        "snapshot_count": 45,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          26,
+          36
+        ]
+      },
+      {
+        "action_count": 56,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "pwerplay-drop-targets",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness/pwerplay-drop-targets.json",
+        "scenario_path": "tools/harness-scenarios/by35/pwerplay-drop-targets.json",
+        "scenario_sha256": "c08a1c2f78eacc61728f33450ddea21ecb1369dfaca5179f3a774201e4dcae69",
+        "self_test_pulses": 0,
+        "sha256": "89a29d1f83c13c8c9d69046b4ae63e509700a0dd17c5b6c19b405d70cdffdcd5",
+        "snapshot_count": 57,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      },
+      {
+        "action_count": 27,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "pwerplay-four-players",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness/pwerplay-four-players.json",
+        "scenario_path": "tools/harness-scenarios/by35/pwerplay-four-players.json",
+        "scenario_sha256": "a0249f22aa1f107a3d438d3a01a97466d9ebd73d535b25c2b7c5ade49339bcd1",
+        "self_test_pulses": 0,
+        "sha256": "c9fe50750e9e53d331d854dc140dc3468b286edaf18e747a7981c6f9bfbb4ecb",
+        "snapshot_count": 28,
+        "watch_switches": [
+          6,
+          8,
+          9,
+          10,
+          11,
+          36
+        ]
+      },
+      {
+        "action_count": 45,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "pwerplay-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness/pwerplay-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/pwerplay-gameplay.json",
+        "scenario_sha256": "3b5eb5398a642a3150a3fb852c80252024ad225d1e3a8391d81aea7604597bf3",
+        "self_test_pulses": 0,
+        "sha256": "43957fba3776fdb825a84ff14019675b2b734152572bf9c5bc4eb663afff7b60",
+        "snapshot_count": 46,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          16,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 42,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "pwerplay-saucer",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness/pwerplay-saucer.json",
+        "scenario_path": "tools/harness-scenarios/by35/pwerplay-saucer.json",
+        "scenario_sha256": "e0634b3c39a5477156713301736908d9adc09d23f71430442dadf1b5d6b79a39",
+        "self_test_pulses": 0,
+        "sha256": "8df9493bc5cb10eeceab020ea4f17ae6873f15e8db5d96c84ece5a2fb058ef20",
+        "snapshot_count": 43,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          27,
+          28,
+          29,
+          30,
+          32,
+          36,
+          37
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "pwerplay-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness/pwerplay-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/pwerplay-solenoid-test.json",
+        "scenario_sha256": "9d77eb04ee614bfdf650ce3a23bfed5d0be058556acf957ce37dbdbbe57680d4",
+        "self_test_pulses": 3,
+        "sha256": "47b4b4cedee203108383cbd47a256dca212b11d8ef49a907e4adfe22d5d781d0",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 102,
+        "name": "pwerplay-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness/pwerplay-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/pwerplay-switch-test.json",
+        "scenario_sha256": "e4d732099ab38b9452482d8037f55c240b37a83722a7eda66115f7f292ef7f2b",
+        "self_test_pulses": 4,
+        "sha256": "ae477640cd21513fa629abe2eaf99f7ac9d918a0e83bcaf69e0e30c2270b5049",
+        "snapshot_count": 103,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      }
+    ],
+    "rom_archive_sha256": "1cabb142b7dae96eaa3297cf4a19bfede702e1021143abb157dd8f07dbabcee8"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is the SHA-256 of the directory's manifest.json, built by tools/build_external_evidence_manifest.py over every other file below source.path. Individual run hashes are in runtime.raw_runs.",
+    "path": "external:pinmame-review-artifacts/bobby-orr-s-power-play-1977/harness",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "55fca03e816601dc3d35f1f07a95017a4a90367a4786f4175856797246902a38"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}
