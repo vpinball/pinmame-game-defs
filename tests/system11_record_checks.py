@@ -23,7 +23,10 @@ import system11_spatial as spatial  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
 
-COIL_TEST = [number for step in range(1, 9) for number in (step, step + 24)] + list(range(9, 23))
+
+def coil_test(names: dict[int, tuple[str, ...]]) -> list[int]:
+	"""The addresses that a ROM's Coil Test pulses, in order: both loads of the switched pairs, then the single ones it names."""
+	return [number for step in range(1, 9) for number in (step, step + 24)] + [step for step in range(9, 23) if step in names]
 
 
 def load(path: Path) -> dict:
@@ -50,7 +53,9 @@ class System11RecordChecks:
 	@classmethod
 	def setUpClass(cls) -> None:
 		cls.where = {name: ROOT / path for name, path in curator.paths(cls.data).items()}
-		cls.definition = load(cls.where["author_ready"])
+		cls.partial = bool(getattr(cls.data, "UNPLACED", None) or getattr(cls.data, "UNSETTLED", None))
+		cls.record, cls.other = (cls.where[name] for name in (("partial", "author_ready") if cls.partial else ("author_ready", "partial")))
+		cls.definition = load(cls.record)
 		cls.report = load(cls.where["report"])
 		cls.runtime = {game: load(ROOT / item["evidence"]) for game, item in cls.data.RUNTIME["games"].items()}
 		cls.switches = {item["binding"]["device"]: item for item in cls.definition["inputs"] if item["binding"]["group"] == "pinmame.input.switch"}
@@ -71,13 +76,14 @@ class System11RecordChecks:
 
 	# ------------------------------------------------------------ record
 
-	def test_curator_reproduces_every_artifact_and_leaves_no_partial(self) -> None:
+	def test_curator_reproduces_every_artifact_and_leaves_no_second_record(self) -> None:
 		curator.check(self.data)
-		self.assertFalse(self.where["partial"].exists())
+		self.assertFalse(self.other.exists())
 
-	def test_definition_is_author_ready(self) -> None:
+	def test_coverage_states_what_is_missing(self) -> None:
 		self.assertEqual([], validate_machine(self.definition, ROOT))
-		self.assertEqual(("author_ready", []), (self.definition["coverage"]["status"], self.definition["coverage"]["missing"]))
+		expected = ("partial", ["spatial_placement"]) if self.partial else ("author_ready", [])
+		self.assertEqual(expected, (self.definition["coverage"]["status"], self.definition["coverage"]["missing"]))
 		self.assertEqual([], self.definition["conflicts"])
 
 	def test_drivers_are_the_catalog_s_clone_tree(self) -> None:
@@ -134,7 +140,7 @@ class System11RecordChecks:
 		for game, record in self.runtime.items():
 			observations = record["runtime"]["observations"]
 			named = observations["named_output_addresses"]
-			self.assertEqual(COIL_TEST, [number for name, number in named.items() if name.startswith("coil-")], game)
+			self.assertEqual(coil_test(self.data.ROM_COIL_NAMES), [number for name, number in named.items() if name.startswith("coil-")], game)
 			self.assertEqual(list(range(1, 65)), [number for name, number in named.items() if name.startswith("lamp-")], game)
 			levels = next(value["note"] for name, value in observations["runs"].items() if name.startswith("switch-levels"))
 			shown = dict(re.findall(r"(\d+) = (?: \| )?(.*?) \| [O0]6", levels))
@@ -172,19 +178,24 @@ class System11RecordChecks:
 	# ------------------------------------------------------------ placements
 
 	def test_placements_are_validated_unique_and_on_the_playfield(self) -> None:
-		identifiers = []
+		"""Every placement is validated except the ones that the data module lists as unsettled."""
+		identifiers, unsettled = [], set(getattr(self.data, "UNSETTLED", ()))
 		for device in self.definition["inputs"] + self.definition["outputs"]:
-			for placement in device["spatial"].get("placements", []):
+			for placement in device.get("spatial", {}).get("placements", []):
 				identifiers.append(placement["id"])
-				self.assertEqual("validated", placement["provenance"]["status"])
+				self.assertEqual("observed" if placement["id"] in unsettled else "validated", placement["provenance"]["status"], placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
 				self.assertIn("Position (see the spatial report)", device["physical"]["notes"])
 		self.assertEqual(len(identifiers), len(set(identifiers)))
+		self.assertLessEqual(unsettled, set(identifiers))
 
 	def test_every_playfield_bulb_is_placed_and_no_backbox_bulb(self) -> None:
+		unplaced = getattr(self.data, "UNPLACED", frozenset())
+		self.assertEqual(set(unplaced), {address for address, device in self.solenoids.items() if "spatial" not in device})
 		for address, device in self.solenoids.items():
 			if address in self.data.FLASHLAMPS:
-				self.assertEqual(self.data.FLASHLAMPS[address][1], len(device["spatial"].get("placements", [])), address)
+				expected = 0 if address in unplaced else self.data.FLASHLAMPS[address][1]
+				self.assertEqual(expected, len(device.get("spatial", {}).get("placements", [])), address)
 		for address, device in self.lamps.items():
 			expected = 0 if address in self.data.BACKGLASS_LAMPS | self.data.UNUSED_LAMPS else self.data.LAMP_QUANTITY.get(address, 1)
 			self.assertEqual(expected, len(device["spatial"].get("placements", [])), address)
@@ -255,14 +266,15 @@ class System11RecordChecks:
 
 	def test_generation_keeps_an_author_ready_record(self) -> None:
 		where = curator.paths(self.data)
+		payload = self.record.read_bytes()
 		with tempfile.TemporaryDirectory() as temporary:
 			root = Path(temporary)
 			(root / where["author_ready"]).parent.mkdir(parents=True)
-			shutil.copyfile(self.where["author_ready"], root / where["author_ready"])
+			shutil.copyfile(self.record, root / where["author_ready"])
 			with mock.patch.object(curator, "products", return_value={where["partial"]: b"{}\n"}):
 				with self.assertRaisesRegex(RuntimeError, "refusing to replace"):
 					curator.generate(self.data, root)
-			self.assertEqual(self.where["author_ready"].read_bytes(), (root / where["author_ready"]).read_bytes())
+			self.assertEqual(payload, (root / where["author_ready"]).read_bytes())
 
 	def test_sources_state_their_origin(self) -> None:
 		for source in self.definition["sources"]:

@@ -1,0 +1,559 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Big Guns gameplay from the retained initialized NVRAM with everything at rest: three balls in the trough (11, 12, 13), the flipper post down (15) and Auto-Up (-6 = 1). Two coins and Credit, a serve, the Force Field target unlit and lit, all ten Guard targets, the drain and return lanes, both kickers, both Trolls, both loops, the Tower switch and both drop-target banks. The host answers drives only with fixed, scripted switch changes; PinMAME's mechanics are off.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    -7,
+    -6,
+    11,
+    12,
+    13,
+    15
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "attract mode"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 3,
+      "channel": "solenoid",
+      "addresses": [
+        23
+      ],
+      "max_pulses": 1,
+      "hold_ms": 150,
+      "settle_s": 0.3,
+      "label": "Credit button raises game-on (23)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 13 opens, the first ball is served (2)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball in the shooter lane (54)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "Force Field target (58)"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left return lane (23)"
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 120,
+      "settle_s": 0.0,
+      "label": "Force Field target (58) while lit"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "active_only": true,
+      "timeout_s": 5,
+      "label": "flipper post (14) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "post leaves the down position"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "flipper post (14) fires again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "post down again"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "Guard target (25)"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "Guard target (26)"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "Guard target (27)"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "Guard target (28)"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "Guard target (29)"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "Guard target (30)"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "Guard target (31)"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "Guard target (32)"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "Guard target (33)"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "Guard target (34)"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 250,
+      "settle_s": 3.0,
+      "label": "left drain lane (60)"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right drain lane (61)"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right return lane (24)"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left kicker (63)"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right kicker (64)"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "Left Troll (39)"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "Right Troll (40)"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left Advance X lane (55)"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right Advance X lane (56)"
+    },
+    {
+      "type": "pulse",
+      "switch": 59,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "Tower (59)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "left target 17 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "left target 18 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "left target 19 down"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 120,
+      "settle_s": 0.0,
+      "label": "Left Troll (39) behind the fallen targets"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "left bank reset (20)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "left target 17 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "left target 18 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "left target 19 up again"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "left bank standing"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "right target 20 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "right target 21 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "right target 22 down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        13
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "right bank reset (13) without another hit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "right target 20 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "right target 21 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "right target 22 up again"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "right bank standing"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "left target 17 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "left target 18 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "left target 19 down"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 120,
+      "settle_s": 0.0,
+      "label": "left Advance X lane (55) behind the fallen targets"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "left bank reset (20)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "left target 17 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "left target 18 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "left target 19 up again"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "left bank standing"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "ball drains into the outhole (10)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "outhole kicker (1) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "third ball in the trough (13)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 40,
+      "label": "ball shooter lane feeder (2) serves the next ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 13 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball in the shooter lane (54)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left kicker (63)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 80,
+      "settle_s": 3.0,
+      "label": "plumb bob closes once (1)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 80,
+      "settle_s": 3.0,
+      "label": "plumb bob closes twice (1)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 80,
+      "settle_s": 6.0,
+      "label": "plumb bob closes three times (1)"
+    }
+  ]
+}

@@ -24,7 +24,7 @@ EXPECTED_PLATFORM_COUNTS = {
 	"pinmame.stern-mpu200": 13,  # Catacomb, Flight 2000 and Orbitor 1 use game-specific core sources.
 	# Black Knight 2000 (curated 2026-10-01) and Pin-Bot (curated 2026-10-09) now declare their platform from the curated definition.
 	# Space Shuttle now cites its pinned game-specific core source.
-	"pinmame.system-11": 12,  # Banzai Run, Road Kings, Comet, Swords of Fury, Sorcerer, Grand Lizard and Fire! now cite their pinned game-specific core sources.
+	"pinmame.system-11": 11,  # Big Guns, Banzai Run, Road Kings, Comet, Swords of Fury, Sorcerer, Grand Lizard and Fire! now cite their pinned game-specific core sources.
 	# Rollergames now cites its dedicated curator's pinned core source.
 	# Cyclone now cites its dedicated curator's pinned core source.
 	# The Champion Pub and WHO dunnit now cite their dedicated curators' core sources, and Jack*Bot and Safe Cracker (both curated

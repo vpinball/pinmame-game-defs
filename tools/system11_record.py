@@ -148,6 +148,8 @@ def build_inputs(data: ModuleType) -> list[dict[str, Any]]:
 		if address in data.UNUSED_SWITCHES:
 			device.update(label=f"Not Used (Matrix Position {address})", availability="unused", spatial=na("unused", manual, runtime))
 			notes += f" No switch is fitted. {shown}."
+			if address in data.SWITCH_NOTES:
+				notes += " " + data.SWITCH_NOTES[address]
 		else:
 			device.update(label=data.SWITCH_LABELS[address], availability="optional" if address in data.OPTIONAL_SWITCHES else "used", normally_closed=False)
 			if part:
@@ -256,7 +258,7 @@ def virtual_outputs(data: ModuleType) -> dict[int, tuple[str, str, str, str]]:
 		50: ("Unassigned Solenoid Slot 50", "unused", idle, "Gap below the custom-solenoid base (51); the driver declares no custom solenoids, so this is the last published output."),
 	}
 	for address in range(33, 37):
-		items[address] = (f"Unused Upper Flipper Slot {address}", "unused", idle, "PinMAME's upper-flipper outputs; the driver declares no upper flipper and the game has two lower flippers only.")
+		items[address] = (f"Unused Upper Flipper Slot {address}", "unused", idle, "PinMAME's upper-flipper outputs; the driver declares no upper flipper" + getattr(data, "UPPER_FLIPPER_NOTE", " and the game has two lower flippers only."))
 	for address in range(37, 45):
 		items[address] = (f"Unused Sound Overlay Slot {address}", "unused", idle, "Platform range of the sound-overlay board, which the driver does not declare (no S11_SNDOVERLAY).")
 	return items
@@ -307,7 +309,7 @@ def build_outputs(data: ModuleType) -> list[dict[str, Any]]:
 				insert, board, dome = (*data.FLASHLAMPS[address], 0)[:3]
 				physical["quantity"] = insert + board + dome
 				if insert:
-					notes += f" Of its {insert + board} bulbs, {insert} {'is' if insert == 1 else 'are'} on the insert board in the backbox (\"i\") and {board} on the playfield (\"p\")."
+					notes += f" Of its {insert + board} bulbs, {insert} {'is' if insert == 1 else 'are'} on the insert board in the backbox (\"{getattr(data, 'INSERT_LETTER', 'i')}\") and {board} on the playfield (\"p\")."
 				if dome:
 					notes += f" Its {dome} bulbs are in a dome on the backbox (\"d\")."
 			if address == 12:
@@ -457,7 +459,7 @@ def build_definition(data: ModuleType, root: Path = ROOT) -> dict[str, Any]:
 		"relationships": flipper_column_relationships(
 			flip_swno=data.FLIP_SWNO, matrix_ids={number: f"switch.matrix-{number}" for number in data.FLIP_SWNO}, refs=(CORE, data.RUNTIME_SOURCE),
 		),
-		"sources": build_sources(data, root), "knowledge": {"path": data.KNOWLEDGE, "status": "complete"}, "conflicts": [],
+		"sources": build_sources(data, root), "knowledge": {"path": data.KNOWLEDGE, "status": "complete"}, "conflicts": [dict(item) for item in getattr(data, "CONFLICTS", ())],
 	}
 	spatial.apply(definition, read_seed(data, root), {"photos": data.PHOTOS, "table": data.TABLE, "extraction": data.EXTRACTION, "manual": data.MANUAL})
 	devices = definition["inputs"] + definition["outputs"]
@@ -492,8 +494,9 @@ def render_report(data: ModuleType, report: dict[str, Any]) -> str:
 		f"**Decision: {report['readiness']['status']}.** Missing: {', '.join(report['readiness']['missing']) or 'nothing'}.", "", report["coordinate_convention"] + ".", "",
 		f"Spatial seed `{measured['seed']}` SHA-256 `{measured['sha256']}`.", "",
 		"The photo register finds each hole, slot, insert and socket on the table's flat picture of the playfield and on photographs of a bare board and of undersides. The "
-		"callout check fits the manual's location drawings to the playfield and compares the end of each numbered leader. Cameras solved from photographs taken at an angle "
-		f"locate the parts above the board. Where a table object lies within {spatial.TABLE_AGREEMENT} of the measurement its exact coordinate is recorded, otherwise the "
+		"callout check fits the manual's location drawings to the playfield and compares the end of each numbered leader. "
+		+ ("Cameras solved from photographs taken at an angle locate the parts above the board. " if "photo_cameras" in measured else "") +
+		f"Where a table object lies within {spatial.TABLE_AGREEMENT} of the measurement its exact coordinate is recorded, otherwise the "
 		"measurement. The excerpt `placement-method.md` describes the pictures; the JSON report lists every offset.", "",
 		f"- Photo register: {len(register['positions'])} positions on {len(register['pages'])} pictures, limit {register['limit']}.",
 		f"- Callout check: {len(callouts['placements'])} placements against {len(callouts['pages'])} drawings, limit {callouts['limit']}; excluded callouts:",
@@ -527,11 +530,12 @@ def render_report(data: ModuleType, report: dict[str, Any]) -> str:
 
 
 def paths(data: ModuleType) -> dict[str, Path]:
-	name = Path(data.KNOWLEDGE).stem
+	note = Path(data.KNOWLEDGE)
+	maker, name = note.parent.name, note.stem
 	return {
-		"partial": Path(f"machines/partial/williams/{name}.json"), "author_ready": Path(f"machines/author-ready/williams/{name}.json"),
-		"report": Path(f"reports/spatial/williams/{name}.json"), "report_md": Path(f"reports/spatial/williams/{name}.md"),
-		"knowledge_seed": Path(f"tools/seeds/williams/{name}-knowledge.md"),
+		"partial": Path(f"machines/partial/{maker}/{name}.json"), "author_ready": Path(f"machines/author-ready/{maker}/{name}.json"),
+		"report": Path(f"reports/spatial/{maker}/{name}.json"), "report_md": Path(f"reports/spatial/{maker}/{name}.md"),
+		"knowledge_seed": Path(f"tools/seeds/{maker}/{name}-knowledge.md"),
 	}
 
 

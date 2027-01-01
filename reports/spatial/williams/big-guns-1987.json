@@ -1,0 +1,6395 @@
+{
+  "coordinate_convention": "x=0 left, x=1 right; y=0 rear/backglass, y=1 apron; normalized VPX/player view",
+  "excluded_objects": [
+    "Flasher.Flasher25 and Light.solenoid25: a glow on the table's back wall, not the two bulbs of 01C",
+    "Light.L41 to Light.L48: the table numbers the bonus ladder from the rear, so lamp n is placed at Light.L(89 - n)",
+    "Light.Flasher26b and Light.Flasher28b: backglass effects that the table draws on the playfield",
+    "Light.Light1 to Light.Light5, Light.Light9, Trigger.Trigger4 to Trigger.Trigger8 and Kicker.Kicker6: the King's Chamber, which the table builds into its playfield",
+    "Lights of the collections GIL and GIR: they stand where the glow looks right, not at the sockets"
+  ],
+  "format": "pinmame-spatial-blockers",
+  "located": [
+    {
+      "binding": {
+        "device": 10,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-10",
+      "label": "Outhole",
+      "placements": [
+        {
+          "id": "switch.matrix-10.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.44958,
+          "y": 0.972898
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 11,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-11",
+      "label": "Right Ball Trough (1st Ball)",
+      "placements": [
+        {
+          "id": "switch.matrix-11.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.874475,
+          "y": 0.859676
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 12,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-12",
+      "label": "Center Ball Trough (2nd Ball)",
+      "placements": [
+        {
+          "id": "switch.matrix-12.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners"
+            ],
+            "status": "observed"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.808,
+          "y": 0.878
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 13,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-13",
+      "label": "Left Ball Trough (3rd Ball)",
+      "placements": [
+        {
+          "id": "switch.matrix-13.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners"
+            ],
+            "status": "observed"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.759,
+          "y": 0.899
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 15,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-15",
+      "label": "Flipper Post Down",
+      "placements": [
+        {
+          "id": "switch.matrix-15.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.454034,
+          "y": 0.874973
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 17,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-17",
+      "label": "Left Drop Target (Top)",
+      "placements": [
+        {
+          "id": "switch.matrix-17.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.33062,
+          "y": 0.089666
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 18,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-18",
+      "label": "Left Drop Target (Middle)",
+      "placements": [
+        {
+          "id": "switch.matrix-18.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.285977,
+          "y": 0.105876
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 19,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-19",
+      "label": "Left Drop Target (Bottom)",
+      "placements": [
+        {
+          "id": "switch.matrix-19.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.237658,
+          "y": 0.123607
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 20,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-20",
+      "label": "Right Drop Target (Top)",
+      "placements": [
+        {
+          "id": "switch.matrix-20.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "observed"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.574317,
+          "y": 0.087893
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 21,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-21",
+      "label": "Right Drop Target (Middle)",
+      "placements": [
+        {
+          "id": "switch.matrix-21.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.621061,
+          "y": 0.105623
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 22,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-22",
+      "label": "Right Drop Target (Bottom)",
+      "placements": [
+        {
+          "id": "switch.matrix-22.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.666754,
+          "y": 0.121581
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 23,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-23",
+      "label": "Left Return Lane",
+      "placements": [
+        {
+          "id": "switch.matrix-23.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.123424,
+          "y": 0.712513
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 24,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-24",
+      "label": "Right Return Lane",
+      "placements": [
+        {
+          "id": "switch.matrix-24.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.790966,
+          "y": 0.704914
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 25,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-25",
+      "label": "Left Guard Bottom 1",
+      "placements": [
+        {
+          "id": "switch.matrix-25.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.086266,
+          "y": 0.526532
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 26,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-26",
+      "label": "Left Guard Bottom 2",
+      "placements": [
+        {
+          "id": "switch.matrix-26.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.095982,
+          "y": 0.500823
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 27,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-27",
+      "label": "Left Guard Middle",
+      "placements": [
+        {
+          "id": "switch.matrix-27.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.25046,
+          "y": 0.419168
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 28,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-28",
+      "label": "Left Guard Top 2",
+      "placements": [
+        {
+          "id": "switch.matrix-28.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.284861,
+          "y": 0.393839
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 29,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-29",
+      "label": "Left Guard Top 1",
+      "placements": [
+        {
+          "id": "switch.matrix-29.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.316636,
+          "y": 0.370536
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 30,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-30",
+      "label": "Right Guard Top 1",
+      "placements": [
+        {
+          "id": "switch.matrix-30.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.592962,
+          "y": 0.371011
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 31,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-31",
+      "label": "Right Guard Top 2",
+      "placements": [
+        {
+          "id": "switch.matrix-31.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.626773,
+          "y": 0.394852
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 32,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-32",
+      "label": "Right Guard Middle",
+      "placements": [
+        {
+          "id": "switch.matrix-32.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.660649,
+          "y": 0.418471
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 33,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-33",
+      "label": "Right Guard Bottom 2",
+      "placements": [
+        {
+          "id": "switch.matrix-33.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.83771,
+          "y": 0.506839
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 34,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-34",
+      "label": "Right Guard Bottom 1",
+      "placements": [
+        {
+          "id": "switch.matrix-34.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.84782,
+          "y": 0.531598
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 35,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-35",
+      "label": "Left Eject",
+      "placements": [
+        {
+          "id": "switch.matrix-35.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.067752,
+          "y": 0.303445
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 36,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-36",
+      "label": "Right Eject",
+      "placements": [
+        {
+          "id": "switch.matrix-36.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.893382,
+          "y": 0.316616
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 37,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-37",
+      "label": "Left Cannon",
+      "placements": [
+        {
+          "id": "switch.matrix-37.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.190651,
+          "y": 0.375887
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 38,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-38",
+      "label": "Right Cannon",
+      "placements": [
+        {
+          "id": "switch.matrix-38.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.722164,
+          "y": 0.374113
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 39,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-39",
+      "label": "Left Troll",
+      "placements": [
+        {
+          "id": "switch.matrix-39.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.180738,
+          "y": 0.07336
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 40,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-40",
+      "label": "Right Troll",
+      "placements": [
+        {
+          "id": "switch.matrix-40.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.737723,
+          "y": 0.075386
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 54,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-54",
+      "label": "Ball Shooter Lane",
+      "placements": [
+        {
+          "id": "switch.matrix-54.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.950105,
+          "y": 0.878166
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 55,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-55",
+      "label": "Left Advance X Lane",
+      "placements": [
+        {
+          "id": "switch.matrix-55.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.098739,
+          "y": 0.086373
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 56,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-56",
+      "label": "Right Advance X Lane",
+      "placements": [
+        {
+          "id": "switch.matrix-56.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.826155,
+          "y": 0.109169
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 57,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-57",
+      "label": "Ball Popper",
+      "placements": [
+        {
+          "id": "switch.matrix-57.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.526261,
+          "y": 0.040274
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 58,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-58",
+      "label": "Force Field Target",
+      "placements": [
+        {
+          "id": "switch.matrix-58.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.497308,
+          "y": 0.077856
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 59,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-59",
+      "label": "Tower",
+      "placements": [
+        {
+          "id": "switch.matrix-59.sensor",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "observed"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.810399,
+          "y": 0.092452
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 60,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-60",
+      "label": "Left Outlane",
+      "placements": [
+        {
+          "id": "switch.matrix-60.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.04937,
+          "y": 0.78926
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 61,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-61",
+      "label": "Right Outlane",
+      "placements": [
+        {
+          "id": "switch.matrix-61.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.865546,
+          "y": 0.696555
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 63,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-63",
+      "label": "Left Kicker (Sling)",
+      "placements": [
+        {
+          "id": "switch.matrix-63.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.228,
+          "y": 0.729
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 64,
+        "group": "pinmame.input.switch"
+      },
+      "id": "switch.matrix-64",
+      "label": "Right Kicker (Sling)",
+      "placements": [
+        {
+          "id": "switch.matrix-64.sensor",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "sensor",
+          "space": "playfield",
+          "x": 0.679,
+          "y": 0.728
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 1,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.outhole-kicker",
+      "label": "Outhole Kicker",
+      "placements": [
+        {
+          "id": "device.outhole-kicker.effect",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.44958,
+          "y": 0.972898
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 2,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.ball-shooter-lane-feeder",
+      "label": "Ball Shooter Lane Feeder",
+      "placements": [
+        {
+          "id": "device.ball-shooter-lane-feeder.effect",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.874475,
+          "y": 0.859676
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 3,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.ball-popper",
+      "label": "Ball Popper",
+      "placements": [
+        {
+          "id": "device.ball-popper.effect",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.526261,
+          "y": 0.040274
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 4,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.left-eject",
+      "label": "Left Eject",
+      "placements": [
+        {
+          "id": "device.left-eject.effect",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.067752,
+          "y": 0.303445
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 5,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.right-eject",
+      "label": "Right Eject",
+      "placements": [
+        {
+          "id": "device.right-eject.effect",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.893382,
+          "y": 0.316616
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 6,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.left-cannon",
+      "label": "Left Cannon",
+      "placements": [
+        {
+          "id": "device.left-cannon.effect",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.190651,
+          "y": 0.375887
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 7,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.right-cannon",
+      "label": "Right Cannon",
+      "placements": [
+        {
+          "id": "device.right-cannon.effect",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.722164,
+          "y": 0.374113
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 9,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.left-playfield-g-i-relay",
+      "label": "Left Playfield G.I. Relay",
+      "placements": [
+        {
+          "id": "device.left-playfield-g-i-relay.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.047,
+          "y": 0.083
+        },
+        {
+          "id": "device.left-playfield-g-i-relay.emitter.2",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.045,
+          "y": 0.436
+        },
+        {
+          "id": "device.left-playfield-g-i-relay.emitter.3",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.171,
+          "y": 0.714
+        },
+        {
+          "id": "device.left-playfield-g-i-relay.emitter.4",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.213,
+          "y": 0.744
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 10,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.right-playfield-g-i-relay",
+      "label": "Right Playfield G.I. Relay",
+      "placements": [
+        {
+          "id": "device.right-playfield-g-i-relay.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.891,
+          "y": 0.039
+        },
+        {
+          "id": "device.right-playfield-g-i-relay.emitter.2",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.948,
+          "y": 0.117
+        },
+        {
+          "id": "device.right-playfield-g-i-relay.emitter.3",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.949,
+          "y": 0.214
+        },
+        {
+          "id": "device.right-playfield-g-i-relay.emitter.4",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.875,
+          "y": 0.439
+        },
+        {
+          "id": "device.right-playfield-g-i-relay.emitter.5",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.737,
+          "y": 0.712
+        },
+        {
+          "id": "device.right-playfield-g-i-relay.emitter.6",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.696,
+          "y": 0.744
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 13,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.right-drop-target-reset",
+      "label": "Right Drop Target Reset",
+      "placements": [
+        {
+          "id": "device.right-drop-target-reset.effect",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.621061,
+          "y": 0.105623
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 14,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.force-field-flipper-post",
+      "label": "Force Field Flipper Post",
+      "placements": [
+        {
+          "id": "device.force-field-flipper-post.effect",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.454034,
+          "y": 0.874973
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 15,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.invincible-lamp",
+      "label": "Invincible Lamp",
+      "placements": [
+        {
+          "id": "device.invincible-lamp.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.457458,
+          "y": 0.796353
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 18,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.left-outlane-kickback",
+      "label": "Left Outlane Kickback",
+      "placements": [
+        {
+          "id": "device.left-outlane-kickback.effect",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.041492,
+          "y": 0.894883
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 19,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.right-gate",
+      "label": "Right Gate",
+      "placements": [
+        {
+          "id": "device.right-gate.effect",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.824317,
+          "y": 0.75209
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 20,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.left-drop-target-reset",
+      "label": "Left Drop Target Reset",
+      "placements": [
+        {
+          "id": "device.left-drop-target-reset.effect",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.285977,
+          "y": 0.105876
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 21,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.left-kicker",
+      "label": "Left Kicker",
+      "placements": [
+        {
+          "id": "device.left-kicker.effect",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.217428,
+          "y": 0.707577
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 22,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.right-kicker",
+      "label": "Right Kicker",
+      "placements": [
+        {
+          "id": "device.right-kicker.effect",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "effect",
+          "space": "playfield",
+          "x": 0.690469,
+          "y": 0.705772
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 26,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.lower-left-and-queen-flashers",
+      "label": "Lower Left and Queen Flashers",
+      "placements": [
+        {
+          "id": "device.lower-left-and-queen-flashers.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.257878,
+          "y": 0.622974
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 27,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.lower-right-and-man-flashers",
+      "label": "Lower Right and Man Flashers",
+      "placements": [
+        {
+          "id": "device.lower-right-and-man-flashers.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.654674,
+          "y": 0.625887
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 29,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.left-cannon-and-left-flashers",
+      "label": "Left Cannon and Left Flashers",
+      "placements": [
+        {
+          "id": "device.left-cannon-and-left-flashers.emitter",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.188025,
+          "y": 0.356636
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 30,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.right-cannon-and-right-flashers",
+      "label": "Right Cannon and Right Flashers",
+      "placements": [
+        {
+          "id": "device.right-cannon-and-right-flashers.emitter",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.721639,
+          "y": 0.331307
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 31,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.left-troll-and-big-flashers",
+      "label": "Left Troll and BIG Flashers",
+      "placements": [
+        {
+          "id": "device.left-troll-and-big-flashers.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.217,
+          "y": 0.096
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 32,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.right-troll-and-guns-flashers",
+      "label": "Right Troll and GUNS Flashers",
+      "placements": [
+        {
+          "id": "device.right-troll-and-guns-flashers.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.703,
+          "y": 0.1
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 6,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-6",
+      "label": "Force Field Post",
+      "placements": [
+        {
+          "id": "lamp.matrix-6.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.45562,
+          "y": 0.875253
+        },
+        {
+          "id": "lamp.matrix-6.emitter.2",
+          "provenance": {
+            "source_refs": [
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "observed"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.454044,
+          "y": 0.876013
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 7,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-7",
+      "label": "Shoot Again",
+      "placements": [
+        {
+          "id": "lamp.matrix-7.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.334034,
+          "y": 0.727964
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 8,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-8",
+      "label": "Ball Popper Lock",
+      "placements": [
+        {
+          "id": "lamp.matrix-8.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.411765,
+          "y": 0.065856
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 10,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-10",
+      "label": "Guards 50K",
+      "placements": [
+        {
+          "id": "lamp.matrix-10.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.358981,
+          "y": 0.622847
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 11,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-11",
+      "label": "Guards 100K",
+      "placements": [
+        {
+          "id": "lamp.matrix-11.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.413866,
+          "y": 0.632219
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 12,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-12",
+      "label": "Guards 150K",
+      "placements": [
+        {
+          "id": "lamp.matrix-12.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.495273,
+          "y": 0.631459
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 13,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-13",
+      "label": "Guards 200K",
+      "placements": [
+        {
+          "id": "lamp.matrix-13.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.551996,
+          "y": 0.618668
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 14,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-14",
+      "label": "Guards Special",
+      "placements": [
+        {
+          "id": "lamp.matrix-14.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.455882,
+          "y": 0.609549
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 15,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-15",
+      "label": "Left Outlane Kicker",
+      "placements": [
+        {
+          "id": "lamp.matrix-15.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.046744,
+          "y": 0.723911
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 16,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-16",
+      "label": "Right Outlane Gate",
+      "placements": [
+        {
+          "id": "lamp.matrix-16.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.871324,
+          "y": 0.644377
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 17,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-17",
+      "label": "Left Drop Target Arrow (Top)",
+      "placements": [
+        {
+          "id": "lamp.matrix-17.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.383141,
+          "y": 0.119934
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 18,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-18",
+      "label": "Left Drop Target Arrow (Middle)",
+      "placements": [
+        {
+          "id": "lamp.matrix-18.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.330882,
+          "y": 0.138298
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 19,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-19",
+      "label": "Left Drop Target Arrow (Bottom)",
+      "placements": [
+        {
+          "id": "lamp.matrix-19.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.282826,
+          "y": 0.154635
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 20,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-20",
+      "label": "Right Drop Target Arrow (Top)",
+      "placements": [
+        {
+          "id": "lamp.matrix-20.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.524685,
+          "y": 0.118414
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 21,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-21",
+      "label": "Right Drop Target Arrow (Middle)",
+      "placements": [
+        {
+          "id": "lamp.matrix-21.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.573792,
+          "y": 0.137285
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 22,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-22",
+      "label": "Right Drop Target Arrow (Bottom)",
+      "placements": [
+        {
+          "id": "lamp.matrix-22.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.626576,
+          "y": 0.154382
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 23,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-23",
+      "label": "Left Return Lane Extra Ball",
+      "placements": [
+        {
+          "id": "lamp.matrix-23.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.122374,
+          "y": 0.659321
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 24,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-24",
+      "label": "Right Return Lane Extra Ball",
+      "placements": [
+        {
+          "id": "lamp.matrix-24.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.793067,
+          "y": 0.653749
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 25,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-25",
+      "label": "Left Guard Bottom 1",
+      "placements": [
+        {
+          "id": "lamp.matrix-25.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.145755,
+          "y": 0.552504
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 26,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-26",
+      "label": "Left Guard Bottom 2",
+      "placements": [
+        {
+          "id": "lamp.matrix-26.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.161854,
+          "y": 0.523398
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 27,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-27",
+      "label": "Left Guard Middle",
+      "placements": [
+        {
+          "id": "lamp.matrix-27.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.284401,
+          "y": 0.45884
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 28,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-28",
+      "label": "Left Guard Top 2",
+      "placements": [
+        {
+          "id": "lamp.matrix-28.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.321166,
+          "y": 0.433004
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 29,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-29",
+      "label": "Left Guard Top 1",
+      "placements": [
+        {
+          "id": "lamp.matrix-29.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.357405,
+          "y": 0.408435
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 30,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-30",
+      "label": "Right Guard Top 1",
+      "placements": [
+        {
+          "id": "lamp.matrix-30.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.553309,
+          "y": 0.408181
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 31,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-31",
+      "label": "Right Guard Top 2",
+      "placements": [
+        {
+          "id": "lamp.matrix-31.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.587447,
+          "y": 0.433511
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 32,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-32",
+      "label": "Right Guard Middle",
+      "placements": [
+        {
+          "id": "lamp.matrix-32.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.616859,
+          "y": 0.46112
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 33,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-33",
+      "label": "Right Guard Bottom 2",
+      "placements": [
+        {
+          "id": "lamp.matrix-33.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.772015,
+          "y": 0.531112
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 34,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-34",
+      "label": "Right Guard Bottom 1",
+      "placements": [
+        {
+          "id": "lamp.matrix-34.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.779701,
+          "y": 0.560565
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 35,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-35",
+      "label": "Left Top Lock",
+      "placements": [
+        {
+          "id": "lamp.matrix-35.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.130349,
+          "y": 0.442965
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 36,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-36",
+      "label": "Right Top Lock",
+      "placements": [
+        {
+          "id": "lamp.matrix-36.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.769958,
+          "y": 0.456054
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 37,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-37",
+      "label": "Left Bottom Lock",
+      "placements": [
+        {
+          "id": "lamp.matrix-37.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.190914,
+          "y": 0.489488
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 38,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-38",
+      "label": "Right Bottom Lock",
+      "placements": [
+        {
+          "id": "lamp.matrix-38.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.716124,
+          "y": 0.504559
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 39,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-39",
+      "label": "Left Outlane Special",
+      "placements": [
+        {
+          "id": "lamp.matrix-39.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.109506,
+          "y": 0.81117
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 40,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-40",
+      "label": "Right Outlane Special",
+      "placements": [
+        {
+          "id": "lamp.matrix-40.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.840861,
+          "y": 0.794073
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 41,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-41",
+      "label": "Bonus Multiplier 2X",
+      "placements": [
+        {
+          "id": "lamp.matrix-41.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.452994,
+          "y": 0.531155
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 42,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-42",
+      "label": "Bonus Multiplier 3X",
+      "placements": [
+        {
+          "id": "lamp.matrix-42.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.454044,
+          "y": 0.501393
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 43,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-43",
+      "label": "Bonus Multiplier 4X",
+      "placements": [
+        {
+          "id": "lamp.matrix-43.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.454832,
+          "y": 0.469732
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 44,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-44",
+      "label": "Bonus Multiplier 5X",
+      "placements": [
+        {
+          "id": "lamp.matrix-44.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.453256,
+          "y": 0.440476
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 45,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-45",
+      "label": "Bonus Multiplier 6X",
+      "placements": [
+        {
+          "id": "lamp.matrix-45.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.454569,
+          "y": 0.410334
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 46,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-46",
+      "label": "Bonus Multiplier 7X",
+      "placements": [
+        {
+          "id": "lamp.matrix-46.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.454569,
+          "y": 0.379939
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 47,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-47",
+      "label": "Bonus Multiplier 8X",
+      "placements": [
+        {
+          "id": "lamp.matrix-47.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.454044,
+          "y": 0.350557
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 48,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-48",
+      "label": "Bonus Multiplier 9X",
+      "placements": [
+        {
+          "id": "lamp.matrix-48.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.455095,
+          "y": 0.319402
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 54,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-54",
+      "label": "Playfield Double Score",
+      "placements": [
+        {
+          "id": "lamp.matrix-54.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.580882,
+          "y": 0.727964
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 55,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-55",
+      "label": "Left Advance X",
+      "placements": [
+        {
+          "id": "lamp.matrix-55.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.307248,
+          "y": 0.070162
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 56,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-56",
+      "label": "Right Advance X",
+      "placements": [
+        {
+          "id": "lamp.matrix-56.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.606618,
+          "y": 0.064843
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 62,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-62",
+      "label": "Force Field When Lit",
+      "placements": [
+        {
+          "id": "lamp.matrix-62.emitter",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.458508,
+          "y": 0.104357
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 63,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-63",
+      "label": "Left Troll",
+      "placements": [
+        {
+          "id": "lamp.matrix-63.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.356486,
+          "y": 0.182751
+        },
+        {
+          "id": "lamp.matrix-63.emitter.2",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.356486,
+          "y": 0.182751
+        }
+      ]
+    },
+    {
+      "binding": {
+        "device": 64,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.matrix-64",
+      "label": "Right Troll",
+      "placements": [
+        {
+          "id": "lamp.matrix-64.emitter.1",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive",
+              "manual.williams.big-guns.1987"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.557511,
+          "y": 0.181104
+        },
+        {
+          "id": "lamp.matrix-64.emitter.2",
+          "provenance": {
+            "source_refs": [
+              "photographs.big-guns.owners",
+              "vpx-table.big-guns.archive",
+              "vpx-extraction.big-guns.archive"
+            ],
+            "status": "validated"
+          },
+          "role": "emitter",
+          "space": "playfield",
+          "x": 0.557511,
+          "y": 0.181104
+        }
+      ]
+    }
+  ],
+  "machine_id": "williams.big-guns.1987",
+  "measurements": {
+    "drawing_callouts": {
+      "excluded": {
+        "lamps 41-48": "one brace stands for the eight squares",
+        "switches 20": "its leader disappears between the lines of the rails at the rear, so the end that was read is not its end",
+        "switches 58": "its leader disappears between the lines of the rails at the rear, so the end that was read is not its end; the leader can be followed towards the Force Field target"
+      },
+      "limit": 0.07,
+      "measurements": {},
+      "pages": {
+        "lamps": {
+          "callout_fit": [
+            [
+              0.00148725,
+              4.617e-06,
+              -0.382322303
+            ],
+            [
+              -1.8804e-05,
+              0.000736415,
+              -0.285829571
+            ]
+          ],
+          "callout_fit_pairs": 40,
+          "callout_loo_max": 0.0325,
+          "callout_pairs": 40,
+          "control_fit": [
+            [
+              0.001492907,
+              1.1136e-05,
+              -0.390075567
+            ],
+            [
+              -1.6728e-05,
+              0.000739879,
+              -0.290220844
+            ]
+          ],
+          "control_loo_max": 0.0088,
+          "control_rms": 0.0028,
+          "controls": 17,
+          "image_sha256": "594be5582eebfc92812d4c1f3b35f14f1059a5cec3c9d8d4944c9db444e368d7",
+          "locator": "manual.williams.big-guns.1987: PDF page 56 (printed page 53), Lamps location drawing"
+        },
+        "solenoids": {
+          "callout_fit": [
+            [
+              0.001670965,
+              -1.2226e-05,
+              -1.604474392
+            ],
+            [
+              -2.2484e-05,
+              0.000841806,
+              -0.300472365
+            ]
+          ],
+          "callout_fit_pairs": 14,
+          "callout_loo_max": 0.0645,
+          "callout_pairs": 14,
+          "control_fit": [
+            [
+              0.001695991,
+              -1.7057e-05,
+              -1.634751209
+            ],
+            [
+              -4.318e-06,
+              0.000834681,
+              -0.318209162
+            ]
+          ],
+          "control_loo_max": 0.0077,
+          "control_rms": 0.0024,
+          "controls": 17,
+          "image_sha256": "d7c80002b2faad46c77aa779848e28c08063ebe6c510ffd6a1791f7e547b7352",
+          "locator": "manual.williams.big-guns.1987: PDF page 57 (printed page 54), Solenoids/Flashers location drawing"
+        },
+        "switches": {
+          "callout_fit": [
+            [
+              0.001670647,
+              2.726e-06,
+              -1.473505892
+            ],
+            [
+              -7.823e-06,
+              0.000828369,
+              -0.298845315
+            ]
+          ],
+          "callout_fit_pairs": 34,
+          "callout_loo_max": 0.0669,
+          "callout_pairs": 34,
+          "control_fit": [
+            [
+              0.001698533,
+              1.6672e-05,
+              -1.518394013
+            ],
+            [
+              -2.3279e-05,
+              0.000833073,
+              -0.286061539
+            ]
+          ],
+          "control_loo_max": 0.009,
+          "control_rms": 0.0028,
+          "controls": 17,
+          "image_sha256": "987e85416de9309a26575bf5d31e61bf91e50b29c36dcfc86bea34da380e29c8",
+          "locator": "manual.williams.big-guns.1987: PDF page 53 (printed page 50), Switches location drawing"
+        }
+      },
+      "placements": {
+        "device.ball-popper.effect": {
+          "agrees": true,
+          "callout_offset": 0.0129,
+          "control_offset": 0.0088,
+          "label": "03A",
+          "page": "solenoids",
+          "pixel": [
+            1274,
+            431
+          ],
+          "point": "end of the leader",
+          "read": 0
+        },
+        "device.ball-shooter-lane-feeder.effect": {
+          "agrees": true,
+          "callout_offset": 0.0066,
+          "control_offset": 0.0045,
+          "label": "02A",
+          "page": "solenoids",
+          "pixel": [
+            1496,
+            1422
+          ],
+          "point": "end of the leader",
+          "read": 15
+        },
+        "device.force-field-flipper-post.effect": {
+          "agrees": true,
+          "callout_offset": 0.0129,
+          "control_offset": 0.0062,
+          "label": "14",
+          "page": "solenoids",
+          "pixel": [
+            1244,
+            1442
+          ],
+          "point": "end of the leader",
+          "read": 13
+        },
+        "device.left-cannon.effect": {
+          "agrees": true,
+          "callout_offset": 0.0127,
+          "control_offset": 0.0065,
+          "label": "06A",
+          "page": "solenoids",
+          "pixel": [
+            1083,
+            844
+          ],
+          "point": "end of the leader",
+          "read": 4
+        },
+        "device.left-drop-target-reset.effect": {
+          "agrees": true,
+          "callout_offset": 0.0059,
+          "control_offset": 0.0028,
+          "label": "20",
+          "page": "solenoids",
+          "pixel": [
+            1137,
+            517
+          ],
+          "point": "end of the leader",
+          "read": 1
+        },
+        "device.left-eject.effect": {
+          "agrees": true,
+          "callout_offset": 0.0235,
+          "control_offset": 0.0147,
+          "label": "04A",
+          "page": "solenoids",
+          "pixel": [
+            1007,
+            765
+          ],
+          "point": "end of the leader",
+          "read": 3
+        },
+        "device.left-kicker.effect": {
+          "agrees": true,
+          "callout_offset": 0.0203,
+          "control_offset": 0.0246,
+          "label": "21",
+          "page": "solenoids",
+          "pixel": [
+            1090,
+            1234
+          ],
+          "point": "end of the leader",
+          "read": 9
+        },
+        "device.left-outlane-kickback.effect": {
+          "agrees": true,
+          "callout_offset": 0.0645,
+          "control_offset": 0.0514,
+          "label": "18",
+          "page": "solenoids",
+          "pixel": [
+            1003,
+            1397
+          ],
+          "point": "end of the leader",
+          "read": 12
+        },
+        "device.outhole-kicker.effect": {
+          "agrees": true,
+          "callout_offset": 0.0275,
+          "control_offset": 0.0234,
+          "label": "01A",
+          "page": "solenoids",
+          "pixel": [
+            1232,
+            1564
+          ],
+          "point": "end of the leader",
+          "read": 14
+        },
+        "device.right-cannon.effect": {
+          "agrees": true,
+          "callout_offset": 0.0015,
+          "control_offset": 0.0031,
+          "label": "07A",
+          "page": "solenoids",
+          "pixel": [
+            1399,
+            840
+          ],
+          "point": "end of the leader",
+          "read": 7
+        },
+        "device.right-drop-target-reset.effect": {
+          "agrees": true,
+          "callout_offset": 0.0072,
+          "control_offset": 0.0037,
+          "label": "13",
+          "page": "solenoids",
+          "pixel": [
+            1337,
+            512
+          ],
+          "point": "end of the leader",
+          "read": 2
+        },
+        "device.right-eject.effect": {
+          "agrees": true,
+          "callout_offset": 0.0146,
+          "control_offset": 0.0061,
+          "label": "05A",
+          "page": "solenoids",
+          "pixel": [
+            1498,
+            761
+          ],
+          "point": "end of the leader",
+          "read": 6
+        },
+        "device.right-gate.effect": {
+          "agrees": true,
+          "callout_offset": 0.0051,
+          "control_offset": 0.0043,
+          "label": "19",
+          "page": "solenoids",
+          "pixel": [
+            1465,
+            1287
+          ],
+          "point": "end of the leader",
+          "read": 11
+        },
+        "device.right-kicker.effect": {
+          "agrees": true,
+          "callout_offset": 0.0089,
+          "control_offset": 0.0066,
+          "label": "22",
+          "page": "solenoids",
+          "pixel": [
+            1387,
+            1231
+          ],
+          "point": "end of the leader",
+          "read": 10
+        },
+        "lamp.matrix-10.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0103,
+          "control_offset": 0.0126,
+          "label": "10",
+          "page": "lamps",
+          "pixel": [
+            498,
+            1258
+          ],
+          "point": "end of the leader",
+          "read": 30
+        },
+        "lamp.matrix-11.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0162,
+          "control_offset": 0.0135,
+          "label": "11",
+          "page": "lamps",
+          "pixel": [
+            527,
+            1241
+          ],
+          "point": "end of the leader",
+          "read": 29
+        },
+        "lamp.matrix-12.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0082,
+          "control_offset": 0.0065,
+          "label": "12",
+          "page": "lamps",
+          "pixel": [
+            582,
+            1267
+          ],
+          "point": "end of the leader",
+          "read": 28
+        },
+        "lamp.matrix-13.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0043,
+          "control_offset": 0.0034,
+          "label": "13",
+          "page": "lamps",
+          "pixel": [
+            622,
+            1247
+          ],
+          "point": "end of the leader",
+          "read": 27
+        },
+        "lamp.matrix-14.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0054,
+          "control_offset": 0.0036,
+          "label": "14",
+          "page": "lamps",
+          "pixel": [
+            558,
+            1224
+          ],
+          "point": "end of the leader",
+          "read": 26
+        },
+        "lamp.matrix-15.emitter": {
+          "agrees": true,
+          "callout_offset": 0.01,
+          "control_offset": 0.0106,
+          "label": "15",
+          "page": "lamps",
+          "pixel": [
+            289,
+            1372
+          ],
+          "point": "end of the leader",
+          "read": 32
+        },
+        "lamp.matrix-16.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0235,
+          "control_offset": 0.0165,
+          "label": "16",
+          "page": "lamps",
+          "pixel": [
+            826,
+            1294
+          ],
+          "point": "end of the leader",
+          "read": 35
+        },
+        "lamp.matrix-17.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0067,
+          "control_offset": 0.0063,
+          "label": "17",
+          "page": "lamps",
+          "pixel": [
+            510,
+            570
+          ],
+          "point": "end of the leader",
+          "read": 3
+        },
+        "lamp.matrix-18.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0056,
+          "control_offset": 0.0043,
+          "label": "18",
+          "page": "lamps",
+          "pixel": [
+            477,
+            595
+          ],
+          "point": "end of the leader",
+          "read": 1
+        },
+        "lamp.matrix-19.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0044,
+          "control_offset": 0.0032,
+          "label": "19",
+          "page": "lamps",
+          "pixel": [
+            445,
+            615
+          ],
+          "point": "end of the leader",
+          "read": 0
+        },
+        "lamp.matrix-20.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0036,
+          "control_offset": 0.0023,
+          "label": "20",
+          "page": "lamps",
+          "pixel": [
+            610,
+            567
+          ],
+          "point": "end of the leader",
+          "read": 6
+        },
+        "lamp.matrix-21.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0037,
+          "control_offset": 0.0027,
+          "label": "21",
+          "page": "lamps",
+          "pixel": [
+            640,
+            595
+          ],
+          "point": "end of the leader",
+          "read": 7
+        },
+        "lamp.matrix-22.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0026,
+          "control_offset": 0.0032,
+          "label": "22",
+          "page": "lamps",
+          "pixel": [
+            677,
+            612
+          ],
+          "point": "end of the leader",
+          "read": 9
+        },
+        "lamp.matrix-23.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0113,
+          "control_offset": 0.0129,
+          "label": "23",
+          "page": "lamps",
+          "pixel": [
+            342,
+            1295
+          ],
+          "point": "end of the leader",
+          "read": 31
+        },
+        "lamp.matrix-24.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0097,
+          "control_offset": 0.0062,
+          "label": "24",
+          "page": "lamps",
+          "pixel": [
+            781,
+            1301
+          ],
+          "point": "end of the leader",
+          "read": 36
+        },
+        "lamp.matrix-25.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0138,
+          "control_offset": 0.0146,
+          "label": "25",
+          "page": "lamps",
+          "pixel": [
+            360,
+            1150
+          ],
+          "point": "end of the leader",
+          "read": 18
+        },
+        "lamp.matrix-26.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0093,
+          "control_offset": 0.0073,
+          "label": "26",
+          "page": "lamps",
+          "pixel": [
+            357,
+            1112
+          ],
+          "point": "end of the leader",
+          "read": 17
+        },
+        "lamp.matrix-27.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0037,
+          "control_offset": 0.0044,
+          "label": "27",
+          "page": "lamps",
+          "pixel": [
+            446,
+            1027
+          ],
+          "point": "end of the leader",
+          "read": 15
+        },
+        "lamp.matrix-28.emitter": {
+          "agrees": true,
+          "callout_offset": 0.003,
+          "control_offset": 0.0032,
+          "label": "28",
+          "page": "lamps",
+          "pixel": [
+            470,
+            992
+          ],
+          "point": "end of the leader",
+          "read": 13
+        },
+        "lamp.matrix-29.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0114,
+          "control_offset": 0.0098,
+          "label": "29",
+          "page": "lamps",
+          "pixel": [
+            487,
+            955
+          ],
+          "point": "end of the leader",
+          "read": 12
+        },
+        "lamp.matrix-30.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0075,
+          "control_offset": 0.0093,
+          "label": "30",
+          "page": "lamps",
+          "pixel": [
+            631,
+            958
+          ],
+          "point": "end of the leader",
+          "read": 19
+        },
+        "lamp.matrix-31.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0124,
+          "control_offset": 0.0144,
+          "label": "31",
+          "page": "lamps",
+          "pixel": [
+            657,
+            994
+          ],
+          "point": "end of the leader",
+          "read": 20
+        },
+        "lamp.matrix-32.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0145,
+          "control_offset": 0.0167,
+          "label": "32",
+          "page": "lamps",
+          "pixel": [
+            678,
+            1031
+          ],
+          "point": "end of the leader",
+          "read": 21
+        },
+        "lamp.matrix-33.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0237,
+          "control_offset": 0.0254,
+          "label": "33",
+          "page": "lamps",
+          "pixel": [
+            787,
+            1125
+          ],
+          "point": "end of the leader",
+          "read": 24
+        },
+        "lamp.matrix-34.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0078,
+          "control_offset": 0.0108,
+          "label": "34",
+          "page": "lamps",
+          "pixel": [
+            782,
+            1165
+          ],
+          "point": "end of the leader",
+          "read": 25
+        },
+        "lamp.matrix-35.emitter": {
+          "agrees": true,
+          "callout_offset": 0.002,
+          "control_offset": 0.0023,
+          "label": "35",
+          "page": "lamps",
+          "pixel": [
+            342,
+            996
+          ],
+          "point": "end of the leader",
+          "read": 14
+        },
+        "lamp.matrix-36.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0102,
+          "control_offset": 0.0082,
+          "label": "36",
+          "page": "lamps",
+          "pixel": [
+            767,
+            1036
+          ],
+          "point": "end of the leader",
+          "read": 22
+        },
+        "lamp.matrix-37.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0067,
+          "control_offset": 0.0069,
+          "label": "37",
+          "page": "lamps",
+          "pixel": [
+            383,
+            1071
+          ],
+          "point": "end of the leader",
+          "read": 16
+        },
+        "lamp.matrix-38.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0155,
+          "control_offset": 0.0166,
+          "label": "38",
+          "page": "lamps",
+          "pixel": [
+            742,
+            1078
+          ],
+          "point": "end of the leader",
+          "read": 23
+        },
+        "lamp.matrix-39.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0035,
+          "control_offset": 0.0068,
+          "label": "39",
+          "page": "lamps",
+          "pixel": [
+            328,
+            1497
+          ],
+          "point": "end of the leader",
+          "read": 34
+        },
+        "lamp.matrix-40.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0085,
+          "control_offset": 0.0024,
+          "label": "40",
+          "page": "lamps",
+          "pixel": [
+            813,
+            1487
+          ],
+          "point": "end of the leader",
+          "read": 38
+        },
+        "lamp.matrix-54.emitter": {
+          "agrees": true,
+          "callout_offset": 0.006,
+          "control_offset": 0.0045,
+          "label": "54",
+          "page": "lamps",
+          "pixel": [
+            642,
+            1386
+          ],
+          "point": "end of the leader",
+          "read": 37
+        },
+        "lamp.matrix-55.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0325,
+          "control_offset": 0.0318,
+          "label": "55",
+          "page": "lamps",
+          "pixel": [
+            448,
+            468
+          ],
+          "point": "end of the leader",
+          "read": 2
+        },
+        "lamp.matrix-56.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0155,
+          "control_offset": 0.0137,
+          "label": "56",
+          "page": "lamps",
+          "pixel": [
+            672,
+            486
+          ],
+          "point": "end of the leader",
+          "read": 8
+        },
+        "lamp.matrix-6.emitter.1": {
+          "agrees": true,
+          "callout_offset": 0.0078,
+          "control_offset": 0.001,
+          "label": "6",
+          "page": "lamps",
+          "pixel": [
+            554,
+            1588
+          ],
+          "point": "end of the leader",
+          "read": 39
+        },
+        "lamp.matrix-62.emitter": {
+          "agrees": true,
+          "callout_offset": 0.007,
+          "control_offset": 0.0068,
+          "label": "62",
+          "page": "lamps",
+          "pixel": [
+            560,
+            549
+          ],
+          "point": "end of the leader",
+          "read": 5
+        },
+        "lamp.matrix-63.emitter.1": {
+          "agrees": true,
+          "callout_offset": 0.0055,
+          "control_offset": 0.0047,
+          "label": "63",
+          "page": "lamps",
+          "pixel": [
+            493,
+            655
+          ],
+          "point": "end of the leader",
+          "read": 10
+        },
+        "lamp.matrix-64.emitter.1": {
+          "agrees": true,
+          "callout_offset": 0.0055,
+          "control_offset": 0.0045,
+          "label": "64",
+          "page": "lamps",
+          "pixel": [
+            628,
+            656
+          ],
+          "point": "end of the leader",
+          "read": 11
+        },
+        "lamp.matrix-7.emitter": {
+          "agrees": true,
+          "callout_offset": 0.0058,
+          "control_offset": 0.0012,
+          "label": "7",
+          "page": "lamps",
+          "pixel": [
+            474,
+            1386
+          ],
+          "point": "end of the leader",
+          "read": 33
+        },
+        "lamp.matrix-8.emitter": {
+          "agrees": true,
+          "callout_offset": 0.005,
+          "control_offset": 0.0046,
+          "label": "8",
+          "page": "lamps",
+          "pixel": [
+            535,
+            488
+          ],
+          "point": "end of the leader",
+          "read": 4
+        },
+        "switch.matrix-10.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0462,
+          "control_offset": 0.0486,
+          "label": "10",
+          "page": "switches",
+          "pixel": [
+            1172,
+            1538
+          ],
+          "point": "end of the leader",
+          "read": 33
+        },
+        "switch.matrix-11.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0025,
+          "control_offset": 0.0121,
+          "label": "11",
+          "page": "switches",
+          "pixel": [
+            1402,
+            1413
+          ],
+          "point": "end of the leader",
+          "read": 36
+        },
+        "switch.matrix-15.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0049,
+          "control_offset": 0.0101,
+          "label": "15",
+          "page": "switches",
+          "pixel": [
+            1152,
+            1433
+          ],
+          "point": "end of the leader",
+          "read": 32
+        },
+        "switch.matrix-17.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0062,
+          "control_offset": 0.0058,
+          "label": "17",
+          "page": "switches",
+          "pixel": [
+            1081,
+            485
+          ],
+          "point": "end of the leader",
+          "read": 5
+        },
+        "switch.matrix-18.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0149,
+          "control_offset": 0.0216,
+          "label": "18",
+          "page": "switches",
+          "pixel": [
+            1045,
+            506
+          ],
+          "point": "end of the leader",
+          "read": 6
+        },
+        "switch.matrix-19.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0272,
+          "control_offset": 0.0335,
+          "label": "19",
+          "page": "switches",
+          "pixel": [
+            1010,
+            533
+          ],
+          "point": "end of the leader",
+          "read": 7
+        },
+        "switch.matrix-21.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0292,
+          "control_offset": 0.0314,
+          "label": "21",
+          "page": "switches",
+          "pixel": [
+            1252,
+            468
+          ],
+          "point": "end of the leader",
+          "read": 1
+        },
+        "switch.matrix-22.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0044,
+          "control_offset": 0.0085,
+          "label": "22",
+          "page": "switches",
+          "pixel": [
+            1281,
+            515
+          ],
+          "point": "end of the leader",
+          "read": 2
+        },
+        "switch.matrix-23.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0196,
+          "control_offset": 0.0136,
+          "label": "23",
+          "page": "switches",
+          "pixel": [
+            955,
+            1209
+          ],
+          "point": "end of the leader",
+          "read": 24
+        },
+        "switch.matrix-24.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0171,
+          "control_offset": 0.0152,
+          "label": "24",
+          "page": "switches",
+          "pixel": [
+            1348,
+            1209
+          ],
+          "point": "end of the leader",
+          "read": 25
+        },
+        "switch.matrix-25.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0116,
+          "control_offset": 0.0082,
+          "label": "25",
+          "page": "switches",
+          "pixel": [
+            938,
+            1009
+          ],
+          "point": "end of the leader",
+          "read": 16
+        },
+        "switch.matrix-26.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0205,
+          "control_offset": 0.0137,
+          "label": "26",
+          "page": "switches",
+          "pixel": [
+            949,
+            971
+          ],
+          "point": "end of the leader",
+          "read": 15
+        },
+        "switch.matrix-27.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0134,
+          "control_offset": 0.013,
+          "label": "27",
+          "page": "switches",
+          "pixel": [
+            1033,
+            891
+          ],
+          "point": "end of the leader",
+          "read": 14
+        },
+        "switch.matrix-28.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0152,
+          "control_offset": 0.0124,
+          "label": "28",
+          "page": "switches",
+          "pixel": [
+            1058,
+            857
+          ],
+          "point": "end of the leader",
+          "read": 13
+        },
+        "switch.matrix-29.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0189,
+          "control_offset": 0.0149,
+          "label": "29",
+          "page": "switches",
+          "pixel": [
+            1081,
+            821
+          ],
+          "point": "end of the leader",
+          "read": 11
+        },
+        "switch.matrix-30.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0097,
+          "control_offset": 0.0092,
+          "label": "30",
+          "page": "switches",
+          "pixel": [
+            1230,
+            819
+          ],
+          "point": "end of the leader",
+          "read": 18
+        },
+        "switch.matrix-31.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0174,
+          "control_offset": 0.014,
+          "label": "31",
+          "page": "switches",
+          "pixel": [
+            1247,
+            859
+          ],
+          "point": "end of the leader",
+          "read": 20
+        },
+        "switch.matrix-32.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0141,
+          "control_offset": 0.0096,
+          "label": "32",
+          "page": "switches",
+          "pixel": [
+            1270,
+            889
+          ],
+          "point": "end of the leader",
+          "read": 21
+        },
+        "switch.matrix-33.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0159,
+          "control_offset": 0.0087,
+          "label": "33",
+          "page": "switches",
+          "pixel": [
+            1373,
+            985
+          ],
+          "point": "end of the leader",
+          "read": 22
+        },
+        "switch.matrix-34.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0112,
+          "control_offset": 0.0018,
+          "label": "34",
+          "page": "switches",
+          "pixel": [
+            1382,
+            1020
+          ],
+          "point": "end of the leader",
+          "read": 23
+        },
+        "switch.matrix-35.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0145,
+          "control_offset": 0.0219,
+          "label": "35",
+          "page": "switches",
+          "pixel": [
+            915,
+            745
+          ],
+          "point": "end of the leader",
+          "read": 10
+        },
+        "switch.matrix-36.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0047,
+          "control_offset": 0.005,
+          "label": "36",
+          "page": "switches",
+          "pixel": [
+            1413,
+            757
+          ],
+          "point": "end of the leader",
+          "read": 17
+        },
+        "switch.matrix-37.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0055,
+          "control_offset": 0.0102,
+          "label": "37",
+          "page": "switches",
+          "pixel": [
+            993,
+            829
+          ],
+          "point": "end of the leader",
+          "read": 12
+        },
+        "switch.matrix-38.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0059,
+          "control_offset": 0.0019,
+          "label": "38",
+          "page": "switches",
+          "pixel": [
+            1310,
+            828
+          ],
+          "point": "end of the leader",
+          "read": 19
+        },
+        "switch.matrix-39.sensor": {
+          "agrees": false,
+          "callout_offset": 0.0669,
+          "control_offset": 0.0709,
+          "label": "39",
+          "page": "switches",
+          "pixel": [
+            955,
+            442
+          ],
+          "point": "end of the leader",
+          "read": 3
+        },
+        "switch.matrix-40.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0403,
+          "control_offset": 0.0353,
+          "label": "40",
+          "page": "switches",
+          "pixel": [
+            1344,
+            462
+          ],
+          "point": "end of the leader",
+          "read": 8
+        },
+        "switch.matrix-54.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0266,
+          "control_offset": 0.0072,
+          "label": "54",
+          "page": "switches",
+          "pixel": [
+            1435,
+            1437
+          ],
+          "point": "end of the leader",
+          "read": 37
+        },
+        "switch.matrix-55.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0322,
+          "control_offset": 0.0174,
+          "label": "55",
+          "page": "switches",
+          "pixel": [
+            957,
+            466
+          ],
+          "point": "end of the leader",
+          "read": 4
+        },
+        "switch.matrix-56.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0647,
+          "control_offset": 0.0573,
+          "label": "56",
+          "page": "switches",
+          "pixel": [
+            1409,
+            509
+          ],
+          "point": "end of the leader",
+          "read": 9
+        },
+        "switch.matrix-57.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0062,
+          "control_offset": 0.0116,
+          "label": "57",
+          "page": "switches",
+          "pixel": [
+            1193,
+            422
+          ],
+          "point": "end of the leader",
+          "read": 0
+        },
+        "switch.matrix-60.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0056,
+          "control_offset": 0.0045,
+          "label": "60",
+          "page": "switches",
+          "pixel": [
+            912,
+            1320
+          ],
+          "point": "end of the leader",
+          "read": 29
+        },
+        "switch.matrix-61.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0155,
+          "control_offset": 0.0027,
+          "label": "61",
+          "page": "switches",
+          "pixel": [
+            1390,
+            1219
+          ],
+          "point": "end of the leader",
+          "read": 26
+        },
+        "switch.matrix-63.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0077,
+          "control_offset": 0.0069,
+          "label": "63",
+          "page": "switches",
+          "pixel": [
+            1020,
+            1246
+          ],
+          "point": "end of the leader",
+          "read": 27
+        },
+        "switch.matrix-64.sensor": {
+          "agrees": true,
+          "callout_offset": 0.0115,
+          "control_offset": 0.0025,
+          "label": "64",
+          "page": "switches",
+          "pixel": [
+            1280,
+            1252
+          ],
+          "point": "end of the leader",
+          "read": 28
+        }
+      },
+      "read_by": "An independent reader who saw gridded enlargements of each drawing and no table data."
+    },
+    "gi": [
+      {
+        "device": "device.left-playfield-g-i-relay",
+        "holes": "the picture of the bare playfield shows",
+        "note": "The yellow and white-yellow general illumination wires run to them.",
+        "open": "at least three more bulbs stand in brackets above the board under the left rear plastics, as a photograph with the plastics removed shows, and some of the four general illumination bulbs behind the back panel may belong to this string; the hole at (0.042, 0.505) is covered by the cable harness on every photographed underside. No picture shows their exact places."
+      },
+      {
+        "device": "device.right-playfield-g-i-relay",
+        "holes": "the picture of the bare playfield shows",
+        "note": "The violet and white-violet general illumination wires run to them.",
+        "open": "more bulbs stand above the board under the right rear plastics, and some of the four general illumination bulbs behind the back panel may belong to this string. No picture shows how many there are or where."
+      }
+    ],
+    "photo_register": {
+      "limit": 0.035,
+      "pages": {
+        "bare reverse": {
+          "controls": 26,
+          "image_sha256": "1cc823ee0a5aa60a53c20422893e6616dd1409e29b29400ec2204645d5d480bb",
+          "leave_one_out_max": 0.0145,
+          "locator": "IPDB machine 250, image 14: the underside of the same bare playfield",
+          "residual_max": 0.0102
+        },
+        "picture": {
+          "controls": 0,
+          "image_sha256": "59f4812be873a25956291a491bd0b0b4758d4411fd45d299ad4aff12cf190f78",
+          "locator": "the playfield picture of the retained table, images/Playfield.jpg, at 2 pixels a unit: a cleaned photograph of the bare playfield that IPDB 250 shows as image 13, with every hole, slot and insert"
+        },
+        "underside one": {
+          "controls": 15,
+          "image_sha256": "32d1008fde4604c8e76339e36166d9fa167db50724d474c69218c8d2ac6b2134",
+          "leave_one_out_max": 0.017,
+          "locator": "Pinside classified ad 113380: the whole underside of a first machine",
+          "residual_max": 0.01
+        },
+        "underside two": {
+          "controls": 15,
+          "image_sha256": "51e2730ae71fb585d43e6ce3d33a7d59191b4433b402aaa9a1eaaf682bc62045",
+          "leave_one_out_max": 0.0224,
+          "locator": "Pinside classified ad 120145, picture 5: the whole underside of a second machine",
+          "residual_max": 0.0091
+        }
+      },
+      "positions": {
+        "device.invincible-lamp.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0028,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "bullseye insert",
+          "x": 0.455,
+          "y": 0.796
+        },
+        "device.left-playfield-g-i-relay.emitter.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0063,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0079,
+              "page": "underside one"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0092,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "left G.I. socket 1",
+          "x": 0.047,
+          "y": 0.083
+        },
+        "device.left-playfield-g-i-relay.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0034,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0026,
+              "page": "underside one"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0054,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "left G.I. socket 2",
+          "x": 0.045,
+          "y": 0.436
+        },
+        "device.left-playfield-g-i-relay.emitter.3": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0027,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0042,
+              "page": "underside one"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.029,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "left G.I. socket 3",
+          "x": 0.171,
+          "y": 0.714
+        },
+        "device.left-playfield-g-i-relay.emitter.4": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0035,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0098,
+              "page": "underside one"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0047,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "left G.I. socket 4",
+          "x": 0.213,
+          "y": 0.744
+        },
+        "device.left-troll-and-big-flashers.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window of the Left Troll's head",
+          "x": 0.217,
+          "y": 0.096
+        },
+        "device.lower-left-and-queen-flashers.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0054,
+              "page": "underside one"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0031,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "bare reverse",
+          "read": "flame insert at the left gun barrel",
+          "x": 0.262,
+          "y": 0.619
+        },
+        "device.lower-right-and-man-flashers.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0036,
+              "page": "underside one"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0084,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "bare reverse",
+          "read": "flame insert at the right gun barrel",
+          "x": 0.649,
+          "y": 0.618
+        },
+        "device.right-gate.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0038,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "hole of the gate",
+          "x": 0.825,
+          "y": 0.753
+        },
+        "device.right-playfield-g-i-relay.emitter.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0058,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0102,
+              "page": "underside one"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.01,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "right G.I. socket 1",
+          "x": 0.891,
+          "y": 0.039
+        },
+        "device.right-playfield-g-i-relay.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0023,
+              "page": "underside one"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0006,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "right G.I. socket 2",
+          "x": 0.948,
+          "y": 0.117
+        },
+        "device.right-playfield-g-i-relay.emitter.3": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "underside one"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0015,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "right G.I. socket 3",
+          "x": 0.949,
+          "y": 0.214
+        },
+        "device.right-playfield-g-i-relay.emitter.4": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.006,
+              "page": "underside one"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "right G.I. socket 4",
+          "x": 0.875,
+          "y": 0.439
+        },
+        "device.right-playfield-g-i-relay.emitter.5": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0038,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0042,
+              "page": "underside one"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "right G.I. socket 5",
+          "x": 0.737,
+          "y": 0.712
+        },
+        "device.right-playfield-g-i-relay.emitter.6": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0035,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0085,
+              "page": "underside one"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "right G.I. socket 6",
+          "x": 0.696,
+          "y": 0.744
+        },
+        "device.right-troll-and-guns-flashers.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window of the Right Troll's head",
+          "x": 0.703,
+          "y": 0.1
+        },
+        "lamp.matrix-10.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0027,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 10",
+          "x": 0.358,
+          "y": 0.619
+        },
+        "lamp.matrix-11.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0036,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 11",
+          "x": 0.413,
+          "y": 0.629
+        },
+        "lamp.matrix-12.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0046,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 12",
+          "x": 0.496,
+          "y": 0.629
+        },
+        "lamp.matrix-13.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0041,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 13",
+          "x": 0.551,
+          "y": 0.618
+        },
+        "lamp.matrix-14.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 14",
+          "x": 0.456,
+          "y": 0.607
+        },
+        "lamp.matrix-15.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 15",
+          "x": 0.049,
+          "y": 0.719
+        },
+        "lamp.matrix-16.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.012,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 16",
+          "x": 0.869,
+          "y": 0.644
+        },
+        "lamp.matrix-17.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 17",
+          "x": 0.381,
+          "y": 0.121
+        },
+        "lamp.matrix-18.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0007,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 18",
+          "x": 0.33,
+          "y": 0.139
+        },
+        "lamp.matrix-19.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 19",
+          "x": 0.282,
+          "y": 0.156
+        },
+        "lamp.matrix-20.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 20",
+          "x": 0.522,
+          "y": 0.119
+        },
+        "lamp.matrix-21.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0012,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 21",
+          "x": 0.571,
+          "y": 0.137
+        },
+        "lamp.matrix-22.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.003,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 22",
+          "x": 0.62,
+          "y": 0.155
+        },
+        "lamp.matrix-23.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 23",
+          "x": 0.124,
+          "y": 0.659
+        },
+        "lamp.matrix-24.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0086,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 24",
+          "x": 0.793,
+          "y": 0.653
+        },
+        "lamp.matrix-25.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0011,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 25",
+          "x": 0.151,
+          "y": 0.551
+        },
+        "lamp.matrix-26.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0042,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 26",
+          "x": 0.159,
+          "y": 0.522
+        },
+        "lamp.matrix-27.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 27",
+          "x": 0.285,
+          "y": 0.461
+        },
+        "lamp.matrix-28.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 28",
+          "x": 0.32,
+          "y": 0.436
+        },
+        "lamp.matrix-29.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0036,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 29",
+          "x": 0.352,
+          "y": 0.41
+        },
+        "lamp.matrix-30.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0034,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 30",
+          "x": 0.55,
+          "y": 0.409
+        },
+        "lamp.matrix-31.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 31",
+          "x": 0.585,
+          "y": 0.434
+        },
+        "lamp.matrix-32.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0028,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 32",
+          "x": 0.617,
+          "y": 0.463
+        },
+        "lamp.matrix-33.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 33",
+          "x": 0.772,
+          "y": 0.532
+        },
+        "lamp.matrix-34.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0026,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 34",
+          "x": 0.78,
+          "y": 0.561
+        },
+        "lamp.matrix-35.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0031,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 35",
+          "x": 0.13,
+          "y": 0.435
+        },
+        "lamp.matrix-36.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 36",
+          "x": 0.773,
+          "y": 0.45
+        },
+        "lamp.matrix-37.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0039,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 37",
+          "x": 0.189,
+          "y": 0.487
+        },
+        "lamp.matrix-38.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0007,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 38",
+          "x": 0.713,
+          "y": 0.501
+        },
+        "lamp.matrix-39.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0026,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 39",
+          "x": 0.11,
+          "y": 0.811
+        },
+        "lamp.matrix-40.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0015,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 40",
+          "x": 0.84,
+          "y": 0.793
+        },
+        "lamp.matrix-41.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0037,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 41",
+          "x": 0.452,
+          "y": 0.532
+        },
+        "lamp.matrix-42.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0035,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 42",
+          "x": 0.452,
+          "y": 0.501
+        },
+        "lamp.matrix-43.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 43",
+          "x": 0.453,
+          "y": 0.47
+        },
+        "lamp.matrix-44.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 44",
+          "x": 0.453,
+          "y": 0.44
+        },
+        "lamp.matrix-45.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 45",
+          "x": 0.453,
+          "y": 0.41
+        },
+        "lamp.matrix-46.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 46",
+          "x": 0.453,
+          "y": 0.381
+        },
+        "lamp.matrix-47.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 47",
+          "x": 0.454,
+          "y": 0.35
+        },
+        "lamp.matrix-48.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0018,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 48",
+          "x": 0.454,
+          "y": 0.321
+        },
+        "lamp.matrix-54.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0032,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 54",
+          "x": 0.579,
+          "y": 0.727
+        },
+        "lamp.matrix-55.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0012,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 55",
+          "x": 0.296,
+          "y": 0.063
+        },
+        "lamp.matrix-56.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0031,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 56",
+          "x": 0.611,
+          "y": 0.06
+        },
+        "lamp.matrix-62.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.002,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 62",
+          "x": 0.457,
+          "y": 0.104
+        },
+        "lamp.matrix-63.emitter.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "flame insert of lamp 63",
+          "x": 0.354,
+          "y": 0.18
+        },
+        "lamp.matrix-63.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "flame insert of lamp 63",
+          "x": 0.354,
+          "y": 0.18
+        },
+        "lamp.matrix-64.emitter.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.002,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "flame insert of lamp 64",
+          "x": 0.556,
+          "y": 0.181
+        },
+        "lamp.matrix-64.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.002,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "flame insert of lamp 64",
+          "x": 0.556,
+          "y": 0.181
+        },
+        "lamp.matrix-7.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.003,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 7",
+          "x": 0.332,
+          "y": 0.727
+        },
+        "lamp.matrix-8.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0014,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "insert of lamp 8",
+          "x": 0.411,
+          "y": 0.057
+        },
+        "switch.matrix-23.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.004,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0116,
+              "page": "underside one"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0058,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "left return lane slot",
+          "x": 0.122,
+          "y": 0.713
+        },
+        "switch.matrix-24.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0059,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0073,
+              "page": "underside one"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0048,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "right return lane slot",
+          "x": 0.789,
+          "y": 0.707
+        },
+        "switch.matrix-35.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0025,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0085,
+              "page": "underside one"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0037,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "left eject hole",
+          "x": 0.064,
+          "y": 0.305
+        },
+        "switch.matrix-36.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0032,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "underside one"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0046,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "right eject hole",
+          "x": 0.895,
+          "y": 0.317
+        },
+        "switch.matrix-39.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0026,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening of the Left Troll target",
+          "x": 0.179,
+          "y": 0.074
+        },
+        "switch.matrix-40.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening of the Right Troll target",
+          "x": 0.74,
+          "y": 0.075
+        },
+        "switch.matrix-54.sensor": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0085,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.017,
+              "page": "underside one"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0224,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "shooter lane slot",
+          "x": 0.942,
+          "y": 0.878
+        },
+        "switch.matrix-55.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0033,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "slot of the left ADVANCE X lane",
+          "x": 0.099,
+          "y": 0.088
+        },
+        "switch.matrix-56.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.002,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "slot of the right ADVANCE X lane",
+          "x": 0.822,
+          "y": 0.11
+        },
+        "switch.matrix-57.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0019,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "popper hole",
+          "x": 0.523,
+          "y": 0.041
+        },
+        "switch.matrix-58.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0017,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "opening of the Force Field target",
+          "x": 0.497,
+          "y": 0.079
+        },
+        "switch.matrix-60.sensor": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0034,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.004,
+              "page": "underside one"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0078,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "left outlane slot",
+          "x": 0.049,
+          "y": 0.792
+        },
+        "switch.matrix-61.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0113,
+              "page": "bare reverse"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0121,
+              "page": "underside one"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0105,
+              "page": "underside two"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "right outlane slot",
+          "x": 0.866,
+          "y": 0.697
+        },
+        "switch.matrix-63.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0032,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "hole of the left kicker switch",
+          "x": 0.228,
+          "y": 0.729
+        },
+        "switch.matrix-64.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0034,
+              "page": "bare reverse"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "hole of the right kicker switch",
+          "x": 0.679,
+          "y": 0.728
+        }
+      },
+      "read_by": "An independent reader read every hole, slot and insert on gridded tiles of the bare board's face and reverse, mixed in one random order, and the sockets, slots and holes on gridded tiles of two assembled undersides, without table data. Pixels are those of the picture turned upright as its EXIF orientation says."
+    },
+    "placements": {
+      "device.ball-popper.effect": {
+        "object": "Kicker.Kicker5"
+      },
+      "device.ball-shooter-lane-feeder.effect": {
+        "object": "Kicker.BallRelease"
+      },
+      "device.force-field-flipper-post.effect": {
+        "object": "Wall.ForceField"
+      },
+      "device.invincible-lamp.emitter": {
+        "object": "Light.Flasher15",
+        "part": "the bullseye insert"
+      },
+      "device.left-cannon-and-left-flashers.emitter": {
+        "object": "Light.Flasher29",
+        "part": "the flash lamp at the left cannon",
+        "unsettled": "it stands above the board under the cannon and its plastic, and no picture shows the bulb itself"
+      },
+      "device.left-cannon.effect": {
+        "object": "Kicker.Kicker1"
+      },
+      "device.left-drop-target-reset.effect": {
+        "object": "HitTarget.sw18"
+      },
+      "device.left-eject.effect": {
+        "object": "Kicker.Kicker3"
+      },
+      "device.left-kicker.effect": {
+        "object": "Wall.LeftSlingShot"
+      },
+      "device.left-outlane-kickback.effect": {
+        "object": "Plunger.Plunger1",
+        "part": "the kickback below the left outlane"
+      },
+      "device.left-playfield-g-i-relay.emitter.1": {
+        "part": "its socket hole (rear)"
+      },
+      "device.left-playfield-g-i-relay.emitter.2": {
+        "part": "its socket hole (left edge)"
+      },
+      "device.left-playfield-g-i-relay.emitter.3": {
+        "part": "its socket hole (rear socket of the left kicker)"
+      },
+      "device.left-playfield-g-i-relay.emitter.4": {
+        "part": "its socket hole (front socket of the left kicker)"
+      },
+      "device.left-troll-and-big-flashers.emitter": {
+        "object": "Light.Flasher31",
+        "part": "the round window of the troll's head"
+      },
+      "device.lower-left-and-queen-flashers.emitter": {
+        "object": "Light.Flasher26",
+        "part": "the flame insert at the barrel of the left printed gun"
+      },
+      "device.lower-right-and-man-flashers.emitter": {
+        "object": "Light.Flasher27",
+        "part": "the flame insert at the barrel of the right printed gun"
+      },
+      "device.outhole-kicker.effect": {
+        "object": "Kicker.Drain"
+      },
+      "device.right-cannon-and-right-flashers.emitter": {
+        "object": "Light.Flasher30",
+        "part": "the flash lamp at the right cannon",
+        "unsettled": "it stands above the board under the cannon and its plastic, and no picture shows the bulb itself"
+      },
+      "device.right-cannon.effect": {
+        "object": "Kicker.Kicker2"
+      },
+      "device.right-drop-target-reset.effect": {
+        "object": "HitTarget.sw21"
+      },
+      "device.right-eject.effect": {
+        "object": "Kicker.Kicker4"
+      },
+      "device.right-gate.effect": {
+        "object": "Flipper.Flipper3",
+        "part": "the hole of its shaft"
+      },
+      "device.right-kicker.effect": {
+        "object": "Wall.RightSlingShot"
+      },
+      "device.right-playfield-g-i-relay.emitter.1": {
+        "part": "its socket hole (rear)"
+      },
+      "device.right-playfield-g-i-relay.emitter.2": {
+        "part": "its socket hole (right edge, upper)"
+      },
+      "device.right-playfield-g-i-relay.emitter.3": {
+        "part": "its socket hole (right edge, middle)"
+      },
+      "device.right-playfield-g-i-relay.emitter.4": {
+        "part": "its socket hole (right edge, lower)"
+      },
+      "device.right-playfield-g-i-relay.emitter.5": {
+        "part": "its socket hole (rear socket of the right kicker)"
+      },
+      "device.right-playfield-g-i-relay.emitter.6": {
+        "part": "its socket hole (front socket of the right kicker)"
+      },
+      "device.right-troll-and-guns-flashers.emitter": {
+        "object": "Light.Flasher32",
+        "part": "the round window of the troll's head"
+      },
+      "lamp.matrix-10.emitter": {
+        "object": "Light.L10",
+        "part": "its insert"
+      },
+      "lamp.matrix-11.emitter": {
+        "object": "Light.L11",
+        "part": "its insert"
+      },
+      "lamp.matrix-12.emitter": {
+        "object": "Light.L12",
+        "part": "its insert"
+      },
+      "lamp.matrix-13.emitter": {
+        "object": "Light.L13",
+        "part": "its insert"
+      },
+      "lamp.matrix-14.emitter": {
+        "object": "Light.L14",
+        "part": "its insert"
+      },
+      "lamp.matrix-15.emitter": {
+        "object": "Light.L15",
+        "part": "its insert"
+      },
+      "lamp.matrix-16.emitter": {
+        "object": "Light.L16",
+        "part": "its insert"
+      },
+      "lamp.matrix-17.emitter": {
+        "object": "Light.L17",
+        "part": "its insert"
+      },
+      "lamp.matrix-18.emitter": {
+        "object": "Light.L18",
+        "part": "its insert"
+      },
+      "lamp.matrix-19.emitter": {
+        "object": "Light.L19",
+        "part": "its insert"
+      },
+      "lamp.matrix-20.emitter": {
+        "object": "Light.L20",
+        "part": "its insert"
+      },
+      "lamp.matrix-21.emitter": {
+        "object": "Light.L21",
+        "part": "its insert"
+      },
+      "lamp.matrix-22.emitter": {
+        "object": "Light.L22",
+        "part": "its insert"
+      },
+      "lamp.matrix-23.emitter": {
+        "object": "Light.L23",
+        "part": "its insert"
+      },
+      "lamp.matrix-24.emitter": {
+        "object": "Light.L24",
+        "part": "its insert"
+      },
+      "lamp.matrix-25.emitter": {
+        "object": "Light.L25",
+        "part": "its insert"
+      },
+      "lamp.matrix-26.emitter": {
+        "object": "Light.L26",
+        "part": "its insert"
+      },
+      "lamp.matrix-27.emitter": {
+        "object": "Light.L27",
+        "part": "its insert"
+      },
+      "lamp.matrix-28.emitter": {
+        "object": "Light.L28",
+        "part": "its insert"
+      },
+      "lamp.matrix-29.emitter": {
+        "object": "Light.L29",
+        "part": "its insert"
+      },
+      "lamp.matrix-30.emitter": {
+        "object": "Light.L30",
+        "part": "its insert"
+      },
+      "lamp.matrix-31.emitter": {
+        "object": "Light.L31",
+        "part": "its insert"
+      },
+      "lamp.matrix-32.emitter": {
+        "object": "Light.L32",
+        "part": "its insert"
+      },
+      "lamp.matrix-33.emitter": {
+        "object": "Light.L33",
+        "part": "its insert"
+      },
+      "lamp.matrix-34.emitter": {
+        "object": "Light.L34",
+        "part": "its insert"
+      },
+      "lamp.matrix-35.emitter": {
+        "object": "Light.L35",
+        "part": "its insert"
+      },
+      "lamp.matrix-36.emitter": {
+        "object": "Light.L36",
+        "part": "its insert"
+      },
+      "lamp.matrix-37.emitter": {
+        "object": "Light.L37",
+        "part": "its insert"
+      },
+      "lamp.matrix-38.emitter": {
+        "object": "Light.L38",
+        "part": "its insert"
+      },
+      "lamp.matrix-39.emitter": {
+        "object": "Light.L39",
+        "part": "its insert"
+      },
+      "lamp.matrix-40.emitter": {
+        "object": "Light.L40",
+        "part": "its insert"
+      },
+      "lamp.matrix-41.emitter": {
+        "object": "Light.L48",
+        "part": "its insert"
+      },
+      "lamp.matrix-42.emitter": {
+        "object": "Light.L47",
+        "part": "its insert"
+      },
+      "lamp.matrix-43.emitter": {
+        "object": "Light.L46",
+        "part": "its insert"
+      },
+      "lamp.matrix-44.emitter": {
+        "object": "Light.L45",
+        "part": "its insert"
+      },
+      "lamp.matrix-45.emitter": {
+        "object": "Light.L44",
+        "part": "its insert"
+      },
+      "lamp.matrix-46.emitter": {
+        "object": "Light.L43",
+        "part": "its insert"
+      },
+      "lamp.matrix-47.emitter": {
+        "object": "Light.L42",
+        "part": "its insert"
+      },
+      "lamp.matrix-48.emitter": {
+        "object": "Light.L41",
+        "part": "its insert"
+      },
+      "lamp.matrix-54.emitter": {
+        "object": "Light.L54",
+        "part": "its insert"
+      },
+      "lamp.matrix-55.emitter": {
+        "object": "Light.L55",
+        "part": "its insert"
+      },
+      "lamp.matrix-56.emitter": {
+        "object": "Light.L56",
+        "part": "its insert"
+      },
+      "lamp.matrix-6.emitter.1": {
+        "object": "Light.L6"
+      },
+      "lamp.matrix-6.emitter.2": {
+        "object": "Light.L6a",
+        "part": "the second of the two bulbs under the post circle",
+        "unsettled": "the table draws both bulbs at one point and no picture shows how far apart they stand"
+      },
+      "lamp.matrix-62.emitter": {
+        "object": "Light.L62",
+        "part": "its insert"
+      },
+      "lamp.matrix-63.emitter.1": {
+        "object": "Light.L63",
+        "part": "the flame insert that its two bulbs light together"
+      },
+      "lamp.matrix-63.emitter.2": {
+        "object": "Light.L63",
+        "part": "the flame insert that its two bulbs light together"
+      },
+      "lamp.matrix-64.emitter.1": {
+        "object": "Light.L64",
+        "part": "the flame insert that its two bulbs light together"
+      },
+      "lamp.matrix-64.emitter.2": {
+        "object": "Light.L64",
+        "part": "the flame insert that its two bulbs light together"
+      },
+      "lamp.matrix-7.emitter": {
+        "object": "Light.L7",
+        "part": "its insert"
+      },
+      "lamp.matrix-8.emitter": {
+        "object": "Light.L8",
+        "part": "its insert"
+      },
+      "switch.matrix-10.sensor": {
+        "object": "Kicker.Drain"
+      },
+      "switch.matrix-11.sensor": {
+        "object": "Kicker.BallRelease"
+      },
+      "switch.matrix-12.sensor": {
+        "at": [
+          0.808,
+          0.878
+        ],
+        "part": "the wire of its microswitch in the slot of the trough",
+        "unsettled": "the table has no object for it, the slot lies just outside the controls of the two undersides it was estimated on, and the drawing spreads the three trough switches wider than the photographed plate does (its callout ends at (0.788, 0.884))"
+      },
+      "switch.matrix-13.sensor": {
+        "at": [
+          0.759,
+          0.899
+        ],
+        "part": "the wire of its microswitch in the slot of the trough",
+        "unsettled": "the table has no object for it, the slot lies just outside the controls of the two undersides it was estimated on, and the drawing spreads the three trough switches wider than the photographed plate does (its callout ends at (0.689, 0.911))"
+      },
+      "switch.matrix-15.sensor": {
+        "object": "Wall.ForceField"
+      },
+      "switch.matrix-17.sensor": {
+        "object": "HitTarget.sw17"
+      },
+      "switch.matrix-18.sensor": {
+        "object": "HitTarget.sw18"
+      },
+      "switch.matrix-19.sensor": {
+        "object": "HitTarget.sw19"
+      },
+      "switch.matrix-20.sensor": {
+        "object": "HitTarget.sw20",
+        "part": "the left end of the slot that the three right drop targets share",
+        "unsettled": "the drawing's leader of callout 20 disappears between the lines at the rear, and the slot shows only that the target is one of three in a row"
+      },
+      "switch.matrix-21.sensor": {
+        "object": "HitTarget.sw21"
+      },
+      "switch.matrix-22.sensor": {
+        "object": "HitTarget.sw22"
+      },
+      "switch.matrix-23.sensor": {
+        "object": "Trigger.sw23",
+        "part": "the slot of its wire"
+      },
+      "switch.matrix-24.sensor": {
+        "object": "Trigger.sw24",
+        "part": "the slot of its wire"
+      },
+      "switch.matrix-25.sensor": {
+        "object": "HitTarget.sw25"
+      },
+      "switch.matrix-26.sensor": {
+        "object": "HitTarget.sw26"
+      },
+      "switch.matrix-27.sensor": {
+        "object": "HitTarget.sw27"
+      },
+      "switch.matrix-28.sensor": {
+        "object": "HitTarget.sw28"
+      },
+      "switch.matrix-29.sensor": {
+        "object": "HitTarget.sw29"
+      },
+      "switch.matrix-30.sensor": {
+        "object": "HitTarget.sw30"
+      },
+      "switch.matrix-31.sensor": {
+        "object": "HitTarget.sw31"
+      },
+      "switch.matrix-32.sensor": {
+        "object": "HitTarget.sw32"
+      },
+      "switch.matrix-33.sensor": {
+        "object": "HitTarget.sw33"
+      },
+      "switch.matrix-34.sensor": {
+        "object": "HitTarget.sw34"
+      },
+      "switch.matrix-35.sensor": {
+        "object": "Kicker.Kicker3",
+        "part": "the eject hole"
+      },
+      "switch.matrix-36.sensor": {
+        "object": "Kicker.Kicker4",
+        "part": "the eject hole"
+      },
+      "switch.matrix-37.sensor": {
+        "object": "Kicker.Kicker1"
+      },
+      "switch.matrix-38.sensor": {
+        "object": "Kicker.Kicker2"
+      },
+      "switch.matrix-39.sensor": {
+        "object": "HitTarget.sw39",
+        "part": "the opening through which its blade stands up"
+      },
+      "switch.matrix-40.sensor": {
+        "object": "HitTarget.sw40",
+        "part": "the opening through which its blade stands up"
+      },
+      "switch.matrix-54.sensor": {
+        "object": "Trigger.sw54",
+        "part": "the slot of its wire"
+      },
+      "switch.matrix-55.sensor": {
+        "object": "Trigger.sw55",
+        "part": "the slot of its wire"
+      },
+      "switch.matrix-56.sensor": {
+        "object": "Trigger.sw56",
+        "part": "the slot of its wire"
+      },
+      "switch.matrix-57.sensor": {
+        "object": "Kicker.Kicker5",
+        "part": "the popper hole"
+      },
+      "switch.matrix-58.sensor": {
+        "object": "HitTarget.sw58",
+        "part": "the opening through which its blade stands up"
+      },
+      "switch.matrix-59.sensor": {
+        "object": "Trigger.sw59",
+        "part": "the wire switch across the rail on the Tower",
+        "unsettled": "it hangs about 100 units above the board, beyond the printed features that photographs taken at an angle could be matched with; four of them put the end of its wire near (0.80, 0.12)"
+      },
+      "switch.matrix-60.sensor": {
+        "object": "Trigger.sw60",
+        "part": "the slot of its wire"
+      },
+      "switch.matrix-61.sensor": {
+        "object": "Trigger.sw61",
+        "part": "the slot of its wire"
+      },
+      "switch.matrix-63.sensor": {
+        "part": "the hole at the front end of the kicker's rubber, under which its leaf switch stands"
+      },
+      "switch.matrix-64.sensor": {
+        "part": "the hole at the front end of the kicker's rubber, under which its leaf switch stands"
+      }
+    },
+    "retained_folders": {
+      "williams.big-guns.1987/photos": "3fc41ca6c6daabdd2afb0c52012f9329fe2621be7e248015afaca06397f15195",
+      "williams.big-guns.1987/placement-reads": "bdabf0ae368516b8e66e0e300cf8e3a6208efe14d61a904f089da7151968d728"
+    },
+    "seed": "tools/seeds/williams/big-guns-1987-spatial.json",
+    "sha256": "6862ff658ab5aafbe6c9863367c5c715f560c3705a97fe8f848aff0eede27b77"
+  },
+  "not_applicable": [
+    {
+      "id": "switch.diagnostic-7",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.diagnostic-6",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.diagnostic-5",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.diagnostic-4",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-1",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-2",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.matrix-3",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-4",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-5",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-6",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-7",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-8",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-9",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-14",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.matrix-16",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.matrix-41",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-42",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-43",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-44",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-45",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-46",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.matrix-47",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.matrix-48",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.matrix-49",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.matrix-50",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.matrix-51",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.matrix-52",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-53",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.matrix-62",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.flipper-column-81",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.flipper-column-82",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.flipper-column-83",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.flipper-column-84",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "switch.flipper-column-85",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.flipper-column-86",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.flipper-column-87",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.flipper-column-88",
+      "reason": "unused"
+    },
+    {
+      "id": "switch.dip-0",
+      "reason": "dip_switch"
+    },
+    {
+      "id": "device.knocker",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "device.backbox-g-i-relay",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "device.solenoid-a-c-select-relay",
+      "reason": "internal_nonvisual"
+    },
+    {
+      "id": "device.backbox-top-center-flashers",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "device.king-s-chamber-kicker",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "device.backbox-center-flashers",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "device.game-on-special-solenoid-enable",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.unassigned-solenoid-slot-24",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.unused-upper-flipper-slot-33",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.unused-upper-flipper-slot-34",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.unused-upper-flipper-slot-35",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.unused-upper-flipper-slot-36",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.unused-sound-overlay-slot-37",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.unused-sound-overlay-slot-38",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.unused-sound-overlay-slot-39",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.unused-sound-overlay-slot-40",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.unused-sound-overlay-slot-41",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.unused-sound-overlay-slot-42",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.unused-sound-overlay-slot-43",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.unused-sound-overlay-slot-44",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.synthetic-lower-right-flipper-power",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.synthetic-lower-right-flipper-hold",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.synthetic-lower-left-flipper-power",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.synthetic-lower-left-flipper-hold",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.pinmame-simulator-ball-shooter-channel",
+      "reason": "virtual"
+    },
+    {
+      "id": "device.unassigned-solenoid-slot-50",
+      "reason": "virtual"
+    },
+    {
+      "id": "lamp.matrix-1",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-2",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-3",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-4",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-5",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-9",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-49",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-50",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-51",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-52",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-53",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-57",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-58",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-59",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-60",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "lamp.matrix-61",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "display.player-1",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "display.player-2",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "display.player-3",
+      "reason": "cabinet_or_service"
+    },
+    {
+      "id": "display.player-4",
+      "reason": "cabinet_or_service"
+    }
+  ],
+  "projections": [],
+  "readiness": {
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial",
+    "unresolved_conflicts": 0
+  },
+  "unplaced": [
+    {
+      "binding": {
+        "device": 25,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.ball-popper-flashers",
+      "label": "Ball Popper Flashers"
+    }
+  ],
+  "version": 1
+}

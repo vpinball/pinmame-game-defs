@@ -1,0 +1,37 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Big Guns power-up from the retained initialized NVRAM with three balls in the trough (11, 12, 13) and the flipper post up (15 open), Auto-Up (-6 = 1). Records which outputs the ROM drives while those switches stay as set; the host never changes them.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    -7,
+    -6,
+    11,
+    12,
+    13
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "observe power-up and attract mode"
+    }
+  ]
+}

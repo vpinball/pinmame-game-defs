@@ -12,8 +12,10 @@
 - ``placements``: for each placement ID, which of these settle it.
 
 ``resolve`` evaluates all of it. A table object's coordinate is recorded when the measurement lies within ``TABLE_AGREEMENT`` of
-it, otherwise the measurement. A placement is ``validated`` when a register position enclosed by its controls, a camera part, or
+it, otherwise the measurement. A placement is ``validated`` when a register position enclosed by its controls or extrapolated by the
+register's own rule, a camera part, or
 an agreeing callout holds it; a camera part compared with a drawing needs the callout where other lenses would move it too far.
+A placement that names a reason in ``unsettled`` stays ``observed`` at its table ``object`` or at the point ``at``.
 """
 
 from __future__ import annotations
@@ -111,6 +113,14 @@ def resolve(seed: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], dict[str, 
 	for name, source in seed["placements"].items():
 		if "follows" in source:
 			continue
+		if "unsettled" in source:
+			if name in measured or name in seed["callouts"]["checks"] or set(source) - {"at", "object", "part", "unsettled"}:
+				raise ValueError(f"{name}: an unsettled placement has no measurement")
+			at = objects[source["object"]] if "object" in source else source["at"]
+			rows[name] = {"x": round(at[0], 6), "y": round(at[1], 6), "unsettled": source["unsettled"]}
+			if "object" in source:
+				rows[name].update(object=source["object"], object_offset=None)
+			continue
 		row: dict[str, Any] = {}
 		if name in measured:
 			row["measurement"] = measured[name]
@@ -148,7 +158,7 @@ def resolve(seed: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], dict[str, 
 			cameras.check_placements(seed[group], results[group], places)
 	for name, row in rows.items():
 		agrees = row.get("callout", {}).get("agrees", False)
-		held = row.get("measurement", {}).get("enclosed", False)
+		held = row.get("measurement", {}).get("enclosed", False) or "extrapolation" in row.get("measurement", {})
 		held = held or any(group in row and row[group]["mixed"] <= seed[group]["limit"] for group in ("cameras", "plate"))
 		row["status"] = "validated" if held or agrees else "observed"
 	for name, row in rows.items():
@@ -159,7 +169,7 @@ def resolve(seed: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], dict[str, 
 
 def references(row: dict[str, Any], sources: dict[str, str]) -> list[str]:
 	refs = []
-	if {"measurement", "cameras", "plate", "plate_read", "follows"} & set(row):
+	if {"measurement", "cameras", "plate", "plate_read", "follows"} & set(row) or "unsettled" in row and "object" not in row:
 		refs.append("photos")
 	if "object" in row or "measurement" in row or "plate" in row or "cameras" in row:
 		refs += ["table", "extraction"]
@@ -176,6 +186,8 @@ def sentence(name: str, row: dict[str, Any], seed: dict[str, Any], labels: dict[
 	"""How one placement was settled, for its device note."""
 	source = seed["placements"][name]
 	what, parts = source.get("part"), []
+	if "unsettled" in row:
+		return f"{what}, " + (f"recorded at the table's {row['object']}" if "object" in row else "estimated on photographs") + f" and not settled: {row['unsettled']}"
 	if "follows" in row:
 		parts.append(f"the same point as {labels[split(row['follows'])[0]]}, where the part meets the ball")
 	elif "measurement" in row:
@@ -183,7 +195,8 @@ def sentence(name: str, row: dict[str, Any], seed: dict[str, Any], labels: dict[
 		seen = [check for check in item["checks"] if "page" in check]
 		first = "the table's picture of the playfield" if item["page"] == "picture" else f"the photograph of {item['page']}"
 		others = ", ".join(dict.fromkeys(check["page"] for check in seen))
-		parts.append(f"{what}, measured on {first} and found within {max(check['offset'] for check in seen)} of it on {others}")
+		parts.append(f"{what}, measured on {first} and found within {max(check['offset'] for check in seen)} of it on {others}"
+			+ (f", beyond the controls of both pictures, which their held-out controls allow ({register.extrapolation_figures(item['extrapolation'])})" if "extrapolation" in item else ""))
 	elif "cameras" in row or "plate" in row:
 		item = row.get("cameras") or row["plate"]
 		parts.append(f"{what}, located on {item['photos']} photographs taken at an angle; other lenses that fit them as well and a second reader's points move it by at most {item['mixed']}")
@@ -208,16 +221,30 @@ def sentence(name: str, row: dict[str, Any], seed: dict[str, Any], labels: dict[
 	return "; ".join(parts)
 
 
-def sockets(names: list[str], rows: dict[str, dict[str, Any]], seed: dict[str, Any]) -> str:
+def strings(seed: dict[str, Any]) -> dict[str, dict[str, Any]]:
+	"""The G.I. strings by their device: ``gi`` is one string or a list of them. A string whose ``open`` names bulbs that no
+	picture places keeps its device ``observed`` and gets no quantity."""
+	items = seed["gi"] if isinstance(seed["gi"], list) else [seed["gi"]]
+	return {item["device"]: item for item in items}
+
+
+def sockets(names: list[str], rows: dict[str, dict[str, Any]], string: dict[str, Any]) -> str:
 	"""How the sockets of a G.I. string were settled."""
 	offsets, seen, unseen = [], [], []
+	unsettled = [name for name in names if "unsettled" in rows[name]]
 	for name in names:
+		if name in unsettled:
+			continue
 		checks = rows[name]["measurement"]["checks"]
 		offsets += [check["offset"] for check in checks if "page" in check]
 		(seen if any("underside" in check.get("page", "") for check in checks) else unseen).append(name.rsplit(".", 1)[1])
 	return (
-		f"{len(names)} bulbs, each at its hole as {seed['gi']['holes']} it, found within {max(offsets)} of each other. "
-		f"Sockets {', '.join(seen)} were also read on photographed undersides. " + seed["gi"]["note"]
+		f"{len(names)} {'of its ' if 'open' in string else ''}bulbs, each at its hole as {string['holes']} it, found within {max(offsets)} of each other. "
+		if not unsettled else
+		f"{len(names)} bulbs. {len(names) - len(unsettled)} are placed at their holes as {string['holes']} them, found within {max(offsets)} of each other; "
+		f"bulbs {', '.join(name.rsplit('.', 1)[1] for name in unsettled)} are not settled. "
+	) + (
+		f"Sockets {', '.join(seen)} were also read on photographed undersides. " + string["note"] + (f" Not placed: {string['open']}" if "open" in string else "")
 	)
 
 
@@ -226,6 +253,7 @@ def apply(definition: dict[str, Any], seed: dict[str, Any], sources: dict[str, s
 	devices = {device["id"]: device for key in ("inputs", "outputs") for device in definition[key]}
 	labels = {identifier: device["label"] for identifier, device in devices.items()}
 	rows, _ = resolve(seed)
+	lighting = strings(seed)
 	placed: dict[str, list[str]] = {}
 	for name in sorted(rows, key=order):
 		placed.setdefault(split(name)[0], []).append(name)
@@ -238,9 +266,12 @@ def apply(definition: dict[str, Any], seed: dict[str, Any], sources: dict[str, s
 			"provenance": {"status": rows[name]["status"], "source_refs": references(rows[name], sources)},
 		} for name in names]
 		device["spatial"] = {"status": "validated" if all(rows[name]["status"] == "validated" for name in names) else "observed", "placements": placements}
-		if identifier == seed["gi"]["device"]:
-			text = sockets(names, rows, seed)
-			device["physical"]["quantity"] = len(names)
+		if identifier in lighting:
+			text = sockets(names, rows, lighting[identifier])
+			if "open" in lighting[identifier]:
+				device["spatial"]["status"] = "observed"
+			else:
+				device["physical"]["quantity"] = len(names)
 		else:
 			text = ". ".join(f"{f'Placement {index}: ' if len(names) > 1 else ''}{sentence(name, rows[name], seed, labels)}" for index, name in enumerate(names, 1))
 		device["physical"]["notes"] += (" Position (see the spatial report): " + text).rstrip(".") + "."

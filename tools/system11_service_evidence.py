@@ -13,7 +13,7 @@ rose in its window and the display at its end.
 Display readings are decoded from the raw segment values. The ROM draws the numeral 1 as 0x0006 and an opening quotation mark as 0x0202, one glyph serves 0 and O and
 another 5 and S (written O and S), and bit 15 is the period. Rows are joined with " | ". Two optional keys of ``RUNTIME`` serve games with
 numeric displays: ``commas`` reads bit 7 as the comma of a score and three more letters, and ``low_byte_rows`` names the displays that use only the low byte of their
-words because a second display shares them through the high byte. A game entry's optional ``names`` gives the names its ROM words differently from the data module's tables.
+words because a second display shares them through the high byte; ``joined_rows`` names displays that stand side by side and share one line of text. A game entry's optional ``names`` gives the names its ROM words differently from the data module's tables.
 
     python tools/system11_service_evidence.py jokerz_data               # write
     python tools/system11_service_evidence.py jokerz_data --check       # re-derive and compare, write nothing
@@ -104,8 +104,11 @@ def folded(text: str) -> str:
 	return "".join(text.split()).replace("0", "O").replace("5", "S")
 
 
-def reading(frame: Frame, commas: bool = False) -> str:
-	return " | ".join(normalized(decode(row, commas)) for row in frame)
+def reading(frame: Frame, commas: bool = False, joined: tuple[int, ...] = ()) -> str:
+	rows = [normalized(decode(row, commas)) for row in frame]
+	if joined and rows:
+		rows[joined[0]] = normalized(" ".join(rows[index] for index in joined))
+	return " | ".join(row for index, row in enumerate(rows) if index not in joined[1:])
 
 
 def digest(frame: Frame) -> str:
@@ -138,6 +141,7 @@ class Run:
 		if record["scenario"]["sha256"] != sha256(ROOT / self.scenario):
 			raise RuntimeError(f"{name}: the scenario drifted from {self.scenario}")
 		self.rows, self.commas = config["display_rows"], config.get("commas", False)
+		self.joined = tuple(config.get("joined_rows", ()))
 		low = config.get("low_byte_rows", ())
 		self.masks = {index: 0xFF if index in low else 0xFFFF for index in range(self.rows)}
 		shown: dict[int, tuple[int, ...]] = {index: () for index in range(self.rows)}
@@ -152,7 +156,7 @@ class Run:
 		return tuple(value & self.masks[display["index"]] for value in display["segments"])
 
 	def read(self, frame: Frame) -> str:
-		return reading(frame, self.commas)
+		return reading(frame, self.commas, self.joined)
 
 	def frame_at(self, time: float) -> Frame:
 		current: Frame = tuple(() for _ in range(self.rows))

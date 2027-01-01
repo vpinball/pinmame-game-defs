@@ -1,0 +1,462 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Big Guns with one ball in play: the ball popper (57), which sends the ball to the left cannon (37) after the King's Chamber kicker, the five lanes of the King's Chamber (41-45), both drop-target banks with and without a hit on what stands behind them, and the two drain lanes (60, 61). Everything starts at rest; the host answers drives only with fixed, scripted switch changes and PinMAME's mechanics are off.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    -7,
+    -6,
+    11,
+    12,
+    13,
+    15
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "attract mode"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 3,
+      "channel": "solenoid",
+      "addresses": [
+        23
+      ],
+      "max_pulses": 1,
+      "hold_ms": 150,
+      "settle_s": 0.3,
+      "label": "Credit button raises game-on (23)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 13 opens, the first ball is served (2)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball in the shooter lane (54)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left kicker (63)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "first ball on the ball popper (57)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        17
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "King's Chamber kicker (17) fires"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "ball popper (3) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball leaves the popper"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "ball lands in the left cannon (37)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        6
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "left cannon (6) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball leaves the left cannon"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "King's Chamber lane (41)"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "King's Chamber lane (42)"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "King's Chamber lane (43)"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "King's Chamber lane (44)"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "King's Chamber lane (45)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "left target 17 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "left target 18 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "left target 19 down"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 1.4,
+      "label": "Guard target (25) keeps the ball in play, 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 1.4,
+      "label": "Guard target (25) keeps the ball in play, 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 1.4,
+      "label": "Guard target (25) keeps the ball in play, 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 1.4,
+      "label": "Guard target (25) keeps the ball in play, 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 1.4,
+      "label": "Guard target (25) keeps the ball in play, 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 1.4,
+      "label": "Guard target (25) keeps the ball in play, 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 1.4,
+      "label": "Guard target (25) keeps the ball in play, 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 1.4,
+      "label": "Guard target (25) keeps the ball in play, 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 1.4,
+      "label": "Guard target (25) keeps the ball in play, 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 1.4,
+      "label": "Guard target (25) keeps the ball in play, 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "left target 17 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "left target 18 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "left target 19 up again"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "left bank standing"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "Left Troll (39) with the targets standing"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "Right Troll (40) with the targets standing"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "right target 20 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "right target 21 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "right target 22 down"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 120,
+      "settle_s": 0.0,
+      "label": "right Advance X lane (56) behind the fallen targets"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        13
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "right bank reset (13)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "right target 20 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "right target 21 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "right target 22 up again"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "right bank standing"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "right target 20 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "right target 21 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "right target 22 down"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 0.0,
+      "label": "Right Troll (40) behind the fallen targets"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        13
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "right bank reset (13)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "right target 20 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "right target 21 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "right target 22 up again"
+    },
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "right bank standing"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 250,
+      "settle_s": 4.0,
+      "label": "right drain lane (61)"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 250,
+      "settle_s": 4.0,
+      "label": "left drain lane (60)"
+    }
+  ]
+}
