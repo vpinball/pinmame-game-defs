@@ -28,4 +28,4 @@ the page, links are dropped.
 | ROMs | PinMAME Romset, Rev. 1, Rev. 2 and "ROMs", each "Availability limited by copyright" |
 | Documentation | English Manual (Availability limited by copyright) |
 
-The page links none of the ROMs or the manual, so no service manual is retained for this machine. It does not mention a knocker.
+The page links none of the ROMs or the manual. It does not mention a knocker.

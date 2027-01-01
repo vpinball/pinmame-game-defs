@@ -1,6 +1,6 @@
 # Street Fighter II (Gottlieb, 1993) spatial review
 
-Status: observed. The machine record stays `partial` at `machines/partial/gottlieb/street-fighter-ii-1993.json`; its spatial dimension stays open because of the 7 blockers below.
+Status: observed. The machine record stays `partial` at `machines/partial/gottlieb/street-fighter-ii-1993.json`; its spatial dimension stays open because of the 8 blockers below.
 
 The geometry source is the retained `Street Fighter II (Gottlieb 1993) VPW 1.1.vpx`, SHA-256 `c53df537c0f1fdca2a43fa2a6363bfe961cc5a2fa0df176bb0714011c1286d28`. Its embedded script (SHA-256 `ced68eba6a6e09e6c0664c2e77fe829308b225991240fcd6cd775ad10136893b`) binds every controller address as the pinned known-working script does. Bounds are `left=0 top=0 right=952 bottom=2162`; every coordinate is x/952 and y/2162, rounded to at most six places. `evidence/excerpts/gottlieb.street-fighter-ii.1993/vpx-table-objects.md` lists each placed object and its coordinate, and the curator's `verify_retained_table` re-derives every coordinate from the retained extraction.
 
@@ -69,6 +69,42 @@ The geometry source is the retained `Street Fighter II (Gottlieb 1993) VPW 1.1.v
 
 These take the place of the confirmed part they act on: `device.pop-bumper-coil.effect` (switch.matrix-10.sensor), `device.bottom-left-upkicker-coil.effect` (switch.matrix-33.sensor), `device.bottom-right-upkicker-coil.effect` (switch.matrix-34.sensor).
 
+## Checked on the manual's drawing
+
+The plain playfield drawing (last page, without a number) was read by two readers, one after the other, from gridded enlargements of the page and without any table data. Each reading is fitted by 35 controls: inserts that the photographs had settled before and the four corners of the drawn board. The front right corner lies under a drawn part and is where its two edges meet. Left out one at a time, the controls miss by at most 0.0077 and 0.0079. A placement counts if the drawing shows the part itself, both readings put it within 0.02 normalized of the published point, and the controls enclose it.
+
+These positions rest on one drawing and the table. All drawings of the manual are one drawing, so its numbered pages are no second source.
+
+| Placement | x, y | Drawn part | Largest offset |
+| --- | --- | --- | --- |
+| `lamp.matrix-27.emitter` | 0.743229, 0.458557 | the lamp insert | 0.0012 |
+| `lamp.matrix-42.emitter` | 0.0815, 0.31008 | the lamp insert | 0.004 |
+| `lamp.matrix-53.emitter` | 0.248978, 0.323951 | the lamp insert | 0.0022 |
+| `lamp.matrix-55.emitter` | 0.473884, 0.168195 | the lamp insert, dashed below the clear plastic | 0.0009 |
+| `lamp.matrix-56.emitter` | 0.539259, 0.20591 | the lamp insert, dashed below the clear plastic | 0.0061 |
+| `lamp.matrix-36.emitter` | 0.606092, 0.222642 | the lamp insert, dashed below the clear plastic | 0.0088 |
+| `lamp.matrix-61.emitter` | 0.492238, 0.918704 | the LED, number 1 of the seven on the apron | 0.0024 |
+| `lamp.matrix-62.emitter` | 0.533937, 0.907961 | the LED, number 2 of the seven on the apron | 0.003 |
+| `lamp.matrix-63.emitter` | 0.575635, 0.897344 | the LED, number 3 of the seven on the apron | 0.0033 |
+| `lamp.matrix-64.emitter` | 0.619886, 0.885852 | the LED, number 4 of the seven on the apron | 0.003 |
+| `lamp.matrix-65.emitter` | 0.663286, 0.874986 | the LED, number 5 of the seven on the apron | 0.003 |
+| `lamp.matrix-66.emitter` | 0.705552, 0.864494 | the LED, number 6 of the seven on the apron | 0.0022 |
+| `lamp.matrix-67.emitter` | 0.748952, 0.853377 | the LED, number 7 of the seven on the apron | 0.0033 |
+| `switch.matrix-93.sensor` | 0.439707, 0.289714 | the left segment of the three-segment target bar | 0.0024 |
+| `switch.matrix-113.sensor` | 0.513921, 0.289724 | the right segment of the three-segment target bar | 0.0023 |
+| `switch.matrix-20.sensor` | 0.6722, 0.248131 | the target strip that both bracelet contacts stand behind | 0.0019 |
+| `switch.matrix-30.sensor` | 0.670495, 0.248916 | the target strip that both bracelet contacts stand behind | 0.003 |
+| `device.left-kicking-rubber-coil.effect` | 0.239726, 0.698548 | the end of the kicking arm behind the left rubber | 0.0091 |
+| `device.right-kicking-rubber-coil.effect` | 0.669331, 0.69861 | the end of the kicking arm behind the right rubber | 0.0108 |
+| `switch.matrix-22.sensor` | 0.941585, 0.874782 | the slot in front of the ball in the shooter lane | 0.0073 |
+| `device.left-plunger-gate.effect` | 0.074757, 0.580078 | the ball stop plunger on the left wire ramp (parts list item 46) | 0.004 |
+| `device.right-plunger-gate.effect` | 0.847768, 0.585632 | the ball stop plunger on the right wire ramp (parts list item 46) | 0.0026 |
+| `device.flipper-relay-s.effect` | 0.517899, 0.663656 | the pivot of the flipper under the window | 0.0136 |
+| `device.motor-relay-b.effect` | 0.475269, 0.101059 | the shaft of the rotating flipper | 0.0034 |
+| `device.top-left-flasher.emitter` | 0.05399, 0.028525 | the lamp in the rear left corner | 0.0079 |
+| `device.center-right-flasher.emitter` | 0.948463, 0.319879 | the clear dome on the right lane (parts list item 31) | 0.0092 |
+| `switch.matrix-91.sensor` | 0.126155, 0.066444 | the opto box on the left wire ramp (parts list item 12) | 0.0163 |
+
 ## Explicit projections
 
 - Switch 15: Projected onto the car, which the ball under the window hits; the script pulses the switch from the car's movement, and the switch has no object of its own.
@@ -90,7 +126,7 @@ These take the place of the confirmed part they act on: `device.pop-bumper-coil.
 
 ## Counts
 
-- Placements: 131 (observed 80, validated 51)
+- Placements: 131 (observed 53, validated 78)
 - Located input addresses: 37
 - Located output bindings: 81
 - Inputs with an omitted spatial key: 0
@@ -111,14 +147,15 @@ These take the place of the confirmed part they act on: `device.pop-bumper-coil.
 
 ## Blockers
 
-- The raised rear playfield, the ramps and the wire ramps: top holes 13 and 14 (coils 10, 11), loop 32, optos 91, 100, 101, 110 and 111, the spinning flipper's motor relay (25) and flashers 15, 16, 18 and 22. A plan of the main board does not hold for parts above it, and the one photograph of a bare rear playfield shows the board by itself. Pictures of two machines from different heights, fitted as cameras, or the manual's playfield drawing would settle them.
-- The ways under the playfield and the lower playfield: optos 80 and 90, car switches 15 and 81, car lamps 2-7, WINNER (60), the car reset (14) and the flipper relay (24). The undersides show their boxes from below, without a legible socket or switch.
-- Main playfield parts that the photographs show but whose reads no controls enclose or that miss the limit: lamps 27, 36, 37, 42, 53, 55 and 56, the targets 92, 93, 102, 112 and 113, the rollovers 114 and 116 and the shooter lane rollover 22. They lie at the edge of every photograph or under a ramp. The bracelet target's two switches (20, 30) share one cut-out, which only one of the two readers marked. A machine without its ramps, photographed from above, would settle them.
-- Kicking rubbers (11, 12, coils 2, 3): the table has one wall for each and no coil.
-- Playfield G.I., emitters 3-14 of the tilt relay (31), and flashers 17, 20, 21 and 23: they lie under plastics or ramps, or the table's light has no opening near it. The photographed machine has further bulbs for which the table has no light.
-- The seven LEDs 61-67 on the apron, above the board.
-- Outhole and trough (21, 31, 28, 29), and the coils of the plunger gates (6, 7) and ramp flaps (8, 9): the table has virtual objects or the moved part.
+- Optos 110 and 111: the switch location drawing prints SW B0 at a black box on the wire ramp in the right lane, its parts-list item is that of the center wire ramp's opto, and no drawing shows a second box there. For optos 80, 90 and 100 neither reading has a box within the limit of the table's object. A machine photographed from both sides of its ramps would settle which box is which.
+- Opto 101: the drawing has its box at (0.667, 0.190) and the table its trigger .043 to the left of it. One drawing against one table settles nothing; a photograph of the center wire ramp would.
+- Top holes 13 and 14 (coils 10, 11), loop 32, flashers 16, 18 and 22: the plastics and ramps of the drawing cover them, or what it draws lies more than the limit from the table's object. The one photograph of a bare rear playfield shows the board by itself.
+- The lower playfield under the window: car switches 15 and 81, car lamps 2-7, WINNER (60) and the car reset (14). The drawings print numbers there and draw no socket or contact.
+- Lamp 37, the targets 92, 102 and 112, and the rollovers 114 and 116: they lie under plastics or ramps on the drawing, and no photograph has controls around them.
+- Kicking rubbers (11, 12): two contacts stand behind each and the record has one placement at the wall; no retained source shows the two.
+- Playfield G.I., emitters 3-14 of the tilt relay (31), and flashers 17, 20 and 23: they lie under plastics or ramps, or the table's light has no opening near it. The manual counts 27 lamps, the table has 14 lights.
+- Outhole and trough (21, 31, 28, 29) and the coils of the ramp flaps (8, 9): the table has virtual objects or the moved part, and the drawing shows their numbers only.
 
 ## Promotion decision
 
-Every controller address is enumerated with a semantic disposition taken from the ROM's own service tests, the mechanisms are covered, and polarity is settled for every switch by the read path, the ROM's Switch Matrix Test and the known-working script. Promotion to `author_ready` is refused because 80 placements still rest on one community table's geometry, so `coverage.missing` is `["spatial_placement"]`.
+Every controller address is enumerated with a semantic disposition taken from the ROM's own service tests, the mechanisms are covered, and polarity is settled for every switch by the read path, the ROM's Switch Matrix Test and the known-working script. Promotion to `author_ready` is refused because 53 placements still rest on one community table's geometry alone, so `coverage.missing` is `["spatial_placement"]`.

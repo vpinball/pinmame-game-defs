@@ -7,14 +7,15 @@ roots. ``--check`` refuses drift, and ``--regenerate`` is the only path that wri
 Street Fighter II is a Gottlieb System 3 DMD machine (``GEN_GTS3``, ``mGTS3DMDS``). Its three drivers are all declared
 ``INITGAME2(..., DMD, FLIP8283, 4, SNDBRD_GTS3, 5)``: the cabinet port flagged ``0x8000`` (coins 0-3, Start 4, Tournament 5 and
 Front Door 6), cabinet-wired flippers copied into matrix switches 82 and 83 from PinMAME's flipper column (public 143 and 141), and
-``hw.lampCol = 5``, which adds the auxiliary driver board's eight flashers on lamps 120-127. No service manual is retained: IPDB lists it
-without hosting it. The ROM's own service tests name every switch, lamp and solenoid, and a harness run of each pairs the name with the
-public address it drives or reads (``evidence/runtime/gts3/street-fighter-ii-sfight2-service-tests.json``).
+``hw.lampCol = 5``, which adds the auxiliary driver board's eight flashers on lamps 120-127. The ROM's own service tests name every switch,
+lamp and solenoid, and a harness run of each pairs the name with the public address it drives or reads
+(``evidence/runtime/gts3/street-fighter-ii-sfight2-service-tests.json``). The instruction manual has the same names, and the wiring, coils, fuses and
+bulbs; ``tools/seeds/gottlieb/street-fighter-ii-1993-manual.json`` holds them and ``tools/gts3_manual.py`` applies them.
 
 Playfield positions are those of the retained VPX table, whose embedded script binds every controller address as the pinned
 script does; ``verify_retained_table`` re-derives each literal from the retained extraction.
 ``tools/street_fighter_ii_register.py`` compares them with photographs of a real machine, and ``apply_photographs`` validates the
-ones these confirm. The rest stay ``observed``.
+ones these confirm. The manual's plain playfield drawing settles some more (``street-fighter-ii-1993-drawing.json``). The rest stay ``observed``.
 """
 
 from __future__ import annotations
@@ -31,6 +32,7 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, wri
 if str(Path(__file__).resolve().parent) not in sys.path:
 	sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gts3_manual
 import street_fighter_ii_register
 
 
@@ -87,6 +89,15 @@ VPXTOOL_VERSION = "vpxtool git:v0.33.3"
 PHOTOGRAPH_DIRECTORY = "gottlieb.street-fighter-ii.1993/machine-photographs-2027-01-01"
 PHOTOGRAPH_MANIFEST_SHA256 = "3fbcd4d17a95cc1ea2f358163e2134b3e05de325f6bec19388ada9c806791492"
 PHOTOGRAPH_SOURCE = "photographs.street-fighter-ii.2027-01-01"
+
+# The instruction manual: page images of a public scan, and two readings of its plain playfield drawing.
+MANUAL_SOURCE = "manual.gottlieb.street-fighter-ii.operation"
+MANUAL_URI = "https://www.scribd.com/document/413307342/Gottlieb-Street-Fighter-2"
+MANUAL_DIRECTORY = "by-machine/gottlieb.street-fighter-ii.1993/scribd-413307342"
+MANUAL_MANIFEST_SHA256 = "b65fee4a31596f5b0205f2eb75ee88a381fabf38fe22cf263e8217ca588d0923"
+DRAWING_SOURCE = "drawing-readings.street-fighter-ii.2027-01-01"
+FACTS_PATH = ROOT / "tools/seeds/gottlieb/street-fighter-ii-1993-manual.json"
+DRAWING_PATH = ROOT / "tools/seeds/gottlieb/street-fighter-ii-1993-drawing.json"
 
 PLAYFIELD_WIDTH = 952.0
 PLAYFIELD_HEIGHT = 2162.0
@@ -538,13 +549,47 @@ def source_records() -> list[dict[str, Any]]:
 			"locator": (
 				"IPDB machine 2403 'Street Fighter II' (Premier Technology, trade name Gottlieb, March 1993, model 735, Gottlieb System 3, 5,550 "
 				"units), saved as rendered in a browser (retained as manuals/by-machine/gottlieb.street-fighter-ii.1993/ipdb/ipdb-2403.html). It "
-				"lists the English manual and the ROMs as 'Availability limited by copyright' without a link. The title, manufacturer, model number "
+				"lists the English manual and the ROMs as 'Availability limited by copyright' without a link; the manual cited here comes from elsewhere. The title, manufacturer, model number "
 				"735 (which the ROM's power-up screen prints as Game #735) and the System 3 MPU match the machine being curated."
 			),
 			"license": "NOASSERTION", "attribution": "Internet Pinball Database contributors",
 			"excerpts": [
 				_excerpt("excerpt.street-fighter-ii.ipdb-page", "IPDB machine 2403 page, saved 2027-01-01", "ipdb-page.md", "manual", "curator, read from the retained HTML"),
 			],
+		},
+		{
+			"id": MANUAL_SOURCE, "kind": "manual", "uri": MANUAL_URI, "original_filename": "Gottlieb Street Fighter 2",
+			"sha256": MANUAL_MANIFEST_SHA256, "acquired_at": "2027-01-01T22:43:00Z",
+			"locator": (
+				"Street Fighter II, Game #735, instruction manual (Premier Technology, 1993): 68 page images of a scan, 904 x 1165 pixels each, with the addenda of January and February 1993. "
+				f"The digest is that of the pages' manifest, retained as manuals/{MANUAL_DIRECTORY}/pages.manifest.json. Notes cite the printed page numbers; "
+				"the excerpts also give the image number."
+			),
+			"license": "NOASSERTION", "attribution": "Premier Technology (Gottlieb)", "rights": "NOASSERTION",
+			"excerpts": [
+				_excerpt(f"excerpt.street-fighter-ii.manual-{filename[:-3]}", locator, filename, "manual", "curator, read from the page images")
+				for filename, locator in (
+					("switch-assignments.md", "printed page 65, switch list"),
+					("lamp-and-solenoid-assignments.md", "printed page 66, lamp and solenoid lists"),
+					("switch-matrix.md", "printed pages 50-51, diagram 29574"),
+					("lamp-matrix.md", "printed pages 53-54, diagram 29575"),
+					("playboard-schematic.md", "printed pages 55-56, diagram 29576"),
+					("cabinet-and-lightbox.md", "printed pages 59-62 and 72, diagrams 29579 and 29578"),
+					("fuses-and-coils.md", "printed page 25 and the addenda"),
+					("parts-list.md", "printed pages 67 and 73"),
+					("rules.md", "printed pages 2-5"),
+				)
+			],
+		},
+		{
+			"id": DRAWING_SOURCE, "kind": "human_review",
+			"uri": f"external:pinmame-review-artifacts/{load_json(DRAWING_PATH)['retained_artifacts']['directory']}/manifest.json",
+			"sha256": load_json(DRAWING_PATH)["retained_artifacts"]["manifest_sha256"], "acquired_at": "2027-01-01T00:00:00Z",
+			"locator": (
+				"Two readers' pixel marks on the plain playfield drawing on the last page of the instruction manual, made one after the other without table data. "
+				"tools/seeds/gottlieb/street-fighter-ii-1993-drawing.json holds the marks used, and tools/gts3_manual.py fits them."
+			),
+			"license": "NOASSERTION", "attribution": "Readings of a Premier Technology (Gottlieb) drawing", "rights": "NOASSERTION",
 		},
 		{
 			"id": RUNTIME_SOURCE, "kind": "runtime_scenario", "uri": f"internal:{RUNTIME_EVIDENCE_PATH.relative_to(ROOT).as_posix()}",
@@ -755,8 +800,7 @@ def input_devices() -> list[dict[str, Any]]:
 		if address in (0, 1, 2, 3):
 			notes += (
 				f" GTS3.VBS names it swCoin{address + 1} = {address:02d}, and GTS32_COMPORTS rewrites it from a coin key only with PinMAME "
-				"keyboard handling on. Whether a machine has this chute depends on the coin door it was built with, and no retained source "
-				"shows one, so the input is optional."
+				"keyboard handling on. Whether a machine has this chute depends on the coin door it was built with, so the input is optional."
 			)
 			refs += (VPM_LIBRARY_SOURCE,)
 		if address in FLIP_SWNO:
@@ -775,7 +819,7 @@ def input_devices() -> list[dict[str, Any]]:
 				"without a coil edge does not show that the ROM skipped it."
 			)
 		if address in (11, 12):
-			notes += " The one placement is the middle of the rubber's kicking wall; how many contacts stand behind the rubber, and where, no retained source shows."
+			notes += " The one placement is the middle of the rubber's kicking wall; two contacts stand behind the rubber, and where is not known."
 		if address == 15:
 			notes += (
 				" A ball of its own, held under the window in the middle of the playfield, is knocked by the flipper there against a car, and the switch reports each hit."
@@ -804,7 +848,8 @@ def input_devices() -> list[dict[str, Any]]:
 			notes += f" It is at the rear end of the {'left' if address == 100 else 'right'} ramp."
 		if address == 31:
 			notes += (
-				" The machine holds four balls: the power-up screen reads Install 4 Balls. One stays under the window for the car crunch, and the trough holds three."
+				" The power-up screen reads Install 4 Balls: one stays under the window for the car crunch, and the trough holds three. The manual's parts list counts five balls (item 53, printed page 67) and says "
+				"nothing of a fifth one's use."
 			)
 		if address in SWITCH_OBJECTS:
 			names = SWITCH_OBJECTS[address]
@@ -925,7 +970,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				"slingshot physics."
 			)
 		if address in FLASHER_SOLENOIDS:
-			notes += " The ROM's name ends in 67, the flasher bulb; PinMAME's sfight2 block (gts3.c lines 740-745) models it as a #89 bulb."
+			notes += " The ROM's name ends in 67, the flasher bulb, as the manual does too; PinMAME's sfight2 block (gts3.c lines 740-745) models it as a #89 bulb."
 			if address == 19:
 				notes += " On a photograph of a machine the hole there holds a far larger bulb than the lamp holes beside it, which are the table's gi01 and gi02."
 		if address in (6, 7):
@@ -951,7 +996,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			refs += (PHOTOGRAPH_SOURCE,)
 		if address == 25:
 			notes += (
-				" The ROM calls it only MOTOR RELAY. IPDB says that one of the five flippers turns through 360 degrees, and the script turns that flipper, on the raised rear "
+				" IPDB says that one of the five flippers turns through 360 degrees, and the script turns that flipper, on the raised rear "
 				"playfield, with this output."
 			)
 			refs += (IDENTITY_SOURCE,)
@@ -960,14 +1005,12 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		if address == 27:
 			notes += " An optional cabinet accessory output: no game run fired it."
 		if address == 30:
-			notes += " No game run fired it. IPDB's feature list does not mention a knocker, so that the machine has one rests on the ROM's name and the script."
-			refs += (IDENTITY_SOURCE,)
+			notes += " No game run fired it."
 		if address == 31:
 			notes += (
 				" PinMAME's System 3 init types it as the 'T' relay, general illumination. The ROM calls it the tilt relay: it switches the "
 				"playfield G.I. off when energized, which the known-working script reproduces. Besides a tilt the ROM uses it to darken the playfield for the car crunch. The placements are gi01-gi14, the "
-				"fourteen lights the script switches with it. Without a manual no bulb count is known, and the photographed machine has more bulbs "
-				"than that, so the output has no quantity."
+				"fourteen lights the script switches with it."
 			)
 			refs += (VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, PHOTOGRAPH_SOURCE)
 		if address == 32:
@@ -1085,11 +1128,10 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			f"lamp.aux-{address}", f"Backbox Flasher #{driver + 1}", "flasher", "pinmame.output.lamp", address, "used", core + (RUNTIME_SOURCE, SCRIPT_SOURCE),
 			physical={"location": "backbox", "notes": (
 				f"Auxiliary driver board output {driver}: Street Fighter II declares hw.lampCol = 5, so gts3.c's xvia_1_b_w writes VIA U5 port B into "
-				"lampMatrix[12], published at 120-127. PinMAME's sfight2 block calls them 'Backbox flasher (from aux board)' and models them as #89 bulbs (gts3.c "
+				"lampMatrix[12], published at 120-127. PinMAME's sfight2 block calls them 'Backbox flasher (from aux board)' and models them as #89 bulbs, where the manual has #67 (gts3.c "
 				f"line 744). The Aux Driver Test names driver {driver} only \"AUX DRIVER {driver}\", and the credit button lit public {address} alone there (run "
 				"aux-drivers); the Lamp Check self-test flashes 120-127 one after the other. In the games they flashed in changing order as an opponent was defeated, as the bracelet value was awarded and as the "
-				f"car was hit or smashed (runs gameplay, bracelet-inner, car). The script binds the table's light L{address} to it, in a column left of the playfield that stands for the backbox. Which place behind the "
-				"translite each one has, no retained source says."
+				f"car was hit or smashed (runs gameplay, bracelet-inner, car). The script binds the table's light L{address} to it, in a column left of the playfield that stands for the backbox."
 			)},
 			spatial=not_applicable("cabinet_or_service", CORE_SOURCE, RUNTIME_SOURCE),
 		))
@@ -1100,8 +1142,8 @@ def displays() -> list[dict[str, Any]]:
 	return [{
 		"id": "display.dmd", "label": "128x32 dot-matrix display", "kind": "dmd", "controller_index": 0, "width": 128, "height": 32,
 		"physical_location": "cabinet_or_service",
-		"spatial": not_applicable("cabinet_or_service", CORE_SOURCE, RUNTIME_SOURCE),
-		"provenance": provenance(CORE_SOURCE, RUNTIME_SOURCE),
+		"spatial": not_applicable("cabinet_or_service", CORE_SOURCE, RUNTIME_SOURCE, MANUAL_SOURCE),
+		"provenance": provenance(CORE_SOURCE, RUNTIME_SOURCE, MANUAL_SOURCE),
 	}]
 
 
@@ -1116,7 +1158,7 @@ def mechanisms() -> list[dict[str, Any]]:
 	return [
 		mechanism(
 			"mechanism.trough", "Outhole, trough and ball release", "kicker", [29, 28], [21, 31, 22],
-			"The power-up screen reads Install 4 Balls: one stays under the window for the car crunch and three play. A drained ball lands on the OUTHOLE switch (21) and the "
+			"The power-up screen reads Install 4 Balls: one stays under the window for the car crunch and three play (the manual's parts list counts five). A drained ball lands on the OUTHOLE switch (21) and the "
 			"OUTHOLE coil (29) kicks it into the trough. The one TROUGH switch (31) is closed while the trough is full enough; the script closes it with a ball in the second of its "
 			"three places. At Start and after a drain the ROM fires BALL RELEASE (28), which feeds the lead ball into the shooter lane and opens 31. The ball closes the SHOOTER LANE "
 			"ROLLOVER (22), at which the ROM turns on the game-over relay (32), and the player launches it with a plunger: no coil stands behind it. For multiball the ROM released the second "
@@ -1139,7 +1181,7 @@ def mechanisms() -> list[dict[str, Any]]:
 		),
 		mechanism(
 			"mechanism.plunger-gates", "Plunger gates in the wire ramps", "gate", [6, 7], [91, 101, 111],
-			"Two plungers, LEFT (6) and RIGHT (7), close the wire ramps in front of the lanes at the flippers, so that a ball there waits while they are out. The ROM pulled the left one for 3.2 s as "
+			"Two ball stop plungers (MA-1723), LEFT (6) and RIGHT (7), close the wire ramps in front of the lanes at the flippers, so that a ball there waits while they are out. The ROM pulled the left one for 3.2 s as "
 			"the LEFT WIRE RAMP opto (91) closed, and the right one for 3.2 s as the CENTER WIRE RAMP opto (101) closed and about 2 s after the TOP RIGHT RAMP opto (110); the RIGHT WIRE RAMP opto "
 			"(111) moved neither (runs gameplay, shots). In the table each is a wall 50 to 110 units above the playfield that drops while its output is on. The table also has a wire gate at the "
 			"rear right that the balls themselves turn; it has no address.",
@@ -1153,7 +1195,7 @@ def mechanisms() -> list[dict[str, Any]]:
 		),
 		mechanism(
 			"mechanism.car-crunch", "Car crunch under the playfield window", "toy", [14, 24], [15, 81],
-			"Under a window in the middle of the playfield a ball of its own, a flipper and a car stand on a lower playfield (IPDB: 'Smashable car', one flipper 'below the playfield'). When the player chooses the car "
+			"Under a window in the middle of the playfield a ball of its own, a flipper and a car on springs stand on a lower playfield (IPDB: 'Smashable car', one flipper 'below the playfield'). When the player chooses the car "
 			"crunch the ROM fires CAR RESET (14) for about a second, turns on the tilt relay (31), which darkens the playfield, turns off the game-over relay (32), so that the four "
 			"upper flippers are dead, and then turns on FLIPPER RELAY (S, 24), with which the right flipper button works the flipper under the window. The six car lamps (2-7) light. Each hit on the car "
 			"closes CAR HIT (15), and the display takes a piece off the car. When the car is pushed together to its end, CAR SMASHED (81) closes, WINNER (60) lights, 24 goes off, 14 resets the car and the ROM awards Car Crunch "
@@ -1162,14 +1204,14 @@ def mechanisms() -> list[dict[str, Any]]:
 		),
 		mechanism(
 			"mechanism.spinning-flipper", "Spinning flipper on the raised rear playfield", "rotary", [25], [115],
-			"A flipper-shaped arm with Chun-Li on it turns on a raised playfield at the rear (IPDB: one flipper that rotates 360 degrees). MOTOR RELAY (B, 25) runs its motor: on from the first switch hit of a ball while the "
+			"A flipper-shaped arm with Chun-Li on it turns on a raised playfield at the rear (IPDB: one flipper that rotates 360 degrees). MOTOR RELAY (B, 25) runs its motor, for 50 V AC and 120 RPM: on from the first switch hit of a ball while the "
 			"right ramp flap (9) is down, off while the flap is raised and during the car crunch (runs gameplay, shots, fighter, multiball, car). No switch reports its position. In the table it turns at 0.64 degrees a millisecond, "
 			"which the script's comment calls measured from videos, and runs down in about 1.3 s.",
 			*m, IDENTITY_SOURCE, PHOTOGRAPH_SOURCE,
 		),
 		mechanism(
 			"mechanism.cpu-fired-coils", "Pop bumper and kicking rubbers", "other", [1, 2, 3], [10, 11, 12],
-			"One pop bumper (switch 10, coil 1, lamp 57) and the two slingshots over the flippers (switches 11 and 12, coils 2 and 3). "
+			"One pop bumper (switch 10, coil 1, lamp 57) and the two slingshots over the flippers (switches 11 and 12, two contacts each, coils 2 and 3). "
 			"System 3 has no special-solenoid circuit: the CPU reads each switch and fires its coil (run gameplay), so a consumer drives only the switch. The script "
 			"assigns no callbacks to these coils and kicks with its own physics.",
 			*m,
@@ -1177,8 +1219,8 @@ def mechanisms() -> list[dict[str, Any]]:
 		mechanism(
 			"mechanism.flippers", "Three cabinet-wired flippers", "other", [32], [82, 83],
 			"Of the five flippers (IPDB), three are ordinary ones on the main playfield: two at the front and one higher on the left. The cabinet buttons fire them while the GAME OVER RELAY (Q, 32) is energized, so no CPU "
-			"driver appears for them in the solenoid test; PinMAME fabricates 45-48 from the buttons at 141 and 143 while 32 is on. The fuse list printed under a playfield calls the third one TOP LEFT FLIPPER, and a recreation moves it "
-			"with the left button. The ROM reads the buttons at matrix switches 82 and 83, which core_updateSw copies from 143 and 141, and uses them in the choices it shows: the left "
+			"driver appears for them in the solenoid test; PinMAME fabricates 45-48 from the buttons at 141 and 143 while 32 is on. The manual calls the third one TOP LEFT FLIPPER and gives the left button two contacts, one for each flipper on that side. Each coil has a winding for power and one for hold, "
+			"and a contact at the end of the stroke between them. The ROM reads the buttons at matrix switches 82 and 83, which core_updateSw copies from 143 and 141, and uses them in the choices it shows: the left "
 			"button takes the million award and the right one Car Crunch or Multiball (runs car, multiball).",
 			*m, VPM_LIBRARY_SOURCE, IDENTITY_SOURCE, PHOTOGRAPH_SOURCE,
 		),
@@ -1186,7 +1228,7 @@ def mechanisms() -> list[dict[str, Any]]:
 			"mechanism.relays-and-cabinet", "Relays, knocker and coin meter", "other", [26, 31, 30, 27], [],
 			"The LIGHTBOX GI RELAY (A, 26) switches the backbox lightbox illumination and the TILT RELAY (T, 31) the playfield G.I., which goes out "
 			"while it is energized (PinMAME's System 3 init types them as the A and T relays). KNOCKER (30) is in the cabinet, and TICKET/COIN METER (27) drives an optional ticket dispenser or coin meter.",
-			*m,
+			*m, MANUAL_SOURCE,
 		),
 	]
 
@@ -1268,7 +1310,16 @@ def apply_photographs(definition: dict[str, Any], result: dict[str, Any]) -> Non
 
 
 
-def build() -> dict[str, Any]:
+def manual_facts() -> dict[str, Any]:
+	return load_json(FACTS_PATH)
+
+
+def drawing_seed() -> dict[str, Any]:
+	return load_json(DRAWING_PATH)
+
+
+def _assemble() -> dict[str, Any]:
+	"""Everything but the manual's drawing, whose controls are the placements that stand without it."""
 	definition = {
 		"format": "pinmame-machine-definition",
 		"schema_version": 2,
@@ -1282,7 +1333,7 @@ def build() -> dict[str, Any]:
 			"missing": COVERAGE_MISSING,
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
-				"physical_wiring": "unknown", "mechanisms": "observed", "variant_coverage": "validated",
+				"physical_wiring": "validated", "mechanisms": "observed", "variant_coverage": "validated",
 				"recreation_knowledge": "validated", "display_inventory": "validated", "spatial_placement": "observed",
 			},
 		},
@@ -1303,23 +1354,32 @@ def build() -> dict[str, Any]:
 		repeated = sorted({value for value in values if values.count(value) > 1})
 		if repeated:
 			raise RuntimeError(f"Street Fighter II device {field}s are not unique: {repeated}")
+	gts3_manual.apply_facts(definition, manual_facts(), MANUAL_SOURCE)
 	apply_photographs(definition, measured()[1])
 	return definition
 
 
+def drawing_check() -> dict[str, Any]:
+	return gts3_manual.check_drawing(_assemble(), drawing_seed())
+
+
+def build() -> dict[str, Any]:
+	definition = _assemble()
+	gts3_manual.apply_drawing(definition, drawing_seed(), DRAWING_SOURCE, MANUAL_SOURCE)
+	return definition
+
+
 SPATIAL_BLOCKERS = [
-	"The raised rear playfield, the ramps and the wire ramps: top holes 13 and 14 (coils 10, 11), loop 32, optos 91, 100, 101, 110 and 111, the spinning flipper's motor relay (25) and flashers 15, 16, "
-	"18 and 22. A plan of the main board does not hold for parts above it, and the one photograph of a bare rear playfield shows the board by itself. Pictures of two machines from different heights, fitted as "
-	"cameras, or the manual's playfield drawing would settle them.",
-	"The ways under the playfield and the lower playfield: optos 80 and 90, car switches 15 and 81, car lamps 2-7, WINNER (60), the car reset (14) and the flipper relay (24). The undersides show "
-	"their boxes from below, without a legible socket or switch.",
-	"Main playfield parts that the photographs show but whose reads no controls enclose or that miss the limit: lamps 27, 36, 37, 42, 53, 55 and 56, the targets 92, 93, 102, 112 and 113, the rollovers 114 and 116 "
-	"and the shooter lane rollover 22. They lie at the edge of every photograph or under a ramp. The bracelet target's two switches (20, 30) share one cut-out, which only one of the two readers marked. A machine without its "
-	"ramps, photographed from above, would settle them.",
-	"Kicking rubbers (11, 12, coils 2, 3): the table has one wall for each and no coil.",
-	"Playfield G.I., emitters 3-14 of the tilt relay (31), and flashers 17, 20, 21 and 23: they lie under plastics or ramps, or the table's light has no opening near it. The photographed machine has further bulbs for which the table has no light.",
-	"The seven LEDs 61-67 on the apron, above the board.",
-	"Outhole and trough (21, 31, 28, 29), and the coils of the plunger gates (6, 7) and ramp flaps (8, 9): the table has virtual objects or the moved part.",
+	"Optos 110 and 111: the switch location drawing prints SW B0 at a black box on the wire ramp in the right lane, its parts-list item is that of the center wire ramp's opto, and no drawing shows a second box there. For optos 80, 90 and 100 "
+	"neither reading has a box within the limit of the table's object. A machine photographed from both sides of its ramps would settle which box is which.",
+	"Opto 101: the drawing has its box at (0.667, 0.190) and the table its trigger .043 to the left of it. One drawing against one table settles nothing; a photograph of the center wire ramp would.",
+	"Top holes 13 and 14 (coils 10, 11), loop 32, flashers 16, 18 and 22: the plastics and ramps of the drawing cover them, or what it draws lies more than the limit from the table's object. The one photograph of a bare rear playfield shows the "
+	"board by itself.",
+	"The lower playfield under the window: car switches 15 and 81, car lamps 2-7, WINNER (60) and the car reset (14). The drawings print numbers there and draw no socket or contact.",
+	"Lamp 37, the targets 92, 102 and 112, and the rollovers 114 and 116: they lie under plastics or ramps on the drawing, and no photograph has controls around them.",
+	"Kicking rubbers (11, 12): two contacts stand behind each and the record has one placement at the wall; no retained source shows the two.",
+	"Playfield G.I., emitters 3-14 of the tilt relay (31), and flashers 17, 20 and 23: they lie under plastics or ramps, or the table's light has no opening near it. The manual counts 27 lamps, the table has 14 lights.",
+	"Outhole and trough (21, 31, 28, 29) and the coils of the ramp flaps (8, 9): the table has virtual objects or the moved part, and the drawing shows their numbers only.",
 ]
 
 
@@ -1363,6 +1423,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"extraction": {"fail_closed": True, "file_count": EXTRACTION_FILE_COUNT, "source_ref": VPX_EXTRACTION_SOURCE},
 		"source_hashes": {"embedded_script_sha256": EMBEDDED_SCRIPT_SHA256, "table_sha256": TABLE_SHA256},
 		"photograph_check": {"source_refs": [PHOTOGRAPH_SOURCE], **street_fighter_ii_register.report(measured()[1])},
+		"drawing_check": {"source_refs": [MANUAL_SOURCE, DRAWING_SOURCE], **gts3_manual.report(drawing_seed(), drawing_check())},
 		"placement_count": sum(statuses.values()),
 		"placement_status_counts": dict(sorted(statuses.items())),
 		"resolved_input_addresses": sorted(located_inputs),
@@ -1421,7 +1482,9 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	]
 	for name, item in check["measured"].items():
 		lines.append(f"| `{name}` | {item['x']}, {item['y']} | {item['opening']} | {item['checks']} | {item['largest_offset']} |")
-	lines += ["", "These take the place of the confirmed part they act on: " + ", ".join(f"`{coil}` ({part})" for coil, part in check["follow_a_measured_part"].items()) + ".", "", "## Explicit projections", ""]
+	lines += ["", "These take the place of the confirmed part they act on: " + ", ".join(f"`{coil}` ({part})" for coil, part in check["follow_a_measured_part"].items()) + ".", ""]
+	lines += gts3_manual.report_lines(report["drawing_check"])
+	lines += ["## Explicit projections", ""]
 	for entry in report["projections"]:
 		lines.append(f"- {'Switch' if entry['group'] == 'pinmame.input.switch' else 'Solenoid'} {entry['address']}: {entry['reason']}")
 	lines += [
@@ -1446,7 +1509,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"Every controller address is enumerated with a semantic disposition taken from the ROM's own service tests, the mechanisms are covered, "
 		"and polarity is settled for every switch by the read path, the ROM's Switch Matrix Test and the known-working script. Promotion to "
-		f"`author_ready` is refused because {len(report['unresolved'])} placements still rest on one community table's geometry, so "
+		f"`author_ready` is refused because {len(report['unresolved'])} placements still rest on one community table's geometry alone, so "
 		"`coverage.missing` is `[\"spatial_placement\"]`.",
 		"",
 	]

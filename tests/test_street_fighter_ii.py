@@ -2,8 +2,8 @@
 
 Each test pins one fact against the evidence that decided it: the ROM's own Lamp Matrix, Relay & Solenoid and Switch
 Matrix tests for names and addresses, its scripted games for behaviour, pinned PinMAME's gts3.c and gts3games.c for the
-numbering and the flipper copy, the known-working script for bindings and photographs of a machine for positions. A regression
-names the fact that broke.
+numbering and the flipper copy, the manual for wiring and quantities, the known-working script for bindings, and photographs of a
+machine and the manual's playfield drawing for positions. A regression names the fact that broke.
 """
 
 from __future__ import annotations
@@ -44,9 +44,13 @@ WHITE_INSERTS = (17, 22, 23, 26, 27, 34, 37, 42, 45, 47, 52, 53)
 LAMP_OBJECTS = {
 	0: "l0", **{n: f"l{n:02d}" for n in (2, 3, 4, 5, 7)}, 6: "L06", 57: "L57", **{n: f"l{n}a" for n in WHITE_INSERTS}, **{n: f"L{n}" for n in range(61, 68)},
 }
-OPEN_LAMPS = (*range(2, 8), 27, 36, 37, 42, 53, 55, 56, 60, *range(61, 68))
-OPEN_SWITCHES = (11, 12, 13, 14, 15, 20, 21, 22, 30, 31, 32, 80, 81, 90, 91, 92, 93, 100, 101, 102, 110, 111, 112, 113, 114, 116)
-OPEN_COILS = (2, 3, *range(6, 12), 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 28, 29)
+OPEN_LAMPS = (*range(2, 8), 37, 60)
+OPEN_SWITCHES = (11, 12, 13, 14, 15, 21, 31, 32, 80, 81, 90, 92, 100, 101, 102, 110, 111, 112, 114, 116)
+OPEN_COILS = (*range(8, 12), 14, 16, 17, 18, 20, 22, 23, 28, 29)
+# What the manual's playfield drawing settles.
+DRAWN_LAMPS = (27, 36, 42, 53, 55, 56, *range(61, 68))
+DRAWN_SWITCHES = (20, 22, 30, 91, 93, 113)
+DRAWN_COILS = (2, 3, 6, 7, 15, 21, 24, 25)
 
 
 def load(path: Path) -> dict:
@@ -189,6 +193,15 @@ class StreetFighterIiDefinitionTests(unittest.TestCase):
 		self.assertEqual({45, 46, 47, 48}, {a for a, o in self.solenoids.items() if o["kind"] == "virtual"})
 		self.assertEqual(set(range(61, 68)), {a for a, lamp in self.lamps.items() if "strobed LED" in lamp["physical"]["notes"]})
 		self.assertNotIn("quantity", self.solenoids[31]["physical"])
+		self.assertIn("(15) #44 lamps of the playboard illumination and (12) of the lightstrip", self.solenoids[31]["physical"]["notes"])
+		self.assertEqual({1}, {self.solenoids[a]["physical"]["quantity"] for a in range(15, 24)})
+		self.assertEqual([2] * 7 + [1], [self.lamps[a]["physical"]["quantity"] for a in range(120, 128)])
+
+	def test_the_manual_and_the_rom_disagree_on_the_ball_count(self) -> None:
+		self.assertIn("| 53 | Steel Ball, 1-1/16\" Diameter (5) | 21864 |", (EXCERPTS / "parts-list.md").read_text(encoding="utf-8"))
+		for text in (self.switches[31]["physical"]["notes"], KNOWLEDGE_PATH.read_text(encoding="utf-8")):
+			self.assertRegex(text, r"Install 4 Balls|Four balls")
+			self.assertRegex(text, r"parts list (counts|has) five")
 
 	def test_the_inner_bracelet_target_pays_twice_the_value(self) -> None:
 		inner, outer = self.runs["bracelet-inner"], self.runs["bracelet-outer"]
@@ -288,14 +301,22 @@ class StreetFighterIiDefinitionTests(unittest.TestCase):
 		self.assertEqual(set(), {name for name, (_, x, y) in curator.TABLE_POINTS.items() if not (0 <= x <= WIDTH and 0 <= y <= HEIGHT)})
 
 	def test_only_these_placements_stay_open(self) -> None:
+		def names(switches, lamps, coils) -> set[str]:
+			return {
+				*(f"switch.matrix-{a}.sensor" for a in switches), *(f"lamp.matrix-{a}.emitter" for a in lamps),
+				*(f"{self.solenoids[a]['id']}.{'emitter' if 15 <= a <= 23 else 'effect'}" for a in coils),
+			}
+
+		drawn = names(DRAWN_SWITCHES, DRAWN_LAMPS, DRAWN_COILS)
+		self.assertEqual(set(), drawn & set(self.confirmed))
 		for name, placement in self.placements.items():
-			self.assertEqual("validated" if name in self.confirmed else "observed", placement["provenance"]["status"], name)
+			self.assertEqual("validated" if name in drawn or name in self.confirmed else "observed", placement["provenance"]["status"], name)
 			self.assertEqual(name in self.confirmed, curator.PHOTOGRAPH_SOURCE in placement["provenance"]["source_refs"], name)
-		self.assertEqual({
-			*(f"switch.matrix-{a}.sensor" for a in OPEN_SWITCHES), *(f"lamp.matrix-{a}.emitter" for a in OPEN_LAMPS),
-			*(f"{self.solenoids[a]['id']}.{'emitter' if 15 <= a <= 23 else 'effect'}" for a in OPEN_COILS),
-			*(f"device.tilt-relay-t.emitter.{n}" for n in range(3, 15)),
-		}, set(self.placements) - set(self.confirmed))
+			self.assertEqual(name in drawn, curator.DRAWING_SOURCE in placement["provenance"]["source_refs"], name)
+		self.assertEqual(
+			names(OPEN_SWITCHES, OPEN_LAMPS, OPEN_COILS) | {f"device.tilt-relay-t.emitter.{n}" for n in range(3, 15)},
+			set(self.placements) - set(self.confirmed) - drawn,
+		)
 
 	def test_every_measured_part_is_enclosed_and_compared_with_its_own_object(self) -> None:
 		for name, item in self.result["positions"].items():
