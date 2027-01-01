@@ -1,0 +1,307 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "hirolcas",
+  "notes": "Boot hirolcas with four balls on trough switches 11-14, the slot machine ramp down on its two home switches 38 and 52, the roulette wheel at its opto 41 and every other switch open, built-in mechanisms off. Walk Portals into the Roulette Opto Test, turn the wheel once round by hand with its four optos, pulse its motor and run it.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 38,
+      "state": 1
+    },
+    {
+      "switch": 52,
+      "state": 1
+    },
+    {
+      "switch": 41,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls on trough switches 11-14"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 3.0,
+      "label": "Black ENTER (public 0): Portals opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: MAIN MENU with DIAG selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: DIAGNOSTICS MENU with SW selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Green RIGHT (public -1): menu step 1 of 12 to HRC"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Green RIGHT (public -1): menu step 2 of 12 to HRC"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Green RIGHT (public -1): menu step 3 of 12 to HRC"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Green RIGHT (public -1): menu step 4 of 12 to HRC"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Green RIGHT (public -1): menu step 5 of 12 to HRC"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Green RIGHT (public -1): menu step 6 of 12 to HRC"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Green RIGHT (public -1): menu step 7 of 12 to HRC"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Green RIGHT (public -1): menu step 8 of 12 to HRC"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Green RIGHT (public -1): menu step 9 of 12 to HRC"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Green RIGHT (public -1): menu step 10 of 12 to HRC"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Green RIGHT (public -1): menu step 11 of 12 to HRC"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.7,
+      "label": "Green RIGHT (public -1): menu step 12 of 12 to HRC"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "Black ENTER: CASINO SPECIFIC MENU with DSP selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT: OPTO selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "Black ENTER: Roulette Opto Test entered"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "roulette wheel turns to 0: opto 44 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "roulette wheel turns to 18: opto 41 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "roulette wheel turns to 26: opto 43 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "roulette wheel turns to 7: opto 44 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "roulette wheel turns to 00: opto 42 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "roulette wheel turns to 11: opto 43 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "roulette wheel turns to 21: opto 41 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "roulette wheel turns to 13: opto 42 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "Black ENTER on PULSE: the wheel motor is pulsed"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "Green RIGHT: RUN selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "Black ENTER on RUN: the wheel motor runs"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0.42,
+      "label": "with the motor running the wheel turns to 0: opto 44 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.42,
+      "label": "with the motor running the wheel turns to 18: opto 41 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.42,
+      "label": "with the motor running the wheel turns to 26: opto 43 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 0.42,
+      "label": "with the motor running the wheel turns to 7: opto 44 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.42,
+      "label": "with the motor running the wheel turns to 00: opto 42 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.42,
+      "label": "with the motor running the wheel turns to 11: opto 43 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.42,
+      "label": "with the motor running the wheel turns to 21: opto 41 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.42,
+      "label": "with the motor running the wheel turns to 13: opto 42 opens"
+    }
+  ]
+}

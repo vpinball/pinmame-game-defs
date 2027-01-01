@@ -1,0 +1,638 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "hirolcas",
+  "notes": "Boot hirolcas with four balls on trough switches 11-14, the slot machine ramp down on its two home switches 38 and 52, the roulette wheel at its opto 41 and every other switch open, built-in mechanisms off. Start a game, spin the slot machine twice, lock a ball after each spin and start the multiball with the third ball. The two home switches of the mini ramp follow the ROM's stepper outputs: they open when it raises the ramp and close 2.4 seconds after it starts to lower it.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 38,
+      "state": 1
+    },
+    {
+      "switch": 52,
+      "state": 1
+    },
+    {
+      "switch": 41,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls on trough switches 11-14"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 1 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 2 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "trough up-kicker (public 1) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0,
+      "label": "the mini ramp leaves its home switch 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the mini ramp leaves its home switch 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "one ball served: trough position 11 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "ball rests on shooter lane 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 60,
+      "settle_s": 2.0,
+      "label": "ball enters the roulette wheel (public 53)"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 300,
+      "settle_s": 2,
+      "label": "the ball drops to the pops entry (public 32)"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "bottom bumper (public 51)"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "ball hits the bash plate (public 34)"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spin 1: ball enters the top of the slot machine (public 33)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "spin 1: ball rests behind the raised mini ramp on opto 35"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "spin 1: slot handle (public 5) fires"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "spin 1: the reels turn"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the stepper moves the mini ramp down after spin 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 2.4,
+      "label": "the mini ramp travels down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the mini ramp is home on switch 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "the mini ramp is home on switch 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "spin 1: the ball rolls out of the slot machine"
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "left return lane after spin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "lock 1: ball rolls through the slot machine over the lowered ramp (public 35)"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "lock 1: gate at the exit of the left ramp (public 40)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 0,
+      "label": "lock 1: ball rests on lock switch 25"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "lock 1: the trough serves the next ball (public 1)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0,
+      "label": "the mini ramp leaves its home switch 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the mini ramp leaves its home switch 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "lock 1: trough position 12 opens"
+    },
+    {
+      "type": "wait",
+      "seconds": 3.5,
+      "label": "lock 1: the next ball rolls to the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1,
+      "label": "ball 2 rests on shooter lane 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "ball 2 leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "ball 2 enters the roulette wheel (public 53)"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 300,
+      "settle_s": 2,
+      "label": "ball 2 drops to the pops entry (public 32)"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball 2 hits the bottom bumper (public 51)"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "spin 2: ball enters the top of the slot machine (public 33)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "spin 2: ball rests behind the raised mini ramp on opto 35"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "spin 2: slot handle (public 5) fires"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "spin 2: the reels turn"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the stepper moves the mini ramp down after spin 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 2.4,
+      "label": "the mini ramp travels down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the mini ramp is home on switch 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "the mini ramp is home on switch 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "spin 2: the ball rolls out of the slot machine"
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "left return lane after spin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "lock 2: ball rolls through the slot machine over the lowered ramp (public 35)"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 1.0,
+      "label": "lock 2: gate at the exit of the left ramp (public 40)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "lock 2: ball rests on lock switch 26"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "lock 2: the trough serves the next ball (public 1)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0,
+      "label": "the mini ramp leaves its home switch 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the mini ramp leaves its home switch 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "lock 2: trough position 13 opens"
+    },
+    {
+      "type": "wait",
+      "seconds": 3.5,
+      "label": "lock 2: the next ball rolls to the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 1,
+      "label": "ball 3 rests on shooter lane 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "ball 3 leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "ball 3 enters the roulette wheel (public 53)"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 300,
+      "settle_s": 2,
+      "label": "ball 3 drops to the pops entry (public 32)"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "ball 3 hits the bottom bumper (public 51)"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 80,
+      "settle_s": 0.2,
+      "label": "ball 3 enters the top of the slot machine (public 33)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball 3 rests behind the raised mini ramp on opto 35"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the stepper moves the mini ramp down as the multiball starts"
+    },
+    {
+      "type": "wait",
+      "seconds": 2.4,
+      "label": "the mini ramp travels down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the mini ramp is home on switch 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "the mini ramp is home on switch 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0,
+      "label": "ball 3 rolls out of the slot machine"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        23
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "ball lock post (public 23) releases the first locked ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "the first locked ball leaves, the second rolls down to switch 25"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        23
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "ball lock post (public 23) releases the second locked ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0,
+      "label": "the second locked ball leaves the wire ramp"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "trough up-kicker (public 1) serves the fourth ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "trough opto 14 opens: the trough is empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the fourth ball reaches shooter lane 16"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "auto launch (public 2) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 3,
+      "label": "the fourth ball leaves the shooter lane"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "multiball, 1 s"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "multiball, 2 s"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "multiball, 3 s"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.0,
+      "label": "multiball, 4 s"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "middle ramp, gate of the left branch (public 36) in multiball"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 5,
+      "label": "gate at the exit of the left ramp (public 40) in multiball"
+    }
+  ]
+}

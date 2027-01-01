@@ -1,0 +1,696 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "hirolcas",
+  "notes": "Boot hirolcas with four balls on trough switches 11-14, the slot machine ramp down on its two home switches 38 and 52, the roulette wheel at its opto 41 and every other switch open, built-in mechanisms off. Start a game and close each shot's switch in ball order; the roulette wheel's optos follow the order in which the wheel turns, and the mini ramp's home switches open when the ROM has raised it.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 38,
+      "state": 1
+    },
+    {
+      "switch": 52,
+      "state": 1
+    },
+    {
+      "switch": 41,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls on trough switches 11-14"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 1 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 2 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "trough up-kicker (public 1) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0,
+      "label": "the mini ramp leaves its home switch 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the mini ramp leaves its home switch 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "one ball served: trough position 11 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "ball rests on shooter lane 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 60,
+      "settle_s": 2.0,
+      "label": "ball enters the roulette wheel (public 53)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0.42,
+      "label": "roulette wheel turns to 0: opto 44 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.42,
+      "label": "roulette wheel turns to 18: opto 41 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.42,
+      "label": "roulette wheel turns to 26: opto 43 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 0.42,
+      "label": "roulette wheel turns to 7: opto 44 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the ball drops through the wheel on the pops entry opto 32"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        22
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the pops entry post (public 22) lets the ball go"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the ball leaves the pops entry"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 60,
+      "settle_s": 1,
+      "label": "left bumper (public 49)"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 60,
+      "settle_s": 1,
+      "label": "right bumper (public 50)"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 60,
+      "settle_s": 1,
+      "label": "bottom bumper (public 51)"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 60,
+      "settle_s": 1,
+      "label": "top left slingshot (public 47)"
+    },
+    {
+      "type": "pulse",
+      "switch": 48,
+      "hold_ms": 60,
+      "settle_s": 1,
+      "label": "top right slingshot (public 48)"
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "left return lane (public 58)"
+    },
+    {
+      "type": "pulse",
+      "switch": 59,
+      "hold_ms": 60,
+      "settle_s": 1,
+      "label": "left slingshot (public 59)"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 60,
+      "settle_s": 1,
+      "label": "right slingshot (public 62)"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "right return lane (public 61)"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "left orbit rollover (public 45)"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "left orbit gate (public 39)"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "left chip target (public 9)"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "right chip target (public 31)"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "left 21 hit target (public 28)"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "right 21 hit target (public 29)"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "upper right target (public 30)"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "roll dice target (public 10)"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 50,
+      "settle_s": 0.2,
+      "label": "spinner (public 24), turn 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 50,
+      "settle_s": 0.4,
+      "label": "spinner (public 24), turn 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "right orbit rollover (public 46)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "drop target 17 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "drop target 18 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "drop target 19 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "drop target 20 falls"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 80,
+      "settle_s": 0,
+      "label": "standup 21 behind the fallen targets"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "drop target reset (public 3) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0,
+      "label": "drop target 17 is up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0,
+      "label": "drop target 18 is up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0,
+      "label": "drop target 19 is up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0,
+      "label": "drop target 20 is up again"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "all four drop targets are up"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "joker standup (public 22)"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "standup 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 49, hit 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 50, hit 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 51, hit 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 49, hit 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 50, hit 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 51, hit 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 49, hit 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 50, hit 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 51, hit 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 49, hit 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 50, hit 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 51, hit 15"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 49, hit 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 50, hit 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 51, hit 18"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 49, hit 19"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 60,
+      "settle_s": 0.45,
+      "label": "bumper 50, hit 20"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "roulette is lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "middle ramp, right branch to the wheel (public 37)"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "ball enters the roulette wheel again (public 53)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.42,
+      "label": "roulette wheel turns to 00: opto 42 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.42,
+      "label": "roulette wheel turns to 11: opto 43 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.42,
+      "label": "roulette wheel turns to 21: opto 41 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.42,
+      "label": "roulette wheel turns to 13: opto 42 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0.42,
+      "label": "roulette wheel turns to 0: opto 44 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.42,
+      "label": "roulette wheel turns to 18: opto 41 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the ball drops on the pops entry opto 32 again"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        22
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the pops entry post (public 22) lets the second ball go"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the ball leaves the pops entry again"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "middle ramp, gate of the left branch (public 36)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.08,
+      "label": "gate at the exit of the left ramp (public 40) opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "gate at the exit of the left ramp closes"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 80,
+      "settle_s": 0.1,
+      "label": "ball passes the high lock switch 27 on the wire ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 80,
+      "settle_s": 0.1,
+      "label": "ball passes the middle lock switch 26"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball rests against the lock post on switch 25"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        23
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "ball lock post (public 23) lets the ball go"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "the ball leaves the wire ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "right return lane (public 61) after the wire ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "left UK button (public 1)"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "right UK button (public 8)"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 80,
+      "settle_s": 2,
+      "label": "right outlane (public 60)"
+    }
+  ]
+}

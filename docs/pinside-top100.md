@@ -227,7 +227,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 276 | Twister | `sega.twister.1996` | 13% |
 | 277 | Pool Sharks | `bally.pool-sharks.1990` | 13% |
 | 278 | Baby Pac-Man | `bally.baby-pac-man.1982` | 13% |
-| 278 | High Roller Casino | `stern.high-roller-casino.2001` | 13% |
+| 278 | High Roller Casino | `stern.high-roller-casino.2001` | 100% |
 | 280 | Super Mario Bros. | `gottlieb.super-mario-bros.1992` | 94% |
 | 281 | Police Force | `williams.police-force.1989` | 100% |
 | 282 | Freddy: A Nightmare On Elm Street | `gottlieb.freddy-a-nightmare-on-elm-street.1994` | 13% |

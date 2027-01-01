@@ -100,9 +100,10 @@ CORPUS_REPOSITORIES = (
 # The Bally Game Show's curation replaces its 80 imported candidate devices from one corpus script.
 # Bone Busters Inc.'s curation replaces its 82 imported candidate devices from 2 corpus scripts.
 # Back to the Future's (Data East 1990) curation replaces its 90 imported candidate devices from two corpus scripts.
-EXPECTED_ATTACHED_MACHINES = 192
-EXPECTED_ATTACHED_DEVICES = 7956
-EXPECTED_ATTACHED_SCRIPTS = 218
+# High Roller Casino's curation replaces its 45 imported candidate devices from one corpus script.
+EXPECTED_ATTACHED_MACHINES = 191
+EXPECTED_ATTACHED_DEVICES = 7911
+EXPECTED_ATTACHED_SCRIPTS = 217
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:

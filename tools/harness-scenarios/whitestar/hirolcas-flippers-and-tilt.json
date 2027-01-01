@@ -1,0 +1,254 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "hirolcas",
+  "notes": "Boot hirolcas with four balls on trough switches 11-14, the slot machine ramp down on its two home switches 38 and 52, the roulette wheel at its opto 41 and every other switch open, built-in mechanisms off. Start a game, launch the ball, hold each input of the flipper column and then tilt.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 38,
+      "state": 1
+    },
+    {
+      "switch": 52,
+      "state": 1
+    },
+    {
+      "switch": 41,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls on trough switches 11-14"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 1 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 2 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "trough up-kicker (public 1) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0,
+      "label": "the mini ramp leaves its home switch 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the mini ramp leaves its home switch 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "one ball served: trough position 11 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "ball rests on shooter lane 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 60,
+      "settle_s": 2.0,
+      "label": "ball enters the roulette wheel (public 53)"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 300,
+      "settle_s": 2,
+      "label": "the ball drops to the pops entry (public 32)"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "bottom bumper (public 51)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 1,
+      "label": "left flipper button (public 84) held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "left flipper button (public 84) released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 1,
+      "label": "right flipper button (public 82) held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "right flipper button (public 82) released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 88,
+      "state": 1,
+      "settle_s": 1,
+      "label": "unused upper flipper input (public 88) held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 88,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "unused upper flipper input (public 88) released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 83,
+      "state": 1,
+      "settle_s": 1,
+      "label": "left end-of-stroke input (public 83) held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 83,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "left end-of-stroke input (public 83) released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 81,
+      "state": 1,
+      "settle_s": 1,
+      "label": "right end-of-stroke input (public 81) held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 81,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "right end-of-stroke input (public 81) released"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "plumb bob tilt 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "plumb bob tilt 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "plumb bob tilt 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "left flipper button held after the tilt"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "left flipper button released after the tilt"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "right flipper button held after the tilt"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "right flipper button released after the tilt"
+    }
+  ]
+}
