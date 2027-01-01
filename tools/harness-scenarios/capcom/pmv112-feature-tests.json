@@ -1,0 +1,443 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "pmv112",
+  "notes": "Pinball Magic on fresh state with a full trough (74-76 at 1), the lift between its two switches (58 and 59 at 1) and the wand at the left (67 at 1): the C2 feature tests HIDDEN BALL STATUS, FLOATING BALL and MAGIC WAND, whose displays name the lift, bucket, stage and wand switches. Each step records the solenoids the ROM fires in answer. Flipper buttons are pressed through PinMAME's flipper-column button bits (public 84 left, 82 right).",
+  "initial_switches": [
+    {
+      "switch": 58,
+      "state": 1
+    },
+    {
+      "switch": 59,
+      "state": 1
+    },
+    {
+      "switch": 67,
+      "state": 1
+    },
+    {
+      "switch": 74,
+      "state": 1
+    },
+    {
+      "switch": 75,
+      "state": 1
+    },
+    {
+      "switch": 76,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 2.0,
+      "label": "power-up: both motors start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "power-up: the wand leaves the left (67 to 0)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "power-up: the lift reaches the top (58 to 0)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "power-up: the wand is back at the left (67 to 1)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "power-up: the top switch closes again (58 to 1)"
+    },
+    {
+      "type": "wait",
+      "seconds": 24.0,
+      "label": "attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "open the coin door (8): main menu"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "main menu right 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "main menu right 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "main menu right 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "main menu right 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "main menu right 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "main menu right 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "main menu right 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "main menu right 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "Start: enter C DIAGNOSTICS"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "C right 1 (C2 FEATURE TESTS)"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "label": "Start: enter C2 FEATURE TESTS"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "C2 right 1 (02 HIDDEN BALL STATUS)"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "Start: HIDDEN BALL STATUS"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "hidden ball status: 25 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "hidden ball status: 26 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "hidden ball status: 27 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "hidden ball status: 28 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "hidden ball status: 29 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "hidden ball status: 30 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "hidden ball status: 30 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "hidden ball status: 29 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "hidden ball status: 28 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "hidden ball status: 27 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "hidden ball status: 26 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "hidden ball status: 25 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "hidden ball status: both flipper buttons, left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "hidden ball status: both flipper buttons, right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "hidden ball status: release right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "hidden ball status: release left"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "C2 right 2 (03 FLOATING BALL)"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "Start: FLOATING BALL"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "floating ball: 58 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "floating ball: 58 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "floating ball: 59 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "floating ball: 59 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "floating ball: 57 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "floating ball: 57 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "floating ball: 60 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 8.0,
+      "label": "floating ball: 60 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "floating ball: both flipper buttons, left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "floating ball: both flipper buttons, right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "floating ball: release right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "floating ball: release left"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "C2 right 3 (04 MAGIC WAND)"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "Start: MAGIC WAND"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "magic wand: 67 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 68,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "magic wand: 68 at 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "magic wand: Start with the wand at the right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 68,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "magic wand: 68 at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "magic wand: 67 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "magic wand: 51 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "magic wand: 51 at 0"
+    }
+  ]
+}

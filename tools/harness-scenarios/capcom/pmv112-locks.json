@@ -1,0 +1,340 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "pmv112",
+  "notes": "Pinball Magic on fresh state with a full trough (74-76 at 1), the lift between its two switches (58 and 59 at 1) and the wand at the left (67 at 1): three balls through the wand into the trunk (27, 26, 25) and their release. Each step records the solenoids the ROM fires in answer. Flipper buttons are pressed through PinMAME's flipper-column button bits (public 84 left, 82 right).",
+  "initial_switches": [
+    {
+      "switch": 58,
+      "state": 1
+    },
+    {
+      "switch": 59,
+      "state": 1
+    },
+    {
+      "switch": 67,
+      "state": 1
+    },
+    {
+      "switch": 74,
+      "state": 1
+    },
+    {
+      "switch": 75,
+      "state": 1
+    },
+    {
+      "switch": 76,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 2.0,
+      "label": "power-up: both motors start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "power-up: the wand leaves the left (67 to 0)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "power-up: the lift reaches the top (58 to 0)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "power-up: the wand is back at the left (67 to 1)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "power-up: the top switch closes again (58 to 1)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1 (first coin)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1 (second coin)"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 120,
+      "settle_s": 5.0,
+      "label": "Start with a credit and a full trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "the served ball leaves and the other two roll down (74 clears)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "the ball reaches the shooter groove (33)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "the ball leaves the shooter groove"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball 1: orbit centre (40)"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball 1: standup top (70)"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball 1: standup center (71)"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "ball 1: standup bottom (72) lights the lock"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "ball 1: ramp entry (49)"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball 1: wand entry (51)"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 120,
+      "settle_s": 0.3,
+      "label": "ball 1: passes 27"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 120,
+      "settle_s": 0.3,
+      "label": "ball 1: passes 26"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "ball 1: rests at 25"
+    },
+    {
+      "type": "set_switch",
+      "switch": 75,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 2 leaves the trough (75 clears)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball 2 in the shooter groove (33)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 2 leaves the shooter groove"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball 2: orbit centre (40)"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball 2: standup top (70)"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball 2: standup center (71)"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "ball 2: standup bottom (72) lights the lock"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "ball 2: ramp entry (49)"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball 2: wand entry (51)"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 120,
+      "settle_s": 0.3,
+      "label": "ball 2: passes 27"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "ball 2: rests at 26"
+    },
+    {
+      "type": "set_switch",
+      "switch": 76,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 3 leaves the trough (76 clears)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball 3 in the shooter groove (33)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 3 leaves the shooter groove"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball 3: orbit centre (40)"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball 3: standup top (70)"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball 3: standup center (71)"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "ball 3: standup bottom (72) lights the lock"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "ball 3: ramp entry (49)"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ball 3: wand entry (51)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "ball 3: rests at 27"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "the trunk opens: the front ball leaves (25 clears)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the second ball rolls down (26 clears)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "the third ball rolls down (27 clears)"
+    }
+  ]
+}

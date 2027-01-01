@@ -144,13 +144,14 @@ class Pinball2000CatalogTests(unittest.TestCase):
 				# Star Trek (Bally) moved from partial to author_ready.
 				# Airborne moved from partial to author_ready.
 				# Six Million Dollar Man moved from partial to author_ready.
-				"author_ready_count": 114,
+				# Pinball Magic moved from partial to author_ready.
+				"author_ready_count": 115,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
 				# World Poker Tour's likewise.
-				"partial_count": 705,
+				"partial_count": 704,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

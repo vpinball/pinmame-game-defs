@@ -183,7 +183,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Six Million Dollar Man now has a game-specific manual/table/photo/runtime seed.
 		# The Simpsons (Data East 1990) now has a game-specific manual/table/photo/runtime seed.
 		# The X Files now has a game-specific manual/table/photo/runtime seed.
-		self.assertEqual(544, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# Pinball Magic now has a game-specific manual/table/photo/runtime seed.
+		self.assertEqual(543, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -248,7 +249,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Six Million Dollar Man likewise replaces its promotion identity-only marker.
 		# The Simpsons (Data East 1990) likewise replaces its promotion identity-only marker.
 		# The X Files likewise replaces its promotion identity-only marker.
-		self.assertEqual(544, int(output.split("check OK: ")[1].split(" ")[0]))
+		# Pinball Magic likewise replaces its promotion identity-only marker.
+		self.assertEqual(543, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:

@@ -1,0 +1,242 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "pmv112",
+  "notes": "Pinball Magic on fresh state with a full trough (74-76 at 1), the lift between its two switches (58 and 59 at 1) and the wand at the left (67 at 1): the lift with a ball in its bucket and the popper with a ball on the stage. The stage and the bucket are reached over the centre ramp, which has no switch of its own. Each step records the solenoids the ROM fires in answer. Flipper buttons are pressed through PinMAME's flipper-column button bits (public 84 left, 82 right).",
+  "initial_switches": [
+    {
+      "switch": 58,
+      "state": 1
+    },
+    {
+      "switch": 59,
+      "state": 1
+    },
+    {
+      "switch": 67,
+      "state": 1
+    },
+    {
+      "switch": 74,
+      "state": 1
+    },
+    {
+      "switch": 75,
+      "state": 1
+    },
+    {
+      "switch": 76,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 2.0,
+      "label": "power-up: both motors start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "power-up: the wand leaves the left (67 to 0)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "power-up: the lift reaches the top (58 to 0)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "power-up: the wand is back at the left (67 to 1)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "power-up: the top switch closes again (58 to 1)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1 (first coin)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1 (second coin)"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 120,
+      "settle_s": 5.0,
+      "label": "Start with a credit and a full trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "the served ball leaves and the other two roll down (74 clears)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "the ball reaches the shooter groove (33)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "the ball leaves the shooter groove"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "orbit centre (40), the first trick"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 120,
+      "settle_s": 2.2,
+      "label": "captive ball (65), the second trick: the stage shot is next"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "stage shot lit: the lift reaches the bottom (59 to 0)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "stage shot lit: the bottom switch closes again (59 to 1)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 1,
+      "settle_s": 6.2,
+      "label": "float the ball: the ball rests in the bucket (57)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "float the ball: the lift reaches the top (58 to 0)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "float the ball: the top switch closes again (58 to 1)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "float the ball: the ball leaves the bucket (57 clears)"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 120,
+      "settle_s": 6.0,
+      "label": "float the ball: wireform entry (52)"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "captive ball (65), hit 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "captive ball (65), hit 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "captive ball (65), hit 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "captive ball (65), hit 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "captive ball (65), hit 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "captive ball (65), hit 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "amateur hour: the ball is on the stage (60)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 4.0,
+      "label": "amateur hour: the ball is kicked through the doors (60 clears)"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "left ramp entry (49), no lock lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "left ramp: wireform entry (52)"
+    }
+  ]
+}

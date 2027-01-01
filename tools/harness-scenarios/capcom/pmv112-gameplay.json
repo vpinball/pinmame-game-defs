@@ -1,0 +1,480 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "pmv112",
+  "notes": "Pinball Magic on fresh state with a full trough (74-76 at 1), the lift between its two switches (58 and 59 at 1) and the wand at the left (67 at 1): coins, Start, the flipper buttons, the playfield switches once in play, the drop bank, the genie bottle, the trough, the tilt bob and the slam switch. Each step records the solenoids the ROM fires in answer. Flipper buttons are pressed through PinMAME's flipper-column button bits (public 84 left, 82 right).",
+  "initial_switches": [
+    {
+      "switch": 58,
+      "state": 1
+    },
+    {
+      "switch": 59,
+      "state": 1
+    },
+    {
+      "switch": 67,
+      "state": 1
+    },
+    {
+      "switch": 74,
+      "state": 1
+    },
+    {
+      "switch": 75,
+      "state": 1
+    },
+    {
+      "switch": 76,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 2.0,
+      "label": "power-up: both motors start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "power-up: the wand leaves the left (67 to 0)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "power-up: the lift reaches the top (58 to 0)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "power-up: the wand is back at the left (67 to 1)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 58,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "power-up: the top switch closes again (58 to 1)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1 (first coin)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1 (second coin)"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 120,
+      "settle_s": 5.0,
+      "label": "Start with a credit and a full trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "the served ball leaves and the other two roll down (74 clears)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "the ball reaches the shooter groove (33)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "the ball leaves the shooter groove"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "orbit centre (40), the first trick"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "hold the left flipper button bit (84)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "release the left flipper button bit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "hold the right flipper button bit (82)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "release the right flipper button bit"
+    },
+    {
+      "type": "pulse",
+      "switch": 69,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "star bumper (69)"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "upper slingshot (46)"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "left slingshot (19)"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "right slingshot (22)"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "left inlane (18)"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "right inlane (23)"
+    },
+    {
+      "type": "pulse",
+      "switch": 66,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "spinner (66)"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "orbit right (38)"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "Presto Changeo target (34)"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "extra ball target (31)"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "critic top rollover (36)"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "critic bottom rollover (37)"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "standup top (70)"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "standup center (71)"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "standup bottom (72), which completes the three"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 80,
+      "settle_s": 0.1,
+      "label": "genie bottle: passes the top opto (30)"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 80,
+      "settle_s": 0.1,
+      "label": "genie bottle: passes the centre opto (29)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "genie bottle: rests at the bottom opto (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "genie bottle: kicked out (28 clears)"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "under the magic hat (35)"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 80,
+      "settle_s": 0.1,
+      "label": "through the hidden tunnel: passes the top opto (30)"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 80,
+      "settle_s": 0.1,
+      "label": "through the hidden tunnel: passes the centre opto (29)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 5.0,
+      "label": "through the hidden tunnel: rests at the bottom opto (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "through the hidden tunnel: kicked out (28 clears)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop M (45) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop A (44) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop G (43) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop I (42) down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "drop C (41) down: the MAGIC bank is complete"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "45 back up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "44 back up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "43 back up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "42 back up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "41 back up"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 3.0,
+      "label": "left outlane, miraculous save lit (17)"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "right outlane (24)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "the drained ball at the ball-out switch (73)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 73,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the ball-out switch clears"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 1,
+      "settle_s": 10.0,
+      "label": "three balls in the trough again (74)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "the next ball leaves (74 clears)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball 2 in the shooter groove (33)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball 2 leaves the shooter groove"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 2.0,
+      "label": "orbit centre (40), ball 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 66,
+      "hold_ms": 120,
+      "settle_s": 12.0,
+      "label": "spinner (66), ball 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "tilt bob, first touch"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "tilt bob, second touch"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 4.0,
+      "label": "tilt bob, third touch"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 120,
+      "settle_s": 6.0,
+      "label": "slam tilt (9)"
+    }
+  ]
+}

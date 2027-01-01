@@ -15,7 +15,7 @@ CORE_SOURCE_ID = f"pinmame.core.{PINMAME_REVISION[:12]}"
 EXPECTED_PLATFORM_COUNTS = {
 	"pinmame.by35": 26,  # Six Million Dollar Man, Space Invaders, Vector, Lost World, Star Trek, Dolly Parton, Future Spa, Silverball Mania, Viking, Medusa, Frontier, Xenon, Embryon, Playboy and Elektra now cite game-specific pinned sources rather than the attachment pass.
 	# Kingpin (curated 2026-09-25) now declares its platform from the curated definition.
-	"pinmame.capcom": 2,  # Airborne now declares its platform through its curator.
+	"pinmame.capcom": 1,  # Airborne and Pinball Magic now declare their platform through their curators.
 	"pinmame.dataeast": 7,  # The Simpsons and Star Trek also replace the bulk attachment with their own pinned sources.
 	# NBA now declares SAM through its game-specific curator.
 	"pinmame.sam": 3,  # World Poker Tour, Family Guy, Shrek and Indiana Jones now declare SAM through their game-specific curators.

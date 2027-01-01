@@ -67,7 +67,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 106 | Elvira and the Party Monsters | `bally.elvira-and-the-party-monsters.1989` | 94% |
 | 107 | Champion Pub | `bally.champion-pub.1998` | 94% |
 | 108 | Guns N' Roses | `data-east.guns-n-roses.1994` | 94% |
-| 110 | Pinball Magic | `capcom.pinball-magic.1995` | 19% |
+| 110 | Pinball Magic | `capcom.pinball-magic.1995` | 100% |
 | 112 | Taxi | `williams.taxi.1988` | 94% |
 | 116 | Tales from the Crypt | `data-east.tales-from-the-crypt.1993` | 81% |
 | 117 | Black Knight 2000 | `williams.black-knight-2000.1989` | 100% |

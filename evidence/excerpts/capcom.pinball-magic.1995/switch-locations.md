@@ -1,0 +1,79 @@
+# Switches and optos
+
+`Capcom_1995_Pinball_Magic_Manual.pdf`, PDF page 77, printed page 75, "LOCATION OF SWITCHES & OPTOS". The whole table, read from the page's own 2544x3495 image. `[line]` is a cell with a printed line.
+
+| REF. NO. | DESCRIPTION | CAPCOM® P/N |
+| --- | --- | --- |
+| *1 | COIN DOOR-CHUTE 1 | ** |
+| *2 | COIN DOOR-CHUTE 2 | ** |
+| *3 | COIN DOOR-CHUTE 3 | ** |
+| *4 | COIN DOOR-CHUTE 4 | ** |
+| *5 | LEFT FLIPPER BUTTON | SW00127 |
+| *6 | RIGHT FLIPPER BUTTON | SW00127 |
+| *7 | “START” BUTTON | SW00130 |
+| *8 | COIN DOOR OPEN (MODE) | SW-00132 |
+| *9 | COIN DOOR - SLAM TILT | SW00121 |
+| *10 | TILT BOB | A-00065 |
+| *11 | “CONTINUE” BUTTON | SW00131 |
+| 12-16 | NOT USED | [line] |
+| 17 | MIRACULOUS SAVE | SW00111 |
+| 18 | LEFT INLANE | SW00111 |
+| 19 | LEFT SLINGSHOT | SW00120 |
+| 20 | LEFT FLIPPER EOS | SW00127 |
+| 21 | RIGHT FLIPPER EOS | SW00127 |
+| 22 | RIGHT SLINGSHOT | SW00120 |
+| 23 | RIGHT INLANE | SW00111 |
+| 24 | RIGHT OUTLANE | SW00111 |
+| 25 | LOCK TRUNK 1 (OPTO) | TR00104 |
+| 26 | LOCK TRUNK 2 (OPTO) | TR00104 |
+| 27 | LOCK TRUNK 3 (OPTO) | TR00104 |
+| 28 | GENIE 1 (OPTO) | TR00104 |
+| 29 | GENIE 2 (OPTO) | TR00104 |
+| 30 | GENIE 3 (OPTO) | TR00104 |
+| 31 | BONUS | SW00115 |
+| 32 | NOT USED | [line] |
+| 33 | BALL SHOOTER | SW00112 |
+| 34 | PRESTO CHANGO | SW00115 |
+| 35 | VANISH (OPTO) | TR00104 |
+| 36 | CRITICS TRIANGLE-TOP | SW00112 |
+| 37 | CRITICS TRIANGLE-BOTTOM | SW00112 |
+| 38 | ORBIT-RIGHT | SW00111 |
+| 39 | NOT USED | [line] |
+| 40 | ORBIT-CENTER | SW00111 |
+| 41 | DROP TARGET “C” | SW00106 |
+| 42 | DROP TARGET “I” | SW00106 |
+| 43 | DROP TARGET “G” | SW00106 |
+| 44 | DROP TARGET “A” | SW00106 |
+| 45 | DROP TARGET “M” | SW00106 |
+| 46 | STAR S | SW00126 |
+| 47-48 | NOT USED | [line] |
+| 49 | RAMP ENTRY | SW00117 |
+| 50 | NOT USED | [line] |
+| 51 | WAND ENTRY | SW00117 |
+| 52 | WIREFORM ENTRY | SW00117 |
+| 53-56 | NOT USED | [line] |
+| 57 | ELEVATOR LIFT-ENTRY | SW00136 |
+| 58 | ELEVATOR LIFT-UP | SW00136 |
+| 59 | ELEVATOR LIFT-DOWN | SW00136 |
+| 60 | STAGE (OPTO) | TR00104 |
+| 61 | STAGE DOOR L (OPTO) | TR00104 |
+| 62 | STAGE DOOR R (OPTO) | TR00104 |
+| 63-64 | NOT USED | TR00104 |
+| 65 | CAPTIVE BALL | SW00115 |
+| 66 | SPINNER | SW00107 |
+| 67 | WAND L | SW00136 |
+| 68 | WAND R | SW00136 |
+| 69 | STAR BUMPER | SW00126 |
+| 70 | STAND-UP TARGET 3 | A00437 |
+| 71 | STAND-UP TARGET 2 | A00437 |
+| 72 | STAND-UP TARGET 1 | A00437 |
+| 73 | OUT HOLE | SW00113 |
+| 74 | BALL TROUGH 3 (OPTO) | TR00104 |
+| 75 | BALL TROUGH 2 (OPTO) | TR00104 |
+| 76 | BALL TROUGH 1 (OPTO) | TR00104 |
+| 77-80 | NOT USED | [line] |
+
+`* NOTE: SWITCH IS LOCATED IN CABINET`, `** NOTE: NOT SERVICED SEPERATELY`.
+
+`switch-locations.webp` is the page's drawing P1E3600. It prints its numbers in discs without leaders: 17-31, 33-38, 40-46, 49, 51, 52, 57-62 and 65-76 on the playfield, 1-11 (without 12) around its front.
+The table prints a transistor number for 63 and 64 although it calls them NOT USED; the drawing has neither.
