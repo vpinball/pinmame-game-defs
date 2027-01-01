@@ -1,0 +1,105 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 10 coin chute I",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 10 coin chute I again",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 6 credit button",
+      "settle_s": 5.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 200,
+      "settle_s": 3.0,
+      "label": "public 5 launched ball passes the collect lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 200,
+      "settle_s": 3.0,
+      "label": "public 5 collect lane again before any other score"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 200,
+      "settle_s": 3.0,
+      "label": "public 31 B lane after the launch"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 200,
+      "settle_s": 3.0,
+      "label": "public 5 collect lane after the B lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "public 8 ball 1 drains after the launch test"
+    },
+    {
+      "type": "set_switch",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "public 8 ball 2 leaves the outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 200,
+      "settle_s": 3.0,
+      "label": "public 5 second ball passes the collect lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 8.0,
+      "label": "public 8 ball 2 drains after the collect lane alone"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 8
+    }
+  ],
+  "notes": "Launch probe from empty NVRAM: the collect lane (public 5) stands in the shooter lane, so a launched ball closes it first. Two coins, a game start, then the lane alone, again, after one B lane, and on the next ball. Every closure is a host stimulus.",
+  "version": 1,
+  "watch_switches": [
+    8
+  ]
+}

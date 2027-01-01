@@ -656,7 +656,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 650 | 1979 | KISS | Bally | partial | 6% |
 | 651 | 1979 | Paragon | Bally | author_ready | 100% |
 | 652 | 1979 | Rolling Stones | Bally | partial | 19% |
-| 653 | 1979 | Star Trek | Bally | partial | 19% |
+| 653 | 1979 | Star Trek | Bally | author_ready | 100% |
 | 654 | 1979 | Supersonic | Bally | partial | 19% |
 | 655 | 1979 | Circa 1933 | Fascination Int. | partial | 13% |
 | 656 | 1979 | Eros One | Fascination Int. | partial | 13% |

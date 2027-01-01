@@ -1,0 +1,2392 @@
+{
+  "driver_ids": [
+    "startreb",
+    "startrec",
+    "startred",
+    "startrek"
+  ],
+  "extractor": {
+    "id": "tools/by35_runtime_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.star-trek.1979"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game <driver> --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/by35/<scenario>.json --output <external-run.json>. ROM archives of the other drivers, SHA-256: startreb babed33114ebb8e33da6d08e8670b65c33651eac4172b826c3ba4de8866b6d05, startrec 8d45ea24e0c624e490305b93a6e0196a2453f1d54ad9cd36038462b9fcc5ba29, startred 9e5b3f2a1430660e826fbce3fdf0e671dec63f70412927bafa6d92193d1ffcca. Every closure is a host stimulus. The claims each run is checked against are in tools/seeds/bally/star-trek-1979-runtime.json (SHA-256 4e1f98aed2a23e570ee7db0a99dceeaa85b7c5ee8abe59f53983a7184057c2bd).",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "startrek",
+    "observations": {
+      "display_indices_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "lamp_decoder_holes_not_seen": [
+        16,
+        32,
+        48,
+        64
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 10 coin chute I",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 10 coin chute I again",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 6 credit button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            14,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 37 left slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 36 right slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 40 left thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 39 right thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 38 bottom thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 23 10-point rebound",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 24 center target, first state",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 23 10-point rebound after the center target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 24 center target, second state",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 21 top left target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 25 left middle inside lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            26
+          ],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 26 left middle outside lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 18 lower Hyper Space button",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 22 upper Hyper Space button",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 20 left flipper feeder lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 19 right flipper feeder lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 35 left outlane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 34 right outlane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 32 ball in the saucer",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 32 ball leaves the saucer",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 32 ball in the saucer again",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 32 ball leaves the saucer again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 17 unassigned position 17",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 33 unassigned position 33",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 12 unassigned position 12",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 84 left flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 84 left flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 82 right flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 82 right flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 5 collect bonus lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 25 left middle inside lane after the collect",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 8 ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            14,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 8 ball 2 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 36 right slingshot on ball 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 7 tilt",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 82 right flipper button held after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 82 right flipper button released after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 36 right slingshot after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 8 tilted ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            14,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "startrek-gameplay: public 16 slam",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 10 coin chute I",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 10 coin chute I again",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 6 credit button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            14,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 4 drop target A (top) down, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 3 drop target B down, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 2 drop target C down, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 1 drop target D (bottom) down, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 4 drop target A (top) raised, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 3 drop target B raised, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 2 drop target C raised, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 1 drop target D (bottom) raised, bank round 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 4 drop target A (top) down, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 3 drop target B down, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 2 drop target C down, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 1 drop target D (bottom) down, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 4 drop target A (top) raised, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 3 drop target B raised, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 2 drop target C raised, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 1 drop target D (bottom) raised, bank round 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 4 drop target A (top) down, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 3 drop target B down, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 2 drop target C down, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 1 drop target D (bottom) down, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 4 drop target A (top) raised, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 3 drop target B raised, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 2 drop target C raised, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 1 drop target D (bottom) raised, bank round 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 4 drop target A (top) down, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 3 drop target B down, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 2 drop target C down, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 1 drop target D (bottom) down, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 4 drop target A (top) raised, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 3 drop target B raised, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 2 drop target C raised, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 1 drop target D (bottom) raised, bank round 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 5 collect bonus lane with the multiplier",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 8 ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            14,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 8 next ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 4 drop target A (top) down on the next ball",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "startrek-drop-targets: public 8 next ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            14,
+            18
+          ]
+        }
+      ],
+      "physical_service_solenoid_to_public": {
+        "1": 7,
+        "10": 18,
+        "11": 19,
+        "2": 6,
+        "3": 8,
+        "4": 9,
+        "5": 10,
+        "6": 11,
+        "7": 14,
+        "8": 12,
+        "9": 13
+      },
+      "runs": {
+        "startreb-bally": {
+          "note": "The same scenario on the seven-digit set of 2004. The lanes 31 (B) and 30 (A) and the targets 29 (L), 28 (L) and 27 (Y) closed in turn five times. Each scores 300 and one bonus step, puts out its own lamp (9, 25, 41, 57, 10) and lights its letter in the center (14, 30, 46, 62, 58). The fifth letter pays the lit value of 12, 28, 44 and 60, 10,000 to 50,000, and lights the next one; the special 60 paid 50,000 here, and then 44 is lit again. With 60 lit one outlane special, 26 or 42, is lit as well. The saucer 32 then spots the letters one by one through its lamps 7, 23, 39, 55 and 8."
+        },
+        "startreb-bonus": {
+          "note": "The same scenario on the seven-digit set of 2004. Thirty-one closures of the two middle lanes, one bonus step each. The bonus lamps step 1, 17, 33, 49, 2, 18, 34, 50, 3, 19 for 1,000 to 10,000, then 19 stays lit under 1 to 3 for 11,000 to 19,000, 35 alone shows 20,000 and 35 with 1 to 3 the values to 29,000, where the count stops. A ball that drains before it has scored is served again on the same ball. The game's end drops 19, lights 45 and 27 and shows the match number."
+        },
+        "startreb-drop-targets": {
+          "note": "The same scenario on the seven-digit set of 2004. The bank knocked down four times, top target first. Each target scores 500 and one bonus step; the last one pays another 5,000 and brings the pulse of the bank reset 14. The award follows the lamps: with 52 lit 2X, which lights 36, then 3X, which lights 20, then 50,000 points each time, where the option switches S14 and S15 stood at PinMAME's defaults, both off, which the manual calls novelty. The collect lane 5 pays 17,000 three times and keeps bonus and multiplier; the drain pays the same again and ends them. The next ball begins with 52 and 1."
+        },
+        "startreb-four-players": {
+          "note": "The same scenario on the seven-digit set of 2004. Eight coins on 10 stop at five credits, and at the limit the coin lockout 18 stays down. Four presses of the credit button start four players. Their lamps follow as 15, 31, 47 and 63. Coin chute III 9 then adds one credit and chute II 11 two."
+        },
+        "startreb-gameplay": {
+          "note": "The same scenario on the seven-digit set of 2004. Two coins on 10, one of which gives one credit and the other two, and the credit button 6 with the ball held on the outhole 8: the start pulses 14 and 7 and raises 19. In play the slingshots 37 and 36 fire 12 and 13 for 10 points and the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 for 100. Each score of 10 points exchanges two groups of lamps: 24, 54 and 56 against 38 and 40. The center target 24 scores 300 while its lamp 24 is dark and 3,000 with three bonus steps while it is lit. The top left target 21 scores 500 without a bonus step. The middle lanes 25 and 26 score 500, or 5,000 while the lamp 38 or 54 is lit, and one bonus step. The Hyper Space buttons 18 and 22 score the lit value of 5, 21, 37, 53, 6 and 22 and light the next one. The outlanes 35 and 34 score 1,000. The saucer 32 scores 3,000 and three bonus steps, spots the letter whose lamp is lit and fires 8. 12, 17 and 33 score nothing. The collect lane 5 pays the bonus and leaves it lit. The flipper buttons raise 47 and 48, or 45 and 46. The drain pays the bonus and starts the next ball. The tilt 7 drops 19 and lights 61; afterwards 36 fires nothing and the drain pays nothing. The slam 16 restarts the program."
+        },
+        "startreb-hyper-space": {
+          "note": "The same scenario on the seven-digit set of 2004. The two Hyper Space buttons in turn: 2,000, 4,000, 6,000, 8,000 and 10,000 with the lamps 5, 21, 37, 53 and 6, then the extra ball lamp 22, which paid 30,000 points here because S14 and S15 were off; the manual's table prints 25,000. After that 6 stays lit at 10,000. A feeder lane 20 or 19 scores 300, or the lit Hyper Space value while its own lamp 56 or 40 is lit, and one bonus step either way. The outlanes score 1,000 in both lamp states while their specials are dark. The next ball begins at 5 again."
+        },
+        "startreb-launch": {
+          "note": "The same scenario on the seven-digit set of 2004. The collect lane 5 stands in the shooter lane, so a launched ball closes it first. Before the ball has scored, 5 does nothing: no points, and a ball that then drains is served again. After one B lane (31) for 300 points it pays the lit bonus, 2,000, and the drain pays the same 2,000."
+        },
+        "startreb-solenoid-test": {
+          "note": "The same scenario on the seven-digit set of 2004. Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 saucer (8), 4 left (9), 5 right (10) and 6 bottom thumper bumper (11), 7 drop target reset (14), 8 left (12) and 9 right slingshot (13), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, pulses the drop target reset (14) and the saucer (8) and raises 18."
+        },
+        "startreb-switch-test": {
+          "note": "The same scenario on the seven-digit set of 2004. The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. 40, 39 and 38 fire the thumper bumpers 9, 10 and 11, 37 and 36 the slingshots 12 and 13, as the manual's note says."
+        },
+        "startrec-gameplay": {
+          "note": "The same scenario on the free-play set rev. 3 of 2008. Two coins on 10, one of which gives one credit and the other two, and the credit button 6 with the ball held on the outhole 8: the start pulses 14 and 7 and raises 19. In play the slingshots 37 and 36 fire 12 and 13 for 10 points and the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 for 100. Each score of 10 points exchanges two groups of lamps: 24, 54 and 56 against 38 and 40. The center target 24 scores 300 while its lamp 24 is dark and 3,000 with three bonus steps while it is lit. The top left target 21 scores 500 without a bonus step. The middle lanes 25 and 26 score 500, or 5,000 while the lamp 38 or 54 is lit, and one bonus step. The Hyper Space buttons 18 and 22 score the lit value of 5, 21, 37, 53, 6 and 22 and light the next one. The outlanes 35 and 34 score 1,000. The saucer 32 scores 3,000 and three bonus steps, spots the letter whose lamp is lit and fires 8. 12, 17 and 33 score nothing. The collect lane 5 pays the bonus and leaves it lit. The flipper buttons raise 47 and 48, or 45 and 46. The drain pays the bonus and starts the next ball. The tilt 7 drops 19 and lights 61; afterwards 36 fires nothing and the drain pays nothing. The slam 16 restarts the program."
+        },
+        "startrec-solenoid-test": {
+          "note": "The same scenario on the free-play set rev. 3 of 2008. Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 saucer (8), 4 left (9), 5 right (10) and 6 bottom thumper bumper (11), 7 drop target reset (14), 8 left (12) and 9 right slingshot (13), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, pulses the drop target reset (14) and the saucer (8) and raises 18."
+        },
+        "startrec-switch-test": {
+          "note": "The same scenario on the free-play set rev. 3 of 2008. The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. 40, 39 and 38 fire the thumper bumpers 9, 10 and 11, 37 and 36 the slingshots 12 and 13, as the manual's note says."
+        },
+        "startred-gameplay": {
+          "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. Two coins on 10, one of which gives one credit and the other two, and the credit button 6 with the ball held on the outhole 8: the start pulses 14 and 7 and raises 19. In play the slingshots 37 and 36 fire 12 and 13 for 10 points and the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 for 100. Each score of 10 points exchanges two groups of lamps: 24, 54 and 56 against 38 and 40. The center target 24 scores 300 while its lamp 24 is dark and 3,000 with three bonus steps while it is lit. The top left target 21 scores 500 without a bonus step. The middle lanes 25 and 26 score 500, or 5,000 while the lamp 38 or 54 is lit, and one bonus step. The Hyper Space buttons 18 and 22 score the lit value of 5, 21, 37, 53, 6 and 22 and light the next one. The outlanes 35 and 34 score 1,000. The saucer 32 scores 3,000 and three bonus steps, spots the letter whose lamp is lit and fires 8. 12, 17 and 33 score nothing. The collect lane 5 pays the bonus and leaves it lit. The flipper buttons raise 47 and 48, or 45 and 46. The drain pays the bonus and starts the next ball. The tilt 7 drops 19 and lights 61; afterwards 36 fires nothing and the drain pays nothing. The slam 16 restarts the program."
+        },
+        "startred-solenoid-test": {
+          "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 saucer (8), 4 left (9), 5 right (10) and 6 bottom thumper bumper (11), 7 drop target reset (14), 8 left (12) and 9 right slingshot (13), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, pulses the drop target reset (14) and the saucer (8) and raises 18."
+        },
+        "startred-switch-test": {
+          "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. 40, 39 and 38 fire the thumper bumpers 9, 10 and 11, 37 and 36 the slingshots 12 and 13, as the manual's note says."
+        },
+        "startrek-bally": {
+          "note": "The lanes 31 (B) and 30 (A) and the targets 29 (L), 28 (L) and 27 (Y) closed in turn five times. Each scores 300 and one bonus step, puts out its own lamp (9, 25, 41, 57, 10) and lights its letter in the center (14, 30, 46, 62, 58). The fifth letter pays the lit value of 12, 28, 44 and 60, 10,000 to 50,000, and lights the next one; the special 60 paid 50,000 here, and then 44 is lit again. With 60 lit one outlane special, 26 or 42, is lit as well. The saucer 32 then spots the letters one by one through its lamps 7, 23, 39, 55 and 8."
+        },
+        "startrek-bonus": {
+          "note": "Thirty-one closures of the two middle lanes, one bonus step each. The bonus lamps step 1, 17, 33, 49, 2, 18, 34, 50, 3, 19 for 1,000 to 10,000, then 19 stays lit under 1 to 3 for 11,000 to 19,000, 35 alone shows 20,000 and 35 with 1 to 3 the values to 29,000, where the count stops. A ball that drains before it has scored is served again on the same ball. The game's end drops 19, lights 45 and 27 and shows the match number."
+        },
+        "startrek-drop-targets": {
+          "note": "The bank knocked down four times, top target first. Each target scores 500 and one bonus step; the last one pays another 5,000 and brings the pulse of the bank reset 14. The award follows the lamps: with 52 lit 2X, which lights 36, then 3X, which lights 20, then 50,000 points each time, where the option switches S14 and S15 stood at PinMAME's defaults, both off, which the manual calls novelty. The collect lane 5 pays 17,000 three times and keeps bonus and multiplier; the drain pays the same again and ends them. The next ball begins with 52 and 1."
+        },
+        "startrek-four-players": {
+          "note": "Eight coins on 10 stop at five credits, and at the limit the coin lockout 18 stays down. Four presses of the credit button start four players. Their lamps follow as 15, 31, 47 and 63. Coin chute III 9 then adds one credit and chute II 11 two."
+        },
+        "startrek-gameplay": {
+          "note": "Two coins on 10, one of which gives one credit and the other two, and the credit button 6 with the ball held on the outhole 8: the start pulses 14 and 7 and raises 19. In play the slingshots 37 and 36 fire 12 and 13 for 10 points and the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 for 100. Each score of 10 points exchanges two groups of lamps: 24, 54 and 56 against 38 and 40. The center target 24 scores 300 while its lamp 24 is dark and 3,000 with three bonus steps while it is lit. The top left target 21 scores 500 without a bonus step. The middle lanes 25 and 26 score 500, or 5,000 while the lamp 38 or 54 is lit, and one bonus step. The Hyper Space buttons 18 and 22 score the lit value of 5, 21, 37, 53, 6 and 22 and light the next one. The outlanes 35 and 34 score 1,000. The saucer 32 scores 3,000 and three bonus steps, spots the letter whose lamp is lit and fires 8. 12, 17 and 33 score nothing. The collect lane 5 pays the bonus and leaves it lit. The flipper buttons raise 47 and 48, or 45 and 46. The drain pays the bonus and starts the next ball. The tilt 7 drops 19 and lights 61; afterwards 36 fires nothing and the drain pays nothing. The slam 16 restarts the program."
+        },
+        "startrek-hyper-space": {
+          "note": "The two Hyper Space buttons in turn: 2,000, 4,000, 6,000, 8,000 and 10,000 with the lamps 5, 21, 37, 53 and 6, then the extra ball lamp 22, which paid 30,000 points here because S14 and S15 were off; the manual's table prints 25,000. After that 6 stays lit at 10,000. A feeder lane 20 or 19 scores 300, or the lit Hyper Space value while its own lamp 56 or 40 is lit, and one bonus step either way. The outlanes score 1,000 in both lamp states while their specials are dark. The next ball begins at 5 again."
+        },
+        "startrek-launch": {
+          "note": "The collect lane 5 stands in the shooter lane, so a launched ball closes it first. Before the ball has scored, 5 does nothing: no points, and a ball that then drains is served again. After one B lane (31) for 300 points it pays the lit bonus, 2,000, and the drain pays the same 2,000."
+        },
+        "startrek-solenoid-test": {
+          "note": "Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 saucer (8), 4 left (9), 5 right (10) and 6 bottom thumper bumper (11), 7 drop target reset (14), 8 left (12) and 9 right slingshot (13), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, pulses the drop target reset (14) and the saucer (8) and raises 18."
+        },
+        "startrek-switch-test": {
+          "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. 40, 39 and 38 fire the thumper bumpers 9, 10 and 11, 37 and 36 the slingshots 12 and 13, as the manual's note says."
+        }
+      },
+      "solenoid_addresses_seen": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 42,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startreb-bally",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startreb-bally.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-bally.json",
+        "scenario_sha256": "d0297fec4932d83b3d951b7e8f265c52492ecdaf0222547793469aa5f198dd4a",
+        "self_test_pulses": 0,
+        "sha256": "7b50b20ee60feadfaf6c1f93fb009dbb335a0d6e717e477bab39f66960b05edf",
+        "snapshot_count": 43,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      {
+        "action_count": 45,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startreb-bonus",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startreb-bonus.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-bonus.json",
+        "scenario_sha256": "9972109ae46d3ac073aa76565c7ccc4161e027ba6ee8df50a19ce7d1786b8eb1",
+        "self_test_pulses": 0,
+        "sha256": "edebc7e595110fd2e388123ff1f3ec2ab0d3d2ea2606b3c293d68b8dd15ce457",
+        "snapshot_count": 46,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          25,
+          26,
+          36
+        ]
+      },
+      {
+        "action_count": 42,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startreb-drop-targets",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startreb-drop-targets.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-drop-targets.json",
+        "scenario_sha256": "c5215ec4650eb42cbd5bea2d891c8021be70733341d51535e5633f2b17532d40",
+        "self_test_pulses": 0,
+        "sha256": "c6a7d3a6521d1f304df0dc02eab6c974f53ac2ae1bcd1635b1b26c172b6aa6e4",
+        "snapshot_count": 43,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10
+        ]
+      },
+      {
+        "action_count": 27,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startreb-four-players",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startreb-four-players.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-four-players.json",
+        "scenario_sha256": "a0249f22aa1f107a3d438d3a01a97466d9ebd73d535b25c2b7c5ade49339bcd1",
+        "self_test_pulses": 0,
+        "sha256": "c4bd7567297b62b90a8c54b746b41aac94baba0a1c764bbc5e365f97c12ea1eb",
+        "snapshot_count": 28,
+        "watch_switches": [
+          6,
+          8,
+          9,
+          10,
+          11,
+          36
+        ]
+      },
+      {
+        "action_count": 45,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startreb-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startreb-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-gameplay.json",
+        "scenario_sha256": "9826d93af1245b8336017548348752bb1e7126f1764df4dd7caa78a98692b52c",
+        "self_test_pulses": 0,
+        "sha256": "61019a44bb09b5fd9f4f487855722d45f5d5d191cf74938dd334b68acfb3fbb6",
+        "snapshot_count": 46,
+        "watch_switches": [
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 27,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startreb-hyper-space",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startreb-hyper-space.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-hyper-space.json",
+        "scenario_sha256": "13e1caf4cc5ef540df45f9730d87b59fdd0535da18e4cbd541edb662cf14c2d6",
+        "self_test_pulses": 0,
+        "sha256": "8fcbb2ecc280a6f65eb26d3d8a1bced778b8da63c916c6a3fda42b06b5cc060d",
+        "snapshot_count": 28,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          18,
+          19,
+          20,
+          22,
+          23,
+          34,
+          35,
+          36,
+          40
+        ]
+      },
+      {
+        "action_count": 13,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startreb-launch",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startreb-launch.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-launch.json",
+        "scenario_sha256": "5dfabe070d72d3be99a32969418d180028b314ae9136af9c4b22cc2dec58bb00",
+        "self_test_pulses": 0,
+        "sha256": "680c826af40f345d2fd259d890660672ca1e1ac20a1333edd291e04c8fa2e6fc",
+        "snapshot_count": 14,
+        "watch_switches": [
+          5,
+          6,
+          8,
+          10,
+          31
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "startreb-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startreb-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-solenoid-test.json",
+        "scenario_sha256": "8fbc9fe38b7ac05a777f9c6299ddf0217051cece3046c86abd77e92f31d3f93c",
+        "self_test_pulses": 3,
+        "sha256": "7a991d6617f32ef26701aa8fe836b23da60b1d2e31a43e0d23bcf89f157974cf",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 103,
+        "name": "startreb-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startreb-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-switch-test.json",
+        "scenario_sha256": "31c3b75b1cfd3b48f26eb0f6d546c3939f4ee3e62a3476646852f607040b98c8",
+        "self_test_pulses": 5,
+        "sha256": "41f3b0e11c101a1078238f74ae19c7f159076b71abe4b58267a55229deeb66b4",
+        "snapshot_count": 104,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "action_count": 45,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startrec-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startrec-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-gameplay.json",
+        "scenario_sha256": "9826d93af1245b8336017548348752bb1e7126f1764df4dd7caa78a98692b52c",
+        "self_test_pulses": 0,
+        "sha256": "013a5b73334482c0dc91cd46ec004785992e9143a4109cf142627e8e2e13c2c3",
+        "snapshot_count": 46,
+        "watch_switches": [
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "startrec-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startrec-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-solenoid-test.json",
+        "scenario_sha256": "8fbc9fe38b7ac05a777f9c6299ddf0217051cece3046c86abd77e92f31d3f93c",
+        "self_test_pulses": 3,
+        "sha256": "ac74a5acc8a034430422fdd22c5376f4a573fd34feb1d877a669ff710a04ecc3",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 103,
+        "name": "startrec-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startrec-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-switch-test.json",
+        "scenario_sha256": "31c3b75b1cfd3b48f26eb0f6d546c3939f4ee3e62a3476646852f607040b98c8",
+        "self_test_pulses": 5,
+        "sha256": "6f333b0065a87efd220ec54cf7e8721097746d393dad735aad5bed974ae764ff",
+        "snapshot_count": 104,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "action_count": 45,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startred-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startred-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-gameplay.json",
+        "scenario_sha256": "9826d93af1245b8336017548348752bb1e7126f1764df4dd7caa78a98692b52c",
+        "self_test_pulses": 0,
+        "sha256": "84bacd421c9bc1407fe378dcfcf0e995d612a91653ac897fcaf5f2c7155357a7",
+        "snapshot_count": 46,
+        "watch_switches": [
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "startred-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startred-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-solenoid-test.json",
+        "scenario_sha256": "8fbc9fe38b7ac05a777f9c6299ddf0217051cece3046c86abd77e92f31d3f93c",
+        "self_test_pulses": 3,
+        "sha256": "6704f9334548c7387b6cc1601ebdb8fded40b2e58dbb6722dc0952933433bd51",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 103,
+        "name": "startred-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startred-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-switch-test.json",
+        "scenario_sha256": "31c3b75b1cfd3b48f26eb0f6d546c3939f4ee3e62a3476646852f607040b98c8",
+        "self_test_pulses": 5,
+        "sha256": "f81a19b6ec0495259536d415a64059ad4919f81e0c6118bda2a7aebafc24869a",
+        "snapshot_count": 104,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "action_count": 42,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startrek-bally",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startrek-bally.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-bally.json",
+        "scenario_sha256": "d0297fec4932d83b3d951b7e8f265c52492ecdaf0222547793469aa5f198dd4a",
+        "self_test_pulses": 0,
+        "sha256": "9a31d04ca44a3af80bdcbacdc77703990e0d3dc83bf183456b45fd0485302138",
+        "snapshot_count": 43,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      {
+        "action_count": 45,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startrek-bonus",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startrek-bonus.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-bonus.json",
+        "scenario_sha256": "9972109ae46d3ac073aa76565c7ccc4161e027ba6ee8df50a19ce7d1786b8eb1",
+        "self_test_pulses": 0,
+        "sha256": "58523b2d6edcca50c6cd3c5e73dcdb12ecf953dc96ead37cefc5ca751b57a134",
+        "snapshot_count": 46,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          25,
+          26,
+          36
+        ]
+      },
+      {
+        "action_count": 42,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startrek-drop-targets",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startrek-drop-targets.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-drop-targets.json",
+        "scenario_sha256": "c5215ec4650eb42cbd5bea2d891c8021be70733341d51535e5633f2b17532d40",
+        "self_test_pulses": 0,
+        "sha256": "2ea212a7ebd0c09b54fe8dd3d88fbc45a8ea8ba85f06538f401c6acb1078959b",
+        "snapshot_count": 43,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10
+        ]
+      },
+      {
+        "action_count": 27,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startrek-four-players",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startrek-four-players.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-four-players.json",
+        "scenario_sha256": "a0249f22aa1f107a3d438d3a01a97466d9ebd73d535b25c2b7c5ade49339bcd1",
+        "self_test_pulses": 0,
+        "sha256": "b196d39f9b3dbbbe2995193dc75b4caef13bccb7627315158090aa2aa0ec2b1e",
+        "snapshot_count": 28,
+        "watch_switches": [
+          6,
+          8,
+          9,
+          10,
+          11,
+          36
+        ]
+      },
+      {
+        "action_count": 45,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startrek-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startrek-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-gameplay.json",
+        "scenario_sha256": "9826d93af1245b8336017548348752bb1e7126f1764df4dd7caa78a98692b52c",
+        "self_test_pulses": 0,
+        "sha256": "606e1d07c0d91e9e0d06bb2c339dad28ec704b2d8480836d06a7c9059dd31e83",
+        "snapshot_count": 46,
+        "watch_switches": [
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 27,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startrek-hyper-space",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startrek-hyper-space.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-hyper-space.json",
+        "scenario_sha256": "13e1caf4cc5ef540df45f9730d87b59fdd0535da18e4cbd541edb662cf14c2d6",
+        "self_test_pulses": 0,
+        "sha256": "4af3d5dbf0bcc45363c5078c7b01c3829c62de6779bdeaf2d38dc4b80e3043fd",
+        "snapshot_count": 28,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          18,
+          19,
+          20,
+          22,
+          23,
+          34,
+          35,
+          36,
+          40
+        ]
+      },
+      {
+        "action_count": 13,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "startrek-launch",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startrek-launch.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-launch.json",
+        "scenario_sha256": "5dfabe070d72d3be99a32969418d180028b314ae9136af9c4b22cc2dec58bb00",
+        "self_test_pulses": 0,
+        "sha256": "a1d81bc044d2eeb5eb2a6fba91970f5d3311546e9c57620ac66b87855e45e23d",
+        "snapshot_count": 14,
+        "watch_switches": [
+          5,
+          6,
+          8,
+          10,
+          31
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "startrek-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startrek-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-solenoid-test.json",
+        "scenario_sha256": "8fbc9fe38b7ac05a777f9c6299ddf0217051cece3046c86abd77e92f31d3f93c",
+        "self_test_pulses": 3,
+        "sha256": "daf35d84134496029c9b3a3e08d85389451738f6c2080ce07e0f83e75a3d5df1",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 103,
+        "name": "startrek-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/star-trek-1979/harness/startrek-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/startrek-switch-test.json",
+        "scenario_sha256": "31c3b75b1cfd3b48f26eb0f6d546c3939f4ee3e62a3476646852f607040b98c8",
+        "self_test_pulses": 5,
+        "sha256": "59e911ba6a5428b5e6b3eb82fff5c58c533b49225920e9c0ae3a8652f189f5a2",
+        "snapshot_count": 104,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      }
+    ],
+    "rom_archive_sha256": "5dba64a9806090f851fcd7fb08d29ea7550f1710401e1d697e677af29e46afe2"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is the SHA-256 of the directory's manifest.json, built by tools/build_external_evidence_manifest.py over every other file below source.path. Individual run hashes are in runtime.raw_runs.",
+    "path": "external:pinmame-review-artifacts/star-trek-1979/harness",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "c3abcdaf456407bb3f51dd3117797da951b45cafbb143455d7246d19b9e1ae67"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}
