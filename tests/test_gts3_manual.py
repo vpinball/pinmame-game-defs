@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import gts3_manual  # noqa: E402
 
-CURATORS = {"street-fighter-ii-1993": "curate_street_fighter_ii"}
+CURATORS = {"street-fighter-ii-1993": "curate_street_fighter_ii", "super-mario-bros-1992": "curate_super_mario_bros"}
 
 
 def rows(path: Path) -> list[list[str]]:

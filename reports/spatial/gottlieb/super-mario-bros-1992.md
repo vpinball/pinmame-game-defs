@@ -12,6 +12,7 @@ The geometry source is the retained `Super Mario Bros (Gottlieb 1992).vpx`, SHA-
 - The bare board shows where an opening is, not which lamp or switch belongs to it. For lamps that comes from the printed insert, the ROM's names and the script; the eleven G.I. holes carry no print, and their device is the one relay that switches them all.
 - One control, the large hole in the upper right red area, was dropped from two photographs, where it missed the fit by .013. The marks of the G.I. holes at emitters 1 and 13 miss the picture's by as much, so these two stay observed.
 - All four photographs show one board. So no position outside their controls is accepted.
+- 24 more placements are validated on the manual's plain playfield drawing, as the section below says.
 
 ## Measured on the bare board
 
@@ -103,6 +104,39 @@ The geometry source is the retained `Super Mario Bros (Gottlieb 1992).vpx`, SHA-
 
 These take the place of the confirmed part they act on: `device.left-pop-bumper-coil.effect` (switch.matrix-10.sensor), `device.top-pop-bumper-coil.effect` (switch.matrix-11.sensor), `device.bottom-pop-bumper-coil.effect` (switch.matrix-12.sensor), `device.left-upkicker-coil.effect` (switch.matrix-16.sensor), `device.right-upkicker-coil.effect` (switch.matrix-26.sensor), `device.shield-reset.effect` (switch.matrix-30.sensor), `device.shield-trip.effect` (switch.matrix-30.sensor).
 
+## Checked on the manual's drawing
+
+The plain playfield drawing (last page, without a number) was read by two readers, one after the other, from gridded enlargements of the page and without any table data. Each reading is fitted by 57 controls: inserts and the shooter lane's slot, which the photographs had settled before, and three corners of the drawn board. The front right corner lies under a drawn part, and where its two edges would meet is .022 off, so it takes no part. Left out one at a time, the controls miss by at most 0.013 and 0.0117. A placement counts if the drawing shows the part itself, both readings put it within 0.02 normalized of the published point, and the controls enclose it.
+
+These positions rest on one drawing and the table. All drawings of the manual are one drawing, so its numbered pages are no second source.
+
+| Placement | x, y | Drawn part | Largest offset |
+| --- | --- | --- | --- |
+| `lamp.matrix-1.emitter` | 0.495166, 0.921337 | the LED, number 1 of the seven on the apron | 0.0071 |
+| `lamp.matrix-2.emitter` | 0.540489, 0.909823 | the LED, number 2 of the seven on the apron | 0.0032 |
+| `lamp.matrix-3.emitter` | 0.583684, 0.897875 | the LED, number 3 of the seven on the apron | 0.0037 |
+| `lamp.matrix-4.emitter` | 0.627649, 0.886579 | the LED, number 4 of the seven on the apron | 0.0025 |
+| `lamp.matrix-5.emitter` | 0.67026, 0.874548 | the LED, number 5 of the seven on the apron | 0.0045 |
+| `lamp.matrix-6.emitter` | 0.712268, 0.864482 | the LED, number 6 of the seven on the apron | 0.0034 |
+| `lamp.matrix-7.emitter` | 0.756514, 0.852611 | the LED, number 7 of the seven on the apron | 0.0032 |
+| `lamp.matrix-90.emitter` | 0.227721, 0.156667 | the lamp insert of the upper playboard | 0.0027 |
+| `lamp.matrix-91.emitter` | 0.232045, 0.130534 | the lamp insert of the upper playboard | 0.0013 |
+| `lamp.matrix-92.emitter` | 0.240126, 0.103501 | the lamp insert of the upper playboard | 0.0024 |
+| `lamp.matrix-93.emitter` | 0.309497, 0.148955 | the lamp insert of the upper playboard | 0.0013 |
+| `lamp.matrix-94.emitter` | 0.325029, 0.118118 | the lamp insert of the upper playboard | 0.0037 |
+| `lamp.matrix-95.emitter` | 0.381091, 0.155379 | the lamp insert of the upper playboard | 0.002 |
+| `lamp.matrix-96.emitter` | 0.404632, 0.131763 | the lamp insert of the upper playboard | 0.0021 |
+| `lamp.matrix-97.emitter` | 0.428629, 0.107612 | the lamp insert of the upper playboard | 0.0026 |
+| `device.left-ramp-flasher.emitter` | 0.207855, 0.341712 | the clear dome at the left ramp (parts list item 13) | 0.0041 |
+| `device.right-ramp-flasher.emitter` | 0.795812, 0.522293 | the clear dome on the right rail (parts list item 13) | 0.0065 |
+| `device.upper-center-flashers.emitter.1` | 0.473077, 0.185925 | the clear dome at the edge of the upper playboard (parts list item 13) | 0.0015 |
+| `device.upper-right-flashers.emitter.1` | 0.89895, 0.386418 | the clear dome beside the billboard (parts list item 13) | 0.004 |
+| `device.left-kicking-rubber-coil.effect` | 0.237921, 0.707662 | the end of the kicking arm behind the left rubber | 0.0113 |
+| `device.right-kicking-rubber-coil.effect` | 0.678506, 0.707662 | the end of the kicking arm behind the right rubber | 0.0082 |
+| `device.castle-motor-relay.effect` | 0.681126, 0.12091 | the centre of the castle's disc | 0.0043 |
+| `switch.matrix-36.sensor` | 0.242, 0.060435 | the ring of the wireform over the upkicker of the upper playboard | 0.0057 |
+| `device.upper-upkicker-coil.effect` | 0.242, 0.060435 | the ring of the wireform over the upkicker of the upper playboard | 0.0057 |
+
 ## Explicit projections
 
 - Switch 34: Projected onto Kicker Slot3, the trough place whose ball the script reports here.
@@ -119,7 +153,7 @@ These take the place of the confirmed part they act on: `device.left-pop-bumper-
 
 ## Counts
 
-- Placements: 159 (observed 69, validated 90)
+- Placements: 159 (observed 45, validated 114)
 - Located input addresses: 25
 - Located output bindings: 103
 - Inputs with an omitted spatial key: 0
@@ -141,14 +175,14 @@ These take the place of the confirmed part they act on: `device.left-pop-bumper-
 
 ## Blockers
 
-- The mini-playfield: lamps 90-97, spot target 24, rollover 46 and the upper upkicker (switch 36, coil 12). No photograph of the bare mini-playfield was found, and the retained table is the only source. Photographs of complete machines from above, fitted as cameras, or a bare upper board would settle them.
-- Flashers 17-20 and 22-24: domes and bulbs above the board or under plastics, which leave no opening to tell them by. The ROM counts two bulbs for 19 and the table has one. Flasher 21 is placed at the board's large hole, whose socket one underside shows; a second machine's underside would settle it.
-- Playfield G.I., emitters 1, 11, 13, 14 and 16-28 of the tilt relay (31). At 1 and 13 the hole on the photographs lies about .013 from the one on the table's picture, without an explanation. At 18 the board has a hole as large as a flasher's. The readers found no hole that belongs to 11 and 16, and 14 and 17 lie in openings of the flipper area. 19-28 are on the back panel, which photographs show only at an angle.
-- The LEDs 1-7 on the apron and 81-87 on the billboard, both above the board.
-- The kicking rubbers (13, 14, coils 4, 5): each has two contacts and a coil under the board, and the table one wall. Top spot target 21: the bare board has one slot for the pair of targets and the table two objects.
-- Top ramp opto 17 on the ramp, and lower trough opto 27 under the playfield, which the table puts at the cave's hole.
-- Outhole and trough (33, 34, 28, 29), the shooter (9), the kicksave (8) and the castle's motor relay (25): the table has virtual objects or the moved part. Two undersides with their parts legible would settle them; one was found.
+- The mini-playfield: spot target 24, of which the drawing shows the bracket only, and rollover 46, whose slot the drawing has .045 to the left of the table's trigger. Photographs of complete machines from above, fitted as cameras, or a bare upper board would settle them.
+- The LEDs 81-87 on the billboard: the drawing has them .011 to .021 off the table's, each nearer to a neighbour's place on it. The billboard stands above the board, so either can be right; two photographs from different sides would settle it.
+- Flashers 19 and 20 in the cave and the castle, which no drawing shows; the manual and the ROM count two bulbs for each, and the table has one for 19. Flasher 21 is placed at the board's large hole, whose socket one underside shows; a second machine's underside would settle it. Flasher 22 and the second bulbs of 23 and 24 are on the lightstrip along the rear edge, which photographs show only at an angle.
+- Playfield G.I., emitters 1, 11, 13, 14 and 16-28 of the tilt relay (31). At 1 and 13 the hole on the photographs lies about .013 from the one on the table's picture, without an explanation. At 18 the board has a hole as large as a flasher's. The readers found no hole that belongs to 11 and 16, and 14 and 17 lie in openings of the flipper area. 19-28 are on the lightstrip. The manual counts 15 lamps on the playboard, one on the upper playboard and ten on the lightstrip, while the table has eighteen and ten.
+- The kicking rubbers' switches (13, 14): each has two contacts and the table one wall. Top spot target 21: the bare board has one slot for the pair of targets and the table two objects.
+- Top ramp opto 17, whose number the manual prints on both sides of the castle, and lower trough opto 27 under the playfield, which the table puts at the cave's hole.
+- Outhole and trough (33, 34, 28, 29), the shooter (9) and the kicksave (8): the table has virtual objects or the moved part, and the drawing shows none of the coils. Two undersides with their parts legible would settle them; one was found.
 
 ## Promotion decision
 
-Every controller address is enumerated with a semantic disposition taken from the ROM's own service tests, the mechanisms are covered, and polarity is settled for every switch by the read path, the ROM's Switch Matrix Test and the known-working script. Promotion to `author_ready` is refused because 69 placements still rest on one community table's geometry, so `coverage.missing` is `["spatial_placement"]`.
+Every controller address is enumerated with a semantic disposition taken from the ROM's own service tests, the mechanisms are covered, and polarity is settled for every switch by the read path, the ROM's Switch Matrix Test and the known-working script. Promotion to `author_ready` is refused because 45 placements still rest on one community table's geometry alone, so `coverage.missing` is `["spatial_placement"]`.

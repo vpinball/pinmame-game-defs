@@ -7,15 +7,17 @@ roots. ``--check`` refuses drift, and ``--regenerate`` is the only path that wri
 Super Mario Bros. is a Gottlieb System 3 DMD machine (``GEN_GTS3``, ``mGTS3DMDS``). Its six drivers are all declared
 ``INITGAME1(..., DMD, FLIP4547, 3, SNDBRD_GTS3, 4)``: the first-generation cabinet port flagged ``0x4000`` (coins and Start on
 public 0-4, no Tournament or Front Door switch), cabinet-wired flippers copied into matrix switches 45 and 47 from PinMAME's
-flipper column (public 143 and 141), and ``hw.lampCol = 4``, so no auxiliary driver board and no lamps 120-127. No service
-manual is retained: IPDB lists it without hosting it. The ROM's own service tests name every switch, lamp and solenoid, and
-a harness run of each pairs the name with the public address it drives or reads
-(``evidence/runtime/gts3/super-mario-bros-smb2-service-tests.json``).
+flipper column (public 143 and 141), and ``hw.lampCol = 4``, so no auxiliary driver board and no lamps 120-127. The ROM's
+own service tests name every switch, lamp and solenoid, and a harness run of each pairs the name with the public address it
+drives or reads (``evidence/runtime/gts3/super-mario-bros-smb2-service-tests.json``). The instruction manual has the same
+names, and the wiring, coils, fuses and bulbs; ``tools/seeds/gottlieb/super-mario-bros-1992-manual.json`` holds them and
+``tools/gts3_manual.py`` applies them.
 
 Playfield positions are those of the retained VPX table, whose embedded script binds every controller address as the pinned
 script does; ``verify_retained_table`` re-derives each literal from the retained extraction.
 ``tools/super_mario_bros_register.py`` compares them with four photographs of a bare, unused playfield, and
-``apply_photographs`` validates the ones these confirm. The rest stay ``observed``.
+``apply_photographs`` validates the ones these confirm. The manual's plain playfield drawing settles some
+more (``super-mario-bros-1992-drawing.json``). The rest stay ``observed``.
 """
 
 from __future__ import annotations
@@ -32,6 +34,7 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, wri
 if str(Path(__file__).resolve().parent) not in sys.path:
 	sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gts3_manual
 import super_mario_bros_register
 
 
@@ -89,6 +92,15 @@ VPXTOOL_VERSION = "vpxtool git:v0.33.3"
 PHOTOGRAPH_DIRECTORY = "gottlieb.super-mario-bros.1992/machine-photographs-2027-01-01"
 PHOTOGRAPH_MANIFEST_SHA256 = "e9a2e7af137cd8c0e52dc18ff06b2eb0cc359dfc9eeaa8d011237e6916c4ab8b"
 PHOTOGRAPH_SOURCE = "photographs.super-mario-bros.2027-01-01"
+
+# The instruction manual: page images of a public scan, and two readings of its plain playfield drawing.
+MANUAL_SOURCE = "manual.gottlieb.super-mario-bros.operation"
+MANUAL_URI = "https://www.scribd.com/document/675555709/Super-Mario-Bros-Gottlieb-1992-Manual-1"
+MANUAL_DIRECTORY = "by-machine/gottlieb.super-mario-bros.1992/scribd-675555709"
+MANUAL_MANIFEST_SHA256 = "ad754ccd027d8db17f4b8d770d3e088956730908db68f777084202fc44920cbd"
+DRAWING_SOURCE = "drawing-readings.super-mario-bros.2027-01-01"
+FACTS_PATH = ROOT / "tools/seeds/gottlieb/super-mario-bros-1992-manual.json"
+DRAWING_PATH = ROOT / "tools/seeds/gottlieb/super-mario-bros-1992-drawing.json"
 
 PLAYFIELD_WIDTH = 952.0
 PLAYFIELD_HEIGHT = 2162.0
@@ -580,7 +592,7 @@ def source_records() -> list[dict[str, Any]]:
 				"IPDB machine 2435 'Super Mario Bros.' (Premier Technology, trade name Gottlieb, April 25, 1992, model 733, Gottlieb System 3, 4,200 "
 				"units), saved as rendered in a browser (retained as manuals/by-machine/gottlieb.super-mario-bros.1992/ipdb/ipdb-2435.html) with "
 				f"two of its pictures of a machine's back panel, image-34.jpg (SHA-256 {IPDB_BACK_PANEL_SHA256[0]}) and image-36.jpg (SHA-256 "
-				f"{IPDB_BACK_PANEL_SHA256[1]}). It lists the English manual and the ROMs as 'Availability limited by copyright' without a link. The "
+				f"{IPDB_BACK_PANEL_SHA256[1]}). It lists the English manual and the ROMs as 'Availability limited by copyright' without a link; the manual cited here comes from elsewhere. The "
 				"title, manufacturer, model number 733 (which the ROM's power-up screen prints as Premier Game #733) and the System 3 MPU match "
 				"the machine being curated."
 			),
@@ -635,6 +647,40 @@ def source_records() -> list[dict[str, Any]]:
 					"vpx-table-objects.md", "mixed", "curator, generated from the retained extraction",
 				),
 			],
+		},
+		{
+			"id": MANUAL_SOURCE, "kind": "manual", "uri": MANUAL_URI, "original_filename": "Super Mario Bros Gottlieb 1992 Manual 1",
+			"sha256": MANUAL_MANIFEST_SHA256, "acquired_at": "2027-01-01T22:43:00Z",
+			"locator": (
+				"Super Mario Bros., Game #733, instruction manual (Premier Technology, 1992): 82 page images of a scan, 852 x 1115 pixels each, with the addenda of May and July 1992. "
+				f"The digest is that of the pages' manifest, retained as manuals/{MANUAL_DIRECTORY}/pages.manifest.json. Notes cite the printed page numbers; "
+				"the excerpts also give the image number."
+			),
+			"license": "NOASSERTION", "attribution": "Premier Technology (Gottlieb)", "rights": "NOASSERTION",
+			"excerpts": [
+				_excerpt(f"excerpt.super-mario-bros.manual-{filename[:-3]}", locator, filename, "manual", "curator, read from the page images")
+				for filename, locator in (
+					("switch-assignments.md", "printed page 65, switch list"),
+					("lamp-and-solenoid-assignments.md", "printed page 66, lamp and solenoid lists"),
+					("switch-matrix.md", "printed pages 50-51, diagram 28769"),
+					("lamp-matrix.md", "printed pages 53-54"),
+					("playboard-schematic.md", "printed pages 55-56, diagram 28770"),
+					("cabinet-and-lightbox.md", "printed pages 59-62 and 73, diagrams 28766 and 28541"),
+					("fuses-and-coils.md", "printed page 25 and the addenda"),
+					("parts-list.md", "printed pages 67 and 68"),
+					("rules.md", "printed pages 2-5"),
+				)
+			],
+		},
+		{
+			"id": DRAWING_SOURCE, "kind": "human_review",
+			"uri": f"external:pinmame-review-artifacts/{load_json(DRAWING_PATH)['retained_artifacts']['directory']}/manifest.json",
+			"sha256": load_json(DRAWING_PATH)["retained_artifacts"]["manifest_sha256"], "acquired_at": "2027-01-01T00:00:00Z",
+			"locator": (
+				"Two readers' pixel marks on the plain playfield drawing on the last page of the instruction manual, made one after the other without table data. "
+				"tools/seeds/gottlieb/super-mario-bros-1992-drawing.json holds the marks used, and tools/gts3_manual.py fits them."
+			),
+			"license": "NOASSERTION", "attribution": "Readings of a Premier Technology (Gottlieb) drawing", "rights": "NOASSERTION",
 		},
 		{
 			"id": VPX_EXTRACTION_SOURCE, "kind": "vpx_table",
@@ -796,8 +842,7 @@ def input_devices() -> list[dict[str, Any]]:
 		if address in (0, 1, 2, 3):
 			notes += (
 				f" GTS3.VBS names it swCoin{address + 1} = {address:02d}, and GTS31_COMPORTS rewrites it from a coin key only with PinMAME "
-				"keyboard handling on. Whether a machine has this chute depends on the coin door it was built with, and no retained source "
-				"shows one, so the input is optional."
+				"keyboard handling on. Whether a machine has this chute depends on the coin door it was built with, so the input is optional."
 			)
 			refs += (VPM_LIBRARY_SOURCE,)
 		if address in FLIP_SWNO:
@@ -818,7 +863,7 @@ def input_devices() -> list[dict[str, Any]]:
 		if address in (13, 14, 21):
 			physical["quantity"] = 2
 		if address in (13, 14):
-			notes += " The ROM's (2) means two contacts behind the rubber, wired to one address. No retained source shows where each sits, so the one placement is the middle of the rubber's kicking wall."
+			notes += " The ROM's (2) means two contacts behind the rubber, wired to one address. Where each sits is not known, so the one placement is the middle of the rubber's kicking wall."
 		if address == 21:
 			notes += " The ROM's (2) are two targets side by side on one address, and the table has both. The bare board has one long slot for the pair."
 		if address == 17:
@@ -833,8 +878,6 @@ def input_devices() -> list[dict[str, Any]]:
 				" The switch belongs to one drop target between the flippers, the shield. The ROM calls it a rollover drop target because a ball rolls "
 				"over it while it is down, which is where it rests: the script drops it at start, and the ROM trips it (7) with every ball."
 			)
-		if address in (40, 41, 42, 43, 44, 46):
-			notes += " The ROM's name begins with an asterisk, as all six wire rollovers' names do; the ROM does not explain it."
 		if address == 33:
 			notes += " The machine holds three balls: the power-up screen reads Install 3 Balls."
 		if address in SWITCH_OBJECTS:
@@ -949,11 +992,11 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		if address in FLASHER_SOLENOIDS:
 			notes += " The ROM's name begins with #67, the flasher bulb"
 			notes += ", and ends in (2), its number of bulbs" if address in FLASHER_PAIRS else ""
-			notes += "; PinMAME's smb block (gts3.c lines 731-735) models it as a #89 bulb."
+			notes += ", as the manual does too; PinMAME's smb block (gts3.c lines 731-735) models it as a #89 bulb."
 		if address in BACKBOX_FLASHERS:
 			notes += (
 				" No name or table object puts it on the playfield. A photographed lamp panel from behind a machine's translite carries eight large bulbs, "
-				"the four pairs of outputs 13-16; no source says which pair is which."
+				"the four pairs of outputs 13-16."
 			)
 			refs += (PHOTOGRAPH_SOURCE,)
 		if address == 6:
@@ -970,7 +1013,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			refs += (PHOTOGRAPH_SOURCE,)
 		if address == 25:
 			notes += (
-				" The ROM calls it only MOTOR RELAY. IPDB lists one toy, a revolving castle, and the script turns the castle with this output. A photographed underside "
+				" IPDB lists one toy, a revolving castle, and the script turns the castle with this output. A photographed underside "
 				"shows a motor below the castle."
 			)
 			refs += (IDENTITY_SOURCE, PHOTOGRAPH_SOURCE)
@@ -982,16 +1025,14 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		if address == 27:
 			notes += " An optional cabinet accessory output: the known-working script assigns no callback to it and no game run fired it."
 		if address == 30:
-			notes += " No game run fired it. IPDB's feature list does not mention a knocker, so that the machine has one rests on the ROM's name and the script."
-			refs += (IDENTITY_SOURCE,)
+			notes += " No game run fired it."
 		if address == 31:
 			notes += (
 				" PinMAME's System 3 init types it as the 'T' relay, general illumination. The ROM calls it the tilt relay: it switches the "
 				"playfield G.I. off when energized, which the known-working script reproduces. Placements 1-18 are the lights with a modelled bulb, "
 				"light1-light18, of the collection the script switches with this relay. Placements 19-28 are the ten bulb covers of the back panel, from left to right, whose "
 				"glow the script switches with them; photographs of a machine show a row of bulbs there. The table puts them 1.2 units behind the playfield's "
-				"rear edge, and they are placed on it. Without a manual no bulb count is known, so the output has no quantity. The mini-playfield's own lights, if "
-				"it has any, are not in the table."
+				"rear edge, and they are placed on it."
 			)
 			refs += (VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, IDENTITY_SOURCE)
 		if address == 32:
@@ -1112,8 +1153,8 @@ def displays() -> list[dict[str, Any]]:
 	return [{
 		"id": "display.dmd", "label": "128x32 dot-matrix display", "kind": "dmd", "controller_index": 0, "width": 128, "height": 32,
 		"physical_location": "cabinet_or_service",
-		"spatial": not_applicable("cabinet_or_service", CORE_SOURCE, RUNTIME_SOURCE),
-		"provenance": provenance(CORE_SOURCE, RUNTIME_SOURCE),
+		"spatial": not_applicable("cabinet_or_service", CORE_SOURCE, RUNTIME_SOURCE, MANUAL_SOURCE),
+		"provenance": provenance(CORE_SOURCE, RUNTIME_SOURCE, MANUAL_SOURCE),
 	}]
 
 
@@ -1141,8 +1182,9 @@ def mechanisms() -> list[dict[str, Any]]:
 			"drops it, at the start of every ball, and SHIELD RESET (6) raises it. The ROM raises it for the Invincible award: with the host holding 30 at 1 it "
 			"pulsed 6 about every 0.4 s while the award ran, as if each pulse had failed, and 7 once at its end (run awards); with 30 at 0, the target up, it "
 			"left 6 alone (run shield). A recreation must open 30 on 6 and close it on 7 and when a ball knocks the target down. In the table a ball can "
-			"hit the target down, and the ROM then raises it again. The fuse list under a photographed playfield calls the two coils BANK RESET and BANK T(rip).",
-			*m, PHOTOGRAPH_SOURCE,
+			"hit the target down, and the ROM then raises it again. The manual calls it a target bank of one position (MA-1504) with a RESET and a TRIP coil, and says that it is raised as well when the player becomes Super Mario and that "
+			"knocking it down ends that.",
+			*m, MANUAL_SOURCE,
 		),
 		mechanism(
 			"mechanism.right-upkicker", "Right upkicker and Mario's Cave", "kicker", [11], [26, 27],
@@ -1156,8 +1198,8 @@ def mechanisms() -> list[dict[str, Any]]:
 			"mechanism.left-upkicker", "Left upkicker and the multiball lock", "kicker", [10], [16],
 			"The hole at the left. A ball in it closes LEFT UPKICKER (16), and the ROM fires 10 until it opens, flashing 21. In the run upkickers, about half a second after 16 "
 			"had closed, it switched the playfield lights off with 31 for 0.13 s and the lightbox with 26 for 5 s, and it fired 10 about 1 s after that. With multiball lit (lamp 23, after the four numbered shots) the ROM keeps the ball there, turns the castle "
-			"(25), releases a second ball with 28, shoots it with 9 and then kicks the first one out: two-ball multiball (run multiball).",
-			*m,
+			"(25), releases a second ball with 28, shoots it with 9 and then kicks the first one out: two-ball multiball (run multiball). By the manual a player who is Super Mario gets three balls.",
+			*m, MANUAL_SOURCE,
 		),
 		mechanism(
 			"mechanism.upper-upkicker", "Upper upkicker and the mini-playfield", "kicker", [12], [36, 24, 46],
@@ -1168,21 +1210,21 @@ def mechanisms() -> list[dict[str, Any]]:
 		),
 		mechanism(
 			"mechanism.castle", "Revolving castle", "toy", [25], [],
-			"A castle at the rear right that a motor turns (IPDB: 'Revolving Castle'). The ROM switches the motor with MOTOR RELAY (25): "
+			"A castle at the rear right that a motor for 50 V AC and 37.5 RPM turns (IPDB: 'Revolving Castle'). The ROM switches the motor with MOTOR RELAY (25): "
 			"on while an award was collected, once for 2.4 s and twice until the run ended more than two minutes later, on as multiball began, until that run ended, "
 			"and on for half a second in the ball search (runs awards, shield, multiball, gameplay). No switch reports its position, so it stops wherever it is. "
 			"In the table it turns while the output is on and runs down slowly afterwards.",
-			*m, IDENTITY_SOURCE,
+			*m, IDENTITY_SOURCE, MANUAL_SOURCE,
 		),
 		mechanism(
 			"mechanism.kicksave", "Kicksave in the left outlane", "kicker", [8], [41],
 			"The LEFT OUTLANE ROLLOVER (41) makes the ROM fire KICKSAVE (8) while the kicksave lamp (40) is lit, which throws the ball back up the outlane; 21 flashes with "
-			"it (run gameplay). In the table the kicker lies about 25 units in front of the rollover and is armed only while 8 is on.",
-			*m,
+			"it (run gameplay). The kicksave (MA-1413) is a plunger in line with its coil, and by the manual it works all the time while the player is invincible. In the table the kicker lies about 25 units in front of the rollover and is armed only while 8 is on.",
+			*m, MANUAL_SOURCE,
 		),
 		mechanism(
 			"mechanism.cpu-fired-coils", "Pop bumpers and kicking rubbers", "other", [1, 2, 3, 4, 5], [10, 11, 12, 13, 14],
-			"Three pop bumpers (switches 10, 11 and 12, coils 1, 2 and 3, lamps 45, 46 and 47) and the two slingshots over the flippers (switches 13 and 14, coils 4 and 5). "
+			"Three pop bumpers (switches 10, 11 and 12, coils 1, 2 and 3, lamps 45, 46 and 47) and the two slingshots over the flippers (switches 13 and 14, two contacts each, coils 4 and 5). "
 			"System 3 has no special-solenoid circuit: the CPU reads each switch and fires its coil (run gameplay), so a consumer drives only the switch. The script "
 			"assigns no callbacks to these coils and kicks with its own physics.",
 			*m,
@@ -1191,8 +1233,8 @@ def mechanisms() -> list[dict[str, Any]]:
 			"mechanism.flippers", "Three flippers, cabinet-wired", "other", [32], [45, 47],
 			"Three flippers (IPDB): two at the front and a third on the mini-playfield. The cabinet buttons fire them while the GAME OVER RELAY (Q, 32) is energized, so no CPU "
 			"driver appears for them in the solenoid test; PinMAME fabricates 45-48 from the buttons at 141 and 143 while 32 is on. The script moves the third flipper "
-			"with the left one, and the fuse list printed under a photographed playfield calls it TOP LEFT FLIPPER. The ROM reads the buttons at matrix switches 45 and 47, which core_updateSw copies from 143 and 141.",
-			*m, VPM_LIBRARY_SOURCE, IDENTITY_SOURCE, PHOTOGRAPH_SOURCE,
+			"with the left one, and the manual gives the left button two contacts, one for each flipper on that side. Each coil has a winding for power and one for hold, and a contact at the end of the stroke between them. The ROM reads the buttons at matrix switches 45 and 47, which core_updateSw copies from 143 and 141.",
+			*m, VPM_LIBRARY_SOURCE, IDENTITY_SOURCE, MANUAL_SOURCE,
 		),
 		mechanism(
 			"mechanism.relays-and-cabinet", "Relays, knocker and coin meter", "other", [26, 31, 30, 27], [],
@@ -1278,7 +1320,16 @@ def apply_photographs(definition: dict[str, Any], result: dict[str, Any]) -> Non
 		)
 
 
-def build() -> dict[str, Any]:
+def manual_facts() -> dict[str, Any]:
+	return load_json(FACTS_PATH)
+
+
+def drawing_seed() -> dict[str, Any]:
+	return load_json(DRAWING_PATH)
+
+
+def _assemble() -> dict[str, Any]:
+	"""Everything but the manual's drawing, whose controls are the placements that stand without it."""
 	definition = {
 		"format": "pinmame-machine-definition",
 		"schema_version": 2,
@@ -1292,7 +1343,7 @@ def build() -> dict[str, Any]:
 			"missing": COVERAGE_MISSING,
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
-				"physical_wiring": "unknown", "mechanisms": "observed", "variant_coverage": "validated",
+				"physical_wiring": "validated", "mechanisms": "observed", "variant_coverage": "validated",
 				"recreation_knowledge": "validated", "display_inventory": "validated", "spatial_placement": "observed",
 			},
 		},
@@ -1313,23 +1364,33 @@ def build() -> dict[str, Any]:
 		repeated = sorted({value for value in values if values.count(value) > 1})
 		if repeated:
 			raise RuntimeError(f"Super Mario Bros. device {field}s are not unique: {repeated}")
+	gts3_manual.apply_facts(definition, manual_facts(), MANUAL_SOURCE)
 	apply_photographs(definition, measured()[1])
 	return definition
 
 
+def drawing_check() -> dict[str, Any]:
+	return gts3_manual.check_drawing(_assemble(), drawing_seed())
+
+
+def build() -> dict[str, Any]:
+	definition = _assemble()
+	gts3_manual.apply_drawing(definition, drawing_seed(), DRAWING_SOURCE, MANUAL_SOURCE)
+	return definition
+
+
 SPATIAL_BLOCKERS = [
-	"The mini-playfield: lamps 90-97, spot target 24, rollover 46 and the upper upkicker (switch 36, coil 12). No photograph of the bare mini-playfield was found, and the "
-	"retained table is the only source. Photographs of complete machines from above, fitted as cameras, or a bare upper board would settle them.",
-	"Flashers 17-20 and 22-24: domes and bulbs above the board or under plastics, which leave no opening to tell them by. The ROM counts two bulbs for 19 and the table has one. "
-	"Flasher 21 is placed at the board's large hole, whose socket one underside shows; a second machine's underside would settle it.",
+	"The mini-playfield: spot target 24, of which the drawing shows the bracket only, and rollover 46, whose slot the drawing has .045 to the left of the table's trigger. Photographs of complete machines from above, fitted as cameras, or a "
+	"bare upper board would settle them.",
+	"The LEDs 81-87 on the billboard: the drawing has them .011 to .021 off the table's, each nearer to a neighbour's place on it. The billboard stands above the board, so either can be right; two photographs from different sides would settle it.",
+	"Flashers 19 and 20 in the cave and the castle, which no drawing shows; the manual and the ROM count two bulbs for each, and the table has one for 19. Flasher 21 is placed at the board's large hole, whose socket one underside shows; "
+	"a second machine's underside would settle it. Flasher 22 and the second bulbs of 23 and 24 are on the lightstrip along the rear edge, which photographs show only at an angle.",
 	"Playfield G.I., emitters 1, 11, 13, 14 and 16-28 of the tilt relay (31). At 1 and 13 the hole on the photographs lies about .013 from the one on the table's "
 	"picture, without an explanation. At 18 the board has a hole as large as a flasher's. The readers found no hole that belongs to 11 and 16, and 14 and 17 lie in openings of the "
-	"flipper area. 19-28 are on the back panel, which photographs show only at an angle.",
-	"The LEDs 1-7 on the apron and 81-87 on the billboard, both above the board.",
-	"The kicking rubbers (13, 14, coils 4, 5): each has two contacts and a coil under the board, and the table one wall. Top spot target 21: the bare board has one "
-	"slot for the pair of targets and the table two objects.",
-	"Top ramp opto 17 on the ramp, and lower trough opto 27 under the playfield, which the table puts at the cave's hole.",
-	"Outhole and trough (33, 34, 28, 29), the shooter (9), the kicksave (8) and the castle's motor relay (25): the table has virtual objects or the moved part. "
+	"flipper area. 19-28 are on the lightstrip. The manual counts 15 lamps on the playboard, one on the upper playboard and ten on the lightstrip, while the table has eighteen and ten.",
+	"The kicking rubbers' switches (13, 14): each has two contacts and the table one wall. Top spot target 21: the bare board has one slot for the pair of targets and the table two objects.",
+	"Top ramp opto 17, whose number the manual prints on both sides of the castle, and lower trough opto 27 under the playfield, which the table puts at the cave's hole.",
+	"Outhole and trough (33, 34, 28, 29), the shooter (9) and the kicksave (8): the table has virtual objects or the moved part, and the drawing shows none of the coils. "
 	"Two undersides with their parts legible would settle them; one was found.",
 ]
 
@@ -1374,6 +1435,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"extraction": {"fail_closed": True, "file_count": EXTRACTION_FILE_COUNT, "source_ref": VPX_EXTRACTION_SOURCE},
 		"source_hashes": {"embedded_script_sha256": EMBEDDED_SCRIPT_SHA256, "table_sha256": TABLE_SHA256},
 		"photograph_check": {"source_refs": [PHOTOGRAPH_SOURCE], **super_mario_bros_register.report(measured()[1])},
+		"drawing_check": {"source_refs": [MANUAL_SOURCE, DRAWING_SOURCE], **gts3_manual.report(drawing_seed(), drawing_check())},
 		"placement_count": sum(statuses.values()),
 		"placement_status_counts": dict(sorted(statuses.items())),
 		"resolved_input_addresses": sorted(located_inputs),
@@ -1427,6 +1489,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"- One control, the large hole in the upper right red area, was dropped from two photographs, where it missed the fit by .013. The marks of the G.I. "
 		"holes at emitters 1 and 13 miss the picture's by as much, so these two stay observed.",
 		"- All four photographs show one board. So no position outside their controls is accepted.",
+		f"- {len(report['drawing_check']['placements'])} more placements are validated on the manual's plain playfield drawing, as the section below says.",
 		"",
 		"## Measured on the bare board",
 		"",
@@ -1435,7 +1498,9 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	]
 	for name, item in check["measured"].items():
 		lines.append(f"| `{name}` | {item['x']}, {item['y']} | {item['opening']} | {item['checks']} | {item['largest_offset']} |")
-	lines += ["", "These take the place of the confirmed part they act on: " + ", ".join(f"`{coil}` ({part})" for coil, part in check["follow_a_measured_part"].items()) + ".", "", "## Explicit projections", ""]
+	lines += ["", "These take the place of the confirmed part they act on: " + ", ".join(f"`{coil}` ({part})" for coil, part in check["follow_a_measured_part"].items()) + ".", ""]
+	lines += gts3_manual.report_lines(report["drawing_check"])
+	lines += ["## Explicit projections", ""]
 	for entry in report["projections"]:
 		lines.append(f"- {'Switch' if entry['group'] == 'pinmame.input.switch' else 'Solenoid'} {entry['address']}: {entry['reason']}")
 	lines += [
@@ -1460,7 +1525,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"Every controller address is enumerated with a semantic disposition taken from the ROM's own service tests, the mechanisms are covered, "
 		"and polarity is settled for every switch by the read path, the ROM's Switch Matrix Test and the known-working script. Promotion to "
-		f"`author_ready` is refused because {len(report['unresolved'])} placements still rest on one community table's geometry, so "
+		f"`author_ready` is refused because {len(report['unresolved'])} placements still rest on one community table's geometry alone, so "
 		"`coverage.missing` is `[\"spatial_placement\"]`.",
 		"",
 	]

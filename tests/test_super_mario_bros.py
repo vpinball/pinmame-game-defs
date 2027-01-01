@@ -45,6 +45,12 @@ SWITCH_OBJECTS = {
 	10: ["Bumper1"], 11: ["Bumper3"], 12: ["Bumper2"], 13: ["LeftSlingShot"], 14: ["RightSlingShot"], 16: ["sw16a"], 21: ["sw21", "sw21a"], 26: ["sw26a"],
 	33: ["Drain"], 34: ["Slot3"],
 }
+# What the manual's playfield drawing settles.
+DRAWN = {
+	*(f"lamp.matrix-{a}.emitter" for a in (*range(1, 8), *range(90, 98))), *(f"device.{name}-kicking-rubber-coil.effect" for name in ("left", "right")),
+	"switch.matrix-36.sensor", "device.upper-upkicker-coil.effect", "device.castle-motor-relay.effect", "device.left-ramp-flasher.emitter", "device.right-ramp-flasher.emitter",
+	"device.upper-center-flashers.emitter.1", "device.upper-right-flashers.emitter.1",
+}
 LAMP_OBJECTS = {45: "l45a", 46: "l46a", 47: "l47a", 95: "L95"}
 
 
@@ -181,7 +187,7 @@ class SuperMarioBrosDefinitionTests(unittest.TestCase):
 		for address in range(13, 25):
 			pair = curator.ROM_COIL_NAMES[address].endswith("(2)")
 			physical = self.solenoids[address]["physical"]
-			self.assertEqual(2 if pair else 1, physical.get("quantity", 1), address)
+			self.assertEqual(2 if pair else 1, physical["quantity"], address)
 			self.assertEqual(address < 17, physical.get("location") == "backbox", address)
 		self.assertEqual({*range(1, 8), *range(81, 88)}, {a for a, lamp in self.lamps.items() if "strobed LED" in lamp["physical"]["notes"]})
 		self.assertNotIn("quantity", self.solenoids[31]["physical"])
@@ -272,18 +278,16 @@ class SuperMarioBrosDefinitionTests(unittest.TestCase):
 
 	def test_only_these_placements_stay_open(self) -> None:
 		for name, placement in self.placements.items():
-			self.assertEqual("validated" if name in self.confirmed else "observed", placement["provenance"]["status"], name)
+			self.assertEqual("validated" if name in self.confirmed or name in DRAWN else "observed", placement["provenance"]["status"], name)
 			if name != "device.bottom-left-flasher.emitter":
 				self.assertEqual(name in self.confirmed, curator.PHOTOGRAPH_SOURCE in placement["provenance"]["source_refs"], name)
 		self.assertEqual({
-			*(f"switch.matrix-{a}.sensor" for a in (13, 14, 17, 24, 27, 33, 34, 36, 46)), "switch.matrix-21.sensor.1", "switch.matrix-21.sensor.2",
-			*(f"lamp.matrix-{a}.emitter" for a in (*range(1, 8), *range(81, 88), *range(90, 98))),
-			*(f"device.tilt-relay-t.emitter.{n}" for n in (1, 11, 13, 14, *range(16, 29))),
-			*(f"device.{name}-kicking-rubber-coil.effect" for name in ("left", "right")), "device.kicksave.effect", "device.shooter.effect",
-			"device.upper-upkicker-coil.effect", "device.castle-motor-relay.effect", "device.ball-release.effect", "device.outhole-kicker.effect",
-			"device.left-ramp-flasher.emitter", "device.right-ramp-flasher.emitter", "device.mario-s-cave-flashers.emitter", "device.bottom-left-flasher.emitter",
-			"device.upper-left-flasher.emitter", *(f"device.{name}-flashers.emitter.{n}" for name in ("castle", "upper-center", "upper-right") for n in (1, 2)),
-		}, set(self.placements) - set(self.confirmed))
+			*(f"switch.matrix-{a}.sensor" for a in (13, 14, 17, 24, 27, 33, 34, 46)), "switch.matrix-21.sensor.1", "switch.matrix-21.sensor.2",
+			*(f"lamp.matrix-{a}.emitter" for a in range(81, 88)), *(f"device.tilt-relay-t.emitter.{n}" for n in (1, 11, 13, 14, *range(16, 29))),
+			"device.kicksave.effect", "device.shooter.effect", "device.ball-release.effect", "device.outhole-kicker.effect",
+			"device.mario-s-cave-flashers.emitter", "device.bottom-left-flasher.emitter", "device.upper-left-flasher.emitter", "device.upper-center-flashers.emitter.2", "device.upper-right-flashers.emitter.2",
+			"device.castle-flashers.emitter.1", "device.castle-flashers.emitter.2",
+		}, set(self.placements) - set(self.confirmed) - DRAWN)
 
 	def test_every_measured_part_is_enclosed_and_compared_with_its_own_object(self) -> None:
 		for name, item in self.result["positions"].items():

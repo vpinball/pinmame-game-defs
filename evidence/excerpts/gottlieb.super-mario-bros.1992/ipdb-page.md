@@ -29,7 +29,7 @@ the page, links are dropped.
 | ROMs | PinMAME Romset, Rev. 1, Rev. 2 and Rev. 3, each "Availability limited by copyright" |
 | Documentation | English Manual (Availability limited by copyright) |
 
-The page links none of the ROMs or the manual, so no service manual is retained for this machine.
+The page links none of the ROMs or the manual.
 
 The page counts two vertical up-kickers and one standup target. The ROM's Switch Matrix Test names three upkickers, LEFT, RIGHT and
 UPPER, and five spot targets, one of them a pair; the table has the same. The page does not mention a knocker.
