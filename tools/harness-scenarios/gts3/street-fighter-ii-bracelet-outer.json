@@ -1,0 +1,164 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "One game: the pop bumper starts the bracelet countdown, then the outer bracelet target 30 is hit, then the inner one 20. Starts as the run tilt does: door 6 closed, trough 31 and outhole 21 closed, two coins on chute 1, Start, the released ball on the shooter lane rollover 22 and plunged.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "attract"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "coin door 6 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 1,
+      "label": "trough switch 31 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 7,
+      "label": "outhole switch 21 closed: all balls at rest"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1, coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1, coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM releases a ball (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 31 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "outhole empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball on the shooter lane rollover 22"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 2,
+      "label": "the player plunges: shooter lane rollover 22 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "pop bumper 10 starts the countdown"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 100,
+      "settle_s": 0.4,
+      "label": "outer bracelet target 30"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the outer bracelet target, 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the outer bracelet target, 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the outer bracelet target, 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the outer bracelet target, 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the outer bracelet target, 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 100,
+      "settle_s": 0.4,
+      "label": "inner bracelet target 20"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the inner bracelet target, 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the inner bracelet target, 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the inner bracelet target, 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the inner bracelet target, 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the inner bracelet target, 5"
+    }
+  ]
+}

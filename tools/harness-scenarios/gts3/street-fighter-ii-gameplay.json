@@ -1,0 +1,628 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "One game from the initialized NVRAM with the coin door (6), the trough (31) and the outhole (21) closed. Two coins on chute 1 (0) and the credit button (4); the host answers the ball release (28) with the shooter lane rollover (22), plunges, presses both flipper buttons, pulses each target, rollover and opto, works the two top holes, both upkickers, the two car switches, the return lanes and outlanes, idles through the ball search and drains the ball to the outhole (21).",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "attract"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "coin door 6 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 1,
+      "label": "trough switch 31 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 7,
+      "label": "outhole switch 21 closed: all balls at rest"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1, coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1, coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM releases a ball (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 31 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "outhole empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball on the shooter lane rollover 22"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 2,
+      "label": "the player plunges: shooter lane rollover 22 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 143,
+      "hold_ms": 500,
+      "settle_s": 1,
+      "label": "left flipper button 143 in play",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 500,
+      "settle_s": 1,
+      "label": "right flipper button 141 in play",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 10,
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "max_pulses": 6,
+      "label": "pop bumper 10 until coil 1 is seen"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 11,
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "max_pulses": 6,
+      "label": "left kicking rubber 11 until coil 2 is seen"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 12,
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "max_pulses": 6,
+      "label": "right kicking rubber 12 until coil 3 is seen"
+    },
+    {
+      "type": "pulse",
+      "switch": 92,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "top left target 92"
+    },
+    {
+      "type": "pulse",
+      "switch": 102,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "top center target 102"
+    },
+    {
+      "type": "pulse",
+      "switch": 112,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "top right target 112"
+    },
+    {
+      "type": "pulse",
+      "switch": 93,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "center target 93"
+    },
+    {
+      "type": "pulse",
+      "switch": 103,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "center target 103"
+    },
+    {
+      "type": "pulse",
+      "switch": 113,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "center target 113"
+    },
+    {
+      "type": "pulse",
+      "switch": 94,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "right side target 94"
+    },
+    {
+      "type": "pulse",
+      "switch": 104,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "right side target 104"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "inner bracelet target 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "outer bracelet target 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 114,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "top left rollover 114"
+    },
+    {
+      "type": "pulse",
+      "switch": 115,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "top center rollover 115"
+    },
+    {
+      "type": "pulse",
+      "switch": 116,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "top right rollover 116"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "loop 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 100,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "top left ramp opto 100"
+    },
+    {
+      "type": "pulse",
+      "switch": 110,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "top right ramp opto 110"
+    },
+    {
+      "type": "pulse",
+      "switch": 91,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "left wire ramp opto 91"
+    },
+    {
+      "type": "pulse",
+      "switch": 101,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "center wire ramp opto 101"
+    },
+    {
+      "type": "pulse",
+      "switch": 111,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "right wire ramp opto 111"
+    },
+    {
+      "type": "pulse",
+      "switch": 80,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "left trough ramp opto 80"
+    },
+    {
+      "type": "pulse",
+      "switch": 90,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "right trough ramp opto 90"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the top left hole 13"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        10
+      ],
+      "timeout_s": 40,
+      "active_only": true,
+      "label": "the ROM kicks the top left hole (10)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 2,
+      "label": "top left hole 13 empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "after the top left hole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the top right hole 14"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 40,
+      "active_only": true,
+      "label": "the ROM kicks the top right hole (11)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 2,
+      "label": "top right hole 14 empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "after the top right hole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the bottom left upkicker 33"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 40,
+      "active_only": true,
+      "label": "the ROM kicks the bottom left upkicker (4)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 2,
+      "label": "bottom left upkicker 33 empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "after the bottom left upkicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 34"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "timeout_s": 40,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (5)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 34 empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "after the right upkicker"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "car hit 15"
+    },
+    {
+      "type": "pulse",
+      "switch": 81,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "car smashed opto 81"
+    },
+    {
+      "type": "pulse",
+      "switch": 105,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "left return rollover 105"
+    },
+    {
+      "type": "pulse",
+      "switch": 106,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "right return rollover 106"
+    },
+    {
+      "type": "pulse",
+      "switch": 95,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "left outlane 95"
+    },
+    {
+      "type": "pulse",
+      "switch": 96,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "right outlane 96"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 00"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 01"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 02"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 03"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 04"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 05"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 06"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 07"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 08"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 09"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 10"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 11"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 12"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 13"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 14"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 15"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 16"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 17"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 18"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 19"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 20"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 21"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 22"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 23"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 24"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball 1 on the outhole switch 21"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 60,
+      "active_only": true,
+      "label": "the ROM kicks ball 1 from the outhole into the trough (29)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball 1 leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball 1 closes the trough switch 31"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 60,
+      "active_only": true,
+      "label": "the ROM releases ball 2 (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 1,
+      "label": "trough switch 31 opens for ball 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "ball 2"
+    }
+  ]
+}

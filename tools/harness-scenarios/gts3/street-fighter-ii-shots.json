@@ -1,0 +1,417 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Ball 1: each rollover, the loop and each ramp opto once, with five seconds after each for the display.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "attract"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "coin door 6 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 1,
+      "label": "trough switch 31 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 7,
+      "label": "outhole switch 21 closed: all balls at rest"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1, coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1, coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM releases a ball (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 31 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "outhole empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball on the shooter lane rollover 22"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 2,
+      "label": "the player plunges: shooter lane rollover 22 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 114,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "top left rollover 114"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top left rollover 114, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top left rollover 114, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top left rollover 114, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top left rollover 114, second 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 115,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "top center rollover 115"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top center rollover 115, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top center rollover 115, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top center rollover 115, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top center rollover 115, second 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 116,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "top right rollover 116"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top right rollover 116, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top right rollover 116, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top right rollover 116, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top right rollover 116, second 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "loop 32"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after loop 32, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after loop 32, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after loop 32, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after loop 32, second 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 100,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "top left ramp opto 100"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top left ramp opto 100, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top left ramp opto 100, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top left ramp opto 100, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top left ramp opto 100, second 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 110,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "top right ramp opto 110"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top right ramp opto 110, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top right ramp opto 110, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top right ramp opto 110, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top right ramp opto 110, second 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 91,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "left wire ramp opto 91"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after left wire ramp opto 91, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after left wire ramp opto 91, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after left wire ramp opto 91, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after left wire ramp opto 91, second 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 101,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "center wire ramp opto 101"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after center wire ramp opto 101, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after center wire ramp opto 101, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after center wire ramp opto 101, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after center wire ramp opto 101, second 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 111,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "right wire ramp opto 111"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after right wire ramp opto 111, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after right wire ramp opto 111, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after right wire ramp opto 111, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after right wire ramp opto 111, second 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 80,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "left trough ramp opto 80"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after left trough ramp opto 80, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after left trough ramp opto 80, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after left trough ramp opto 80, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after left trough ramp opto 80, second 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 90,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "right trough ramp opto 90"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after right trough ramp opto 90, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after right trough ramp opto 90, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after right trough ramp opto 90, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after right trough ramp opto 90, second 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 92,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "top left target 92"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top left target 92, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top left target 92, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top left target 92, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after top left target 92, second 4"
+    }
+  ]
+}

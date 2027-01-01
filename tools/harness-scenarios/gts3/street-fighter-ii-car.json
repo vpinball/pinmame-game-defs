@@ -1,0 +1,242 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Ball 1: E. Honda defeated in the bottom left upkicker (33), Car Crunch chosen with the right flipper button, the car hit (15) and smashed (81) before the ROM kicks the ball (4).",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "attract"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "coin door 6 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 1,
+      "label": "trough switch 31 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 7,
+      "label": "outhole switch 21 closed: all balls at rest"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1, coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1, coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM releases a ball (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 31 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "outhole empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball on the shooter lane rollover 22"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 2,
+      "label": "the player plunges: shooter lane rollover 22 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball in the bottom left upkicker 33"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "E. Honda defeated, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "E. Honda defeated, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "E. Honda defeated, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "E. Honda defeated, second 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "E. Honda defeated, second 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 200,
+      "settle_s": 0.8,
+      "label": "right flipper button 141 chooses Car Crunch"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "Car Crunch, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "Car Crunch, second 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "right flipper button 141 in the car crunch",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 60,
+      "settle_s": 0.5,
+      "label": "car hit 15, hit 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 60,
+      "settle_s": 0.5,
+      "label": "car hit 15, hit 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 60,
+      "settle_s": 0.5,
+      "label": "car hit 15, hit 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 60,
+      "settle_s": 0.5,
+      "label": "car hit 15, hit 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 81,
+      "hold_ms": 60,
+      "settle_s": 1,
+      "label": "car smashed opto 81"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "car smashed, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "car smashed, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "car smashed, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "car smashed, second 4"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM kicks the bottom left upkicker (4)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 2,
+      "label": "bottom left upkicker 33 empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the car crunch, second 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the car crunch, second 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the car crunch, second 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the car crunch, second 4"
+    }
+  ]
+}

@@ -778,7 +778,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# The Amazing Spider-Man moved from partial to author_ready.
 		# Six Million Dollar Man moved from partial to author_ready.
 		# So did Laser War (Data East).
-		self.assertEqual(677, report["missing_requirement_counts"]["spatial_placement"])
+		# Street Fighter II: the imported partial did not list it, the curated record does, adding one.
+		self.assertEqual(678, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
