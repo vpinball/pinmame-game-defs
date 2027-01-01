@@ -1,0 +1,598 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "One game from the initialized NVRAM with the trough closed (34). Two coins on chute 1 (0) and Start (4); the host answers the ball release with the shooter lane rollover (25), presses both flipper buttons, pulses each pop bumper and kicking rubber, each spot and BOWL target, drops the four drop targets, works the panic button pair, the rollunder, the ramp and scoop optos, the ski lift rollover, the upkicker and the lane rollovers, idles through the ball search and drains the ball to the outhole (24).",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1,
+      "label": "trough switch 34 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 7,
+      "label": "outhole switch 24 closed: all balls at rest"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM kicks the outhole ball into the trough (29)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 1,
+      "label": "outhole empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball on the shooter lane rollover 25"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 143,
+      "hold_ms": 500,
+      "settle_s": 1,
+      "label": "left flipper button 143 in play",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 500,
+      "settle_s": 1,
+      "label": "right flipper button 141 in play",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "top pop bumper 10 pulse 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "top pop bumper 10 pulse 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "top pop bumper 10 pulse 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "center pop bumper 11 pulse 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "center pop bumper 11 pulse 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "center pop bumper 11 pulse 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "bottom pop bumper 12 pulse 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "bottom pop bumper 12 pulse 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "bottom pop bumper 12 pulse 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "left kicking rubber 13 pulse 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "left kicking rubber 13 pulse 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "left kicking rubber 13 pulse 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "right kicking rubber 14 pulse 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "right kicking rubber 14 pulse 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "right kicking rubber 14 pulse 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "top right kicking rubber 15 pulse 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "top right kicking rubber 15 pulse 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 100,
+      "settle_s": 0.7,
+      "label": "top right kicking rubber 15 pulse 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "spot target M 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "spot target O 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "spot target G 36"
+    },
+    {
+      "type": "pulse",
+      "switch": 105,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "spot target L 105"
+    },
+    {
+      "type": "pulse",
+      "switch": 115,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "spot target U 115"
+    },
+    {
+      "type": "pulse",
+      "switch": 92,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "BOWL target B 92"
+    },
+    {
+      "type": "pulse",
+      "switch": 93,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "BOWL target O 93"
+    },
+    {
+      "type": "pulse",
+      "switch": 94,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "BOWL target W 94"
+    },
+    {
+      "type": "pulse",
+      "switch": 95,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "BOWL target L 95"
+    },
+    {
+      "type": "set_switch",
+      "switch": 7,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "drop target 7 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "drop target 17 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "drop target 27 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "drop target 37 falls"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "all four drop targets down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 7,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 7 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 17 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 27 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 37 raised"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "outer panic button target 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "inner panic button rollover 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 85,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "rollunder 85"
+    },
+    {
+      "type": "pulse",
+      "switch": 100,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "right ramp opto 100"
+    },
+    {
+      "type": "pulse",
+      "switch": 80,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "left scoop opto 80"
+    },
+    {
+      "type": "set_switch",
+      "switch": 104,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball on the ski lift rollover 104"
+    },
+    {
+      "type": "set_switch",
+      "switch": 104,
+      "state": 0,
+      "settle_s": 6,
+      "label": "ball leaves the ski lift rollover 104"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball in the upkicker 35"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 3,
+      "label": "upkicker 35 empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 102,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "left outlane rollover 102"
+    },
+    {
+      "type": "pulse",
+      "switch": 103,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "right outlane rollover 103"
+    },
+    {
+      "type": "pulse",
+      "switch": 112,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "left return rollover 112"
+    },
+    {
+      "type": "pulse",
+      "switch": 113,
+      "hold_ms": 100,
+      "settle_s": 1.2,
+      "label": "right return rollover 113"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 00"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 01"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 02"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 03"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 04"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 05"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 06"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 07"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 08"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 09"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 10"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 11"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 12"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 13"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 14"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 15"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 16"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 17"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 18"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 19"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 20"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 21"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 22"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 23"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 24"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 25"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 26"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 27"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 28"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "idle 29"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball 1 on the outhole switch 24"
+    },
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "ball 1 rests on the outhole switch"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "bonus and ball 2"
+    }
+  ]
+}

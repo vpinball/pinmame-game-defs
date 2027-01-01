@@ -1,0 +1,476 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "One game from the initialized NVRAM: a ball at the ski lift rollover (104), a ball at the starting gate opto (110), the slalom with both flipper buttons and three slalom rollovers, two rounds of the four drop targets, and a second ball on the ski lift rollover.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1,
+      "label": "trough switch 34 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 7,
+      "label": "outhole switch 24 closed: all balls at rest"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM kicks the outhole ball into the trough (29)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 1,
+      "label": "outhole empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball on the shooter lane rollover 25"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball plunged"
+    },
+    {
+      "type": "set_switch",
+      "switch": 104,
+      "state": 1,
+      "settle_s": 1,
+      "label": "first ball on the ski lift rollover 104"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 closed 00"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 closed 01"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 closed 02"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 closed 03"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 closed 04"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 closed 05"
+    },
+    {
+      "type": "set_switch",
+      "switch": 104,
+      "state": 0,
+      "settle_s": 1,
+      "label": "rollover 104 opens"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 open 00"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 open 01"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 open 02"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 open 03"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 open 04"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 open 05"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 open 06"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 open 07"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 open 08"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "104 open 09"
+    },
+    {
+      "type": "set_switch",
+      "switch": 110,
+      "state": 1,
+      "settle_s": 2,
+      "label": "ball at the starting gate opto 110"
+    },
+    {
+      "type": "set_switch",
+      "switch": 110,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball released from the starting gate"
+    },
+    {
+      "type": "pulse",
+      "switch": 143,
+      "hold_ms": 600,
+      "settle_s": 0.5,
+      "label": "left flipper button 143 with a ball on the slalom 1",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 600,
+      "settle_s": 0.5,
+      "label": "right flipper button 141 with a ball on the slalom 1",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 143,
+      "hold_ms": 600,
+      "settle_s": 0.5,
+      "label": "left flipper button 143 with a ball on the slalom 2",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 600,
+      "settle_s": 0.5,
+      "label": "right flipper button 141 with a ball on the slalom 2",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "top left slalom rollover 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "center right slalom rollover 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "bottom left slalom rollover 22"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "ball leaves the slalom"
+    },
+    {
+      "type": "set_switch",
+      "switch": 7,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop target 7 falls, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop target 17 falls, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop target 27 falls, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop target 37 falls, round 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "drop targets down, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 7,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 7 raised, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 17 raised, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 27 raised, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 37 raised, round 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after the reset, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 7,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop target 7 falls, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop target 17 falls, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop target 27 falls, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop target 37 falls, round 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "drop targets down, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 7,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 7 raised, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 17 raised, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 27 raised, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 37 raised, round 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after the reset, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 104,
+      "state": 1,
+      "settle_s": 1,
+      "label": "second ball on the ski lift rollover 104"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "locked ball 00"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "locked ball 01"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "locked ball 02"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "locked ball 03"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "locked ball 04"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "locked ball 05"
+    },
+    {
+      "type": "set_switch",
+      "switch": 104,
+      "state": 0,
+      "settle_s": 1,
+      "label": "rollover 104 opens: ball on the belt"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the lock 00"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the lock 01"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the lock 02"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the lock 03"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the lock 04"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the lock 05"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the lock 06"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the lock 07"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the lock 08"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the lock 09"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the lock 10"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the lock 11"
+    }
+  ]
+}

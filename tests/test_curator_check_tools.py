@@ -172,7 +172,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Bobby Orr's Power Play now has a game-specific manual/table/photo/runtime seed.
 		# Dolly Parton now has a game-specific manual/table/photo/runtime seed.
 		# Genie now has a game-specific chart/sheet/table/photo/runtime seed.
-		self.assertEqual(556, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# Wipe Out now has a game-specific table/photo/runtime seed.
+		self.assertEqual(555, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -226,7 +227,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Bobby Orr's Power Play likewise replaces its promotion identity-only marker.
 		# Dolly Parton likewise replaces its promotion identity-only marker.
 		# Genie likewise replaces its promotion identity-only marker.
-		self.assertEqual(556, int(output.split("check OK: ")[1].split(" ")[0]))
+		# Wipe Out likewise replaces its promotion identity-only marker.
+		self.assertEqual(555, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:

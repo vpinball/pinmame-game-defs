@@ -1,0 +1,175 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "One game from the initialized NVRAM: the right ramp opto (100), a ball held at the starting gate opto (110), the slalom with both flipper buttons and three of its rollovers, and the starting gate opto closed again for twelve seconds.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1,
+      "label": "trough switch 34 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 7,
+      "label": "outhole switch 24 closed: all balls at rest"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM kicks the outhole ball into the trough (29)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 1,
+      "label": "outhole empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball on the shooter lane rollover 25"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 100,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "right ramp opto 100"
+    },
+    {
+      "type": "set_switch",
+      "switch": 110,
+      "state": 1,
+      "settle_s": 4,
+      "label": "ball stops at the starting gate: opto 110 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 110,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball leaves the starting gate"
+    },
+    {
+      "type": "pulse",
+      "switch": 143,
+      "hold_ms": 600,
+      "settle_s": 0.5,
+      "label": "left flipper button 143 held with the ball on the slalom, 1",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 600,
+      "settle_s": 0.5,
+      "label": "right flipper button 141 held with the ball on the slalom, 1",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 143,
+      "hold_ms": 600,
+      "settle_s": 0.5,
+      "label": "left flipper button 143 held with the ball on the slalom, 2",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 600,
+      "settle_s": 0.5,
+      "label": "right flipper button 141 held with the ball on the slalom, 2",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "top left slalom rollover 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "center right slalom rollover 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 80,
+      "settle_s": 0.8,
+      "label": "bottom left slalom rollover 22"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "ball off the slalom"
+    },
+    {
+      "type": "pulse",
+      "switch": 143,
+      "hold_ms": 600,
+      "settle_s": 0.5,
+      "label": "left flipper button 143 after the slalom",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "set_switch",
+      "switch": 110,
+      "state": 1,
+      "settle_s": 12,
+      "label": "opto 110 closed again and held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 110,
+      "state": 0,
+      "settle_s": 3,
+      "label": "opto 110 open"
+    }
+  ]
+}

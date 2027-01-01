@@ -185,7 +185,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 179 | 1993 | Gladiators | Gottlieb | partial | 94% |
 | 180 | 1993 | Street Fighter II | Gottlieb | partial | 19% |
 | 181 | 1993 | Tee'd Off | Gottlieb | partial | 13% |
-| 182 | 1993 | Wipe Out | Gottlieb | partial | 13% |
+| 182 | 1993 | Wipe Out | Gottlieb | partial | 94% |
 | 183 | 1993 | Bushido | Inder/Spinball (Spain) | partial | 13% |
 | 184 | 1993 | Addams Family Values (Coin Dropper) (L-4) | Williams | partial | 13% |
 | 185 | 1993 | Bram Stoker's Dracula | Williams | author_ready | 100% |
