@@ -36,10 +36,8 @@ a public 1 is a closed contact or a blocked beam: write 1 when a ball is present
 contact switch and true for the six optos, whose receivers conduct while the beam is clear.
 
 Solenoids 1-32 are the driver board's outputs, 17-24 and 27 unfitted. At the pinned revision PinMAME mirrors each flipper
-coil to a power and a hold address: S9 (left) to 47/48, S10 (right) to 45/46 and S11 (upper right) to 33/34. The
-repository's Capcom controller profile still describes an older mirror table (9 to 45 only, 10 to 47), and its bsv
-flasher range (28-32) is also older than the pinned source, which types only 28 as a bulb; this record follows the pinned
-source.
+coil to a power and a hold address: S9 (left) to 47/48, S10 (right) to 45/46 and S11 (upper right) to 33/34, and types
+only 28 as a bulb.
 
 Lamps 1-64 are one 8x8 matrix; 65 and 66 are the CPU and sound board LEDs. The fixed general illumination has no PinMAME output.
 The ROM's Lamp Test and the manual's lamp matrix sheet agree on every lamp's column, row and wire colours but print

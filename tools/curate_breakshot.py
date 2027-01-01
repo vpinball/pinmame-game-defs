@@ -819,9 +819,8 @@ def source_records(callout_sha256: str) -> list[dict[str, Any]]:
 			"uri": "internal:controllers/pinmame/capcom.json",
 			"revision": "repository",
 			"locator": (
-				"Capcom switch (1-96), solenoid (1-51) and lamp address ranges and the cc_sw2m/cc_m2sw switch mapping. Its "
-				"flipper-mirror table and bsv flasher range predate the pinned revision: at 46e1a01a capcom.c mirrors 9, 10 "
-				"and 11 to 47/48, 45/46 and 33/34 and types only 28 as a bulb for bsv, which this record follows"
+				"Capcom switch (1-96), solenoid (1-51) and lamp address ranges, the cc_sw2m/cc_m2sw switch mapping, the "
+				"flipper-mirror table (9, 10 and 11 to 47/48, 45/46 and 33/34) and the bsv flasher at 28"
 			),
 			"license": "BSD-3-Clause",
 			"attribution": "PinMAME contributors",
@@ -1731,7 +1730,7 @@ def build_pool_player() -> dict[str, Any]:
 				"spatial_placement": "unknown",
 			},
 		},
-		"controller": {"platform": "pinmame.capcom", "hardware_generation": "0x0", "inversion_applied_by_emulator": True},
+		"controller": {"platform": "pinmame.capcom", "hardware_generation": "0x20000000000000", "inversion_applied_by_emulator": True},
 		"drivers": drivers(tuple(POOL_PLAYER_DRIVER_COMPATIBILITY), POOL_PLAYER_DRIVER_COMPATIBILITY),
 		"inputs": [],
 		"outputs": [],
@@ -1766,7 +1765,7 @@ def build() -> dict[str, Any]:
 			"playfield": {"width": 952.0, "height": 2162.0, "units": "vpx", "provenance": provenance(VPX_TABLE_SOURCE)},
 		},
 		"coverage": {},
-		"controller": {"platform": "pinmame.capcom", "hardware_generation": "0x0", "inversion_applied_by_emulator": True},
+		"controller": {"platform": "pinmame.capcom", "hardware_generation": "0x20000000000000", "inversion_applied_by_emulator": True},
 		"drivers": drivers(),
 		"inputs": input_devices(),
 		"outputs": solenoid_outputs() + lamp_outputs(),
@@ -2038,10 +2037,8 @@ a public 1 is a closed contact or a blocked beam: write 1 when a ball is present
 contact switch and true for the six optos, whose receivers conduct while the beam is clear.
 
 Solenoids 1-32 are the driver board's outputs, 17-24 and 27 unfitted. At the pinned revision PinMAME mirrors each flipper
-coil to a power and a hold address: S9 (left) to 47/48, S10 (right) to 45/46 and S11 (upper right) to 33/34. The
-repository's Capcom controller profile still describes an older mirror table (9 to 45 only, 10 to 47), and its bsv
-flasher range (28-32) is also older than the pinned source, which types only 28 as a bulb; this record follows the pinned
-source.
+coil to a power and a hold address: S9 (left) to 47/48, S10 (right) to 45/46 and S11 (upper right) to 33/34, and types
+only 28 as a bulb.
 
 Lamps 1-64 are one 8x8 matrix; 65 and 66 are the CPU and sound board LEDs. The fixed general illumination has no PinMAME output.
 The ROM's Lamp Test and the manual's lamp matrix sheet agree on every lamp's column, row and wire colours but print

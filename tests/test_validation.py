@@ -441,16 +441,43 @@ class RepositoryValidationTests(unittest.TestCase):
 		profile = load_json(ROOT / "controllers" / "pinmame" / "capcom.json")
 		notes = next(group["notes"] for group in profile["groups"] if group["id"] == "pinmame.output.solenoid")
 		for table_row in (
-			"| `abv` | Airborne | `20-27` |",
+			"| `abv` | Airborne | `20-28` |",
 			"| `bbb` | Big Bang Bar | `21-26` |",
-			"| `bsv` | Breakshot | `28-32` |",
+			"| `bsv` | Breakshot and Pool Player | `28` |",
 			"| `ffv` | Flipper Football | `28-32` |",
 			"| `kpb` | Kingpin | `18-19`, `21-31` |",
-			"| `pmv` | Pinball Magic | `21-31` |",
+			"| `pmv` | Pinball Magic | `21-32` |",
 		):
 			self.assertIn(table_row, notes)
-		self.assertIn("alternative plunger range at `27-31`", notes)
+		self.assertIn("comments out a plunger flasher at 27", notes)
 		self.assertIn("Kingpin's two ranges are explicitly provisional", notes)
+
+	def test_capcom_flipper_mirrors_match_pinned_source(self) -> None:
+		profile = load_json(ROOT / "controllers" / "pinmame" / "capcom.json")
+		self.assertEqual("46e1a01a0f73dc5ce163d98db1ae435883ecc450", profile["sources"][0]["revision"])
+		notes = next(group["notes"] for group in profile["groups"] if group["id"] == "pinmame.output.solenoid")
+		for table_row in (
+			"| 9, left flipper | 47, 48 | `sLLFlipPow`, `sLLFlip` | all |",
+			"| 10, right flipper | 45, 46 | `sLRFlipPow`, `sLRFlip` | all |",
+			"| 11, upper right flipper | 33, 34 | `sURFlipPow`, `sURFlip` | Breakshot, Pool Player, Big Bang Bar |",
+			"| 11, upper left flipper | 35, 36 | `sULFlipPow`, `sULFlip` | Flipper Football |",
+			"| 12, upper right flipper | 33, 34 | `sURFlipPow`, `sURFlip` | Flipper Football |",
+		):
+			self.assertIn(table_row, notes)
+		# The curated records follow the same table.
+		for path, mirrors in (
+			("author-ready/capcom/big-bang-bar-1996.json", {33, 34, 45, 46, 47, 48}),
+			("author-ready/capcom/breakshot-1996.json", {33, 34, 45, 46, 47, 48}),
+			("partial/capcom/kingpin-1996.json", {45, 46, 47, 48}),
+		):
+			definition = load_json(ROOT / "machines" / path)
+			self.assertEqual("0x20000000000000", definition["controller"]["hardware_generation"], path)
+			used = {
+				device["binding"]["device"]
+				for device in definition["outputs"]
+				if device["binding"]["group"] == "pinmame.output.solenoid" and 33 <= device["binding"]["device"] <= 50 and device["availability"] == "used"
+			}
+			self.assertEqual(mirrors, used, path)
 
 	def test_capcom_breakshot_switch_exception_is_documented(self) -> None:
 		profile = load_json(ROOT / "controllers" / "pinmame" / "capcom.json")

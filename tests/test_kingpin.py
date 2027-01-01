@@ -317,7 +317,7 @@ class KingpinDefinitionTest(unittest.TestCase):
 		for address in range(1, 129):
 			expected = "unused" if address in lamp_not_used else "used"
 			self.assertEqual(expected, self.device("output.lamp", address)["availability"], address)
-		for address in (34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 46, 48, 49, 50):
+		for address in (33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 49, 50):
 			self.assertEqual("unused", self.device("output.solenoid", address)["availability"], address)
 
 	def test_output_kinds_follow_the_rom(self) -> None:
@@ -326,7 +326,7 @@ class KingpinDefinitionTest(unittest.TestCase):
 		self.assertEqual("motor", self.device("output.solenoid", 12)["kind"])
 		self.assertEqual(12.0, self.device("output.solenoid", 12)["wiring"]["nominal_voltage_v"])
 		self.assertEqual("backbox", self.device("output.solenoid", 20)["physical"]["location"])
-		for address, target in ((33, 11), (35, 12), (45, 9), (47, 10)):
+		for address, target in ((45, 10), (46, 10), (47, 9), (48, 9)):
 			mirror = self.device("output.solenoid", address)
 			self.assertEqual("virtual", mirror["kind"])
 			self.assertIn(f"physical solenoid {target}", mirror["physical"]["notes"])

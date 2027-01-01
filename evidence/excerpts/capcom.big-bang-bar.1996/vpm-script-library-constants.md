@@ -40,14 +40,12 @@ Const GameOnSolenoid = 51
 
 Consequence recorded by this definition: the symbolic flipper-solenoid numbers
 are environment-owned `core.vbs` constants naming the **hold**-side synthetic
-addresses (46/48/34/36), while `src/wpc/capcom.c`'s `io_w` mirror writes only the
-**power**-side addresses (45/47/33/35, from physical solenoids 9/10/11/12) and
-never writes 46/48/34/36. Under this library revision the retained table's two
-`SolCallback(sLRFlipper/sLLFlipper)` bindings therefore receive no emulator data
-at all - a consumed-table/environment defect, not a machine fact - and the
-lower flippers animate from the table's own key handlers while the ROM drives
-its physical coils 9/10 directly. The 45/47 mirror addresses remain the only
-script-facing carriers of ROM flipper drive on this platform.
+addresses (46/48/34/36). At the pinned PinMAME revision `src/wpc/capcom.c`'s
+`io_w` copies each flipper coil to its own side's **power** and **hold**
+address: 9 (left) to 47/48, 10 (right) to 45/46 and 11 (upper right) to 33/34.
+The retained table's two `SolCallback(sLRFlipper/sLLFlipper)` bindings
+therefore receive the ROM's right and left flipper drive. (Older revisions
+wrote only the power side, and crossed the lower pair.)
 
 ## Keyboard path to the flipper-button inputs
 

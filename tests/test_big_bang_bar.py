@@ -87,17 +87,29 @@ class BigBangBarDefinitionTests(unittest.TestCase):
 		self.assertEqual("Capcom", self.definition["machine"]["manufacturer"])
 		self.assertEqual(1996, self.definition["machine"]["year"])
 		self.assertEqual("pinmame.capcom", self.definition["controller"]["platform"])
-		self.assertEqual("0x0", self.definition["controller"]["hardware_generation"])
+		self.assertEqual("0x20000000000000", self.definition["controller"]["hardware_generation"])
 		self.assertTrue(self.definition["controller"]["inversion_applied_by_emulator"])
 		self.assertEqual("complete", self.definition["knowledge"]["status"])
 		self.assertTrue(KNOWLEDGE_PATH.is_file())
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertFalse(SUPERSEDED_PARTIAL_PATH.exists(), "the superseded partial record must not remain")
 
-	def test_no_hardware_generation_bit_exists_for_capcom(self) -> None:
-		# Distinct from every WPC/System-11/Whitestar/SAM game curated so far: capcom.c's own
-		# core_tGameData literal is {0, disp, ...} -- gen is the literal zero, not a bitmask.
-		self.assertEqual("0x0", self.definition["controller"]["hardware_generation"])
+	def test_published_mirror_ids_are_stable(self) -> None:
+		# The IDs predate the pinned PinMAME revision's mirror table; each power mirror follows its flipper.
+		ids = {address: self.solenoids[address]["id"] for address in (33, 34, 35, 36, 45, 46, 47, 48)}
+		self.assertEqual(
+			{
+				33: "device.upper-right-flip-power-mirror",
+				34: "device.unused-upper-right-flip-hold-mirror",
+				35: "device.eject-hole-position-mirror-mislabeled-upper-left-flip-power",
+				36: "device.unused-upper-left-flip-hold-mirror",
+				45: "device.right-flipper-power-mirror",
+				46: "device.unused-lower-right-flip-hold-mirror",
+				47: "device.left-flipper-power-mirror",
+				48: "device.unused-lower-left-flip-hold-mirror",
+			},
+			ids,
+		)
 
 	def test_every_bbb_driver_is_claimed_exactly_once_and_is_physically_compatible(self) -> None:
 		self.assertEqual(DRIVER_IDS, {driver["id"] for driver in self.definition["drivers"]})
@@ -198,37 +210,21 @@ class BigBangBarDefinitionTests(unittest.TestCase):
 		self.assertEqual("Right Flipper", self.solenoids[10]["label"])
 		self.assertEqual("Upper Right Flipper", self.solenoids[11]["label"])
 
-	def test_flipper_mirror_addresses_bind_to_physical_correspondence(self) -> None:
-		# Address 45 (sLRFlipPow) mirrors physical 9 (Left Flipper); 47 (sLLFlipPow) mirrors
-		# physical 10 (Right Flipper) -- the opposite left/right sense from PinMAME's own
-		# constant names, per capcom.c's own admitted mirror-naming defect.
-		self.assertIn("Left Flipper", self.solenoids[45]["label"])
-		self.assertIn("Right Flipper", self.solenoids[47]["label"])
-		self.assertEqual("used", self.solenoids[45]["availability"])
-		self.assertEqual("used", self.solenoids[47]["availability"])
-		for address in (34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 46, 48, 49, 50):
+	def test_flipper_mirrors_repeat_their_own_sides_coil(self) -> None:
+		for address, (target, side) in {33: (11, "Upper Right"), 34: (11, "Upper Right"), 45: (10, "Right"), 46: (10, "Right"), 47: (9, "Left"), 48: (9, "Left")}.items():
+			device = self.solenoids[address]
+			self.assertEqual("virtual", device["kind"], address)
+			self.assertEqual("used", device["availability"], address)
+			self.assertEqual(["internal.duplicate.mirror"], device["roles"], address)
+			self.assertTrue(device["label"].startswith(f"{side} Flipper"), device["label"])
+			self.assertIn(f"copies physical solenoid {target} ", device["physical"]["notes"], address)
+			self.assertIn("any value above 0 as on", device["physical"]["notes"], address)
+		for address in (35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 49, 50):
 			self.assertEqual("unused", self.solenoids[address]["availability"], address)
 
-	def test_flipper_mirror_notes_record_the_resolved_script_library_constants(self) -> None:
-		# The former conflict's open question (the numeric sLRFlipper/sLLFlipper values) is
-		# resolved: the installed VPinMAME core.vbs defines them as the hold-side addresses
-		# 46/48, which capcom.c never writes, so the retained table's flipper callbacks are
-		# dead bindings under that library -- a consumed-table defect, not a machine fact.
-		for address, hold_address in ((45, 46), (47, 48)):
-			notes = self.solenoids[address]["physical"]["notes"]
-			self.assertIn("core.vbs", notes, address)
-			self.assertIn(f"hold address {hold_address}", notes, address)
-			self.assertNotIn("conflict.", notes, address)
-
-	def test_solenoid_35_is_a_live_eject_hole_mirror(self) -> None:
-		device = self.solenoids[35]
-		self.assertEqual("virtual", device["kind"])
-		self.assertEqual("used", device["availability"], "the mirror carries physical 12's live state, so it is a meaningful channel")
-		self.assertIn("Eject Hole", device["label"])
-		notes = device["physical"]["notes"]
-		self.assertIn("(soldata>>11)", notes)
-		self.assertIn("admitted defect", notes)
-		self.assertNotIn("conflict.", notes)
+	def test_the_script_librarys_flipper_constants_are_live_addresses(self) -> None:
+		for address, name in ((46, "sLRFlipper=46"), (48, "sLLFlipper=48")):
+			self.assertIn(name, self.solenoids[address]["physical"]["notes"])
 
 	def test_mechanism_coils_disclose_their_projections(self) -> None:
 		# The shared reset coils and the reversible alien motor are placed onto the mechanism
@@ -707,8 +703,8 @@ class BigBangBarRetainedEvidenceTests(unittest.TestCase):
 		self.assertEqual(curator.IPDB_OVERHEAD_PHOTO_SHA256, curator._file_sha256(photos / "ipdb-4001-image-6-playfield-overhead.jpg"))
 
 	def test_installed_core_vbs_constants_still_name_the_hold_side_addresses(self) -> None:
-		# The flipper-mirror resolution depends on the contributor's installed library; if the
-		# library changes its constants, the resolution text on outputs 45/47 must be revisited.
+		# The flipper-mirror notes depend on the contributor's installed library; if the
+		# library changes its constants, the text on outputs 46/48 must be revisited.
 		import curate_big_bang_bar as curator
 
 		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")

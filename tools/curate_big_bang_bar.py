@@ -25,7 +25,7 @@ SEED_PATH = ROOT / "tools/seeds/capcom/big-bang-bar-1996.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/capcom/big-bang-bar-1996.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/capcom/big-bang-bar-1996.md"
 
-PINMAME_REVISION = "4ec52ff0ac133ac251681518aed2249e19fe26eb"
+PINMAME_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
 CATALOG_SOURCE = f"pinmame.catalog.{PINMAME_REVISION[:12]}"
 CORE_SOURCE = f"pinmame.core.{PINMAME_REVISION[:12]}"
 CONTROLLER_SOURCE = "controller-profile.pinmame-capcom"
@@ -451,78 +451,80 @@ SOLENOID_DIVERTER_PLACEMENTS: dict[int, tuple[str, list[tuple[float, float]], tu
 }
 
 VIRTUAL_SOLENOID_LABELS = {
-	33: "Upper Right Flip Power Mirror", 34: "Unused Upper Right Flip Hold Mirror",
-	35: "Eject Hole Position Mirror (Mislabeled Upper Left Flip Power)",
-	36: "Unused Upper Left Flip Hold Mirror",
+	33: "Upper Right Flipper Power Mirror", 34: "Upper Right Flipper Hold Mirror",
+	35: "Unused Upper Left Flipper Power Mirror",
+	36: "Unused Upper Left Flipper Hold Mirror",
 	37: "Unused WPC-style LPDC Output 37", 38: "Unused WPC-style LPDC Output 38",
 	39: "Unused WPC-style LPDC Output 39", 40: "Unused WPC-style LPDC Output 40",
 	41: "Unused WPC-style LPDC Mirror 41", 42: "Unused WPC-style LPDC Mirror 42",
 	43: "Unused WPC-style LPDC Mirror 43", 44: "Unused WPC-style LPDC Mirror 44",
-	45: "Left Flipper Power Mirror", 46: "Unused Lower Right Flip Hold Mirror",
-	47: "Right Flipper Power Mirror", 48: "Unused Lower Left Flip Hold Mirror",
+	45: "Right Flipper Power Mirror", 46: "Right Flipper Hold Mirror",
+	47: "Left Flipper Power Mirror", 48: "Left Flipper Hold Mirror",
 	49: "Unused Platform Gap 49", 50: "Unused Platform Gap 50",
 	51: "Fast-Flips Game On/Off Diagnostic Channel",
 }
+# Published IDs never change. These were derived from the labels an older PinMAME revision called for,
+# when the lower pair was mirrored crossed and nothing reached the hold outputs; the two power mirrors
+# keep their IDs and follow their flipper to its present address.
+VIRTUAL_SOLENOID_IDS = {
+	33: "device.upper-right-flip-power-mirror",
+	34: "device.unused-upper-right-flip-hold-mirror",
+	35: "device.eject-hole-position-mirror-mislabeled-upper-left-flip-power",
+	36: "device.unused-upper-left-flip-hold-mirror",
+	46: "device.unused-lower-right-flip-hold-mirror",
+	48: "device.unused-lower-left-flip-hold-mirror",
+}
+FLIPPER_MIRRORS = {33: 11, 34: 11, 45: 10, 46: 10, 47: 9, 48: 9}
+_MIRROR_VALUE_NOTE = (
+	" Like the coil it repeats, it reports the flipper-strength setting's duty while on (n of 16 slots), "
+	"so treat any value above 0 as on."
+)
 VIRTUAL_SOLENOID_NOTES = {
 	33: (
-		"Mirror of physical solenoid 11 (Upper Right Flipper): src/wpc/capcom.c io_w case "
-		"0x20000d writes core_write_pwm_output(CORE_MODOUT_SOL0+sURFlipPow-1,1,(soldata>>10)&0x01), "
-		"a genuine flipper-to-flipper correspondence (both name the Upper Right Flipper). It "
-		"receives live data whenever address 11 does; the retained script binds no native "
-		"SolCallback for address 11 (SolCallback(11)=\"SolURFlipper\" is commented out), which "
-		"is a statement about that table's bindings, not about the address's availability."
+		"sURFlipPow (CORE_FIRSTUFLIPSOL+0): src/wpc/capcom.c io_w case 0x20000d copies physical solenoid "
+		"11 (Upper Right Flipper) here, because capgames.c declares FLIP_UR for Big Bang Bar (capFlip10)."
+		+ _MIRROR_VALUE_NOTE
 	),
-	34: "sURFlip (CORE_FIRSTUFLIPSOL+1=34, the 'hold' half of the upper-right pair); src/wpc/capcom.c io_w never writes any PWM value to this address for the cc family, so it is permanently zero regardless of what fires on address 11 or 33.",
+	34: (
+		"sURFlip (CORE_FIRSTUFLIPSOL+1): io_w copies physical solenoid 11 (Upper Right Flipper) here as "
+		"well as to 33." + _MIRROR_VALUE_NOTE
+	),
 	35: (
-		"src/wpc/capcom.c's io_w mirror code unconditionally treats physical addresses 9/10/11/12 "
-		"as the four flipper-power circuits and writes address 12's live state into sULFlipPow=35 "
-		"(core_write_pwm_output(CORE_MODOUT_SOL0+sULFlipPow-1,1,(soldata>>11)&0x01)) -- but Big "
-		"Bang Bar wires physical address 12 to Eject Hole (S12, confirmed by both the manual and "
-		"schematic sheet 7), not an upper-left flipper; this machine has no upper-left flipper "
-		"circuit anywhere in the S1-S32 table. Address 35 therefore mirrors the Eject Hole coil's "
-		"own state under PinMAME's generic 'Upper Left Flip Power' name purely as an accident of "
-		"the mirror code's fixed positional assumption, not a genuine flipper mirror. The "
-		"single write site makes the mirror relation structural: every value 35 ever publishes "
-		"is bit 11 of the same soldata word that drives physical 12. The emulator-facing name is "
-		"the driver's own admitted defect ('does not correspond to manuals or any other "
-		"reference'); the machine's wiring was never in disagreement."
+		"sULFlipPow (CORE_FIRSTUFLIPSOL+2): Big Bang Bar has no upper left flipper and capFlip10 declares "
+		"none, so MACHINE_INIT(cc) clears this mirror and the address stays zero. PinMAME builds before "
+		"251fd016 copied physical solenoid 12 here, which is the Eject Hole on this machine; the device ID "
+		"dates from then."
 	),
-	36: "sULFlip (CORE_FIRSTUFLIPSOL+3=36, the 'hold' half of the upper-left pair); never written by cc's io_w for any address in this range, permanently zero.",
+	36: "sULFlip (CORE_FIRSTUFLIPSOL+3): cleared for the same reason as 35; permanently zero.",
 	45: (
-		"sLRFlipPow (CORE_FIRSTLFLIPSOL+0=45). src/wpc/capcom.c io_w case 0x20000d mirrors "
-		"physical solenoid 9 (S9, 'L. Flipper') into this address "
-		"(core_write_pwm_output(CORE_MODOUT_SOL0+sLRFlipPow-1,1,(soldata>>8)&0x01)) -- the only "
-		"live source of data for this address. The retained script's symbolic "
-		"SolCallback(sLRFlipper)=\"SolRFlipper\" binding resolves against the installed VPinMAME "
-		"script library's own constants (core.vbs: sLRFlipper=46, sLLFlipper=48, sURFlipper=34, "
-		"sULFlipper=36 -- the library's flipper-solenoid symbols name the hold-side addresses; "
-		"see vpm-script-library-constants.md), so that binding listens on hold address 46, which "
-		"capcom.c never writes -- the retained table's flipper callbacks receive no emulator "
-		"data at all under this library revision (a consumed-table/environment defect; the "
-		"table's flippers animate from its own key handlers while the ROM drives physical 9/10 "
-		"directly). PinMAME's 'Lower RIGHT Flip Power' constant name for address 45 is the "
-		"driver's own admitted mirror-naming defect: the address carries the physical LEFT "
-		"circuit, and this definition binds it accordingly."
+		"sLRFlipPow (CORE_FIRSTLFLIPSOL+0): src/wpc/capcom.c io_w case 0x20000d copies physical solenoid 10 "
+		"(S10, 'R. Flipper') here. Builds before 0407e03b crossed the lower pair and copied solenoid 9 here "
+		"instead." + _MIRROR_VALUE_NOTE
+	),
+	46: (
+		"sLRFlip (CORE_FIRSTLFLIPSOL+1): io_w copies physical solenoid 10 (S10, 'R. Flipper') here as well "
+		"as to 45. The VPinMAME script library names this address (core.vbs: sLRFlipper=46; see "
+		"vpm-script-library-constants.md), so the retained table's SolCallback(sLRFlipper)=\"SolRFlipper\" "
+		"receives the ROM's right flipper drive from it."
+		+ _MIRROR_VALUE_NOTE
 	),
 	47: (
-		"sLLFlipPow (CORE_FIRSTLFLIPSOL+2=47). src/wpc/capcom.c io_w case 0x20000d mirrors "
-		"physical solenoid 10 (S10, 'R. Flipper') into this address "
-		"(core_write_pwm_output(CORE_MODOUT_SOL0+sLLFlipPow-1,1,(soldata>>9)&0x01)) -- the only "
-		"live source of data for this address. The retained script's symbolic "
-		"SolCallback(sLLFlipper)=\"SolLFlipper\" binding resolves against the installed VPinMAME "
-		"script library's own constants (core.vbs: sLLFlipper=48, i.e. hold address 48, which "
-		"capcom.c never writes; see vpm-script-library-constants.md), so it receives no emulator data "
-		"under this library revision. PinMAME's 'Lower LEFT Flip Power' constant name for "
-		"address 47 is the driver's own admitted mirror-naming defect: the address carries the "
-		"physical RIGHT circuit, and this definition binds it accordingly."
+		"sLLFlipPow (CORE_FIRSTLFLIPSOL+2): src/wpc/capcom.c io_w case 0x20000d copies physical solenoid 9 "
+		"(S9, 'L. Flipper') here. Builds before 0407e03b crossed the lower pair and copied solenoid 10 here "
+		"instead." + _MIRROR_VALUE_NOTE
 	),
-	37: "WPC-style LPDC output range (CORE_FIRSTUFLIPSOL..CORE_FIRSTLFLIPSOL-1=37-44); src/wpc/capcom.c's io_w only ever writes addresses 1-32 directly and never references this range at all, unlike WPC-95's genuine LPDC duplication. Permanently unused address space on every cc-family driver.",
+	48: (
+		"sLLFlip (CORE_FIRSTLFLIPSOL+3): io_w copies physical solenoid 9 (S9, 'L. Flipper') here as well as "
+		"to 47. The VPinMAME script library names this address (core.vbs: sLLFlipper=48; see "
+		"vpm-script-library-constants.md), so the retained table's SolCallback(sLLFlipper)=\"SolLFlipper\" "
+		"receives the ROM's left flipper drive from it."
+		+ _MIRROR_VALUE_NOTE
+	),
+	37: "WPC-style LPDC output range (CORE_FIRSTUFLIPSOL..CORE_FIRSTLFLIPSOL-1=37-44); src/wpc/capcom.c's io_w writes 1-32 and the flipper mirrors and never references this range, unlike WPC-95's genuine LPDC duplication. Permanently unused address space on every cc-family driver.",
 	38: "See address 37; permanently unused.", 39: "See address 37; permanently unused.",
 	40: "See address 37; permanently unused.", 41: "See address 37; permanently unused.",
 	42: "See address 37; permanently unused.", 43: "See address 37; permanently unused.",
 	44: "See address 37; permanently unused.",
-	46: "sLRFlip (CORE_FIRSTLFLIPSOL+1=46, the 'hold' half of the lower-right pair); src/wpc/capcom.c io_w never writes this address, permanently zero.",
-	48: "sLLFlip (CORE_FIRSTLFLIPSOL+3=48, the 'hold' half of the lower-left pair); never written, permanently zero.",
 	49: "CORE_FIRSTCUSTSOL-2=49; no cc-family driver references this address (the CORE_FIRSTSIMSOL=49 convention documented on other generations' profiles is not exercised by the Capcom driver, which has its own simulator-address scheme). Unused platform gap.",
 	50: "CORE_FIRSTCUSTSOL-1=50; unused platform gap immediately before the first custom-solenoid address.",
 	51: (
@@ -858,7 +860,7 @@ def source_records() -> list[dict[str, Any]]:
 				"src/wpc/capcom.c (file header hardware/lamp/switch/solenoid comment; "
 				"SWITCH_UPDATE(cc), io_r/io_w, MACHINE_INIT(cc) including the strncasecmp(gn,\"bbb\",3) "
 				"flasher-type block, cc_sw2m/cc_m2sw); src/wpc/capgames.c (capInvSw10, "
-				"#define FLIP FLIP_SWNO(5,6)+FLIP_SOL(FLIP_LL|FLIP_LR|FLIP_UR|FLIP_UL), "
+				"#define FLIP(x) FLIP_SWNO(5,6)+FLIP_SOL(x), capFlip10 FLIP(FLIP_L | FLIP_UR), "
 				"INITGAME(bbb108,...)/INITGAMEFF(bbb109,...,0x6234d)); src/wpc/core.h "
 				"(core_tGameData hw field order, CORE_FIRSTUFLIPSOL=33, CORE_FIRSTLFLIPSOL=45, "
 				"CORE_FIRSTCUSTSOL=51, sLRFlip/sLRFlipPow/sLLFlip/sLLFlipPow/sURFlip/sURFlipPow/"
@@ -867,9 +869,9 @@ def source_records() -> list[dict[str, Any]]:
 				"flipper-column handling: the keyboard-off button-bit read, the 'set switches in "
 				"matrix for non-fliptronic games' FLIP_SWL/FLIP_SWR copy into switches 5/6, and "
 				"synthetic EOS bits); src/libpinmame/libpinmame.cpp (int g_fHandleKeyboard = 0, "
-				"the LibPinMAME keyboard-handling default); src/libpinmame/libpinmame.h "
-				"(PINMAME_HARDWARE_GEN enum: no Capcom entry exists, confirmed by core_tGameData.gen "
-				"being the literal 0 in every cc-family INITGAME/INITGAMEFF expansion)"
+				"the LibPinMAME keyboard-handling default); src/wpc/gen.h and "
+				"src/libpinmame/libpinmame.h (GEN_CAPCOM = PINMAME_HARDWARE_GEN_CAPCOM = 0x20000000000000, "
+				"the gen field of every cc-family INITGAME/INITGAMEFF expansion)"
 			),
 			"license": "BSD-3-Clause",
 			"attribution": "PinMAME contributors",
@@ -1128,7 +1130,7 @@ def source_records() -> list[dict[str, Any]]:
 				'Retained embedded VPW script (289,215 bytes). Runtime and mechanism-causality '
 				'authority: Const cGameName = "bbb109", Const UseSolenoids = 2, Const UseLamps = 0, '
 				"the SolCallback table for solenoids 1-32 and 51 plus the symbolic sLRFlipper/"
-				"sLLFlipper flipper-power bindings, the Controller.Switch and vpmTimer.PulseSw switch "
+				"sLLFlipper flipper bindings, the Controller.Switch and vpmTimer.PulseSw switch "
 				"semantics for the trough/Alien/Tube-Dancer/drop-target state machines, and "
 				"LampTimer_Timer's Controller.ChangedLamps -> Lampz.state dispatch, whose "
 				"Lampz.MassAssign(N)=L<N> registrations in Sub LampzHelper are the address-to-object "
@@ -1207,11 +1209,11 @@ def source_records() -> list[dict[str, Any]]:
 				"130 ExecuteGlobal GetTextFile(\"controller.vbs\"), line 134 LoadVPM "
 				"\"01560000\", \"Capcom.VBS\", 3.10; Capcom.VBS executes core.vbs), retained from "
 				"the contributor's working installation together with Capcom.VBS (SHA-256 "
-				f"{VPM_CAPCOM_LIBRARY_SHA256}). Decisive for the flipper-mirror resolution: its "
+				f"{VPM_CAPCOM_LIBRARY_SHA256}). Its "
 				"'-- Flipper solenoids (all games)' block defines Const sLRFlipper = 46, "
-				"sLLFlipper = 48, sURFlipper = 34, sULFlipper = 36 -- hold-side synthetic "
-				"addresses src/wpc/capcom.c never writes -- so the retained table's symbolic "
-				"flipper callbacks are dead bindings under this library revision. Transcribed "
+				"sLLFlipper = 48, sURFlipper = 34, sULFlipper = 36 -- the hold-side mirrors "
+				"src/wpc/capcom.c writes beside the power-side ones -- which are the addresses "
+				"the retained table's symbolic flipper callbacks listen on. Transcribed "
 				"excerpt: evidence/excerpts/capcom.big-bang-bar.1996/vpm-script-library-constants.md."
 			),
 			"license": "NOASSERTION",
@@ -1228,7 +1230,7 @@ def source_records() -> list[dict[str, Any]]:
 						"source record)"
 					),
 					"path": "evidence/excerpts/capcom.big-bang-bar.1996/vpm-script-library-constants.md",
-					"sha256": "e1243a83e17554eb26b22fc9f4db97ed62b9b45147e945f39dfa7c5ef971f0a8",
+					"sha256": "182633beb16cc68f3db818fce35b2b71b56ad412bf00e2d8d1567e2b0a357d80",
 					"method": "manual",
 					"transcribed_by": "curator, read from the installed library files",
 					"reviewed": True,
@@ -1442,12 +1444,12 @@ def input_devices() -> list[dict[str, Any]]:
 				"notes": (
 					"Addresses 81-88 are PinMAME's flipper column (internal 'col 11', "
 					"CORE_FLIPPERSWCOL=11, src/wpc/core.h; public 81 + row by cc_m2sw). This record "
-					"covers 81, 83 and 85-88. bbb's hw.flippers (FLIP_SWNO(5,6)+FLIP_SOL(FLIP_LL|FLIP_LR"
-					"|FLIP_UR|FLIP_UL)) implies FLIP_EOS for all four positions, so core_updateSw's "
-					"end-of-stroke model overwrites the EOS bits 81, 83, 85 and 87 every frame; it "
-					"declares no FLIP_SW(FLIP_U), so the upper-button bits 86 and 88 lie outside "
-					"locals.flipMask: core_updateSw leaves a host write there unchanged and acts on "
-					"neither. No Capcom circuit is behind any of these six bits and the ROM never "
+					"covers 81, 83 and 85-88. bbb's hw.flippers (capFlip10: FLIP_SWNO(5,6)+FLIP_SOL(FLIP_L|FLIP_UR)) "
+					"implies FLIP_EOS for the three flippers it declares, so core_updateSw's end-of-stroke model "
+					"overwrites the EOS bits 81 (right), 83 (left) and 85 (upper right) every frame from the "
+					"mirrored hold outputs 46, 48 and 34. It declares no FLIP_SW(FLIP_U) and no upper left flipper, "
+					"so 86, 87 and 88 lie outside locals.flipMask: core_updateSw leaves a host write there "
+					"unchanged and acts on none of them. No Capcom circuit is behind any of these six bits and the ROM never "
 					"reads the column; only two physical flipper buttons "
 					"exist (cabinet switches 5 and 6). The two lower-flipper button bits are recorded "
 					"separately at 82 and 84, because PinMAME copies them into the ROM-read "
@@ -1551,13 +1553,17 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				"printed page-82 diagram)."
 			)
 		if address in (9, 10, 11):
-			notes += (
-				" The physical flipper coil. The retained script's native SolCallback is "
-				"commented out and its symbolic flipper bindings resolve to never-written "
-				"hold-side mirror addresses under the installed VPinMAME script library (see "
-				"output 45/47), so the ROM drives this coil while the retained table animates "
-				"the bat from its own key handlers."
-			)
+			mirrors = {9: "47/48", 10: "45/46", 11: "33/34"}[address]
+			notes += f" The physical flipper coil, repeated by PinMAME at {mirrors}. The retained script's native SolCallback is commented out"
+			if address == 11:
+				notes += "; its SolRFlipper moves the upper right bat together with the right one."
+			else:
+				notes += (
+					"; its symbolic flipper binding listens on the hold mirror "
+					+ {9: "48", 10: "46"}[address]
+					+ ". With UseSolenoids = 2 the script library also calls the same routine straight from the "
+					"flipper key while output 51 is on, and hands over to the ROM's drive about 100 ms later."
+				)
 		if address in (4, 5):
 			notes += (
 				" The physical slingshot coil (CL00109, callout 4/5 on the manual's printed "
@@ -1623,9 +1629,9 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		items.append(_device(identifier, label, kind, "pinmame.output.solenoid", address, "used", refs, **extra))
 
 	for address, label in VIRTUAL_SOLENOID_LABELS.items():
-		identifier = output_id(label)
-		availability = "used" if address in (33, 35, 45, 47, 51) else "unused"
-		roles = ["internal.duplicate.mirror"] if address in (33, 35, 45, 47) else ["internal.unused"]
+		identifier = VIRTUAL_SOLENOID_IDS.get(address, output_id(label))
+		availability = "used" if address in FLIPPER_MIRRORS or address == 51 else "unused"
+		roles = ["internal.duplicate.mirror"] if address in FLIPPER_MIRRORS else ["internal.unused"]
 		if address == 51:
 			roles = ["internal.diagnostic"]
 		extra: dict[str, Any] = {
@@ -1645,7 +1651,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				"pinmame.output.solenoid",
 				address,
 				availability,
-				(CORE_SOURCE, VPX_SCRIPT_SOURCE) if address in (35, 45, 47, 51) else (CORE_SOURCE,),
+				(CORE_SOURCE, VPX_SCRIPT_SOURCE, VPM_LIBRARY_SOURCE) if address in (46, 48) else (CORE_SOURCE, VPX_SCRIPT_SOURCE) if address == 51 else (CORE_SOURCE,),
 				**extra,
 			)
 		)
@@ -1948,17 +1954,12 @@ def conflicts() -> list[dict[str, Any]]:
 	been resolved by evidence obtained within the retained document set and the
 	contributor's own working installation, so the promoted definition carries none:
 
-	1. conflict.flipper-mirror-address-left-right-naming -- the symbolic
-	   sLRFlipper/sLLFlipper values are environment-owned core.vbs constants naming the
-	   hold-side addresses (46/48/34/36), which capcom.c never writes; the retained
-	   table's flipper callbacks are dead bindings under that library (a
-	   consumed-table defect recorded on outputs 45/47), while the machine-level
-	   45->S9-Left / 47->S10-Right mirror binding was always consistent across
-	   capcom.c, the manual and schematic sheet 7.
-	2. conflict.solenoid-35-eject-hole-mirror-mislabeled -- capcom.c's single io_w
-	   write site makes the 35-repeats-12 mirror structural; the manual and schematic
-	   agree on the machine's wiring and the emulator-facing name is the driver's own
-	   admitted defect (recorded on output 35).
+	1. conflict.flipper-mirror-address-left-right-naming -- older PinMAME revisions mirrored
+	   the lower flipper pair crossed (9 to 45, 10 to 47) and left the hold addresses
+	   (46/48/34/36) that core.vbs names unwritten. The pinned revision mirrors each coil to
+	   its own side, power and hold: 9 to 47/48, 10 to 45/46, 11 to 33/34.
+	2. conflict.solenoid-35-eject-hole-mirror-mislabeled -- the pinned revision mirrors
+	   solenoid 12 nowhere, because Big Bang Bar declares no upper left flipper.
 	3. conflict.solenoid-22-shared-device-construction -- the Tube Lady Assembly's own
 	   parts list (printed page 109) contains no coil: item 1A is SM00221 COUPLING,
 	   SHAFT and the drive is the 1F MR00108 motor through a belt; address 22 is
@@ -2021,7 +2022,7 @@ def build() -> dict[str, Any]:
 		},
 		"controller": {
 			"platform": "pinmame.capcom",
-			"hardware_generation": "0x0",
+			"hardware_generation": "0x20000000000000",
 			"inversion_applied_by_emulator": True,
 		},
 		"drivers": drivers(),

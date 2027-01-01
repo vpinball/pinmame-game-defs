@@ -38,7 +38,9 @@ MACHINE_ID = "capcom.kingpin.1996"
 EXCERPT_DIR = ROOT / "evidence/excerpts" / MACHINE_ID
 RUNTIME_EVIDENCE_PATH = ROOT / "evidence/runtime/capcom/kingpin-service-diagnostics.json"
 
-PINMAME_REVISION = "8371478a7640f1896dcdf565aed340dc5df989ba"
+PINMAME_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
+# The revision the retained harness runs were recorded with.
+RUNTIME_REVISION = "8371478a7640f1896dcdf565aed340dc5df989ba"
 VPXTABLE_SCRIPTS_REVISION = "0c036bb61b4b4e8c778c37559f6795df8cd1521e"
 STANDALONE_SCRIPTS_REVISION = "15d112648a1b94b9f59eb8b3c335d57283653c50"
 
@@ -1162,7 +1164,7 @@ def excerpt(identifier: str, locator: str, stem: str, *, image: bool, method: st
 
 
 HARNESS_LOCATOR = (
-	f"LibPinMAME pinmame64.dll SHA-256 {LIBRARY_SHA256} built from vpinball/pinmame {PINMAME_REVISION}; "
+	f"LibPinMAME pinmame64.dll SHA-256 {LIBRARY_SHA256} built from vpinball/pinmame {RUNTIME_REVISION}; "
 	f"ROM archive kpb105.zip SHA-256 {ROM_ARCHIVE_SHA256}; fresh isolated NVRAM per run; raw run and every DMD "
 	"frame retained under review-artifacts/kingpin/harness-runs"
 )
@@ -1197,7 +1199,7 @@ def service_source(identifier: str, scenario: str, locator: str, excerpts: list[
 		"id": identifier,
 		"kind": "service_diagnostic",
 		**_runtime_uri(),
-		"revision": PINMAME_REVISION,
+		"revision": RUNTIME_REVISION,
 		"locator": _run_locator(scenario, locator),
 		"license": "NOASSERTION",
 		"attribution": "Capcom Coin-Op kpb105 service menu, executed locally with LibPinMAME",
@@ -1212,7 +1214,7 @@ def runtime_source(identifier: str, scenario: str, locator: str) -> dict[str, An
 		"id": identifier,
 		"kind": "runtime_scenario",
 		**_runtime_uri(),
-		"revision": PINMAME_REVISION,
+		"revision": RUNTIME_REVISION,
 		"locator": _run_locator(scenario, locator),
 		"license": "NOASSERTION",
 		"attribution": "Generated locally with LibPinMAME from the user-authorized ROM corpus; ROM bytes remain external",
@@ -1250,9 +1252,9 @@ def source_records() -> list[dict[str, Any]]:
 			"uri": "https://github.com/vpinball/pinmame",
 			"revision": PINMAME_REVISION,
 			"locator": (
-				"src/wpc/capgames.c:335-351 (INITGAMEFF(kpb105, 11, cc_dispDMD128x32, 3, SNDBRD_CAPCOMS, 9, 0x70d5), "
-				"capInvSw11, FLIP, ROM SHA-1s); src/wpc/capcom.c (cc_sw2m/cc_m2sw, io_w solenoid words and the 9-12 legacy "
-				"flipper mirrors, MACHINE_INIT(cc) nLamps and the strncasecmp(gn, \"kpb\", 3) flasher typing 18-19/21-31); "
+				"src/wpc/capgames.c:350-366 (INITGAMEFF(kpb105, 11, cc_dispDMD128x32, 3, SNDBRD_CAPCOMS, 9, 0x70d5), "
+				"capInvSw11, capFlip11, ROM SHA-1s); src/wpc/capcom.c (cc_sw2m/cc_m2sw, io_w solenoid words and the flipper "
+				"mirrors of 9 and 10, MACHINE_INIT(cc) nLamps and the strncasecmp(gn, \"kpb\", 3) flasher typing 18-19/21-31); "
 				"src/wpc/capcom.h (CC_COMPORTS)"
 			),
 			"license": "BSD-3-Clause",
@@ -1263,7 +1265,7 @@ def source_records() -> list[dict[str, Any]]:
 			"kind": "human_review",
 			"uri": "internal:controllers/pinmame/capcom.json",
 			"revision": "repository",
-			"locator": "Reviewed Capcom switch, solenoid (legacy flipper mirrors, Fast Flips address 51) and lamp address rules",
+			"locator": "Reviewed Capcom switch, solenoid (flipper mirrors, Fast Flips address 51) and lamp address rules",
 			"license": "BSD-3-Clause",
 			"attribution": "PinMAME contributors",
 		},
@@ -1574,8 +1576,8 @@ def input_devices() -> list[dict[str, Any]]:
 			physical={
 				"notes": (
 					"Addresses 81-88 are PinMAME's internal flipper column (CORE_FLIPPERSWCOL = 11, cc_m2sw row + 81). This record covers "
-					"81, 83 and 85-88. core_updateSw's end-of-stroke model writes the end-of-stroke bits 81, 83, 85 and 87 every frame, and "
-					"the upper-flipper button bits 86 and 88 are written back unchanged. No Capcom circuit is behind them and the ROM "
+					"81, 83 and 85-88. core_updateSw's end-of-stroke model writes the lower flippers' bits 81 and 83 every frame; 85-88 are "
+					"written back unchanged, because capFlip11 declares no upper flipper. No Capcom circuit is behind them and the ROM "
 					"never reads the column; the machine's real "
 					"end-of-stroke switches are public 33/34. The two lower-flipper button bits are recorded separately at 82 and 84, "
 					"because PinMAME copies them into the ROM-read switches 5/6."
@@ -1677,28 +1679,28 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			extra["roles"] = SOLENOID_ROLES[address]
 		refs += SOLENOID_EXTRA_REFS.get(address, [])
 		items.append(_device(solenoid_id(address), SOLENOID_LABELS[address], kind, "pinmame.output.solenoid", address, "used", tuple(refs), **extra))
-	for address, target in ((33, 11), (35, 12), (45, 9), (47, 10)):
+	for address, (target, winding) in FLIPPER_MIRRORS.items():
 		items.append(
 			_device(
 				solenoid_id(address),
-				f"Legacy Mirror of {SOLENOID_LABELS[target]}",
+				f"{winding} Mirror of {SOLENOID_LABELS[target]}",
 				"virtual",
 				"pinmame.output.solenoid",
 				address,
 				"used",
-				(SOLENOID_TEST_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE),
+				(CORE_SOURCE, CONTROLLER_SOURCE),
 				aliases=[{"namespace": "pinmame.solenoid", "value": str(address)}],
 				physical={
 					"notes": (
-						f"capcom.c's io_w mirrors physical solenoid {target} into public {address} for old DOF configurations; the "
-						f"Solenoid Test walk fired {address} together with {target}. No device of its own: consume public {target}."
-						+ (" On Kingpin the mirrored circuit is not a flipper at all, whatever PinMAME's flipper-shaped name suggests." if target in {11, 12} else "")
+						f"capcom.c's io_w mirrors physical solenoid {target} into public {address}. No device of its own: consume public "
+						f"{target}. Like the coil, it reports the flipper strength (n of 32) while on, so treat any value above 0 as on."
+						+ (f" The retained Solenoid Test walk, recorded with PinMAME {RUNTIME_REVISION[:8]}, shows {address} firing with the other flipper's coil: builds before 0407e03b crossed the pair." if address in {45, 47} else "")
 					)
 				},
 				spatial=not_applicable("virtual", CORE_SOURCE),
 			)
 		)
-	for address in (34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 46, 48, 49, 50):
+	for address in (33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 49, 50):
 		items.append(
 			_device(
 				solenoid_id(address),
@@ -1709,7 +1711,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				"unused",
 				(CORE_SOURCE, CONTROLLER_SOURCE),
 				aliases=[{"namespace": "pinmame.solenoid", "value": str(address)}],
-				physical={"notes": "No cc driver writes this public address; it stays zero."},
+				physical={"notes": UPPER_FLIPPER_MIRROR_NOTE if address in {33, 34, 35, 36} else "No cc driver writes this public address; it stays zero."},
 				spatial=not_applicable("virtual", CORE_SOURCE),
 			)
 		)
@@ -1839,11 +1841,18 @@ SWITCH_EXTRA_REFS = {
 	43: [SERVE_RUN_SOURCE],
 }
 
+# public address: (physical solenoid, winding), capcom.c MACHINE_INIT(cc) flipMirror
+FLIPPER_MIRRORS = {45: (10, "Power"), 46: (10, "Hold"), 47: (9, "Power"), 48: (9, "Hold")}
+UPPER_FLIPPER_MIRROR_NOTE = (
+	"PinMAME's upper flipper outputs. Kingpin declares no upper flipper (capFlip11), so capcom.c mirrors nothing here and the address "
+	f"stays zero. The retained Solenoid Test walk, recorded with PinMAME {RUNTIME_REVISION[:8]}, shows 33 firing with the slot eject (11) "
+	"and 35 with the slot motor (12), which builds before 251fd016 repeated there."
+)
+
 SOLENOID_EXTRA_NOTES = {
-	9: "CPU-driven flipper power (FLIP_SOL); the ROM switches between full power and hold using end-of-stroke switch 33. Also mirrored at legacy public 45.",
-	10: "CPU-driven flipper power (FLIP_SOL); the ROM switches between full power and hold using end-of-stroke switch 34. Also mirrored at legacy public 47.",
-	11: "Also mirrored at legacy public 33 by capcom.c's fixed flipper-shaped mirror, although this circuit is the slot eject.",
-	12: "The ROM's Solenoid Test draws a motor symbol and a 12 V YEL supply for this output (every other coil shows 50 V VIO). Also mirrored at legacy public 35.",
+	9: "CPU-driven flipper power (FLIP_SOL); the ROM switches between full power and hold using end-of-stroke switch 33. Mirrored at public 47 and 48.",
+	10: "CPU-driven flipper power (FLIP_SOL); the ROM switches between full power and hold using end-of-stroke switch 34. Mirrored at public 45 and 46.",
+	12: "The ROM's Solenoid Test draws a motor symbol and a 12 V YEL supply for this output (every other coil shows 50 V VIO).",
 	13: "The ROM's Solenoid Test draws this output with a different symbol from the plain coils. The retained script lineage treats each pulse as a toggle of the left-orbit gate; the physical latch behaviour is not documented.",
 	14: "The ramp-down-feedback scenario shows the ROM's software loop: with switch 47 open it drives this coil for about 1.3 s, rests about 1.0 s and repeats (9 drives in 30 s), stops once 47 closes, and resumes when 47 reopens. Whether the lift is a latch that each drive toggles (as the retained script lineage models it) or needs its drive held is not documented.",
 	18: "pinned capcom.c types 18-19 and 21-31 as #89 flashers from a VPX table because no manual was found; the ROM prints this output as a 20 V flasher. Krellan reports #67 and #906 flasher bulbs on this machine.",
@@ -2102,7 +2111,7 @@ def build() -> dict[str, Any]:
 		},
 		"controller": {
 			"platform": "pinmame.capcom",
-			"hardware_generation": "0x0",
+			"hardware_generation": "0x20000000000000",
 			"inversion_applied_by_emulator": True,
 		},
 		"drivers": drivers(),
@@ -2149,7 +2158,7 @@ the machine's own firmware plus one hands-on survey:
    (123 lamps, 46 switches, 30 coils) the menu reads. The lamp and switch conversions reproduce the
    observed public addresses (the switch column pairing follows `capcom.c`'s `io_r`); the coil byte
    order is taken from the Solenoid Test walk. The record's opto flag marks exactly the nine optos.
-3. **Pinned PinMAME** for transport: `cc_sw2m`/`cc_m2sw`, the solenoid words and legacy mirrors, the
+3. **Pinned PinMAME** for transport: `cc_sw2m`/`cc_m2sw`, the solenoid words and flipper mirrors, the
    two lamp matrices, and the `capInvSw11` opto mask.
 4. **Krellan's page** (krellan.com/pinball/kingpin). Its author checked every lamp position on a real
    machine in operator mode. The page also lists switches, solenoids, the slot-machine drum and
@@ -2191,8 +2200,9 @@ are used only as leads.
   - 18-31 are 20 V flashers;
   - 9 and 10 are the CPU-driven flippers.
 
-  PinMAME mirrors 9/10/11/12 at 45/47/33/35 for old DOF configurations. On Kingpin the 33 and 35
-  mirrors carry the slot eject and slot motor, not flippers. 51 is the Fast Flips game-on state.
+  PinMAME repeats the left flipper (9) at 47/48 and the right one (10) at 45/46; the coils and their
+  mirrors report the flipper strength while on, so treat any value above 0 as on. The retained runs
+  used an older build (8371478a) that repeated 9/10/11/12 at 45/47/33/35. 51 is the Fast Flips game-on state.
 - **Lamps:** two 8x8 matrices, 1-64 (A) and 65-128 (B); 123-125 are NOT USED per the ROM. There is no
   GI channel: every light is a matrix lamp. That includes 35 numbered "G.I." positions (G.I. 1-36
   with no 18; the matrix slot between 17 and 19 is the captive standup) and a backbox G.I. The ROM's

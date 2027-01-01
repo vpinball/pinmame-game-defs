@@ -25,7 +25,7 @@ the machine's own firmware plus one hands-on survey:
    (123 lamps, 46 switches, 30 coils) the menu reads. The lamp and switch conversions reproduce the
    observed public addresses (the switch column pairing follows `capcom.c`'s `io_r`); the coil byte
    order is taken from the Solenoid Test walk. The record's opto flag marks exactly the nine optos.
-3. **Pinned PinMAME** for transport: `cc_sw2m`/`cc_m2sw`, the solenoid words and legacy mirrors, the
+3. **Pinned PinMAME** for transport: `cc_sw2m`/`cc_m2sw`, the solenoid words and flipper mirrors, the
    two lamp matrices, and the `capInvSw11` opto mask.
 4. **Krellan's page** (krellan.com/pinball/kingpin). Its author checked every lamp position on a real
    machine in operator mode. The page also lists switches, solenoids, the slot-machine drum and
@@ -67,8 +67,9 @@ are used only as leads.
   - 18-31 are 20 V flashers;
   - 9 and 10 are the CPU-driven flippers.
 
-  PinMAME mirrors 9/10/11/12 at 45/47/33/35 for old DOF configurations. On Kingpin the 33 and 35
-  mirrors carry the slot eject and slot motor, not flippers. 51 is the Fast Flips game-on state.
+  PinMAME repeats the left flipper (9) at 47/48 and the right one (10) at 45/46; the coils and their
+  mirrors report the flipper strength while on, so treat any value above 0 as on. The retained runs
+  used an older build (8371478a) that repeated 9/10/11/12 at 45/47/33/35. 51 is the Fast Flips game-on state.
 - **Lamps:** two 8x8 matrices, 1-64 (A) and 65-128 (B); 123-125 are NOT USED per the ROM. There is no
   GI channel: every light is a matrix lamp. That includes 35 numbered "G.I." positions (G.I. 1-36
   with no 18; the matrix slot between 17 and 19 is the captive standup) and a backbox G.I. The ROM's
