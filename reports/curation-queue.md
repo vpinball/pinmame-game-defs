@@ -238,7 +238,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 232 | 1990 | Bugs Bunny's Birthday Ball | Bally | partial | 94% |
 | 233 | 1990 | Dr. Dude And His Excellent Ray | Bally | partial | 94% |
 | 234 | 1990 | Dr. Dude And His Excellent Ray (WPC) | Bally | partial | 63% |
-| 235 | 1990 | Pool Sharks | Bally | partial | 13% |
+| 235 | 1990 | Pool Sharks | Bally | author_ready | 100% |
 | 236 | 1990 | Radical! | Bally | partial | 94% |
 | 237 | 1990 | Radical! (Prototype) | Bally | partial | 88% |
 | 238 | 1990 | The Bally Game Show | Bally | partial | 94% |

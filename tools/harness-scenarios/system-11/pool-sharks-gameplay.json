@@ -1,0 +1,670 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Two credits and Start, then the 8-ball game: the plunge into the top eject hole, each switch in play, the whole rack with both drop target banks answered, the 8-ball shot and the trick shot with the diverter answered, CUE and CHALK, the shark eject hole, the extra ball lanes and the drain.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    1,
+    3,
+    10,
+    11,
+    12,
+    31,
+    33,
+    34,
+    41
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 10,
+      "label": "attract mode"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 3,
+      "channel": "solenoid",
+      "addresses": [
+        23
+      ],
+      "max_pulses": 1,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "Start raises game-on (23)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "shooter lane feeder fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "trough right switch opens as the ball leaves"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the spare ball rolls on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "and rests on the right switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "ball in the shooter lane (41)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "the ball passes the game select switch (44)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "ball in the top eject hole (34)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "active_only": true,
+      "timeout_s": 25,
+      "label": "top eject hole kicker fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball ejected"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 35 (right jet)"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 36 (left jet)"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 37 (center jet)"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 39 (left slingshot)"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 40 (right slingshot)"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 28 (C top lane)"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 300,
+      "settle_s": 1.6,
+      "label": "right flipper button"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 300,
+      "settle_s": 1.6,
+      "label": "left flipper button"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 29 (U top lane)"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 30 (E top lane)"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 38 (captive ball target)"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 25 (top chalk target)"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 26 (middle chalk target)"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 27 (bottom chalk target)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "S of SHOT falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "H of SHOT falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "O of SHOT falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 0,
+      "label": "T of SHOT falls"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 5,
+      "label": "right bank reset fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "S of SHOT is raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "H of SHOT is raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "O of SHOT is raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "T of SHOT is raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.8,
+      "label": "bank is up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "H of HOT falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "O of HOT falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0,
+      "label": "T of HOT falls"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 5,
+      "label": "left bank reset fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "H of HOT is raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "O of HOT is raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "T of HOT is raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.8,
+      "label": "bank is up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "S of SHOT falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "H of SHOT falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.7,
+      "label": "O of SHOT falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 0,
+      "label": "T of SHOT falls"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 5,
+      "label": "right bank reset fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "S of SHOT is raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "H of SHOT is raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "O of SHOT is raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "T of SHOT is raised"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.8,
+      "label": "bank is up"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        6
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "the ROM fires the diverter"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "the cam closes the diverter switch (33)"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "close 24 (enter right ramp)"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "close 42 (right return ramp)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "ball in the top eject hole (34)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "active_only": true,
+      "timeout_s": 25,
+      "label": "top eject hole kicker fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball ejected"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the trick shot"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        6
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "the ROM fires the diverter"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "the cam opens the diverter switch (33)"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 38 (captive ball target)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "ball in the shark eject hole (31)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        8
+      ],
+      "active_only": true,
+      "timeout_s": 25,
+      "label": "shark eject hole kicker fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball ejected"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "close 32 (enter left ramp)"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "close 43 (left return ramp)"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "close 24 (enter right ramp)"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "close 32 (enter left ramp)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "ball in the top eject hole (34)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "active_only": true,
+      "timeout_s": 25,
+      "label": "top eject hole kicker fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball ejected"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 13 (left drain lane)"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 14 (left return lane)"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 15 (right return lane)"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "close 16 (right drain lane)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "ball in the outhole (10)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 30,
+      "label": "outhole kicker fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball in the trough's left place"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 25,
+      "label": "shooter lane feeder fires"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "next ball"
+    }
+  ]
+}

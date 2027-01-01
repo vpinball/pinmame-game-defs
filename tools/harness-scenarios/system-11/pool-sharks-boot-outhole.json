@@ -1,0 +1,30 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Pool Sharks booted from the retained initialized NVRAM with one ball in the trough (11) and one on the outhole switch (10). The run shows which coils the ROM fires by itself.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 10,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    11,
+    10
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "observe the power-up"
+    }
+  ]
+}

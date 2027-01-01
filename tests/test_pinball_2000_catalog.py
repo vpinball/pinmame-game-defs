@@ -143,6 +143,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Mr. & Mrs. Pac-Man moved from partial to author_ready.
 		# Spy Hunter moved from partial to author_ready, and Saturn 2 was split from it as a partial record of its own.
 		# Hurricane moved from partial to author_ready.
+		# Pool Sharks moved from partial to author_ready.
 		self.assertEqual(
 			{
 				# World Poker Tour's promotion moves one more.
@@ -157,7 +158,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 				# Banzai Run moved from partial to author_ready.
 				# Teenage Mutant Ninja Turtles moved from partial to author_ready.
 				# Riverboat Gambler moved from partial to author_ready.
-				"author_ready_count": 129,
+				"author_ready_count": 130,
 				"driver_count": 2981,
 				# The A-07 prototype, split from Teenage Mutant Ninja Turtles, adds one more.
 				"game_count": 824,
@@ -168,7 +169,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 				# Genesis moved from partial to author_ready.
 				# Banzai Run moved from partial to author_ready.
 				# Riverboat Gambler moved from partial to author_ready.
-				"partial_count": 692,
+				"partial_count": 691,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
