@@ -90,9 +90,10 @@ CORPUS_REPOSITORIES = (
 # Space Invaders's curation replaces its 24 imported candidate devices from one corpus script.
 # The Amazing Spider-Man's curation replaces its 62 imported candidate devices from two corpus scripts.
 # Super Mario Bros.' curation replaces its 113 imported candidate devices from one corpus script.
-EXPECTED_ATTACHED_MACHINES = 202
-EXPECTED_ATTACHED_DEVICES = 8680
-EXPECTED_ATTACHED_SCRIPTS = 234
+# The Simpsons' (Data East 1990) curation replaces its 69 imported candidate devices from one corpus script.
+EXPECTED_ATTACHED_MACHINES = 201
+EXPECTED_ATTACHED_DEVICES = 8611
+EXPECTED_ATTACHED_SCRIPTS = 233
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:
@@ -135,6 +136,7 @@ class VpxScriptIoAttachmentTests(unittest.TestCase):
 		self.assertNotIn("gottlieb.genesis.1986", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("bally.dungeons-dragons.1987", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("gottlieb.surf-n-safari.1991", {definition["machine"]["id"] for definition in self.attached})
+		self.assertNotIn("data-east.the-simpsons.1990", {definition["machine"]["id"] for definition in self.attached})
 		self.assertEqual(EXPECTED_ATTACHED_MACHINES, len(self.attached))
 		device_count = sum(len(definition["inputs"]) + len(definition["outputs"]) for definition in self.attached)
 		self.assertEqual(EXPECTED_ATTACHED_DEVICES, device_count)

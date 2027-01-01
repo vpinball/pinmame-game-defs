@@ -1,0 +1,739 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "The Simpsons game run. Direct inputs only. Three balls are kept on the trough, lock and shooter-lane switches in the order in which the ball would close them. A switch value read back after a host write is stimulus, not ROM evidence.",
+  "watch_switches": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    28,
+    29,
+    30,
+    37,
+    82,
+    84
+  ],
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball rests on trough switch 11 (left)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball rests on trough switch 12 (center)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball rests on trough switch 13 (right)"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "attract mode with three balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left coin switch 6 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right coin switch 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "credit button, game starts"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "first ball is served"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the left trough switch opens, one ball has left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2,
+      "label": "ball rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball is plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "top lane right, switch 49"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "top lane center, switch 50"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "top lane left, switch 51"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "left turbo bumper, switch 46"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "center turbo bumper, switch 47"
+    },
+    {
+      "type": "pulse",
+      "switch": 48,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "right turbo bumper, switch 48"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "left slingshot, switch 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "right slingshot, switch 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "spinner, switch 36"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "left return lane, switch 18"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "right return lane, switch 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "chocolate target, switch 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "double chocolate target, switch 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "triple chocolate target, switch 27"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 400,
+      "settle_s": 1.0,
+      "label": "left flipper button, switch 84"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 400,
+      "settle_s": 1.0,
+      "label": "right flipper button, switch 82"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ramp entrance, switch 38"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "ramp exit, switch 39"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ramp entrance again, switch 38"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 120,
+      "settle_s": 5,
+      "label": "ramp exit again, switch 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "right bank target 1 drops, switch 41"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "right bank target 2 drops, switch 42"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "right bank target 3 drops, switch 43"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "right bank target 4 drops, switch 44"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "right bank target 5 drops, switch 45"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "right bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "right bank switch 41 opens after the reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "right bank switch 42 opens after the reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "right bank switch 43 opens after the reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "right bank switch 44 opens after the reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "right bank switch 45 opens after the reset"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "after the right bank"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 250,
+      "settle_s": 5,
+      "label": "left outlane with the laser kick lit, switch 17"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "center drop target drops, switch 33"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "center drop target drops, switch 34"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "center drop target drops, switch 35"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "center bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "center bank switch 33 opens after the reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "center bank switch 34 opens after the reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "center bank switch 35 opens after the reset"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "locks lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 6,
+      "label": "ball 1 rests in the left lock, switch 28"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the center trough switch opens, the second ball has left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2,
+      "label": "second ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 2,
+      "label": "second ball is plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 0,
+      "label": "the second ball reaches the top lane center, switch 50"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        27
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "two-ball play starts: the left lock ejects its ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 4,
+      "label": "the left lock opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "two-ball play, left return lane, switch 18"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 1,
+      "settle_s": 2,
+      "label": "two-ball play: a ball rests in the center lock, switch 29"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "two-ball play, right return lane, switch 20"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0,
+      "label": "two-ball play: the other ball rests in the right lock, switch 37"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        26
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the third ball is served"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the right trough switch opens, the third ball has left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2,
+      "label": "third ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 2,
+      "label": "third ball is plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 0,
+      "label": "the third ball reaches the top lane left, switch 51"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "three-ball play starts: the center lock lifts its ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 29,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the center lock bottom opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 0,
+      "label": "the lifted ball passes the center lock top, switch 30"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        30
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the right lock lifts its ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 5,
+      "label": "the right lock opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "center drop target drops in multiball, switch 33"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "center drop target drops in multiball, switch 34"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "center drop target drops in multiball, switch 35"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "center bank reset in multiball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "center bank switch 33 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "center bank switch 34 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "center bank switch 35 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "ramp entrance in multiball, switch 38"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 120,
+      "settle_s": 8,
+      "label": "ramp exit in multiball, switch 39"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball 1 drains onto the outhole switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball 1 leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 1,
+      "label": "ball 1 rests on trough switch 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball 2 drains onto the outhole switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball 2 leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 1,
+      "label": "ball 2 rests on trough switch 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball 3 drains onto the outhole switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball 3 leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 1,
+      "label": "ball 3 rests on trough switch 11"
+    },
+    {
+      "type": "wait",
+      "seconds": 14,
+      "label": "end-of-ball bonus and next serve"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "the left trough switch opens for ball 2 of the game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2,
+      "label": "ball 2 of the game in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball 2 of the game is plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "plumb tilt first closure, switch 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "plumb tilt second closure, switch 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 200,
+      "settle_s": 3,
+      "label": "plumb tilt third closure, switch 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 400,
+      "settle_s": 1.0,
+      "label": "left flipper button after the tilt, switch 84"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "tilted ball on the outhole switch"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "tilted ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 8,
+      "label": "tilted ball rests on trough switch 11"
+    }
+  ]
+}
