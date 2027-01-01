@@ -1,0 +1,768 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Banzai Run gameplay probe with the ball lifter played by hand: three balls in the trough, direct writes, keyboard off. The lifter switches 51 and 63 and the post switch 50 follow the ROM the way the mechanisms would; every other step changes one input. Outputs and lamps that follow are the evidence. Host readback is not.",
+  "watch_switches": [
+    25,
+    34,
+    50,
+    51,
+    63
+  ],
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "trough ball 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "trough ball 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "trough ball 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "auto up"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "post pulsed while its switch is open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 3,
+      "label": "post switch closes"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "calibration 1: lower lifter switch going down"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1.6,
+      "label": "calibration 1: lower lifter switch going up"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "calibration 1: upper lifter switch going up"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1.6,
+      "label": "calibration 1: upper lifter switch going down"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "calibration 2: lower lifter switch going down"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1.6,
+      "label": "calibration 2: lower lifter switch going up"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "calibration 2: upper lifter switch going up"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1.6,
+      "label": "calibration 2: upper lifter switch going down"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "calibration 3: lower lifter switch going down"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1.6,
+      "label": "calibration 3: lower lifter switch going up"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "calibration 3: upper lifter switch going up"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1.6,
+      "label": "calibration 3: upper lifter switch going down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        15
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "motor restarts after cycle 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "calibration 4: lower lifter switch going down"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1.6,
+      "label": "calibration 4: lower lifter switch going up"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "calibration 4: upper lifter switch going up"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1.6,
+      "label": "calibration 4: upper lifter switch going down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        15
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "motor restarts after cycle 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "calibration 5: lower lifter switch going down"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1.6,
+      "label": "calibration 5: lower lifter switch going up"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "calibration 5: upper lifter switch going up"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1.6,
+      "label": "calibration 5: upper lifter switch going down"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "calibrated, motor parked"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 0.1,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        15
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "motor runs at the start of the game"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 3,
+      "label": "start: lower switch going down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball leaves the trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 2,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "green lane 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "left yellow target"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "center yellow target"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "right yellow target"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "ball in the left eject hole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        15
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "motor lifts the ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 0.6,
+      "label": "lift: lower switch going up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the ball has left the eject hole with the carrier"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 0.1,
+      "label": "lift: upper switch going up"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "post pulsed on the upper playfield"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 2,
+      "label": "post switch opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1.2,
+      "label": "return: upper switch going down"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "return: lower switch going down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "left flipper button held on the upper playfield"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "left flipper button released on the upper playfield"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "right flipper button held on the upper playfield"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "right flipper button released on the upper playfield"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "target A"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "target B"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "target C"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "post pulsed again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 2,
+      "label": "post switch closes again"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "defeat Yellow"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "upper captive ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 64,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball in the ball popper"
+    },
+    {
+      "type": "set_switch",
+      "switch": 64,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball popper empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "cliff jump"
+    },
+    {
+      "type": "pulse",
+      "switch": 59,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "mouse hole drain"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "left jet"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "upper right jet"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "lower right jet"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "left slingshot"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "right slingshot"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "left flipper button held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "left flipper button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "right flipper button held"
+    },
+    {
+      "type": "set_switch",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "right flipper button released"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "green lane 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "green lane 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "ball in the center eject"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 1,
+      "label": "center eject empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "left yellow target"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "center yellow target"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "right yellow target"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "low red target"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "center red target"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "upper red target"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "low blue target"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "center blue target"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "upper blue target"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 5,
+      "label": "ball in the center eject again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 1,
+      "label": "center eject empty again"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "left flipper lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 2,
+      "label": "ball in the ball cannon"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 1,
+      "label": "ball cannon empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "lower captive ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "ramp low exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "left outlane"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "left outlane again"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "freestyle target 49"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "freestyle target 57"
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "freestyle target 58"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "freestyle target 42"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "plumb bob tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "playfield tilt"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 2,
+      "label": "ball in the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "ball back in the trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 4,
+      "label": "outhole empty"
+    }
+  ]
+}

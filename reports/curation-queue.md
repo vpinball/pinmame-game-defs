@@ -306,7 +306,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 300 | 1988 | Hang-On | Sonic (Spain) | partial | 6% |
 | 301 | 1988 | Slalom Code 0.3 | Stargame | partial | 6% |
 | 302 | 1988 | Space Team | Tecnoplay | partial | 13% |
-| 303 | 1988 | Banzai Run | Williams | partial | 19% |
+| 303 | 1988 | Banzai Run | Williams | author_ready | 100% |
 | 304 | 1988 | Cyclone | Williams | author_ready | 100% |
 | 305 | 1988 | Jokerz! | Williams | author_ready | 100% |
 | 306 | 1988 | Swords of Fury | Williams | author_ready | 100% |

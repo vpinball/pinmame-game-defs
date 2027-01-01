@@ -93,9 +93,10 @@ CORPUS_REPOSITORIES = (
 # The Simpsons' (Data East 1990) curation replaces its 69 imported candidate devices from one corpus script.
 # The X Files' curation replaces its 50 imported candidate devices from one corpus script.
 # Pinball Magic's curation replaces its 115 imported candidate devices from two corpus scripts.
-EXPECTED_ATTACHED_MACHINES = 199
-EXPECTED_ATTACHED_DEVICES = 8446
-EXPECTED_ATTACHED_SCRIPTS = 230
+# Banzai Run's curation replaces its 56 imported candidate devices from two corpus scripts.
+EXPECTED_ATTACHED_MACHINES = 198
+EXPECTED_ATTACHED_DEVICES = 8390
+EXPECTED_ATTACHED_SCRIPTS = 228
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:

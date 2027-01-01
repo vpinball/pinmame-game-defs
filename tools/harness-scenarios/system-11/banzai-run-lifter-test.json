@@ -1,0 +1,126 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Banzai Run LIFTER test: the Credit button (public 3) starts and stops the motor, and the display counts the lifter switches 51 and 63 in the order of the travel. The last closure is out of order on purpose.",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "stabilize initialized ROM"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "manual down"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "enter diagnostic tests"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "auto up"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "LIFTER"
+      ],
+      "max_pulses": 14,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "locate LIFTER test"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "lifter off"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "Credit: lifter on"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "cycle 1: lower lifter switch going down"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1.6,
+      "label": "cycle 1: lower lifter switch going up"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "cycle 1: upper lifter switch going up"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1.6,
+      "label": "cycle 1: upper lifter switch going down"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "cycle 2: lower lifter switch going down"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 200,
+      "settle_s": 1.6,
+      "label": "cycle 2: lower lifter switch going up"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1,
+      "label": "cycle 2: upper lifter switch going up"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 1.6,
+      "label": "cycle 2: upper lifter switch going down"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "wrong switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "Credit: lifter off"
+    }
+  ]
+}

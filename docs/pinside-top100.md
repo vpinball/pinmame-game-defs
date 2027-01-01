@@ -81,7 +81,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 125 | Pinbot | `williams.pinbot.1986` | 100% |
 | 126 | Terminator 2: Judgment Day | `williams.terminator-2-judgment-day.1991` | 100% |
 | 128 | Diner | `williams.diner.1990` | 94% |
-| 129 | Banzai Run | `williams.banzai-run.1988` | 19% |
+| 129 | Banzai Run | `williams.banzai-run.1988` | 100% |
 | 131 | Seawitch | `stern.seawitch.1980` | 100% |
 | 132 | Dirty Harry | `williams.dirty-harry.1995` | 94% |
 | 134 | Avatar | `stern.avatar-limited-edition.2010` | 88% |
