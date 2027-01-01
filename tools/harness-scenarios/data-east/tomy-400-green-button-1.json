@@ -1,0 +1,36 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "tomy_400",
+  "notes": "The Green button's input held at 1 while Black is pressed twice from a fresh state, to see which way the ROM reads the level.",
+  "watch_switches": [],
+  "initial_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6.0,
+      "label": "idle after power-up"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "Green button's input at 1"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "First Black press"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "Second Black press"
+    }
+  ]
+}

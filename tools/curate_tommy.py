@@ -2,10 +2,10 @@
 
 Side-effect free and deterministic. The printed tables are parsed from the hand-transcribed excerpts
 committed under ``evidence/excerpts/data-east.the-who-s-tommy-pinball-wizard.1994/`` (``tommy_manual``),
-the semantic naming is in ``tommy_semantics``, the normalized coordinates resolved from the retained
-recreation are in ``tools/tommy_places.json`` (``tools/build_tommy_places.py``), the ROM's own service-test
-readings are in ``tools/tommy_runtime.json`` (``tools/build_tommy_runtime_evidence.py``), and the ROM
-inventory is parsed from pinned PinMAME and embedded below. ``--regenerate`` reproduces the canonical
+the semantic naming is in ``tommy_semantics``, the placements come from ``tommy_spatial`` and its two seeds,
+the ROM's own service-test readings are in ``tools/tommy_runtime.json`` (``tools/build_tommy_runtime_evidence.py``),
+the printer port and the Green button are in ``tools/tommy_port_b.json`` (``tools/build_tommy_port_b_evidence.py``),
+and the ROM inventory is parsed from pinned PinMAME and embedded below. ``--regenerate`` reproduces the canonical
 artifacts byte-for-byte without reading any external evidence root; ``--check`` refuses drift.
 
 The definition, its pinned seed, the spatial report and the knowledge note are all generated here from
@@ -32,6 +32,7 @@ from pinmame_flipper_column import (
 )
 import tommy_manual
 import tommy_semantics as sem
+import tommy_spatial as spatial
 
 ROOT = Path(__file__).resolve().parents[1]
 KEY = "data-east.the-who-s-tommy-pinball-wizard.1994"
@@ -40,7 +41,8 @@ DEFINITION_PATH = ROOT / f"machines/partial/data-east/{SLUG}.json"
 SEED_PATH = ROOT / f"tools/seeds/data-east/{SLUG}.json"
 SPATIAL_REPORT_PATH = ROOT / f"reports/spatial/data-east/{SLUG}.json"
 KNOWLEDGE_PATH = ROOT / f"knowledge/data-east/{SLUG}.md"
-PLACES_PATH = ROOT / "tools/tommy_places.json"
+SPATIAL_REPORT_MARKDOWN_PATH = SPATIAL_REPORT_PATH.with_suffix(".md")
+PORT_B_PATH = ROOT / "tools/tommy_port_b.json"
 RUNTIME_PATH = ROOT / "tools/tommy_runtime.json"
 RUNTIME_EVIDENCE_PATH = ROOT / "evidence/runtime/data-east/the-who-s-tommy-pinball-wizard-tomy_400-service-tests.json"
 KNOWLEDGE_TEMPLATE = ROOT / "tools/tommy_knowledge.md"
@@ -61,6 +63,8 @@ SCRIPT_REF = "vpx-script.the-who-s-tommy-pinball-wizard-vpw-mod-1-2-1"
 EXTRACTION = "vpx-extraction.the-who-s-tommy-pinball-wizard-vpw-mod-1-2-1"
 LEGACY = "legacy.game.tommy"
 RUNTIME_SRC = "runtime.the-who-s-tommy-pinball-wizard.tomy-400-service-tests"
+PORT_B_SRC = "runtime.the-who-s-tommy-pinball-wizard.port-b-and-green-button"
+PHOTOS = spatial.PHOTOS
 
 MANUAL_NAME = "Data_East_1994_The_Who_s_Tommy_Pinball_Wizard_Manual.pdf"
 MANUAL_SHA256 = "4d61131a75c9fca301ed878160b6f90448296b935f65fd62a8c9b13e390405fb"
@@ -112,13 +116,13 @@ LAMP = tommy_manual.lamp_data()
 COIL = tommy_manual.coil_data()
 PARTS = tommy_manual.assembly_data()
 LEGACY_GAME = load_json(ROOT / "games/tommy.json")
-PLACES = load_json(PLACES_PATH) if PLACES_PATH.is_file() else {"table_bounds": None, "placements": {}, "unplaced": [], "rejected": []}
 FACTS = load_json(RUNTIME_PATH)
 ROM_SWITCH = FACTS["rom_switch_names"]
 ROM_LAMP = FACTS["rom_lamp_names"]
 COIL_TEST = FACTS["coil_test"]
 CYCLE = FACTS["cycling_coils_order"]
 SERVE = FACTS["trough_serve"]
+PORT_B = load_json(PORT_B_PATH)
 
 
 def prov(status: str, refs) -> dict:
@@ -151,22 +155,6 @@ def aliases(namespace: str, address: int, legacy_kind: str | None, legacy: set[i
     return values
 
 
-def spatial_for(device_id: str, role: str, key: str, refs) -> dict | None:
-    hits = PLACES["placements"].get(key)
-    if not hits:
-        return None
-    hits = sorted(hits, key=lambda hit: (hit["x"], hit["y"]))
-    placements = []
-    for index, hit in enumerate(hits, start=1):
-        suffix = "" if len(hits) == 1 else f".{index}"
-        placements.append({
-            "id": f"{device_id}.{role}{suffix}", "role": role, "space": "playfield",
-            "x": hit["x"], "y": hit["y"], "provenance": prov("observed", refs),
-        })
-    return {"status": "observed", "placements": placements}
-
-
-PLACE_REFS = [TABLE, SCRIPT_REF, MANUAL]
 inputs: list[dict] = []
 outputs: list[dict] = []
 
@@ -267,14 +255,6 @@ for address in range(1, 65):
         entry["spatial"] = not_applicable("unused", [MANUAL])
     elif address in sem.CABINET_ROLES or address in FLIP_SWNO:
         entry["spatial"] = not_applicable("cabinet_or_service", [MANUAL, CORE_H] if address in FLIP_SWNO else [MANUAL])
-    else:
-        located = spatial_for(device_id, "sensor", f"switch.{address}", PLACE_REFS)
-        if located:
-            entry["spatial"] = located
-            if address in (28, 31):
-                entry["physical"]["notes"] += (
-                    " The coordinate is a projection onto the retained table's mirror mechanism (MirrorP); the switch has no own geometry in the table."
-                )
     inputs.append(entry)
 
 for address, suffix, label, port_label in (
@@ -288,7 +268,7 @@ for address, suffix, label, port_label in (
         "binding": {"group": "pinmame.input.switch", "device": address},
         "aliases": [{"namespace": "pinmame.switch", "value": str(address)}],
         "availability": "used",
-        "provenance": prov("validated", [S11_H, S11_C, MANUAL, RUNTIME_SRC]),
+        "provenance": prov("validated", [S11_H, S11_C, MANUAL, RUNTIME_SRC] + ([PORT_B_SRC] if address == -6 else [])),
         "physical": {"notes": (
             f"Coin-door diagnostic button, named '{port_label}' by s11.h's DE_COMPORTS, placed in switch column 0 rather than the playfield matrix. "
             "Data East defines only these two (DE_SWADVANCE -7, DE_SWUPDN -6). The manual's Game Diagnostics page names them the STEP push-button and the "
@@ -299,12 +279,14 @@ for address, suffix, label, port_label in (
                 "a contact closing to ground presents. A momentary push-button that rests released therefore rests with its contact open."
                 if address == -7 else
                 "An alternate-action push-button with two maintained positions that the manual calls FORWARD (up) and REVERSE (down) and says must be REVERSE to enter "
-                "diagnostics. The retained service runs hold it at 1 for the diagnostics walks, so public 1 is REVERSE. Unlike the Black button, s11.c hands the PIA the level "
-                "uncomplemented (pia_set_input_cb1(S11_PIA2, core_getSw(DE_SWUPDN))), and no retained page draws the coin-door switch circuit, so which position closes the "
-                "contact is not established; a two-position maintained switch also has no single rest position. Its contact polarity is left undeclared, which keeps the polarity requirement open."
+                "diagnostics. With public -6 at 0 the first two presses of the Black button open AUDITS & ADJUSTMENTS and the first audit; with it at 1 they open DIAGNOSTICS and the "
+                "service call. So public 0 is FORWARD and public 1 is REVERSE. The Cabinet Wiring Diagram (printed page 62) draws the FOR/REV contact open, as it draws every contact, and "
+                "prints no legend for its rest state. The CPU board gives it: CPU sheet 1 (printed page 69) pulls CN14-4 up and gates it with the interrupt through an LS02, so the PIA's "
+                "CB1 changes at every interrupt only while the contact is closed. s11.c changes CB1 at every interrupt only for public 0. So the contact is closed in FORWARD, with the "
+                "button up (public 0), and open in REVERSE, with it down (public 1). A consumer sets the public level and never sees the contact."
             )
         )},
-        **({"normally_closed": False} if address == -7 else {}),
+        "normally_closed": address == -6,
         "spatial": not_applicable("cabinet_or_service", [S11_H, S11_C, MANUAL]),
     })
 
@@ -353,12 +335,14 @@ inputs.append({
     "kind": "dip_switch",
     "binding": {"group": "pinmame.input.dip", "device": 0},
     "aliases": [{"namespace": "pinmame.dip", "value": "0"}],
-    "availability": "unknown",
-    "provenance": prov("observed", [S11_C]),
+    "availability": "used",
+    "provenance": prov("validated", [S11_C, MANUAL, PORT_B_SRC]),
     "physical": {"notes": (
         "s11.c declares MDRV_DIPS(1), commented '(actually a jumper)', and pia2a_r reads it as core_getDip(0) << 7 on PIA2 PA7, annotated 'PA7 (I) Jumper W7'. "
-        "This machine's manual prints a CPU jumper table (PDF page 2) for the ROM and RAM jumpers of each game but does not describe W7, so the meaning of the bit is not "
-        "stated by any retained source."
+        "The factory name is J8: the CPU Board Logic Diagram (Sheet 2, printed page 70) draws PA7, pin 9 of the 6821 at 11B, pulled up to +5 through RA19-9 (4.7K) and taken to "
+        "ground through a link labelled J8, drawn as two terminals joined by a dashed line. The same page takes that chip's port B to CN3, which PinMAME publishes as PIA2's. The "
+        "manual's CPU Jumper Table (PDF page 2) lists J8 as installed for this game. A fitted J8 reads 0, which is PinMAME's default. None of four read CPU ROMs (1.02, 3.00 Dutch, "
+        "4.00 and the 5.00 MOD) tests the bit. Leave it at 0."
     )},
     "spatial": not_applicable("dip_switch", [S11_C]),
 })
@@ -442,11 +426,6 @@ for address in range(1, 9):
         entry["spatial"] = not_applicable("unused", [MANUAL])
     elif address == 8:
         entry["spatial"] = not_applicable("cabinet_or_service", [MANUAL])
-    else:
-        located = spatial_for(entry["id"], "effect", f"solenoid.{address}", PLACE_REFS)
-        if located:
-            entry["spatial"] = located
-            entry["physical"]["notes"] += " The coordinate is the retained table's model of the mechanism this coil actuates, not a claimed winding centre."
     outputs.append(entry)
 
 # --- Outputs: drives 9-16, direct on CN-12 ------------------------------------------------------------------
@@ -476,7 +455,8 @@ DIRECT_NOTES = {
         "There is no GI channel on this platform: the general illumination is solenoid 11, the G.I. relay on the power-supply board. s11.c types it "
         "CORE_MODOUT_BULB_44_6_3V_AC_REV (a reversed 6.3 VAC #44 bulb output) for Tommy (s11.c line 1243), so a consumer shows the GI lit while solenoid 11 is off; the "
         "retained table's GIRelay (SolCallback(11), script lines 485 and 2787-2835) turns its GI lights off while the solenoid is on. The bulb table lists 92 No. 44 and "
-        "47 No. 555 bulbs without saying which are general illumination, and the lamp location page says G.I. lamps are not shown, so no quantity is claimed."
+        "47 No. 555 bulbs without saying which are general illumination, and the lamp location page says G.I. lamps are not shown, so no quantity is claimed. The Backbox Wiring "
+        "Diagram (printed page 63) takes two fused 6.3 VAC strings to the playfield, WHT/VIO from PPB J5-9 and WHT/YEL from J5-6, which also feeds the coin door."
     ),
     12: (
         "The coil table prints the control wire 'BRY-YEL' (sic); the schematic and the wiring diagram draw it 'BRN/YEL' to the 'DIVERTER 27-1500'. The retained table binds "
@@ -541,12 +521,6 @@ for address in range(9, 17):
         entry["spatial"] = not_applicable("unused", [MANUAL])
     elif address == 10:
         entry["spatial"] = not_applicable("cabinet_or_service", [MANUAL])
-    else:
-        located = spatial_for(entry["id"], "emitter" if address in (11, 15) else "effect", f"solenoid.{address}", PLACE_REFS)
-        if located:
-            entry["spatial"] = located
-            if address != 15:
-                entry["physical"]["notes"] += " The coordinate is the retained table's model of the mechanism this output drives, not a claimed winding or motor centre."
     outputs.append(entry)
 
 # --- Solenoids 17-22: the CPU-controlled auxiliary (switched) solenoids --------------------------------------
@@ -604,9 +578,6 @@ for address in range(17, 23):
             "nominal_voltage_v": 32, "voltage_type": "dc",
         },
     }
-    located = spatial_for(entry["id"], "effect", f"solenoid.{address}", PLACE_REFS)
-    if located:
-        entry["spatial"] = located
     outputs.append(entry)
 
 outputs.append({
@@ -688,14 +659,6 @@ for address in range(25, 33):
             "balloons at the upper left beside the eject, the ROM names the group 'INS X2 EJECT X2' (below), and the retained table's two lamps for 28 sit there too; the "
             "location follows the drawing and the ROM, and the table name is read as a misprint."
         )
-    located = spatial_for(entry["id"], "emitter", f"solenoid.{address}", PLACE_REFS)
-    if located:
-        entry["spatial"] = located
-        if len(located["placements"]) != on_playfield:
-            entry["physical"]["notes"] += (
-                f" The retained table models {len(located['placements'])} lit object(s) for this flasher where the manual counts {on_playfield} outside the insert; the placements "
-                "are the table's modelled domes and lenses, not a socket survey."
-            )
     outputs.append(entry)
 
 # --- 33-36: inert on this generation ------------------------------------------------------------------------------
@@ -715,7 +678,7 @@ for address in range(33, 37):
     })
 
 # --- 37-44: PIA2 port B, the CN3 printer data lines, which carry the blinder servo signals on this machine --------
-PRINTER_PINS = {0: 9, 1: 8, 2: 7, 7: 1}
+PRINTER_PINS = {0: 9, 1: 8, 2: 7, 3: 5, 4: 4, 5: 3, 6: 2, 7: 1}
 BLINDER = {
     "lines": {
         "44": {"note": (
@@ -726,10 +689,11 @@ BLINDER = {
         )},
     },
     "unobserved_note": (
-        "ROM evidence (US 4.00): the line never changed in any retained run - the service tests, the Arch Test, a game start, and Start pressed three times on Adjustment 56 "
-        "PRINTER INTERFACE ('PRESS START TO PRINT', which the manual says lets the operator print by pressing Start) - while 44 moved with the blinder. The manual draws the "
-        "servo board's CLEAR, DATA and CLOCK inputs, but the source pins of those wires are not legible on the retained scan, so which CN3 lines feed the board is not "
-        "established, and failure to observe a change does not prove that the line is unused. Its availability stays unknown."
+        "No device hangs on this line. The servo board latches one DATA bit, the blinder's (public 44); its latch has its other data inputs grounded. The wires of CN3 go to a printer "
+        "and to an auxiliary board ('DATA LINE TO PRINTER & AUX. BD'), and the manual lists no printer among the machine's parts. Four CPU ROMs (1.02, 3.00 Dutch, 4.00 and the "
+        "5.00 MOD) write the port at four places each: two at power-up, one in a printer routine that waits for an answer PinMAME never gives, and one in the interrupt routine. That "
+        "routine writes the blinder in bit 7, zeros in bits 6 to 4, and bits 3 to 0 from four RAM counters that no instruction fills. The line stayed still in the service tests, the "
+        "Arch Test, a game start, Start pressed three times on Adjustment 56 PRINTER INTERFACE, and with three coins on each of the four sets. Nothing in a recreation hangs on it."
     ),
     "servo_note": (
         "ROM evidence (US 4.00): the Arch Test drives 51 together with 44 while Start is held, and the power-up drives both once for about 0.7 s; apart from Start, no tested "
@@ -737,28 +701,27 @@ BLINDER = {
         "supplies, CLEAR, DATA and CLOCK from the CPU, with no return line."
     ),
 }
+if any(set(run["moved"]) - {44} for run in PORT_B["coin_runs"].values()) or any(len(rom["port_b_stores"]) != 4 or rom["counter_stores"] for rom in PORT_B["roms"].values()):
+    raise SystemExit("no coin may move 37-43, each ROM must store to port B at four places, and none may fill a counter")
 for index, address in enumerate(range(37, 45)):
-    pin = PRINTER_PINS.get(index)
-    pin_text = (
-        f"CN3 pin {pin}" if pin is not None else
-        "a CN3 pin the comment elides: it states pins 9, 8 and 7 for bits 0-2 and pin 1 for bit 7, so bits 3-6 occupy four of pins 2-6"
-    )
+    pin = PRINTER_PINS[index]
     observed = BLINDER["lines"].get(str(address))
     notes = (
         f"tommyGameData sets gameSpecific1 = S11_PRINTERLINE, so s11.c's pia2b_w publishes PIA2 port B bit {index} here as the extSol bit that core_getSol reads at 37 + {index} "
-        f"({pin_text}; the comment heads the list 'CN3 Printer Data Lines (Used by various games)' and names bit 7, CN3 pin 1, 'Blinder on Tommy'). On this machine the "
+        f"(the comment heads the list 'CN3 Printer Data Lines (Used by various games)' and names bit 7, CN3 pin 1, 'Blinder on Tommy'). CPU sheet 2 (printed page 70) takes PB{index} of the "
+        f"6821 at 11B to CN3 pin {pin}. On this machine the "
         "manual's coil chart schematic draws the Servo Motor Interface Board's seven-pin input P2 with CLEAR, DATA and CLOCK lines from the CPU board beside its supplies, and the "
         "Pinball Servo Controller text says the board latches the DATA level on a CLOCK transition into one flip-flop that sets the servo's pulse width, CLEAR resetting it. "
     )
     notes += observed["note"] if observed else BLINDER["unobserved_note"]
     outputs.append({
         "id": f"virtual.cn3-line-{address}",
-        "label": f"CN3 Printer/Servo Data Line {index}" + (f" (CN3 pin {pin})" if pin is not None else ""),
+        "label": f"CN3 Printer/Servo Data Line {index} (CN3 pin {pin})",
         "kind": "virtual",
         "binding": {"group": "pinmame.output.solenoid", "device": address},
         "aliases": [{"namespace": "pinmame.solenoid", "value": str(address)}],
-        "availability": "used" if observed else "unknown",
-        "provenance": prov("validated" if observed else "candidate", [CORE_C, S11_C, MANUAL, RUNTIME_SRC]),
+        "availability": "used" if observed else "unused",
+        "provenance": prov("validated", [CORE_C, S11_C, MANUAL, RUNTIME_SRC, PORT_B_SRC]),
         "physical": {"notes": notes},
         "spatial": not_applicable("virtual", [S11_C]),
     })
@@ -852,13 +815,6 @@ _blinder = {
         ),
     },
 }
-_located = spatial_for("servo.blinder", "effect", "solenoid.51", PLACE_REFS)
-if _located:
-    _blinder["spatial"] = _located
-    _blinder["physical"]["notes"] += (
-        " The coordinates are the mesh-bounds centres of the retained table's two blinder blades in their stored pose; the table models the blades hinged under the bottom arch "
-        "and its mesh extends past the playfield's front edge, so the placement is approximate."
-    )
 outputs.append(_blinder)
 
 # --- Lamps 1-64 ------------------------------------------------------------------------------------------------
@@ -921,10 +877,6 @@ for address in range(1, 65):
         entry["spatial"] = not_applicable("cabinet_or_service", [MANUAL])
     elif address in sem.BACKBOX_LAMPS:
         entry["spatial"] = not_applicable("cabinet_or_service", [MANUAL])
-    else:
-        located = spatial_for(entry["id"], "emitter", f"lamp.{address}", PLACE_REFS)
-        if located:
-            entry["spatial"] = located
     outputs.append(entry)
 
 # --- ROM evidence on the outputs ---------------------------------------------------------------------------------
@@ -1334,12 +1286,20 @@ EXCERPTS_MANUAL = [
     excerpt_record("coil-drivers.md", "printed pages 36-38 (PDF 40-42), Flash Lamp / Coil Tests index, the coil and flash-lamp table, Flipper Solenoids and the coil chart schematic", **CHECKED),
     excerpt_record("bulbs-and-assemblies.md", "printed pages 40 and 45 (PDF 44 and 49), Playfield - Major Assemblies and Lamp Board Layouts & Lamp Bulb Part Numbers", **CHECKED),
     excerpt_record("cabinet-and-motor-wiring.md", "printed pages 39 and 64 (PDF 43 and 71), Cabinet Parts Illustration and the motor circuits of the Playfield Coil/Flashlamp Wiring Diagram", **CHECKED),
+    excerpt_record("cpu-jumpers.md", "PDF page 2 (no printed number), CPU Jumper Table", **CHECKED),
+    excerpt_record("cpu-board-and-wiring.md", "printed pages 62, 63, 67, 69 and 70 (PDF 67-70, 78, 81-84) and PDF 113-114, coin door, CPU board inputs and port B, backbox connectors, illumination supply and the servo board's input", **CHECKED),
     excerpt_record(
         "diagnostics-and-blinder-text.md",
         "printed pages 5 and 29-31 (PDF 9 and 33-35), instruction card, Game Diagnostics, Mirror Up & Down and Arch Motor tests; PDF 113 and 115-116, Pinball Servo Controller theory and blinder adjustment",
         **{**CHECKED, "transcribed_by": "curator, drafted from an OCR pass over the renders and corrected sentence by sentence against the render"},
     ),
 ]
+
+EXCERPTS_PORT_B = [excerpt_record(
+    "port-b-and-green-button-runs.md", "Green button levels, coin runs, the stores to port B and the reads of port A",
+    **{**CHECKED, "transcribed_by": "curator, read from the retained runs and the ROM listing"},
+)]
+EXCERPTS_PHOTOS = [excerpt_record("spatial-method.md", "How the positions were measured and which part marks each device", **{**CHECKED, "transcribed_by": "curator"})]
 
 
 def pin_source(identifier: str, filename: str, locator: str) -> dict:
@@ -1365,7 +1325,7 @@ sources = [
     {
         "id": MANUAL, "kind": "manual",
         "uri": MANUAL_URL,
-        "locator": f"{MANUAL_NAME}; printed pages 5-64 and the unnumbered blinder section (PDF 9-71 and 113-117); IPDB-hosted scan of Data East Pinball, Inc.'s 1994 manual, 117 pages, image-only",
+        "locator": f"{MANUAL_NAME}; PDF page 2, printed pages 5-70 and the unnumbered blinder section (PDF 9-84 and 113-117); IPDB-hosted scan of Data East Pinball, Inc.'s 1994 manual, 117 pages, image-only",
         "sha256": MANUAL_SHA256, "original_filename": MANUAL_NAME,
         "acquired_at": "2026-10-09T15:41:00Z",
         "excerpts": EXCERPTS_MANUAL,
@@ -1389,6 +1349,26 @@ sources = [
         "locator": FACTS["source_locator"],
         "revision": REVISION, "sha256": file_sha256(RUNTIME_EVIDENCE_PATH),
         "license": "NOASSERTION", "attribution": "Primary curator; legally supplied user ROMs",
+    },
+    {
+        "id": PORT_B_SRC, "kind": "runtime_scenario",
+        "uri": "internal:" + PORT_B_PATH.relative_to(ROOT).as_posix(),
+        "locator": (
+            "LibPinMAME harness runs from fresh state directories: tomy_102, tomy_h30, tomy_400 and tomy_500 with a left, a center and a right coin; tomy_400 with public -6 at 0 and at 1 "
+            "and two presses of the Black button. Static reading of the four sets' CPU ROMs: the stores to port B, the interrupt routine and the reads of port A. The raw runs are retained "
+            f"at external:pinmame-review-artifacts/{PORT_B['retained']['directory']}, manifest {PORT_B['retained']['manifest_sha256']}."
+        ),
+        "revision": PORT_B["emulator"]["built_from_revision"], "sha256": file_sha256(PORT_B_PATH), "excerpts": EXCERPTS_PORT_B,
+        "license": "NOASSERTION", "attribution": "Primary curator; legally supplied user ROMs",
+    },
+    {
+        "id": PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/2021-tommy-resto",
+        "locator": (
+            f"external:pinmame-review-artifacts/{spatial.FOLDER.as_posix()} (digest of the folder's manifest.json; sources.json gives every picture's address): one machine's old and new "
+            "board from above and its underside during a restoration, and another machine's wired underside from an advertisement."
+        ),
+        "sha256": spatial.FOLDER_MANIFEST, "acquired_at": "2027-01-01T00:00:00Z", "excerpts": EXCERPTS_PHOTOS,
+        "license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "Pinside members; sources.json names each advertisement and post.",
     },
     {
         "id": TABLE, "kind": "vpx_table",
@@ -1434,23 +1414,19 @@ sources = [
 ]
 
 # --- Coverage ---------------------------------------------------------------------------------------------------------
-# Every requirement whose evidence is not complete, each with the device or record that keeps it open:
-# input_semantics, the W7 jumper whose meaning no retained source states;
-# output_semantics, CN3 data lines 37-43, which no retained run or legible page assigns;
-# polarity, the Green FORWARD/REVERSE button (-6);
-# spatial_placement, every placement observed from one recreation lineage; the GI emitters are not placed.
-MISSING = ["input_semantics", "output_semantics", "polarity", "spatial_placement"]
+# spatial_placement: the devices on raised parts, in the trough and on brackets that no second photograph settles; tools/tommy_spatial.py names each with its reason.
+MISSING = ["spatial_placement"]
 DIMENSIONS = {
     "catalog_identity": "validated",
     "address_enumeration": "validated",
-    "semantic_naming": "observed",
-    "physical_wiring": "observed",
+    "semantic_naming": "validated",
+    "physical_wiring": "validated",
     "mechanisms": "validated",
     "variant_coverage": "validated",
     "recreation_knowledge": "validated",
     "runtime_observation": "observed",
     "causal_exercise": "observed",
-    "spatial_placement": "observed" if PLACES["placements"] else "unknown",
+    "spatial_placement": "observed",
 }
 
 definition = {
@@ -1465,10 +1441,6 @@ definition = {
         "model_number": "500-5528-01",
         "ipdb_id": 2579,
         "opdb_id": "GR6do-MLBq4",
-        **({"playfield": {
-            "width": PLACES["table_bounds"]["width"], "height": PLACES["table_bounds"]["height"], "units": "vpx",
-            "provenance": prov("observed", [TABLE]),
-        }} if PLACES["table_bounds"] else {}),
     },
     "controller": {"platform": "pinmame.dataeast", "hardware_generation": "0x4000", "inversion_applied_by_emulator": True},
     "coverage": {"status": "partial", "dimensions": DIMENSIONS, "missing": MISSING},
@@ -1483,52 +1455,18 @@ definition = {
     "knowledge": {"path": KNOWLEDGE_PATH.relative_to(ROOT).as_posix(), "status": "complete"},
 }
 
-# --- Spatial report ------------------------------------------------------------------------------------------------------
-_placed = sum(len(d.get("spatial", {}).get("placements", [])) for d in inputs + outputs)
-_no_spatial_key = sorted(d["id"] for d in inputs + outputs if "spatial" not in d and d["availability"] in ("used", "unknown"))
-spatial_report = {
-    "format": "pinmame-spatial-blockers",
-    "version": 1,
-    "machine_id": KEY,
-    "status": "partial",
-    "coordinate_convention": (
-        "x = 0 is the left side and x = 1 the right side; y = 0 is the rear and y = 1 the apron end, normalized against the retained table's own playfield bounds "
-        f"({PLACES['table_bounds']['width']:.0f} x {PLACES['table_bounds']['height']:.0f} VPX units, asserted rather than assumed)."
-    ) if PLACES["table_bounds"] else "No coordinates are recorded yet.",
-    "placement_count": _placed,
-    "source": {"table": TABLE, "extraction": EXTRACTION, "extraction_file_count": EXTRACTION_FILE_COUNT, "extraction_manifest_sha256": EXTRACTION_MANIFEST_SHA256},
-    "blockers": [
-        {
-            "id": "single-retained-recreation",
-            "severity": "major",
-            "detail": (
-                "Exactly one known-working recreation is admitted as spatial evidence: the VPW Mod 1.2.1 of ninuzzu's table, which runs the tomy_500 MOD ROM. No second table "
-                "from an independent lineage is retained, and no placement has been checked against the factory location drawings on printed pages 33, 35 and 36, so every "
-                "placement stays `observed`."
-            ),
-        },
-        {
-            "id": "devices-without-a-retained-object",
-            "severity": "major",
-            "detail": "These used or unresolved devices have no honest coordinate in the retained recreation, so their spatial key is omitted rather than fabricated.",
-            "omitted_spatial_key_devices": _no_spatial_key,
-        },
-        {
-            "id": "projections-and-approximations",
-            "severity": "major",
-            "detail": (
-                "The mirror limit switches 28 and 31 are projected onto the mirror primitive; the airplane propellers, the blinder blades and the flasher domes use the "
-                "world-space mesh-bounds centre of the table's primitives (the back-panel domes of 6R (public 30) are on the rear wall, projected onto the playfield plane); the flasher "
-                "placements are the table's modelled lenses and domes, not a socket survey."
-            ),
-        },
-    ],
-    "unresolved": PLACES.get("unplaced", []),
-}
+# --- Placements ----------------------------------------------------------------------------------------------------------
+spatial.apply(definition, ROOT)
+_placed = sum(len(device.get("spatial", {}).get("placements", [])) for device in inputs + outputs)
+_validated = sum(place["provenance"]["status"] == "validated" for device in inputs + outputs for place in device.get("spatial", {}).get("placements", []))
+_bare = sorted(device["id"] for device in inputs + outputs if "spatial" not in device)
+if _bare:
+    raise SystemExit(f"devices without a spatial disposition: {_bare}")
+SPATIAL_REPORT = spatial.report(definition, ROOT)
 
 # --- Knowledge note ------------------------------------------------------------------------------------------------------
 KNOWLEDGE_TEXT = KNOWLEDGE_TEMPLATE.read_bytes().decode("utf-8") if KNOWLEDGE_TEMPLATE.is_file() else ""
-knowledge_note = KNOWLEDGE_TEXT.replace("{driver_count}", str(len(drivers))).replace("{placed}", str(_placed))
+knowledge_note = KNOWLEDGE_TEXT.replace("{driver_count}", str(len(drivers))).replace("{placed}", str(_placed)).replace("{validated}", str(_validated))
 
 
 def build() -> dict:
@@ -1549,12 +1487,13 @@ def _definition_bytes() -> bytes:
 
 
 def _artifacts() -> tuple[tuple[Path, bytes], ...]:
-    report_bytes = (json.dumps(spatial_report, indent="\t", sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+    report_bytes = (json.dumps(SPATIAL_REPORT, indent="\t", sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
     definition_bytes = _definition_bytes()
     return (
         (DEFINITION_PATH, definition_bytes),
         (SEED_PATH, definition_bytes),
         (SPATIAL_REPORT_PATH, report_bytes),
+        (SPATIAL_REPORT_MARKDOWN_PATH, spatial.report_markdown(SPATIAL_REPORT).encode("utf-8")),
         (KNOWLEDGE_PATH, knowledge_note.encode("utf-8")),
     )
 

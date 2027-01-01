@@ -1,0 +1,418 @@
+{
+ "coin_runs": {
+  "tomy_102": {
+   "blinder_on_for_s": 0,
+   "coins": [
+    "left",
+    "center",
+    "right"
+   ],
+   "moved": [],
+   "scenario": "tools/harness-scenarios/data-east/tomy-102-coins.json"
+  },
+  "tomy_400": {
+   "blinder_on_for_s": 0.7,
+   "coins": [
+    "left",
+    "center",
+    "right"
+   ],
+   "moved": [
+    44
+   ],
+   "scenario": "tools/harness-scenarios/data-east/tomy-400-coins.json"
+  },
+  "tomy_500": {
+   "blinder_on_for_s": 0.7,
+   "coins": [
+    "left",
+    "center",
+    "right"
+   ],
+   "moved": [
+    44
+   ],
+   "scenario": "tools/harness-scenarios/data-east/tomy-500-coins.json"
+  },
+  "tomy_h30": {
+   "blinder_on_for_s": 0.7,
+   "coins": [
+    "left",
+    "center",
+    "right"
+   ],
+   "moved": [
+    44
+   ],
+   "scenario": "tools/harness-scenarios/data-east/tomy-h30-coins.json"
+  }
+ },
+ "emulator": {
+  "binary": "pinmame64.dll",
+  "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+  "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+ },
+ "generator": "tools/build_tommy_port_b_evidence.py",
+ "green_runs": {
+  "0": {
+   "scenario": "tools/harness-scenarios/data-east/tomy-400-green-button-0.json",
+   "screens": [
+    {
+     "after": "First Black press",
+     "pixel_sha256": "305279ae40000fd11f475a141405130d4bf92e444835e5c8d05d3f40bb96fa9a",
+     "read": "AUDITS & ADJUSTMENTS"
+    },
+    {
+     "after": "Second Black press",
+     "pixel_sha256": "d0eb15136974501e38b6834d2d72d21de2dcf9e560787093e2bef0ed604c88b8",
+     "read": "-AUDIT- 01 TOTAL PAID CREDITS 00"
+    }
+   ]
+  },
+  "1": {
+   "scenario": "tools/harness-scenarios/data-east/tomy-400-green-button-1.json",
+   "screens": [
+    {
+     "after": "First Black press",
+     "pixel_sha256": "c624ef15703c49f8f1e98d404a973207b64f19bdaf5f61e5921fd153d9e06c3e",
+     "read": "DIAGNOSTICS"
+    },
+    {
+     "after": "Second Black press",
+     "pixel_sha256": "c986b1677e5bd9fd0fd9b2e5d7597be53fd24dfc1eee1eb3701bf8a23f11a44f",
+     "read": "FOR SERVICE CALL: 1-800-KICKERS"
+    }
+   ]
+  }
+ },
+ "machine_id": "data-east.the-who-s-tommy-pinball-wizard.1994",
+ "retained": {
+  "directory": "data-east.the-who-s-tommy-pinball-wizard.1994/runs-20270101",
+  "manifest_sha256": "82a078a42034b82c0e24fb69b9749c505cab075a77eab9672e43d510e1762f41"
+ },
+ "roms": {
+  "tomy_102": {
+   "blinder_cell_stores": [
+    {
+     "op": "clr",
+     "pc": 30783
+    },
+    {
+     "op": "stb",
+     "pc": 31190
+    },
+    {
+     "op": "clr",
+     "pc": 31195
+    },
+    {
+     "op": "clr",
+     "pc": 31631
+    },
+    {
+     "op": "clr",
+     "pc": 31684
+    },
+    {
+     "op": "sta",
+     "pc": 47554
+    },
+    {
+     "op": "clr",
+     "pc": 47574
+    }
+   ],
+   "counter_store_lookalikes_inside_a_jsr": [],
+   "counter_stores": [],
+   "cpu_rom": "tomcpua.102",
+   "cpu_rom_sha256": "ae3cb6d6d3b0c4baca3f502174f291f3d4f6aae599218a785ac3ed26b0eb44de",
+   "port_a_reads": [
+    {
+     "op": "lda",
+     "pc": 24612,
+     "value": "written back with bit 4, the LED, flipped"
+    },
+    {
+     "op": "lda",
+     "pc": 25203,
+     "value": "overwritten by the next load"
+    },
+    {
+     "op": "ldb",
+     "pc": 54932,
+     "value": "overwritten after the next load"
+    },
+    {
+     "op": "ldb",
+     "pc": 54966,
+     "value": "dropped at the return"
+    }
+   ],
+   "port_b_routine": 25656,
+   "port_b_stores": [
+    {
+     "op": "clr",
+     "pc": 17622
+    },
+    {
+     "op": "stb",
+     "pc": 17817
+    },
+    {
+     "op": "sta",
+     "pc": 25676
+    },
+    {
+     "op": "sta",
+     "pc": 54950
+    }
+   ]
+  },
+  "tomy_400": {
+   "blinder_cell_stores": [
+    {
+     "op": "clr",
+     "pc": 30813
+    },
+    {
+     "op": "stb",
+     "pc": 31227
+    },
+    {
+     "op": "clr",
+     "pc": 31232
+    },
+    {
+     "op": "clr",
+     "pc": 31668
+    },
+    {
+     "op": "clr",
+     "pc": 31721
+    },
+    {
+     "op": "sta",
+     "pc": 47778
+    },
+    {
+     "op": "clr",
+     "pc": 47798
+    },
+    {
+     "op": "stb",
+     "pc": 51190
+    }
+   ],
+   "counter_store_lookalikes_inside_a_jsr": [],
+   "counter_stores": [],
+   "cpu_rom": "tomcpua.400",
+   "cpu_rom_sha256": "6aa87e652dbd3b4aa29c86c627c9acc19217692d38766e5183a1fc0254607510",
+   "port_a_reads": [
+    {
+     "op": "lda",
+     "pc": 24635,
+     "value": "written back with bit 4, the LED, flipped"
+    },
+    {
+     "op": "lda",
+     "pc": 25231,
+     "value": "overwritten by the next load"
+    },
+    {
+     "op": "ldb",
+     "pc": 55021,
+     "value": "overwritten after the next load"
+    },
+    {
+     "op": "ldb",
+     "pc": 55055,
+     "value": "dropped at the return"
+    }
+   ],
+   "port_b_routine": 25684,
+   "port_b_stores": [
+    {
+     "op": "clr",
+     "pc": 17622
+    },
+    {
+     "op": "stb",
+     "pc": 17817
+    },
+    {
+     "op": "sta",
+     "pc": 25704
+    },
+    {
+     "op": "sta",
+     "pc": 55039
+    }
+   ]
+  },
+  "tomy_500": {
+   "blinder_cell_stores": [
+    {
+     "op": "clr",
+     "pc": 30813
+    },
+    {
+     "op": "stb",
+     "pc": 31227
+    },
+    {
+     "op": "clr",
+     "pc": 31232
+    },
+    {
+     "op": "clr",
+     "pc": 31668
+    },
+    {
+     "op": "clr",
+     "pc": 31721
+    },
+    {
+     "op": "sta",
+     "pc": 47778
+    },
+    {
+     "op": "clr",
+     "pc": 47798
+    },
+    {
+     "op": "stb",
+     "pc": 51190
+    }
+   ],
+   "counter_store_lookalikes_inside_a_jsr": [],
+   "counter_stores": [],
+   "cpu_rom": "tomcpua.500",
+   "cpu_rom_sha256": "6daeaa9257c890743cf41c643177f1b796f9d85707dbef36b07b9ac7a0f9b93f",
+   "port_a_reads": [
+    {
+     "op": "lda",
+     "pc": 24635,
+     "value": "written back with bit 4, the LED, flipped"
+    },
+    {
+     "op": "lda",
+     "pc": 25231,
+     "value": "overwritten by the next load"
+    },
+    {
+     "op": "ldb",
+     "pc": 55021,
+     "value": "overwritten after the next load"
+    },
+    {
+     "op": "ldb",
+     "pc": 55055,
+     "value": "dropped at the return"
+    }
+   ],
+   "port_b_routine": 25684,
+   "port_b_stores": [
+    {
+     "op": "clr",
+     "pc": 17622
+    },
+    {
+     "op": "stb",
+     "pc": 17817
+    },
+    {
+     "op": "sta",
+     "pc": 25704
+    },
+    {
+     "op": "sta",
+     "pc": 55039
+    }
+   ]
+  },
+  "tomy_h30": {
+   "blinder_cell_stores": [
+    {
+     "op": "clr",
+     "pc": 30788
+    },
+    {
+     "op": "stb",
+     "pc": 31202
+    },
+    {
+     "op": "clr",
+     "pc": 31207
+    },
+    {
+     "op": "clr",
+     "pc": 31643
+    },
+    {
+     "op": "clr",
+     "pc": 31696
+    },
+    {
+     "op": "sta",
+     "pc": 47746
+    },
+    {
+     "op": "clr",
+     "pc": 47766
+    },
+    {
+     "op": "stb",
+     "pc": 51155
+    }
+   ],
+   "counter_store_lookalikes_inside_a_jsr": [
+    31263,
+    31370
+   ],
+   "counter_stores": [],
+   "cpu_rom": "tomcpuh.300",
+   "cpu_rom_sha256": "fc882b0be9b3cab8b51dc93aadc45ba211362170e6340774213b7ec3c8acabc0",
+   "port_a_reads": [
+    {
+     "op": "lda",
+     "pc": 24607,
+     "value": "written back with bit 4, the LED, flipped"
+    },
+    {
+     "op": "lda",
+     "pc": 25206,
+     "value": "overwritten by the next load"
+    },
+    {
+     "op": "ldb",
+     "pc": 54977,
+     "value": "overwritten after the next load"
+    },
+    {
+     "op": "ldb",
+     "pc": 55011,
+     "value": "dropped at the return"
+    }
+   ],
+   "port_b_routine": 25659,
+   "port_b_stores": [
+    {
+     "op": "clr",
+     "pc": 17622
+    },
+    {
+     "op": "stb",
+     "pc": 17817
+    },
+    {
+     "op": "sta",
+     "pc": 25679
+    },
+    {
+     "op": "sta",
+     "pc": 54995
+    }
+   ]
+  }
+ }
+}
