@@ -180,7 +180,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 174 | 1993 | Twilight Zone | Bally | author_ready | 100% |
 | 175 | 1993 | Adventures of Rocky and Bullwinkle and Friends | Data East | partial | 94% |
 | 176 | 1993 | Jurassic Park | Data East | partial | 94% |
-| 177 | 1993 | Last Action Hero | Data East | partial | 63% |
+| 177 | 1993 | Last Action Hero | Data East | partial | 94% |
 | 178 | 1993 | Tales from the Crypt | Data East | partial | 81% |
 | 179 | 1993 | Gladiators | Gottlieb | partial | 94% |
 | 180 | 1993 | Street Fighter II | Gottlieb | partial | 19% |

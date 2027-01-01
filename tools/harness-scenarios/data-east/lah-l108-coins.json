@@ -1,0 +1,40 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "lah_l108",
+  "notes": "One coin on each of the three coin switches from a fresh state, to see whether the ROM moves the printer port's outputs, public 37-44.",
+  "watch_switches": [
+    4,
+    5,
+    6
+  ],
+  "initial_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6.0,
+      "label": "idle after power-up"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 3.0,
+      "label": "One coin on the left coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 150,
+      "settle_s": 3.0,
+      "label": "One coin on the center coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 3.0,
+      "label": "One coin on the right coin switch"
+    }
+  ]
+}

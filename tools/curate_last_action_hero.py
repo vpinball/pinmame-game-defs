@@ -2,8 +2,9 @@
 
 Side-effect free and deterministic. The printed tables are parsed from the hand-transcribed excerpts committed
 under ``evidence/excerpts/data-east.last-action-hero.1993/`` (``lah_manual``), the semantic naming is in
-``lah_semantics``, the normalized coordinates resolved from the retained recreation are in
-``tools/last_action_hero_places.json`` (``tools/build_lah_places.py``), the ROM's own service-test readings are in
+``lah_semantics``, the playfield positions come from
+``last_action_hero_spatial``, the crane, coin and playfield-coil runs are in ``tools/lah_port_b.json``
+(``tools/build_lah_port_b_evidence.py``), the ROM's own service-test readings are in
 ``tools/last_action_hero_runtime.json`` (``tools/build_lah_runtime_evidence.py``), and the ROM inventory is parsed
 from pinned PinMAME and embedded below. ``--regenerate`` reproduces the canonical artifacts byte-for-byte without
 reading any external evidence root; ``--check`` refuses drift. ``--write-extraction-manifest`` and
@@ -34,6 +35,7 @@ from pinmame_flipper_column import (
 )
 import lah_manual
 import lah_semantics as sem
+import last_action_hero_spatial as spatial
 
 ROOT = Path(__file__).resolve().parents[1]
 KEY = "data-east.last-action-hero.1993"
@@ -44,7 +46,7 @@ SEED_PATH = ROOT / f"tools/seeds/data-east/{SLUG}.json"
 SPATIAL_REPORT_PATH = ROOT / f"reports/spatial/data-east/{SLUG}.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / f"reports/spatial/data-east/{SLUG}.md"
 KNOWLEDGE_PATH = ROOT / f"knowledge/data-east/{SLUG}.md"
-PLACES_PATH = ROOT / "tools/last_action_hero_places.json"
+PORT_B_PATH = ROOT / "tools/lah_port_b.json"
 RUNTIME_PATH = ROOT / "tools/last_action_hero_runtime.json"
 RUNTIME_EVIDENCE_PATH = ROOT / "evidence/runtime/data-east/last-action-hero-lah_112-service-tests.json"
 KNOWLEDGE_TEMPLATE = ROOT / "tools/last_action_hero_knowledge.md"
@@ -65,6 +67,8 @@ TABLE = "vpx-table.last-action-hero-vpw-1-1"
 SCRIPT_REF = "vpx-script.last-action-hero-vpw-1-1"
 EXTRACTION = "vpx-extraction.last-action-hero-vpw-1-1"
 RUNTIME_SRC = "runtime.last-action-hero.lah-112-service-tests"
+PORT_B_SRC = "runtime.last-action-hero.port-b-crane-and-playfield"
+PHOTOS, POSTS = spatial.PHOTOS, spatial.POSTS
 LEGACY = "legacy.game.lah"
 
 MANUAL_NAME = "Data_East_1993_Last_Action_Hero_Manual.pdf"
@@ -74,6 +78,7 @@ SCHEMATICS_NAME = "Data_East_1993_Last_Action_Hero_Schematics_BW.pdf"
 SCHEMATICS_SHA256 = "7925654b30802ba7246efdddcebb90cba62cffd39ad36945124d005fec30d702"
 SCHEMATICS_URL = f"https://web.archive.org/web/20240804185607id_/https://www.ipdb.org/files/1416/{SCHEMATICS_NAME}"
 MANUAL_ACQUIRED = "2026-11-20T08:28:25Z"
+POSTS_MANIFEST_SHA256 = "1ad9a3e3954e69d4a8c744bc4e4dfc003dc4a19bd93a2a5d182a83b6b424fea9"
 IPDB_CAPTURE = "https://web.archive.org/web/20250125011738id_/https://www.ipdb.org/machine.cgi?id=1416"
 IPDB_SHA256 = "7a82ff0f474af0f7a1e7758fea4b021e388e6dfce24fb8a65a14268e7c9eb672"
 IPDB_ACQUIRED = "2026-11-20T08:28:25Z"
@@ -93,9 +98,6 @@ EXTRACTION_MANIFEST_SHA256 = "0a3fcdbabc4d9b1076e9be0a1117c996b06b7a42421a6cd024
 EXTRACTION_FILE_COUNT = 2652
 EXTRACTION_TOTAL_BYTES = 1996442982
 VPXTOOL_VERSION = "vpxtool git:v0.33.3"
-# The world-space export the placement builder's MESH_BOUNDS come from (tools/build_lah_places.py --world-obj).
-WORLD_OBJ_SHA256 = "3213fbabb085338dd19d06179a899baedd82be4c35228f7a6cf46cd938ffa6b7"
-WORLD_OBJ_URI = f"external:pinmame-vpx-sources/{SOURCE_DIRECTORY}/world-obj/Last Action Hero (Data East 1993) VPW v1.1.obj"
 PIN_FILE_SHA256 = {
     "degames.c": "223623584396cc530c8baef577772d4b96d39784aa2624f04746871c8f89f5d8",
     "core.h": "b6c03b20a09fbadff1ce16f9f1cfc9e5bace08857cb998b92d8f304695ec97c0",
@@ -141,7 +143,7 @@ PARTS = lah_manual.parts_data()
 ASSEMBLIES = PARTS["assemblies"]
 SHEET_ASM = SCHEM["assemblies"]
 CABINET = PARTS["cabinet"]
-PLACES = load_json(PLACES_PATH)
+PORT_B = load_json(PORT_B_PATH)
 FACTS = load_json(RUNTIME_PATH)
 EVIDENCE = load_json(RUNTIME_EVIDENCE_PATH)
 RUNS = EVIDENCE["runtime"]["observations"]["runs"]
@@ -159,8 +161,6 @@ if hashlib.sha256((ROOT / "games/lah.json").read_bytes()).hexdigest() != LEGACY_
     raise SystemExit("games/lah.json no longer matches the legacy bytes this record's compatibility aliases were generated from")
 LEGACY_GAME = load_json(ROOT / "games/lah.json")
 
-if PLACES.get("table_bounds") != {"width": 952.0, "height": 2162.0}:
-    raise SystemExit(f"tools/last_action_hero_places.json must carry the retained table's 952 x 2162 bounds, not {PLACES.get('table_bounds')}")
 if RUNTIME_EVIDENCE_PATH.relative_to(ROOT).as_posix() != FACTS["source"]:
     raise SystemExit("tools/last_action_hero_runtime.json must name the committed runtime evidence bundle")
 if sorted(CYCLE_STEPS) != [*range(1, 10), *range(11, 23), *range(25, 33)] or len(CYCLE_STEPS) != 29:
@@ -213,44 +213,6 @@ def wire_note(printed: str, what: str) -> str | None:
         return None
     changes = [change for found, change in (("/", "hyphenated"), ("ORG", "ORN for the print's ORG")) if found in printed]
     return f"The print spells {what} '{printed}'; it is recorded as {wire(printed)} ({', '.join(changes)})."
-
-
-PLACE_REFS = [TABLE, SCRIPT_REF, EXTRACTION]
-
-
-def spatial_for(device_id: str, role: str, key: str, *, status: str = "observed", extra_refs=()) -> dict | None:
-    hits = PLACES["placements"].get(key)
-    if not hits:
-        return None
-    hits = sorted(hits, key=lambda hit: (hit["x"], hit["y"]))
-    placements = []
-    for index, hit in enumerate(hits, start=1):
-        suffix = "" if len(hits) == 1 else f".{index}"
-        placements.append({
-            "id": f"{device_id}.{role}{suffix}", "role": role, "space": "playfield",
-            "x": hit["x"], "y": hit["y"], "provenance": prov(status, PLACE_REFS + list(extra_refs)),
-        })
-    return {"status": status, "placements": placements}
-
-
-ORIGIN_TEXT = {
-    "measured-center": "",
-    "computed-centroid": " at the centroid of its drag points",
-    "mesh-bounds-center": " at its world-space mesh-bounds centre",
-    "primitive-pivot": " at its rotation axis",
-}
-
-
-def placed_objects(key: str) -> str:
-    hits = sorted(PLACES["placements"].get(key, []), key=lambda hit: (hit["x"], hit["y"]))
-    return ", ".join(f"{hit['object_type']} {hit['object']}{ORIGIN_TEXT[hit['coordinate_origin']]}" for hit in hits)
-
-
-def unplaced_reason(key: str) -> str:
-    reasons = [entry["reason"] for entry in PLACES["unplaced"] if entry["key"] == key]
-    if len(reasons) != 1:
-        raise SystemExit(f"tools/last_action_hero_places.json must give exactly one unplaced reason for {key}")
-    return reasons[0]
 
 
 def counted(number: int, noun: str) -> str:
@@ -353,8 +315,8 @@ SWITCH_EXTRA_NOTES = {
     ),
     54: (
         "The parts table prints 'Drop Target Bar (2)' (part 180-5129-00) and the ROM DROP TARGET BAR X2. The manual's rule text (printed page 4) calls it the "
-        "DANGER bar: 'hitting the DANGER bar behind the drop targets will reset the drop target bank'. No retained page draws the bar, and no retained run closed 54 "
-        "in a game."
+        "DANGER bar: 'hitting the DANGER bar behind the drop targets will reset the drop target bank'. With two targets down in a game, closing 54 makes the 1.12 ROM fire the "
+        "reset 13 about a second later. The slot of the bank in the board has two short arms towards the back, one for each of the bar's two switches."
     ),
     62: (
         "The parts table's part 180-0028-00 is the Cabinet Parts Illustration's item 14 Push Button Switch, and IPDB lists a Smart Missile button that awards the current "
@@ -459,20 +421,8 @@ for address in range(1, 65):
         entry["spatial"] = not_applicable("unused", [MANUAL])
     elif address in sem.CABINET_ROLES or address in FLIP_SWNO:
         entry["spatial"] = not_applicable("cabinet_or_service", [MANUAL, CORE_H] if address in FLIP_SWNO else [MANUAL])
-    else:
-        located = spatial_for(device_id, "sensor", f"switch.{address}")
-        if address in (60, 61):
-            if located:
-                raise SystemExit(f"switch {address}: the crane limits have no script-bound object, so the placement builder must leave them unplaced")
-            entry["physical"]["notes"] += f" Not placed: {unplaced_reason(f'switch.{address}').split(': ', 1)[1]}."
-        else:
-            if not located:
-                raise SystemExit(f"switch {address} is a playfield switch with no retained placement")
-            entry["spatial"] = located
-            entry["physical"]["notes"] += f" Placed on the retained table's {placed_objects(f'switch.{address}')}."
     inputs.append(entry)
 
-_GREEN_LAMP_TEST = "Lamp Test, Start press 2, lamp 63 lit"
 # The Cabinet Wiring Diagram (manual printed page 46) draws the two coin-door switches on CPU connector CN14 with one common (CN14-2 WHT).
 DOOR = PARTS["diagnostic_switches"]
 DOOR_PINS = {-7: "3", -6: "4"}
@@ -500,7 +450,7 @@ for address, suffix, label, port_label in (
         "binding": {"group": "pinmame.input.switch", "device": address},
         "aliases": [{"namespace": "pinmame.switch", "value": str(address)}],
         "availability": "used",
-        "provenance": prov("validated", [S11_H, S11_C, MANUAL, RUNTIME_SRC]),
+        "provenance": prov("validated", [S11_H, S11_C, MANUAL, RUNTIME_SRC] + ([PORT_B_SRC] if address == -6 else [])),
         "physical": {"notes": (
             f"Coin-door diagnostic button, named '{port_label}' by s11.h's DE_COMPORTS and placed in switch column 0 rather than the playfield matrix; Data East defines only "
             "these two (DE_SWADVANCE -7, DE_SWUPDN -6). "
@@ -511,16 +461,15 @@ for address, suffix, label, port_label in (
                 "line from it. A momentary push-button rests released, with its contact open. "
                 + door_wiring(address) + " The page draws the contact open."
                 if address == -7 else
-                "PinMAME's port declares it a toggle (COREPORT_BITTOG), and the manual's Single Lamp text calls it the FORWARD/REVERSE push-button: 'FORWARD (up)' selects "
-                "higher-numbered lamps, 'REVERSE (down)' lower-numbered ones. The retained runs do not settle which public level is which position. With -6 at 1, the first Black "
-                "press from attract entered the diagnostics and, in the printer-interface run, Black stepped backwards through the adjustments from 99 to 58; with -6 at 0, Black "
-                "from attract walked towards the audits, yet the Lamp Test with -6 at 0 stepped from lamp 1 to 64, 63 and down, which the manual's text reads as REVERSE. s11.c "
-                "hands the PIA the level uncomplemented (core_getSw(DE_SWUPDN)). " + door_wiring(address) + " It draws the contact open and prints 'CLOSE ??????' under "
-                "the switch's label, so the page leaves open in which of the two positions the contact is closed. Which position closes the contact is therefore not "
-                "established, and its contact polarity is left undeclared, which keeps the polarity requirement open."
+                "A maintained button, which PinMAME's port declares a toggle (COREPORT_BITTOG). The manual calls it the FORWARD/REVERSE push-button, up for FORWARD and down for "
+                "REVERSE, and reaches the audits in FORWARD and the diagnostics in REVERSE. ROM evidence (1.12): with public 0 the first press of Black opens AUDITS & ADJUSTMENTS, with "
+                "public 1 it opens DIAGNOSTICS, so public 0 is FORWARD and public 1 is REVERSE. Black also "
+                "steps backwards through the adjustments with 1. Only the Lamp Test runs the other way from the manual's text, which gives FORWARD the higher numbers: with 0 it went from lamp "
+                "1 to 64, 63 and down. " + door_wiring(address) + " It draws the contact open and prints "
+                "'CLOSE ??????' under the switch's label, so it does not say in which of the two positions the contact closes. A consumer sets the public level and never sees the contact."
             )
         )},
-        **({"normally_closed": False} if address == -7 else {}),
+        "normally_closed": False,
         "spatial": not_applicable("cabinet_or_service", [S11_H, S11_C, MANUAL]),
     })
 
@@ -565,14 +514,14 @@ inputs.append({
     "kind": "dip_switch",
     "binding": {"group": "pinmame.input.dip", "device": 0},
     "aliases": [{"namespace": "pinmame.dip", "value": "0"}],
-    "availability": "unknown",
-    "provenance": prov("observed", [S11_C, SCHEMATICS]),
+    "availability": "used",
+    "provenance": prov("validated", [S11_C, SCHEMATICS, MANUAL, PHOTOS]),
     "physical": {"notes": (
         "s11.c declares MDRV_DIPS(1), commented '(actually a jumper)', and pia2a_r reads it as core_getDip(0) << 7 on PIA2 PA7, annotated 'PA7 (I) Jumper W7'. The "
         "factory name is J8: the CPU Board Logic Diagram (schematic book printed page 56) draws PA7, pin 9 of the 6821 at 11B (the PIA whose port B the same page "
         "takes to CN3, which PinMAME publishes as PIA2's), pulled up to +5 through RA19-9 (4.7K) and taken to ground through a link labelled J8, drawn as two "
-        "terminals joined by a dashed line. No retained page says what the ROM does with the bit or how the link is fitted at the factory, so its meaning stays "
-        "unknown."
+        "terminals joined by a dashed line. The manual's CPU Jumper Table (PDF 2) lists J8 as installed for this game, and a photograph of a machine's CPU board shows the "
+        "link fitted. A fitted J8 reads 0, which is PinMAME's default. Leave it at 0."
     )},
     "spatial": not_applicable("dip_switch", [S11_C]),
 })
@@ -624,7 +573,7 @@ SCRIPT_BOUND_LEFT = {
     3: "SolCallback(3) = AutoLaunch, which fires its cvpmImpulseP plunger on the swPlunger trigger (script lines 375 and 1127-1143)",
     4: (
         "SolCallback(4) = SolCraneLock, which kicks the ball riding its crane boom off at the falling edge of the solenoid, and only while the left limit 60 is closed "
-        "(script lines 376 and 739-747)"
+        "(script lines 376 and 739-747). The machine does it the other way round: the energised coil lets the ball go"
     ),
     5: "SolCallback(5) = bsVuk.SolOut, which kicks its bsVuk saucer on the Sw47 kicker (script lines 377 and 184-190)",
     6: "SolCallback(6) = bsRScoop.SolOut, which kicks its bsRScoop saucer on the sw31 kicker (script lines 378 and 175-182)",
@@ -650,7 +599,9 @@ LEFT_NOTES = {
     3: "The cabinet's Shooter Gun Assy. (Cabinet Parts item 1, 500-5731-00) carries the launch trigger 8; Major Assemblies item 5 is the Ball Launch Assy.",
     4: (
         "The Crane Assembly drawing (schematic book printed page 76) puts the 515-5889-00 COIL ASSY. under the boom at the cab end, so this coil rides the sweeping boom; the "
-        "Crane Test text calls it 'the ball release coil on the crane mechanism'. The coil is part of the Crane Assy. (Major Assemblies item 16)."
+        "Crane Test text calls it 'the ball release coil on the crane mechanism'. The coil is part of the Crane Assy. (Major Assemblies item 16). The drawing shows a hinged arm "
+        "over the coil with a pin that stands up through the boom's floor; a spring behind the hinge holds the pin up, and the energised coil pulls the arm down. So at rest the pin "
+        "holds the ball at the cab's end of the boom, and the energised coil lets it roll down."
     ),
     5: "Major Assemblies item 11 (VUK Assy.) is drawn hatched at the top right corner, beside item 26 (VUK Ramp, 500-5724-00).",
     6: (
@@ -666,8 +617,8 @@ LEFT_NOTES = {
         "The operator manual's coil-driver drawing prints this row differently from the wiring sheet: its coil wire is 'VIO-GRY (J2-2)' with no booster, and its supply "
         "wire BRN on J7-8,9. The wiring sheet routes the left-set connector's pin 2 (the manual's J2-2) on WHT/GRY into the booster Q2 at J8-9, takes the booster's "
         "VIO/GRY coil wire out of J8-10, and draws the coil on the YEL/VIO '+50VDCL PPB J7-8/9' bus with 3, 5 and 6, whose rows the manual also prints YEL-VIO on J7-8,9. "
-        "The record follows the wiring sheet; the disagreement is a wiring detail, so no conflict is recorded. No retained page locates the knocker: the location drawing "
-        "prints no 8L callout and the cabinet parts list has no knocker item."
+        "The record follows the wiring sheet; the disagreement is a wiring detail, so no conflict is recorded. The location drawing prints no 8L and the cabinet parts list has no "
+        "knocker; a photograph of an opened machine shows it on the cabinet's floor, left of the speaker."
     ),
 }
 
@@ -774,16 +725,11 @@ for address in range(1, 9):
         entry["wiring"].update({"nominal_voltage_v": 32, "voltage_type": "dc"})
     if address in LEFT_ASSEMBLIES:
         entry["physical"]["assembly_part_number"] = asm(LEFT_ASSEMBLIES[address])
-    if address not in (4, 8):
-        located = spatial_for(device_id, "effect", f"solenoid.{address}")
-        if not located:
-            raise SystemExit(f"solenoid {address} has no retained placement")
-        entry["spatial"] = located
-        entry["physical"]["notes"] += (
-            f" Placed on the retained table's {placed_objects(f'solenoid.{address}')}, the table's model of the mechanism this coil actuates, not a claimed winding centre."
-        )
-    else:
-        entry["physical"]["notes"] += f" Not placed: {unplaced_reason(f'solenoid.{address}').split(': ', 1)[1]}."
+    if address == 8:
+        entry["provenance"]["source_refs"].append(PHOTOS)
+        entry["spatial"] = not_applicable("cabinet_or_service", [PHOTOS])
+    if address == 4:
+        entry["provenance"]["source_refs"] += [PORT_B_SRC, POSTS]
     outputs.append(entry)
 
 # --- Outputs: drives 9-16, direct on CPU CN12 -------------------------------------------------------------------------
@@ -809,10 +755,10 @@ DIRECT_POWER = {
     15: ("RED", "PS CN3-6,7,8", 32, "power wire RED"),
     16: (None, None, None, "CABINET SHAKER MOTOR 12VDC"),
 }
-# Drive 9 against relay 10 across every retained run: the conflict below rests on 10 being on at every rise of 9.
-DRIVE_9 = FACTS["drive_9_relay_10"]
-if not DRIVE_9["rises"] or DRIVE_9["with_10_on"] != DRIVE_9["rises"]:
-    raise SystemExit(f"the retained runs turned 9 on with 10 off ({DRIVE_9}); the drive-9 supply conflict must be re-read")
+# Drive 9 against relay 10 across every retained run.
+DRIVE_9 = PORT_B["flash_drive_9"]
+if not DRIVE_9["drive_9_on"] or DRIVE_9["with_relay_10_off"] or len(DRIVE_9["runs"]) != 17:
+    raise SystemExit(f"the retained runs turned 9 on with 10 off ({DRIVE_9}); the drive-9 supply note must be re-read")
 DIRECT_NOTES = {
     9: (
         "Four No. 89 flash lamps: the schematic labels them '(2) CRANE (2) INSERT' and the ROM names the drive '" + ROM_COIL[9] + "'. The Crane Assembly drawing puts two "
@@ -822,10 +768,9 @@ DIRECT_NOTES = {
         "page 50) draws the same four lamps, '(2) CRANE (2) INSERT' '(4) NO.89', on the '+32 VDCR PPBJ6-4/5' ORG supply of the right-set flash groups, where the "
         "coil-driver drawing returns their common to PS board CN3-6. The two disagree on more than a pin: printed page 32 says the Left/Right relay 10 switches "
         "+32 volts between the left-set coils and the right-set flash lamps, so on the wiring sheet the four lamps light only while 10 is energised, and on the "
-        f"coil-driver drawing they light whatever 10's state. In every retained run 10 was already on whenever 9 turned on ({DRIVE_9['rises']} times in "
-        f"{DRIVE_9['runs']} runs), so the runs "
-        "cannot tell the two apart. The record keeps the public binding at 9 and the 32 V both drawings print, records no power connection and no relationship to "
-        "10, and records the relay dependency as a conflict."
+        f"coil-driver drawing they light whatever 10's state. A recreation sees no difference: in all {len(DRIVE_9['runs'])} retained runs the ROM turned 9 on "
+        f"{DRIVE_9['drive_9_on']} times and always had 10 on already, by at least {DRIVE_9['shortest_lead_of_relay_10']:.2f} s. Light the four lamps from 9 alone. The record keeps the "
+        "32 V that both drawings print and no power connection, and keeps the disagreement as a conflict that blocks nothing."
     ),
     10: (
         "Energising it re-routes drives 1-8 from the coils (left set) to the flash lamps (right set): printed page 32 says the relay switches +32 volts between them and is "
@@ -853,8 +798,8 @@ DIRECT_NOTES = {
         "the G.I. brightness and must not be inverted again. The retained table's SolGI (SolCallback(11), script lines 383 and 471-489) reads the binary state, as the "
         "script sets no UseModSol, and turns its G.I. off while the solenoid is on. The schematic book's lamp sheet draws only a "
         "'G.I. LAMPS' block of two bulb pairs on connector 4M/F6 pins 1-4 (YEL, WHT-YEL, VIO, WHT-VIO, 'TO G.I. FUSES'), the colours of the F3 and F1 lines. No "
-        "retained page counts or locates the G.I. bulbs, so no quantity or coordinate is claimed. The legacy corpus's 'GI String' lamp 0 is this output; its "
-        "aliases are kept here."
+        "retained page counts the G.I. bulbs, so no quantity is claimed. The bulbs in the board are white twist-in sockets on bare stapled wire; two machines' undersides show them. "
+        "The legacy corpus's 'GI String' lamp 0 is this output; its aliases are kept here."
     ),
     12: (
         "Major Assemblies item 24 (Diverter, 515-5453-00) is drawn at the left ramp entry, and the location drawing's callout 12 sits centre-left at the diverter. The "
@@ -917,8 +862,8 @@ for address in range(9, 17):
         ),
         "availability": "used",
         "provenance": prov(
-            "conflicted" if address == 9 else "validated",
-            [MANUAL, CORE, S11_C, RUNTIME_SRC] + ([] if address in (10, 16) else [SCRIPT_REF]) + ([SCHEMATICS] if address in (9, 11, 13, 14) else [])
+            "validated",
+            [MANUAL, CORE, S11_C, RUNTIME_SRC] + ([] if address in (10, 16) else [SCRIPT_REF]) + ([PORT_B_SRC] if address in (9, 12, 13, 14) else []) + ([SCHEMATICS] if address in (9, 11, 13, 14) else [])
             + ([CORE_C] if address == 11 else []),
         ),
         "physical": {"notes": " ".join(notes)},
@@ -945,20 +890,6 @@ for address in range(9, 17):
         entry["roles"] = ["playfield.general-illumination", "backbox.general-illumination", "cabinet.general-illumination"]
     if address in (10, 16):
         entry["spatial"] = not_applicable("cabinet_or_service", [MANUAL])
-    elif address in (9, 11):
-        entry["physical"]["notes"] += f" Not placed: {unplaced_reason(f'solenoid.{address}').split(': ', 1)[1]}."
-    else:
-        located = spatial_for(device_id, "effect", f"solenoid.{address}", extra_refs=[MANUAL, SCHEMATICS] if address in (13, 14) else ())
-        if not located:
-            raise SystemExit(f"solenoid {address} has no retained placement")
-        entry["spatial"] = located
-        entry["physical"]["notes"] += f" Placed on the retained table's {placed_objects(f'solenoid.{address}')}" + {
-            13: ", a projection: the table models no reset coil, so the coordinate is the bank's middle target, the one object that stands for the bank.",
-            14: (
-                ", a projection: the coordinate is the crane's rotation axis, which the table's three crane meshes share and which the Crane Assembly drawing puts the "
-                "motor under; it is not a measured motor centre."
-            ),
-        }.get(address, ", the table's model of the mechanism this output drives, not a claimed winding centre.")
     outputs.append(entry)
 
 # --- Solenoids 17-22: the CPU-controlled auxiliary (switched) solenoids ------------------------------------------------
@@ -1037,11 +968,6 @@ for address in range(17, 23):
             "nominal_voltage_v": 50 if address == 22 else 32, "voltage_type": "dc",
         },
     }
-    located = spatial_for(device_id, "effect", f"solenoid.{address}")
-    if not located:
-        raise SystemExit(f"solenoid {address} has no retained placement")
-    entry["spatial"] = located
-    entry["physical"]["notes"] += f" Placed on the retained table's {placed_objects(f'solenoid.{address}')}."
     outputs.append(entry)
 
 outputs.append({
@@ -1105,19 +1031,16 @@ FLASH_NOTES = {
         "The quantity follows the two wiring drawings, which record the group positively: the coil-driver drawing's '(3) MID RIGHT PLFD (1) INSERT' and the "
         "schematic book's wiring sheet's '(3) MID RIGHT PLFD (1) INSERT' with its own bulb list '(3) NO. 906 (1) NO. 89'. The location drawing prints only two 5R "
         "callouts on the playfield; a missing callout is weaker evidence than those positive records, and no source describes two playfield lamps. The ROM's "
-        "'1-INS 3-PLFD' agrees, but it is a diagnostic label, not a count, so it only corroborates. 8R differs: there the ROM's name and the retained script describe "
-        "a single playfield lamp, joining the location drawing against the wiring drawings, so that count is a conflict."
+        "'1-INS 3-PLFD' agrees."
     ),
     6: (
         "The wiring sheet's caption splits the four into '(2) LOWER RIGHT PLFD' and '(2) MAGNETS' where the coil-driver drawing prints '(4) PLFD-LOWER RIGHT'; both count "
-        "four lamps on the playfield, and the ROM's '4-PLFD' agrees. No retained page draws where the two 'MAGNETS' lamps sit."
+        "four lamps on the playfield, and the ROM's '4-PLFD' agrees. The two that the location drawing circles near the middle of the playfield are the 'MAGNETS' lamps."
     ),
     8: (
-        "The working quantity is three: the location drawing prints one 8R callout on the playfield and the backbox drawing two 8R sockets, the ROM names the drive "
-        "'2-INS 1-TAR PIT' and the retained script comments it 'Flash Playfield Low Left + Backbox Insert(x2)'. Both wiring drawings count four: the coil-driver "
-        "drawing's '(2) LOW LEFT PLFD (2) INSERT (4) 89' and the schematic book's wiring sheet's '(2) PLFD (2) INSERT (4) NO.89', which draws every group as one box "
-        "of four sockets. The ROM's name and the script's comment describe the group but cannot count its bulbs, so the physical count stays unresolved and is "
-        "recorded as a conflict."
+        "Three bulbs: the location drawing prints one 8R on the playfield and the backbox drawing two 8R sockets, and the ROM names the drive '2-INS 1-TAR PIT'. That name's "
+        "counts are right for every other drive. Both wiring drawings print four, '(2) LOW LEFT PLFD (2) INSERT (4) 89' and '(2) PLFD (2) INSERT (4) NO.89', but they draw every "
+        "group as one box of four sockets. Undersides of two machines show one flash lamp's socket beside the printed 8R and no second one in the lower left of the playfield."
     ),
 }
 # Groups whose bulb type the factory drawings disagree on: the coil-driver drawing prints four No. 89, the wiring sheet three No. 906 and one No. 89.
@@ -1163,7 +1086,7 @@ for address in range(25, 33):
         "binding": {"group": "pinmame.output.solenoid", "device": address},
         "aliases": aliases("pinmame.coil", address, "coil", LEGACY_COILS),
         "availability": "used",
-        "provenance": prov("conflicted" if drive == 8 else "validated", [MANUAL, SCHEMATICS, CORE, S11_C, SCRIPT_REF, RUNTIME_SRC]),
+        "provenance": prov("validated", [MANUAL, SCHEMATICS, CORE, S11_C, SCRIPT_REF, RUNTIME_SRC] + ([PHOTOS] if drive == 8 else [])),
         "physical": {**({} if drive in MIXED_BULB_GROUPS else {"part_number": "#89"}), "quantity": FLASH_QUANTITY[drive], "notes": notes},
         "wiring": {
             "board": "CPU Board", "driver_transistor": row["Transistor"],
@@ -1174,8 +1097,6 @@ for address in range(25, 33):
     }
     if drive in (1, 7):
         entry["spatial"] = not_applicable("cabinet_or_service", [MANUAL, SCRIPT_REF])
-    else:
-        entry["physical"]["notes"] += f" Not placed: {unplaced_reason(f'solenoid.{address}').split(': ', 1)[1]}."
     outputs.append(entry)
 
 # --- 33-36: inert on this generation --------------------------------------------------------------------------------
@@ -1197,6 +1118,14 @@ for address in range(33, 37):
 # --- 37-39: PIA2 port B bits 0-2 on CN3, the three magnets ------------------------------------------------------------
 MAGNET_PINS = SCHEM["magnet_pins"]
 LATCH = SCHEM["latch"]
+# The magnets in a game: they take turns from some seconds after M-BALL starts.
+MAGNETS_IN_PLAY = PORT_B["multiball_run_s"]["magnets"]
+if MAGNETS_IN_PLAY["order"] != [38, 37, 39]:
+    raise SystemExit(f"the magnets must take turns as 38, 37 and 39 in M-BALL, not as {MAGNETS_IN_PLAY['order']}")
+MAGNET_PLAY_NOTE = (
+    f"ROM evidence (1.12, M-BALL started in a game): {MAGNETS_IN_PLAY['first_after_scoop_15']:.1f} s after the scoop's kick 38, 37 and 39 began to take turns, one every "
+    f"{MAGNETS_IN_PLAY['step']:.2f} s, each on for about {MAGNETS_IN_PLAY['each_on_for'][1]:.1f} s, for {MAGNETS_IN_PLAY['for']:.1f} s."
+)
 # public address -> (CN3 pin, board input pin, board output pin, MOSFET, gate resistor, latch stage)
 MAGNETS = {
     37: ("CN3-9", "J1-6", "J2-4", "Q2", "R12", "2D/2Q"),
@@ -1240,8 +1169,8 @@ for address, (cn3, board_in, board_out, mosfet, resistor, stage) in MAGNETS.item
         "magnet state, and the physical latch timing stays unresolved. Major Assemblies item 22 is 'Magnet Coil "
         "(3)', 090-5042-00, drawn three times across the centre of the playfield. The retained table approximates the board by holding its magnet on while the public "
         f"output is on: it binds SolCallback({address}) = {sub} (script lines {callback_line} and {sub_lines}), which turns its cvpmMagnet on the {obj} trigger on while "
-        f"the solenoid is on (InitMagnet {obj}, 9, script line {line}); it calls it the {side} magnet. The schematic numbers the magnets by board output only and no "
-        "retained page locates them. "
+        f"the solenoid is on (InitMagnet {obj}, 9, script line {line}); it calls it the {side} magnet. The schematic numbers the magnets by board output only, and no "
+        "page says which magnet is which. " + MAGNET_PLAY_NOTE + " "
         f"ROM evidence (1.12 Magnet Test, 'rapidly cycles the 3 magnets ... as long as the start button is operated'): holding Start for 2.5 s turned the public addresses 38, 37 and "
         f"39 on in turn, board outputs 1, 2 and 3 in order, {_magnet_counts[address]} times for this one; these are public address transitions, not measured magnet "
         "timing."
@@ -1255,49 +1184,45 @@ for address, (cn3, board_in, board_out, mosfet, resistor, stage) in MAGNETS.item
         "binding": {"group": "pinmame.output.solenoid", "device": address},
         "aliases": aliases("pinmame.coil", address, "coil", LEGACY_COILS),
         "availability": "used",
-        "provenance": prov("validated", [SCHEMATICS, MANUAL, CORE_C, S11_C, RUNTIME_SRC, SCRIPT_REF]),
+        "provenance": prov("validated", [SCHEMATICS, MANUAL, CORE_C, S11_C, RUNTIME_SRC, PORT_B_SRC, SCRIPT_REF]),
         "physical": {"part_number": asm("22"), "notes": notes},
         "wiring": {
             "board": "Magnet Control Board", "driver_transistor": mosfet,
             "control_wire": wire(out_row["Wire"]), "control_connection": f"Magnet Control Board {board_out}",
         },
     }
-    located = spatial_for(entry["id"], "effect", f"solenoid.{address}")
-    if not located:
-        raise SystemExit(f"magnet {address} has no retained placement")
-    entry["spatial"] = located
-    entry["physical"]["notes"] += (
-        f" Placed on the retained table's {placed_objects(f'solenoid.{address}')}, the table's magnet; its position is the table's reading of the centre-of-playfield magnets."
-    )
     outputs.append(entry)
 
-# --- 40-44: PIA2 port B bits 3-7 on CN3 pins 5-1, with nothing retained on them ------------------------------------------------
+# --- 40-44: PIA2 port B bits 3-7 on CN3 pins 5-1, printer data that no machine connects ------------------------------------------------
 _printer = FACTS["printer_interface"]
 if _printer["transitioned_solenoids"] or _printer["transitions_37_44"]:
     raise SystemExit("the printer-interface run must leave every output untouched")
+if any(run["printer_outputs_moved"] for run in PORT_B["coin_runs"].values()) or any(len(rom["stores"]) != 5 for rom in PORT_B["port_b_access"].values()):
+    raise SystemExit("no coin may move a printer output, and each ROM must store to port B at five places")
 for address in range(40, 45):
     index = address - 37
     pin = CN3_PINS[index]
     printed = CN3[str(pin)]["Printed label"]
     outputs.append({
         "id": f"control.cn3-pin-{pin}",
-        "label": f"CN3 Pin {pin} (Port B Bit {index})",
-        "kind": "control_signal",
+        "label": f"CPU CN3 Data Line {index} (CN3 pin {pin})",
+        "kind": "virtual",
         "binding": {"group": "pinmame.output.solenoid", "device": address},
         "aliases": aliases("pinmame.solenoid", address),
-        "availability": "unknown",
-        "provenance": prov("candidate", [CORE_C, S11_C, SCHEMATICS, RUNTIME_SRC]),
+        "availability": "unused",
+        "provenance": prov("validated", [CORE_C, S11_C, SCHEMATICS, RUNTIME_SRC, PORT_B_SRC, PHOTOS]),
         "physical": {"notes": (
             f"The game data sets S11_PRINTERLINE, so s11.c's pia2b_w publishes PIA2 port B bit {index} here as the extSol bit that core_getSol reads at 37 + {index}; the "
             "handler's comment heads its list 'CN3 Printer Data Lines (Used by various games)'. The CPU Board Logic Diagram (schematic book printed page 56) draws PB"
             f"{index} of the 6821 at 11B on CN3 pin {pin}, "
             + (f"labelled '{printed}'" if printed != "(blank)" else "with no label")
-            + " under the heading 'CN3 TO CON. CN1 (MAS DIS. BD)', which names the display-board connector rather than this game's load. On this machine bits 0-2 of the "
-            "same port leave CN3 pins 9, 8 and 7 for the Magnet Control Board (public 37-39). ROM evidence (1.12): the line never changed in any retained run - the service "
-            "tests, the Magnet Test, Adjustment 58 PRINTER INTERFACE with Start pressed ('PRESS START TO PRINT'), a game start and a game in play. No retained page of this "
-            f"machine's manual or schematic book shows anything connected to CN3 pin {pin}, and failure to observe a change does not prove the line unused, so its "
-            f"availability stays unknown, and so does what, if anything, it drives. Not placed: {unplaced_reason(f'solenoid.{address}')}."
+            + " under the heading 'CN3 TO CON. CN1 (MAS DIS. BD)', after the display board that older games had there. On this machine bits 0-2 of the same port run to the Magnet "
+            "Control Board (public 37-39). The other wires of the connector go to a printer: on two machines they end in a loose connector at the coin door, beside the service "
+            "outlet, with nothing plugged in. The five places where each of five sets' ROMs writes the port are the power-up, the magnets and a printer routine, which waits for an "
+            "answer that PinMAME never gives. The line stayed still in the service tests, Adjustment 58 PRINTER INTERFACE, three coins on each of five sets and every game. Nothing "
+            "in a recreation hangs on it."
         )},
+        "spatial": not_applicable("virtual", [S11_C]),
     })
 
 # --- 45-48: PinMAME's synthetic lower flipper outputs ---------------------------------------------------------------------
@@ -1381,12 +1306,12 @@ LAMP_EXTRA_NOTES = {
         "The description list prints '(2 Bulbs)' and the chart 'X2', and the Lamp Locations drawing (printed page 31) prints 43 beside the left and the right outlane, so "
         "the lamp drives two bulbs."
     ),
-    52: "Cells 52, 53, 54 and 56 print a bar of four boxes above 'Middle Scoop' with a dot in box 1, 2, 3 and 4: four positions of one row of inserts.",
+    52: "Cells 52, 53, 54 and 56 print a bar of four boxes above 'Middle Scoop' with a dot in box 1, 2, 3 and 4: four positions in one row.",
     57: (
         "The Lamp Locations drawing (printed page 31) prints 57 once, without an insert outline, at the right side of the apron opposite the RIPPER letters 58-63 on "
         "its left side; IPDB says the Ripper and Smart Missile caps are on the card holder, and the retained table's Light L57 sits on its right apron too. The table also "
         "fades its cabinet Smart Missile button primitive PinCab_Smart with the lamp (Lampz.Callback(57), script line 3907); no retained page says whether the lamp also "
-        "lights the button, and the socket's exact position on the apron is not measured. The ROM's "
+        "lights the button. The ROM's "
         "lamp test names it SMART MISSILE X2 where the chart and the description list print no bulb count, so no quantity is recorded."
     ),
     58: "One of the six RIPPER letter inserts, lamps 58 to 63; IPDB puts the Ripper caps on the card holder, and the retained table's Lights sit on its left apron.",
@@ -1408,14 +1333,15 @@ LAMP_EXTRA_NOTES[31] = (
     "and the ROM's lamp test names it 'CAPTIVE BALLS X2'; the record follows them with two bulbs. The schematic book's Playfield Lamp Wiring Diagram (printed page 53) "
     "names 31 'Left Captive Ball' and 32 'Right Captive Ball' instead. The manual's rule text (printed page 4) says the left return lane lights the right captive ball "
     "and the right return lane the left one, each 'for a time period to score 2 captive ball hits'. " + CAPTIVE_ROM + " So this firmware drives the indication of both "
-    "captive balls through 31. The retained table fades both captive-ball light-map sets, Inserts_l31 and Inserts_l31b, with live Lampz.Callback(31) lines (script lines "
-    "4772-4786). Which address a production harness wires the right captive-ball insert to is recorded as a conflict."
+    "captive balls through 31. The retained table fades both captive-ball light-map sets with 31 (script lines 4772-4786). Two machines' undersides show a "
+    "socket below each captive-ball window, the right one wired on from its neighbours like the left, and a socket of its own below the TICKET window. So the lamp wiring diagram's "
+    "names for 31 and 32 are left over from a plan that the machine did not keep."
 )
 LAMP_EXTRA_NOTES[32] = (
     "The schematic book's Playfield Lamp Wiring Diagram (printed page 53) names it 'Right Captive Ball', where the chart, the description list and the ROM's lamp test "
     "(TICKET) do not. The Lamp Locations drawing (manual printed page 31) prints 32 once, in the open centre of the playfield below 39, 41 and 42, with no insert outline "
-    "around it, and the retained table's Light L32 sits there too (Lampz.MassAssign(32) = l32, script line 4787). " + CAPTIVE_ROM + " Which address a production harness "
-    "wires the right captive-ball insert to is recorded as a conflict."
+    "around it, and the retained table's Light L32 sits there too (Lampz.MassAssign(32) = l32, script line 4787). " + CAPTIVE_ROM + " Two machines' "
+    "undersides show one socket below this window, of its own."
 )
 for _address in (18, 19, 20, 21):
     LAMP_EXTRA_NOTES[_address] = LAMP_EXTRA_NOTES[17]
@@ -1452,7 +1378,7 @@ for address in range(1, 65):
         "binding": {"group": "pinmame.output.lamp", "device": address},
         "aliases": aliases("pinmame.lamp", address, "lamp", LEGACY_LAMPS),
         "availability": "used",
-        "provenance": prov("conflicted" if address in CAPTIVE_LAMPS else "validated", [MANUAL, SCHEMATICS, CORE_C, S11_C, RUNTIME_SRC]),
+        "provenance": prov("validated", [MANUAL, SCHEMATICS, CORE_C, S11_C, RUNTIME_SRC] + ([PHOTOS] if address in CAPTIVE_LAMPS else [])),
         "physical": {"notes": ""},
         "wiring": {
             "board": "CPU Board",
@@ -1470,10 +1396,7 @@ for address in range(1, 65):
         entry["roles"] = [sem.CABINET_LAMPS[address]]
         entry["spatial"] = not_applicable("cabinet_or_service", [MANUAL, SCRIPT_REF])
     else:
-        if spatial_for(entry["id"], "emitter", f"lamp.{address}"):
-            raise SystemExit(f"lamp {address}: the places file places a matrix lamp, which needs a physical anchor this curator does not describe")
         entry["provenance"]["source_refs"].append(SCRIPT_REF)
-        notes.append(f"Not placed: {unplaced_reason(f'lamp.{address}')}.")
     entry["physical"]["notes"] = " ".join(notes)
     outputs.append(entry)
 
@@ -1541,8 +1464,13 @@ if _start.get(1) is None or _release.get(2) is None or _launch.get(3) != 1 or 3 
     raise SystemExit("the trough-serve run must pulse the lockout after Start, the release once a ball reaches 15 and the launcher only from the trigger")
 if counts("Crane Test: close public switch 8 (launch trigger)", TEST) != {4: 1} or counts("Crane Test: hold Start 3 s", TEST) != {14: 1}:
     raise SystemExit("the Crane Test must run the motor from Start and fire the crane lock from the trigger")
-_levels = FACTS["crane_motor_levels"]
 _crane = FACTS["crane_motor_timing"]
+_CRANE, _COILS = PORT_B["crane_run_s"], PORT_B["playfield_coil_run_s"]
+_DELIVERY, _POWER_UP, _BANK = _CRANE["delivery"], _CRANE["power_up"], _CRANE["second_bank_completion"]
+if _CRANE["first_bank_completion_starts_the_motor"] or _COILS["left_ramp_low_switch_46_fires_the_diverter"]:
+    raise SystemExit("the crane must wait for the second bank, and only the high ramp switch may fire the diverter")
+if any(_COILS[name]["answers_after"] > 0.05 or _COILS[name]["times"] != 1 for name in ("left_bumper", "bottom_bumper", "right_bumper", "left_slingshot", "right_slingshot")):
+    raise SystemExit(f"each bumper and slingshot must fire once and at once, not {_COILS}")
 mechanisms = [
     {
         "id": "mechanism.trough",
@@ -1596,16 +1524,21 @@ mechanisms = [
             "coil on the crane mechanism', the crane lock 4, whose coil assembly (515-5889-00) rides under the boom at the cab end. The cab carries two No. 89 lamps of flash "
             "drive 9. IPDB: a motorized crane target moves the ball from one ramp to another. ROM evidence (1.12 Crane Test): holding Start ran 14; the trigger 8 fired 4 once; "
             "the screen showed 'LEFT CRANE SW: ON' while 60 was held and 'RIGHT CRANE SW: ON' while 61 was held, and neither limit nor the Smart Missile button 62 fired "
-            f"anything. At game start, with neither limit switch ever closed, the ROM ran 14 from {_levels[0]['time_s']} s, dropped it "
-            f"{_crane['drop_after_start_s']:.2f} s after the Start press for {_crane['dropout_ms']} ms and ran it until {_crane['off_after_shooter_lane_s']:.2f} s "
-            "after the ball left the shooter lane, so the run shows only that the "
-            "ROM drives the motor for long stretches when no limit closes, not where it normally stops it. How a ball gets onto the boom and off it is known only from the "
-            "retained table: at the right limit it enables a kicker at the end of one ramp that drops the ball into a kicker on the boom, the ball rides the boom, and its "
-            "SolCraneLock kicks it off at the falling edge of 4 while the left limit 60 is closed (script lines 653-747). The table models a reversing motor that sweeps 130 "
-            "degrees and waits at each end, not a cam, and whether the physical coil holds the ball while energised or releases it is not printed. No run closed a limit "
-            "switch while 14 was on (in the Crane Test both limit pulses ended before Start ran the motor), so whether the ROM stops the motor at a limit is unobserved."
+            f"anything. The boom is a channel. A hinged arm under its cab end carries a pin that stands up through its floor: a spring behind the hinge holds the pin up, and the "
+            "energised coil 4 pulls it down. An owner's post describes the same from a machine whose coil was dead: the VUK's kick drove the ball over the pin, it stayed there, the "
+            "crane swung back to the left, and the ball was not released. ROM evidence (1.12), host times: at power-up the ROM clears the left lock 7 for "
+            f"{_POWER_UP['left_lock_7_on_for']:.1f} s, runs 14 until {_POWER_UP['motor_off_after_left_limit_60']:.1f} s after the left limit 60 closes and then fires 4 for "
+            f"{_POWER_UP['crane_lock_4_on_for']:.1f} s, which drops a ball left on the boom; if 60 never closes, the motor runs on. The boom waits at the left. The skill shot's "
+            f"completed bank does not move it. After a later one the ROM resets the targets and starts 14 at the same time, and stops it {_BANK['motor_off_after_right_limit_61']:.1f} s "
+            "after the right limit 61 closes; lamp 55, SHOOT THE CRANE, flashes while the boom waits there. A ball on the VUK's switch 47 is kicked up by 5 "
+            f"{_DELIVERY['up_kicker_5_after_ball_on_47']:.1f} s later. {_DELIVERY['crane_lock_4_on_after_up_kicker']:.1f} s after that kick 4 comes on for "
+            f"{_DELIVERY['crane_lock_on_for']:.1f} s, so that the ball passes the pin, and 14 starts with it. {_DELIVERY['motor_off_after_left_limit_60']:.1f} s after 60 closes the motor "
+            f"stops, and {_DELIVERY['crane_lock_4_on_again_after_motor_stops']:.1f} s later 4 comes on again for {_DELIVERY['crane_lock_on_again_for']:.1f} s: the pin drops, and the "
+            "ball rolls down the boom into the left lock. A swing shorter than about 2 s joins the two pulses into one. The motor and its cam turn one way only; the two limits alone "
+            "tell the ends apart. The retained table turns its boom 130 degrees with a reversing motor and lets the ball go when 4 turns off (script lines 653-747); follow the "
+            "machine and let it go when 4 turns on at the left."
         ),
-        "provenance": prov("candidate", MECH_REFS + [SCHEMATICS, IPDB, RUNTIME_SRC]),
+        "provenance": prov("validated", MECH_REFS + [SCHEMATICS, IPDB, RUNTIME_SRC, PORT_B_SRC, POSTS]),
     },
     {
         "id": "mechanism.ripper-kickback",
@@ -1677,13 +1610,12 @@ mechanisms = [
             f"'{ROM_COIL[7]}' by the ROM) releases balls held in the left lock, sensed at 22 (top) and 23 (bottom). The schematic book's Ball Lock Assembly drawing of the "
             f"same part number (printed page 73) shows a vertical coil ({SHEET_ASM['ball_lock']['11']['Description']}) whose lock-ball plunger stands up out of its top "
             "bracket with a spring around it, and two actuator switches (180-5128-00, the part the switch table types for 22 and 23) beside the plunger with their arms "
-            "reaching over the top. It draws no ball and does not say which way the plunger moves when the coil is energised, so whether the energised coil withdraws the "
-            "plunger to release the balls is not printed. ROM evidence (1.12): in the game-start run 7 was the first solenoid the ROM switched on "
-            f"({SERVE_ORDER[0]} first) once the outputs the attract and game-start lamp shows drive by themselves (9, 10, 11, 23 and 25-32) are left out, as the run's note "
-            "says; the G.I. relay 11 had already switched. The Laser Kick Test fires nothing from 22 or 23. The retained table drops a post wall when 7 turns on and restores "
-            "it after a timer (SolLockRelease, LockReleaseTimer, script lines 535-547)."
+            "reaching over the top. The spring stands on the coil's bracket and pushes the plunger's ring up, so at rest the plunger blocks the lane and holds the balls, and the "
+            f"energised coil draws it down and lets them roll out. ROM evidence (1.12): at power-up the ROM holds 7 on for {_POWER_UP['left_lock_7_on_for']:.1f} s to empty the lock. "
+            "The Laser Kick Test fires nothing from 22 or 23. The manual's rule text lets two balls wait here, the 'tar pit', until M-BALL starts; the crane brings them. The retained "
+            "table drops a post wall when 7 turns on and restores it after a timer (SolLockRelease, LockReleaseTimer, script lines 535-547)."
         ),
-        "provenance": prov("candidate", MECH_REFS + [SCHEMATICS, RUNTIME_SRC]),
+        "provenance": prov("validated", MECH_REFS + [SCHEMATICS, RUNTIME_SRC, PORT_B_SRC]),
     },
     {
         "id": "mechanism.drop-targets",
@@ -1700,15 +1632,16 @@ mechanisms = [
             f"({SHEET_ASM['drop_targets']['11']['Part #']}), a plunger/link assembly, a target lift bracket, a target reset spring and a switch assembly "
             f"({SHEET_ASM['drop_targets']['20']['Part #']}), and prints '*QUANTITY IS DESIGNATED BY BANK SIZE' under its table. Switch 54, the Drop Target Bar (printed "
             "'(2)', the ROM's X2), is the DANGER bar behind the bank: the manual's rule text (printed page 4) warns that 'hitting the DANGER bar behind the drop targets "
-            "will reset the drop target bank', so the game, not a linkage, resets the bank through drive 13 when 54 closes. No retained page draws the bar, and no "
-            "retained run closed 54 or exercised a reset in a game. The retained table pulses 54 from its sw54 target beside the bank and raises all five targets on 13 "
-            "(script lines 501-511)."
+            "will reset the drop target bank'. ROM evidence (1.12, a game): with two targets down, closing 54 fires 13 "
+            f"{_COILS['bar_behind_drop_targets']['answers_after']:.1f} s later, {_COILS['bar_behind_drop_targets']['times']} times in all while the targets stay down, so the game and "
+            "not a linkage raises them; in the crane run a completed bank fires 13 too. The retained table pulses 54 from its sw54 target beside the bank and raises all five targets "
+            "on 13 (script lines 501-511)."
         ),
         "positions": [
             {"id": f"mechanism.drop-targets.{sem.SWITCHES[a][0].removeprefix('drop-target-')}", "label": sem.SWITCHES[a][1], "sensors": [f"switch.{sem.SWITCHES[a][0]}"]}
             for a in range(17, 22)
         ],
-        "provenance": prov("observed", MECH_REFS + [SCHEMATICS, RUNTIME_SRC]),
+        "provenance": prov("validated", MECH_REFS + [SCHEMATICS, RUNTIME_SRC, PORT_B_SRC]),
     },
     {
         "id": "mechanism.ramp-diverter",
@@ -1718,10 +1651,11 @@ mechanisms = [
         "sensors": [],
         "assembly_part_number": asm("24"),
         "behavior": (
-            f"The Diverter ({asm('24')}, drawn on the left ramp entry) on drive 12 (27-1400). No switch reports its position, and no retained run exercised it in a game. The "
-            "retained table swings its diverter open while 12 is on and back when it turns off."
+            f"The Diverter ({asm('24')}, drawn on the left ramp entry) on drive 12 (27-1400). No switch reports its position. ROM evidence (1.12, a game): a ball on the left ramp's "
+            f"high switch 45 turns 12 on {_COILS['left_ramp_high_switch']['answers_after']:.1f} s later for {_COILS['left_ramp_high_switch']['on_for']:.1f} s, and the low switch 46 "
+            "does not. The retained table swings its diverter open while 12 is on and back when it turns off; at rest it is closed."
         ),
-        "provenance": prov("observed", MECH_REFS),
+        "provenance": prov("validated", MECH_REFS + [PORT_B_SRC]),
     },
     {
         "id": "mechanism.magnets",
@@ -1736,12 +1670,13 @@ mechanisms = [
             "latch. Emulator: PinMAME models neither the clock nor the clear; once per vertical blank it publishes at 37-39 the last port B value written before the "
             "interval OR-ed with every write during it (or, on its modulated path, the PWM state), so a public level is neither the CPU's instantaneous data line nor "
             "the latched magnet state, and the physical latch timing stays unresolved. Table: the retained table approximates the board by holding each cvpmMagnet on "
-            "while its public output is on; it puts 37 on the left, 38 in the centre below them and 39 on the right, and no retained page says where each magnet is. The "
+            "while its public output is on; it puts 37 on the left, 38 in the centre and 39 on the right. Undersides of two machines show one magnet at the rear and two in front of it, "
+            "and no page says which number is which. " + MAGNET_PLAY_NOTE + " The "
             "Magnet Test 'rapidly cycles the 3 magnets ... as long as the start button is operated' and the manual warns not to run it more than a few seconds because of the "
             "high current; the 1.12 ROM turned the public addresses 38, 37 and 39 on in turn, which the board's wiring makes outputs 1, 2 and 3; "
             "those are public address transitions, not magnet timing."
         ),
-        "provenance": prov("observed", [SCHEMATICS, MANUAL, S11_C, SCRIPT_REF, RUNTIME_SRC]),
+        "provenance": prov("validated", [SCHEMATICS, MANUAL, S11_C, SCRIPT_REF, RUNTIME_SRC, PORT_B_SRC, PHOTOS]),
     },
     {
         "id": "mechanism.turbo-bumpers",
@@ -1753,14 +1688,14 @@ mechanisms = [
         "behavior": (
             f"Three Turbo Bumper Assys ({asm('4')}) in the upper right quarter, sensed at 33-35 (180-5015-01) and fired by switched solenoids 17-19 (23-800), with lamps 6-8. "
             "The third bumper sits below the left and right ones; the manual's tables call it Bottom (switch 34), Center (coil 18) and Top (lamp 7), and the ROM BOTTOM for all "
-            "three. No retained run paired a bumper switch with its coil in a game; the retained table lets its VPX bumpers kick on contact."
+            "three. ROM evidence (1.12, a game): closing 33, 34 or 35 fires 17, 18 or 19 at once, for less than 0.1 s. The retained table lets its VPX bumpers kick on contact."
         ),
         "positions": [
             {"id": "mechanism.turbo-bumpers.left", "label": "Left Turbo Bumper", "sensors": ["switch.left-turbo-bumper"]},
             {"id": "mechanism.turbo-bumpers.bottom", "label": "Bottom (Center) Turbo Bumper", "sensors": ["switch.bottom-turbo-bumper"]},
             {"id": "mechanism.turbo-bumpers.right", "label": "Right Turbo Bumper", "sensors": ["switch.right-turbo-bumper"]},
         ],
-        "provenance": prov("observed", MECH_REFS + [RUNTIME_SRC]),
+        "provenance": prov("validated", MECH_REFS + [RUNTIME_SRC, PORT_B_SRC]),
     },
     {
         "id": "mechanism.slingshots",
@@ -1770,10 +1705,10 @@ mechanisms = [
         "sensors": ["switch.left-slingshot", "switch.right-slingshot"],
         "assembly_part_number": asm("3"),
         "behavior": (
-            f"Two Slingshot Assys ({asm('3')}) sensed at 36 and 37 (180-5054-00) and fired by switched solenoids 20 and 21 (23-800). No retained run paired a slingshot switch "
-            "with its coil in a game; the retained table lets its VPX slingshots kick on contact."
+            f"Two Slingshot Assys ({asm('3')}) sensed at 36 and 37 (180-5054-00) and fired by switched solenoids 20 and 21 (23-800). ROM evidence (1.12, a game): "
+            "closing 36 or 37 fires 20 or 21 at once, for less than 0.1 s. The retained table lets its VPX slingshots kick on contact."
         ),
-        "provenance": prov("observed", MECH_REFS + [RUNTIME_SRC]),
+        "provenance": prov("validated", MECH_REFS + [RUNTIME_SRC, PORT_B_SRC]),
     },
     {
         "id": "mechanism.captive-balls",
@@ -1784,10 +1719,10 @@ mechanisms = [
         "behavior": (
             "Two captive-ball lanes, each with a rollover and a target: left (39, 40) and right (55, 56). Neither lane has a coil. The manual's rule text (printed page 4) "
             "says each captive-ball shot advances the M-BALL countdown by one, and that the left return lane lights the right captive ball and the right return lane the left "
-            "one 'for a time period to score 2 captive ball hits'. " + CAPTIVE_ROM + " The Lamp Locations drawing prints 31 at both captive-ball inserts, while the "
-            "schematic book's lamp sheet names lamps 31 and 32 Left and Right Captive Ball; that disagreement is recorded as a conflict on lamp 31."
+            "one 'for a time period to score 2 captive ball hits'. " + CAPTIVE_ROM + " In the M-BALL run eight shots at the two targets brought the countdown to zero, "
+            "and a ball in the left middle scoop 57 then started M-BALL."
         ),
-        "provenance": prov("observed", [MANUAL, SCHEMATICS, SCRIPT_REF, RUNTIME_SRC]),
+        "provenance": prov("validated", [MANUAL, SCHEMATICS, SCRIPT_REF, RUNTIME_SRC, PORT_B_SRC]),
     },
     {
         "id": "mechanism.shaker",
@@ -1800,7 +1735,7 @@ mechanisms = [
             f"(1.12 game start): the ROM switched 16 on {_start[16]} times after Start, {_release[16]} times as the ball reached the release position and {_shooter[16]} times "
             "while it rested in the shooter lane. The retained table does not model it."
         ),
-        "provenance": prov("observed", [MANUAL, RUNTIME_SRC]),
+        "provenance": prov("validated", [MANUAL, RUNTIME_SRC]),
     },
 ]
 relationships = [
@@ -1818,50 +1753,20 @@ relationships = [
 
 conflicts: list[dict] = [
     {
-        "id": "conflict.flash-lamps-8r-quantity",
-        "path": "outputs.flasher.8r",
-        "description": (
-            "Both wiring drawings count four lamps on flash group 8R: the operator manual's coil-driver drawing (printed page 33) prints '(2) LOW LEFT PLFD (2) INSERT "
-            "(4) 89' and the schematic book's wiring sheet (printed page 50) '(2) PLFD (2) INSERT (4) NO.89'. The operator manual's Flash Lamp / Coil Tests location "
-            "drawing (printed page 32) prints one 8R callout on the playfield and its Backbox Flash Lamps drawing two 8R sockets, three in all. The 1.12 ROM names the "
-            "drive '2-INS 1-TAR PIT' and the retained table comments it 'Flash Playfield Low Left + Backbox Insert(x2)', but a name and a comment describe the group "
-            "without counting its bulbs. The record keeps three as the working quantity. Resolution path: on a production machine, select 8R in the Select Coil test "
-            "and count the lamps that light on the lower left of the playfield and in the backbox insert, or count the 8R sockets on its harness; an owner of the "
-            "machine could do it."
-        ),
-        "source_refs": [MANUAL, SCHEMATICS, RUNTIME_SRC, SCRIPT_REF],
-        "status": "unresolved",
-    },
-    {
-        "id": "conflict.right-captive-ball-lamp",
-        "path": "outputs.lamp.captive-balls-x2",
-        "description": (
-            "The operator manual prints lamp 31 'Captive Ball X2' and lamp 32 'Ticket' in its Lamp Matrix Chart and description list, and its Lamp Locations drawing "
-            "(printed pages 30-31) prints 31 at both captive-ball inserts and 32 alone in the open centre of the playfield; the schematic book's Playfield Lamp Wiring "
-            "Diagram (printed page 53) names 31 'Left Captive Ball' and 32 'Right Captive Ball'. The 1.12 ROM names 31 'CAPTIVE BALLS X2' and 32 'TICKET', drives 31 "
-            "and never 32 while the captive-ball and return-lane switches close in a game, and the retained table fades both captive-ball inserts with 31; the record "
-            "follows them, but none of them shows a production harness. Resolution path: run the single-lamp test on lamp 32 of a production machine, or trace the right "
-            "captive-ball insert's socket wires to their lamp-matrix row and column, and see whether that insert lights on 32 or on 31; an owner of the machine could do it."
-        ),
-        "source_refs": [MANUAL, SCHEMATICS, RUNTIME_SRC, SCRIPT_REF],
-        "status": "unresolved",
-    },
-    {
         "id": "conflict.flash-drive-9-supply",
         "path": "outputs.flasher.crane-and-insert",
         "description": (
             "The operator manual's coil-driver drawing (printed page 33) returns the common of drive 9's four No. 89 lamps (two in the crane cab, two in the "
             "backbox insert) to power-supply connector CN3 pin 6, an unswitched +32 V. The schematic book's wiring sheet (printed page 50) draws the same four "
             "lamps on '+32 VDCR PPBJ6-4/5', the ORG supply of the right-set flash groups 25-32, which the Left/Right relay 10 switches on only while it is "
-            "energised (printed page 32). On the first drawing 9 lights its lamps whatever 10's state; on the second only while 10 is on. The 1.12 ROM had 10 "
-            f"on at every one of the {DRIVE_9['rises']} times 9 turned on in the {DRIVE_9['runs']} retained runs, so the runs cannot tell the two apart, and PinMAME publishes 9 "
-            "whatever 10's state. The record keeps the public binding at 9 and records neither supply nor a relay relationship. Resolution path: with the "
-            "power off, check whether the common wire of the crane-cab or backbox-insert drive-9 sockets is continuous with PPB connector J6 pins 4-5 or with "
-            "power-supply connector CN3 pin 6, or fire 9 in the Select Coil test with the relay released and see whether the lamps light; an owner of a "
-            "production machine could do it."
+            "energised (printed page 32). On the first drawing 9 lights its lamps whatever 10's state; on the second only while 10 is on."
         ),
-        "source_refs": [MANUAL, SCHEMATICS, RUNTIME_SRC, S11_C],
-        "status": "unresolved",
+        "source_refs": [MANUAL, SCHEMATICS, PORT_B_SRC, S11_C],
+        "status": "ignored",
+        "rationale": (
+            f"The ROM never turns 9 on without 10: in {len(DRIVE_9['runs'])} retained runs 10 was on before every one of the {DRIVE_9['drive_9_on']} times that 9 came on. Both drawings "
+            "then light the same four lamps at the same time, so a recreation that lights them from 9 alone is right either way."
+        ),
     },
 ]
 
@@ -1965,6 +1870,7 @@ EXCERPTS_MANUAL = [
         "diagnostics-text.md",
         "printed page 27 (PDF 31), Digital Display, Crane, Magnet and Laser Kick tests", **CHECKED,
     ),
+    excerpt_record("cpu-jumpers.md", "PDF 2, the CPU Jumper Table", **CHECKED),
 ]
 EXCERPTS_SCHEMATICS = [
     excerpt_record(
@@ -1975,6 +1881,14 @@ EXCERPTS_SCHEMATICS = [
         "Lock Ball and 6 Ball Switch assemblies and Crane Assembly", **CHECKED,
     ),
 ]
+EXCERPTS_PORT_B = [excerpt_record(
+    "port-b-crane-and-playfield-runs.md", "Green button levels, coin runs, the stores to port B, the crane, the playfield coils and M-BALL",
+    **{**CHECKED, "transcribed_by": "curator, read from the retained runs and the ROM listing"},
+)]
+EXCERPTS_PHOTOS = [excerpt_record("spatial-method.md", "How the positions were measured and which part marks each device", **{**CHECKED, "transcribed_by": "curator"})]
+EXCERPTS_POSTS = [excerpt_record(
+    "owner-posts-and-photographs.md", "What the posts and photographs show", **{**CHECKED, "transcribed_by": "curator, read from the captured posts and pictures"},
+)]
 
 
 # The pinned files that open with a '// license:BSD-3-Clause' line; the pinned root LICENSE keeps every other file under the old MAME licence.
@@ -2022,7 +1936,7 @@ sources = [
         "id": MANUAL, "kind": "manual",
         "uri": MANUAL_URL,
         "locator": (
-            f"{MANUAL_NAME}; printed pages 2, 4, 27-35, 38 and 46 (PDF 6, 8, 31-39, 42 and 50); IPDB-hosted scan of Data East Pinball's 1993 operator manual, 53 pages, image-only, retrieved "
+            f"{MANUAL_NAME}; PDF 2 and printed pages 2, 4, 27-35, 38 and 46 (PDF 6, 8, 31-39, 42 and 50); IPDB-hosted scan of Data East Pinball's 1993 operator manual, 53 pages, image-only, retrieved "
             "through a Wayback capture of IPDB's file URL"
         ),
         "sha256": MANUAL_SHA256, "original_filename": MANUAL_NAME,
@@ -2068,16 +1982,44 @@ sources = [
         "license": "NOASSERTION", "attribution": "Curator; user-authorized local ROM copies, ROM bytes are not redistributed",
     },
     {
+        "id": PORT_B_SRC, "kind": "runtime_scenario",
+        "uri": "internal:" + PORT_B_PATH.relative_to(ROOT).as_posix(),
+        "locator": (
+            "LibPinMAME harness runs from fresh state directories: lah_112, lah_113, lah_110, lah_l108 and lah_l104 with a left, a center and a right coin; lah_112 with public -6 at 0 "
+            "and at 1 and two presses of Black, one delivery by the crane, a game that closes the bumpers, slingshots, drop-target bar and left-ramp switches, and one M-BALL; and every "
+            "instruction of the five sets' CPU ROMs that stores to PIA2 port B. Retained as external:pinmame-review-artifacts/" + PORT_B["retained"]["directory"]
+            + f" (manifest SHA-256 {PORT_B['retained']['manifest_sha256']})."
+        ),
+        "revision": REVISION, "sha256": file_sha256(PORT_B_PATH), "excerpts": EXCERPTS_PORT_B,
+        "license": "NOASSERTION", "attribution": "Curator; user-authorized local ROM copies, ROM bytes are not redistributed",
+    },
+    {
+        "id": PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/fubar-a-last-action-hero-resto",
+        "locator": (
+            f"external:pinmame-review-artifacts/{spatial.FOLDER.as_posix()} (digest of the folder's manifest.json; sources.json gives every picture's address): one machine's board "
+            "before, during and after its restoration, two other machines' wired undersides, and three pictures of cabinets and CPU boards."
+        ),
+        "sha256": spatial.FOLDER_MANIFEST, "acquired_at": "2027-01-01T00:00:00Z", "excerpts": EXCERPTS_PHOTOS,
+        "license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "Pinside members; sources.json names each advertisement and post.",
+    },
+    {
+        "id": POSTS, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/last-action-hero-club-come-on-in",
+        "locator": (
+            f"external:pinmame-review-artifacts/{KEY}/owner-posts-20270101 (digest of the folder's manifest.json; posts.json holds the posts' text and addresses): an owner's crane "
+            "whose release coil was dead, and the posts of the photographed restoration."
+        ),
+        "sha256": POSTS_MANIFEST_SHA256, "acquired_at": "2027-01-01T00:00:00Z", "excerpts": EXCERPTS_POSTS,
+        "license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "Pinside members; posts.json names each post.",
+    },
+    {
         "id": TABLE, "kind": "vpx_table",
         "uri": f"external:pinmame-vpx-sources/{SOURCE_DIRECTORY}/source/{TABLE_NAME}",
         "original_filename": TABLE_NAME,
         "locator": (
             "Retained known-working recreation by the VPW Film Crew, v1.1 (479,010,816 bytes); playfield 952 x 2162; runs cGameName lah_113. A Visual Light Mapper build: its "
-            "lamps drive bulb-mode light-map source Lights that draw no bulb, so no lamp is placed on them, and its raised flash lamps have no modelled bulb or dome. "
-            "Geometry authority for named "
-            "script-bound objects only; normalized coordinates are x/952 and y/2162. Primitives are placed at the centre of their world-space mesh bounds from a "
-            f"{VPXTOOL_VERSION} 'export obj --units vpu' export (SHA-256 {WORLD_OBJ_SHA256}, retained beside the table), and the crane at the rotation axis its three "
-            "meshes share."
+            "lamps drive bulb-mode light-map source Lights that draw no bulb, so no lamp is placed on them. Its playfield picture is a real board's; drawn from straight above, its mesh is "
+            "the frame that every photograph is fitted to. Normalized coordinates are x/952 and y/2162. The lock post is placed at the centre of its world-space mesh bounds from a "
+            f"{VPXTOOL_VERSION} 'export obj --units vpu' export."
         ),
         "sha256": TABLE_SHA256, "known_working": True, "acquired_at": TABLE_ACQUIRED,
         "license": "NOASSERTION", "rights": "NOASSERTION", "attribution": TABLE_ATTRIBUTION,
@@ -2134,20 +2076,14 @@ sources = [
 
 # --- Coverage ---------------------------------------------------------------------------------------------------------------
 # Every requirement whose evidence is not complete, each with the device or record that keeps it open:
-# input_semantics, Jumper W7 whose meaning no retained source states;
-# output_semantics, CN3 pins 5-1 (40-44), which no retained run or page connects to anything;
-# mechanism_behavior, how the crane loads and releases a ball and which way the energised left-lock coil moves its plunger, known only from one recreation;
-# polarity, the Green FORWARD/REVERSE button (-6), whose closing position the cabinet wiring diagram prints as 'CLOSE ??????';
-# spatial_placement, every placement observed from one recreation lineage, with the matrix lamps, flash lamps, G.I., crane lock, knocker and CN3 pins unplaced;
-# unresolved_conflicts, which address the right captive-ball insert is wired to (lamp 31 or 32), how many lamps flash group 8R drives, and whether flash drive 9's
-# lamps hang on the Left/Right relay's switched supply.
-MISSING = ["input_semantics", "output_semantics", "mechanism_behavior", "polarity", "spatial_placement", "unresolved_conflicts"]
+# spatial_placement, the devices on raised parts, in the trough and behind the lock that no photograph or drawing settles; tools/last_action_hero_spatial.py names each with its reason.
+MISSING = ["spatial_placement"]
 DIMENSIONS = {
     "catalog_identity": "validated",
     "address_enumeration": "validated",
-    "semantic_naming": "observed",
-    "physical_wiring": "observed",
-    "mechanisms": "observed",
+    "semantic_naming": "validated",
+    "physical_wiring": "validated",
+    "mechanisms": "validated",
     "variant_coverage": "validated",
     "recreation_knowledge": "validated",
     "runtime_observation": "observed",
@@ -2167,10 +2103,6 @@ definition = {
         "model_number": "500-5527-01",
         "ipdb_id": 1416,
         "opdb_id": "GRwyq-MW9lN",
-        "playfield": {
-            "width": PLACES["table_bounds"]["width"], "height": PLACES["table_bounds"]["height"], "units": "vpx",
-            "provenance": prov("observed", [TABLE]),
-        },
     },
     "controller": {"platform": "pinmame.dataeast", "hardware_generation": "0x4000", "inversion_applied_by_emulator": True},
     "coverage": {"status": "partial", "dimensions": DIMENSIONS, "missing": MISSING},
@@ -2184,6 +2116,7 @@ definition = {
     "sources": sources,
     "knowledge": {"path": KNOWLEDGE_PATH.relative_to(ROOT).as_posix(), "status": "complete"},
 }
+spatial.apply(definition, ROOT)
 _identifiers = [device["id"] for device in inputs + outputs]
 _duplicates = sorted({identifier for identifier in _identifiers if _identifiers.count(identifier) > 1})
 if _duplicates:
@@ -2195,212 +2128,13 @@ for _mechanism in mechanisms:
             raise SystemExit(f"{_mechanism['id']} names an unknown device {_ref}")
 
 # --- Spatial report -----------------------------------------------------------------------------------------------------------
-PROJECTIONS = {
-    ("pinmame.output.solenoid", 13): "The drop-target reset coil is projected onto the middle drop target sw19; the retained table models no coil.",
-    ("pinmame.output.solenoid", 14): (
-        "The crane motor is projected onto the crane's rotation axis, which the Crane Assembly drawing puts the motor under; it is not a measured motor centre."
-    ),
-}
-
-
-def unplaced_keys(document: dict[str, Any]) -> set[str]:
-    """The placement-builder keys of every device the record leaves without any spatial record."""
-    prefixes = {"pinmame.input.switch": "switch", "pinmame.output.solenoid": "solenoid", "pinmame.output.lamp": "lamp"}
-    return {
-        f"{prefixes[device['binding']['group']]}.{device['binding']['device']}"
-        for device in document["inputs"] + document["outputs"] if "spatial" not in device
-    }
-
-
-def build_spatial_report(document: dict[str, Any]) -> dict[str, Any]:
-    located_inputs: list[int] = []
-    observed_inputs: list[int] = []
-    unplaced_inputs: list[int] = []
-    not_applicable_inputs: dict[str, list[int]] = {}
-    placement_count = 0
-    for device in document["inputs"]:
-        spatial = device.get("spatial")
-        address = int(device["binding"]["device"])
-        if spatial is None:
-            unplaced_inputs.append(address)
-            continue
-        if spatial["status"] == "not_applicable":
-            not_applicable_inputs.setdefault(spatial["reason"], []).append(address)
-            continue
-        placement_count += len(spatial["placements"])
-        (observed_inputs if spatial["status"] == "observed" else located_inputs).append(address)
-    located_outputs: list[dict[str, Any]] = []
-    observed_outputs: list[dict[str, Any]] = []
-    unplaced_outputs: list[dict[str, Any]] = []
-    not_applicable_outputs: dict[str, list[dict[str, Any]]] = {}
-    for device in document["outputs"]:
-        binding = {"group": device["binding"]["group"], "address": int(device["binding"]["device"])}
-        spatial = device.get("spatial")
-        if spatial is None:
-            unplaced_outputs.append(binding)
-            continue
-        if spatial["status"] == "not_applicable":
-            not_applicable_outputs.setdefault(spatial["reason"], []).append(binding)
-            continue
-        placement_count += len(spatial["placements"])
-        (observed_outputs if spatial["status"] == "observed" else located_outputs).append(binding)
-    order = lambda item: (item["group"], item["address"])  # noqa: E731
-    return {
-        "format": "pinmame-spatial-blockers",
-        "version": 1,
-        "machine_id": document["machine"]["id"],
-        "status": "observed",
-        "blockers": [
-            "Every placement comes from one community table (the VPW Film Crew's v1.1) and none was checked against the manual's location drawings, so all of them stay "
-            "observed. Promotion needs a callout check of the drawings or a second, independent table lineage.",
-            "No matrix lamp has a coordinate. The table drives lamps 1-63 through bulb-mode light-map source Lights that draw no bulb and models no insert bulb, and a "
-            "light that sits on no bulb makes no socket; the lamps need a reproducible measurement on the manual's Lamp Locations drawing (printed page 31). Lamps 31, "
-            "40 and 43 have no bound Light at all: each lights two inserts, the script fades two light-map sets for each "
-            "with live Lampz.Callback lines and leaves only its Lampz.MassAssign line commented out, and choosing between the table's Lights would rest on their names alone. "
-            "Which address the right captive-ball insert is wired to is a recorded conflict.",
-            "Flash lamps 2R-6R and 8R (26-30, 32) have no coordinate: the table drives them through light-map sources at playfield height and models no bulb or dome, and a "
-            "raised flash-lamp socket is never placed on a light-map source. Their sockets are drawn on the manual's Flash Lamp / Coil Tests location drawing.",
-            "Flash drive 9 has no coordinate: two of its lamps ride the crane boom and two light the backbox insert.",
-            "The G.I. relay 11 has no coordinate: the table's G.I. Lights are light-map sources that draw no bulb, and no retained page counts or locates the G.I. bulbs.",
-            "The crane lock 4 rides the sweeping boom and has no fixed location; the knocker 8 is located by no retained page.",
-            "CN3 pins 5-1 (solenoid addresses 40-44) have no coordinate: no retained page shows anything connected to them.",
-            "The crane motor 14 is a projection onto the crane's rotation axis, and the drop-target reset coil 13 a projection onto the middle drop target.",
-            "The crane limit switches 60 and 61 have no coordinate: the table binds no object to them, and the manual's Switch Locations drawing (printed page 29) "
-            "prints them at the two ends of the boom's sweep, 60 at the left ramp entrance and 61 at the top of the right orbit beside 47, not at the crane's axis.",
-            "The three magnets 37-39 are placed on the table's magnet triggers; the manual says only that they are in the centre of the playfield.",
-        ],
-        "coordinate_convention": {
-            "space": "playfield",
-            "source_bounds": {"left": 0.0, "top": 0.0, "right": PLACES["table_bounds"]["width"], "bottom": PLACES["table_bounds"]["height"]},
-            "x": "x/952; 0=left, 1=right",
-            "y": "y/2162; 0=rear/backglass, 1=apron/player",
-        },
-        "extraction": {
-            "fail_closed": True,
-            "file_count": EXTRACTION_FILE_COUNT,
-            "manifest_algorithm": "Canonical JSON containing format/version and every extracted file as sorted relative POSIX path, byte size, and SHA-256.",
-            "manifest_sha256": EXTRACTION_MANIFEST_SHA256,
-            "manifest_uri": f"external:pinmame-vpx-sources/{EXTRACTION_MANIFEST_RELATIVE_PATH.as_posix()}",
-            "source_ref": EXTRACTION,
-            "total_bytes": EXTRACTION_TOTAL_BYTES,
-            "vpxtool_version": VPXTOOL_VERSION,
-        },
-        "source_hashes": {
-            "embedded_script_sha256": SCRIPT_SHA256,
-            "manual_sha256": MANUAL_SHA256,
-            "schematics_sha256": SCHEMATICS_SHA256,
-            "table_sha256": TABLE_SHA256,
-            "world_obj_sha256": WORLD_OBJ_SHA256,
-        },
-        "world_space_export": {
-            "command": "vpxtool export obj --units vpu <retained VPX>",
-            "sha256": WORLD_OBJ_SHA256,
-            "uri": WORLD_OBJ_URI,
-            "use": "x/y mesh bounds of every placed primitive, embedded in tools/build_lah_places.py and re-derived by its --world-obj check",
-        },
-        "placement_count": placement_count,
-        "resolved_input_addresses": sorted(located_inputs),
-        "observed_input_addresses": sorted(observed_inputs),
-        "unplaced_input_addresses": sorted(unplaced_inputs),
-        "resolved_output_bindings": sorted(located_outputs, key=order),
-        "observed_output_bindings": sorted(observed_outputs, key=order),
-        "unplaced_output_bindings": sorted(unplaced_outputs, key=order),
-        "not_applicable_inputs": {reason: sorted(addresses) for reason, addresses in sorted(not_applicable_inputs.items())},
-        "not_applicable_outputs": {reason: sorted(bindings, key=order) for reason, bindings in sorted(not_applicable_outputs.items())},
-        "projections": [{"group": group, "address": address, "reason": reason} for (group, address), reason in sorted(PROJECTIONS.items())],
-        "coordinate_origins": {
-            "computed_centroids": sorted(
-                f"{hit['object_type']} {hit['object']} ({key.replace('.', ' ')})"
-                for key, hits in PLACES["placements"].items() for hit in hits if hit["coordinate_origin"] == "computed-centroid"
-            ),
-            "mesh_bounds_centres": sorted(
-                f"Primitive {hit['object']} ({key.replace('.', ' ')})"
-                for key, hits in PLACES["placements"].items() for hit in hits if hit["coordinate_origin"] == "mesh-bounds-center"
-            ),
-            "primitive_pivots": sorted(
-                f"Primitive {hit['object']} ({key.replace('.', ' ')})"
-                for key, hits in PLACES["placements"].items() for hit in hits if hit["coordinate_origin"] == "primitive-pivot"
-            ),
-            "object_centers": "every other placement uses its retained object's own stored center (Light, Kicker, Bumper, Spinner) or position (HitTarget)",
-        },
-        "excluded_object_classes": [
-            "Baked lightmap primitives (*_LM_*) faded by Lampz.Callback: they paint light, and are never sockets.",
-            "Light-map source Lights bound to flash lamps (f2-f6) and the G.I. Lights gi001-gi025: they sit at playfield height and draw no bulb, so they are not raised sockets.",
-            "Cabinet and topper primitives (PinCab_*), VR backglass sprites and Lights the script never binds, such as f7, f8, L31, L31B, L40, L40B, L43 and L43B.",
-            "The manual's switch, lamp and flash-lamp location drawings: read and transcribed, but not used for any coordinate.",
-        ],
-        "unresolved": [entry for entry in PLACES["unplaced"] if entry["key"] in unplaced_keys(document)],
-    }
-
-
-def render_spatial_report(report: dict[str, Any]) -> str:
-    lines = [
-        "# Last Action Hero (Data East, 1993) spatial review",
-        "",
-        f"Status: {report['status']}. Every playfield switch but the crane limits, every coil the retained table models with a script-bound object and the three magnets are placed from "
-        "that table; cabinet, backbox, topper, virtual and unused addresses carry a controlled `not_applicable` record. The matrix lamps, the flash lamps, flash "
-        "drive 9, the G.I., the crane lock, the knocker and the crane limit switches have no coordinate. No placement was checked against the manual's location drawings, so "
-        f"every placement stays `observed` and the record stays at `machines/partial/data-east/{SLUG}.json`.",
-        "",
-        f"The geometry source is the retained known-working `{TABLE_NAME}` (SHA-256 `{TABLE_SHA256}`); its embedded script (SHA-256 `{SCRIPT_SHA256}`) is the runtime binding "
-        "authority. Exact playfield bounds are 952 x 2162; every table coordinate is x/952 and y/2162 rounded to six places.",
-        "",
-        "## Evidence decisions",
-        "",
-        "- The embedded script is the runtime authority; the 1993 manual and its schematic book are the physical inventory, construction and wiring authority; the 1.12 ROM's "
-        "own service tests settle names and switch-to-coil pairs; pinned PinMAME owns controller topology; the retained table supplies geometry for script-bound objects only.",
-        "- The table is a Visual Light Mapper build. `Lampz.MassAssign` binds each matrix lamp to a bulb-mode light-map source Light that draws no bulb, and the table "
-        "models no insert bulb; a light that sits on no bulb makes no socket, so no matrix lamp is placed, and a raised socket (a flasher dome, a crane cab lamp, a "
-        "back-panel lamp) is never placed on such a source either, so no flash lamp is placed.",
-        f"- Primitives are placed at the centre of their world-space mesh bounds from the retained `vpxtool export obj --units vpu` export (SHA-256 `{WORLD_OBJ_SHA256}`); "
-        "the crane is placed at the rotation axis its three meshes share, which the builder checks against the script's ball-on-the-boom formula.",
-        "- Triggers and walls are placed at the centroid of their drag points, never at the editor pivot a Trigger stores.",
-        "- The Left/Right relay 10, the shaker motor 16, the topper flash groups 1R and 7R, the credit-button lamp 64 and the cabinet switches are cabinet, backbox or "
-        "topper devices.",
-        "",
-        "## Blockers",
-        "",
-    ]
-    lines += [f"- {blocker}" for blocker in report["blockers"]]
-    lines += ["", "## Explicit projections", ""]
-    lines += [f"- {entry['group']} {entry['address']}: {entry['reason']}" for entry in report["projections"]]
-    lines += [
-        "",
-        "## Counts",
-        "",
-        f"- Placements: {report['placement_count']}",
-        f"- Validated input addresses: {len(report['resolved_input_addresses'])}",
-        f"- Observed-only input addresses: {len(report['observed_input_addresses'])}",
-        f"- Validated output bindings: {len(report['resolved_output_bindings'])}",
-        f"- Observed-only output bindings: {len(report['observed_output_bindings'])}",
-        f"- Output bindings with no coordinate: {len(report['unplaced_output_bindings'])}",
-    ]
-    lines += [f"- Inputs with a controlled `{reason}` record: {len(addresses)}" for reason, addresses in report["not_applicable_inputs"].items()]
-    lines += [f"- Outputs with a controlled `{reason}` record: {len(bindings)}" for reason, bindings in report["not_applicable_outputs"].items()]
-    lines += [
-        "",
-        "## Promotion decision",
-        "",
-        "Refused. `coverage.missing` lists `spatial_placement` because every coordinate rests on one community table without a drawing check and the matrix lamps, the "
-        "flash lamps, the G.I., the crane lock and the knocker are not placed; the other open requirements keep the record partial as well.",
-        "",
-        "## Retained evidence",
-        "",
-        f"- Extraction manifest `{report['extraction']['manifest_uri']}`, SHA-256 `{EXTRACTION_MANIFEST_SHA256}`, {EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
-        f"- World-space export `{WORLD_OBJ_URI}`, SHA-256 `{WORLD_OBJ_SHA256}`.",
-        f"- Manual SHA-256 `{MANUAL_SHA256}`; schematic book SHA-256 `{SCHEMATICS_SHA256}`.",
-        "",
-    ]
-    return "\n".join(lines)
-
-
-SPATIAL_REPORT = build_spatial_report(definition)
+SPATIAL_REPORT = spatial.report(definition, ROOT)
 
 # --- Knowledge note -------------------------------------------------------------------------------------------------------------
 KNOWLEDGE_TEXT = KNOWLEDGE_TEMPLATE.read_bytes().decode("utf-8")
 knowledge_note = (
     KNOWLEDGE_TEXT.replace("{driver_count}", str(len(drivers))).replace("{placed}", str(SPATIAL_REPORT["placement_count"]))
-    .replace("{crane_dropout_ms}", str(_crane["dropout_ms"])).replace("{crane_off_after_shooter_lane_s}", f"{_crane['off_after_shooter_lane_s']:.2f}")
+    .replace("{unresolved}", str(len(SPATIAL_REPORT["unresolved"])))
 )
 if "{" in re.sub(r"`[^`]*`", "", knowledge_note):
     raise SystemExit("the knowledge template still carries an unfilled placeholder")
@@ -2475,7 +2209,7 @@ def _artifacts() -> tuple[tuple[Path, bytes], ...]:
         (DEFINITION_PATH, definition_bytes),
         (SEED_PATH, definition_bytes),
         (SPATIAL_REPORT_PATH, canonical_bytes(SPATIAL_REPORT)),
-        (SPATIAL_REPORT_MARKDOWN_PATH, render_spatial_report(SPATIAL_REPORT).encode("utf-8")),
+        (SPATIAL_REPORT_MARKDOWN_PATH, spatial.report_markdown(SPATIAL_REPORT).encode("utf-8")),
         (KNOWLEDGE_PATH, knowledge_note.encode("utf-8")),
     )
 

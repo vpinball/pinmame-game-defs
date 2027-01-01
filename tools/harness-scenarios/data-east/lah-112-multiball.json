@@ -1,0 +1,343 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "lah_112",
+  "notes": "Eight captive-ball shots light M-BALL, a ball in the left middle scoop starts it and the host serves two more balls, to see when the ROM uses the three magnets.",
+  "watch_switches": [
+    3,
+    6,
+    8,
+    12,
+    13,
+    14,
+    15,
+    16,
+    40,
+    56,
+    57,
+    60
+  ],
+  "initial_switches": [
+    {
+      "switch": 9,
+      "state": 1
+    },
+    {
+      "switch": 10,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "The boom stands at its left end"
+    },
+    {
+      "type": "wait",
+      "seconds": 6.0,
+      "label": "Trough: idle after power-up with balls on 9-14 and 15 empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "Trough: coin 1 on the left coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "Trough: coin 2 on the left coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 6.0,
+      "label": "Trough: press Start with 15 empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "Trough: the position 14 next to the release empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 6.0,
+      "label": "Trough: a ball reaches the release position 15"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "Trough: the ball leaves 15"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 6.0,
+      "label": "Trough: the ball rests in the shooter lane 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 200,
+      "settle_s": 0.6,
+      "label": "Trough: pull the launch trigger 8 with the ball on 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "Trough: the ball leaves the shooter lane"
+    },
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "Captive: ball in play, idle"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "The ball is in play"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 0.8,
+      "label": "Left captive ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 100,
+      "settle_s": 0.8,
+      "label": "Right captive ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 0.8,
+      "label": "Left captive ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 100,
+      "settle_s": 0.8,
+      "label": "Right captive ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 0.8,
+      "label": "Left captive ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 100,
+      "settle_s": 0.8,
+      "label": "Right captive ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 0.8,
+      "label": "Left captive ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 100,
+      "settle_s": 0.8,
+      "label": "Right captive ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 1,
+      "settle_s": 1,
+      "label": "The ball falls into the left middle scoop"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "The lockout passes ball 2 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "Trough position 13 empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "Ball 2 reaches the release position"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "The release kicks ball 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "Ball 2 leaves 15"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "Ball 2 rests in the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "The launcher kicks ball 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "Ball 2 leaves the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "The lockout passes ball 3 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "Trough position 12 empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "Ball 3 reaches the release position"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "The release kicks ball 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "Ball 3 leaves 15"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "Ball 3 rests in the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "The launcher kicks ball 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "Ball 3 leaves the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        15
+      ],
+      "timeout_s": 25,
+      "active_only": true,
+      "label": "The scoop kicks the first ball out"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 0,
+      "settle_s": 20,
+      "label": "The first ball leaves the scoop"
+    }
+  ]
+}

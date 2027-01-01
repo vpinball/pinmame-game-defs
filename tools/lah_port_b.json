@@ -1,0 +1,339 @@
+{
+ "coin_runs": {
+  "lah_110": {
+   "coins": [
+    "left",
+    "center",
+    "right"
+   ],
+   "printer_outputs_moved": [],
+   "scenario": "tools/harness-scenarios/data-east/lah-110-coins.json"
+  },
+  "lah_112": {
+   "coins": [
+    "left",
+    "center",
+    "right"
+   ],
+   "printer_outputs_moved": [],
+   "scenario": "tools/harness-scenarios/data-east/lah-112-coins.json"
+  },
+  "lah_113": {
+   "coins": [
+    "left",
+    "center",
+    "right"
+   ],
+   "printer_outputs_moved": [],
+   "scenario": "tools/harness-scenarios/data-east/lah-113-coins.json"
+  },
+  "lah_l104": {
+   "coins": [
+    "left",
+    "center",
+    "right"
+   ],
+   "printer_outputs_moved": [],
+   "scenario": "tools/harness-scenarios/data-east/lah-l104-coins.json"
+  },
+  "lah_l108": {
+   "coins": [
+    "left",
+    "center",
+    "right"
+   ],
+   "printer_outputs_moved": [],
+   "scenario": "tools/harness-scenarios/data-east/lah-l108-coins.json"
+  }
+ },
+ "crane_run_s": {
+  "delivery": {
+   "crane_lock_4_on_after_up_kicker": 0.92,
+   "crane_lock_4_on_again_after_motor_stops": 0.18,
+   "crane_lock_off_before_left_limit_60": 1.29,
+   "crane_lock_on_again_for": 1.31,
+   "crane_lock_on_for": 1.94,
+   "motor_off_after_left_limit_60": 0.18,
+   "motor_on_after_crane_lock": 0.07,
+   "up_kicker_5_after_ball_on_47": 1.8
+  },
+  "first_bank_completion_starts_the_motor": false,
+  "power_up": {
+   "crane_lock_4_on_for": 0.65,
+   "left_lock_7_on_for": 0.77,
+   "motor_14_on_after_left_lock_goes_off": 0.63,
+   "motor_off_after_left_limit_60": 0.19
+  },
+  "scenario": "tools/harness-scenarios/data-east/lah-112-crane-delivery.json",
+  "second_bank_completion": {
+   "motor_off_after_right_limit_61": 0.19,
+   "motor_on_after_reset_13": 0.03
+  }
+ },
+ "flash_drive_9": {
+  "drive_9_on": 135,
+  "runs": [
+   "coins-lah_110",
+   "coins-lah_112",
+   "coins-lah_113",
+   "coins-lah_l104",
+   "coins-lah_l108",
+   "crane-delivery",
+   "green-0",
+   "green-1",
+   "multiball",
+   "playfield-coils",
+   "session-20261120/active-switches",
+   "session-20261120/captive-lamps",
+   "session-20261120/crane-magnet-laser",
+   "session-20261120/cycling-coils",
+   "session-20261120/lamp-test",
+   "session-20261120/printer-interface",
+   "session-20261120/trough-serve"
+  ],
+  "shortest_lead_of_relay_10": 0.04,
+  "with_relay_10_off": 0
+ },
+ "generator": "tools/build_lah_port_b_evidence.py",
+ "green_runs": {
+  "0": {
+   "scenario": "tools/harness-scenarios/data-east/lah-112-green-button-0.json",
+   "screens": [
+    {
+     "after": "First Black press",
+     "pixel_sha256": "305279ae40000fd11f475a141405130d4bf92e444835e5c8d05d3f40bb96fa9a",
+     "read": "AUDITS & ADJUSTMENTS"
+    },
+    {
+     "after": "Second Black press",
+     "pixel_sha256": "b3ab80a431cc0de08d948a0505d760f429705ee37f5152a97b39c1af3f72c6f8",
+     "read": "-AUDIT- 01 TOTAL PAID 00"
+    }
+   ]
+  },
+  "1": {
+   "scenario": "tools/harness-scenarios/data-east/lah-112-green-button-1.json",
+   "screens": [
+    {
+     "after": "First Black press",
+     "pixel_sha256": "c624ef15703c49f8f1e98d404a973207b64f19bdaf5f61e5921fd153d9e06c3e",
+     "read": "DIAGNOSTICS"
+    },
+    {
+     "after": "Second Black press",
+     "pixel_sha256": "64d6c84e73e43c67e92907fe9fa28784591a770e43225a62f643ec69d6e5d540",
+     "read": "FOR SERVICE CALL: 1-708-345-7700"
+    }
+   ]
+  }
+ },
+ "library_sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5",
+ "machine_id": "data-east.last-action-hero.1993",
+ "multiball_run_s": {
+  "magnets": {
+   "each_on_for": [
+    0.04,
+    0.12
+   ],
+   "first_after_scoop_15": 5.18,
+   "for": 4.89,
+   "order": [
+    38,
+    37,
+    39
+   ],
+   "step": 0.16,
+   "turns": 32
+  },
+  "scenario": "tools/harness-scenarios/data-east/lah-112-multiball.json"
+ },
+ "playfield_coil_run_s": {
+  "bar_behind_drop_targets": {
+   "answers_after": 1.06,
+   "coil": 13,
+   "on_for": 0.14,
+   "switch": 54,
+   "times": 3
+  },
+  "bottom_bumper": {
+   "answers_after": 0.0,
+   "coil": 18,
+   "on_for": 0.08,
+   "switch": 34,
+   "times": 1
+  },
+  "left_bumper": {
+   "answers_after": 0.01,
+   "coil": 17,
+   "on_for": 0.07,
+   "switch": 33,
+   "times": 1
+  },
+  "left_ramp_high_switch": {
+   "answers_after": 0.14,
+   "coil": 12,
+   "on_for": 1.24,
+   "switch": 45,
+   "times": 1
+  },
+  "left_ramp_low_switch_46_fires_the_diverter": false,
+  "left_slingshot": {
+   "answers_after": 0.01,
+   "coil": 20,
+   "on_for": 0.06,
+   "switch": 36,
+   "times": 1
+  },
+  "right_bumper": {
+   "answers_after": 0.01,
+   "coil": 19,
+   "on_for": 0.08,
+   "switch": 35,
+   "times": 1
+  },
+  "right_slingshot": {
+   "answers_after": 0.01,
+   "coil": 21,
+   "on_for": 0.06,
+   "switch": 37,
+   "times": 1
+  },
+  "scenario": "tools/harness-scenarios/data-east/lah-112-playfield-coils.json"
+ },
+ "port_b_access": {
+  "lah_110": {
+   "cpu_rom": "lahcpua.110",
+   "cpu_rom_sha256": "100108cd07048ce184ff194cfb607d3c6687e50e46ff2b131be4c556dce56108",
+   "stores": [
+    {
+     "op": "clr",
+     "pc": 17622
+    },
+    {
+     "op": "stb",
+     "pc": 17817
+    },
+    {
+     "op": "sta",
+     "pc": 25293
+    },
+    {
+     "op": "sta",
+     "pc": 52581
+    },
+    {
+     "op": "sta",
+     "pc": 55233
+    }
+   ]
+  },
+  "lah_112": {
+   "cpu_rom": "lahcpua.112",
+   "cpu_rom_sha256": "cba8f116ab5b51f52f60d8ea4155e9147e263d5669a57f3f96c7f6cc4a8321c1",
+   "stores": [
+    {
+     "op": "clr",
+     "pc": 17622
+    },
+    {
+     "op": "stb",
+     "pc": 17817
+    },
+    {
+     "op": "sta",
+     "pc": 25301
+    },
+    {
+     "op": "sta",
+     "pc": 52715
+    },
+    {
+     "op": "sta",
+     "pc": 55372
+    }
+   ]
+  },
+  "lah_113": {
+   "cpu_rom": "lahcpua.113",
+   "cpu_rom_sha256": "687194a6f8f95d0d3c45b0b6f174bc0d2b3866d7a87d5f93b794d2f182faaea8",
+   "stores": [
+    {
+     "op": "clr",
+     "pc": 17622
+    },
+    {
+     "op": "stb",
+     "pc": 17817
+    },
+    {
+     "op": "sta",
+     "pc": 25301
+    },
+    {
+     "op": "sta",
+     "pc": 52715
+    },
+    {
+     "op": "sta",
+     "pc": 55372
+    }
+   ]
+  },
+  "lah_l104": {
+   "cpu_rom": "lahcpua.104",
+   "cpu_rom_sha256": "3cca6aa2914f4cdca719a5617427b589cea080d0de78194f9a243ba9d781a058",
+   "stores": [
+    {
+     "op": "clr",
+     "pc": 17622
+    },
+    {
+     "op": "stb",
+     "pc": 17817
+    },
+    {
+     "op": "sta",
+     "pc": 25317
+    },
+    {
+     "op": "sta",
+     "pc": 52456
+    },
+    {
+     "op": "sta",
+     "pc": 55108
+    }
+   ]
+  },
+  "lah_l108": {
+   "cpu_rom": "lahcpua.108",
+   "cpu_rom_sha256": "cbfa5002d1fd59bbcced832ed37202c239d6b6dae83f380c177d4bd86d65e4f2",
+   "stores": [
+    {
+     "op": "clr",
+     "pc": 17622
+    },
+    {
+     "op": "stb",
+     "pc": 17817
+    },
+    {
+     "op": "sta",
+     "pc": 25293
+    },
+    {
+     "op": "sta",
+     "pc": 52586
+    },
+    {
+     "op": "sta",
+     "pc": 55238
+    }
+   ]
+  }
+ },
+ "retained": {
+  "directory": "data-east.last-action-hero.1993/runs-20270101",
+  "manifest_sha256": "fc8abc7fb3691eb9fea714a4badd9b5d7b14dfb65e646aa65e7dadba00b63015"
+ }
+}

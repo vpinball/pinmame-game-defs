@@ -1,0 +1,365 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "lah_112",
+  "notes": "The drop-target bank completed twice, then a ball in the vertical up-kicker, with the two boom limits answering the motor, to time the crane's motor and its release coil.",
+  "watch_switches": [
+    3,
+    6,
+    8,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    47,
+    60,
+    61
+  ],
+  "initial_switches": [
+    {
+      "switch": 9,
+      "state": 1
+    },
+    {
+      "switch": 10,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "The boom stands at its left end"
+    },
+    {
+      "type": "wait",
+      "seconds": 6.0,
+      "label": "Trough: idle after power-up with balls on 9-14 and 15 empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "Trough: coin 1 on the left coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "Trough: coin 2 on the left coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 6.0,
+      "label": "Trough: press Start with 15 empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "Trough: the position 14 next to the release empties"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 6.0,
+      "label": "Trough: a ball reaches the release position 15"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "Trough: the ball leaves 15"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 6.0,
+      "label": "Trough: the ball rests in the shooter lane 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 200,
+      "settle_s": 0.6,
+      "label": "Trough: pull the launch trigger 8 with the ball on 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "Trough: the ball leaves the shooter lane"
+    },
+    {
+      "type": "wait",
+      "seconds": 4.0,
+      "label": "Captive: ball in play, idle"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "Drop target 17 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "Drop target 18 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "Drop target 19 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "Drop target 20 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "Drop target 21 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "Drop target 17 stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "Drop target 18 stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "Drop target 19 stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "Drop target 20 stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "Drop target 21 stands again"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "skill shot over"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "Drop target 17 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "Drop target 18 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "Drop target 19 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "Drop target 20 falls"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "bank complete"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "motor starts"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.15,
+      "label": "the boom starts to move"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "Drop target 17 stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "Drop target 18 stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "Drop target 19 stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "Drop target 20 stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "Drop target 21 stands again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 1.3,
+      "label": "boom leaves left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 1,
+      "settle_s": 4,
+      "label": "boom at right limit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "ball in VUK"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "The vertical up-kicker fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "ball leaves VUK"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "The crane motor starts"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.15,
+      "label": "the boom starts to move"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "boom leaves right"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 1,
+      "label": "left limit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 5,
+      "label": "ball falls in lock"
+    }
+  ]
+}

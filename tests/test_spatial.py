@@ -856,7 +856,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# World Poker Tour's switch 54 is settled and its coil part number does not block, removing one.
 		# Black Hole's settled tilt conflict removes one.
 		# WHO dunnit's settled coil parts remove one.
-		self.assertEqual(19, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# Last Action Hero's settled captive-ball lamp and tar-pit flash lamps, and its harmless supply conflict, remove one.
+		self.assertEqual(18, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.
